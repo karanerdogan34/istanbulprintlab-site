@@ -159,3 +159,4 @@ details.ak[open] .ok{transform:rotate(90deg)}
 .sekmeler.izgara2 button{white-space:normal;min-height:40px;height:auto;padding:6px}
 .metin-kart{position:relative;padding-right:34px}
 .metin-kart:not(:disabled)::after{content:"✎";position:absolute;right:12px;top:12px;color:#9a9a9a;font-size:15px}
+.kapali-kutu{margin:10px 16px}.kapali-kutu .dugme{margin-top:10px}

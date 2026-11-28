@@ -93,12 +93,29 @@ URUN_GORSEL_ALT = {  # ürün kartı fotoğrafları: ürün, kullanıldığı ye
     'davetiye-baski': 'Masada zarf ve mühürle düğün davetiyesi'}
 
 
+def sayfa_var(adres):
+    """Bağlantı kapatılmış bir hizmete gidiyorsa kart gösterilmez."""
+    return not hizmetler.baglanti_kapali(adres, KAPALI)
+
+
+KAPALI = set()  # main() başında content/hizmet_durumu.json'dan dolar
+
+
 def urun_dugmeleri_html(A):
     F = js('siparis/src/fiyatlar.json')['urunler']
     liste = A.get('urun_dugmeleri') or [dict(kod=k, yol=y, ad=a, goster=True) for k, y, a in DUGMELER]
     out = []
     for i, d in enumerate(liste):
-        if d.get('goster') is False or d.get('kod') not in F:
+        if d.get('goster') is False or not sayfa_var(d.get('yol')):
+            continue
+        if d.get('tur') == 'sayfa':  # panelden eklenen kart: bir hizmet sayfasına gider (yalnızca Türkçe ana sayfada)
+            if not d.get('gorsel') or not str(d.get('ad') or '').strip():
+                continue
+            img = '<img src="%s" alt="%s" loading="lazy" decoding="async" width="720" height="960">' % (S.gorsel(d['gorsel']), S.attr(d.get('gorsel_aciklama') or d.get('ad', '')))
+            out.append('<a class="ukart" href="%s" data-yalniz-tr data-ad="%s"><span class="ukutu">%s</span><b>%s</b><small><span>%s</span></small></a>' % (
+                S.guvenli_url(d['yol']), E(d.get('ad', '')), img, E(d.get('ad', '')), E(d.get('alt_yazi') or 'Teklifle fiyatlandırılır')))
+            continue
+        if d.get('kod') not in F:
             continue
         kod = d['kod']
         fy = baslangic_fiyati(F[kod]).split(' + ', 1)
@@ -119,7 +136,7 @@ def urun_dugmeleri_html(A):
 def one_cikanlar_html(A):
     out = []
     for d in A.get('one_cikanlar') or []:
-        if d.get('goster') is False:
+        if d.get('goster') is False or not sayfa_var(d.get('baglanti')):
             continue
         out.append('<article class="card"><img class="oc-img" src="%s" alt="%s" loading="lazy"><div class="in">%s<h3 style="font-size:19px">%s</h3><p class="muted" style="font-size:15px">%s</p>%s<a href="%s" class="btn sm">%s</a></div></article>' % (
             S.gorsel(d.get('gorsel')), S.attr(d.get('gorsel_aciklama') or d.get('baslik')), ('<span class="tag">%s</span>' % S.m2h(d['ust_yazi'])) if d.get('ust_yazi') else '',
@@ -131,7 +148,7 @@ def one_cikanlar_html(A):
 def ne_yapiyoruz_html(A):
     out = []
     for d in A.get('ne_yapiyoruz') or []:
-        if d.get('goster') is False:
+        if d.get('goster') is False or not sayfa_var(d.get('baglanti')):
             continue
         h = d.get('baglanti') or '#teklif'
         out.append('<a href="%s"%s><div class="clip"><img class="ph" src="%s" alt="%s" loading="lazy"></div><div><span class="tag">%s</span><h3>%s</h3><p>%s</p></div></a>' % (
@@ -765,6 +782,7 @@ def sss_ekle():
 
 
 def main():
+    KAPALI.update(hizmetler.kapali_oku())
     shutil.rmtree(DIST, ignore_errors=True)
     shutil.copytree('site', DIST)
     # web-to-print sipariş sayfaları (siparis/): /siparis/<ürün>/ altına derlenir, ürün sayfalarına çerçeveyle gömülür
@@ -797,6 +815,7 @@ def main():
     hesap_seridi()
     ana_gorsel_oncelik()
     vakalar()
+    print('Yeni hizmet sayfaları:', hizmetler.uret(DIST))
     # ek diller (ar, ru, fr, de, ur): /en/ sayfalarından, fiyatlar işlenmeden önce üretilir
     import diller
     if os.environ.get('DIL_CIKAR'):
@@ -853,7 +872,8 @@ def main():
     print('Google yorumları:', ulke_kargo.yorum_ekle(DIST))
     print('Eski sayfalara yeni panel:', eski_panel.uygula(DIST, ['en'] + list(diller.DILLER)))
     print('RTL sayı aralıkları:', eski_panel.rtl_sayilar(DIST))
-    print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST))
+    print('Kapatılan hizmetler:', hizmetler.kapat(DIST, KAPALI))
+    print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST, kapali=KAPALI))
     print('Teklif bölümü ana sayfayla aynı:', menu.teklif_esitle(DIST))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
@@ -921,6 +941,7 @@ import ulke_kargo  # noqa: E402
 import bilgi_kutusu  # noqa: E402
 import eski_panel  # noqa: E402
 import menu  # noqa: E402
+import hizmetler  # noqa: E402
 CEREZ = dict(
     bant=False,  # True yapılırsa sağ alttaki çerez onay bandı geri gelir
     anahtar='ipl_cerez', posthog='phc_sXf3DbVV3R6LBHcQTHi7T4boryXwiLoVidPvEoB3XPY7',  # herkese açık proje anahtarı

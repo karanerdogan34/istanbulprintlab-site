@@ -200,6 +200,8 @@ def uret(dist, diller, yerel, rtl_css):
                 if not C.get(t):
                     eksik.setdefault(dil, set()).add(t)
             if k == 'index.html':
+                # panelden eklenen, Türkçe hizmet sayfasına giden kartlar yabancı dillerde gösterilmez
+                s = re.sub(r'<a class="ukart"[^>]*\sdata-yalniz-tr[^>]*>.*?</a>\n?', '', s, flags=re.S)
                 s = kart_fiyatlari(s, dil, C)
             s = cevir(s, C)
             yol = '/' + k.replace('index.html', '')
