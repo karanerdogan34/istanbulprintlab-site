@@ -94,6 +94,7 @@ async function icerikOku(sha) {
   if (r.i) dosyalar['content/iletisim.json'] = { text: r.i.text, oid: r.i.oid };
   if (r.y) dosyalar['content/yorumlar.json'] = { text: r.y.text, oid: r.y.oid };
   if (r.m) dosyalar['content/menu.json'] = { text: r.m.text, oid: r.m.oid };
+  if (r.ce) dosyalar['content/ceviri_esleme.json'] = { text: r.ce.text, oid: r.ce.oid };
   dosyalar._htmlListe = { hi: r.hi && r.hi.entries, hr: r.hr && r.hr.entries };
   for (const e of (r.s?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/sayfalar/' + e.name] = e.object;
   for (const e of (r.v?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/vakalar/' + e.name] = e.object;
@@ -312,7 +313,7 @@ function BOLUM(k) {
     cam: { ad: 'Ofis cam filmi bandı', not: 'Bu bant şu an ana sayfada gizli. Yazılarını şimdiden hazırlayabilirsiniz.', alanlar: y(['cam_filmi', 'ust_yazi'], ['cam_filmi', 'baslik'], ['cam_filmi', 'giris']), sayfa: '/' },
     projeler: { ad: 'Projelerimiz ve referanslarımız', html: [H, ['y101', 'y102']], alanlar: y(['ne_yapiyoruz']), html2: [H, ['y103']], alanlar2: y(['referanslar']), sayfa: '/#projeler',
       ekler: [['album', 'projeler', 'Fotoğraf galerisi: proje fotoğrafları'], ...D.albumler.filter((a) => a.tur === 'galeri').map((a) => ['album', a.id, 'Galeri kategorisi: ' + a.ad])] },
-    yorumlar: { ad: 'Google yorumları', not: 'Yalnızca Google Haritalar’daki gerçek yorumları, sahibinin izniyle ekleyin.', alanlar: tumAlanlar('yorumlar').map((d) => ['yorumlar', d.yol]), sayfa: '/#google-yorumlar' },
+    yorumlar: { ad: 'Google yorumları', not: 'Yalnızca Google Haritalar’daki gerçek yorumları, sahibinin izniyle ekleyin. “Toplam yorum sayısı” Google’daki sayıdır; sitede yalnızca eklediğiniz kartlar görünür.', alanlar: tumAlanlar('yorumlar').map((d) => ['yorumlar', d.yol]), sayfa: '/#google-yorumlar' },
     sss: { ad: 'Sık sorulanlar', html: [H, ['y104']], alanlar: y(['sss']), sayfa: '/#sss' },
     hakkimizda: { ad: 'Hakkımızda (kısa)', html: [H, ['y105']], alanlar: y(['hakkimizda_kisa']), sayfa: '/#hakkimizda-kisa', ekler: [['album', 'html:site/hakkimizda/index.html', 'Hakkımızda sayfasının tamamı']] },
     teklif: { ad: '“Projenizi birlikte üretelim” bölümü', not: 'Telefon ve e-posta “Alt kısım › İletişim bilgileri”nden değişir; form alanları sabittir.', html: [H, ['y106', 'y107']], sayfa: '/#teklif', ekler: [['album', 'iletisim', 'İletişim bilgileri (telefon, e-posta, adres)']] },
@@ -450,7 +451,7 @@ function urunEkrani(kod) {
   if (!an || n < 0 || !sf) return git({ ad: 'urunler' }, true);
   const d = L[n]; const sekme = D.ekran.sekme || 'kart';
   const sayfaId = 'content/sayfalar/' + (URUN_SAYFASI[kod] || kod) + '.json';
-  const sekmeler = [['kart', 'Kart'], ['fiyat', 'Fiyatlar'], ['yazi', 'Sipariş sayfası yazıları'], ...(alBul(sayfaId) ? [['sayfa', 'Ürün sayfası']] : [])];
+  const sekmeler = [['kart', 'Kart'], ['fiyat', 'Fiyatlar'], ['yazi', 'Sipariş paneli yazıları'], ...(alBul(sayfaId) ? [['sayfa', 'Tanıtım sayfası']] : [])];
   let govde = '';
   if (sekme === 'kart') {
     const bek = D.islemler.some((i) => i.album === 'anasayfa' && esit(i.yol, UD_YOL));
@@ -467,13 +468,13 @@ function urunEkrani(kod) {
       <ul class="liste">${K.map((k) => fiyatSatiri(sf, g, k)).join('')}</ul>${K.length ? '' : '<div class="aciklama-not">Bu ürünün fiyatları paket ya da özel kurallarla hesaplanıyor.</div>'}`;
   } else if (sekme === 'yazi') {
     const g = gorunenAlbum(sf);
-    govde = `<div class="aciklama-not">Ürüne dokununca açılan sipariş panelindeki yazılar.</div><ul class="liste kartlar">${urunMetinAlanlari(kod).filter((x) => yolAl(sf.veri, x.yol) !== undefined).map((x) => alanKarti(sf, g, x)).join('')}</ul>`;
+    govde = `<div class="aciklama-not">Müşteri ana sayfada bu ürüne dokununca açılan, ölçü girip fiyat gördüğü paneldeki yazılar.</div><ul class="liste kartlar">${urunMetinAlanlari(kod).filter((x) => yolAl(sf.veri, x.yol) !== undefined).map((x) => alanKarti(sf, g, x)).join('')}</ul>`;
   } else {
     const al = alBul(sayfaId);
-    govde = `<div class="aciklama-not">Bu ürünün ayrıca bir tanıtım sayfası var: ${kacir(al.sayfa)}</div><ul class="liste">${anaSatir(al.ad, 'Fotoğraflar, yazılar, sık sorulan sorular, Google görünümü', `data-album="${kacir(al.id)}"`, albumSay(al.id))}</ul>`;
+    govde = `<div class="aciklama-not">Bu ürünün Google’dan gelen ziyaretçiler için ayrıca uzun bir tanıtım sayfası var: ${kacir(al.sayfa)}</div><ul class="liste">${anaSatir(al.ad, 'Fotoğraflar, yazılar, sık sorulan sorular, Google görünümü', `data-album="${kacir(al.id)}"`, albumSay(al.id))}</ul>`;
   }
   kok.innerHTML = `${ustCubuk(d.ad, '/#hizli-siparis')}
-    <div class="sekmeler sar" role="tablist">${sekmeler.map(([k2, ad]) => `<button role="tab" data-sekme="${k2}" class="${k2 === sekme ? 'secili' : ''}">${ad}</button>`).join('')}</div>${govde}`;
+    <div class="sekmeler izgara2" role="tablist">${sekmeler.map(([k2, ad]) => `<button role="tab" data-sekme="${k2}" class="${k2 === sekme ? 'secili' : ''}">${ad}</button>`).join('')}</div>${govde}`;
   $('#geri').onclick = () => history.back();
   kok.querySelectorAll('[data-sekme]').forEach((x) => x.onclick = () => { D.ekran = { ...D.ekran, sekme: x.dataset.sekme }; history.replaceState(D.ekran, ''); ciz(); });
   kok.querySelectorAll('[data-sf]').forEach((x) => x.onclick = () => siparisFiyatDuzenle(JSON.parse(x.dataset.sf)));
@@ -998,7 +999,7 @@ const sade = (s) => String(s || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(
 const CEVRILEN_ALBUM = (id) => id === 'anasayfa' || id === 'siparisFiyat' || id === 'html:site/index.html';
 function CEVIRI_UYARI(al, def) {
   if (!al || !CEVRILEN_ALBUM(al.id) || (def && (def.tip === 'anahtar' || def.tip === 'gorsel' || def.tip === 'sayi'))) return '';
-  return '<div class="uyari kucuk-uyari">Bu yazı 9 yabancı dilde de görünür. Otomatik çeviri henüz bağlı değil: değiştirirseniz yabancı dil sayfalarında bu yazı çevrilene kadar Türkçe görünür.</div>';
+  return '<div class="uyari kucuk-uyari">Bu yazı 9 yabancı dilde de görünür. Otomatik çeviri henüz bağlı değil: yazıyı değiştirirseniz yabancı dil sayfalarında çoğunlukla eski çevirisi görünmeye devam eder. Tamamen yeni eklenen yazılar çevrilene kadar Türkçe görünür.</div>';
 }
 function alanKarti(al, g, def) {
   const v = yolAl(g.veri, def.yol);
@@ -1877,6 +1878,19 @@ function fiyatKutusu(F) {
   return `<div class="fiyat-kutu"><b>Fiyat değişiklikleri (${F.length})</b><ul>${F.map((i) => { const sk = i.album === 'siparisFiyat' && sfAlbum() ? siparisKalemleri(sfAlbum().veri).find((x) => esit(x.yol, i.yol)) : null; const f = sk ? { ad: sk.urun + ' — ' + sk.ad } : fiyatKalemi(i.yol[0]); const yz = (v) => sk ? sfYaz(sk, v) : tl(v); return `<li>${kacir(f ? f.ad : i.yol.join(' › '))}: ${yz(i.eski)} → <b>${yz(i.yeni)}</b> <span class="${i.yeni < i.eski ? 'eksi' : 'arti'}">${yuzdeYaz(yuzde(i.eski, i.yeni))}</span></li>`; }).join('')}</ul>
     <label class="anahtar"><input type="checkbox" id="fkontrol"><span>Fiyat değişikliklerini kontrol ettim</span></label></div>`;
 }
+// Çevrilen yerlerdeki yazı değişiklikleri: eski metin -> yeni metin çiftleri (liste ise aynı uzunluktaysa sırayla).
+function ceviriCiftleri() {
+  const C = [];
+  const ekle = (e, y) => { if (typeof e === 'string' && typeof y === 'string' && e.trim() && y.trim() && e !== y) C.push({ eski: e, yeni: y }); };
+  for (const i of D.islemler) {
+    if (!CEVRILEN_ALBUM(i.album)) continue;
+    if (i.tur === 'html') { if (!/^g\d+$/.test(i.anahtar)) ekle(i.eski, i.yeni); else if (i.eski && i.yeni) ekle(i.eski.alt, i.yeni.alt); continue; }
+    if (i.tur !== 'alan' && i.tur !== 'liste') continue;
+    const E = metinleri(i.eski), Y = metinleri(i.yeni);
+    if (E.length === Y.length) E.forEach((e, n) => ekle(e, Y[n]));
+  }
+  return C;
+}
 // ---------- yayınlamadan önce: değişiklik listesi, tek tek geri alma, son yayını geri alma ----------
 function islemOzeti(i) {
   const al = alBul(i.album);
@@ -1921,7 +1935,7 @@ function yayinOnay() {
       ${I.length ? `<div class="aciklama-not perde-not">Bu ${I.length} değişiklik birlikte yayına çıkacak. İstemediğinizi geri alın; sitede hiçbir şey değişmez.</div>
       <div>${gruplar.map((i, n) => `<div class="degisiklik-satir"><div><b>${kacir(alBul(i.album)?.ad || i.album)}</b>${islemOzeti(i)}</div><button data-geri="${n}">Geri al</button></div>`).join('')}</div>
       ${iletisimVar ? '<div class="uyari">İletişim bilgisi değişiyor: bütün sayfalarda birlikte değişir.</div>' : ''}
-      ${ceviri ? `<div class="uyari">${ceviri} yazı değişikliği yabancı dil sayfalarında da görünen bir yerde. Otomatik çeviri henüz bağlı olmadığı için bu yazılar yabancı dil sayfalarında çevrilene kadar Türkçe görünür.</div>` : ''}
+      ${ceviri ? `<div class="uyari">${ceviri} yazı değişikliği yabancı dil sayfalarında da görünen bir yerde. Otomatik çeviri henüz bağlı değil: değişen yazıların yabancı dillerde çoğunlukla eski çevirisi kalır; tamamen yeni eklenen yazılar çevrilene kadar Türkçe görünür.</div>` : ''}
       ${fiyatVar || iletisimVar ? `<label class="anahtar"><input type="checkbox" id="fkontrol"><span>${fiyatVar ? 'Fiyat değişikliklerini' : 'Değişiklikleri'} kontrol ettim</span></label>` : ''}
       <div id="kontrol">${!kontrolBitti ? '<div class="aciklama-not perde-not2">Kontrol ediliyor: boş yazı, eksik fotoğraf, açılmayan bağlantı…</div>'
         : !U.length ? '<div class="durum iyi">✓ Kontrol tamam: boş zorunlu yazı yok; fotoğraflar ve bağlantılar yerinde.</div>'
@@ -1929,7 +1943,7 @@ function yayinOnay() {
       <div class="aciklama-not perde-not2">Hepsi tek seferde gönderilir; site yaklaşık 2 dakikada güncellenir. Yayın başarısız olursa değişiklikleriniz telefonda kalır, site eski haliyle çalışmaya devam eder.</div>
       <button class="dugme yesil tam" id="evet" ${!kontrolBitti || agir ? 'disabled' : ''}>Şimdi yayınla</button>
       <button class="dugme tam ara-bosluk" id="hayir">Henüz değil</button>
-      <button class="dugme tehlike tam ara-bosluk" id="hepsi">Bekleyenlerin hepsini sil</button>`
+      <button class="dugme tehlike tam ara-bosluk" id="hepsi">Yayınlanmamış değişiklikleri sil</button>`
       : '<div class="durum iyi">✓ Yayın bekleyen değişiklik yok.</div><button class="dugme tam ara-bosluk" id="hayir">Kapat</button>'}
       <div class="bolum perde-bolum">Önceki yayınlar (bu telefondan)</div>
       ${G.length ? G.slice(-5).reverse().map((g) => `<div class="gecmis-satir"><span>${kacir(tarihYaz(g.zaman))} · ${g.n} değişiklik${g.geriAlindi ? ' · geri alındı' : ''}</span>${g === son && !g.geriAlindi && !g.geriAlma ? '<button id="sonGeri">Bu yayını geri al</button>' : ''}</div>`).join('') : '<div class="aciklama-not perde-not">Bu telefondan henüz yayın yapılmadı.</div>'}`;
@@ -1938,6 +1952,8 @@ function yayinOnay() {
     p.querySelectorAll('[data-git]').forEach((b) => b.onclick = () => { p.remove(); git({ ad: 'album', id: b.dataset.git }); });
     if ($('#hepsi', p)) $('#hepsi', p).onclick = async () => { if (!confirm('Henüz yayınlanmamış ' + D.islemler.length + ' değişikliğin HEPSİ silinsin mi? Sitedeki hiçbir şey değişmez.')) return; try { await taslakYaz([], { dosyaTemizle: true }); } catch (e) { return bildir(e.message, 5000); } p.remove(); ciz(); };
     if ($('#sonGeri', p)) $('#sonGeri', p).onclick = () => { p.remove(); sonYayiniGeriAl(); };
+    const kilit = () => { const e = $('#evet', p); if (!e) return; e.disabled = !kontrolBitti || agir || ($('#fkontrol', p) && !$('#fkontrol', p).checked) || (uyari && $('#ukontrol', p) && !$('#ukontrol', p).checked); };
+    p.querySelectorAll('#fkontrol,#ukontrol').forEach((x) => x.onchange = kilit); kilit();
     if ($('#evet', p)) $('#evet', p).onclick = () => {
       if (agir) return;
       if ($('#fkontrol', p) && !$('#fkontrol', p).checked) { bildir('Önce değişiklikleri kontrol edip kutuyu işaretleyin.'); return; }
@@ -2067,6 +2083,13 @@ async function yayinla(onaylananlar = []) {
         if (yeni.trim() !== (dosyalar[al.yol]?.text || '').trim()) agac.push({ path: al.yol, mode: '100644', type: 'blob', content: yeni });
       }
       if (!agac.length) { await taslakYaz([], { dosyaTemizle: true }).catch(() => {}); p.remove(); bildir('Yayınlanacak değişiklik kalmadı.'); return ciz(); }
+      // Otomatik çeviri bağlanana kadar: değişen yazıların eski çevirisi yabancı sayfalarda korunur (src/ceviri_esleme.py).
+      const ciftler = ceviriCiftleri();
+      if (ciftler.length) {
+        let E = []; try { E = JSON.parse(dosyalar['content/ceviri_esleme.json']?.text || '[]'); } catch (_) { E = []; }
+        if (!Array.isArray(E)) E = [];
+        agac.push({ path: 'content/ceviri_esleme.json', mode: '100644', type: 'blob', content: JSON.stringify([...E, ...ciftler].slice(-3000), null, 1) + '\n' });
+      }
       const temel = await gh(`/repos/${REPO}/git/commits/${sha}`);
       const tree = await gh(`/repos/${REPO}/git/trees`, 'POST', { base_tree: temel.tree.sha, tree: agac });
       const c = await gh(`/repos/${REPO}/git/commits`, 'POST', { message: `Yönetim uygulaması: ${D.islemler.length} değişiklik`, tree: tree.sha, parents: [sha] });

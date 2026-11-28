@@ -122,9 +122,19 @@ def cevir(s, C):
     return ''.join(p)
 
 
+ESLEME = None  # panelde değişen yazılar: eski Türkçe -> yeni Türkçe (ceviri_esleme.py)
+
+
 def sozluk(dil, kok='ceviri_tr'):
+    global ESLEME
     yol = os.path.join(kok, '%s.json' % dil)
-    return json.load(open(yol, encoding='utf-8')) if os.path.exists(yol) else {}
+    C = json.load(open(yol, encoding='utf-8')) if os.path.exists(yol) else {}
+    if kok == 'ceviri_tr':
+        import ceviri_esleme
+        if ESLEME is None:
+            ESLEME = ceviri_esleme.ciftler(metinler)
+        ceviri_esleme.uygula(C, ESLEME)
+    return C
 
 
 # ---------- sayfa üretimi ----------

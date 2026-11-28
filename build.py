@@ -232,6 +232,43 @@ def fiyatlari_dogrula(P):
             raise FiyatHatasi('"%s" fiyatı %s olamaz; %s ile %s arasında olmalı.' % (k, v, lo, hi))
 
 
+def siparis_dogrula():
+    """Panelden gelen hesaplayıcı fiyatları sunucu tarafında da denetlenir: sıfır, eksi ya da uçuk değer derlemeyi durdurur
+    (site önceki haliyle yayında kalır)."""
+    F = js('siparis/src/fiyatlar.json')
+    G = F['genel']
+    kural = {'asgari_baski': (0, 20000), 'kargo_ucretsiz_esik': (0, 200000), 'kargo_ucreti': (0, 5000), 'yurtdisi_carpan': (1, 3), 'kdv_orani': (0.2, 0.2)}
+    for k, (lo, hi) in kural.items():
+        v = G.get(k)
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not lo <= v <= hi:
+            raise FiyatHatasi('Genel kural "%s" = %r geçersiz (%s–%s olmalı).' % (k, v, lo, hi))
+
+    def bak(v, yer, lo=50, hi=60000):
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not lo <= v <= hi:
+            raise FiyatHatasi('%s fiyatı %r geçersiz (%s–%s olmalı).' % (yer, v, lo, hi))
+    for kod, u in F['urunler'].items():
+        for m in u.get('malzemeler', []):
+            if m.get('m2') not in (None, 0):
+                bak(m['m2'], '%s / %s' % (kod, m.get('ad')))
+        for m in u.get('kademeler', []):
+            bak(m.get('m2'), '%s / %s' % (kod, m.get('ad')))
+        for m in u.get('paketler', []):
+            for t in ('tek', 'cift'):
+                if t in m:
+                    bak(m[t], '%s / %s adet %s' % (kod, m.get('adet'), t))
+        if 'metre_fiyat' in u:
+            bak(u['metre_fiyat'], kod + ' metre')
+        if isinstance(u.get('tabaka'), dict) and 'fiyat' in u['tabaka']:
+            bak(u['tabaka']['fiyat'], kod + ' tabaka')
+        if isinstance(u.get('kusgozu'), dict) and 'fiyat' in u['kusgozu']:
+            bak(u['kusgozu']['fiyat'], kod + ' kuşgözü', 1, 1000)
+        if isinstance(u.get('laminasyon'), dict) and 'carpan' in u['laminasyon']:
+            bak(u['laminasyon']['carpan'], kod + ' laminasyon çarpanı', 1, 4)
+        for o in (u.get('cerceve') or {}).get('olculer', []):
+            for r, v in (o.get('fiyat') or {}).items():
+                bak(v, '%s / çerçeve %s %s' % (kod, o.get('ad'), r))
+
+
 def siparis_fiyatlari():
     """Sitedeki eski fiyat kısaltmalarını ({{folyo}} vb.) sipariş hesaplayıcılarının fiyat dosyasından türetir.
     Telefondan "Sipariş fiyatları"nda bir fiyat değişince hesaplayıcı, anasayfa düğmesi ve sayfa metinleri birlikte değişir."""
@@ -768,6 +805,7 @@ def main():
     print('Ek diller, çevirisi eksik metin sayısı:', EKSIK_ESKI)
     # fiyat ve iletişim — bütün sayfalara
     P = js('content/fiyatlar.json')
+    siparis_dogrula()
     P.update(siparis_fiyatlari())  # hesaplayıcılardaki fiyatlar tek kaynak: siparis/src/fiyatlar.json
     fiyatlari_dogrula(P)
     fiyat_raporu(P, onceki_fiyatlar())
