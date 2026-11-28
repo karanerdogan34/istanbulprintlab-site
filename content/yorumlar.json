@@ -1,0 +1,39 @@
+{
+  "_aciklama": "Ana sayfadaki Google yorumları (TR ve 9 dil). Yönetim panelinden düzenlenir. Bir yorum yabancı dil sayfasında yalnızca o dilde çevirisi varsa görünür.",
+  "goster": true,
+  "puan": 5.0,
+  "toplam": 2,
+  "harita": "https://maps.google.com/?cid=11540116692720624947",
+  "yorumlar": [
+    {
+      "isim": "Sıla Ç.",
+      "metin": "Hızlı ve güzel işçilik. Her konuda yardımcı olmaya çalışıyorlar, iletişim kurmak çok kolay. Ürünler büyük bir emekle paketlenip teslim ediliyor. Teşekkür ederim :)",
+      "ceviri": {
+        "en": "Fast and lovely workmanship. They try to help with everything and they are very easy to talk to. Products are packed with great care. Thank you :)",
+        "ru": "Быстрая и красивая работа. Стараются помочь во всём, с ними очень легко общаться. Заказ упаковывают с большой заботой. Спасибо :)",
+        "de": "Schnelle und schöne Arbeit. Sie helfen bei allem und sind sehr gut erreichbar. Die Produkte werden mit viel Sorgfalt verpackt. Danke :)",
+        "fr": "Travail rapide et soigné. Ils essaient d’aider en tout et sont très faciles à joindre. Les produits sont emballés avec beaucoup de soin. Merci :)",
+        "es": "Trabajo rápido y bonito. Intentan ayudar en todo y es muy fácil comunicarse con ellos. Los productos se embalan con mucho cuidado. Gracias :)",
+        "it": "Lavoro veloce e curato. Cercano di aiutare in tutto ed è facilissimo comunicare con loro. I prodotti sono imballati con grande cura. Grazie :)",
+        "ar": "عمل سريع وجميل. يحاولون المساعدة في كل شيء والتواصل معهم سهل جدًا. تُغلَّف المنتجات بعناية كبيرة. شكرًا :)",
+        "fa": "کار سریع و زیبا. در همه چیز کمک می‌کنند و ارتباط با آن‌ها بسیار آسان است. محصولات با دقت زیاد بسته‌بندی می‌شوند. ممنون :)",
+        "ur": "تیز اور خوبصورت کام۔ ہر معاملے میں مدد کی کوشش کرتے ہیں، ان سے بات کرنا بہت آسان ہے۔ مصنوعات بڑی محنت سے پیک کی جاتی ہیں۔ شکریہ :)"
+      }
+    },
+    {
+      "isim": "Abdullah A.",
+      "metin": "Çok güzel baskılar ve zamanında teslim ediyorlar çok beğendim tavsiye ederim",
+      "ceviri": {
+        "en": "Very nice prints and they deliver on time. I liked it a lot, I recommend them.",
+        "ru": "Очень хорошая печать и сдают вовремя. Мне очень понравилось, рекомендую.",
+        "de": "Sehr schöne Drucke und pünktliche Lieferung. Hat mir sehr gefallen, ich empfehle sie.",
+        "fr": "Très belles impressions et livraison à temps. J’ai beaucoup aimé, je recommande.",
+        "es": "Impresiones muy bonitas y entregan a tiempo. Me gustó mucho, los recomiendo.",
+        "it": "Stampe molto belle e consegna puntuale. Mi è piaciuto molto, li consiglio.",
+        "ar": "طباعة جميلة جدًا ويسلّمون في الموعد. أعجبني كثيرًا وأنصح بهم.",
+        "fa": "چاپ‌های بسیار خوب و تحویل به‌موقع. خیلی پسندیدم، توصیه می‌کنم.",
+        "ur": "بہت اچھے پرنٹ اور وقت پر ترسیل۔ بہت پسند آیا، میں سفارش کرتا ہوں۔"
+      }
+    }
+  ]
+}

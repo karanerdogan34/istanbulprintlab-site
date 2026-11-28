@@ -764,7 +764,8 @@ def main():
     import diller
     if os.environ.get('DIL_CIKAR'):
         diller.cikar(DIST, os.environ['DIL_CIKAR'])
-    print('Ek diller, çevirisi eksik metin sayısı:', diller.uret(DIST))
+    EKSIK_ESKI = diller.uret(DIST)
+    print('Ek diller, çevirisi eksik metin sayısı:', EKSIK_ESKI)
     # fiyat ve iletişim — bütün sayfalara
     P = js('content/fiyatlar.json')
     P.update(siparis_fiyatlari())  # hesaplayıcılardaki fiyatlar tek kaynak: siparis/src/fiyatlar.json
@@ -806,13 +807,17 @@ def main():
     sss_ekle()
     llms_txt()
     print('Bilgi kutusu:', bilgi_kutusu.ekle(DIST))
-    print('Yeni tasarım sayfaları, çevirisi eksik metin:', cok_dil.uret(DIST, dict({'en': ('English', 'ltr')}, **diller.DILLER), dict(diller.YEREL, en='en-GB'), diller.RTL_CSS))
+    EKSIK_YENI = cok_dil.uret(DIST, dict({'en': ('English', 'ltr')}, **diller.DILLER), dict(diller.YEREL, en='en-GB'), diller.RTL_CSS)
+    print('Yeni tasarım sayfaları, çevirisi eksik metin:', EKSIK_YENI)
     diller.site_haritasi(DIST, diller.baglantilar(DIST))
     diller.guven_ekle(DIST)
     print('Ülke kargo bölümü:', ulke_kargo.ekle(DIST))
     print('Google yorumları:', ulke_kargo.yorum_ekle(DIST))
     print('Eski sayfalara yeni panel:', eski_panel.uygula(DIST, ['en'] + list(diller.DILLER)))
     print('RTL sayı aralıkları:', eski_panel.rtl_sayilar(DIST))
+    print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST))
+    # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
+    yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)
     eksik = ic_baglanti_kontrol()
     if eksik:
@@ -876,6 +881,7 @@ import cok_dil
 import ulke_kargo  # noqa: E402
 import bilgi_kutusu  # noqa: E402
 import eski_panel  # noqa: E402
+import menu  # noqa: E402
 CEREZ = dict(
     bant=False,  # True yapılırsa sağ alttaki çerez onay bandı geri gelir
     anahtar='ipl_cerez', posthog='phc_sXf3DbVV3R6LBHcQTHi7T4boryXwiLoVidPvEoB3XPY7',  # herkese açık proje anahtarı

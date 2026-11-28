@@ -1,7 +1,9 @@
 """Yabancı dil ana sayfalarına: ülkelere göre kargo bölümü (tüm diller) ve
 İstanbul'u ziyaret edenler için ürün bölümü (EN, RU).
 Fiyat veya süre sözü verilmez; kargo ücreti siparişe göre en uygun firmadan sorulup bildirilir."""
+import json
 import os
+import re
 
 # Her dil: (başlık, giriş, [(ülke, metin)...], alt not)
 KARGO = {
@@ -168,21 +170,67 @@ YORUM = {
 }
 
 
-def yorum_bolum(dil):
+def _yorum_satiri(dil, p, n):
+    """"Google Haritalar'da 5,0 puan (2 yorum)" satırı; puan ve yorum sayısı panelden gelir."""
+    pv = ('%.1f' % p).replace('.', ',') if dil in ('tr', 'ru', 'de', 'fr', 'es', 'it') else '%.1f' % p
+    if dil == 'tr':
+        return 'Google Haritalar’da %s puan (%d yorum)' % (pv, n)
+    if dil == 'en':
+        return 'Rated %s on Google Maps (%d %s)' % (pv, n, 'review' if n == 1 else 'reviews')
+    if dil == 'ru':
+        k = 'отзыв' if n % 10 == 1 and n % 100 != 11 else 'отзыва' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else 'отзывов'
+        return 'Оценка %s на Google Картах (%d %s)' % (pv, n, k)
+    if dil == 'de':
+        return '%s Sterne auf Google Maps (%d %s)' % (pv, n, 'Bewertung' if n == 1 else 'Bewertungen')
+    if dil == 'fr':
+        return 'Note de %s sur Google Maps (%d avis)' % (pv, n)
+    if dil == 'es':
+        return 'Valoración %s en Google Maps (%d %s)' % (pv, n, 'reseña' if n == 1 else 'reseñas')
+    if dil == 'it':
+        return 'Valutazione %s su Google Maps (%d %s)' % (pv, n, 'recensione' if n == 1 else 'recensioni')
+    if dil == 'ar':
+        k = 'تقييم واحد' if n == 1 else 'تقييمان' if n == 2 else '%d تقييمات' % n if n <= 10 else '%d تقييمًا' % n
+        return 'تقييم %s على خرائط Google (%s)' % (pv, k)
+    if dil == 'fa':
+        return 'امتیاز %s در نقشه Google (%d نظر)' % (pv, n)
+    if dil == 'ur':
+        return 'Google Maps پر %s ریٹنگ (%d %s)' % (pv, n, 'ریویو' if n == 1 else 'ریویوز')
+    raise ValueError(dil)
+
+
+def yorumlar_oku(kaynak='content/yorumlar.json'):
+    if os.path.exists(kaynak):
+        return json.load(open(kaynak, encoding='utf-8'))
+    return {'goster': True, 'puan': 5.0, 'toplam': len(YORUM_TR), 'harita': HARITA,
+            'yorumlar': [{'isim': a, 'metin': t, 'ceviri': {d: v[2][i] for d, v in YORUM.items() if v[2]}} for i, (a, t) in enumerate(YORUM_TR)]}
+
+
+def yorum_bolum(dil, Y=None):
+    Y = Y or yorumlar_oku()
     v = YORUM[dil]
-    h, alt, metin, link = v[0], v[1], v[2], v[3]
-    kart = ''
-    for i, (ad, tr) in enumerate(YORUM_TR):
-        t = tr if metin is None else metin[i]
-        kart += '<div class="uk-k"><p style="font-size:15px">★★★★★</p><p style="margin-top:6px">“%s”</p><p class="muted" style="margin-top:8px;font-size:14px">— <bdi>%s</bdi> · Google</p></div>' % (_esc(t), _esc(ad))
-    not_ = '' if metin is None else ' · ' + _esc(v[4])
+    h, link = v[0], v[3]
+    harita = Y.get('harita') or HARITA
+    if not re.match(r'^https://(maps\.google\.com|www\.google\.com|g\.page|maps\.app\.goo\.gl)/', harita):
+        harita = HARITA
+    kart, cevrilmis = '', False
+    for y in Y.get('yorumlar') or []:
+        t = y.get('metin') if dil == 'tr' else (y.get('ceviri') or {}).get(dil)
+        if not t or not str(y.get('isim') or '').strip():
+            continue
+        cevrilmis = cevrilmis or dil != 'tr'
+        kart += '<div class="uk-k"><p style="font-size:15px">★★★★★</p><p style="margin-top:6px">“%s”</p><p class="muted" style="margin-top:8px;font-size:14px">— <bdi>%s</bdi> · Google</p></div>' % (_esc(t), _esc(y['isim']))
+    not_ = ' · ' + _esc(v[4]) if cevrilmis else ''
+    alt = _yorum_satiri(dil, float(Y.get('puan') or 5), int(Y.get('toplam') or 0))
     return ('<section id="google-yorumlar" class="wrap sec" style="padding-bottom:64px"><h2 class="h2">%s</h2>'
             '<p class="muted" style="margin-top:12px">%s%s</p><div class="uk-grid">%s</div>'
-            '<p style="margin-top:16px"><a href="%s" target="_blank" rel="noopener">%s</a></p></section>') % (_esc(h), _esc(alt), not_, kart, HARITA, _esc(link))
+            '<p style="margin-top:16px"><a href="%s" target="_blank" rel="noopener">%s</a></p></section>') % (_esc(h), _esc(alt), not_, kart, _esc(harita), _esc(link))
 
 
 def yorum_ekle(dist):
     n = 0
+    Y = yorumlar_oku()
+    if Y.get('goster') is False:
+        return 0
     for dil in YORUM:
         p = os.path.join(dist, 'index.html') if dil == 'tr' else os.path.join(dist, dil, 'index.html')
         if not os.path.exists(p):
@@ -193,7 +241,7 @@ def yorum_ekle(dist):
         hedef = '<section class="wrap" id="sss"'
         if hedef not in s:
             continue
-        s = s.replace(hedef, yorum_bolum(dil) + hedef, 1)
+        s = s.replace(hedef, yorum_bolum(dil, Y) + hedef, 1)
         if '.uk-grid{' not in s:
             s = s.replace('</head>', CSS + '</head>', 1)
         open(p, 'w', encoding='utf-8').write(s)

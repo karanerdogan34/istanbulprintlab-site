@@ -1,0 +1,215 @@
+{
+  "_aciklama": "Türkçe sayfaların üst menüsü ve alt kısımdaki bağlantı listeleri. Yönetim panelinden düzenlenir. Yabancı dil sayfaları kendi çevrilmiş menülerini kullanır.",
+  "ust_menu": [
+    {
+      "ad": "Baskı Hizmetleri",
+      "adres": "/#hizmetler"
+    },
+    {
+      "ad": "Fiyat Hesapla",
+      "adres": "/#hizli-siparis"
+    },
+    {
+      "ad": "Yılbaşı Fotoblok",
+      "adres": "/yilbasi-ayakli-fotoblok/"
+    },
+    {
+      "ad": "Ofis Cam Filmi",
+      "adres": "/ofis-cam-filmi/"
+    },
+    {
+      "ad": "Projeler",
+      "adres": "/#projeler"
+    },
+    {
+      "ad": "Hakkımızda",
+      "adres": "/hakkimizda/"
+    }
+  ],
+  "mobil_ek": [
+    {
+      "ad": "Dosya Rehberi",
+      "adres": "/rehber/baski-dosyasi-hazirlama/"
+    },
+    {
+      "ad": "Sipariş Durumu",
+      "adres": "/siparis-durumu/"
+    },
+    {
+      "ad": "İletişim ve Teklif",
+      "adres": "#teklif"
+    },
+    {
+      "ad": "English",
+      "adres": "/en/"
+    }
+  ],
+  "alt_menu": [
+    {
+      "etiket": "Hizmetler",
+      "baslik": "Hizmetler",
+      "baglantilar": [
+        {
+          "ad": "Sticker ve etiket",
+          "adres": "/sticker-baski/"
+        },
+        {
+          "ad": "Logo sticker",
+          "adres": "/logo-sticker-baski/"
+        },
+        {
+          "ad": "Şeffaf sticker",
+          "adres": "/seffaf-sticker-baski/"
+        },
+        {
+          "ad": "Rulo etiket",
+          "adres": "/rulo-etiket-baski/"
+        },
+        {
+          "ad": "Fotoblok baskı",
+          "adres": "/fotoblok-baski/"
+        },
+        {
+          "ad": "Yılbaşı ayaklı fotoblok",
+          "adres": "/yilbasi-ayakli-fotoblok/"
+        },
+        {
+          "ad": "Dekupe figür",
+          "adres": "/dekupe-figur/"
+        },
+        {
+          "ad": "Duvar kağıdı",
+          "adres": "/duvar-kagidi-baski/"
+        },
+        {
+          "ad": "Çocuk odası duvar kağıdı",
+          "adres": "/cocuk-odasi-duvar-kagidi/"
+        },
+        {
+          "ad": "Okullar için baskı",
+          "adres": "/okullar-icin-baski/"
+        },
+        {
+          "ad": "Ofis cam filmi ve kumlama",
+          "adres": "/ofis-cam-filmi/"
+        },
+        {
+          "ad": "Folyo kesim ve cam yazısı",
+          "adres": "/folyo-baski/"
+        },
+        {
+          "ad": "Afiş baskı",
+          "adres": "/afis-baski/"
+        },
+        {
+          "ad": "Branda ve mesh",
+          "adres": "/branda-baski/"
+        },
+        {
+          "ad": "Poster ve çerçeve",
+          "adres": "/poster-baski/"
+        },
+        {
+          "ad": "Roll-up baskı",
+          "adres": "/roll-up-baski/"
+        },
+        {
+          "ad": "Foreks baskı",
+          "adres": "/foreks-baski/"
+        }
+      ]
+    },
+    {
+      "etiket": "Araçlar",
+      "baslik": "Araçlar",
+      "baglantilar": [
+        {
+          "ad": "Fiyat hesaplayıcı",
+          "adres": "/sticker-baski/"
+        },
+        {
+          "ad": "Malzeme seçici",
+          "adres": "/hakkimizda/#malzeme-secici"
+        },
+        {
+          "ad": "Kesim şablonu",
+          "adres": "/hakkimizda/#rehber"
+        },
+        {
+          "ad": "Baskı dosyası rehberi",
+          "adres": "/rehber/baski-dosyasi-hazirlama/"
+        },
+        {
+          "ad": "Cam filmi seçim rehberi",
+          "adres": "/rehber/cam-filmi-secimi/"
+        },
+        {
+          "ad": "Sipariş durumu",
+          "adres": "/siparis-durumu/"
+        },
+        {
+          "ad": "Kurumsal müşteriler",
+          "adres": "/kurumsal/"
+        },
+        {
+          "ad": "Tüm rehberler",
+          "adres": "/rehber/"
+        },
+        {
+          "ad": "İstanbul hizmet bölgeleri",
+          "adres": "/istanbul/"
+        }
+      ]
+    },
+    {
+      "etiket": "Kurumsal",
+      "baslik": "Kurumsal",
+      "baglantilar": [
+        {
+          "ad": "Projeler",
+          "adres": "/#projeler"
+        },
+        {
+          "ad": "Sektörler",
+          "adres": "/hakkimizda/#sektorler"
+        },
+        {
+          "ad": "Hakkımızda",
+          "adres": "/hakkimizda/"
+        },
+        {
+          "ad": "2027 ajanda takvim",
+          "adres": "/2027-ajanda-takvim/"
+        },
+        {
+          "ad": "English",
+          "adres": "/en/"
+        },
+        {
+          "ad": "KVKK ve gizlilik",
+          "adres": "/kvkk/"
+        },
+        {
+          "ad": "Çerez politikası",
+          "adres": "/cerez-politikasi/"
+        },
+        {
+          "ad": "Ön bilgilendirme formu",
+          "adres": "/on-bilgilendirme-formu/"
+        },
+        {
+          "ad": "Mesafeli satış sözleşmesi",
+          "adres": "/mesafeli-satis-sozlesmesi/"
+        },
+        {
+          "ad": "İade ve değişim",
+          "adres": "/iade-ve-degisim/"
+        },
+        {
+          "ad": "Teslimat ve kargo",
+          "adres": "/teslimat-ve-kargo/"
+        }
+      ]
+    }
+  ]
+}
