@@ -25,12 +25,11 @@ def _dogrula(M):
             raise MenuHatasi('%s bir liste olmalı' % yer)
         for x in L:
             ad, adres = str(x.get('ad') or '').strip(), str(x.get('adres') or '').strip()
-            if not ad or not adres:
-                raise MenuHatasi('%s: boş bağlantı adı ya da adresi' % yer)
-            if not ADRES.match(adres):
-                raise MenuHatasi('%s: geçersiz adres %r' % (yer, adres))
+            if not ad or not adres or not ADRES.match(adres):
+                print('  menü: geçersiz bağlantı atlandı (%s): %r -> %r' % (yer, ad, adres))
+                x['_atla'] = True
     b(M.get('ust_menu'), 'Üst menü')
-    if not M['ust_menu']:
+    if not [x for x in M['ust_menu'] if not x.get('_atla')]:
         raise MenuHatasi('Üst menü boş olamaz')
     b(M.get('mobil_ek', []), 'Telefon menüsü ekleri')
     for g in M.get('alt_menu', []):
@@ -58,6 +57,10 @@ def uygula(dist, kaynak='content/menu.json'):
         return 0
     M = json.load(open(kaynak, encoding='utf-8'))
     _dogrula(M)
+    tem = lambda L: [x for x in (L or []) if not x.get('_atla')]
+    M['ust_menu'], M['mobil_ek'] = tem(M['ust_menu']), tem(M.get('mobil_ek'))
+    for g in M.get('alt_menu', []):
+        g['baglantilar'] = tem(g['baglantilar'])
     n = 0
     for kok, _, dosyalar in os.walk(dist):
         goreli = os.path.relpath(kok, dist).replace(os.sep, '/')

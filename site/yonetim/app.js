@@ -873,17 +873,18 @@ const SEMA = {
   },
 };
 // Menüler: listeler dosyadaki gruplara göre kurulur (alt kısımdaki her başlık ayrı liste).
+const MENU_ADRES = /^(\/[A-Za-z0-9._~\/-]*(#[A-Za-z0-9_-]+)?|#[A-Za-z0-9_-]+|https:\/\/[^\s"<>]+|tel:\+?[0-9]+|mailto:[^\s"<>]+)$/; // src/menu.py ADRES ile aynı
 const MENU_BAG = [['ad', 'Bağlantı yazısı', 'satir', true], ['adres', 'Gideceği adres (örn. /sticker-baski/ ya da /#projeler)', 'adres']];
 function menuAlanlari() {
   const al = D.albumler.find((a) => a.tur === 'menu'); if (!al) return [];
   const v = gorunenAlbum(al).veri;
   const L = [
-    { yol: ['ust_menu'], ad: 'Üst menü', grup: 'ust', tip: 'liste', oge: 'kart', ogeAd: 'Bağlantı', baslikAlan: 'ad', enAz: 1, alanlar: MENU_BAG, ipucu: 'Bilgisayarda en üstte, telefonda menü düğmesine basınca görünen bağlantılar. Yalnızca Türkçe sayfalarda değişir.' },
-    { yol: ['mobil_ek'], ad: 'Telefon menüsüne ek bağlantılar', grup: 'ust', tip: 'liste', oge: 'kart', ogeAd: 'Bağlantı', baslikAlan: 'ad', alanlar: MENU_BAG, ipucu: 'Telefonda üst menünün altında küçük yazıyla görünür.' },
+    { yol: ['ust_menu'], ad: 'Üst menü', grup: 'ust', tip: 'liste', oge: 'kart', ogeAd: 'Bağlantı', baslikAlan: 'ad', enAz: 1, alanlar: MENU_BAG, adresDesen: MENU_ADRES, ipucu: 'Bilgisayarda en üstte, telefonda menü düğmesine basınca görünen bağlantılar. Yalnızca Türkçe sayfalarda değişir.' },
+    { yol: ['mobil_ek'], ad: 'Telefon menüsüne ek bağlantılar', grup: 'ust', tip: 'liste', oge: 'kart', ogeAd: 'Bağlantı', baslikAlan: 'ad', alanlar: MENU_BAG, adresDesen: MENU_ADRES, ipucu: 'Telefonda üst menünün altında küçük yazıyla görünür.' },
   ];
   (v.alt_menu || []).forEach((g, i) => {
     L.push({ yol: ['alt_menu', i, 'baslik'], ad: 'Alt kısım ' + (i + 1) + '. sütun başlığı', grup: 'alt', tip: 'satir', zorunlu: true });
-    L.push({ yol: ['alt_menu', i, 'baglantilar'], ad: 'Alt kısım: ' + (g.baslik || '') + ' bağlantıları', grup: 'alt', tip: 'liste', oge: 'kart', ogeAd: 'Bağlantı', baslikAlan: 'ad', enAz: 1, alanlar: MENU_BAG });
+    L.push({ yol: ['alt_menu', i, 'baglantilar'], ad: 'Alt kısım: ' + (g.baslik || '') + ' bağlantıları', grup: 'alt', tip: 'liste', oge: 'kart', ogeAd: 'Bağlantı', baslikAlan: 'ad', enAz: 1, alanlar: MENU_BAG, adresDesen: MENU_ADRES });
   });
   return L;
 }
@@ -935,7 +936,7 @@ function bosHatasi(def, v) {
     for (const o of v) {
       if (def.oge === 'metin' && !String(o).trim()) return 'Boş madde bırakılamaz.';
       if (def.oge === 'cift') { const [k1, k2] = ciftAnahtar(def); if (!String(o[k1] || '').trim() || !String(o[k2] || '').trim()) return 'Her satırın iki kısmı da dolu olmalı.'; }
-      if (def.oge === 'kart') { for (const [k, ad, t, z, istege] of def.alanlar) { if (!istege && (z || t === 'gorsel' || t === 'adres') && !String(o[k] || '').trim()) return `"${ad}" boş bırakılamaz.`; if (t === 'adres' && !ADRES_DESEN.test(String(o[k]).trim())) return 'Adres / ile başlamalı (ör. /folyo-kaplama/) ya da https:// ile tam adres olmalı.'; } }
+      if (def.oge === 'kart') { for (const [k, ad, t, z, istege] of def.alanlar) { if (!istege && (z || t === 'gorsel' || t === 'adres') && !String(o[k] || '').trim()) return `"${ad}" boş bırakılamaz.`; if (t === 'adres' && !(def.adresDesen || ADRES_DESEN).test(String(o[k]).trim())) return 'Adres / ile başlamalı (ör. /folyo-kaplama/ ya da /#projeler), Türkçe harf ve boşluk içermemeli; dış site için https:// ile tam adres yazın.'; } }
       if (def.oge === 'sss' && (!String(o.soru || '').trim() || !String(o.cevap || '').trim())) return 'Her sorunun hem sorusu hem cevabı dolu olmalı.';
     }
   }
