@@ -332,7 +332,7 @@ function anaEkran() {
   const q = D.ara.toLocaleLowerCase('tr');
   if (q) return aramaEkrani(q);
   D.acik = D.acik || new Set();
-  const sayfalar = D.albumler.filter((a) => a.tur === 'sayfa' && !a.en);
+  const sayfalar = D.albumler.filter((a) => (a.tur === 'sayfa' && !a.en) || (a.tur === 'html' && a.grup === 'hizmet'));
   const sira = hizmetSirasi();
   sayfalar.sort((a, b) => { const x = sira.indexOf(a.sayfa), y2 = sira.indexOf(b.sayfa); return (x < 0 ? 999 : x) - (y2 < 0 ? 999 : y2); });
   const ud = (gorunenAlbum(alBul('anasayfa') || { veri: {} }).veri.urun_dugmeleri || []);
@@ -356,7 +356,7 @@ function anaEkran() {
     ${baslik(1, 'Üst kısım', 'Menü ve telefon menüsü', bS('menu_ust', 'Üst menü ve telefon menüsü', 'Bağlantı yazıları, sıraları, adresleri'), bolumBekleyen('menu_ust'))}
     ${baslik(2, 'Ana sayfa', 'Sitedeki sırayla 12 bölüm', anaIc, albumSay('anasayfa', 'yorumlar', 'html:site/index.html', 'siparisFiyat'))}
     ${baslik(3, 'Hizmet sayfaları', sayfalar.length + ' ürün sayfası', sayfalar.map((a) => aS(a.id, a.ad, a.sayfa)).join(''), D.islemler.filter((i) => sayfalar.some((a) => a.id === i.album)).length)}
-    ${baslik(4, 'Bilgi sayfaları', 'Hakkımızda, projeler, rehberler, semtler', aS('html:site/hakkimizda/index.html') + aS('html:site/kurumsal/index.html')
+    ${baslik(4, 'Bilgi sayfaları', 'Hakkımızda, projeler, rehberler, semtler', aS('html:site/hakkimizda/index.html') + aS('html:site/kurumsal/index.html') + aS('html:site/teslimat-ve-kargo/index.html') + aS('html:site/siparis-durumu/index.html')
       + vakalar.map((a) => aS(a.id, a.ad, 'Vaka çalışması · ' + a.sayfa)).join('') + anaSatir('+ Yeni vaka çalışması', '', 'data-yenivaka', 0)
       + aS('projeler', 'Fotoğraf galerisi', '/galeri/') + html('rehber').map((a) => aS(a.id, a.ad, 'Rehber')).join('') + html('semt').map((a) => aS(a.id, a.ad, 'Semt sayfası')).join('')
       + '<li class="ak-not">KVKK, sözleşmeler ve iade metinleri yasal metin olduğu için panelden değişmez.</li>', 0)}
@@ -534,7 +534,7 @@ function kurallarEkrani() {
   kok.innerHTML = `${ustCubuk('Fiyat ve sipariş kuralları', '')}
     <div class="aciklama-not">Bütün ürünler için geçerli kurallar. Değişiklik hesaplayıcılara, ödeme sayfasına ve sitedeki yazılara birlikte yansır. “Yayınla”ya basana kadar sitede görünmez.</div>
     <ul class="liste">${K.map((k) => fiyatSatiri(al, g, k)).join('')}</ul>
-    <div class="aciklama-not">KDV oranı (%${Math.round((g.veri.genel?.kdv_orani ?? 0.2) * 100)}) yasal orandır, panelden değişmez. Teslim süreleri ürünlerin “Sipariş sayfası yazıları”ndadır.</div>`;
+    <div class="aciklama-not">KDV oranı (%${Math.round((g.veri.genel?.kdv_orani ?? 0.2) * 100)}) yasal orandır, panelden değişmez. Sipariş panelindeki “Onaydan sonra 1–2 iş gününde kargoda” teslim süresi satırı şu an panelden değişmez.</div>`;
   $('#geri').onclick = () => history.back();
   kok.querySelectorAll('[data-sf]').forEach((x) => x.onclick = () => siparisFiyatDuzenle(JSON.parse(x.dataset.sf)));
   yayinCubugu();
@@ -1240,12 +1240,19 @@ function metinDegisikligiOzeti(i) {
 const SEMT_AD = { atasehir: 'Ataşehir', bebek: 'Bebek', besiktas: 'Beşiktaş', etiler: 'Etiler', kadikoy: 'Kadıköy', levent: 'Levent', nisantasi: 'Nişantaşı', sisli: 'Şişli' };
 const REHBER_AD = { 'baski-dosyasi-hazirlama': 'Baskı dosyası hazırlama', 'branda-mi-mesh-mi': 'Branda mı, mesh mi?', 'cam-filmi-secimi': 'Cam filmi seçimi', 'fotoblok-foreks-baski': 'Fotoblok (foreks) baskı', 'fuar-ve-etkinlik-baski-listesi': 'Fuar ve etkinlik baskı listesi', 'ofis-cam-filmi-fiyati': 'Ofis cam filmi fiyatı', 'sticker-olcu-ve-kesim-payi': 'Sticker ölçüsü ve kesim payı' };
 const guzelAd = (slug) => slug.split('-').map((w, n) => (n ? w : w.charAt(0).toLocaleUpperCase('tr') + w.slice(1))).join(' ');
+// İçeriği doğrudan sayfa dosyasında duran hizmet sayfaları (başlık, yazı ve fotoğrafları panelden değişir)
+const HTML_HIZMET = [['folyo-yazi-kesim', 'Folyo yazı kesim'], ['kartvizit-baski', 'Kartvizit baskı'], ['davetiye-baski', 'Davetiye baskı'], ['sicak-dtf-baski', 'Sıcak DTF baskı'], ['soguk-dtf-baski', 'Soğuk DTF baskı'],
+  ['pirinc-tabela', 'Pirinç tabela'], ['yonlendirme-tabelalari', 'Yönlendirme tabelaları'], ['vitrin-giydirme', 'Vitrin giydirme'], ['cam-yazisi-uygulama', 'Cam yazısı uygulama'], ['folyo-kaplama', 'Folyo kaplama'],
+  ['santiye-paravani-giydirme', 'Şantiye paravanı giydirme'], ['fuar-projeleri', 'Fuar projeleri'], ['ayakli-panolar', 'Ayaklı panolar']];
 function htmlAlbumleri(hi, hr) {
   const A = [];
   A.push({ id: 'html:site/index.html', tur: 'html', grup: 'ana', ad: 'Ana sayfa yazıları', aciklama: 'Ürün ve hizmet kutuları, bölüm yazıları ve fotoğraflar', dosya: 'site/index.html', alan: null, sayfa: '/', veri: null, oid: null, googleYok: true });
   const ekle = (dosya, ad, grup, aciklama) => A.push({ id: 'html:' + dosya, tur: 'html', grup, ad, aciklama, dosya, alan: null, sayfa: '/' + dosya.replace(/^site\//, '').replace(/index\.html$/, ''), veri: null, oid: null });
   ekle('site/hakkimizda/index.html', 'Hakkımızda', 'bilgi', 'Bilgi sayfası');
   ekle('site/kurumsal/index.html', 'Kurumsal', 'bilgi', 'Bilgi sayfası');
+  for (const [d, ad] of HTML_HIZMET) ekle(`site/${d}/index.html`, ad, 'hizmet', 'Hizmet sayfası');
+  ekle('site/teslimat-ve-kargo/index.html', 'Teslimat ve kargo', 'bilgi', 'Bilgi sayfası');
+  ekle('site/siparis-durumu/index.html', 'Sipariş durumu sorgulama', 'bilgi', 'Bilgi sayfası');
   ekle('site/istanbul/index.html', 'İstanbul (semtler ana sayfası)', 'semt', 'Semt sayfaları girişi');
   for (const e of (hi || [])) if (e.type === 'tree' && /^[a-z0-9-]+$/.test(e.name)) { const k = e.name.replace(/-dijital-baski$/, ''); ekle(`site/istanbul/${e.name}/index.html`, SEMT_AD[k] || guzelAd(k), 'semt', 'Semt sayfası'); }
   ekle('site/rehber/index.html', 'Rehber (ana sayfa)', 'rehber', 'Rehber yazıları girişi');

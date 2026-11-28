@@ -52,6 +52,33 @@ def _a(x, sayfa, cls='', kaynak=''):
     return '<a%s href="%s">%s</a>' % (' class="%s"' % cls if cls else '', _e(_adres(x['adres'], sayfa, kaynak)), _e(x['ad']))
 
 
+TEKLIF_RE = re.compile(r'(<section id="teklif"[^>]*>.*?<h2 class="h2" style="font-size:64px;line-height:1\.02"[^>]*>)(.*?)(</h2>\s*<p class="lead"[^>]*>)(.*?)(</p>)', re.S)
+
+
+def teklif_esitle(dist):
+    """"Projenizi birlikte üretelim" bölümü her Türkçe sayfada var; panelde ana sayfadaki hali değişince bütün Türkçe sayfalara aynen uygulanır."""
+    ana = os.path.join(dist, 'index.html')
+    m = TEKLIF_RE.search(open(ana, encoding='utf-8').read()) if os.path.exists(ana) else None
+    if not m:
+        return 0
+    baslik, yazi = m.group(2), m.group(4)
+    n = 0
+    for kok, _, dosyalar in os.walk(dist):
+        goreli = os.path.relpath(kok, dist).replace(os.sep, '/')
+        if goreli == '.' or YABANCI.match(goreli):
+            continue
+        for f in dosyalar:
+            if not f.endswith('.html'):
+                continue
+            yol = os.path.join(kok, f)
+            s = open(yol, encoding='utf-8').read()
+            s2 = TEKLIF_RE.sub(lambda x: x.group(1) + baslik + x.group(3) + yazi + x.group(5), s, count=1)
+            if s2 != s:
+                open(yol, 'w', encoding='utf-8').write(s2)
+                n += 1
+    return n
+
+
 def uygula(dist, kaynak='content/menu.json'):
     if not os.path.exists(kaynak):
         return 0

@@ -854,6 +854,7 @@ def main():
     print('Eski sayfalara yeni panel:', eski_panel.uygula(DIST, ['en'] + list(diller.DILLER)))
     print('RTL sayı aralıkları:', eski_panel.rtl_sayilar(DIST))
     print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST))
+    print('Teklif bölümü ana sayfayla aynı:', menu.teklif_esitle(DIST))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)
