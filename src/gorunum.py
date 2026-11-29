@@ -66,21 +66,64 @@ def metinler(dist, d=None):
     serit = str(d.get('ust_serit') or '').strip()
     G = d.get('google') or {}
     n = 0
+    ciftler = set()  # (eski Türkçe, yeni Türkçe): çevirisi henüz yoksa yabancı sayfalarda eski çeviri kalsın
     for yol, sayfa in _tr_sayfalari(dist):
         s = open(yol, encoding='utf-8').read()
         s2 = s
         if serit:
+            m0 = SERIT_RE.search(s2)
+            if m0:
+                ciftler.add((html.unescape(m0.group(2)).strip(), serit))
             s2 = SERIT_RE.sub(lambda m: m.group(1) + html.escape(serit, quote=False) + m.group(3), s2, count=1)
         g = G.get(sayfa) or {}
         b, a = str(g.get('baslik') or '').strip(), str(g.get('aciklama') or '').strip()
         if b:
+            m0 = TITLE_RE.search(s2)
+            if m0:
+                ciftler.add((html.unescape(m0.group(2)).strip(), b))
             s2 = TITLE_RE.sub(lambda m: m.group(1) + html.escape(b, quote=False) + m.group(3), s2, count=1)
             for k in ('og:title', 'twitter:title'):
                 s2 = _meta_re(k).sub(lambda m: m.group(1) + html.escape(b) + m.group(3), s2, count=1)
         if a:
+            m0 = _meta_re('description').search(s2)
+            if m0:
+                ciftler.add((html.unescape(m0.group(2)).strip(), a))
             for k in ('description', 'og:description', 'twitter:description'):
                 s2 = _meta_re(k).sub(lambda m: m.group(1) + html.escape(a) + m.group(3), s2, count=1)
         n += _yaz(yol, s, s2)
+    _eslemeye_ekle([(e, y) for e, y in ciftler if e and e != y])
+    return n
+
+
+def _eslemeye_ekle(L):
+    """Panel eşlemelerine eklenir: yeni yazının çevirisi yoksa eski yazının çevirisi kullanılır (çeviri gelince o geçer)."""
+    import cok_dil
+    import ceviri_esleme
+    if cok_dil.ESLEME is None:
+        cok_dil.ESLEME = ceviri_esleme.ciftler(cok_dil.metinler)
+    cok_dil.ESLEME.extend(L)
+
+
+def serit_yabanci(dist, diller, d=None):
+    """Yabancı dildeki bütün sayfaların şerit yazısı: Türkçe yazının o dildeki çevirisi (yoksa eskisi kalır)."""
+    import cok_dil
+    d = oku() if d is None else d
+    serit = str(d.get('ust_serit') or '').strip()
+    if not serit:
+        return 0
+    n = 0
+    for dil in diller:
+        C = cok_dil.sozluk(dil)
+        t = C.get(serit)
+        if not t:
+            continue
+        kok = os.path.join(dist, dil)
+        for k, _, dosyalar in os.walk(kok):
+            for f in dosyalar:
+                if f.endswith('.html'):
+                    yol = os.path.join(k, f)
+                    s = open(yol, encoding='utf-8').read()
+                    n += _yaz(yol, s, SERIT_RE.sub(lambda m: m.group(1) + html.escape(t, quote=False) + m.group(3), s, count=1))
     return n
 
 

@@ -878,6 +878,7 @@ def main():
     print('Ana sayfa bölüm sırası:', gorunum.bolumler(DIST))
     print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST, kapali=KAPALI, gizli=gorunum.gizli()))
     print('Teklif bölümü ana sayfayla aynı:', menu.teklif_esitle(DIST))
+    print('Yabancı sayfalarda şerit yazısı:', gorunum.serit_yabanci(DIST, ['en', 'ru', 'ar', 'de', 'fr', 'es', 'it', 'ur', 'fa']))
     print('Logo değişen sayfa:', gorunum.logo(DIST))
     print('Panel yönlendirmeleri:', yonlendirmeler.uygula(DIST))
     print('Google listesi (panel):', gorunum.google_listesi(DIST))

@@ -197,7 +197,16 @@ def uret(dist, diller, yerel, rtl_css):
     EN = sozluk('en')
     for dil, (ad, yon) in diller.items():
         C = sozluk(dil) if dil == 'en' else dict(EN, **sozluk(dil))  # bir dilde eksik kalan metin Türkçe değil İngilizce görünür
+        # Panelden yeni eklenen hesaplayıcılı ürünün adı bu dile (ya da İngilizceye) çevrilmemişse sayfası ve kartı bu dilde çıkmaz.
+        gizli = set()
         for k in kaynaklar:
+            if k.startswith('siparis/'):
+                t = re.search(r'<title>(.*?)</title>', open(os.path.join(dist, k), encoding='utf-8').read(), re.S)
+                if t and not C.get(html.unescape(t.group(1)).strip()):
+                    gizli.add(k)
+        if gizli:
+            print('  %s: çevirisi olmayan yeni ürün sayfası bu dilde gizlendi: %s' % (dil, ', '.join(sorted(gizli))))
+        for k in [x for x in kaynaklar if x not in gizli]:
             s = open(os.path.join(dist, k), encoding='utf-8').read()
             for t in metinler(s):
                 if not C.get(t):
@@ -205,6 +214,8 @@ def uret(dist, diller, yerel, rtl_css):
             if k == 'index.html':
                 # panelden eklenen, Türkçe hizmet sayfasına giden kartlar yabancı dillerde gösterilmez
                 s = re.sub(r'<a class="ukart"[^>]*\sdata-yalniz-tr[^>]*>.*?</a>\n?', '', s, flags=re.S)
+                for g in gizli:
+                    s = re.sub(r'<a class="ukart"[^>]*href="/%s"[^>]*>.*?</a>\n?' % re.escape(g.replace('index.html', '')), '', s, flags=re.S)
                 s = kart_fiyatlari(s, dil, C)
             s = cevir(s, C)
             yol = '/' + k.replace('index.html', '')
