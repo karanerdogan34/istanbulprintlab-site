@@ -330,7 +330,7 @@ function BOLUM(k) {
     menu_alt: { ad: 'Alt kısımdaki bağlantılar', not: 'Sayfaların en altındaki sütunlar. Yalnızca Türkçe sayfalarda değişir.', alanlar: menuAlanlari().filter((d) => d.grup === 'alt').map((d) => ['menu', d.yol]), sayfa: '/' },
     giris: { ad: 'Giriş', not: 'Ana sayfanın en üstündeki büyük başlık ve yazılar.', alanlar: y(['ust_baslik'], ['buyuk_baslik'], ['giris'], ['hiz_notu']), sayfa: '/' },
     one: { ad: 'Öne çıkan ürünlerimiz', alanlar: y(['one_cikanlar']), html: [H, ['y2']], sayfa: '/#urunler' },
-    yilbasi: { ad: 'Yılbaşı fotoblok bandı', kampanya: true, not: 'Kampanya bitince aşağıdaki “Kampanyayı siteden kaldır” düğmesiyle bandı, kampanya sayfasını ve menüdeki bağlantısını birlikte kaldırabilirsiniz.', alanlar: y(['yilbasi', 'goster'], ['yilbasi', 'gorsel'], ['yilbasi', 'gorsel_aciklama'], ['yilbasi', 'ust_yazi'], ['yilbasi', 'baslik'], ['yilbasi', 'maddeler']), sayfa: '/#yilbasi-bant' },
+    yilbasi: { ad: 'Yılbaşı fotoblok bandı', kampanya: true, not: 'Kampanya bitince aşağıdaki “Kampanyayı kapat” düğmesiyle bandı, kampanya sayfasını ve menüdeki bağlantısını birlikte kaldırabilirsiniz.', alanlar: y(['yilbasi', 'goster'], ['yilbasi', 'gorsel'], ['yilbasi', 'gorsel_aciklama'], ['yilbasi', 'ust_yazi'], ['yilbasi', 'baslik'], ['yilbasi', 'maddeler']), sayfa: '/#yilbasi-bant' },
     cam: { ad: 'Ofis cam filmi bandı', not: 'Bu bant şu an ana sayfada gizli. Yazılarını şimdiden hazırlayabilirsiniz.', alanlar: y(['cam_filmi', 'ust_yazi'], ['cam_filmi', 'baslik'], ['cam_filmi', 'giris']), sayfa: '/' },
     projeler: { ad: 'Projelerimiz ve referanslarımız', html: [H, ['y101', 'y102']], alanlar: y(['ne_yapiyoruz']), html2: [H, ['y103']], alanlar2: y(['referanslar']), sayfa: '/#projeler',
       ekler: [['album', 'projeler', 'Fotoğraf galerisi: proje fotoğrafları'], ...D.albumler.filter((a) => a.tur === 'galeri').map((a) => ['album', a.id, 'Galeri kategorisi: ' + a.ad])] },
@@ -435,7 +435,7 @@ function bolumEkrani(k) {
   kok.innerHTML = `${ustCubuk(b.ad, b.sayfa)}
     ${b.not ? `<div class="aciklama-not">${kacir(b.not)}</div>` : ''}${gon}
     <ul class="liste kartlar">${htmlKart(b.html)}${kartlar(b.alanlar)}${htmlKart(b.html2)}${kartlar(b.alanlar2)}</ul>
-    ${b.kampanya ? (hizmetKapali('/yilbasi-ayakli-fotoblok/') ? '<div class="uyari kapali-kutu"><b>Kampanya sitede kapalı.</b> Bant, kampanya sayfası ve menü bağlantısı görünmüyor.<button class="dugme ana tam ara-bosluk" id="kampanyaAc">Kampanyayı yeniden aç</button></div>' : '<button class="dugme tehlike ekle-dar ara-bosluk" id="kampanyaKaldir">Kampanyayı siteden kaldır (bant + sayfa + menü)</button>') : ''}
+    ${b.kampanya ? (hizmetKapali('/yilbasi-ayakli-fotoblok/') ? '<div class="uyari kapali-kutu"><b>Kampanya sitede kapalı.</b> Bant, kampanya sayfası ve menü bağlantısı görünmüyor.<button class="dugme ana tam ara-bosluk" id="kampanyaAc">Kampanyayı yeniden aç</button></div>' : '<button class="dugme tehlike ekle-dar ara-bosluk" id="kampanyaKaldir">Kampanyayı kapat (bant + sayfa + menü; sonra yeniden açabilirsiniz)</button>') : ''}
     ${(b.ekler || []).length ? `<div class="bolum">İlgili</div><ul class="liste">${b.ekler.map(([t, id, ad]) => anaSatir(ad, '', `data-album="${kacir(id)}"`, albumSay(id))).join('')}</ul>` : ''}`;
   $('#geri').onclick = () => history.back();
   kok.querySelectorAll('[data-yol]').forEach((x) => x.onclick = () => { const al = alBul(x.dataset.al); const def = yolDef(al, JSON.parse(x.dataset.yol)); if (def) alanDuzenle(al, def); });
@@ -467,7 +467,7 @@ function hizmetDurumKutusu(yol) {
   if (!durumAl()) return '';
   return hizmetKapali(yol)
     ? `<div class="uyari kapali-kutu"><b>Bu hizmet sitede kapalı.</b> Sayfa görünmüyor, adresi ana sayfaya yönleniyor; menü ve kartlardaki bağlantıları kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">Hizmeti yeniden aç</button></div>`
-    : `<button class="dugme tehlike ekle-dar ara-bosluk" data-hizmet-kapat="${kacir(yol)}">Bu hizmeti siteden kaldır</button>`;
+    : `<button class="dugme tehlike ekle-dar ara-bosluk" data-hizmet-kapat="${kacir(yol)}">Bu hizmeti kapat (siteden kalkar; sonra yeniden açabilirsiniz)</button>`;
 }
 function hizmetDurumOlaylari() {
   kok.querySelectorAll('[data-hizmet-kapat]').forEach((b) => b.onclick = () => hizmetDurumDegistir(b.dataset.hizmetKapat, true));
@@ -495,7 +495,7 @@ function yeniKartEkrani() {
   const p = perde(`<h2>Yeni ana sayfa kartı</h2>
     <div class="aciklama-not perde-not2">Kart, ana sayfadaki ürün kartlarının sonuna eklenir; sırasını sonra oklarla değiştirebilirsiniz. Karta dokunan ziyaretçi seçtiğiniz hizmet sayfasına gider. Sayfa listede yoksa önce “Hizmet sayfaları”ndan yeni hizmet sayfası ekleyin.</div>
     <label class="alan"><span>Kart yazısı (ürün adı)</span><input class="duz" id="k1" maxlength="40"></label>
-    <label class="alan"><span>Karta dokununca açılan sayfa</span><select class="duz" id="k2">${S2.map(([y, a]) => `<option value="${kacir(y)}">${kacir(a)}</option>`).join('')}</select></label>
+    <label class="alan"><span>Karta dokununca açılan sayfa</span><select class="duz" id="k2"><option value="">— Sayfa seçin —</option>${S2.map(([y, a]) => `<option value="${kacir(y)}">${kacir(a)}</option>`).join('')}</select></label>
     <label class="alan"><span>Kartın altındaki küçük yazı</span><input class="duz" id="k3" maxlength="40" value="Teklifle fiyatlandırılır"></label>
     <img class="onizleme yok" id="koz" alt=""><button class="dugme tam" id="kfoto">Kart fotoğrafı seç (dikey, 3:4)</button>
     <label class="alan"><span>Fotoğrafta ne var?</span><input class="duz" id="k4" maxlength="160"></label>
@@ -541,7 +541,7 @@ function yeniHizmetEkrani() {
       : !giris ? 'Kısa tanıtım yazın.' : !foto ? 'Ana fotoğrafı seçin.' : !ac ? 'Fotoğrafta ne olduğunu kısaca yazın.' : '';
     if (hata) { $('#huy', p).innerHTML = `<div class="hata-kutu bosluksuz">${kacir(hata)}</div>`; return; }
     // Adres sitede başka bir sayfaya ait olabilir (paneldeki listede olmayan sayfalar): canlı sitede kontrol edilir.
-    try { const r = await fetch('/' + sl + '/', { method: 'HEAD', cache: 'no-store', redirect: 'manual' }); if (r.status === 200) { $('#huy', p).innerHTML = '<div class="hata-kutu bosluksuz">Bu adreste sitede zaten bir sayfa var; başka bir adres yazın.</div>'; return; } } catch (_) {}
+    try { const r = await fetch('/' + sl + '/', { method: 'HEAD', cache: 'no-store', redirect: 'manual' }); if (r.status === 200 || r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400)) { $('#huy', p).innerHTML = '<div class="hata-kutu bosluksuz">Bu adreste sitede zaten bir sayfa var; başka bir adres yazın.</div>'; return; } } catch (_) {}
     const g = `/img/yuklenen/urunler/${sl}-${Date.now().toString(36)}.jpg`;
     const veri = { yol: sl, seo_baslik: '', seo_aciklama: '', etiket: '', baslik, giris, neden: [], fotolar: [{ gorsel: g, aciklama: ac }], ozellikler: [], sss: [] };
     const id = 'content/hizmetler/' + sl + '.json';
@@ -729,7 +729,7 @@ function dillerEkrani() {
   const say = (d) => (C.yeni && typeof C.yeni[d] === 'number' ? C.yeni[d] : null);
   const en = D.albumler.filter((a) => a.tur === 'sayfa' && a.en);
   kok.innerHTML = `${ustCubuk('Diller', '')}
-    ${CEVIRI_HAZIR ? '<div class="durum iyi">✓ Otomatik çeviri açık (Claude). Türkçe değiştirdiğiniz ya da eklediğiniz her yazı, “Yayınla”da 9 dile çevrilip aynı yayında çıkar.</div>'
+    ${CEVIRI_HAZIR ? '<div class="durum iyi">✓ Otomatik çeviri açık. Türkçe değiştirdiğiniz ya da eklediğiniz her yazı, “Yayınla”da 9 dile çevrilip aynı yayında çıkar.</div>'
       : '<div class="aciklama-not">Siteniz 10 dilde yayında. Türkçe dışındaki diller Türkçe yazılardan çevrilir. Otomatik çeviri (Claude) henüz bağlı değil: bağlamak için Claude API anahtarının sitenin sunucu ayarlarına (Netlify) bir kez eklenmesi gerekir. Bağlanınca Türkçe değiştirdiğiniz her yazı yayında 9 dile çevrilir.</div>'}
     <ul class="liste">${DIL_ADLARI.map(([k, ad]) => `<li><a class="ak-alt" href="${SITE}/${k === 'tr' ? '' : k + '/'}" target="_blank" rel="noopener"><span><b>${ad}</b><small>${k === 'tr' ? 'Ana dil' : 'Yayında · ana sayfayı aç'}</small></span><span class="ok2">›</span></a></li>`).join('')}</ul>
     ${sonCeviriler()}
@@ -768,7 +768,7 @@ function albumEkrani(id) {
     govde = googleSekmesi(al, g);
   }
   kok.innerHTML = `<div class="ust"><button class="geri" id="geri" aria-label="Geri">‹</button><h1>${kacir(al.ad)}</h1>
-      <a class="dugme ust-baglanti" href="${kacir(siteYolu(al.sayfa))}" target="_blank" rel="noopener">Sayfayı aç</a></div>
+      ${hizmetKapali(al.sayfa) || al.yeni ? '' : `<a class="dugme ust-baglanti" href="${kacir(siteYolu(al.sayfa))}" target="_blank" rel="noopener">Sayfayı aç</a>`}</div>
     ${al.yeni ? `<div class="degisiklik-kutu"><b>Bu sayfa henüz sitede yok.</b> “Yayınla” ile birlikte oluşturulur. ${al.tur === 'vaka' ? 'Metinler sekmesinden ihtiyaç, zorluk ve çözümü yazın; Fotoğraflar sekmesinden kareleri ekleyin.' : 'Metinler sekmesinden maddeleri, özellikleri ve sık sorulan soruları yazın; Fotoğraflar sekmesinden fotoğraf ekleyin.'}<button class="dugme tehlike tam ara-bosluk" id="vakaIptal">${al.tur === 'vaka' ? 'Bu yeni vakayı iptal et' : 'Bu yeni sayfayı iptal et'}</button></div>` : ''}
     ${hizmetSayfasiMi(al) && !al.yeni ? hizmetDurumKutusu(al.sayfa) : ''}
     ${sekmeler.length > 1 ? `<div class="sekmeler" role="tablist">${sekmeler.map(([k, ad]) => `<button role="tab" data-sekme="${k}" aria-selected="${k === sekme}" class="${k === sekme ? 'secili' : ''}">${ad}</button>`).join('')}</div>` : ''}
@@ -1028,7 +1028,7 @@ const SEMA = {
     ],
     donemsel: [
       { baslik: 'Yılbaşı kutusu', alanlar: [
-        { yol: ['yilbasi', 'goster'], ad: 'Ana sayfada göster', tip: 'anahtar', ipucu: 'Kampanyanın tamamını kaldırmak için aşağıdaki düğmeyi kullanın.' },
+        { yol: ['yilbasi', 'goster'], ad: 'Ana sayfada göster', tip: 'anahtar', ipucu: 'Kampanyanın tamamını kapatmak için aşağıdaki düğmeyi kullanın.' },
         { yol: ['yilbasi', 'gorsel'], ad: 'Fotoğraf', tip: 'gorsel', klasor: 'anasayfa' },
         { yol: ['yilbasi', 'gorsel_aciklama'], ad: 'Fotoğraf açıklaması', tip: 'satir', ipucu: 'Fotoğrafta ne görünüyor? Google ve görme engelli ziyaretçiler için.' },
         { yol: ['yilbasi', 'ust_yazi'], ad: 'Üst yazı', tip: 'satir' },
@@ -1602,7 +1602,7 @@ function htmlEkrani(al) {
       <ul class="liste kartlar">${['title', 'description'].map((k) => `<li><button class="metin-kart" data-anahtar="${k}"><span class="mk-ad">${META[k].ad}${bekleyen.has(k) ? ' <span class="rozet">değişti</span>' : ''}</span><span class="mk-deger">${kacir(metaAl(src, k) || 'Boş')}</span></button></li>`).join('')}</ul>`;
   }
   kok.innerHTML = `<div class="ust"><button class="geri" id="geri" aria-label="Geri">‹</button><h1>${kacir(al.ad)}</h1>
-      <a class="dugme ust-baglanti" href="${kacir(siteYolu(al.sayfa))}" target="_blank" rel="noopener">Sayfayı aç</a></div>
+      ${hizmetKapali(al.sayfa) || al.yeni ? '' : `<a class="dugme ust-baglanti" href="${kacir(siteYolu(al.sayfa))}" target="_blank" rel="noopener">Sayfayı aç</a>`}</div>
     ${hizmetSayfasiMi(al) ? hizmetDurumKutusu(al.sayfa) : ''}
     <div class="sekmeler" role="tablist">${(al.googleYok ? [['metin', 'Yazılar ve fotoğraflar']] : [['metin', 'Metinler'], ['google', 'Google']]).map(([k, ad]) => `<button role="tab" data-sekme="${k}" class="${k === sekme ? 'secili' : ''}">${ad}</button>`).join('')}</div>${govde}`;
   $('#geri').onclick = () => history.back();
