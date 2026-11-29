@@ -68,6 +68,56 @@ const D = {
   kayitHatasi: false,   // taslak telefona kaydedilemiyorsa yeni değişiklik alınmaz
 };
 
+// ---------- sunucudaki taslak (her cihazdan aynı) ----------
+async function sunucu(islem, veri = {}) {
+  let r;
+  try { r = await fetch('/.netlify/functions/taslak', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Yonetim': '1' }, body: JSON.stringify({ islem, ...veri }) }); }
+  catch (_) { throw Object.assign(new Error('İnternet bağlantısı yok ya da zayıf.'), { ag: true }); }
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 409) throw Object.assign(new Error('Taslak başka bir cihazda değişmiş.'), { cakisma: j });
+  if (!r.ok) throw Object.assign(new Error(j.message || ('Sunucu hatası ' + r.status)), { durum: r.status });
+  return j;
+}
+const CIHAZ = (() => { try { let c = localStorage.getItem('ipl_cihaz'); if (!c) { c = (/iPhone|iPad/.test(navigator.userAgent) ? 'iPhone' : /Android/.test(navigator.userAgent) ? 'Android telefon' : 'Bilgisayar') + ' · ' + Math.random().toString(36).slice(2, 6); localStorage.setItem('ipl_cihaz', c); } return c; } catch (_) { return 'Bu cihaz'; } })();
+const taslakDosyalari = (L) => [...new Set(L.flatMap((i) => [...(i.tur === 'ekle' && !i.tasindi ? [i.gorsel] : []), ...islemDosyalari(i)]).filter(Boolean))];
+const b64Blob = (b64, tur) => { const s = atob(b64); const u = new Uint8Array(s.length); for (let n = 0; n < s.length; n++) u[n] = s.charCodeAt(n); return new Blob([u], { type: tur }); };
+let esitleniyor = null;
+// Telefondaki taslağı sunucuya yazar (önce yeni fotoğraflar). Başarısızsa taslak telefonda kalır, sonra tekrar denenir.
+async function sunucuyaYaz() {
+  if (esitleniyor) return esitleniyor;
+  esitleniyor = (async () => {
+    try {
+      const yuklu = new Set((await DB.al('kv', 'sunucuDosyalari')) || []);
+      const L = taslakDosyalari(D.islemler);
+      for (const y of L) if (!yuklu.has(y)) { const b = await DB.al('dosya', y); if (b) { await sunucu('dosyaYaz', { yol: y, veri: await blobB64(b) }); yuklu.add(y); } }
+      const r = await sunucu('yaz', { taban: D.surum || 0, islemler: D.islemler, dosyalar: L, cihaz: CIHAZ });
+      D.surum = r.surum; D.esitlenmedi = false;
+      await DB.toplu((S) => { S.kv.put(r.surum, 'surum'); S.kv.put(false, 'esitlenmedi'); S.kv.put(L, 'sunucuDosyalari'); });
+    } catch (e) {
+      D.esitlenmedi = true;
+      if (e.cakisma) { D.cakisma = e.cakisma; taslakCakismasiSor(); }
+    } finally { esitleniyor = null; if (D.ekran.ad === 'ana') ciz(); }
+  })();
+  return esitleniyor;
+}
+// Sunucudaki taslağı bu cihaza alır (fotoğraflarıyla); bu cihazdaki yayınlanmamış değişikliklerin yerine geçer.
+async function sunucudanAl(t) {
+  const dosyalar = [];
+  for (const y of taslakDosyalari(t.islemler)) { const b = await DB.al('dosya', y).catch(() => null); if (b) dosyalar.push([y, b]); else { const j = await sunucu('dosyaOku', { yol: y }); dosyalar.push([y, b64Blob(j.veri, j.tur)]); } }
+  await DB.toplu((S) => { S.dosya.clear(); for (const [k, b] of dosyalar) S.dosya.put(b, k); S.kv.put(t.islemler, 'islemler'); S.kv.put(t.surum, 'surum'); S.kv.put(false, 'esitlenmedi'); S.kv.put(dosyalar.map(([k]) => k), 'sunucuDosyalari'); });
+  D.islemler = t.islemler; D.surum = t.surum; D.esitlenmedi = false; D.cakisma = null;
+  for (const [k, b] of dosyalar) D.onizleme[k] = URL.createObjectURL(b);
+}
+function taslakCakismasiSor() {
+  const t = D.cakisma; if (!t || document.querySelector('#cakisma')) return;
+  const ne = (n) => n + ' değişiklik';
+  const p = perde(`<h2 id="cakisma">Taslak iki yerde farklı</h2>
+    <div class="aciklama-not perde-not2">Yayınlanmamış değişiklikler başka bir cihazda (${kacir(t.cihaz || 'bilinmeyen cihaz')}, ${new Date(t.zaman || Date.now()).toLocaleString('tr-TR')}) değiştirilmiş. Hangisi kalsın? Diğeri silinir; sitede hiçbir şey değişmez.</div>
+    <button class="dugme ana tam ara-bosluk" id="bunu">Bu cihazdakini tut (${ne(D.islemler.length)})</button>
+    <button class="dugme tam ara-bosluk" id="onu">Diğer cihazdakini al (${ne((t.islemler || []).length)})</button>`, { kilitli: true });
+  $('#bunu', p).onclick = async () => { D.surum = t.surum; D.cakisma = null; p.remove(); await sunucuyaYaz(); bildir(D.esitlenmedi ? 'Sunucuya gönderilemedi; bu cihazda kayıtlı.' : 'Bu cihazdaki taslak geçerli.'); ciz(); };
+  $('#onu', p).onclick = async () => { try { await sunucudanAl(t); } catch (e) { return hataPenceresi('Alınamadı', e.message); } p.remove(); bildir('Diğer cihazdaki taslak alındı.'); ciz(); };
+}
 async function gh(yol, yontem = 'GET', govde) {
   let r;
   try {
@@ -243,6 +293,8 @@ async function taslakYaz(yeniIslemler, { dosyaEkle = [], dosyaSil = [], dosyaTem
       S.kv.put(D.sonKullanilan, 'sonKullanilan');
     });
     D.islemler = yeniIslemler; D.kayitHatasi = false;
+    D.esitlenmedi = true; DB.toplu((S) => { S.kv.put(true, 'esitlenmedi'); }).catch(() => {});
+    if (D.giris) sunucuyaYaz();
   } catch (e) {
     D.kayitHatasi = true;
     throw new Error('Değişiklik telefona kaydedilemedi (telefon hafızası dolu olabilir). Bu değişiklik alınmadı.');
@@ -312,6 +364,8 @@ function durumSatiri() {
   if (y && y.durum === 'hata') return `<div class="durum hata">Site güncellenemedi; sitenin önceki hali yayında duruyor. Size e-posta da gitti.</div>`;
   if (y && y.durum === 'bilinmiyor') return `<div class="durum bekle">Değişiklikler kaydedildi ama sitede yayına girdiği henüz doğrulanamadı. “Siteyi aç” ile kontrol edebilirsiniz.</div>`;
   const n = bekleyenSayisi();
+  const es = D.giris && D.esitlenmedi && !esitleniyor ? `<div class="durum bekle">Son değişiklikler yalnız bu cihazda; sunucuya gönderilemedi (diğer cihazlarda görünmez). <button class="bag-dugme" id="esitle">Tekrar gönder</button></div>` : '';
+  if (es) return es;
   return n ? `<div class="durum bekle">${n} değişiklik henüz yayında değil · <button class="bag-dugme" id="durumGor">Gör / geri al</button></div>` : `<div class="durum iyi">✓ Siteniz güncel.</div>`;
 }
 
@@ -404,6 +458,7 @@ function anaEkran() {
     <button class="dugme ekle-dar ara-bosluk" id="baglantiKontrol">Satış bağlantılarını kontrol et (WhatsApp, telefon, e-posta, form)</button>
     <div class="alt-bilgi"><button id="cikis">Bu telefondan çıkış yap</button></div>`;
   anaOlaylar();
+  if ($('#esitle')) $('#esitle').onclick = async () => { await sunucuyaYaz(); bildir(D.esitlenmedi ? 'Gönderilemedi; internet bağlantısını kontrol edin.' : 'Gönderildi; diğer cihazlarda da görünür.'); ciz(); };
   if ($('[data-serit]')) $('[data-serit]').onclick = seritDuzenle;
   if ($('[data-logo]')) $('[data-logo]').onclick = logoDuzenle;
   kok.querySelectorAll('details.ak').forEach((d) => d.ontoggle = () => { d.open ? D.acik.add(d.dataset.ak) : D.acik.delete(d.dataset.ak); });
@@ -2492,6 +2547,12 @@ async function islemGeriAl(i) {
 }
 const GECMIS = 'ipl_yayin_gecmisi';
 const gecmisOku = () => { try { return JSON.parse(localStorage.getItem(GECMIS) || '[]'); } catch (_) { return []; } };
+// Yayın geçmişi sunucuda da tutulur (her cihaz son yayını görür ve geri alabilir); sha'ya göre birleştirilir.
+function gecmisBirlestir(A, B) { const M = new Map(); for (const x of [...A, ...B]) M.set(x.sha, { ...(M.get(x.sha) || {}), ...x }); return [...M.values()].sort((a, b) => a.zaman - b.zaman).slice(-30); }
+async function gecmisKaydet(G) {
+  localStorage.setItem(GECMIS, JSON.stringify(G.slice(-30)));
+  try { const t = await sunucu('oku'); const B = gecmisBirlestir(t.gecmis || [], G); localStorage.setItem(GECMIS, JSON.stringify(B)); await sunucu('gecmisYaz', { gecmis: B }); } catch (_) { /* telefonda kayıtlı */ }
+}
 const tarihYaz = (z) => new Date(z).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 function yayinOnay() {
   const p = perde('', { tam: true });
@@ -2566,7 +2627,7 @@ async function sonYayiniGeriAl() {
     const tree = await gh(`/repos/${REPO}/git/trees`, 'POST', { base_tree: temel.tree.sha, tree: dosyalar.map((f) => ({ path: f, mode: '100644', type: 'blob', content: once[f] })) });
     const yc = await gh(`/repos/${REPO}/git/commits`, 'POST', { message: `Yönetim uygulaması: ${tarihYaz(g.zaman)} tarihli yayın geri alındı`, tree: tree.sha, parents: [ana] });
     await gh(`/repos/${REPO}/git/refs/heads/${DAL}`, 'PATCH', { sha: yc.sha, force: false });
-    g.geriAlindi = true; G.push({ sha: yc.sha, parent: ana, zaman: Date.now(), n: g.n, geriAlma: true }); localStorage.setItem(GECMIS, JSON.stringify(G.slice(-20)));
+    g.geriAlindi = true; G.push({ sha: yc.sha, parent: ana, zaman: Date.now(), n: g.n, geriAlma: true }); gecmisKaydet(G);
     D.sonYayin = { sha: yc.sha, zaman: Date.now(), durum: 'hazirlaniyor', sayfalar: [] }; localStorage.setItem('ipl_son_yayin', JSON.stringify(D.sonYayin));
     try { D.albumler = albumleriKur((await icerikOku(yc.sha)).dosyalar); D.sha = yc.sha; } catch (_) {}
     p.remove(); bildir('Geri alındı. Site 1–2 dakikada güncellenir.', 4000); ciz(); yayinIzle();
@@ -2700,7 +2761,7 @@ async function yayinla(onaylananlar = [], secenek = {}) {
       }
       const nYayin = D.islemler.length;
       await yayinBasarili(c.sha, etkilenenSayfalar());
-      try { const G = gecmisOku(); G.push({ sha: c.sha, parent: sha, zaman: Date.now(), n: nYayin }); localStorage.setItem(GECMIS, JSON.stringify(G.slice(-20))); } catch (_) {}
+      try { const G = gecmisOku(); G.push({ sha: c.sha, parent: sha, zaman: Date.now(), n: nYayin }); gecmisKaydet(G); } catch (_) {}
       p.remove(); ciz(); yayinIzle();
       return;
     }
@@ -2899,6 +2960,19 @@ addEventListener('popstate', (ev) => {
 });
 addEventListener('beforeunload', (e) => { if (yayinSuruyor) { e.preventDefault(); e.returnValue = ''; } });
 
+// Açılışta: sunucudaki taslak bu cihazdakinden yeniyse alınır; bu cihazda gönderilmemiş değişiklik varsa gönderilir; ikisi de değiştiyse sorulur.
+async function taslakEsitle() {
+  let t; try { t = await sunucu('oku'); } catch (_) { return; } // sunucuya ulaşılamazsa telefondaki taslakla devam
+  if (Array.isArray(t.gecmis) && t.gecmis.length) { try { localStorage.setItem(GECMIS, JSON.stringify(gecmisBirlestir(gecmisOku(), t.gecmis))); } catch (_) {} }
+  if (t.surum === (D.surum || 0)) { if (D.esitlenmedi) await sunucuyaYaz(); return; }
+  if (!D.esitlenmedi || !D.islemler.length) { try { await sunucudanAl(t); } catch (_) {} return; }
+  if (!(t.islemler || []).length && t.surum > (D.surum || 0)) { // diğer cihaz yayınladı ya da hepsini sildi; buradakiler yine de sorulur
+    D.cakisma = t; return taslakCakismasiSor();
+  }
+  D.cakisma = t; taslakCakismasiSor();
+}
+addEventListener('online', () => { if (D.giris && D.esitlenmedi) sunucuyaYaz(); });
+
 // ---------- başlangıç ----------
 async function basla() {
   const h = new URLSearchParams(location.hash.slice(1));
@@ -2908,6 +2982,8 @@ async function basla() {
   try {
     D.islemler = (await DB.al('kv', 'islemler')) || [];
     D.sonKullanilan = (await DB.al('kv', 'sonKullanilan')) || [];
+    D.surum = (await DB.al('kv', 'surum')) || 0;
+    D.esitlenmedi = !!(await DB.al('kv', 'esitlenmedi'));
     for (const i of D.islemler) for (const k of [...(i.tur === 'ekle' && !i.tasindi ? [i.gorsel] : []), ...islemDosyalari(i)]) { const b = await DB.al('dosya', k); if (b) D.onizleme[k] = URL.createObjectURL(b); }
   } catch (_) { D.kayitHatasi = true; }
   try { D.sonYayin = JSON.parse(localStorage.getItem('ipl_son_yayin') || 'null'); } catch (_) {}
@@ -2920,6 +2996,7 @@ async function basla() {
     const { sha: ilkSha, dosyalar } = await icerikOku();
     D.sha = ilkSha;
     D.albumler = albumleriKur(dosyalar);
+    await taslakEsitle();
     ciz();
     if (D.sonYayin && D.sonYayin.durum === 'hazirlaniyor') yayinIzle();
   } catch (e) {
