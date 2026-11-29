@@ -960,7 +960,9 @@ function urunEkrani(kod) {
     const malzemeli = Array.isArray(u.malzemeler) && (u.tur === 'rulo' || u.tur === 'duvar');
     govde = `<div class="aciklama-not">Fiyatlar KDV hariç girilir. Yurt dışı fiyatı otomatik hesaplanır (× ${String(g.veri.genel?.yurtdisi_carpan ?? 1.2).replace('.', ',')}, KDV yok).</div>
       ${yapiBekliyor ? '<div class="uyari kucuk-uyari">Malzemelerde yayın bekleyen değişiklik var; malzeme fiyatlarını “Malzemeleri düzenle” ekranından değiştirin.</div>' : ''}
-      <ul class="liste">${K.filter((k) => !(yapiBekliyor && k.yol[2] === 'malzemeler')).map((k) => fiyatSatiri(sf, g, k)).join('')}</ul>${K.length ? '' : '<div class="aciklama-not">Bu ürünün fiyatları paket ya da özel kurallarla hesaplanıyor.</div>'}
+      <ul class="liste">${K.filter((k) => !(yapiBekliyor && k.yol[2] === 'malzemeler')).map((k) => fiyatSatiri(sf, g, k)).join('')}</ul>
+      ${(yapiBekliyor || !K.length) && malzemeli ? `<ul class="liste kartlar">${u.malzemeler.map((m) => `<li><span class="metin-kart"><span class="mk-ad">${kacir(m.ad)}</span><span class="mk-deger">${tl(m.m2)} / m² (KDV hariç)</span></span></li>`).join('')}</ul>` : ''}
+      ${K.length || malzemeli ? '' : '<div class="aciklama-not">Bu ürünün fiyatları paket ya da özel kurallarla hesaplanıyor.</div>'}
       ${malzemeli ? `<button class="dugme ekle-dar ara-bosluk" id="malzemeler">Malzemeleri düzenle (ekle, sil, sırala, adlandır)</button>` : ''}
       ${u.tur === 'rulo' ? `<ul class="liste kartlar"><li><button class="metin-kart" id="lamAc"><span class="mk-ad">Laminasyon seçeneği</span><span class="mk-deger">${u.laminasyon ? 'Açık — müşteri mat ya da parlak laminasyon seçebilir' : 'Kapalı — laminasyon seçeneği yok'}</span></button></li></ul>` : ''}`;
   } else if (sekme === 'yazi') {
@@ -2598,13 +2600,13 @@ function yayinOnay() {
       <div id="kontrol">${!kontrolBitti ? '<div class="aciklama-not perde-not2">Kontrol ediliyor: boş yazı, eksik fotoğraf, açılmayan bağlantı…</div>'
         : !U.length ? '<div class="durum iyi">✓ Kontrol tamam: boş zorunlu yazı yok; fotoğraflar ve bağlantılar yerinde.</div>'
         : `<div class="${agir ? 'hata-kutu' : 'uyari'} bosluksuz"><b>${agir ? 'Yayından önce düzeltilmesi gerekenler' : 'Kontrol uyarıları'}</b><ul>${U.map((x) => `<li>${x.id ? `<button class="bag-dugme" data-git="${kacir(x.id)}">${kacir(x.ad)} ›</button>` : kacir(x.ad)}: ${kacir(x.s)}</li>`).join('')}</ul></div>${agir ? '' : '<label class="anahtar"><input type="checkbox" id="ukontrol"><span>Uyarıları gördüm, yine de yayınla</span></label>'}`}</div>
-      <div class="aciklama-not perde-not2">Hepsi tek seferde gönderilir; site yaklaşık 2 dakikada güncellenir. Yayın başarısız olursa değişiklikleriniz telefonda kalır, site eski haliyle çalışmaya devam eder.</div>
+      <div class="aciklama-not perde-not2">Hepsi tek seferde gönderilir; site yaklaşık 2 dakikada güncellenir. Yayın başarısız olursa değişiklikleriniz taslakta kalır, site eski haliyle çalışmaya devam eder.</div>
       <button class="dugme yesil tam" id="evet" ${!kontrolBitti || agir ? 'disabled' : ''}>Şimdi yayınla</button>
       <button class="dugme tam ara-bosluk" id="hayir">Henüz değil</button>
       <button class="dugme tehlike tam ara-bosluk" id="hepsi">Yayınlanmamış değişiklikleri sil</button>`
       : '<div class="durum iyi">✓ Yayın bekleyen değişiklik yok.</div><button class="dugme tam ara-bosluk" id="hayir">Kapat</button>'}
-      <div class="bolum perde-bolum">Önceki yayınlar (bu telefondan)</div>
-      ${G.length ? G.slice(-5).reverse().map((g) => `<div class="gecmis-satir"><span>${kacir(tarihYaz(g.zaman))} · ${g.n} değişiklik${g.geriAlindi ? ' · geri alındı' : ''}</span>${g === son && !g.geriAlindi && !g.geriAlma ? '<button id="sonGeri">Bu yayını geri al</button>' : ''}</div>`).join('') : '<div class="aciklama-not perde-not">Bu telefondan henüz yayın yapılmadı.</div>'}`;
+      <div class="bolum perde-bolum">Önceki yayınlar (bütün cihazlardan)</div>
+      ${G.length ? G.slice(-5).reverse().map((g) => `<div class="gecmis-satir"><span>${kacir(tarihYaz(g.zaman))} · ${g.n} değişiklik${g.geriAlindi ? ' · geri alındı' : ''}</span>${g === son && !g.geriAlindi && !g.geriAlma ? '<button id="sonGeri">Bu yayını geri al</button>' : ''}</div>`).join('') : '<div class="aciklama-not perde-not">Henüz panelden yayın yapılmadı.</div>'}`;
     $('#hayir', p).onclick = () => p.remove();
     p.querySelectorAll('[data-geri]').forEach((b) => b.onclick = async () => { try { await islemGeriAl(gruplar[+b.dataset.geri]); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); } bildir('Geri alındı'); ciz(); if (!D.islemler.length) kontrolBitti = true; ciz4(); });
     p.querySelectorAll('[data-git]').forEach((b) => b.onclick = () => { p.remove(); git({ ad: 'album', id: b.dataset.git }); });
