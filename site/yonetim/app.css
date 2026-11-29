@@ -162,3 +162,4 @@ details.ak[open] .ok{transform:rotate(90deg)}
 .kapali-kutu{margin:10px 16px}.kapali-kutu .dugme{margin-top:10px}
 
 .logo-kutu{background:#fff;border:1px solid var(--cizgi,#ddd);border-radius:10px;padding:14px;margin:8px 0;text-align:center}.logo-kutu img{max-width:100%;max-height:90px}
+.logo-kutu.koyu{background:#151515;border-color:#151515}

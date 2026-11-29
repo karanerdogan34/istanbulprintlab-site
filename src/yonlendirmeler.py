@@ -31,13 +31,16 @@ def uygula(dist, kaynak=KAYNAK):
     except ValueError:
         raise SystemExit('content/yonlendirmeler.json okunamadı (bozuk JSON).')
     satirlar, goruldu = [], set()
+    kok = lambda a: str(a or '').split('#', 1)[0].rstrip('/')
+    eskiler = {kok(x.get('eski')) for x in K}
     for x in K:
         eski, yeni = str(x.get('eski') or '').strip(), str(x.get('yeni') or '').strip()
         neden = ('eski adres / ile başlamalı ve boşluk içermemeli' if not ESKI.match(eski) or eski == '/' else
                  'bu adres yönlendirilemez' if YASAK.match(eski) else
                  'aynı eski adres iki kez' if eski.rstrip('/') in goruldu else
                  'yeni adres sitede yok' if not _hedef_var(dist, yeni) else
-                 'eski ve yeni adres aynı' if eski.rstrip('/') == yeni.rstrip('/') else '')
+                 'eski ve yeni adres aynı' if eski.rstrip('/') == yeni.rstrip('/') else
+                 'zincir ya da döngü (yeni adres başka bir yönlendirmenin eski adresi)' if kok(yeni) in eskiler else '')
         if neden:
             print('  Uyarı: yönlendirme atlandı (%s → %s): %s' % (eski, yeni, neden))
             continue

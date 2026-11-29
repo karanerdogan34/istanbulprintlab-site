@@ -815,7 +815,7 @@ function logoDuzenle() {
   let dosya = null;
   const p = perde(`<h2>Logo</h2>
     <div class="aciklama-not perde-not">Sitenin üstündeki ve altındaki logo, bütün dillerde. Arka planı şeffaf, yatay bir <b>PNG</b> yükleyin (en az 600 piksel genişlik, en fazla 500 KB). Sipariş sayfalarında logo yazıyla gösterilir; orası değişmez.</div>
-    <div class="logo-kutu"><img id="loz" src="${kacir(D.onizleme[simdi] || simdi)}" alt=""></div>
+    <div class="logo-kutu"><img id="loz" src="${kacir(D.onizleme[simdi] || simdi)}" alt=""></div><div class="logo-kutu koyu"><img id="loz2" src="${kacir(D.onizleme[simdi] || simdi)}" alt=""></div><div class="aciklama-not">Üstte açık zeminde (sitenin üstü), altta koyu zeminde nasıl göründüğü.</div>
     <input type="file" id="ldosya" accept="image/png" hidden>
     <button class="dugme tam ara-bosluk" id="lsec">Yeni logo seç (PNG)</button>
     <div id="luy"></div><button class="dugme ana tam ara-bosluk" id="kaydet" disabled>Taslağa kaydet</button>
@@ -828,7 +828,7 @@ function logoDuzenle() {
     if (F.type !== 'image/png') return hata('Dosya PNG olmalı.');
     if (F.size > 500 * 1024) return hata('Dosya 500 KB’tan büyük; daha küçük bir PNG seçin.');
     const u = URL.createObjectURL(F); const im = new Image();
-    im.onload = () => { if (im.naturalWidth < 600) return hata('Logo en az 600 piksel genişliğinde olmalı (bu ' + im.naturalWidth + ').'); if (im.naturalWidth < im.naturalHeight) return hata('Logo yatay olmalı.'); dosya = F; $('#loz', p).src = u; $('#luy', p).innerHTML = ''; $('#kaydet', p).disabled = false; };
+    im.onload = () => { if (im.naturalWidth < 600) return hata('Logo en az 600 piksel genişliğinde olmalı (bu ' + im.naturalWidth + ').'); if (im.naturalWidth < im.naturalHeight) return hata('Logo yatay olmalı.'); dosya = F; $('#loz', p).src = u; $('#loz2', p).src = u; $('#luy', p).innerHTML = ''; $('#kaydet', p).disabled = false; };
     im.onerror = () => hata('Dosya açılamadı.'); im.src = u;
   };
   const def = { yol: ['logo'], ad: 'Logo', tip: 'satir' };
@@ -869,7 +869,7 @@ function googleListeEkrani() {
   const G = gorunenAlbum(al).veri.google || {};
   const L = (GOOGLE_LISTE || []).map((x) => ({ ...x, ...(G[x.yol] || {}), _bekliyor: D.islemler.some((i) => i.album === 'gorunum' && i.yol[0] === 'google' && i.yol[1] === x.yol) }));
   kok.innerHTML = `${ustCubuk('Google’da görünüm')}
-    <div class="aciklama-not">Google aramasında sayfanızın altında çıkan mavi başlık ve kısa açıklama. Başlık 60, açıklama 155 harfi geçmesin. Sık değiştirmeyin: Google her değişikliği yeniden değerlendirir.</div>
+    <div class="aciklama-not">Google aramasında sayfanızın altında çıkan mavi başlık ve kısa açıklama. Önerilen uzunluk: başlık en fazla 60, açıklama en fazla 155 harf. Sık değiştirmeyin: Google her değişikliği yeniden değerlendirir.</div>
     ${GOOGLE_LISTE ? '' : '<div class="aciklama-not">Yükleniyor…</div>'}
     <ul class="liste kartlar">${L.map((x, n) => `<li><button class="metin-kart" data-n="${n}"><span class="mk-ad">${kacir(x.yol)}${x._bekliyor ? ' <span class="rozet">değişti</span>' : ''}</span><span class="mk-deger"><b>${kacir(x.baslik)}</b><br>${kacir((x.aciklama || 'Açıklama yok').slice(0, 120))}</span></button></li>`).join('')}</ul>`;
   kok.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { const x = L[+b.dataset.n]; const s = googleSahibi(x.yol); if (s) return git(s.git); googleSayfaDuzenle(x); });
@@ -905,6 +905,9 @@ async function yonlendirmeDogrula(o, L, n) {
   if (!/^\/[^\s]*$|^https:\/\/[a-z0-9.-]+(\/[^\s]*)?$/.test(o.yeni)) return 'Gideceği adres / ile ya da https:// ile başlamalı.';
   if (o.eski.replace(/\/$/, '') === o.yeni.replace(/\/$/, '')) return 'Eski ve yeni adres aynı.';
   if (L.some((x, i) => i !== n && String(x.eski).replace(/\/$/, '') === o.eski.replace(/\/$/, ''))) return 'Bu eski adres için zaten bir yönlendirme var.';
+  const kok = (a) => String(a || '').split('#')[0].replace(/\/$/, '');
+  if (L.some((x, i) => i !== n && kok(x.eski) === kok(o.yeni))) return 'Gideceği adres de başka bir yönlendirmenin eski adresi; zincir ya da döngü olur. Doğrudan son adresi yazın.';
+  if (L.some((x, i) => i !== n && kok(x.yeni) === kok(o.eski))) return 'Başka bir yönlendirme bu eski adrese gidiyor; önce onu doğrudan yeni adrese çevirin (zincir ya da döngü olur).';
   const var_ = async (y) => { try { const r = await fetch(y, { method: 'HEAD', cache: 'no-store', redirect: 'manual' }); return r.status === 200; } catch (_) { return null; } };
   if (o.yeni.startsWith('/')) { const v = await var_(o.yeni.split('#')[0]); if (v === false) return 'Gideceği adres sitede bulunamadı: ' + o.yeni; }
   if (await var_(o.eski) === true) return 'Eski adreste şu an bir sayfa var; yönlendirme çalışmaz. Bir hizmet sayfasını kaldırmak için o sayfanın “Kapat” düğmesini kullanın.';
@@ -1425,7 +1428,7 @@ const SEMA = {
   durum: { metin: [{ yol: ['kapali'], ad: 'Kapalı hizmetler', tip: 'liste', oge: 'metin', ogeAd: 'Sayfa' }] },
   yonlendirmeler: { metin: [
       { yol: ['kurallar'], ad: 'Yönlendirmeler', tip: 'liste', oge: 'kart', ogeAd: 'Yönlendirme', baslikAlan: 'eski', ozet: (o) => o.eski + ' → ' + o.yeni + (o.kalici === false ? ' · geçici' : ''),
-        alanlar: [['eski', 'Eski adres (örn. /eski-sayfa/ ya da https://www.istanbulprintlab.com/eski-sayfa/)', 'adres'], ['yeni', 'Gideceği adres (örn. /sticker-baski/)', 'adres'], ['kalici', 'Kalıcı (Google eski adresi unutur). Kapalıysa geçici.', 'anahtar']],
+        alanlar: [['eski', 'Eski adres (örn. /eski-sayfa/ ya da https://www.istanbulprintlab.com/eski-sayfa/)', 'adres'], ['yeni', 'Gideceği adres (örn. /sticker-baski/)', 'adres'], ['kalici', 'Kalıcı yönlendirme (eski adres bir daha kullanılmayacaksa açık bırakın; geçiciyse kapatın)', 'anahtar']],
         dogrula: yonlendirmeDogrula },
     ] },
   yabanci: { metin: [
@@ -1846,7 +1849,16 @@ function metinDegisikligiOzeti(i) {
   const def = al && alanBul(al.tur, i.yol);
   const ad = def ? def.ad : i.yol.join(' › ');
   const fiyat = /\{\{/.test(metinleri([i.eski, i.yeni]).join(' ')) ? ' <span class="rozet">fiyat içeriyor</span>' : '';
-  if (i.tur === 'liste') return `${kacir(ad)}: ${(i.eski || []).length} → ${(i.yeni || []).length} öğe${fiyat}`;
+  if (i.tur === 'liste') {
+    const E = (i.eski || []).map((x) => JSON.stringify(x)), Y = (i.yeni || []).map((x) => JSON.stringify(x));
+    const ad1 = (x) => { const o = JSON.parse(x); const t = typeof o === 'string' ? o : (o.ad || o.baslik || o.soru || o.eski || o.isim || Object.values(o).find((v) => typeof v === 'string') || ''); const z = sade(t); return z.length > 40 ? z.slice(0, 40) + '…' : z; };
+    const ek = Y.filter((x) => !E.includes(x)), cik = E.filter((x) => !Y.includes(x));
+    const parca = [];
+    if (ek.length) parca.push((cik.length && ek.length === cik.length ? 'değişen: ' : 'eklenen: ') + ek.map(ad1).map(kacir).join(', '));
+    if (cik.length && cik.length !== ek.length) parca.push('kaldırılan: ' + cik.map(ad1).map(kacir).join(', '));
+    if (!ek.length && !cik.length) parca.push('sıra değişti');
+    return `${kacir(ad)}: ${parca.join(' · ')}${fiyat}`;
+  }
   if (typeof i.yeni === 'boolean') return `${kacir(ad)}: ${i.yeni ? 'açıldı' : 'kapatıldı'}`;
   if (def && def.tip === 'gorsel') return `${kacir(ad)}: yeni fotoğraf <img class="ozet-kucuk" src="${kacir(resimAdresi(i.yeni))}" alt="">`;
   const k = (s) => { s = sade(s); return s.length > 50 ? s.slice(0, 50) + '…' : s; };
