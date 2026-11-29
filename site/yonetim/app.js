@@ -381,10 +381,10 @@ function anaEkran() {
     ${baslik(1, 'Üst kısım', 'Menü ve telefon menüsü', bS('menu_ust', 'Üst menü ve telefon menüsü', 'Bağlantı yazıları, sıraları, adresleri'), bolumBekleyen('menu_ust'))}
     ${baslik(2, 'Ana sayfa', 'Sitedeki sırayla 12 bölüm', anaIc, albumSay('anasayfa', 'yorumlar', 'html:site/index.html', 'siparisFiyat'))}
     ${baslik(3, 'Hizmet sayfaları', sayfalar.length + ' sayfa · yeni ekleyin, kaldırın', anaSatir('+ Yeni hizmet sayfası', 'Yeni bir hizmet için sayfa oluşturun', 'data-yenihizmet', 0) + sayfalar.map((a) => aS(a.id, a.ad, (hizmetKapali(a.sayfa) ? 'KAPALI · sitede görünmüyor · ' : a.yeni ? 'YENİ · henüz sitede değil · ' : '') + a.sayfa)).join(''), D.islemler.filter((i) => sayfalar.some((a) => a.id === i.album) || i.album === 'durum').length)}
-    ${baslik(4, 'Bilgi sayfaları', 'Hakkımızda, projeler, rehberler, semtler', aS('html:site/hakkimizda/index.html') + aS('html:site/kurumsal/index.html') + aS('html:site/teslimat-ve-kargo/index.html') + aS('html:site/siparis-durumu/index.html')
+    ${baslik(4, 'Bilgi sayfaları', 'Hakkımızda, projeler, rehberler, semtler', aS('html:site/hakkimizda/index.html') + aS('html:site/kurumsal/index.html') + aS('html:site/teslimat-ve-kargo/index.html')
       + vakalar.map((a) => aS(a.id, a.ad, 'Vaka çalışması · ' + a.sayfa)).join('') + anaSatir('+ Yeni vaka çalışması', '', 'data-yenivaka', 0)
       + aS('projeler', 'Fotoğraf galerisi', '/galeri/') + html('rehber').map((a) => aS(a.id, a.ad, 'Rehber')).join('') + html('semt').map((a) => aS(a.id, a.ad, 'Semt sayfası')).join('')
-      + '<li class="ak-not">KVKK, sözleşmeler ve iade metinleri yasal metin olduğu için panelden değişmez.</li>', 0)}
+      + html('yasal').map((a) => aS(a.id, a.ad, 'Yasal metin')).join('') + aS('html:site/siparis-durumu/index.html', 'Sipariş durumu sorgulama') + anaSatir('Ödeme ve “bulunamadı” sayfaları', 'Yazıları', 'data-git="sistem"', 0), 0)}
     ${baslik(5, 'Alt kısım', 'İletişim bilgileri ve alt bağlantılar', aS('iletisim', 'İletişim bilgileri', 'Telefon, e-posta, adres · bütün sayfalarda') + bS('menu_alt', 'Alt kısımdaki bağlantılar', 'Hizmetler, Araçlar, Kurumsal sütunları'), albumSay('iletisim') + bolumBekleyen('menu_alt'))}
     ${baslik(6, 'Fiyat ve sipariş kuralları', 'Asgari sipariş, kargo, yurt dışı farkı, diğer fiyatlar', anaSatir('Genel kurallar', 'Asgari sipariş, ücretsiz kargo sınırı, kargo ücreti, yurt dışı çarpanı', 'data-git="kurallar"', 0)
       + anaSatir('Ürün fiyatları', 'Hesaplayıcılardaki bütün fiyatlar', 'data-album="siparisFiyat"', albumSay('siparisFiyat'))
@@ -1504,6 +1504,7 @@ function htmlAlbumleri(hi, hr) {
   ekle('site/kurumsal/index.html', 'Kurumsal', 'bilgi', 'Bilgi sayfası');
   for (const [d, ad] of HTML_HIZMET) ekle(`site/${d}/index.html`, ad, 'hizmet', 'Hizmet sayfası');
   ekle('site/teslimat-ve-kargo/index.html', 'Teslimat ve kargo', 'bilgi', 'Bilgi sayfası');
+  for (const [d, ad] of [['kvkk', 'KVKK aydınlatma metni'], ['mesafeli-satis-sozlesmesi', 'Mesafeli satış sözleşmesi'], ['on-bilgilendirme-formu', 'Ön bilgilendirme formu'], ['iade-ve-degisim', 'İade ve değişim'], ['cerez-politikasi', 'Çerez politikası']]) ekle(`site/${d}/index.html`, ad, 'yasal', 'Yasal metin');
   ekle('site/siparis-durumu/index.html', 'Sipariş durumu sorgulama', 'bilgi', 'Bilgi sayfası');
   ekle('site/istanbul/index.html', 'İstanbul (semtler ana sayfası)', 'semt', 'Semt sayfaları girişi');
   for (const e of (hi || [])) if (e.type === 'tree' && /^[a-z0-9-]+$/.test(e.name)) { const k = e.name.replace(/-dijital-baski$/, ''); ekle(`site/istanbul/${e.name}/index.html`, SEMT_AD[k] || guzelAd(k), 'semt', 'Semt sayfası'); }
@@ -1686,6 +1687,7 @@ function htmlDuzenle(al, anahtar, baslangic) {
     <div class="sayac" id="sy"></div>
     ${degiskenler(String(ilk || '')).length ? `<div class="kilit-not">🔒 ${kacir(degiskenler(String(ilk)).join(', '))} otomatik fiyattır; değiştirmeyin.</div>` : ''}
     ${/\*\*|\]\(/.test(String(ilk || '')) ? '<div class="aciklama-not perde-not">** arasındaki yazı kalın görünür. [yazı](adres) bir bağlantıdır: yazısını değiştirebilirsiniz, adresini değil.</div>' : ''}
+    ${al.grup === 'yasal' && !meta ? '<div class="uyari kucuk-uyari"><b>Hukuki metin.</b> Bu yazı müşteriyle aranızdaki sözleşmenin ya da yasal bilgilendirmenin parçasıdır. Değişiklikten siz sorumlusunuz; önemli değişikliklerde avukatınıza ya da mali müşavirinize danışın.</div>' : ''}
     <div id="uy"></div>
     <button class="dugme ana tam" id="kaydet">Taslağa kaydet</button>
     ${bekliyor ? '<button class="dugme tam ara-bosluk" id="geri2">Bu değişikliği geri al (sitedeki hale dön)</button>' : ''}
@@ -1701,6 +1703,7 @@ function htmlDuzenle(al, anahtar, baslangic) {
     const v = oku().trim();
     const hata = bosHatasi(def, v) || korumaHatasi(eskiMetin, v);
     if (hata) { $('#uy', p).innerHTML = `<div class="hata-kutu bosluksuz">${kacir(hata)}</div>`; return; }
+    if (al.grup === 'yasal' && !meta && !confirm('Bu bir hukuki metin. Değişikliği kontrol ettiniz ve sorumluluğunu alıyor musunuz?')) return;
     const yeniHam = meta ? v : metindenHtml(v, eskiHam);
     if (!meta && !HTML_IZINLI.test(yeniHam)) { $('#uy', p).innerHTML = '<div class="hata-kutu bosluksuz">Yazıda izin verilmeyen biçim var.</div>'; return; }
     const kalan = D.islemler.filter((i) => !(i.album === al.id && i.anahtar === anahtar));
