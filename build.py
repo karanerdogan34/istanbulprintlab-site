@@ -234,7 +234,7 @@ def galeri():
 # ---------- fiyatlar ----------
 TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|:ham)?\}\}')
 HER_TOK = re.compile(r'\{\{[^{}]{0,40}\}\}')
-KDV_DAHIL = {'takvim_cerceveli'}
+KDV_DAHIL = {'takvim', 'takvim_cerceveli'}
 # Her fiyat için makul aralık (TL). Dışında kalan değer derlemeyi durdurur.
 ARALIK = {'asgari': (0, 20000), 'kargo_esik': (0, 200000), 'kargo_ucreti': (0, 5000), 'kargo_max_m2': (1, 1000), 'rollup': (500, 50000)}
 VARSAYILAN_ARALIK = (50, 30000)
@@ -646,6 +646,17 @@ def llms_txt():
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S)
         ad = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip()) if h1 else yol
         urunler.append('- [%s](%s/%s/): %s + KDV / %s%s' % (ad, taban, yol, tl(r[0]), birimler.get(r[1], r[1]), ' (en düşük fiyat; seçeneğe göre değişir)' if r[2] else ''))
+    # İngilizce ürün sayfaları (Türkçe karşılığı olan, dizine açık her /en/ ürün sayfası)
+    en_urunler = []
+    for f in sorted(glob.glob('%s/en/*/index.html' % DIST)):
+        t = open(f, encoding='utf-8').read()
+        if re.search(r'<meta name="robots" content="[^"]*noindex', t) or f.split('/')[-2] in ('privacy', 'order-status', 'projects', 'siparis', 'odeme'):
+            continue
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+        if not h1:
+            continue
+        ad = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip())
+        en_urunler.append('- [%s](%s/en/%s/)' % (ad, taban, f.split('/')[-2]))
     teklif = []
     for yol, ad in (('pirinc-tabela', 'Pirinç tabela'), ('rulo-etiket-baski', 'Rulo etiket baskı'), ('ofis-cam-filmi', 'Ofis cam filmi ve kumlama folyo'),
                     ('yilbasi-ayakli-fotoblok', 'Yılbaşı ayaklı fotoblok (AVM ve mağazalar)'), ('folyo-kaplama', 'Folyo kaplama'), ('cam-yazisi-uygulama', 'Cam yazısı uygulama')):
@@ -683,6 +694,7 @@ def llms_txt():
         '- E-posta: info@istanbulprintlab.com',
         '- Çalışma saatleri: Pazartesi–Cumartesi 09:00–19:00',
         '- Instagram: https://www.instagram.com/istanbulprintlab',
+        '- Google İşletme Profili (harita ve yorumlar): https://maps.google.com/?cid=11540116692720624947',
         '- Site: %s/' % taban,
         '',
         '---',
@@ -705,11 +717,15 @@ def llms_txt():
         '- International shipping is paid by the buyer. We find the cheapest suitable carrier and tell you the shipping cost before you pay.',
         '- We print with original Mimaki ink certified GREENGUARD Gold.',
         '',
+        '## Products (English pages; the same pages exist in every language, e.g. /ru/stickers/)',
+    ] + en_urunler + [
+        '',
         '## Contact',
         '- Workshop: Fikirtepe Mah. Dispanser Sok. No:50/A-B, Kadıköy / Istanbul, Türkiye',
         '- Phone and WhatsApp: +90 532 523 73 64',
         '- Email: info@istanbulprintlab.com',
         '- Opening hours: Monday–Saturday 09:00–19:00 (GMT+3)',
+        '- Google Business Profile (map and reviews): https://maps.google.com/?cid=11540116692720624947',
         '',
     ])
     yaz('%s/llms.txt' % DIST, metin)
@@ -893,11 +909,142 @@ def main():
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)
+    print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())
+    print('Paylaşım görseli (logo):', paylasim_gorseli())
+    print('Site haritasından çıkarılan dizine kapalı/olmayan adres:', site_haritasi_temizle())
     eksik = ic_baglanti_kontrol()
     if eksik:
         raise S.IcerikHatasi('Sitede kırık iç bağlantı var: %s' % ', '.join(sorted(eksik)[:10]))
     print('Derleme tamam.')
 
+
+
+# ---------- Paylaşım görseli: WhatsApp / sosyal medya önizlemesinde IstanbulPrintLab logosu (bütün sayfalar) ----------
+SITE_ADRES = 'https://www.istanbulprintlab.com'
+PAYLASIM = dict(url=SITE_ADRES + '/img/paylasim-logo.jpg', en=1200, boy=630, alt='IstanbulPrintLab')
+
+
+def paylasim_gorseli():
+    n = 0
+    for f in glob.glob('%s/**/*.html' % DIST, recursive=True):
+        s = oku(f)
+        if '</head>' not in s:
+            continue
+        s2 = re.sub(r'<meta property="og:image(?::[a-z]+)?" content="[^"]*">\n?', '', s)
+        s2 = re.sub(r'<meta name="twitter:image(?::alt)?" content="[^"]*">\n?', '', s2)
+        if s2 == s and 'property="og:title"' not in s:
+            continue  # paylaşım etiketi olmayan teknik sayfalar
+        etiket = ('<meta property="og:image" content="%s">\n<meta property="og:image:width" content="%d">\n<meta property="og:image:height" content="%d">\n'
+                  '<meta property="og:image:alt" content="%s">\n<meta name="twitter:image" content="%s">\n') % (
+            PAYLASIM['url'], PAYLASIM['en'], PAYLASIM['boy'], PAYLASIM['alt'], PAYLASIM['url'])
+        if 'name="twitter:card"' not in s2:
+            etiket += '<meta name="twitter:card" content="summary_large_image">\n'
+        s2 = s2.replace('</head>', etiket + '</head>', 1)
+        if s2 != s:
+            yaz(f, s2); n += 1
+    return n
+
+
+# ---------- İşletme yapısal verisi (Google + yapay zekâ): logo, konum, Google İşletme Profili, 10 dil ----------
+ISLETME = dict(
+    harita='https://maps.google.com/?cid=11540116692720624947',  # Google İşletme Profili
+    enlem=40.9917007, boylam=29.0510231, posta='34720',
+    logo=SITE_ADRES + '/img/logo-ipl-black.png',
+    gorseller=[SITE_ADRES + '/img/paylasim-logo.jpg', SITE_ADRES + '/img/paravan-birgen-aksam.webp', SITE_ADRES + '/img/gercek-cam-magaza.webp',
+               SITE_ADRES + '/img/pirinc-yonlendirme.webp'],
+    fiyat='₺₺',
+    aciklama={
+        'tr': 'İstanbul Kadıköy’de dijital baskı atölyesi: sticker, etiket, folyo, branda, afiş, poster, foreks, fotoblok, one way vision, duvar kağıdı, kartvizit, davetiye ve DTF baskı. Fiyat sitede anında hesaplanır; Türkiye geneline ve dünyaya gönderim.',
+        'en': 'Digital print workshop in Kadıköy, Istanbul: stickers, labels, printed vinyl, banners, posters, foam boards, one way vision, wallpaper, business cards, invitations and DTF transfers. Instant online prices; shipping across Türkiye and worldwide.',
+        'ru': 'Мастерская цифровой печати в Кадыкёе, Стамбул: наклейки, этикетки, плёнка, баннеры, постеры, фотоблоки, one way vision, обои, визитки, приглашения и DTF. Мгновенный расчёт цены онлайн; доставка по Турции и всему миру.',
+        'ar': 'ورشة طباعة رقمية في قاضي كوي، إسطنبول: ستيكرات وملصقات وفينيل مطبوع وبانرات وبوسترات وفوم بورد وون واي فيجن وورق جدران وبطاقات عمل ودعوات وطباعة DTF. أسعار فورية أونلاين؛ شحن داخل تركيا وإلى العالم.',
+        'de': 'Digitaldruckwerkstatt in Kadıköy, Istanbul: Aufkleber, Etiketten, bedruckte Folie, Banner, Poster, Fotoblöcke, One Way Vision, Tapeten, Visitenkarten, Einladungen und DTF-Transfers. Sofortpreis online; Versand in der Türkei und weltweit.',
+        'fr': 'Atelier d’impression numérique à Kadıköy, Istanbul : stickers, étiquettes, vinyle imprimé, bâches, affiches, panneaux mousse, one way vision, papier peint, cartes de visite, faire-part et transferts DTF. Prix instantané en ligne ; livraison en Turquie et dans le monde.',
+        'es': 'Taller de impresión digital en Kadıköy, Estambul: pegatinas, etiquetas, vinilo impreso, lonas, pósteres, cartón pluma, one way vision, papel pintado, tarjetas de visita, invitaciones y transferencias DTF. Precio al instante online; envíos a Turquía y a todo el mundo.',
+        'it': 'Laboratorio di stampa digitale a Kadıköy, Istanbul: adesivi, etichette, vinile stampato, striscioni, poster, pannelli forex, one way vision, carta da parati, biglietti da visita, inviti e transfer DTF. Prezzo immediato online; spedizioni in Turchia e in tutto il mondo.',
+        'ur': 'کادیکوئے، استنبول میں ڈیجیٹل پرنٹنگ ورکشاپ: اسٹیکرز، لیبلز، پرنٹڈ وینائل، بینرز، پوسٹرز، فوم بورڈ، ون وے ویژن، وال پیپر، بزنس کارڈز، دعوتی کارڈز اور DTF ٹرانسفر۔ آن لائن فوری قیمت؛ ترکی اور دنیا بھر میں ترسیل۔',
+        'fa': 'کارگاه چاپ دیجیتال در قاضی‌کوی، استانبول: برچسب، لیبل، وینیل چاپی، بنر، پوستر، فوم‌برد، وان‌وی‌ویژن، کاغذ دیواری، کارت ویزیت، کارت دعوت و انتقال DTF. قیمت فوری آنلاین؛ ارسال به سراسر ترکیه و جهان.'})
+TUM_DILLER = ['tr', 'en', 'ru', 'ar', 'de', 'fr', 'es', 'it', 'ur', 'fa']
+
+
+def _sema_duzelt(j, dil):
+    dugumler = j.get('@graph') if isinstance(j, dict) and '@graph' in j else [j]
+    for d in dugumler:
+        if not isinstance(d, dict):
+            continue
+        t = d.get('@type')
+        if t in ('LocalBusiness', 'Organization'):
+            same = [x for x in (d.get('sameAs') or []) if x != ISLETME['harita']]
+            d['sameAs'] = same + [ISLETME['harita']]
+            d['logo'] = ISLETME['logo']
+            d.setdefault('description', ISLETME['aciklama'].get(dil, ISLETME['aciklama']['en']))
+        if t == 'LocalBusiness':
+            d['image'] = ISLETME['gorseller']
+            d['priceRange'] = ISLETME['fiyat']
+            d['hasMap'] = ISLETME['harita']
+            d['geo'] = {'@type': 'GeoCoordinates', 'latitude': ISLETME['enlem'], 'longitude': ISLETME['boylam']}
+            adr = d.get('address')
+            if isinstance(adr, dict):
+                adr.setdefault('postalCode', ISLETME['posta'])
+        if t == 'WebSite':
+            d['inLanguage'] = TUM_DILLER
+            d.setdefault('publisher', {'@id': SITE_ADRES + '/#kurum'})
+    return j
+
+
+def sema_tamamla():
+    n = 0
+    for f in glob.glob('%s/**/*.html' % DIST, recursive=True):
+        s = oku(f)
+        if '"LocalBusiness"' not in s and '"WebSite"' not in s:
+            continue
+        m = re.search(r'<html lang="([a-z]{2})', s)
+        dil = m.group(1) if m else 'tr'
+        def r(mm):
+            try:
+                j = json.loads(mm.group(2))
+            except ValueError:
+                return mm.group(0)
+            if '"LocalBusiness"' not in mm.group(2) and '"WebSite"' not in mm.group(2) and '"Organization"' not in mm.group(2):
+                return mm.group(0)
+            return mm.group(1) + json.dumps(_sema_duzelt(j, dil), ensure_ascii=False) + mm.group(3)
+        s2 = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', r, s, flags=re.S)
+        if s2 != s:
+            yaz(f, s2); n += 1
+    return n
+
+
+# ---------- Site haritası: dizine kapalı (noindex) ya da var olmayan adresler haritada ve dil bağlantılarında yer almaz ----------
+def _dizinlenir(url):
+    if not url.startswith(SITE_ADRES + '/'):
+        return False
+    yol = url[len(SITE_ADRES):]
+    f = os.path.join(DIST, yol.lstrip('/'), 'index.html') if yol.endswith('/') else os.path.join(DIST, yol.lstrip('/'))
+    if not os.path.exists(f):
+        return False
+    s = oku(f)
+    return not re.search(r'<meta name="robots" content="[^"]*noindex', s)
+
+
+def site_haritasi_temizle():
+    p = '%s/sitemap.xml' % DIST
+    sm = oku(p)
+    onbellek = {}
+    def ok(u):
+        if u not in onbellek:
+            onbellek[u] = _dizinlenir(u)
+        return onbellek[u]
+    cikan = []
+    def url_blok(m):
+        b = m.group(0)
+        loc = re.search(r'<loc>([^<]*)</loc>', b).group(1)
+        if not ok(loc):
+            cikan.append(loc)
+            return ''
+        return re.sub(r'<xhtml:link rel="alternate" hreflang="[^"]*" href="([^"]*)"/>', lambda mm: mm.group(0) if ok(mm.group(1)) else '', b)
+    sm2 = re.sub(r'<url>.*?</url>\n?', url_blok, sm, flags=re.S)
+    yaz(p, sm2)
+    return len(cikan)
 
 # ---------- Ürün sayfası üst şeridi: başlangıç fiyatı + "Fiyatı hesapla" / WhatsApp (reklamdan gelen mobil ziyaretçi ilk ekranda görsün) ----------
 SERIT_CSS = ('<style>.hs{margin-top:16px;display:grid;gap:12px}.hs-fiyat{margin:0;font-size:17px}.hs-fiyat b{font-size:22px;font-weight:600}'

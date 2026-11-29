@@ -99,7 +99,6 @@ header.site .wrap{height:80px;display:flex;align-items:center;justify-content:sp
 .hero-medya{position:relative;margin:0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--stone);box-shadow:0 18px 34px -24px rgba(43,38,34,.55)}
 .hero-medya img,.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero-video{opacity:0;transition:opacity .6s ease}.hero-video.oynuyor{opacity:1}
-@media (max-width:760px){.hero-video{display:none}}
 .hero h1 small{display:block;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500;line-height:1.4;margin-bottom:20px}
 .hero .cats{display:flex;flex-wrap:wrap;gap:8px}
 .heroimgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:300px 220px;gap:12px}
@@ -519,7 +518,7 @@ body.kilit{overflow:hidden}
 </div>
 <figure class="hero-medya">
 <picture><source media="(max-width:760px)" type="image/webp" srcset="/img/hero/poster-acma-son-768.webp"><source media="(max-width:760px)" srcset="/img/hero/poster-acma-son.jpg"><source type="image/webp" srcset="/img/hero/poster-acma-kapak.webp"><img class="hero-kapak" src="/img/hero/poster-acma-kapak.jpg" alt="Atölyede ahşap masaya serilen renkli poster baskı" width="1280" height="720" fetchpriority="high" decoding="async"></picture>
-<video class="hero-video" data-src="/img/hero/poster-acma.mp4" muted playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
+<video class="hero-video" data-src="/img/hero/poster-acma.mp4" data-src-tel="/img/hero/poster-acma-768.mp4" muted playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
 </figure>
 </section>
 
@@ -1076,8 +1075,9 @@ function hash(){if(location.hash==='#projeler'||location.hash==='#ne-yapiyoruz')
 window.addEventListener('hashchange',hash);hash();})();</script>
 <script>(function(){var v=document.querySelector('.hero-video');if(!v)return;
 var m=window.matchMedia,c=navigator.connection;
-if(!m||!m('(min-width:761px)').matches||m('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData))return;
-function bas(){v.src=v.getAttribute('data-src');v.addEventListener('playing',function(){v.classList.add('oynuyor')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){});}
+if(!m||m('(prefers-reduced-motion: reduce)').matches||(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))))return;
+var tel=m('(max-width:760px)').matches;
+function bas(){v.src=tel?(v.getAttribute('data-src-tel')||v.getAttribute('data-src')):v.getAttribute('data-src');v.addEventListener('playing',function(){v.classList.add('oynuyor')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){});}
 if(document.readyState==='complete')bas();else window.addEventListener('load',bas,{once:true});})();</script>
 </body>
 </html>

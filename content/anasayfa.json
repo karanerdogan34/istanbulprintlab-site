@@ -181,7 +181,7 @@
       "ust_yazi": "Sezon ürünü",
       "baslik": "2027 ajanda takvim poster",
       "aciklama": "70×100 cm · 12 renk · çerçeveli seçenek 61×91 cm",
-      "fiyat": "Poster {{takvim}} ₺ + KDV · Çerçeveli {{takvim_cerceveli}} ₺ (KDV dahil)",
+      "fiyat": "Poster {{takvim}} ₺ · Çerçeveli {{takvim_cerceveli}} ₺ (KDV dahil)",
       "baglanti": "/2027-ajanda-takvim/",
       "dugme": "İncele ve sipariş ver",
       "gorsel": "/img/takvim-cerceve.webp",
@@ -242,7 +242,7 @@
       "aciklama": "Ayaklı figürler, vitrin ve mağaza süslemeleri; zincir mağazalara toplu üretim.",
       "etiket": "Teklif ile",
       "baglanti": "/yilbasi-ayakli-fotoblok/",
-      "gorsel": "/img/gercek-fotoblok-avm2.webp",
+      "gorsel": "/img/gercek-fotoblok-avm.webp",
       "gorsel_aciklama": "AVM koridorunda yılbaşı ayaklı fotoblok figür",
       "goster": true
     },

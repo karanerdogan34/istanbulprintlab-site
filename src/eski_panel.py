@@ -4,7 +4,8 @@ import glob, os, re
 
 FORM = {'banners': 'branda-baski', 'display-boards': 'foreks-baski', 'foam-boards': 'fotoblok-baski',
         'mesh-banners': 'mesh-baski', 'one-way-vision': 'one-way-vision-baski', 'printed-vinyl': 'folyo-baski',
-        'stickers': 'sticker-etiket-baski'}
+        'stickers': 'sticker-etiket-baski', 'cut-vinyl-lettering': 'folyo-yazi-kesim', 'business-cards': 'kartvizit-baski',
+        'invitations': 'davetiye-baski', 'uv-dtf-transfers': 'soguk-dtf-baski', 'dtf-heat-transfers': 'sicak-dtf-baski'}
 EK = {'poster-printing': 'afis-baski', 'posters-framed-prints': 'poster-baski'}
 BAG = {'custom-wallpaper': 'duvar-kagidi-baski'}
 BASLIK = {'en': 'Get a price and order', 'ru': 'Рассчитать цену и заказать', 'de': 'Preis berechnen und bestellen',

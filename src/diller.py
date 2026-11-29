@@ -230,7 +230,7 @@ def site_haritasi(dist, gruplar):
             if m:
                 ic = re.sub(r'<xhtml:link [^>]*/>', '', m.group(1))
                 s = s.replace(m.group(0), '<url>%s%s%s</url>' % (loc, ic, a))
-            elif d in DILLER:
+            elif d != 'tr':  # İngilizce dahil, temel haritada olmayan dil sayfaları eklenir
                 yeni.append('<url>%s%s</url>' % (loc, a))
     s = s.replace('</urlset>', '\n'.join(yeni) + '\n</urlset>')
     open(p, 'w', encoding='utf-8').write(s)
