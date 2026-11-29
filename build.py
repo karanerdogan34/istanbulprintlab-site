@@ -82,15 +82,23 @@ def baslangic_fiyati(u):
     return ''
 
 
-URUN_GORSEL_ALT = {  # ürün kartı fotoğrafları: ürün, kullanıldığı yerde ve gerçek ölçeğinde
-    'folyo-baski': 'Butik vitrin camını baştan sona kaplayan baskılı folyo', 'branda-baski': 'Şantiyeyi saran baskılı branda inşaat paravanı',
-    'sticker-etiket-baski': 'Dizüstü bilgisayara yapıştırılan kesimli sticker', 'one-way-vision-baski': 'Ofis camında delikli one way vision baskı',
-    'folyo-yazi-kesim': 'Kafe vitrininde beyaz folyo yazı kesim ve açılış saatleri', 'foreks-baski': 'Ofis duvarında distans vidalı foreks levhalar',
-    'fotoblok-baski': 'AVM koridorunda ayakta duran dekupe fotoblok figür', 'afis-baski': 'Apartman balkonuna dört köşesinden iple gerdirilmiş SAHİBİNDEN SATILIK yazılı branda afiş',
-    'kartvizit-baski': 'Elde tutulan kalın kartvizit destesi', 'poster-baski': 'Oturma odası duvarında çerçevesiz poster baskı',
-    'mesh-baski': 'Bina cephesini kaplayan delikli mesh baskı', 'soguk-dtf-baski': 'Kupaya uygulanan UV DTF baskı, taşıyıcı film soyulurken',
-    'sicak-dtf-baski': 'Tişörte ütüyle uygulanan sıcak DTF transfer baskı', 'duvar-kagidi-baski': 'Çocuk odası duvarında baskılı duvar kağıdı',
-    'davetiye-baski': 'Masada zarf ve mühürle düğün davetiyesi'}
+URUN_GORSEL_ALT = {  # ürün kartı fotoğrafları (Higgsfield, Kasım 2026); yabancı dil karşılıkları ceviri_tr/*.json
+    'folyo-baski': 'Fırın vitrin camına uygulanan baskılı folyo, taşıyıcı kâğıt soyulurken',
+    'branda-baski': 'Konut şantiyesini çevreleyen “ÇOK YAKINDA” yazılı baskılı branda paravan',
+    'sticker-etiket-baski': 'Masada kesimli sticker sayfası, rulo etiketler ve logolu çıkartmalar',
+    'one-way-vision-baski': 'Kafe vitrin camında kahve ve ekmek görselli one way vision baskı',
+    'folyo-yazi-kesim': 'Ticari araç kapısında folyo yazı kesim; masada uygulanmaya hazır kesilmiş yazı',
+    'foreks-baski': 'Atölyede elde tutulan baskılı foreks levha',
+    'fotoblok-baski': 'Mağaza vitrininde geyik, Noel Baba ve çam ağacı şeklinde dekupe fotobloklar',
+    'afis-baski': 'Bahçe korkuluğuna bağlanmış SAHİBİNDEN SATILIK yazılı afiş',
+    'kartvizit-baski': 'Masada farklı kâğıtlarda kartvizit desteleri ve elde tutulan bir kartvizit',
+    'poster-baski': 'Atölye masasında İstanbul manzaralı ve desenli poster baskılar',
+    'mesh-baski': 'Cephe iskelesini kaplayan bina görselli mesh baskı',
+    'soguk-dtf-baski': 'Bardağa uygulanan UV DTF baskı, taşıyıcı film soyulurken',
+    'sicak-dtf-baski': 'Siyah tişörte ütüyle uygulanan sıcak DTF transfer baskı',
+    'duvar-kagidi-baski': 'Kafe duvarında İstanbul ve zeytin dalı desenli baskılı duvar kağıdı',
+    'davetiye-baski': 'Masada farklı tasarımlarda düğün ve etkinlik davetiyeleri, zarflarıyla',
+}
 
 
 def sayfa_var(adres):
