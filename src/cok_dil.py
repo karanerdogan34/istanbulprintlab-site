@@ -134,6 +134,9 @@ def sozluk(dil, kok='ceviri_tr'):
         if ESLEME is None:
             ESLEME = ceviri_esleme.ciftler(metinler)
         ceviri_esleme.uygula(C, ESLEME)
+        import ceviriler  # panelden gelen çeviriler (otomatik ya da elle) en son uygulanır
+        for a, b in ceviriler.ciftler(dil, metinler):
+            C[a] = b
     return C
 
 

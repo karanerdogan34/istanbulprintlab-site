@@ -95,6 +95,7 @@ async function icerikOku(sha) {
   if (r.y) dosyalar['content/yorumlar.json'] = { text: r.y.text, oid: r.y.oid };
   if (r.m) dosyalar['content/menu.json'] = { text: r.m.text, oid: r.m.oid };
   if (r.ce) dosyalar['content/ceviri_esleme.json'] = { text: r.ce.text, oid: r.ce.oid };
+  if (r.cv) dosyalar['content/ceviriler.json'] = { text: r.cv.text, oid: r.cv.oid };
   dosyalar._htmlListe = { hi: r.hi && r.hi.entries, hr: r.hr && r.hr.entries };
   for (const e of (r.s?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/sayfalar/' + e.name] = e.object;
   for (const e of (r.hz?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/hizmetler/' + e.name] = e.object;
@@ -132,6 +133,8 @@ function albumleriKur(dosyalar) {
   for (const i of D.islemler) if (i.tur === 'yeniVaka' && !A.some((a) => a.id === i.album)) {
     A.push({ id: i.album, tur: 'vaka', yeni: true, ad: i.veri.firma, aciklama: 'Yeni vaka çalışması — henüz sitede değil', yol: i.album, alan: 'kareler', klasor: 'vakalar', sayfa: '/projeler/' + i.veri.slug + '/', oid: null, veri: JSON.parse(JSON.stringify(i.veri)) });
   }
+  const cv = dosyalar['content/ceviriler.json'];
+  if (cv) A.push({ id: 'ceviriler', tur: 'ceviriler', ad: 'Çeviriler', aciklama: 'Panelden yapılan çeviriler (otomatik ya da elle)', yol: 'content/ceviriler.json', alan: null, sayfa: '/en/', oid: cv.oid, veri: JSON.parse(cv.text || '{}') });
   const hd = dosyalar['content/hizmet_durumu.json'];
   if (hd) A.push({ id: 'durum', tur: 'durum', ad: 'Açık ve kapalı hizmetler', aciklama: 'Siteden kaldırılan hizmetler', yol: 'content/hizmet_durumu.json', alan: null, sayfa: '/', oid: hd.oid, veri: JSON.parse(hd.text) });
   // Panelden eklenen hizmet sayfaları (ürün sayfası düzeniyle aynı alanlar)
@@ -692,6 +695,32 @@ function kurallarEkrani() {
   kok.querySelectorAll('[data-sf]').forEach((x) => x.onclick = () => siparisFiyatDuzenle(JSON.parse(x.dataset.sf)));
   yayinCubugu();
 }
+function sonCeviriler() {
+  const al = alBul('ceviriler'); if (!al) return '';
+  const V = gorunenAlbum(al).veri || {};
+  const L = Object.keys(V).filter((k) => !k.startsWith('_')).reverse().slice(0, 40);
+  if (!L.length) return '';
+  return `<div class="bolum">Panelden yapılan çeviriler (son ${L.length})</div><div class="aciklama-not">Bir yazıya dokunun; 9 dildeki çevirisini görüp düzeltebilirsiniz. Elle düzelttiğiniz çevirinin üzerine bir daha yazılmaz.</div>
+    <ul class="liste kartlar">${L.map((k) => `<li><button class="metin-kart" data-ceviri="${kacir(k)}"><span class="mk-ad">${(V[k]._elle || []).length ? 'Elle düzeltildi · ' : ''}İngilizcesi: ${kacir(sade(V[k].en || '—').slice(0, 60))}</span><span class="mk-deger">${kacir(sade(k).slice(0, 120))}</span></button></li>`).join('')}</ul>`;
+}
+function ceviriDuzenle(tr) {
+  const al = alBul('ceviriler'); const V = gorunenAlbum(al).veri || {}; const e = V[tr] || {};
+  const p = perde(`<h2>Çeviriler</h2><div class="aciklama-not perde-not2"><b>Türkçesi:</b> ${kacir(tr)}</div>
+    ${DIL_ADLARI.filter(([k]) => k !== 'tr').map(([k, ad]) => `<label class="alan"><span>${ad}${(e._elle || []).includes(k) ? ' · elle düzeltildi' : ''}</span><textarea class="duz" rows="2" data-dil="${k}" ${['ar', 'fa', 'ur'].includes(k) ? 'dir="rtl"' : ''}>${kacir(e[k] || '')}</textarea></label>`).join('')}
+    <div class="aciklama-not perde-not2">Sayıları, ₺ işaretini, **kalın** işaretlerini ve [bağlantı](adres) biçimini Türkçesindeki gibi bırakın.</div>
+    <div id="cuy"></div><button class="dugme ana tam ara-bosluk" id="kaydet">Taslağa kaydet</button><button class="dugme tam ara-bosluk" id="vazgec">Vazgeç</button>`, { tam: true });
+  $('#vazgec', p).onclick = () => p.remove();
+  $('#kaydet', p).onclick = async () => {
+    const yeni = { ...e }; const elle = new Set(e._elle || []);
+    for (const t of p.querySelectorAll('[data-dil]')) { const v = t.value.replace(/\r/g, '').trim(); if (v !== (e[t.dataset.dil] || '')) { if (!v) { $('#cuy', p).innerHTML = '<div class="hata-kutu bosluksuz">Çeviri boş bırakılamaz.</div>'; return; } yeni[t.dataset.dil] = v; elle.add(t.dataset.dil); } }
+    const say = (x) => (String(x).match(/\d+/g) || []).join('|');
+    const bozuk = [...elle].filter((d) => yeni[d] !== e[d] && say(yeni[d]).split('|').sort().join() !== say(tr).split('|').sort().join());
+    if (bozuk.length) { $('#cuy', p).innerHTML = `<div class="hata-kutu bosluksuz">${bozuk.map((d) => DIL_ADLARI.find((x) => x[0] === d)[1]).join(', ')}: sayılar Türkçesindekiyle aynı olmalı.</div>`; return; }
+    if (elle.size) yeni._elle = [...elle];
+    try { await alanKaydet(al, { yol: [tr], ad: 'Çeviri', tip: 'satir' }, yeni); } catch (er) { return hataPenceresi('Kaydedilemedi', er.message); }
+    p.remove(); bildir('Çeviri taslağa kaydedildi — yayınlayınca sitede değişir'); ciz();
+  };
+}
 const DIL_ADLARI = [['tr', 'Türkçe'], ['en', 'İngilizce'], ['ru', 'Rusça'], ['ar', 'Arapça'], ['de', 'Almanca'], ['fr', 'Fransızca'], ['es', 'İspanyolca'], ['it', 'İtalyanca'], ['ur', 'Urduca'], ['fa', 'Farsça']];
 let CEVIRI_DURUMU = null;
 function dillerEkrani() {
@@ -700,12 +729,15 @@ function dillerEkrani() {
   const say = (d) => (C.yeni && typeof C.yeni[d] === 'number' ? C.yeni[d] : null);
   const en = D.albumler.filter((a) => a.tur === 'sayfa' && a.en);
   kok.innerHTML = `${ustCubuk('Diller', '')}
-    <div class="aciklama-not">Siteniz 10 dilde yayında. Türkçe dışındaki diller Türkçe yazılardan çevrilir. Otomatik çeviri (Claude) henüz bağlı değil; bağlandığında Türkçe değiştirdiğiniz her yazı yayından önce 9 dile çevrilecek.</div>
-    <ul class="liste">${DIL_ADLARI.map(([k, ad]) => `<li><a class="ak-alt" href="${SITE}/${k === 'tr' ? '' : k + '/'}" target="_blank" rel="noopener"><span><b>${ad}</b><small>${k === 'tr' ? 'Ana dil' : say(k) == null ? (CEVIRI_DURUMU ? 'Durum bilgisi yok' : 'Durum okunuyor…') : 'Çeviri sözlüğünde karşılığı bulunmayan metin: ' + say(k)}</small></span><span class="ok2">›</span></a></li>`).join('')}</ul>
+    ${CEVIRI_HAZIR ? '<div class="durum iyi">✓ Otomatik çeviri açık (Claude). Türkçe değiştirdiğiniz ya da eklediğiniz her yazı, “Yayınla”da 9 dile çevrilip aynı yayında çıkar.</div>'
+      : '<div class="aciklama-not">Siteniz 10 dilde yayında. Türkçe dışındaki diller Türkçe yazılardan çevrilir. Otomatik çeviri (Claude) henüz bağlı değil: bağlamak için Claude API anahtarının sitenin sunucu ayarlarına (Netlify) bir kez eklenmesi gerekir. Bağlanınca Türkçe değiştirdiğiniz her yazı yayında 9 dile çevrilir.</div>'}
+    <ul class="liste">${DIL_ADLARI.map(([k, ad]) => `<li><a class="ak-alt" href="${SITE}/${k === 'tr' ? '' : k + '/'}" target="_blank" rel="noopener"><span><b>${ad}</b><small>${k === 'tr' ? 'Ana dil' : 'Yayında · ana sayfayı aç'}</small></span><span class="ok2">›</span></a></li>`).join('')}</ul>
+    ${sonCeviriler()}
     <div class="bolum">Yabancı dillere özel bölümler</div>
     <div class="aciklama-not">Ülkelere göre kargo bölümü ve “İstanbul’a mı geliyorsunuz?” kartları yalnızca yabancı dil ana sayfalarında görünür. Bu yazılar 9 dilde hazırlandı; otomatik çeviri bağlanınca buradan Türkçe yazıp düzenleyebileceksiniz.</div>
     ${en.length ? `<div class="bolum">İngilizce ürün sayfaları</div><ul class="liste">${en.map(albumSatiri).join('')}</ul>` : ''}`;
   $('#geri').onclick = () => history.back();
+  kok.querySelectorAll('[data-ceviri]').forEach((x) => x.onclick = () => ceviriDuzenle(x.dataset.ceviri));
   kok.querySelectorAll('[data-album]').forEach((x) => x.onclick = () => git({ ad: 'album', id: x.dataset.album }));
   yayinCubugu();
 }
@@ -1155,8 +1187,11 @@ const sade = (s) => String(s || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(
 
 // Otomatik çeviri henüz bağlı değil: yabancı dil sayfalarında da görünen Türkçe yazılar değişirse o dillerde Türkçe kalabilir.
 const CEVRILEN_ALBUM = (id) => id === 'anasayfa' || id === 'siparisFiyat' || id === 'html:site/index.html';
+let CEVIRI_HAZIR = null; // sunucuda Claude API anahtarı tanımlı mı
+function ceviriDurumuOku() { fetch('/.netlify/functions/cevir', { credentials: 'same-origin', cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).then((j) => { CEVIRI_HAZIR = !!j.hazir; }).catch(() => { CEVIRI_HAZIR = false; }); }
 function CEVIRI_UYARI(al, def) {
   if (!al || !CEVRILEN_ALBUM(al.id) || (def && (def.tip === 'anahtar' || def.tip === 'gorsel' || def.tip === 'sayi'))) return '';
+  if (CEVIRI_HAZIR) return '<div class="aciklama-not kucuk-uyari">Bu yazı 9 yabancı dilde de görünür. Yayınlarken otomatik olarak 9 dile çevrilir; çevirileri “Diller” bölümünden görüp düzeltebilirsiniz.</div>';
   return '<div class="uyari kucuk-uyari">Bu yazı 9 yabancı dilde de görünür. Otomatik çeviri henüz bağlı değil: yazıyı değiştirirseniz yabancı dil sayfalarında çoğunlukla eski çevirisi görünmeye devam eder. Tamamen yeni eklenen yazılar çevrilene kadar Türkçe görünür.</div>';
 }
 function alanKarti(al, g, def) {
@@ -2063,6 +2098,7 @@ function islemOzeti(i) {
   const al = alBul(i.album);
   if (i.tur === 'yeniVaka') return 'Yeni vaka çalışması sayfası: ' + kacir('/projeler/' + i.veri.slug + '/');
   if (i.tur === 'yeniSayfa') return 'Yeni hizmet sayfası: ' + kacir('/' + i.veri.yol + '/');
+  if (i.album === 'ceviriler') { const t = sade(String(i.yol[0] || '')); return 'Çeviri düzeltildi: “' + kacir(t.length > 50 ? t.slice(0, 50) + '…' : t) + '”'; }
   if (i.album === 'durum') { const e = new Set(i.eski || []), y = new Set(i.yeni || []); return [...[...y].filter((x) => !e.has(x)).map((x) => 'Siteden kaldırılıyor: ' + kacir(x)), ...[...e].filter((x) => !y.has(x)).map((x) => 'Yeniden açılıyor: ' + kacir(x))].join('<br>') || 'Hizmet durumu'; }
   if (i.tur === 'html') return htmlDegisikligiOzeti(i);
   if ((i.tur === 'alan') && typeof i.yeni === 'number' && i.album === 'siparisFiyat') { const sk = siparisKalemleri(sfAlbum().veri).find((x) => esit(x.yol, i.yol)); return `${kacir(sk ? (sk.urun === 'Genel' ? sk.ad : sk.urun + ' — ' + sk.ad) : i.yol.join(' › '))}: ${sk ? sfYaz(sk, i.eski) : i.eski} → <b>${sk ? sfYaz(sk, i.yeni) : i.yeni}</b> <span class="${i.yeni < i.eski ? 'eksi' : 'arti'}">${yuzdeYaz(yuzde(i.eski, i.yeni))}</span>`; }
@@ -2115,7 +2151,7 @@ function yayinOnay() {
       ${I.length ? `<div class="aciklama-not perde-not">Bu ${I.length} değişiklik birlikte yayına çıkacak. İstemediğinizi geri alın; sitede hiçbir şey değişmez.</div>
       <div>${gruplar.map((i, n) => `<div class="degisiklik-satir"><div><b>${kacir(alBul(i.album)?.ad || i.album)}</b>${islemOzeti(i)}</div><button data-geri="${n}">Geri al</button></div>`).join('')}</div>
       ${iletisimVar ? '<div class="uyari">İletişim bilgisi değişiyor: bütün sayfalarda birlikte değişir.</div>' : ''}
-      ${ceviri ? `<div class="uyari">${ceviri} yazı değişikliği yabancı dil sayfalarında da görünen bir yerde. Otomatik çeviri henüz bağlı değil: değişen yazıların yabancı dillerde çoğunlukla eski çevirisi kalır; tamamen yeni eklenen yazılar çevrilene kadar Türkçe görünür.</div>` : ''}
+      ${ceviri ? (CEVIRI_HAZIR ? `<div class="aciklama-not perde-not">${ceviri} yazı değişikliği yayınlanırken 9 dile otomatik çevrilecek (Claude). Çeviri yapılamazsa hiçbir şey yayınlanmaz, size sorulur.</div>` : `<div class="uyari">${ceviri} yazı değişikliği yabancı dil sayfalarında da görünen bir yerde. Otomatik çeviri henüz bağlı değil: değişen yazıların yabancı dillerde çoğunlukla eski çevirisi kalır; tamamen yeni eklenen yazılar çevrilene kadar Türkçe görünür.</div>`) : ''}
       ${fiyatVar || iletisimVar ? `<label class="anahtar"><input type="checkbox" id="fkontrol"><span>${fiyatVar ? 'Fiyat değişikliklerini' : 'Değişiklikleri'} kontrol ettim</span></label>` : ''}
       <div id="kontrol">${!kontrolBitti ? '<div class="aciklama-not perde-not2">Kontrol ediliyor: boş yazı, eksik fotoğraf, açılmayan bağlantı…</div>'
         : !U.length ? '<div class="durum iyi">✓ Kontrol tamam: boş zorunlu yazı yok; fotoğraflar ve bağlantılar yerinde.</div>'
@@ -2207,7 +2243,7 @@ async function yayinBasarili(sha, sayfalar) {
 let yayinSuruyor = false;
 let GECERLI_VAKALAR = null; // yayın sırasında güncel içerikteki vaka sayfaları
 const yayinKilitli = () => !!localStorage.getItem(BEKLEYEN) || D.sonYayin?.durum === 'belirsiz';
-async function yayinla(onaylananlar = []) {
+async function yayinla(onaylananlar = [], secenek = {}) {
   if (yayinSuruyor || !D.islemler.length) return;
   if (yayinKilitli()) {
     // Önceki yayının sonucu netleşmeden yeni yayın yapılmaz.
@@ -2263,7 +2299,20 @@ async function yayinla(onaylananlar = []) {
         if (yeni.trim() !== (dosyalar[al.yol]?.text || '').trim()) agac.push({ path: al.yol, mode: '100644', type: 'blob', content: yeni });
       }
       if (!agac.length) { await taslakYaz([], { dosyaTemizle: true }).catch(() => {}); p.remove(); bildir('Yayınlanacak değişiklik kalmadı.'); return ciz(); }
-      // Otomatik çeviri bağlanana kadar: değişen yazıların eski çevirisi yabancı sayfalarda korunur (src/ceviri_esleme.py).
+      // Otomatik çeviri: değişen ve yeni Türkçe yazılar 9 dile çevrilir, aynı yayında çıkar (content/ceviriler.json).
+      if (!secenek.cevirisiz) {
+        let sonuc;
+        try { sonuc = await otomatikCeviri(dosyalar, anlik, etkilenen, (yuzde, m) => adim(80 + Math.round(yuzde * 4), m)); }
+        catch (e) { p.remove(); yayinSuruyor = false; return ceviriHatasi(e, onaylananlar); }
+        if (sonuc.ceviriler) {
+          const cv = anlik.find((a) => a.id === 'ceviriler');
+          const yeni = JSON.stringify(sonuc.ceviriler, null, 1) + '\n';
+          if (yeni.trim() !== (dosyalar['content/ceviriler.json']?.text || '').trim()) { agac.push({ path: 'content/ceviriler.json', mode: '100644', type: 'blob', content: yeni }); if (cv) cv.veri = sonuc.ceviriler; }
+        }
+        if (sonuc.yorumlar) { const i = agac.findIndex((x) => x.path === 'content/yorumlar.json'); const c2 = JSON.stringify(sonuc.yorumlar.veri, null, 2) + '\n'; if (i >= 0) agac[i].content = c2; else agac.push({ path: 'content/yorumlar.json', mode: '100644', type: 'blob', content: c2 }); }
+        D.sonCeviri = sonuc.durum;
+      }
+      // Çevrilemeyen yazılar için: değişen yazıların eski çevirisi yabancı sayfalarda korunur (src/ceviri_esleme.py).
       const ciftler = ceviriCiftleri();
       if (ciftler.length) {
         let E = []; try { E = JSON.parse(dosyalar['content/ceviri_esleme.json']?.text || '[]'); } catch (_) { E = []; }
@@ -2303,6 +2352,80 @@ async function yayinla(onaylananlar = []) {
     if (e.oturum) { ciz(); bildir(e.message, 6000); }
     else hataPenceresi('Yayınlanamadı', e.message, '<div class="aciklama-not perde-not2">Sitede hiçbir şey değişmedi. Değişiklikleriniz telefonda duruyor; biraz sonra tekrar deneyin.</div>');
   } finally { yayinSuruyor = false; if (!commitSha) localStorage.removeItem(BEKLEYEN); }
+}
+
+// ---------- otomatik çeviri (Claude, sunucudaki /.netlify/functions/cevir üzerinden) ----------
+const CEVIRI_DILLERI = ['en', 'ru', 'ar', 'de', 'fr', 'es', 'it', 'ur', 'fa'];
+const CEVIRI_ONBELLEK = {}; // aynı yayın denemesinde tekrar çevrilmesin
+const cevrilecekMi = (t) => typeof t === 'string' && /[A-Za-zÇĞİÖŞÜçğıöşü]{2}/.test(t) && !/^(https?:|\/|#|mailto:|tel:)/.test(t.trim());
+function cevrilecekYazilar(dosyalar) {
+  let V = {}; try { V = JSON.parse(dosyalar['content/ceviriler.json']?.text || '{}'); } catch (_) {}
+  const S = new Set();
+  for (const i of D.islemler) {
+    if (!CEVRILEN_ALBUM(i.album)) continue;
+    if (i.tur === 'html') { if (/^g\d+$/.test(i.anahtar)) { if (i.yeni && i.yeni.alt) S.add(i.yeni.alt); } else if (typeof i.yeni === 'string') S.add(i.yeni); continue; }
+    if (i.tur !== 'alan' && i.tur !== 'liste') continue;
+    if (i.album === 'anasayfa' && esit(i.yol, ['urun_dugmeleri'])) { // yalnız Türkçe kartlar (tur: sayfa) çevrilmez
+      const eski = new Set(metinleri((i.eski || []).filter((d) => d.tur !== 'sayfa').map((d) => d.ad)));
+      for (const d of i.yeni || []) if (d.tur !== 'sayfa' && !eski.has(d.ad)) S.add(d.ad);
+      continue;
+    }
+    const eski = new Set(metinleri(i.eski));
+    for (const t of metinleri(i.yeni)) if (!eski.has(t)) S.add(t);
+  }
+  return [...S].filter((t) => cevrilecekMi(t) && !(V[t] && CEVIRI_DILLERI.every((d) => typeof V[t][d] === 'string')));
+}
+async function ceviriIstegi(dil, metinler) {
+  const r = await fetch('/.netlify/functions/cevir', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Yonetim': '1' }, body: JSON.stringify({ dil, metinler }) });
+  let j = {}; try { j = await r.json(); } catch (_) {}
+  if (r.ok && Array.isArray(j.ceviriler)) return j.ceviriler;
+  throw Object.assign(new Error(j.message || ('Çeviri sunucusu yanıt vermedi (' + r.status + ')')), { kod: j.kod || (r.status === 504 ? 'zaman' : 'hata'), yazilar: j.yazilar });
+}
+async function otomatikCeviri(dosyalar, anlik, etkilenen, ilerle) {
+  let V = {}; try { V = JSON.parse(dosyalar['content/ceviriler.json']?.text || '{}'); } catch (_) {}
+  const yazilar = cevrilecekYazilar(dosyalar);
+  // Google yorumları: çevirisi eksik olan yorumlar (yeni ya da değişen)
+  const yo = anlik.find((a) => a.id === 'yorumlar' && etkilenen.has(a));
+  const yorumlar = yo ? (yo.veri.yorumlar || []).filter((y) => y.metin && !CEVIRI_DILLERI.every((d) => (y.ceviri || {})[d])) : [];
+  const tum = [...new Set([...yazilar, ...yorumlar.map((y) => y.metin)])];
+  if (!tum.length) return { durum: 'gerek_yok' };
+  // Parçalar: en fazla 8 yazı ya da 2500 karakter; 9 dil × parçalar, aynı anda en fazla 4 istek
+  const parcalar = []; let cur = [];
+  for (const t of tum) { if (cur.length && (cur.length >= 8 || cur.join('').length + t.length > 2500)) { parcalar.push(cur); cur = []; } cur.push(t); }
+  if (cur.length) parcalar.push(cur);
+  const isler = CEVIRI_DILLERI.flatMap((dil) => parcalar.map((L) => ({ dil, L })));
+  let biten = 0; const sonuc = {};
+  const calistir = async (is) => {
+    const eksik = is.L.filter((t) => !CEVIRI_ONBELLEK[is.dil + '|' + t]);
+    if (eksik.length) {
+      let C;
+      try { C = await ceviriIstegi(is.dil, eksik); }
+      catch (e) { if (e.kod === 'zaman' && eksik.length > 1) { C = []; for (const t of eksik) C.push((await ceviriIstegi(is.dil, [t]))[0]); } else throw e; }
+      eksik.forEach((t, n) => { CEVIRI_ONBELLEK[is.dil + '|' + t] = C[n]; });
+    }
+    for (const t of is.L) (sonuc[t] = sonuc[t] || {})[is.dil] = CEVIRI_ONBELLEK[is.dil + '|' + t];
+    biten++; ilerle(biten / isler.length, `Çevriliyor: ${biten} / ${isler.length}`);
+  };
+  try {
+    const kuyruk = [...isler];
+    await Promise.all(Array.from({ length: Math.min(4, kuyruk.length) }, async () => { while (kuyruk.length) await calistir(kuyruk.shift()); }));
+  } catch (e) {
+    if (e.kod === 'anahtar_yok') return { durum: 'anahtar_yok' };
+    throw e;
+  }
+  const yeniV = { ...V };
+  for (const t of yazilar) yeniV[t] = { ...(V[t] || {}), ...sonuc[t] };
+  let yr = null;
+  if (yorumlar.length) { for (const y of yorumlar) y.ceviri = { ...(y.ceviri || {}), ...sonuc[y.metin] }; yr = yo; }
+  return { durum: 'tamam', ceviriler: yazilar.length ? yeniV : null, yorumlar: yr };
+}
+function ceviriHatasi(e, onaylananlar) {
+  const q = perde(`<h2>Çeviri yapılamadı</h2><div class="hata-kutu bosluksuz">${kacir(e.message)}${e.yazilar ? '<br>' + e.yazilar.map((t) => '“' + kacir(sade(t)) + '”').join('<br>') : ''}</div>
+    <div class="aciklama-not perde-not2">Hiçbir şey yayınlanmadı; site eski haliyle çalışıyor. Tekrar deneyebilir ya da çevirisiz yayınlayabilirsiniz: çevirisiz yayında değişen yazıların yabancı dillerde eski çevirisi kalır, yeni yazılar Türkçe görünür.</div>
+    <button class="dugme ana tam ara-bosluk" id="tekrar">Tekrar dene</button><button class="dugme tam ara-bosluk" id="cevirisiz">Çevirisiz yayınla</button><button class="dugme tam ara-bosluk" id="vazgec">Vazgeç</button>`);
+  $('#tekrar', q).onclick = () => { q.remove(); yayinla(onaylananlar); };
+  $('#cevirisiz', q).onclick = () => { q.remove(); yayinla(onaylananlar, { cevirisiz: true }); };
+  $('#vazgec', q).onclick = () => q.remove();
 }
 
 function cakismaSor(idler, anlik, onaylananlar) {
@@ -2416,7 +2539,7 @@ async function basla() {
   history.replaceState({ ad: 'ana' }, '');
   yukleniyorEkrani();
   try {
-    await gh('/user'); D.giris = true;
+    await gh('/user'); D.giris = true; ceviriDurumuOku();
     await bekleyenYayiniDogrula();
     const { sha: ilkSha, dosyalar } = await icerikOku();
     D.sha = ilkSha;
