@@ -961,7 +961,7 @@ function urunEkrani(kod) {
     govde = `<div class="aciklama-not">Fiyatlar KDV hariç girilir. Yurt dışı fiyatı otomatik hesaplanır (× ${String(g.veri.genel?.yurtdisi_carpan ?? 1.2).replace('.', ',')}, KDV yok).</div>
       ${yapiBekliyor ? '<div class="uyari kucuk-uyari">Malzemelerde yayın bekleyen değişiklik var; malzeme fiyatlarını “Malzemeleri düzenle” ekranından değiştirin.</div>' : ''}
       <ul class="liste">${K.filter((k) => !(yapiBekliyor && k.yol[2] === 'malzemeler')).map((k) => fiyatSatiri(sf, g, k)).join('')}</ul>
-      ${(yapiBekliyor || !K.length) && malzemeli ? `<ul class="liste kartlar">${u.malzemeler.map((m) => `<li><span class="metin-kart"><span class="mk-ad">${kacir(m.ad)}</span><span class="mk-deger">${tl(m.m2)} / m² (KDV hariç)</span></span></li>`).join('')}</ul>` : ''}
+      ${(yapiBekliyor || !K.length) && malzemeli ? `<ul class="liste kartlar">${u.malzemeler.map((m) => `<li><button class="metin-kart" data-mz><span class="mk-ad">${kacir(m.ad)}</span><span class="mk-deger">${tl(m.m2)} / m² (KDV hariç)</span></button></li>`).join('')}</ul>` : ''}
       ${K.length || malzemeli ? '' : '<div class="aciklama-not">Bu ürünün fiyatları paket ya da özel kurallarla hesaplanıyor.</div>'}
       ${malzemeli ? `<button class="dugme ekle-dar ara-bosluk" id="malzemeler">Malzemeleri düzenle (ekle, sil, sırala, adlandır)</button>` : ''}
       ${u.tur === 'rulo' ? `<ul class="liste kartlar"><li><button class="metin-kart" id="lamAc"><span class="mk-ad">Laminasyon seçeneği</span><span class="mk-deger">${u.laminasyon ? 'Açık — müşteri mat ya da parlak laminasyon seçebilir' : 'Kapalı — laminasyon seçeneği yok'}</span></button></li></ul>` : ''}`;
@@ -981,6 +981,7 @@ function urunEkrani(kod) {
   kok.querySelectorAll('[data-album]').forEach((x) => x.onclick = () => git({ ad: 'album', id: x.dataset.album }));
   kok.querySelectorAll('[data-kart]').forEach((x) => x.onclick = () => kartAlaniDuzenle(kod, x.dataset.kart));
   if ($('#malzemeler')) $('#malzemeler').onclick = () => malzemeDuzenle(kod);
+  kok.querySelectorAll('[data-mz]').forEach((b) => b.onclick = () => malzemeDuzenle(kod));
   if ($('#urunIptal')) $('#urunIptal').onclick = async () => {
     if (!confirm('“' + d.ad + '” yeni ürünü ve kartı taslaktan silinsin mi?')) return;
     const at = D.islemler.filter((i) => i.album === 'siparisFiyat' && i.yol[0] === 'urunler' && i.yol[1] === kod);
