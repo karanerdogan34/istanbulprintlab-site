@@ -40,6 +40,8 @@ def ciftler(metinler, kaynak=KAYNAK):
         e, y = str(x.get('eski') or ''), str(x.get('yeni') or '')
         if not e or not y or e == y or '{{' in e or '{{' in y:
             continue
+        if re.findall(r'\d+', e) != re.findall(r'\d+', y):
+            continue  # sayı değişmişse eski çeviri yanlış bilgi verir; kullanılmaz
         pe, py = _parcalar(e, metinler), _parcalar(y, metinler)
         if len(pe) == len(py):
             out += [(a, b) for a, b in zip(pe, py) if a != b]

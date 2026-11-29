@@ -864,6 +864,7 @@ def main():
     sss_ekle()
     llms_txt()
     print('Bilgi kutusu:', bilgi_kutusu.ekle(DIST))
+    print('Sistem sayfalarında değişen yazı:', sistem_metinleri.uygula(DIST))
     EKSIK_YENI = cok_dil.uret(DIST, dict({'en': ('English', 'ltr')}, **diller.DILLER), dict(diller.YEREL, en='en-GB'), diller.RTL_CSS)
     print('Yeni tasarım sayfaları, çevirisi eksik metin:', EKSIK_YENI)
     diller.site_haritasi(DIST, diller.baglantilar(DIST))
@@ -942,6 +943,7 @@ import bilgi_kutusu  # noqa: E402
 import eski_panel  # noqa: E402
 import menu  # noqa: E402
 import hizmetler  # noqa: E402
+import sistem_metinleri  # noqa: E402
 CEREZ = dict(
     bant=False,  # True yapılırsa sağ alttaki çerez onay bandı geri gelir
     anahtar='ipl_cerez', posthog='phc_sXf3DbVV3R6LBHcQTHi7T4boryXwiLoVidPvEoB3XPY7',  # herkese açık proje anahtarı
