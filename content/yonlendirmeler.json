@@ -1,0 +1,4 @@
+{
+  "_aciklama": "Panelden eklenen adres yönlendirmeleri. Derleme bunları _redirects dosyasının en başına yazar. kalici: true → 301 (Google eski adresi unutur), false → 302 (geçici).",
+  "kurallar": []
+}

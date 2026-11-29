@@ -149,6 +149,7 @@ async function icerikOku(sha) {
   if (r.mt) dosyalar['content/metinler.json'] = { text: r.mt.text, oid: r.mt.oid };
   if (r.gr) dosyalar['content/gorunum.json'] = { text: r.gr.text, oid: r.gr.oid };
   if (r.yb) dosyalar['content/yabanci.json'] = { text: r.yb.text, oid: r.yb.oid };
+  if (r.yn) dosyalar['content/yonlendirmeler.json'] = { text: r.yn.text, oid: r.yn.oid };
   dosyalar._htmlListe = { hi: r.hi && r.hi.entries, hr: r.hr && r.hr.entries };
   for (const e of (r.s?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/sayfalar/' + e.name] = e.object;
   for (const e of (r.hz?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/hizmetler/' + e.name] = e.object;
@@ -187,6 +188,8 @@ function albumleriKur(dosyalar) {
     A.push({ id: i.album, tur: 'vaka', yeni: true, ad: i.veri.firma, aciklama: 'Yeni vaka çalışması — henüz sitede değil', yol: i.album, alan: 'kareler', klasor: 'vakalar', sayfa: '/projeler/' + i.veri.slug + '/', oid: null, veri: JSON.parse(JSON.stringify(i.veri)) });
   }
   const mt = dosyalar['content/metinler.json'];
+  const yn = dosyalar['content/yonlendirmeler.json'];
+  if (yn) A.push({ id: 'yonlendirmeler', tur: 'yonlendirmeler', ad: 'Adres yönlendirmeleri', aciklama: 'Eski ya da yanlış bir adrese gelen ziyaretçiyi doğru sayfaya gönderir', yol: 'content/yonlendirmeler.json', alan: null, sayfa: '/', oid: yn.oid, veri: JSON.parse(yn.text) });
   const yb = dosyalar['content/yabanci.json'];
   if (yb) A.push({ id: 'yabanci', tur: 'yabanci', ad: 'Yabancı dillere özel bölümler', aciklama: 'Yalnız yabancı dil ana sayfalarında: ülkelere kargo ve “İstanbul’a mı geliyorsunuz?”', yol: 'content/yabanci.json', alan: null, sayfa: '/en/#kargo-ulkeler', oid: yb.oid, veri: JSON.parse(yb.text) });
   const gr = dosyalar['content/gorunum.json'];
@@ -454,7 +457,7 @@ function anaEkran() {
       + anaSatir('Sipariş, ödeme ve sistem yazıları', 'Düğmeler, adımlar, uyarılar, teslim süresi, ödeme ve 404 sayfaları', 'data-git="sistem"', albumSay('metinler')) + aS('fiyatlar', 'Diğer fiyatlar', 'Roll-up, takvim, cam filmi, dekupe'), albumSay('fiyatlar', 'siparisFiyat'))}
     ${baslik(7, 'Siparişler ve ödemeler', 'Anında çalışır, “Yayınla” beklemez', '<li><a class="ak-alt" href="/yonetim/talepler/"><span><b>Sipariş talepleri</b><small>Hesaplayıcıdan gelenler</small></span><span class="ok2">›</span></a></li><li><a class="ak-alt" href="/yonetim/odeme-linki/"><span><b>Ödeme linki oluştur</b><small>Kartla ödeme</small></span><span class="ok2">›</span></a></li><li><a class="ak-alt" href="/yonetim/odemeler/"><span><b>Ödemeler ve fatura bilgileri</b></span><span class="ok2">›</span></a></li>', 0)}
     ${baslik(8, 'Diller', '10 dil · çeviri durumu ve İngilizce sayfalar', anaSatir('Dillerin durumu', 'Hangi dilde kaç yazı çevrilmeyi bekliyor', 'data-git="diller"', 0), 0)}
-    ${alBul('gorunum') ? baslik(9, 'Google’da görünüm', 'Bütün sayfaların Google başlığı ve açıklaması', anaSatir('Bütün sayfalar', 'Google’da çıkan başlık ve kısa açıklama', 'data-git="googleListe"', gorunumSay('google')), gorunumSay('google')) : ''}
+    ${alBul('gorunum') ? baslik(9, 'Google ve adresler', 'Google başlıkları, adres yönlendirmeleri', anaSatir('Bütün sayfalar', 'Google’da çıkan başlık ve kısa açıklama', 'data-git="googleListe"', gorunumSay('google')) + aS('yonlendirmeler', 'Adres yönlendirmeleri', 'Eski ya da yanlış adrese gelen ziyaretçiyi doğru sayfaya gönderir'), gorunumSay('google') + albumSay('yonlendirmeler')) : ''}
     <button class="dugme ekle-dar ara-bosluk" id="baglantiKontrol">Satış bağlantılarını kontrol et (WhatsApp, telefon, e-posta, form)</button>
     <div class="alt-bilgi"><button id="cikis">Bu telefondan çıkış yap</button></div>`;
   anaOlaylar();
@@ -891,6 +894,21 @@ function googleSayfaDuzenle(x) {
     if (b === x.baslik && a === x.aciklama) return p.remove();
     kaydet({ baslik: b, aciklama: a });
   };
+}
+
+// Yönlendirme: adresleri sadeleştirir ve denetler (hedef sitede var mı, eski adreste sayfa var mı).
+async function yonlendirmeDogrula(o, L, n) {
+  const sade = (a) => String(a || '').trim().replace(/^https?:\/\/(www\.)?istanbulprintlab\.com/i, '') || '/';
+  o.eski = sade(o.eski); o.yeni = sade(o.yeni);
+  if (!/^\/[A-Za-z0-9._~%\/-]*$/.test(o.eski) || o.eski === '/') return 'Eski adres / ile başlamalı, boşluk içermemeli (örn. /eski-sayfa/).';
+  if (/^\/(yonetim|admin|\.netlify|api|img|css|js|siparis|odeme)(\/|$)/.test(o.eski)) return 'Bu adres yönlendirilemez (sitenin çalışması için gerekli).';
+  if (!/^\/[^\s]*$|^https:\/\/[a-z0-9.-]+(\/[^\s]*)?$/.test(o.yeni)) return 'Gideceği adres / ile ya da https:// ile başlamalı.';
+  if (o.eski.replace(/\/$/, '') === o.yeni.replace(/\/$/, '')) return 'Eski ve yeni adres aynı.';
+  if (L.some((x, i) => i !== n && String(x.eski).replace(/\/$/, '') === o.eski.replace(/\/$/, ''))) return 'Bu eski adres için zaten bir yönlendirme var.';
+  const var_ = async (y) => { try { const r = await fetch(y, { method: 'HEAD', cache: 'no-store', redirect: 'manual' }); return r.status === 200; } catch (_) { return null; } };
+  if (o.yeni.startsWith('/')) { const v = await var_(o.yeni.split('#')[0]); if (v === false) return 'Gideceği adres sitede bulunamadı: ' + o.yeni; }
+  if (await var_(o.eski) === true) return 'Eski adreste şu an bir sayfa var; yönlendirme çalışmaz. Bir hizmet sayfasını kaldırmak için o sayfanın “Kapat” düğmesini kullanın.';
+  return '';
 }
 
 function urunlerEkrani() {
@@ -1402,6 +1420,11 @@ const SEMA = {
   },
   iletisim: { metin: [], google: false }, // alanlar ILETISIM_ALANLARI'nda (aşağıda)
   durum: { metin: [{ yol: ['kapali'], ad: 'Kapalı hizmetler', tip: 'liste', oge: 'metin', ogeAd: 'Sayfa' }] },
+  yonlendirmeler: { metin: [
+      { yol: ['kurallar'], ad: 'Yönlendirmeler', tip: 'liste', oge: 'kart', ogeAd: 'Yönlendirme', baslikAlan: 'eski', ozet: (o) => o.eski + ' → ' + o.yeni + (o.kalici === false ? ' · geçici' : ''),
+        alanlar: [['eski', 'Eski adres (örn. /eski-sayfa/ ya da https://www.istanbulprintlab.com/eski-sayfa/)', 'adres'], ['yeni', 'Gideceği adres (örn. /sticker-baski/)', 'adres'], ['kalici', 'Kalıcı (Google eski adresi unutur). Kapalıysa geçici.', 'anahtar']],
+        dogrula: yonlendirmeDogrula },
+    ] },
   yabanci: { metin: [
       { yol: ['kargo', 'goster'], ad: 'Ülkelere kargo bölümünü göster', tip: 'anahtar' },
       { yol: ['kargo', 'baslik'], ad: 'Kargo bölümü başlığı', tip: 'satir', zorunlu: true },
@@ -1699,7 +1722,7 @@ function listeDuzenle(al, def, ilk) {
   let L = kopya(Array.isArray(ilk) ? ilk : []);
   const orijinal = kopya(yolAl(al.veri, def.yol)) || [];
   const p = perde('', { tam: true });
-  const ozet = (o) => def.oge === 'metin' ? o : def.oge === 'cift' ? `${o[ciftAnahtar(def)[0]]}: ${o[ciftAnahtar(def)[1]]}` : def.oge === 'kart' ? (o[def.baslikAlan] || '') + (o.goster === false ? ' · gizli' : '') : o.soru;
+  const ozet = (o) => def.ozet ? def.ozet(o) : def.oge === 'metin' ? o : def.oge === 'cift' ? `${o[ciftAnahtar(def)[0]]}: ${o[ciftAnahtar(def)[1]]}` : def.oge === 'kart' ? (o[def.baslikAlan] || '') + (o.goster === false ? ' · gizli' : '') : o.soru;
   const kaydet = async (yeni, coklu = []) => {
     const hata = def.oge === 'kart' ? kartKorumaHatasi(orijinal, yeni) : korumaHatasi(orijinal, yeni);
     if (hata) { hataPenceresi('Kaydedilemedi', hata); return false; }
@@ -1787,7 +1810,7 @@ function listeDuzenle(al, def, ilk) {
       $('#vz', f).onclick = () => f.remove();
       $('#tm', f).onclick = async () => {
         oku();
-        const hata = bosHatasi(def, [o]);
+        const hata = bosHatasi(def, [o]) || (def.dogrula ? await def.dogrula(o, L, n) : '');
         if (hata) { $('#uy3', f).innerHTML = `<div class="hata-kutu bosluksuz">${kacir(hata)}</div>`; return; }
         if (def.ceviriSil && n >= 0 && L[n][def.ceviriSil] !== o[def.ceviriSil]) delete o.ceviri; // eski çeviri artık bu yazıya ait değil
         const Y = kopya(L); if (n >= 0) Y[n] = kopya(o); else Y.push(kopya(o));
@@ -2508,6 +2531,7 @@ function islemOzeti(i) {
   if ((i.tur === 'alan') && typeof i.yeni === 'number' && i.album === 'siparisFiyat') { const sk = siparisKalemleri(sfAlbum().veri).find((x) => esit(x.yol, i.yol)); return `${kacir(sk ? (sk.urun === 'Genel' ? sk.ad : sk.urun + ' — ' + sk.ad) : i.yol.join(' › '))}: ${sk ? sfYaz(sk, i.eski) : i.eski} → <b>${sk ? sfYaz(sk, i.yeni) : i.yeni}</b> <span class="${i.yeni < i.eski ? 'eksi' : 'arti'}">${yuzdeYaz(yuzde(i.eski, i.yeni))}</span>`; }
   if (i.tur === 'alan' && i.album === 'fiyatlar' && typeof i.yeni === 'number') { const f = fiyatKalemi(i.yol[0]); return `${kacir(f ? f.ad : i.yol.join(' › '))}: ${tl(i.eski)} → <b>${tl(i.yeni)}</b> <span class="${i.yeni < i.eski ? 'eksi' : 'arti'}">${yuzdeYaz(yuzde(i.eski, i.yeni))}</span>`; }
   if (i.album === 'gorunum' && i.yol[0] === 'bolumler') return 'Ana sayfa bölümleri: ' + bolumSirasi(i.yeni).map((k) => (bolumGizli(i.yeni, k) ? '<s>' + kacir(ABOLUM_AD[k]) + '</s> (gizli)' : kacir(ABOLUM_AD[k]))).join(' → ');
+  if (i.album === 'yonlendirmeler') { const E = new Set((i.eski || []).map((x) => x.eski + '>' + x.yeni)); const Y = new Set((i.yeni || []).map((x) => x.eski + '>' + x.yeni)); const ek = [...Y].filter((x) => !E.has(x)), cik = [...E].filter((x) => !Y.has(x)); return 'Yönlendirmeler: ' + [...ek.map((x) => kacir(x.replace('>', ' → '))), ...cik.map((x) => '<s>' + kacir(x.replace('>', ' → ')) + '</s> (kaldırılıyor)')].join(', ') || 'sıra değişti'; }
   if (i.album === 'yabanci' && i.yol[1] === 'diller') return '“İstanbul’a mı geliyorsunuz?” bölümünün dilleri: ' + ((i.yeni || []).map((d) => DIL_ADI[d] || d).join(', ') || 'hiçbiri');
   if (i.album === 'gorunum' && i.yol[0] === 'ust_serit') return 'Üst siyah şerit yazısı: ' + (i.yeni ? kacir(i.yeni) : 'sitedeki hazır yazıya dönüyor');
   if (i.album === 'gorunum' && i.yol[0] === 'logo') return i.yeni ? 'Yeni logo yükleniyor' : 'Logo sitedeki hazır logoya dönüyor';
