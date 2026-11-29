@@ -97,6 +97,7 @@ async function icerikOku(sha) {
   if (r.ce) dosyalar['content/ceviri_esleme.json'] = { text: r.ce.text, oid: r.ce.oid };
   if (r.cv) dosyalar['content/ceviriler.json'] = { text: r.cv.text, oid: r.cv.oid };
   if (r.mt) dosyalar['content/metinler.json'] = { text: r.mt.text, oid: r.mt.oid };
+  if (r.gr) dosyalar['content/gorunum.json'] = { text: r.gr.text, oid: r.gr.oid };
   dosyalar._htmlListe = { hi: r.hi && r.hi.entries, hr: r.hr && r.hr.entries };
   for (const e of (r.s?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/sayfalar/' + e.name] = e.object;
   for (const e of (r.hz?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/hizmetler/' + e.name] = e.object;
@@ -135,6 +136,8 @@ function albumleriKur(dosyalar) {
     A.push({ id: i.album, tur: 'vaka', yeni: true, ad: i.veri.firma, aciklama: 'Yeni vaka çalışması — henüz sitede değil', yol: i.album, alan: 'kareler', klasor: 'vakalar', sayfa: '/projeler/' + i.veri.slug + '/', oid: null, veri: JSON.parse(JSON.stringify(i.veri)) });
   }
   const mt = dosyalar['content/metinler.json'];
+  const gr = dosyalar['content/gorunum.json'];
+  if (gr) A.push({ id: 'gorunum', tur: 'gorunum', ad: 'Görünüm', aciklama: 'Üst şerit yazısı, logo, ana sayfa bölüm sırası, Google görünümü', yol: 'content/gorunum.json', alan: null, sayfa: '/', oid: gr.oid, veri: JSON.parse(gr.text) });
   if (mt) A.push({ id: 'metinler', tur: 'metinler', ad: 'Sipariş, ödeme ve sistem yazıları', aciklama: 'Sipariş panelleri, ödeme ve 404 sayfalarındaki yazılar', yol: 'content/metinler.json', alan: null, sayfa: '/', oid: mt.oid, veri: JSON.parse(mt.text) });
   const cv = dosyalar['content/ceviriler.json'];
   if (cv) A.push({ id: 'ceviriler', tur: 'ceviriler', ad: 'Çeviriler', aciklama: 'Panelden yapılan çeviriler (otomatik ya da elle)', yol: 'content/ceviriler.json', alan: null, sayfa: '/en/', oid: cv.oid, veri: JSON.parse(cv.text || '{}') });
@@ -278,6 +281,8 @@ function ciz() {
   if (D.ekran.ad === 'kurallar') return kurallarEkrani();
   if (D.ekran.ad === 'diller') return dillerEkrani();
   if (D.ekran.ad === 'sistem') return sistemYazilariEkrani();
+  if (D.ekran.ad === 'bolumSira') return bolumSirasiEkrani();
+  if (D.ekran.ad === 'googleListe') return googleListeEkrani();
   return anaEkran();
 }
 
@@ -371,6 +376,7 @@ function anaEkran() {
     + bS('one', 'Öne çıkan ürünlerimiz', '') + bS('yilbasi', 'Yılbaşı fotoblok bandı', '') + bS('cam', 'Ofis cam filmi bandı', 'Şu an gizli')
     + bS('projeler', 'Projelerimiz ve referanslarımız', 'Proje kartları, referans isimleri, galeri') + bS('yorumlar', 'Google yorumları', '')
     + bS('sss', 'Sık sorulanlar', '') + bS('hakkimizda', 'Hakkımızda (kısa)', '') + bS('teklif', '“Projenizi birlikte üretelim”', 'Ana sayfanın en altındaki teklif bölümü')
+    + (alBul('gorunum') ? anaSatir('Bölümlerin sırası ve gizleme', 'Hangi bölüm önce gelsin, hangisi görünmesin', 'data-git="bolumSira"', gorunumSay('bolumler')) : '')
     + anaSatir('Yabancı dillere özel bölümler', 'Kargo, “İstanbul’a mı geliyorsunuz?”', 'data-git="diller"', 0)
     + bS('google', 'Google’da görünüm', 'Ana sayfanın Google başlığı ve açıklaması');
   kok.innerHTML = `<div class="ust"><h1>IstanbulPrintLab · Panel</h1><a class="dugme ust-baglanti" href="${SITE}/" target="_blank" rel="noopener">Siteyi aç</a></div>
@@ -378,7 +384,7 @@ function anaEkran() {
     <input class="ara" id="ara" type="search" placeholder="Ara (ör. sticker, fiyat, yorum)" value="${kacir(D.ara)}">
     <button class="dugme ekle-dar" id="ekle">+ Fotoğraf ekle</button>
     <div class="aciklama-not">Başlıklar sitedeki sırayla. Açmak için dokunun.</div>
-    ${baslik(1, 'Üst kısım', 'Menü ve telefon menüsü', bS('menu_ust', 'Üst menü ve telefon menüsü', 'Bağlantı yazıları, sıraları, adresleri'), bolumBekleyen('menu_ust'))}
+    ${baslik(1, 'Üst kısım', 'Şerit yazısı, logo, menü', (alBul('gorunum') ? anaSatir('Üst siyah şerit yazısı', 'Bütün sayfaların en üstündeki yazı', 'data-serit', gorunumSay('ust_serit')) + anaSatir('Logo', 'Üstteki ve alttaki logo', 'data-logo', gorunumSay('logo')) : '') + bS('menu_ust', 'Üst menü ve telefon menüsü', 'Bağlantı yazıları, sıraları, adresleri'), bolumBekleyen('menu_ust') + gorunumSay('ust_serit', 'logo'))}
     ${baslik(2, 'Ana sayfa', 'Sitedeki sırayla 12 bölüm', anaIc, albumSay('anasayfa', 'yorumlar', 'html:site/index.html', 'siparisFiyat'))}
     ${baslik(3, 'Hizmet sayfaları', sayfalar.length + ' sayfa · yeni ekleyin, kaldırın', anaSatir('+ Yeni hizmet sayfası', 'Yeni bir hizmet için sayfa oluşturun', 'data-yenihizmet', 0) + sayfalar.map((a) => aS(a.id, a.ad, (hizmetKapali(a.sayfa) ? 'KAPALI · sitede görünmüyor · ' : a.yeni ? 'YENİ · henüz sitede değil · ' : '') + a.sayfa)).join(''), D.islemler.filter((i) => sayfalar.some((a) => a.id === i.album) || i.album === 'durum').length)}
     ${baslik(4, 'Bilgi sayfaları', 'Hakkımızda, projeler, rehberler, semtler', aS('html:site/hakkimizda/index.html') + aS('html:site/kurumsal/index.html') + aS('html:site/teslimat-ve-kargo/index.html')
@@ -391,9 +397,12 @@ function anaEkran() {
       + anaSatir('Sipariş, ödeme ve sistem yazıları', 'Düğmeler, adımlar, uyarılar, teslim süresi, ödeme ve 404 sayfaları', 'data-git="sistem"', albumSay('metinler')) + aS('fiyatlar', 'Diğer fiyatlar', 'Roll-up, takvim, cam filmi, dekupe'), albumSay('fiyatlar', 'siparisFiyat'))}
     ${baslik(7, 'Siparişler ve ödemeler', 'Anında çalışır, “Yayınla” beklemez', '<li><a class="ak-alt" href="/yonetim/talepler/"><span><b>Sipariş talepleri</b><small>Hesaplayıcıdan gelenler</small></span><span class="ok2">›</span></a></li><li><a class="ak-alt" href="/yonetim/odeme-linki/"><span><b>Ödeme linki oluştur</b><small>Kartla ödeme</small></span><span class="ok2">›</span></a></li><li><a class="ak-alt" href="/yonetim/odemeler/"><span><b>Ödemeler ve fatura bilgileri</b></span><span class="ok2">›</span></a></li>', 0)}
     ${baslik(8, 'Diller', '10 dil · çeviri durumu ve İngilizce sayfalar', anaSatir('Dillerin durumu', 'Hangi dilde kaç yazı çevrilmeyi bekliyor', 'data-git="diller"', 0), 0)}
+    ${alBul('gorunum') ? baslik(9, 'Google’da görünüm', 'Bütün sayfaların Google başlığı ve açıklaması', anaSatir('Bütün sayfalar', 'Google’da çıkan başlık ve kısa açıklama', 'data-git="googleListe"', gorunumSay('google')), gorunumSay('google')) : ''}
     <button class="dugme ekle-dar ara-bosluk" id="baglantiKontrol">Satış bağlantılarını kontrol et (WhatsApp, telefon, e-posta, form)</button>
     <div class="alt-bilgi"><button id="cikis">Bu telefondan çıkış yap</button></div>`;
   anaOlaylar();
+  if ($('[data-serit]')) $('[data-serit]').onclick = seritDuzenle;
+  if ($('[data-logo]')) $('[data-logo]').onclick = logoDuzenle;
   kok.querySelectorAll('details.ak').forEach((d) => d.ontoggle = () => { d.open ? D.acik.add(d.dataset.ak) : D.acik.delete(d.dataset.ak); });
   yayinCubugu();
 }
@@ -712,6 +721,117 @@ function yeniHesapUrunuEkrani() {
       await alanKaydet(an, def, [...L, { kod, yol: `/siparis/${kod}/`, ad, gorsel: g, gorsel_aciklama: fa, goster: true }], null, [[g, foto.blob]]);
     } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
     p.remove(); bildir('Ürün taslağa eklendi — malzeme ekleyip yazılarını tamamlayabilirsiniz.', 3500); git({ ad: 'urun', kod, sekme: 'fiyat' });
+  };
+}
+
+// ---------- Görünüm: üst şerit, logo, ana sayfa bölümleri, Google listesi ----------
+const ABOLUM_AD = { urunler: 'Öne çıkan ürünlerimiz', 'yilbasi-bant': 'Yılbaşı fotoblok bandı', 'cam-filmi-bant': 'Ofis cam filmi bandı', projeler: 'Projelerimiz ve referanslarımız', 'google-yorumlar': 'Google yorumları', sss: 'Sık sorulanlar', 'hakkimizda-kisa': 'Hakkımızda (kısa)' };
+const ABOLUM_GIZLENIR = new Set(['urunler', 'projeler', 'google-yorumlar', 'sss', 'hakkimizda-kisa']);
+const bolumSirasi = (b) => { const s = ((b || {}).sira || []).filter((k) => ABOLUM_AD[k]); return [...s, ...Object.keys(ABOLUM_AD).filter((k) => !s.includes(k))]; };
+const bolumGizli = (b, k) => ((b || {}).gizli || []).includes(k);
+const gorunumSay = (...k) => D.islemler.filter((i) => i.album === 'gorunum' && k.includes(i.yol[0])).length;
+let SITE_SERIT = null;
+function seritDuzenle() {
+  const al = alBul('gorunum'); const g = gorunenAlbum(al);
+  const p = perde(`<h2>Üst siyah şerit yazısı</h2>
+    <div class="aciklama-not perde-not">Bütün sayfaların en üstündeki siyah şeritte, telefon numarasının yanında görünür. Telefonda dar ekranlarda gizlenir. Türkçe yazın; diğer dillere otomatik çevrilir.</div>
+    <label class="alan"><span>Yazı</span><textarea class="duz" id="sy" rows="3" maxlength="120">${kacir(g.veri.ust_serit || SITE_SERIT || '')}</textarea></label>
+    <div id="suy"></div><button class="dugme ana tam ara-bosluk" id="kaydet">Taslağa kaydet</button>
+    ${g.veri.ust_serit ? '<button class="dugme tam ara-bosluk" id="sifir">Sitedeki hazır yazıya dön</button>' : ''}<button class="dugme tam ara-bosluk" id="vz">Vazgeç</button>`, { tam: true });
+  if (!SITE_SERIT && !g.veri.ust_serit) fetch('/?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.text()).then((h) => { const m = h.match(/<div class="topbar"><div class="wrap">\s*<span>([^<]*)<\/span>/); if (m) { SITE_SERIT = htmlDenMetin(m[1]); const t = $('#sy', p); if (t && !t.value) t.value = SITE_SERIT; } }).catch(() => {});
+  $('#vz', p).onclick = () => p.remove();
+  const kaydet = async (v) => { try { await alanKaydet(al, { yol: ['ust_serit'], ad: 'Üst siyah şerit yazısı', tip: 'satir' }, v); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); } p.remove(); bildir('Telefona kaydedildi — henüz sitede değil'); ciz(); };
+  if ($('#sifir', p)) $('#sifir', p).onclick = () => kaydet('');
+  $('#kaydet', p).onclick = () => {
+    const v = $('#sy', p).value.replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim();
+    if (!v) { $('#suy', p).innerHTML = '<div class="hata-kutu bosluksuz">Yazı boş olamaz. Sitedeki hazır yazıya dönmek için alttaki düğmeyi kullanın.</div>'; return; }
+    if (v === (g.veri.ust_serit || SITE_SERIT)) return p.remove();
+    kaydet(v);
+  };
+}
+function logoDuzenle() {
+  const al = alBul('gorunum'); const g = gorunenAlbum(al); const simdi = g.veri.logo || '/img/logo-ipl-black.png';
+  let dosya = null;
+  const p = perde(`<h2>Logo</h2>
+    <div class="aciklama-not perde-not">Sitenin üstündeki ve altındaki logo, bütün dillerde. Arka planı şeffaf, yatay bir <b>PNG</b> yükleyin (en az 600 piksel genişlik, en fazla 500 KB). Sipariş sayfalarında logo yazıyla gösterilir; orası değişmez.</div>
+    <div class="logo-kutu"><img id="loz" src="${kacir(D.onizleme[simdi] || simdi)}" alt=""></div>
+    <input type="file" id="ldosya" accept="image/png" hidden>
+    <button class="dugme tam ara-bosluk" id="lsec">Yeni logo seç (PNG)</button>
+    <div id="luy"></div><button class="dugme ana tam ara-bosluk" id="kaydet" disabled>Taslağa kaydet</button>
+    ${g.veri.logo ? '<button class="dugme tam ara-bosluk" id="sifir">Sitedeki hazır logoya dön</button>' : ''}<button class="dugme tam ara-bosluk" id="vz">Vazgeç</button>`, { tam: true });
+  $('#vz', p).onclick = () => p.remove();
+  $('#lsec', p).onclick = () => $('#ldosya', p).click();
+  $('#ldosya', p).onchange = () => {
+    const F = $('#ldosya', p).files[0]; if (!F) return;
+    const hata = (t) => { $('#luy', p).innerHTML = `<div class="hata-kutu bosluksuz">${kacir(t)}</div>`; $('#kaydet', p).disabled = true; };
+    if (F.type !== 'image/png') return hata('Dosya PNG olmalı.');
+    if (F.size > 500 * 1024) return hata('Dosya 500 KB’tan büyük; daha küçük bir PNG seçin.');
+    const u = URL.createObjectURL(F); const im = new Image();
+    im.onload = () => { if (im.naturalWidth < 600) return hata('Logo en az 600 piksel genişliğinde olmalı (bu ' + im.naturalWidth + ').'); if (im.naturalWidth < im.naturalHeight) return hata('Logo yatay olmalı.'); dosya = F; $('#loz', p).src = u; $('#luy', p).innerHTML = ''; $('#kaydet', p).disabled = false; };
+    im.onerror = () => hata('Dosya açılamadı.'); im.src = u;
+  };
+  const def = { yol: ['logo'], ad: 'Logo', tip: 'satir' };
+  if ($('#sifir', p)) $('#sifir', p).onclick = async () => { try { await alanKaydet(al, def, ''); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); } p.remove(); bildir('Telefona kaydedildi — henüz sitede değil'); ciz(); };
+  $('#kaydet', p).onclick = async () => {
+    if (!dosya) return;
+    const y = '/img/yuklenen/logo/logo-' + Date.now().toString(36) + '.png'; D.onizleme[y] = URL.createObjectURL(dosya);
+    try { await alanKaydet(al, def, y, null, [[y, dosya]]); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+    p.remove(); bildir('Telefona kaydedildi — henüz sitede değil'); ciz();
+  };
+}
+function bolumSirasiEkrani() {
+  const al = alBul('gorunum'); if (!al) return git({ ad: 'ana' }, true);
+  const b = gorunenAlbum(al).veri.bolumler || {}; const L = bolumSirasi(b); const G = new Set(b.gizli || []);
+  kok.innerHTML = `${ustCubuk('Ana sayfa bölümleri')}
+    <div class="aciklama-not">Ana sayfada en üstteki ürün kartlarından sonra gelen bölümler. Oklarla sıralayın, istemediğinizi gizleyin. Sıra bütün dillerde aynıdır. En alttaki “Projenizi birlikte üretelim” bölümü sabittir.</div>
+    <ul class="liste kartlar">${L.map((k, n) => `<li class="oge-satir"><span class="metin-kart"><span class="mk-ad">${n + 1}. ${kacir(ABOLUM_AD[k])}</span><span class="mk-deger">${ABOLUM_GIZLENIR.has(k) ? `<label class="anahtar-satir"><input type="checkbox" data-g="${k}" ${G.has(k) ? '' : 'checked'}> ${G.has(k) ? 'Gizli' : 'Görünüyor'}</label>` : 'Gösterme ayarı kendi bölümünde'}</span></span>
+      <span class="oge-ok"><button data-y="${n}" ${n ? '' : 'disabled'} aria-label="Yukarı">↑</button><button data-a="${n}" ${n < L.length - 1 ? '' : 'disabled'} aria-label="Aşağı">↓</button></span></li>`).join('')}</ul>`;
+  const kaydet = async (sira, gizli) => { try { await alanKaydet(al, { yol: ['bolumler'], ad: 'Ana sayfa bölümleri', tip: 'yapi' }, { sira, gizli: [...gizli] }); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); } bildir('Telefona kaydedildi — henüz sitede değil'); ciz(); };
+  kok.querySelectorAll('[data-y]').forEach((x) => x.onclick = () => { const n = +x.dataset.y; const S = L.slice(); [S[n - 1], S[n]] = [S[n], S[n - 1]]; kaydet(S, G); });
+  kok.querySelectorAll('[data-a]').forEach((x) => x.onclick = () => { const n = +x.dataset.a; const S = L.slice(); [S[n + 1], S[n]] = [S[n], S[n + 1]]; kaydet(S, G); });
+  kok.querySelectorAll('[data-g]').forEach((x) => x.onchange = () => {
+    const k = x.dataset.g; const G2 = new Set(G);
+    if (x.checked) G2.delete(k); else { if (!confirm('“' + ABOLUM_AD[k] + '” ana sayfada gizlensin mi? Menüdeki bu bölüme giden bağlantı da kalkar.')) { x.checked = true; return; } G2.add(k); }
+    kaydet(L, G2);
+  });
+  yayinCubugu();
+}
+let GOOGLE_LISTE = null;
+function googleSahibi(yol) {
+  if (yol === '/') return { git: { ad: 'bolum', k: 'google' } };
+  const a = D.albumler.find((x) => x.sayfa === yol && ((SEMA[x.tur] && SEMA[x.tur].google) || (x.tur === 'html' && !x.googleYok)));
+  return a ? { git: { ad: 'album', id: a.id, sekme: 'google' } } : null;
+}
+function googleListeEkrani() {
+  const al = alBul('gorunum'); if (!al) return git({ ad: 'ana' }, true);
+  if (!GOOGLE_LISTE) fetch('/yonetim/google.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((j) => { GOOGLE_LISTE = j; if (D.ekran.ad === 'googleListe') ciz(); });
+  const G = gorunenAlbum(al).veri.google || {};
+  const L = (GOOGLE_LISTE || []).map((x) => ({ ...x, ...(G[x.yol] || {}), _bekliyor: D.islemler.some((i) => i.album === 'gorunum' && i.yol[0] === 'google' && i.yol[1] === x.yol) }));
+  kok.innerHTML = `${ustCubuk('Google’da görünüm')}
+    <div class="aciklama-not">Google aramasında sayfanızın altında çıkan mavi başlık ve kısa açıklama. Başlık 60, açıklama 155 harfi geçmesin. Sık değiştirmeyin: Google her değişikliği yeniden değerlendirir.</div>
+    ${GOOGLE_LISTE ? '' : '<div class="aciklama-not">Yükleniyor…</div>'}
+    <ul class="liste kartlar">${L.map((x, n) => `<li><button class="metin-kart" data-n="${n}"><span class="mk-ad">${kacir(x.yol)}${x._bekliyor ? ' <span class="rozet">değişti</span>' : ''}</span><span class="mk-deger"><b>${kacir(x.baslik)}</b><br>${kacir((x.aciklama || 'Açıklama yok').slice(0, 120))}</span></button></li>`).join('')}</ul>`;
+  kok.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => { const x = L[+b.dataset.n]; const s = googleSahibi(x.yol); if (s) return git(s.git); googleSayfaDuzenle(x); });
+  yayinCubugu();
+}
+function googleSayfaDuzenle(x) {
+  const al = alBul('gorunum'); const G = gorunenAlbum(al).veri.google || {}; const ozel = G[x.yol];
+  const p = perde(`<h2>Google görünümü</h2><div class="aciklama-not perde-not">${kacir(x.yol)}</div>
+    <label class="alan"><span>Google başlığı (en fazla 60 harf önerilir)</span><input class="duz" id="gb" maxlength="90" value="${kacir(x.baslik)}"><small id="gbs"></small></label>
+    <label class="alan"><span>Google açıklaması (en fazla 155 harf önerilir)</span><textarea class="duz" id="ga" rows="4" maxlength="220">${kacir(x.aciklama)}</textarea><small id="gas"></small></label>
+    <div id="guy"></div><button class="dugme ana tam ara-bosluk" id="kaydet">Taslağa kaydet</button>
+    ${ozel ? '<button class="dugme tam ara-bosluk" id="sifir">Sitedeki hazır haline dön</button>' : ''}<button class="dugme tam ara-bosluk" id="vz">Vazgeç</button>`, { tam: true });
+  const sayac = () => { $('#gbs', p).textContent = $('#gb', p).value.length + ' harf'; $('#gas', p).textContent = $('#ga', p).value.length + ' harf'; };
+  $('#gb', p).oninput = sayac; $('#ga', p).oninput = sayac; sayac();
+  $('#vz', p).onclick = () => p.remove();
+  const def = { yol: ['google', x.yol], ad: 'Google görünümü ' + x.yol, tip: 'yapi' };
+  const kaydet = async (v) => { try { await alanKaydet(al, def, v); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); } p.remove(); bildir('Telefona kaydedildi — henüz sitede değil'); ciz(); };
+  if ($('#sifir', p)) $('#sifir', p).onclick = () => kaydet(null);
+  $('#kaydet', p).onclick = () => {
+    const b = $('#gb', p).value.replace(/[<>{}"]/g, '').replace(/\s+/g, ' ').trim(), a = $('#ga', p).value.replace(/[<>{}"]/g, '').replace(/\s+/g, ' ').trim();
+    if (b.length < 10) { $('#guy', p).innerHTML = '<div class="hata-kutu bosluksuz">Başlık en az 10 harf olmalı.</div>'; return; }
+    if (b === x.baslik && a === x.aciklama) return p.remove();
+    kaydet({ baslik: b, aciklama: a });
   };
 }
 
@@ -1224,6 +1344,7 @@ const SEMA = {
   },
   iletisim: { metin: [], google: false }, // alanlar ILETISIM_ALANLARI'nda (aşağıda)
   durum: { metin: [{ yol: ['kapali'], ad: 'Kapalı hizmetler', tip: 'liste', oge: 'metin', ogeAd: 'Sayfa' }] },
+  gorunum: { metin: [{ yol: ['ust_serit'], ad: 'Üst siyah şerit yazısı', tip: 'satir' }] },
   metinler: { metin: [{ yol: ['degisiklikler'], ad: 'Değiştirilen yazılar', tip: 'liste', oge: 'cift', ogeAd: 'Yazı', alanlar: [['eski', 'Eski yazı'], ['yeni', 'Yeni yazı']] }] },
   yorumlar: {
     metin: [
@@ -1377,7 +1498,7 @@ function onIzlemeMetni(def, v) {
 const sade = (s) => String(s || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1').replace(FIYAT_TOK, '[otomatik fiyat]');
 
 // Otomatik çeviri henüz bağlı değil: yabancı dil sayfalarında da görünen Türkçe yazılar değişirse o dillerde Türkçe kalabilir.
-const CEVRILEN_ALBUM = (id) => id === 'anasayfa' || id === 'siparisFiyat' || id === 'html:site/index.html' || id === 'metinler';
+const CEVRILEN_ALBUM = (id) => id === 'anasayfa' || id === 'siparisFiyat' || id === 'html:site/index.html' || id === 'metinler' || id === 'gorunum';
 let CEVIRI_HAZIR = null; // sunucuda Claude API anahtarı tanımlı mı
 function ceviriDurumuOku() { fetch('/.netlify/functions/cevir', { credentials: 'same-origin', cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).then((j) => { CEVIRI_HAZIR = !!j.hazir; }).catch(() => { CEVIRI_HAZIR = false; }); }
 function CEVIRI_UYARI(al, def) {
@@ -2298,6 +2419,10 @@ function islemOzeti(i) {
   if (i.tur === 'html') return htmlDegisikligiOzeti(i);
   if ((i.tur === 'alan') && typeof i.yeni === 'number' && i.album === 'siparisFiyat') { const sk = siparisKalemleri(sfAlbum().veri).find((x) => esit(x.yol, i.yol)); return `${kacir(sk ? (sk.urun === 'Genel' ? sk.ad : sk.urun + ' — ' + sk.ad) : i.yol.join(' › '))}: ${sk ? sfYaz(sk, i.eski) : i.eski} → <b>${sk ? sfYaz(sk, i.yeni) : i.yeni}</b> <span class="${i.yeni < i.eski ? 'eksi' : 'arti'}">${yuzdeYaz(yuzde(i.eski, i.yeni))}</span>`; }
   if (i.tur === 'alan' && i.album === 'fiyatlar' && typeof i.yeni === 'number') { const f = fiyatKalemi(i.yol[0]); return `${kacir(f ? f.ad : i.yol.join(' › '))}: ${tl(i.eski)} → <b>${tl(i.yeni)}</b> <span class="${i.yeni < i.eski ? 'eksi' : 'arti'}">${yuzdeYaz(yuzde(i.eski, i.yeni))}</span>`; }
+  if (i.album === 'gorunum' && i.yol[0] === 'bolumler') return 'Ana sayfa bölümleri: ' + bolumSirasi(i.yeni).map((k) => (bolumGizli(i.yeni, k) ? '<s>' + kacir(ABOLUM_AD[k]) + '</s> (gizli)' : kacir(ABOLUM_AD[k]))).join(' → ');
+  if (i.album === 'gorunum' && i.yol[0] === 'ust_serit') return 'Üst siyah şerit yazısı: ' + (i.yeni ? kacir(i.yeni) : 'sitedeki hazır yazıya dönüyor');
+  if (i.album === 'gorunum' && i.yol[0] === 'logo') return i.yeni ? 'Yeni logo yükleniyor' : 'Logo sitedeki hazır logoya dönüyor';
+  if (i.album === 'gorunum' && i.yol[0] === 'google') return 'Google görünümü · ' + kacir(i.yol[1]) + ': ' + (i.yeni ? kacir(i.yeni.baslik || '') : 'sitedeki hazır haline dönüyor');
   if (i.album === 'siparisFiyat' && i.yol.length === 2 && i.yol[0] === 'urunler') return i.yeni ? 'Yeni hesaplayıcılı ürün: <b>' + kacir(i.yeni.ad) + '</b> · ' + (i.yeni.malzemeler || []).map((m) => kacir(m.ad) + ' ' + tl(m.m2) + '/m²').join(', ') : 'Ürün kaldırılıyor';
   if (i.album === 'siparisFiyat' && i.yol[2] === 'malzemeler' && i.yol.length === 3) return 'Malzemeler: ' + (i.yeni || []).map((m) => kacir(m.ad) + ' ' + tl(m.m2) + '/m²').join(', ');
   if (i.album === 'siparisFiyat' && i.yol[2] === 'laminasyon') return 'Laminasyon seçeneği: ' + (i.yeni ? 'açılıyor' : 'kapatılıyor');
@@ -2564,6 +2689,11 @@ function cevrilecekYazilar(dosyalar) {
     if (i.tur === 'html') { if (/^g\d+$/.test(i.anahtar)) { if (i.yeni && i.yeni.alt) S.add(i.yeni.alt); } else if (typeof i.yeni === 'string') S.add(i.yeni); continue; }
     if (i.tur !== 'alan' && i.tur !== 'liste') continue;
     if (i.album === 'metinler') { const eski = new Set((i.eski || []).map((x) => x.yeni)); for (const x of i.yeni || []) if (!eski.has(x.yeni)) S.add(x.yeni); continue; }
+    if (i.album === 'gorunum') { // yalnız şerit yazısı ve Google başlık/açıklamaları; bölüm adları, logo adresi çevrilmez
+      if (i.yol[0] === 'ust_serit' && i.yeni && i.yeni !== i.eski) S.add(i.yeni);
+      if (i.yol[0] === 'google' && i.yeni) for (const k of ['baslik', 'aciklama']) if (i.yeni[k] && i.yeni[k] !== (i.eski || {})[k]) S.add(i.yeni[k]);
+      continue;
+    }
     if (i.album === 'siparisFiyat') { // yalnız müşterinin gördüğü yazı alanları
       const al2 = (v, k) => (Array.isArray(v) ? v.flatMap((x) => al2(x, k)) : v && typeof v === 'object' ? Object.entries(v).flatMap(([kk, x]) => al2(x, kk)) : typeof v === 'string' && ['ad', 'aciklama', 'chips', 'b', 'm', 'not', 'uyari', 'malzeme_baslik', 'kargo_metni', 'ozel_mesaj', 'lamNot', 'mesaj'].includes(k) ? [v] : []);
       const eski = new Set(al2(i.eski, i.yol[i.yol.length - 1])); for (const t of al2(i.yeni, i.yol[i.yol.length - 1])) if (!eski.has(t)) S.add(t);

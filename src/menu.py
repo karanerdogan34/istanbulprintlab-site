@@ -79,7 +79,7 @@ def teklif_esitle(dist):
     return n
 
 
-def uygula(dist, kaynak='content/menu.json', kapali=()):
+def uygula(dist, kaynak='content/menu.json', kapali=(), gizli=()):
     if not os.path.exists(kaynak):
         return 0
     M = json.load(open(kaynak, encoding='utf-8'))
@@ -87,6 +87,9 @@ def uygula(dist, kaynak='content/menu.json', kapali=()):
     for L in [M.get('ust_menu') or [], M.get('mobil_ek') or []] + [g.get('baglantilar') or [] for g in M.get('alt_menu', [])]:
         for x in L:  # kapatılan hizmete giden bağlantı menüden çıkar
             if str(x.get('adres') or '').split('#', 1)[0] in kapali:
+                x['_atla'] = True
+            ad = str(x.get('adres') or '')  # ana sayfada gizlenen bölüme giden bağlantı da çıkar
+            if '#' in ad and ad.split('#', 1)[0] in ('', '/') and ad.split('#', 1)[1] in gizli:
                 x['_atla'] = True
     tem = lambda L: [x for x in (L or []) if not x.get('_atla')]
     M['ust_menu'], M['mobil_ek'] = tem(M['ust_menu']), tem(M.get('mobil_ek'))

@@ -1,0 +1,7 @@
+{
+  "_aciklama": "Panelden yönetilir: üst siyah şerit yazısı, logo, ana sayfa bölümlerinin sırası ve gizlenenler, kendi ekranı olmayan sayfaların Google görünümü. Boş bırakılan alanlarda sitedeki hazır hali kullanılır.",
+  "ust_serit": "",
+  "logo": "",
+  "bolumler": {"sira": [], "gizli": []},
+  "google": {}
+}

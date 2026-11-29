@@ -865,6 +865,7 @@ def main():
     llms_txt()
     print('Bilgi kutusu:', bilgi_kutusu.ekle(DIST))
     print('Sistem sayfalarında değişen yazı:', sistem_metinleri.uygula(DIST))
+    print('Üst şerit ve Google başlıkları uygulanan sayfa:', gorunum.metinler(DIST))
     EKSIK_YENI = cok_dil.uret(DIST, dict({'en': ('English', 'ltr')}, **diller.DILLER), dict(diller.YEREL, en='en-GB'), diller.RTL_CSS)
     print('Yeni tasarım sayfaları, çevirisi eksik metin:', EKSIK_YENI)
     diller.site_haritasi(DIST, diller.baglantilar(DIST))
@@ -874,8 +875,11 @@ def main():
     print('Eski sayfalara yeni panel:', eski_panel.uygula(DIST, ['en'] + list(diller.DILLER)))
     print('RTL sayı aralıkları:', eski_panel.rtl_sayilar(DIST))
     print('Kapatılan hizmetler:', hizmetler.kapat(DIST, KAPALI))
-    print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST, kapali=KAPALI))
+    print('Ana sayfa bölüm sırası:', gorunum.bolumler(DIST))
+    print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST, kapali=KAPALI, gizli=gorunum.gizli()))
     print('Teklif bölümü ana sayfayla aynı:', menu.teklif_esitle(DIST))
+    print('Logo değişen sayfa:', gorunum.logo(DIST))
+    print('Google listesi (panel):', gorunum.google_listesi(DIST))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)
@@ -944,6 +948,7 @@ import eski_panel  # noqa: E402
 import menu  # noqa: E402
 import hizmetler  # noqa: E402
 import sistem_metinleri  # noqa: E402
+import gorunum  # noqa: E402
 CEREZ = dict(
     bant=False,  # True yapılırsa sağ alttaki çerez onay bandı geri gelir
     anahtar='ipl_cerez', posthog='phc_sXf3DbVV3R6LBHcQTHi7T4boryXwiLoVidPvEoB3XPY7',  # herkese açık proje anahtarı
