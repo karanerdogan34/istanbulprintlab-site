@@ -132,8 +132,104 @@ def bolum(dil):
     return s
 
 
+YABANCI_KAYNAK = 'content/yabanci.json'
+TR_ASIL = json.loads('{"kargo": {"goster": true, "baslik": "Ülkenize kargo", "giris": "Kadıköy, İstanbul\'daki atölyemizde basıyor ve siparişinizi sağlam bir ambalajla yurt dışına gönderiyoruz. Yurt dışı fiyatları Türkiye KDV\'si olmadan gösterilir. Kargo dahil değildir: siparişinizden sonra kargo firmalarını karşılaştırıp adresinize kargo ücretini bildiriyoruz; paketi göndermeden önce bunu ayrıca ödersiniz. Ülkenizdeki gümrük vergileri ve harçlar uygulanabilir ve fiyata dahil değildir.", "ulkeler": [{"ad": "Almanya ve AB", "metin": "Türkiye AB dışında olduğu için paket ulaştığında AB ithalat KDV\'si ve gümrük vergisi alınabilir."}, {"ad": "Birleşik Krallık", "metin": "Teslimatta Birleşik Krallık ithalat KDV\'si ve olası gümrük vergisi alınabilir."}, {"ad": "BAE ve Körfez", "metin": "Hızlı kuryeyle gönderilir. Varışta yerel gümrük vergisi ve KDV uygulanabilir."}, {"ad": "Rusya", "metin": "Şu anda her uluslararası kurye Rusya\'ya teslimat yapmıyor. Şehrinize hangi firmaların gittiğini kontrol edip çalışan seçenekleri ve fiyatları size sunuyoruz."}, {"ad": "ABD ve Kanada", "metin": "Hızlı kuryeyle gönderilir. Yerel gümrük kuralları geçerlidir; teslimatta vergi alınabilir."}, {"ad": "Diğer ülkeler", "metin": "Şehrinizi ve posta kodunuzu yazın; bir kargo firması bulup kargo ücretini ödemeden önce fiyatı size bildirelim."}], "not": "Sert levhalar (foreks, köpük levha) ve fotobloklar yurt dışına gönderilmez. İstanbul\'da siparişinizi Kadıköy\'deki atölyemizden de teslim alabilirsiniz."}, "turist": {"goster": true, "diller": ["en", "ru"], "baslik": "İstanbul\'a mı geliyorsunuz?", "giris": "Buradayken bastırın ve Kadıköy\'deki atölyemizden teslim alın ya da size gönderelim (yurt dışına gönderilebilen ürünlerde).", "dugme": "Fiyat al", "kartlar": [{"ad": "Etkinlik afişleri", "metin": "Konser, sergi, lansman ve partiler için afişler.", "urun": "afis-baski"}, {"ad": "Kişiye özel sticker", "metin": "Kendi tasarımınız ya da logonuz, istediğiniz şekil ve ölçüde sticker olarak.", "urun": "sticker-etiket-baski"}, {"ad": "Fotoğraf poster", "metin": "Tatil fotoğraflarınız, evde çerçeveletmek için poster olarak.", "urun": "poster-baski"}, {"ad": "Davetiyeler", "metin": "Kendi metninizle düğün, doğum günü ve etkinlik davetiyeleri.", "urun": "davetiye-baski"}]}}')
+# Türkçe asıl metin (content/yabanci.json'un ilk hali). Yukarıdaki KARGO/TURIST çevirileriyle sırayla eşleşir;
+# panelde değişen ya da yeni eklenen yazıların çevirisi content/ceviriler.json'dan gelir.
+
+
+def yabanci_oku(kaynak=YABANCI_KAYNAK):
+    if not os.path.exists(kaynak):
+        return None
+    try:
+        return json.load(open(kaynak, encoding='utf-8'))
+    except ValueError:
+        raise SystemExit('content/yabanci.json okunamadı (bozuk JSON).')
+
+
+TR_TABAN_ANAHTARLAR = set()
+
+
+def _sozluk(dil):
+    """Türkçe -> dil: önce mevcut el çevirileri (sırayla), sonra panel eşlemeleri ve çevirileri."""
+    import cok_dil
+    import ceviri_esleme
+    import ceviriler
+    C = {}
+    k = TR_ASIL['kargo']
+    TR_TABAN_ANAHTARLAR.clear()
+    if dil in KARGO:
+        h, g, ul, alt = KARGO[dil]
+        C.update({k['baslik']: h, k['giris']: g, k['not']: alt})
+        for x, (a, b) in zip(k['ulkeler'], ul):
+            C[x['ad']], C[x['metin']] = a, b
+    t = TR_ASIL['turist']
+    if dil in TURIST:
+        h, g, ur = TURIST[dil]
+        C.update({t['baslik']: h, t['giris']: g, t['dugme']: FIYAT[dil]})
+        for x, (a, b, _) in zip(t['kartlar'], ur):
+            C[x['ad']], C[x['metin']] = a, b
+    TR_TABAN_ANAHTARLAR.update(C)
+    if cok_dil.ESLEME is None:
+        cok_dil.ESLEME = ceviri_esleme.ciftler(cok_dil.metinler)
+    ceviri_esleme.uygula(C, cok_dil.ESLEME)
+    taban = dict(C)
+    for a, b in ceviriler.ciftler(dil, cok_dil.metinler):
+        C[a] = b
+    # Yazı değişmediyse mevcut el çevirisi kalır; panelde o dil için elle düzeltilmiş çeviri varsa o geçerli.
+    elle = _elle(dil)
+    for a in TR_TABAN_ANAHTARLAR:
+        if a in taban and a not in elle:
+            C[a] = taban[a]
+    return C
+
+
+def _elle(dil, kaynak='content/ceviriler.json'):
+    try:
+        V = json.load(open(kaynak, encoding='utf-8'))
+    except (OSError, ValueError):
+        return set()
+    return {k for k, v in V.items() if isinstance(v, dict) and dil in (v.get('_elle') or [])}
+
+
+def _bolum_yeni(dil, Y, dist):
+    """content/yabanci.json'a göre bölümler; çevirisi eksikse None (o dilde önceki hal kalır)."""
+    C = _sozluk(dil)
+    eksik = []
+
+    def c(t):
+        t = str(t or '').strip()
+        if not t:
+            return ''
+        if t not in C:
+            eksik.append(t)
+            return t
+        return C[t]
+    s = ''
+    k = Y.get('kargo') or {}
+    if k.get('goster', True) and k.get('ulkeler'):
+        kart = ''.join('<div class="uk-k"><h3>%s</h3><p class="muted">%s</p></div>' % (_esc(c(x.get('ad'))), _esc(c(x.get('metin')))) for x in k['ulkeler'])
+        s = ('<section id="kargo-ulkeler" class="wrap sec" style="padding-bottom:64px"><h2 class="h2">%s</h2>'
+             '<p class="muted" style="max-width:820px;margin-top:12px">%s</p><div class="uk-grid">%s</div>'
+             '%s</section>') % (_esc(c(k.get('baslik'))), _esc(c(k.get('giris'))), kart,
+                               '<p class="note" style="margin-top:18px">%s</p>' % _esc(c(k.get('not'))) if k.get('not') else '')
+    t = Y.get('turist') or {}
+    if t.get('goster', True) and dil in (t.get('diller') or []) and t.get('kartlar'):
+        kartlar = [x for x in t['kartlar'] if os.path.exists(os.path.join(dist, dil, 'siparis', str(x.get('urun')), 'index.html'))]
+        kart = ''.join('<div class="uk-k"><h3>%s</h3><p class="muted">%s</p><a class="btn sm" href="/%s/siparis/%s/">%s</a></div>'
+                       % (_esc(c(x.get('ad'))), _esc(c(x.get('metin'))), dil, x['urun'], _esc(c(t.get('dugme') or 'Fiyat al'))) for x in kartlar)
+        if kart:
+            s = ('<section id="istanbul-ziyaret" class="wrap sec" style="padding-bottom:64px"><h2 class="h2">%s</h2>'
+                 '<p class="muted" style="max-width:820px;margin-top:12px">%s</p><div class="uk-grid">%s</div></section>') % (_esc(c(t.get('baslik'))), _esc(c(t.get('giris'))), kart) + s
+    if eksik:
+        print('  Uyarı: %s dilinde yabancı bölüm çevirisi eksik (%d yazı); önceki hali kullanıldı.' % (dil, len(eksik)))
+        return None
+    return s
+
+
 def ekle(dist):
     n = 0
+    Y = yabanci_oku()
     for dil in KARGO:
         p = os.path.join(dist, dil, 'index.html')
         if not os.path.exists(p):
@@ -144,7 +240,8 @@ def ekle(dist):
         hedef = '<section id="projeler"'
         if hedef not in s:
             hedef = '<section class="wrap" id="sss"'
-        s = s.replace(hedef, bolum(dil) + hedef, 1)
+        yeni = _bolum_yeni(dil, Y, dist) if Y is not None else None
+        s = s.replace(hedef, (bolum(dil) if yeni is None else yeni) + hedef, 1)
         s = s.replace('href="/teslimat-ve-kargo/"', 'href="#kargo-ulkeler"')
         s = s.replace('</head>', CSS + '</head>', 1)
         open(p, 'w', encoding='utf-8').write(s)

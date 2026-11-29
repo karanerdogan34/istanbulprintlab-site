@@ -1,0 +1,30 @@
+{
+  "_aciklama": "Yalnız yabancı dil ana sayfalarında görünen bölümler. Türkçe yazılır; panel yayınlarken 9 dile çevirir. Çevirisi olmayan bir dilde o bölümün önceki hali kalır.",
+  "kargo": {
+    "goster": true,
+    "baslik": "Ülkenize kargo",
+    "giris": "Kadıköy, İstanbul'daki atölyemizde basıyor ve siparişinizi sağlam bir ambalajla yurt dışına gönderiyoruz. Yurt dışı fiyatları Türkiye KDV'si olmadan gösterilir. Kargo dahil değildir: siparişinizden sonra kargo firmalarını karşılaştırıp adresinize kargo ücretini bildiriyoruz; paketi göndermeden önce bunu ayrıca ödersiniz. Ülkenizdeki gümrük vergileri ve harçlar uygulanabilir ve fiyata dahil değildir.",
+    "ulkeler": [
+      {"ad": "Almanya ve AB", "metin": "Türkiye AB dışında olduğu için paket ulaştığında AB ithalat KDV'si ve gümrük vergisi alınabilir."},
+      {"ad": "Birleşik Krallık", "metin": "Teslimatta Birleşik Krallık ithalat KDV'si ve olası gümrük vergisi alınabilir."},
+      {"ad": "BAE ve Körfez", "metin": "Hızlı kuryeyle gönderilir. Varışta yerel gümrük vergisi ve KDV uygulanabilir."},
+      {"ad": "Rusya", "metin": "Şu anda her uluslararası kurye Rusya'ya teslimat yapmıyor. Şehrinize hangi firmaların gittiğini kontrol edip çalışan seçenekleri ve fiyatları size sunuyoruz."},
+      {"ad": "ABD ve Kanada", "metin": "Hızlı kuryeyle gönderilir. Yerel gümrük kuralları geçerlidir; teslimatta vergi alınabilir."},
+      {"ad": "Diğer ülkeler", "metin": "Şehrinizi ve posta kodunuzu yazın; bir kargo firması bulup kargo ücretini ödemeden önce fiyatı size bildirelim."}
+    ],
+    "not": "Sert levhalar (foreks, köpük levha) ve fotobloklar yurt dışına gönderilmez. İstanbul'da siparişinizi Kadıköy'deki atölyemizden de teslim alabilirsiniz."
+  },
+  "turist": {
+    "goster": true,
+    "diller": ["en", "ru"],
+    "baslik": "İstanbul'a mı geliyorsunuz?",
+    "giris": "Buradayken bastırın ve Kadıköy'deki atölyemizden teslim alın ya da size gönderelim (yurt dışına gönderilebilen ürünlerde).",
+    "dugme": "Fiyat al",
+    "kartlar": [
+      {"ad": "Etkinlik afişleri", "metin": "Konser, sergi, lansman ve partiler için afişler.", "urun": "afis-baski"},
+      {"ad": "Kişiye özel sticker", "metin": "Kendi tasarımınız ya da logonuz, istediğiniz şekil ve ölçüde sticker olarak.", "urun": "sticker-etiket-baski"},
+      {"ad": "Fotoğraf poster", "metin": "Tatil fotoğraflarınız, evde çerçeveletmek için poster olarak.", "urun": "poster-baski"},
+      {"ad": "Davetiyeler", "metin": "Kendi metninizle düğün, doğum günü ve etkinlik davetiyeleri.", "urun": "davetiye-baski"}
+    ]
+  }
+}
