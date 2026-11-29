@@ -610,13 +610,86 @@ def urun_semalari():
                 'url': '%s/%s/' % (taban, yol), 'offers': teklif}
         if ac:
             sema['description'] = html.unescape(ac.group(1))
-        if gr:
+        gi = urun_gorseli(s, kod)
+        if gi:
+            sema['image'] = gi
+        elif gr:
             sema['image'] = gr.group(1)
         # sayfada elle yazılmış (eski fiyatlı) Product bloğu varsa kaldır, güncelini ekle
         s = re.sub(r'<script type="application/ld\+json">\s*\{[^<]*?"@type":\s*"Product"[^<]*?</script>\n?', '', s)
         s = s.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(sema, ensure_ascii=False), 1)
         s = kisaca_ekle(s, kisaca_satirlari(yol, kod, F, C, F_genel))
         open(f, 'w', encoding='utf-8').write(s)
+
+
+def urun_gorseli(s, kod):
+    """Ürün yapısal verisi için ürünün kendi görseli: ana sayfa kart görseli, yoksa sayfanın ana galeri görseli."""
+    if kod and os.path.exists('%s/img/urun/%s-720.jpg' % (DIST, kod)):
+        return 'https://www.istanbulprintlab.com/img/urun/%s-720.jpg' % kod
+    m = re.search(r'<img class="gal-main[^"]*"[^>]*\ssrc="([^"]+)"', s)
+    if m:
+        u = m.group(1)
+        return u if u.startswith('http') else 'https://www.istanbulprintlab.com' + u
+    return None
+
+
+YD_BIRIM = {'MTK': ('MTK', 'm²'), 'MTR': ('MTR', 'metre')}
+
+
+def yabanci_urun_semalari():
+    """Yabancı dil ürün sayfaları: kendi dilinde Product verisi. Yurt dışı fiyat kuralı: Türkiye KDV hariç fiyatı x1,2, KDV yok (ana sayfa kartlarıyla aynı)."""
+    F = js('siparis/src/fiyatlar.json')['urunler']
+    C = js('content/fiyatlar.json')
+    taban = 'https://www.istanbulprintlab.com'
+    n = 0
+    for f in glob.glob('%s/*/*/index.html' % DIST):
+        dil = f.split('/')[-3]
+        if dil not in ('en', 'ru', 'ar', 'de', 'fr', 'es', 'it', 'ur', 'fa'):
+            continue
+        s = open(f, encoding='utf-8').read()
+        if '"@type": "Product"' in s or '"@type":"Product"' in s:
+            continue
+        m = re.search(r'<link rel="alternate" hreflang="tr" href="%s/([^"]+)/">' % re.escape(taban), s)
+        if not m or m.group(1) not in URUN_SEMA:
+            continue
+        yol, kod = m.group(1), URUN_SEMA[m.group(1)]
+        if kod:
+            if kod not in F:
+                continue
+            r = urun_fiyat_sayi(F[kod])
+        elif yol == 'roll-up-baski':
+            r = (C.get('rollup'), 'adet', False)
+        else:
+            r = (C.get('dekupe'), 'adet', True)
+        if not r or not r[0]:
+            continue
+        fiyat, birim, den = r
+        yd = round(fiyat * 1.2, 2)
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+        ac = re.search(r'<meta name="description" content="([^"]*)"', s)
+        url = re.search(r'<link rel="canonical" href="([^"]*)"', s).group(1)
+        ps = {'@type': 'UnitPriceSpecification', 'price': '%.2f' % yd, 'priceCurrency': 'TRY', 'valueAddedTaxIncluded': False}
+        if birim in YD_BIRIM:
+            ps['unitCode'], ps['unitText'] = YD_BIRIM[birim]
+            ps['referenceQuantity'] = {'@type': 'QuantitativeValue', 'value': 1, 'unitCode': birim}
+        else:
+            ps['unitText'] = birim
+        sema = {'@context': 'https://schema.org', '@type': 'Product', 'inLanguage': dil,
+                'name': html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip()) if h1 else yol,
+                'brand': {'@type': 'Brand', 'name': 'IstanbulPrintLab'}, 'url': url,
+                'offers': {'@type': 'Offer', 'url': url, 'priceCurrency': 'TRY', 'price': '%.2f' % yd, 'availability': 'https://schema.org/InStock',
+                           'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps,
+                           'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingDestination': {'@type': 'DefinedRegion', 'name': 'Worldwide'},
+                                               'description': 'International shipping is paid by the buyer and quoted separately.'}}}
+        if ac:
+            sema['description'] = html.unescape(ac.group(1))
+        gi = urun_gorseli(s, kod)
+        if gi:
+            sema['image'] = gi
+        s = s.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(sema, ensure_ascii=False), 1)
+        open(f, 'w', encoding='utf-8').write(s)
+        n += 1
+    return n
 
 
 def llms_txt():
@@ -909,6 +982,7 @@ def main():
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)
+    print('Yabancı dil ürün yapısal verisi:', yabanci_urun_semalari())
     print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())
     print('Paylaşım görseli (logo):', paylasim_gorseli())
     print('Site haritasından çıkarılan dizine kapalı/olmayan adres:', site_haritasi_temizle())
@@ -982,6 +1056,7 @@ def _sema_duzelt(j, dil):
             d['image'] = ISLETME['gorseller']
             d['priceRange'] = ISLETME['fiyat']
             d['hasMap'] = ISLETME['harita']
+            d['parentOrganization'] = {'@id': SITE_ADRES + '/#kurum'}  # tek işletme: şube ile kurum aynı kimlik
             d['geo'] = {'@type': 'GeoCoordinates', 'latitude': ISLETME['enlem'], 'longitude': ISLETME['boylam']}
             adr = d.get('address')
             if isinstance(adr, dict):
@@ -1026,6 +1101,9 @@ def _dizinlenir(url):
     return not re.search(r'<meta name="robots" content="[^"]*noindex', s)
 
 
+SON_DEGISIKLIK = '2026-11-30'  # tarihi olmayan harita kayıtları için (yeni dil sayfalarının eklendiği gün)
+
+
 def site_haritasi_temizle():
     p = '%s/sitemap.xml' % DIST
     sm = oku(p)
@@ -1041,7 +1119,10 @@ def site_haritasi_temizle():
         if not ok(loc):
             cikan.append(loc)
             return ''
-        return re.sub(r'<xhtml:link rel="alternate" hreflang="[^"]*" href="([^"]*)"/>', lambda mm: mm.group(0) if ok(mm.group(1)) else '', b)
+        b = re.sub(r'<xhtml:link rel="alternate" hreflang="[^"]*" href="([^"]*)"/>', lambda mm: mm.group(0) if ok(mm.group(1)) else '', b)
+        if '<lastmod>' not in b:  # tarihsiz kayıt: sayfanın eklendiği gün (her derlemede değişmez)
+            b = b.replace('</loc>', '</loc><lastmod>%s</lastmod>' % SON_DEGISIKLIK, 1)
+        return b
     sm2 = re.sub(r'<url>.*?</url>\n?', url_blok, sm, flags=re.S)
     yaz(p, sm2)
     return len(cikan)

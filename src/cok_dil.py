@@ -91,7 +91,9 @@ def _js_cevir(x, C):
             yeni = JS_OZ.sub(lambda o: '%s="%s"' % (o.group(1), C.get(o.group(2)) or o.group(2)), yeni)
             return "'%s'" % yeni.replace('\\', '\\\\').replace("'", "\\'") if yeni != v else m.group(0)
         if v in KORU or not ((' ' in v and _dogal(v)) or TEK_KELIME.match(v) or v in JS_KELIME_IZIN):
-            return m.group(0)
+            # boşlukla biten tek kelime ('Davetiyeler ' + sayı + ...): yalnızca sözlükte birebir karşılığı varsa çevrilir
+            if not (v != v.strip() and TEK_KELIME.match(v.strip()) and C.get(v)):
+                return m.group(0)
         t = C.get(v)
         return "'%s'" % t.replace('\\', '\\\\').replace("'", "\\'") if t else m.group(0)
     return JS_STR.sub(jsr, x)
