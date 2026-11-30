@@ -972,6 +972,7 @@ def main():
     print('Bilgi kutusu:', bilgi_kutusu.ekle(DIST))
     print('Sistem sayfalarında değişen yazı:', sistem_metinleri.uygula(DIST))
     print('Üst şerit ve Google başlıkları uygulanan sayfa:', gorunum.metinler(DIST))
+    print('Ana sayfa video/fotoğrafı (panel):', gorunum.hero(DIST))
     EKSIK_YENI = cok_dil.uret(DIST, dict({'en': ('English', 'ltr')}, **diller.DILLER), dict(diller.YEREL, en='en-GB'), diller.RTL_CSS)
     print('Yeni tasarım sayfaları, çevirisi eksik metin:', EKSIK_YENI)
     diller.site_haritasi(DIST, diller.baglantilar(DIST))

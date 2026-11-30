@@ -433,6 +433,7 @@ function anaEkran() {
   const vakalar = D.albumler.filter((a) => a.tur === 'vaka');
   const html = (g) => D.albumler.filter((a) => a.tur === 'html' && a.grup === g);
   const anaIc = bS('giris', 'Giriş', 'Büyük başlık ve giriş yazısı')
+    + (alBul('gorunum') ? anaSatir('En üstteki video / fotoğraf', 'Başlığın yanındaki video ya da fotoğraf', 'data-hero', gorunumSay('hero')) : '')
     + anaSatir('Ürün kartları', ud.length + ' kart · fotoğraf, yazı ve fiyatlar', 'data-git="urunler"', albumSay('siparisFiyat'))
     + bS('one', 'Öne çıkan ürünlerimiz', '') + bS('yilbasi', 'Yılbaşı fotoblok bandı', '') + bS('cam', 'Ofis cam filmi bandı', 'Şu an gizli')
     + bS('projeler', 'Projelerimiz ve referanslarımız', 'Proje kartları, referans isimleri, galeri') + bS('yorumlar', 'Google yorumları', '')
@@ -466,6 +467,7 @@ function anaEkran() {
   if ($('#esitle')) $('#esitle').onclick = async () => { await sunucuyaYaz(); bildir(D.esitlenmedi ? 'Gönderilemedi; internet bağlantısını kontrol edin.' : 'Gönderildi; diğer cihazlarda da görünür.'); ciz(); };
   if ($('[data-serit]')) $('[data-serit]').onclick = seritDuzenle;
   if ($('[data-logo]')) $('[data-logo]').onclick = logoDuzenle;
+  if ($('[data-hero]')) $('[data-hero]').onclick = heroDuzenle;
   kok.querySelectorAll('details.ak').forEach((d) => d.ontoggle = () => { d.open ? D.acik.add(d.dataset.ak) : D.acik.delete(d.dataset.ak); });
   yayinCubugu();
 }
@@ -842,6 +844,104 @@ function logoDuzenle() {
     p.remove(); bildir('Telefona kaydedildi — henüz sitede değil'); ciz();
   };
 }
+// ---------- ana sayfanın en üstündeki video / fotoğraf ----------
+// content/gorunum.json → hero = {video, kapak, kapak_tel, alt}. Dosyalar /img/yuklenen/hero/ altına yazılır.
+// Sunucu sınırı yüzünden video en fazla ~3,8 MB olabilir: büyük ya da uyumsuz (HEVC/MOV) videolar telefonda 1280 px MP4'e yeniden kaydedilir.
+const HERO_SINIR = 3.8 * 1024 * 1024, HERO_SURE = 15;
+async function videoKodegi(F) { // dosyanın ilk ve son 2 MB'ında codec işareti aranır
+  const oku = async (b) => new TextDecoder('latin1').decode(new Uint8Array(await b.arrayBuffer()));
+  const t = (await oku(F.slice(0, 2 * 1024 * 1024))) + (await oku(F.slice(Math.max(0, F.size - 2 * 1024 * 1024))));
+  return /hvc1|hev1/.test(t) ? 'hevc' : /avc1/.test(t) ? 'avc' : 'bilinmiyor';
+}
+function videoAc(url) {
+  return new Promise((res, rej) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+    v.onloadeddata = () => res(v); v.onerror = () => rej(new Error('Bu video bu telefonda açılamadı.')); setTimeout(() => rej(new Error('Video açılamadı (zaman aşımı).')), 20000); });
+}
+async function kare(v, t, gen) {
+  await new Promise((res) => { const f = () => { v.removeEventListener('seeked', f); res(); }; v.addEventListener('seeked', f); v.currentTime = Math.max(0, Math.min(v.duration - 0.05, t)); setTimeout(res, 3000); });
+  const o = Math.min(1, gen / v.videoWidth); const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * o); c.height = Math.round(v.videoHeight * o);
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  const b = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.84)); c.width = c.height = 0;
+  if (!b) throw new Error('Videodan kapak resmi alınamadı.'); return b;
+}
+async function yenidenKaydet(v, bit, ilerle) {
+  const tur = ['video/mp4;codecs=avc1.42E01F', 'video/mp4;codecs=avc1', 'video/mp4'].find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+  if (!tur) throw new Error('Bu telefonun tarayıcısı videoyu küçültemiyor. 4 MB’tan küçük bir MP4 video seçin ya da videoyu bilgisayardan yükleyin.');
+  const o = Math.min(1, 1280 / v.videoWidth); const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * o / 2) * 2; c.height = Math.round(v.videoHeight * o / 2) * 2;
+  const x = c.getContext('2d'); const akis = c.captureStream(30); const kayit = new MediaRecorder(akis, { mimeType: tur, videoBitsPerSecond: bit });
+  const parca = []; kayit.ondataavailable = (e) => e.data && e.data.size && parca.push(e.data);
+  const bitti = new Promise((r) => { kayit.onstop = r; });
+  v.currentTime = 0; await new Promise((r) => { v.onseeked = r; setTimeout(r, 1500); });
+  kayit.start(500); let dur = false;
+  const ciz2 = () => { if (dur) return; x.drawImage(v, 0, 0, c.width, c.height); ilerle(v.currentTime / v.duration); (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(ciz2) : requestAnimationFrame(ciz2)); };
+  await v.play(); ciz2();
+  await new Promise((r) => { v.onended = r; setTimeout(r, (v.duration + 3) * 1000); });
+  dur = true; kayit.stop(); await bitti; akis.getTracks().forEach((t) => t.stop()); c.width = c.height = 0;
+  return new Blob(parca, { type: 'video/mp4' });
+}
+function heroDuzenle() {
+  const al = alBul('gorunum'); if (!al) return; const g = gorunenAlbum(al); const h = g.veri.hero || {};
+  const simdiV = h.kapak ? (h.video || '') : '/img/hero/poster-acma.mp4', simdiK = h.kapak || '/img/hero/poster-acma-kapak.jpg';
+  let yeni = null; // {video?: Blob, kapak: Blob, tel: Blob}
+  const p = perde(`<h2>En üstteki video / fotoğraf</h2>
+    <div class="aciklama-not perde-not">Ana sayfanın en üstünde, büyük başlığın yanında (telefonda altında) görünür; bütün dillerde aynıdır. Video sessiz oynar, bir kez oynayıp son karede durur. <b>En fazla ${HERO_SURE} saniye</b>, yatay çekim önerilir.</div>
+    <div class="hero-onizleme" id="hon">${simdiV ? `<video src="${kacir(D.onizleme[simdiV] || SITE + simdiV)}" poster="${kacir(D.onizleme[simdiK] || SITE + simdiK)}" muted playsinline loop autoplay></video>` : `<img src="${kacir(D.onizleme[simdiK] || SITE + simdiK)}" alt="">`}</div>
+    <input type="file" id="hvid" accept="video/mp4,video/quicktime,video/*" hidden><input type="file" id="hfoto" accept="image/*" hidden>
+    <button class="dugme tam ara-bosluk" id="hvsec">Yeni video seç</button>
+    <button class="dugme tam ara-bosluk" id="hfsec">Video yerine fotoğraf kullan</button>
+    <label class="alan"><span>Videoda / fotoğrafta ne var? (Google ve görme engelliler için)</span><input class="duz" id="halt" maxlength="140" value="${kacir(h.alt || '')}" placeholder="örn. Atölyede masaya serilen poster baskı"></label>
+    <div id="huy"></div><button class="dugme ana tam ara-bosluk" id="hkaydet" ${h.kapak ? '' : 'disabled'}>Taslağa kaydet</button>
+    ${h.kapak ? '<button class="dugme tam ara-bosluk" id="hsifir">Sitedeki hazır videoya dön</button>' : ''}<button class="dugme tam ara-bosluk" id="hvz">Vazgeç</button>`, { tam: true });
+  const uy = (t, iyi) => { $('#huy', p).innerHTML = `<div class="${iyi ? 'aciklama-not' : 'hata-kutu bosluksuz'}">${t}</div>`; };
+  const hazir = (onz) => { $('#hon', p).innerHTML = onz; $('#hkaydet', p).disabled = false; };
+  $('#hvz', p).onclick = () => p.remove();
+  $('#hvsec', p).onclick = () => $('#hvid', p).click();
+  $('#hfsec', p).onclick = () => $('#hfoto', p).click();
+  $('#hfoto', p).onchange = async () => {
+    const F = $('#hfoto', p).files[0]; if (!F) return;
+    try { const { blob, w, h: y } = await kucult(F); if (w < y) uy('Dikey fotoğraf seçtiniz; bilgisayarda yanları kırpılarak gösterilir. Yatay fotoğraf daha iyi görünür.', true); else $('#huy', p).innerHTML = '';
+      yeni = { kapak: blob, tel: blob }; hazir(`<img src="${URL.createObjectURL(blob)}" alt="">`);
+    } catch (e) { uy(kacir(e.message)); }
+  };
+  $('#hvid', p).onchange = async () => {
+    const F = $('#hvid', p).files[0]; if (!F) return;
+    const b1 = $('#hvsec', p); b1.disabled = true; const yaz = (t) => { b1.textContent = t; };
+    let url; try {
+      yaz('Video açılıyor…'); url = URL.createObjectURL(F); const v = await videoAc(url);
+      if (!(v.duration > 0)) throw new Error('Videonun süresi okunamadı.');
+      if (v.duration > HERO_SURE + 0.5) throw new Error(`Video ${Math.round(v.duration)} saniye; en fazla ${HERO_SURE} saniye olmalı. Telefonunuzda videoyu kırpıp tekrar seçin.`);
+      let vid = F;
+      const kod = await videoKodegi(F);
+      if (!(F.type === 'video/mp4' && F.size <= HERO_SINIR && kod === 'avc')) {
+        yaz('Video hazırlanıyor… %0'); vid = await yenidenKaydet(v, 2000000, (o) => yaz('Video hazırlanıyor… %' + Math.min(99, Math.round(o * 100))));
+        if (vid.size > HERO_SINIR) { yaz('Video biraz daha küçültülüyor…'); vid = await yenidenKaydet(v, 1100000, (o) => yaz('Video küçültülüyor… %' + Math.min(99, Math.round(o * 100)))); }
+        if (vid.size > HERO_SINIR || vid.size < 20000) throw new Error('Video yeterince küçültülemedi. Daha kısa bir video seçin.');
+      }
+      yaz('Kapak resimleri alınıyor…');
+      const kapak = await kare(v, 0.1, 1280), tel = await kare(v, v.duration, 768);
+      yeni = { video: vid, kapak, tel };
+      hazir(`<video src="${URL.createObjectURL(vid)}" poster="${URL.createObjectURL(kapak)}" muted playsinline loop autoplay></video>`);
+      uy(`Video hazır (${(vid.size / 1048576).toFixed(1).replace('.', ',')} MB, ${Math.round(v.duration)} sn). Telefonda video bitince son kare kalır.`, true);
+    } catch (e) { uy(kacir(e.message)); } finally { b1.disabled = false; yaz('Yeni video seç'); }
+  };
+  const def = { yol: ['hero'], ad: 'Ana sayfa video/fotoğrafı', tip: 'yapi' };
+  if ($('#hsifir', p)) $('#hsifir', p).onclick = async () => { try { await alanKaydet(al, def, {}); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); } p.remove(); bildir('Telefona kaydedildi — henüz sitede değil'); ciz(); };
+  $('#hkaydet', p).onclick = async () => {
+    const alt = $('#halt', p).value.replace(/[<>{}"]/g, '').replace(/\s+/g, ' ').trim();
+    if (!alt) return uy('“Videoda / fotoğrafta ne var?” kısmını kısaca yazın.');
+    const z = Date.now().toString(36); const coklu = []; const v = {};
+    if (yeni) {
+      v.kapak = '/img/yuklenen/hero/kapak-' + z + '.jpg'; coklu.push([v.kapak, yeni.kapak]);
+      v.kapak_tel = '/img/yuklenen/hero/tel-' + z + '.jpg'; coklu.push([v.kapak_tel, yeni.tel]);
+      v.video = ''; if (yeni.video) { v.video = '/img/yuklenen/hero/video-' + z + '.mp4'; coklu.push([v.video, yeni.video]); }
+    } else Object.assign(v, { video: h.video || '', kapak: h.kapak, kapak_tel: h.kapak_tel });
+    v.alt = alt;
+    for (const [y, b] of coklu) D.onizleme[y] = URL.createObjectURL(b);
+    try { await alanKaydet(al, def, v, null, coklu); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+    p.remove(); bildir('Telefona kaydedildi — henüz sitede değil'); ciz();
+  };
+}
+
 function bolumSirasiEkrani() {
   const al = alBul('gorunum'); if (!al) return git({ ad: 'ana' }, true);
   const b = gorunenAlbum(al).veri.bolumler || {}; const L = bolumSirasi(b); const G = new Set(b.gizli || []);
@@ -1862,6 +1962,10 @@ function metinDegisikligiOzeti(i) {
     if (cik.length && cik.length !== ek.length) parca.push('kaldırılan: ' + cik.map(ad1).map(kacir).join(', '));
     if (!ek.length && !cik.length) parca.push('sıra değişti');
     return `${kacir(ad)}: ${parca.join(' · ')}${fiyat}`;
+  }
+  if (i.album === 'gorunum' && i.yol[0] === 'hero') {
+    const y = i.yeni || {}; if (!y.kapak) return 'Ana sayfa en üstteki video: sitedeki hazır videoya dönülüyor';
+    return `Ana sayfa en üstteki ${y.video ? 'video' : 'fotoğraf'} değişiyor <img class="ozet-kucuk" src="${kacir(resimAdresi(y.kapak))}" alt=""> · ${kacir(y.alt || '')}`;
   }
   if (i.album === 'siparisFiyat' && i.yol[0] === 'urunler' && /^kampanya/.test(i.yol[2] || '')) {
     const u = ((sfAlbum() || {}).veri?.urunler || {})[i.yol[1]] || {}; const kt = (k) => (k ? `%${k.oran} indirim, ${gunYaz(k.baslangic)} – ${gunYaz(k.bitis)}` : 'yok');
@@ -2963,6 +3067,7 @@ function cevrilecekYazilar(dosyalar) {
     }
     if (i.album === 'gorunum') { // yalnız şerit yazısı ve Google başlık/açıklamaları; bölüm adları, logo adresi çevrilmez
       if (i.yol[0] === 'ust_serit' && i.yeni && i.yeni !== i.eski) S.add(i.yeni);
+      if (i.yol[0] === 'hero' && i.yeni && i.yeni.alt && i.yeni.alt !== (i.eski || {}).alt) S.add(i.yeni.alt);
       if (i.yol[0] === 'google' && i.yeni) for (const k of ['baslik', 'aciklama']) if (i.yeni[k] && i.yeni[k] !== (i.eski || {})[k]) S.add(i.yeni[k]);
       continue;
     }

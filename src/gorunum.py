@@ -4,6 +4,7 @@
   logo       : üstteki ve alttaki logo (site/img/yuklenen/logo/*.png); boşsa sitedeki hazır logo
   bolumler   : {"sira": [...], "gizli": [...]} ana sayfa bölümlerinin sırası ve gizlenenler
   google     : {"/sayfa/": {"baslik": "...", "aciklama": "..."}} kendi düzenleme ekranı olmayan sayfaların Google görünümü
+  hero       : {"video": "/img/yuklenen/hero/*.mp4" ya da "", "kapak": "*.jpg", "kapak_tel": "*.jpg", "alt": "..."} ana sayfanın en üstündeki video/fotoğraf; boşsa hazır video
 Derleme ayrıca panel için bütün Türkçe sayfaların Google başlık/açıklama listesini yonetim/google.json'a yazar."""
 import html
 import json
@@ -234,3 +235,33 @@ def logo(dist, d=None, kok='site'):
                         lambda m: '<img src="%s"%s width="%d" height="%d"' % (L, m.group(1), w, h), s)
             n += _yaz(yol, s, s2)
     return n
+
+
+HERO_RE = re.compile(r'<figure class="hero-medya">.*?</figure>', re.S)
+HERO_DOSYA = re.compile(r'^/img/yuklenen/hero/[a-z0-9-]+\.(jpg|mp4)$')
+
+
+def hero(dist, d=None):
+    """Ana sayfa (Türkçe; yabancı ana sayfalar bundan türetilir): panelden yüklenen video ya da fotoğraf."""
+    d = oku() if d is None else d
+    h = d.get('hero') or {}
+    kapak = str(h.get('kapak') or '')
+    if not kapak:
+        return 0
+    video = str(h.get('video') or '')
+    tel = str(h.get('kapak_tel') or '') or kapak
+    for x in (kapak, tel) + ((video,) if video else ()):
+        if not HERO_DOSYA.match(x) or not os.path.exists(os.path.join(dist, x.lstrip('/'))):
+            raise SystemExit('Ana sayfa video/fotoğrafı bulunamadı ya da geçersiz: %s' % x)
+    alt = str(h.get('alt') or '').strip() or 'IstanbulPrintLab baskı atölyesi'
+    yol = os.path.join(dist, 'index.html')
+    s = open(yol, encoding='utf-8').read()
+    m = HERO_RE.search(s)
+    if not m:
+        raise SystemExit('Ana sayfada hero bölümü bulunamadı.')
+    eski_alt = re.search(r'<img class="hero-kapak"[^>]*\salt="([^"]*)"', m.group(0))
+    if eski_alt and html.unescape(eski_alt.group(1)) != alt:
+        _eslemeye_ekle([(html.unescape(eski_alt.group(1)), alt)])
+    yeni = ('<figure class="hero-medya">\n<picture><source media="(max-width:760px)" srcset="%s"><img class="hero-kapak" src="%s" alt="%s" width="1280" height="720" fetchpriority="high" decoding="async"></picture>\n%s</figure>'
+            % (tel, kapak, html.escape(alt), ('<video class="hero-video" data-src="%s" data-src-tel="%s" muted playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>\n' % (video, video)) if video else ''))
+    return _yaz(yol, s, s[:m.start()] + yeni + s[m.end():])

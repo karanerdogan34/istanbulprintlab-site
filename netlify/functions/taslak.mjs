@@ -5,7 +5,7 @@
 import { getStore } from '@netlify/blobs';
 import { OTURUM, cerezOku, coz, json } from '../lib/ortak.mjs';
 
-const DOSYA = /^\/img\/yuklenen\/(projeler|urunler|vakalar|anasayfa|sayfalar|galeri)\/[a-z0-9-]+\.jpg$|^\/img\/yuklenen\/logo\/[a-z0-9-]+\.png$/;
+const DOSYA = /^\/img\/yuklenen\/(projeler|urunler|vakalar|anasayfa|sayfalar|galeri)\/[a-z0-9-]+\.jpg$|^\/img\/yuklenen\/logo\/[a-z0-9-]+\.png$|^\/img\/yuklenen\/hero\/[a-z0-9-]+\.(jpg|mp4)$/;
 const EN_BUYUK_TASLAK = 3 * 1024 * 1024;
 const EN_BUYUK_DOSYA = 4 * 1024 * 1024; // base64 ile ~5,4 MB; Netlify istek sınırının altında
 const depo = () => getStore({ name: 'panel-taslak', consistency: 'strong' });
@@ -48,7 +48,7 @@ export default async (req) => {
       if (!DOSYA.test(yol) || typeof g.veri !== 'string') return json({ message: 'Geçersiz dosya' }, 400);
       const b = Buffer.from(g.veri, 'base64');
       if (!b.length || b.length > EN_BUYUK_DOSYA) return json({ message: 'Dosya çok büyük' }, 413);
-      await S.set('dosya:' + yol, b, { metadata: { tur: yol.endsWith('.png') ? 'image/png' : 'image/jpeg' } });
+      await S.set('dosya:' + yol, b, { metadata: { tur: yol.endsWith('.png') ? 'image/png' : yol.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' } });
       return json({ tamam: true }, 200, bas);
     }
     case 'dosyaOku': {
@@ -56,7 +56,7 @@ export default async (req) => {
       if (!DOSYA.test(yol)) return json({ message: 'Geçersiz dosya' }, 400);
       const b = await S.get('dosya:' + yol, { type: 'arrayBuffer' });
       if (!b) return json({ message: 'Dosya bulunamadı' }, 404, bas);
-      return json({ veri: Buffer.from(b).toString('base64'), tur: yol.endsWith('.png') ? 'image/png' : 'image/jpeg' }, 200, bas);
+      return json({ veri: Buffer.from(b).toString('base64'), tur: yol.endsWith('.png') ? 'image/png' : yol.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' }, 200, bas);
     }
     case 'gecmisYaz': {
       const G = Array.isArray(g.gecmis) ? g.gecmis.slice(-30) : null;
