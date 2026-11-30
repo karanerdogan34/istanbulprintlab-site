@@ -2011,7 +2011,7 @@ async function sayfaOku(sha, dosya) {
   return d;
 }
 const HTML_IZINLI = /^(?:[^<]|<(?:strong|b)>|<\/(?:strong|b)>|<br\s*\/?>|<a\s+href="[^"<>]*"(?:\s+(?:target|rel)="[^"<>]*")*>|<\/a>)*$/;
-const HTML_ETIKET_AD = { h1: 'Sayfa başlığı', h2: 'Ara başlık', h3: 'Küçük başlık', p: 'Paragraf', li: 'Madde' };
+const HTML_ETIKET_AD = { h1: 'Sayfa başlığı', h2: 'Ara başlık', h3: 'Küçük başlık', p: 'Paragraf', li: 'Madde', span: 'Madde', b: 'Adım adı' };
 // Düzenlenebilir bölge: <main> başından alt kısma (<footer>) kadar; menü ve alt kısım buraya girmez.
 function htmlBolge(src) {
   const m0 = src.indexOf('<main'), m1 = src.indexOf('</main>');
@@ -2024,7 +2024,7 @@ function htmlOgeleri(src) {
   const [m0, m1] = htmlBolge(src);
   if (m0 < 0) return [];
   const bolum = src.slice(m0, m1);
-  const re = /<(h1|h2|h3|p|li)\b([^<>]*?)\sdata-y="(y\d+)"([^<>]*)>([\s\S]*?)<\/\1>/g; const L = []; let m;
+  const re = /<(h1|h2|h3|p|li|span|b)\b([^<>]*?)\sdata-y="(y\d+)"([^<>]*)>([\s\S]*?)<\/\1>/g; const L = []; let m;
   while ((m = re.exec(bolum))) {
     const bas = m0 + m.index + m[0].indexOf('>') + 1;
     L.push({ etiket: m[1], anahtar: m[3], bas, son: bas + m[5].length, ic: m[5], duzenlenir: HTML_IZINLI.test(m[5]) });
