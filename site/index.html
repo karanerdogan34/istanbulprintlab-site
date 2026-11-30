@@ -437,7 +437,7 @@ body.uf .quickbar{background:rgba(251,248,242,.96);-webkit-backdrop-filter:blur(
 body.uf .quickbar a{background:var(--kagit);border-color:var(--line);color:var(--ink)}
 body.uf .quickbar a.main{background:var(--ink);border-color:var(--ink);color:var(--kagit)}
 body.uf #mobileNav{background:var(--kagit);border-radius:16px;margin:8px 0 0;border:1px solid var(--line)}
-@media (max-width:760px){body.uf .topbar span:first-child{display:none}body.uf .topbar .wrap{justify-content:flex-end}}
+@media (max-width:760px){body.uf .topbar span:first-child{display:none}body.uf .topbar .wrap{justify-content:flex-end;flex-wrap:nowrap}body.uf .topbar{font-size:12px}body.uf .topbar .row{gap:12px!important;flex-wrap:nowrap;white-space:nowrap;min-width:0}body.uf .pdp{grid-template-columns:minmax(0,1fr)}body.uf .pdp>*{min-width:0}body.uf .hs-btn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.uf .hs-btn a{white-space:normal;text-align:center}body.uf h1,body.uf h2,body.uf p,body.uf small{overflow-wrap:break-word}}@media (max-width:359px){body.uf .topbar .row a[href*="order-status"],body.uf .topbar .row a[href*="siparis-durumu"]{display:none}}
 /* Hesaplama paneli (sağ üstte çarpı) */
 body.kilit{overflow:hidden}
 .uf-perde{position:fixed;inset:0;z-index:90;background:rgba(43,38,34,.45);opacity:0;pointer-events:none;transition:opacity .32s cubic-bezier(.22,1,.36,1)}

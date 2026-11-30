@@ -65,7 +65,7 @@ aside.sum h3{font-size:18px;margin-bottom:12px}
 footer{padding:28px 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 .mbar{display:none}
 @media (max-width:900px){
- .layout{grid-template-columns:1fr;gap:0}
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
  aside.sum{position:static;margin-top:8px}
  .hero h1{font-size:34px}
  .fields{grid-template-columns:1fr 1fr}
@@ -99,7 +99,7 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .panel{--ink:#2B2622;--line:#DCD3C2;--mute:#6B6258;--soft:#4A433C;--stone:#EDE5D7}
 .panel body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;font-variant-numeric:tabular-nums;padding-bottom:0}
 .panel #chips,.panel section.info,.panel .hero{display:none!important}
-.panel .layout{grid-template-columns:1fr;gap:0;padding-bottom:8px}
+.panel .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:8px}
 .panel .step{padding:16px 0}
 .panel .step:first-child{border-top:0;padding-top:6px}
 .panel .step h2{font-size:17px;font-weight:600;margin-bottom:10px}
@@ -117,3 +117,16 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .panel .btn{min-height:52px;font-weight:600;background:var(--ink);border-color:var(--ink)}
 .panel .btn.ghost{background:#fff;color:var(--ink)}
 .panel .btn:disabled{background:#D8D0C3;border-color:#D8D0C3;color:#fff}
+
+/* telefonda yana taşma olmasın */
+.layout>*,.step,.bilgiler{min-width:0}
+.step h2,.hint,.chk span,.small{overflow-wrap:break-word}
+.step svg{max-width:100%;height:auto}
+.line>span:first-child{flex:0 1 auto}
+.line span:last-child{white-space:normal;text-align:end;min-width:0;overflow-wrap:break-word}
+.line.total span:last-child,.line.big span:last-child{white-space:nowrap}
+.line{flex-wrap:wrap;column-gap:12px;row-gap:2px}
+.line>span:first-child{min-width:0}
+.fields>*{min-width:0}
+.fields .btn{white-space:normal;text-align:center;line-height:1.25;padding:6px 10px}
+@media (max-width:420px){#s-kg .fields{grid-template-columns:minmax(0,1fr)!important}}

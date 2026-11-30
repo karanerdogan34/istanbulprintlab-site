@@ -21,7 +21,7 @@
   alan.id = 'talepAlan';
   alan.innerHTML = '<label class="f" style="margin-top:4px">Telefonunuz<input type="tel" id="tTel" name="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" maxlength="25"></label>'
     + '<label class="f" style="margin-top:10px">Adınız <span class="small" style="margin:0">(isteğe bağlı)</span><input type="text" id="tAd" name="name" autocomplete="name" maxlength="80"></label>'
-    + '<label aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Boş bırakın<input type="text" id="tWeb" tabindex="-1" autocomplete="off"></label>'
+    + '<label aria-hidden="true" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0">Boş bırakın<input type="text" id="tWeb" tabindex="-1" autocomplete="off" style="width:1px;height:1px;padding:0;border:0"></label>'
     + '<p class="small" style="margin-top:8px">Numaranız yalnızca siparişinizle ilgili size dönmek için kullanılır (<a href="/kvkk/" target="_blank" rel="noopener">KVKK</a>).</p>'
     + '<div id="tHata" class="msg bad" style="display:none" role="alert"></div>';
   btn.parentNode.insertBefore(alan, btn);
