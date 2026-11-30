@@ -12,8 +12,29 @@
   ],
   "fotolar": [
     {
-      "gorsel": "/img/baski-yakin.webp",
-      "aciklama": "Roll-up için dijital baskı"
+      "gorsel": "/img/rollup/rollup-lobi.webp",
+      "aciklama": "Şirket lobisinde 85 × 200 cm roll-up",
+      "kucuk_aciklama": "Şirket lobisinde 85 × 200 cm roll-up"
+    },
+    {
+      "gorsel": "/img/rollup/rollup-butik.webp",
+      "aciklama": "Butik mağazada yeni sezon roll-up",
+      "kucuk_aciklama": "Butik mağazada yeni sezon roll-up"
+    },
+    {
+      "gorsel": "/img/rollup/rollup-fuar.webp",
+      "aciklama": "Fuar standında roll-up bannerlar",
+      "kucuk_aciklama": "Fuar standında roll-up bannerlar"
+    },
+    {
+      "gorsel": "/img/rollup/rollup-studyo.webp",
+      "aciklama": "Roll-up, alüminyum kaset ve taşıma çantası",
+      "kucuk_aciklama": "Roll-up, alüminyum kaset ve taşıma çantası"
+    },
+    {
+      "gorsel": "/img/rollup/rollup-magaza.webp",
+      "aciklama": "Mağaza girişinde roll-up",
+      "kucuk_aciklama": "Mağaza girişinde roll-up"
     }
   ],
   "ozellikler": [],
