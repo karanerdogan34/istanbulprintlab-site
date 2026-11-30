@@ -18,10 +18,6 @@
       "adres": "/ofis-cam-filmi/"
     },
     {
-      "ad": "Butik Tabela",
-      "adres": "/butik-tabela/"
-    },
-    {
       "ad": "Projeler",
       "adres": "/#projeler"
     },
@@ -120,46 +116,6 @@
         {
           "ad": "Foreks baskı",
           "adres": "/foreks-baski/"
-        },
-        {
-          "ad": "Butik tabela (tümü)",
-          "adres": "/butik-tabela/"
-        },
-        {
-          "ad": "Yönlendirme tabelaları",
-          "adres": "/yonlendirme-tabelalari/"
-        },
-        {
-          "ad": "Hastane ve klinik tabelaları",
-          "adres": "/hastane-klinik-tabelalari/"
-        },
-        {
-          "ad": "Kapı isimlikleri",
-          "adres": "/kapi-isimlikleri/"
-        },
-        {
-          "ad": "Pirinç tabela",
-          "adres": "/pirinc-tabela/"
-        },
-        {
-          "ad": "LED tabela",
-          "adres": "/led-tabela/"
-        },
-        {
-          "ad": "Uyarı ve iş güvenliği levhaları",
-          "adres": "/uyari-levhalari/"
-        },
-        {
-          "ad": "Otopark levhaları",
-          "adres": "/otopark-levhalari/"
-        },
-        {
-          "ad": "Kapı ve daire numaraları",
-          "adres": "/kapi-daire-numaralari/"
-        },
-        {
-          "ad": "Yer folyosu",
-          "adres": "/yer-folyosu/"
         }
       ]
     },

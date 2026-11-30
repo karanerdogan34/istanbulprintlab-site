@@ -743,13 +743,6 @@ def llms_txt():
                     ('yilbasi-ayakli-fotoblok', 'Yılbaşı ayaklı fotoblok (AVM ve mağazalar)'), ('folyo-kaplama', 'Folyo kaplama'), ('cam-yazisi-uygulama', 'Cam yazısı uygulama')):
         if os.path.exists('%s/%s/index.html' % (DIST, yol)):
             teklif.append('- [%s](%s/%s/)' % (ad, taban, yol))
-    BUTIK = [('butik-tabela', 'Butik tabela (bütün hizmetler)', 'Boutique signage (all services)'), ('yonlendirme-tabelalari', 'Yönlendirme tabelaları ve işaretleri', 'Wayfinding signs for offices, floors and rooms'),
-             ('hastane-klinik-tabelalari', 'Hastane ve klinik tabelaları', 'Hospital and clinic signs'), ('kapi-isimlikleri', 'Kapı isimlikleri (oda, ofis, masa)', 'Door and desk name plates'),
-             ('pirinc-tabela', 'Butik pirinç tabela', 'Brass signs'), ('led-tabela', 'LED tabela (butik ölçek)', 'Small-scale LED illuminated signs'),
-             ('uyari-levhalari', 'Uyarı ve iş güvenliği levhaları', 'Warning and workplace safety signs'), ('otopark-levhalari', 'Otopark levhaları', 'Car park signs'),
-             ('kapi-daire-numaralari', 'Kapı, daire ve bina numaraları', 'Door, apartment and building numbers'), ('yer-folyosu', 'Yer folyosu (zemin grafikleri)', 'Floor graphics and floor wayfinding')]
-    butik_tr = ['- [%s](%s/%s/)' % (a, taban, y) for y, a, e in BUTIK if os.path.exists('%s/%s/index.html' % (DIST, y))]
-    butik_en = ['- [%s](%s/%s/) (Turkish page)' % (e, taban, y) for y, a, e in BUTIK if os.path.exists('%s/%s/index.html' % (DIST, y))]
     profiller = ['- Pinterest: https://www.pinterest.com/istanbulprintlab/', '- Trendyol mağazası: https://www.trendyol.com/magaza/istanbulprintlab-m-692531', '- Etsy: https://www.etsy.com/shop/IstanbulPrintLab']
     metin = '\n'.join([
         '# IstanbulPrintLab',
@@ -776,10 +769,6 @@ def llms_txt():
         '',
         '## Ölçüye göre teklifle yapılan işler',
     ] + teklif + [
-        '',
-        '## Butik tabela ve levhalar (teklifle; önceliğimiz hızlı baskı)',
-        '- Büyük ölçekli cephe tabelaları ve açık hava reklam işleri kardeş firmamız Reklamİstanbul tarafından yapılır: https://www.reklamistanbul.com.tr/',
-    ] + butik_tr + [
         '',
         '## İletişim',
         "- Atölye: Fikirtepe Mah. Dispanser Sok. No:50/A-B, Kadıköy / İstanbul",
@@ -814,11 +803,6 @@ def llms_txt():
         '',
         '## Products (English pages; the same pages exist in every language, e.g. /ru/stickers/)',
     ] + en_urunler + [
-        '',
-        '## Boutique signage (made to quote; fast printing remains our main focus)',
-        '- Wayfinding, hospital and clinic signs, door name plates, brass and small-scale LED signs, warning and safety signs, car park signs, door and apartment numbers, floor graphics.',
-        '- Large facade signs and outdoor advertising are made by our sister company Reklamİstanbul: https://www.reklamistanbul.com.tr/',
-    ] + butik_en + [
         '',
         '## Contact',
         '- Workshop: Fikirtepe Mah. Dispanser Sok. No:50/A-B, Kadıköy / Istanbul, Türkiye',
@@ -1088,16 +1072,16 @@ ISLETME = dict(
                SITE_ADRES + '/img/pirinc-yonlendirme.webp'],
     fiyat='₺₺',
     aciklama={
-        'tr': 'İstanbul Kadıköy’de dijital baskı atölyesi: sticker, etiket, folyo, branda, afiş, poster, foreks, fotoblok, one way vision, duvar kağıdı, kartvizit, davetiye ve DTF baskı. Ayrıca butik tabela: yönlendirme ve hastane tabelaları, kapı isimlikleri, pirinç ve LED tabela, uyarı ve otopark levhaları, kapı numaraları, yer folyosu. Fiyat sitede anında hesaplanır; Türkiye geneline ve dünyaya gönderim.',
-        'en': 'Digital print workshop in Kadıköy, Istanbul: stickers, labels, printed vinyl, banners, posters, foam boards, one way vision, wallpaper, business cards, invitations and DTF transfers. Also boutique signage: wayfinding and hospital signs, door name plates, brass and LED signs, safety and parking signs, door numbers, floor graphics. Instant online prices; shipping across Türkiye and worldwide.',
-        'ru': 'Мастерская цифровой печати в Кадыкёе, Стамбул: наклейки, этикетки, плёнка, баннеры, постеры, фотоблоки, one way vision, обои, визитки, приглашения и DTF. Также небольшие вывески: навигационные и больничные таблички, дверные таблички, латунные и LED-вывески, знаки безопасности и парковки, номера дверей, напольные наклейки. Мгновенный расчёт цены онлайн; доставка по Турции и всему миру.',
-        'ar': 'ورشة طباعة رقمية في قاضي كوي، إسطنبول: ستيكرات وملصقات وفينيل مطبوع وبانرات وبوسترات وفوم بورد وون واي فيجن وورق جدران وبطاقات عمل ودعوات وطباعة DTF. وأيضًا لافتات صغيرة: لافتات إرشادية ولافتات المستشفيات، لوحات أسماء الأبواب، لافتات نحاسية وLED، لوحات السلامة والمواقف، أرقام الأبواب، ملصقات الأرضيات. أسعار فورية أونلاين؛ شحن داخل تركيا وإلى العالم.',
-        'de': 'Digitaldruckwerkstatt in Kadıköy, Istanbul: Aufkleber, Etiketten, bedruckte Folie, Banner, Poster, Fotoblöcke, One Way Vision, Tapeten, Visitenkarten, Einladungen und DTF-Transfers. Außerdem Schilder im kleinen Format: Leit- und Klinikschilder, Türschilder, Messing- und LED-Schilder, Sicherheits- und Parkschilder, Hausnummern, Bodenaufkleber. Sofortpreis online; Versand in der Türkei und weltweit.',
-        'fr': 'Atelier d’impression numérique à Kadıköy, Istanbul : stickers, étiquettes, vinyle imprimé, bâches, affiches, panneaux mousse, one way vision, papier peint, cartes de visite, faire-part et transferts DTF. Aussi de la petite signalétique : panneaux d’orientation et d’hôpital, plaques de porte, enseignes en laiton et LED, panneaux de sécurité et de parking, numéros de porte, adhésifs de sol. Prix instantané en ligne ; livraison en Turquie et dans le monde.',
-        'es': 'Taller de impresión digital en Kadıköy, Estambul: pegatinas, etiquetas, vinilo impreso, lonas, pósteres, cartón pluma, one way vision, papel pintado, tarjetas de visita, invitaciones y transferencias DTF. También señalética de pequeño formato: señales de orientación y de hospital, placas de puerta, rótulos de latón y LED, señales de seguridad y de aparcamiento, números de puerta, vinilos de suelo. Precio al instante online; envíos a Turquía y a todo el mundo.',
-        'it': 'Laboratorio di stampa digitale a Kadıköy, Istanbul: adesivi, etichette, vinile stampato, striscioni, poster, pannelli forex, one way vision, carta da parati, biglietti da visita, inviti e transfer DTF. Anche segnaletica di piccolo formato: cartelli direzionali e ospedalieri, targhe per porte, insegne in ottone e LED, cartelli di sicurezza e parcheggio, numeri civici, adesivi da pavimento. Prezzo immediato online; spedizioni in Turchia e in tutto il mondo.',
-        'ur': 'کادیکوئے، استنبول میں ڈیجیٹل پرنٹنگ ورکشاپ: اسٹیکرز، لیبلز، پرنٹڈ وینائل، بینرز، پوسٹرز، فوم بورڈ، ون وے ویژن، وال پیپر، بزنس کارڈز، دعوتی کارڈز اور DTF ٹرانسفر۔ اس کے علاوہ چھوٹے سائن بورڈ: رہنمائی اور ہسپتال کے بورڈ، دروازے کی نام تختیاں، پیتل اور LED سائن، حفاظتی اور پارکنگ بورڈ، دروازوں کے نمبر، فرش کے اسٹیکر۔ آن لائن فوری قیمت؛ ترکی اور دنیا بھر میں ترسیل۔',
-        'fa': 'کارگاه چاپ دیجیتال در قاضی‌کوی، استانبول: برچسب، لیبل، وینیل چاپی، بنر، پوستر، فوم‌برد، وان‌وی‌ویژن، کاغذ دیواری، کارت ویزیت، کارت دعوت و انتقال DTF. همچنین تابلوهای کوچک: تابلوهای راهنما و بیمارستانی، تابلوی نام درب، تابلوهای برنجی و LED، تابلوهای ایمنی و پارکینگ، شماره درب، برچسب کف. قیمت فوری آنلاین؛ ارسال به سراسر ترکیه و جهان.'})
+        'tr': 'İstanbul Kadıköy’de dijital baskı atölyesi: sticker, etiket, folyo, branda, afiş, poster, foreks, fotoblok, one way vision, duvar kağıdı, kartvizit, davetiye ve DTF baskı. Fiyat sitede anında hesaplanır; Türkiye geneline ve dünyaya gönderim.',
+        'en': 'Digital print workshop in Kadıköy, Istanbul: stickers, labels, printed vinyl, banners, posters, foam boards, one way vision, wallpaper, business cards, invitations and DTF transfers. Instant online prices; shipping across Türkiye and worldwide.',
+        'ru': 'Мастерская цифровой печати в Кадыкёе, Стамбул: наклейки, этикетки, плёнка, баннеры, постеры, фотоблоки, one way vision, обои, визитки, приглашения и DTF. Мгновенный расчёт цены онлайн; доставка по Турции и всему миру.',
+        'ar': 'ورشة طباعة رقمية في قاضي كوي، إسطنبول: ستيكرات وملصقات وفينيل مطبوع وبانرات وبوسترات وفوم بورد وون واي فيجن وورق جدران وبطاقات عمل ودعوات وطباعة DTF. أسعار فورية أونلاين؛ شحن داخل تركيا وإلى العالم.',
+        'de': 'Digitaldruckwerkstatt in Kadıköy, Istanbul: Aufkleber, Etiketten, bedruckte Folie, Banner, Poster, Fotoblöcke, One Way Vision, Tapeten, Visitenkarten, Einladungen und DTF-Transfers. Sofortpreis online; Versand in der Türkei und weltweit.',
+        'fr': 'Atelier d’impression numérique à Kadıköy, Istanbul : stickers, étiquettes, vinyle imprimé, bâches, affiches, panneaux mousse, one way vision, papier peint, cartes de visite, faire-part et transferts DTF. Prix instantané en ligne ; livraison en Turquie et dans le monde.',
+        'es': 'Taller de impresión digital en Kadıköy, Estambul: pegatinas, etiquetas, vinilo impreso, lonas, pósteres, cartón pluma, one way vision, papel pintado, tarjetas de visita, invitaciones y transferencias DTF. Precio al instante online; envíos a Turquía y a todo el mundo.',
+        'it': 'Laboratorio di stampa digitale a Kadıköy, Istanbul: adesivi, etichette, vinile stampato, striscioni, poster, pannelli forex, one way vision, carta da parati, biglietti da visita, inviti e transfer DTF. Prezzo immediato online; spedizioni in Turchia e in tutto il mondo.',
+        'ur': 'کادیکوئے، استنبول میں ڈیجیٹل پرنٹنگ ورکشاپ: اسٹیکرز، لیبلز، پرنٹڈ وینائل، بینرز، پوسٹرز، فوم بورڈ، ون وے ویژن، وال پیپر، بزنس کارڈز، دعوتی کارڈز اور DTF ٹرانسفر۔ آن لائن فوری قیمت؛ ترکی اور دنیا بھر میں ترسیل۔',
+        'fa': 'کارگاه چاپ دیجیتال در قاضی‌کوی، استانبول: برچسب، لیبل، وینیل چاپی، بنر، پوستر، فوم‌برد، وان‌وی‌ویژن، کاغذ دیواری، کارت ویزیت، کارت دعوت و انتقال DTF. قیمت فوری آنلاین؛ ارسال به سراسر ترکیه و جهان.'})
 TUM_DILLER = ['tr', 'en', 'ru', 'ar', 'de', 'fr', 'es', 'it', 'ur', 'fa']
 
 
