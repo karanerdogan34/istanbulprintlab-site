@@ -626,7 +626,7 @@ def urun_gorseli(s, kod):
     """Ürün yapısal verisi için ürünün kendi görseli: ana sayfa kart görseli, yoksa sayfanın ana galeri görseli."""
     if kod and os.path.exists('%s/img/urun/%s-720.jpg' % (DIST, kod)):
         return 'https://www.istanbulprintlab.com/img/urun/%s-720.jpg' % kod
-    m = re.search(r'<img class="gal-main[^"]*"[^>]*\ssrc="([^"]+)"', s)
+    m = re.search(r'<img[^>]*class="gal-main[^"]*"[^>]*\ssrc="([^"]+)"', s)
     if m:
         u = m.group(1)
         return u if u.startswith('http') else 'https://www.istanbulprintlab.com' + u
