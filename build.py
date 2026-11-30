@@ -743,6 +743,14 @@ def llms_txt():
                     ('yilbasi-ayakli-fotoblok', 'Yılbaşı ayaklı fotoblok (AVM ve mağazalar)'), ('folyo-kaplama', 'Folyo kaplama'), ('cam-yazisi-uygulama', 'Cam yazısı uygulama')):
         if os.path.exists('%s/%s/index.html' % (DIST, yol)):
             teklif.append('- [%s](%s/%s/)' % (ad, taban, yol))
+    BUTIK = [('butik-tabela', 'Butik tabela (bütün hizmetler)', 'Boutique signage (all services)'), ('yonlendirme-tabelalari', 'Yönlendirme tabelaları ve işaretleri', 'Wayfinding signs for offices, floors and rooms'),
+             ('hastane-klinik-tabelalari', 'Hastane ve klinik tabelaları', 'Hospital and clinic signs'), ('kapi-isimlikleri', 'Kapı isimlikleri (oda, ofis, masa)', 'Door and desk name plates'),
+             ('pirinc-tabela', 'Butik pirinç tabela', 'Brass signs'), ('led-tabela', 'LED tabela (butik ölçek)', 'Small-scale LED illuminated signs'),
+             ('uyari-levhalari', 'Uyarı ve iş güvenliği levhaları', 'Warning and workplace safety signs'), ('otopark-levhalari', 'Otopark levhaları', 'Car park signs'),
+             ('kapi-daire-numaralari', 'Kapı, daire ve bina numaraları', 'Door, apartment and building numbers'), ('yer-folyosu', 'Yer folyosu (zemin grafikleri)', 'Floor graphics and floor wayfinding')]
+    butik_tr = ['- [%s](%s/%s/)' % (a, taban, y) for y, a, e in BUTIK if os.path.exists('%s/%s/index.html' % (DIST, y))]
+    butik_en = ['- [%s](%s/%s/) (Turkish page)' % (e, taban, y) for y, a, e in BUTIK if os.path.exists('%s/%s/index.html' % (DIST, y))]
+    profiller = ['- Pinterest: https://www.pinterest.com/istanbulprintlab/', '- Trendyol mağazası: https://www.trendyol.com/magaza/istanbulprintlab-m-692531', '- Etsy: https://www.etsy.com/shop/IstanbulPrintLab']
     metin = '\n'.join([
         '# IstanbulPrintLab',
         '',
@@ -769,14 +777,20 @@ def llms_txt():
         '## Ölçüye göre teklifle yapılan işler',
     ] + teklif + [
         '',
+        '## Butik tabela ve levhalar (teklifle; önceliğimiz hızlı baskı)',
+        '- Büyük ölçekli cephe tabelaları ve açık hava reklam işleri kardeş firmamız Reklamİstanbul tarafından yapılır: https://www.reklamistanbul.com.tr/',
+    ] + butik_tr + [
+        '',
         '## İletişim',
         "- Atölye: Fikirtepe Mah. Dispanser Sok. No:50/A-B, Kadıköy / İstanbul",
         '- Telefon ve WhatsApp: +90 532 523 73 64',
         '- E-posta: info@istanbulprintlab.com',
         '- Çalışma saatleri: Pazartesi–Cumartesi 09:00–19:00',
         '- Instagram: https://www.instagram.com/istanbulprintlab',
+    ] + profiller + [
         '- Google İşletme Profili (harita ve yorumlar): https://maps.google.com/?cid=11540116692720624947',
         '- Site: %s/' % taban,
+        '- English version of this file: %s/en/llms.txt' % taban,
         '',
         '---',
         '',
@@ -801,15 +815,27 @@ def llms_txt():
         '## Products (English pages; the same pages exist in every language, e.g. /ru/stickers/)',
     ] + en_urunler + [
         '',
+        '## Boutique signage (made to quote; fast printing remains our main focus)',
+        '- Wayfinding, hospital and clinic signs, door name plates, brass and small-scale LED signs, warning and safety signs, car park signs, door and apartment numbers, floor graphics.',
+        '- Large facade signs and outdoor advertising are made by our sister company Reklamİstanbul: https://www.reklamistanbul.com.tr/',
+    ] + butik_en + [
+        '',
         '## Contact',
         '- Workshop: Fikirtepe Mah. Dispanser Sok. No:50/A-B, Kadıköy / Istanbul, Türkiye',
         '- Phone and WhatsApp: +90 532 523 73 64',
         '- Email: info@istanbulprintlab.com',
         '- Opening hours: Monday–Saturday 09:00–19:00 (GMT+3)',
         '- Google Business Profile (map and reviews): https://maps.google.com/?cid=11540116692720624947',
+        '- Instagram: https://www.instagram.com/istanbulprintlab',
+        '- Pinterest: https://www.pinterest.com/istanbulprintlab/',
+        '- Etsy: https://www.etsy.com/shop/IstanbulPrintLab',
         '',
     ])
     yaz('%s/llms.txt' % DIST, metin)
+    # İngilizce ayrı dosya: yurt dışı ziyaretçiler ve yapay zekâ asistanları için (Türkçe kısmı olmadan)
+    os.makedirs('%s/en' % DIST, exist_ok=True)
+    yaz('%s/en/llms.txt' % DIST, metin[metin.index('# IstanbulPrintLab (English)'):].replace('# IstanbulPrintLab (English)', '# IstanbulPrintLab', 1)
+        + '- Turkish version: %s/llms.txt\n' % taban)
 
 
 def sss_ek_listesi(F, G):
@@ -866,6 +892,25 @@ def sss_ek_listesi(F, G):
         ('Hangi yerler için yapıyorsunuz?', 'Ofis, klinik, hukuk bürosu ve butik mağaza kapıları; isim tabelaları ve "Toplantı Odası" gibi yönlendirme tabelaları.'),
         ('Nerede üretiliyor?', "Kadıköy'deki atölyemizde, ölçünüze göre üretilir.")]
     return L
+
+
+def sss_html_semasi():
+    """Panelden düzenlenen sayfalarda <section data-sss> içindeki h3/p çiftlerinden FAQPage yapısal verisi (yazı değişince şema da değişir)."""
+    n = 0
+    for f in glob.glob('%s/*/index.html' % DIST):
+        s = open(f, encoding='utf-8').read()
+        m = re.search(r'<section[^>]*\sdata-sss[^>]*>(.*?)</section>', s, re.S)
+        if not m or '"FAQPage"' in s:
+            continue
+        temiz = lambda t: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))).strip()
+        L = [(temiz(q), temiz(a)) for q, a in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', m.group(1), re.S)]
+        if not L:
+            continue
+        sema = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'tr',
+                'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in L]}
+        s = s.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(sema, ensure_ascii=False), 1)
+        open(f, 'w', encoding='utf-8').write(s); n += 1
+    return n
 
 
 def sss_ekle():
@@ -968,6 +1013,7 @@ def main():
     yaz('%s/yonetim/surum.json' % DIST, json.dumps({'commit': os.environ.get('COMMIT_REF', '')}))
     urun_semalari()
     sss_ekle()
+    print('Sayfa içi SSS yapısal verisi:', sss_html_semasi())
     llms_txt()
     print('Bilgi kutusu:', bilgi_kutusu.ekle(DIST))
     print('Sistem sayfalarında değişen yazı:', sistem_metinleri.uygula(DIST))
@@ -998,6 +1044,7 @@ def main():
     print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())
     print('Paylaşım görseli (logo):', paylasim_gorseli())
     print('Site haritasından çıkarılan dizine kapalı/olmayan adres:', site_haritasi_temizle())
+    print('IndexNow için değişen sayfa:', indexnow_listesi())
     eksik = ic_baglanti_kontrol()
     if eksik:
         raise S.IcerikHatasi('Sitede kırık iç bağlantı var: %s' % ', '.join(sorted(eksik)[:10]))
@@ -1033,6 +1080,7 @@ def paylasim_gorseli():
 
 # ---------- İşletme yapısal verisi (Google + yapay zekâ): logo, konum, Google İşletme Profili, 10 dil ----------
 ISLETME = dict(
+    profiller=['https://www.pinterest.com/istanbulprintlab/', 'https://www.trendyol.com/magaza/istanbulprintlab-m-692531', 'https://www.etsy.com/shop/IstanbulPrintLab'],
     harita='https://maps.google.com/?cid=11540116692720624947',  # Google İşletme Profili
     enlem=40.9917007, boylam=29.0510231, posta='34720',
     logo=SITE_ADRES + '/img/logo-ipl-black.png',
@@ -1040,16 +1088,16 @@ ISLETME = dict(
                SITE_ADRES + '/img/pirinc-yonlendirme.webp'],
     fiyat='₺₺',
     aciklama={
-        'tr': 'İstanbul Kadıköy’de dijital baskı atölyesi: sticker, etiket, folyo, branda, afiş, poster, foreks, fotoblok, one way vision, duvar kağıdı, kartvizit, davetiye ve DTF baskı. Fiyat sitede anında hesaplanır; Türkiye geneline ve dünyaya gönderim.',
-        'en': 'Digital print workshop in Kadıköy, Istanbul: stickers, labels, printed vinyl, banners, posters, foam boards, one way vision, wallpaper, business cards, invitations and DTF transfers. Instant online prices; shipping across Türkiye and worldwide.',
-        'ru': 'Мастерская цифровой печати в Кадыкёе, Стамбул: наклейки, этикетки, плёнка, баннеры, постеры, фотоблоки, one way vision, обои, визитки, приглашения и DTF. Мгновенный расчёт цены онлайн; доставка по Турции и всему миру.',
-        'ar': 'ورشة طباعة رقمية في قاضي كوي، إسطنبول: ستيكرات وملصقات وفينيل مطبوع وبانرات وبوسترات وفوم بورد وون واي فيجن وورق جدران وبطاقات عمل ودعوات وطباعة DTF. أسعار فورية أونلاين؛ شحن داخل تركيا وإلى العالم.',
-        'de': 'Digitaldruckwerkstatt in Kadıköy, Istanbul: Aufkleber, Etiketten, bedruckte Folie, Banner, Poster, Fotoblöcke, One Way Vision, Tapeten, Visitenkarten, Einladungen und DTF-Transfers. Sofortpreis online; Versand in der Türkei und weltweit.',
-        'fr': 'Atelier d’impression numérique à Kadıköy, Istanbul : stickers, étiquettes, vinyle imprimé, bâches, affiches, panneaux mousse, one way vision, papier peint, cartes de visite, faire-part et transferts DTF. Prix instantané en ligne ; livraison en Turquie et dans le monde.',
-        'es': 'Taller de impresión digital en Kadıköy, Estambul: pegatinas, etiquetas, vinilo impreso, lonas, pósteres, cartón pluma, one way vision, papel pintado, tarjetas de visita, invitaciones y transferencias DTF. Precio al instante online; envíos a Turquía y a todo el mundo.',
-        'it': 'Laboratorio di stampa digitale a Kadıköy, Istanbul: adesivi, etichette, vinile stampato, striscioni, poster, pannelli forex, one way vision, carta da parati, biglietti da visita, inviti e transfer DTF. Prezzo immediato online; spedizioni in Turchia e in tutto il mondo.',
-        'ur': 'کادیکوئے، استنبول میں ڈیجیٹل پرنٹنگ ورکشاپ: اسٹیکرز، لیبلز، پرنٹڈ وینائل، بینرز، پوسٹرز، فوم بورڈ، ون وے ویژن، وال پیپر، بزنس کارڈز، دعوتی کارڈز اور DTF ٹرانسفر۔ آن لائن فوری قیمت؛ ترکی اور دنیا بھر میں ترسیل۔',
-        'fa': 'کارگاه چاپ دیجیتال در قاضی‌کوی، استانبول: برچسب، لیبل، وینیل چاپی، بنر، پوستر، فوم‌برد، وان‌وی‌ویژن، کاغذ دیواری، کارت ویزیت، کارت دعوت و انتقال DTF. قیمت فوری آنلاین؛ ارسال به سراسر ترکیه و جهان.'})
+        'tr': 'İstanbul Kadıköy’de dijital baskı atölyesi: sticker, etiket, folyo, branda, afiş, poster, foreks, fotoblok, one way vision, duvar kağıdı, kartvizit, davetiye ve DTF baskı. Ayrıca butik tabela: yönlendirme ve hastane tabelaları, kapı isimlikleri, pirinç ve LED tabela, uyarı ve otopark levhaları, kapı numaraları, yer folyosu. Fiyat sitede anında hesaplanır; Türkiye geneline ve dünyaya gönderim.',
+        'en': 'Digital print workshop in Kadıköy, Istanbul: stickers, labels, printed vinyl, banners, posters, foam boards, one way vision, wallpaper, business cards, invitations and DTF transfers. Also boutique signage: wayfinding and hospital signs, door name plates, brass and LED signs, safety and parking signs, door numbers, floor graphics. Instant online prices; shipping across Türkiye and worldwide.',
+        'ru': 'Мастерская цифровой печати в Кадыкёе, Стамбул: наклейки, этикетки, плёнка, баннеры, постеры, фотоблоки, one way vision, обои, визитки, приглашения и DTF. Также небольшие вывески: навигационные и больничные таблички, дверные таблички, латунные и LED-вывески, знаки безопасности и парковки, номера дверей, напольные наклейки. Мгновенный расчёт цены онлайн; доставка по Турции и всему миру.',
+        'ar': 'ورشة طباعة رقمية في قاضي كوي، إسطنبول: ستيكرات وملصقات وفينيل مطبوع وبانرات وبوسترات وفوم بورد وون واي فيجن وورق جدران وبطاقات عمل ودعوات وطباعة DTF. وأيضًا لافتات صغيرة: لافتات إرشادية ولافتات المستشفيات، لوحات أسماء الأبواب، لافتات نحاسية وLED، لوحات السلامة والمواقف، أرقام الأبواب، ملصقات الأرضيات. أسعار فورية أونلاين؛ شحن داخل تركيا وإلى العالم.',
+        'de': 'Digitaldruckwerkstatt in Kadıköy, Istanbul: Aufkleber, Etiketten, bedruckte Folie, Banner, Poster, Fotoblöcke, One Way Vision, Tapeten, Visitenkarten, Einladungen und DTF-Transfers. Außerdem Schilder im kleinen Format: Leit- und Klinikschilder, Türschilder, Messing- und LED-Schilder, Sicherheits- und Parkschilder, Hausnummern, Bodenaufkleber. Sofortpreis online; Versand in der Türkei und weltweit.',
+        'fr': 'Atelier d’impression numérique à Kadıköy, Istanbul : stickers, étiquettes, vinyle imprimé, bâches, affiches, panneaux mousse, one way vision, papier peint, cartes de visite, faire-part et transferts DTF. Aussi de la petite signalétique : panneaux d’orientation et d’hôpital, plaques de porte, enseignes en laiton et LED, panneaux de sécurité et de parking, numéros de porte, adhésifs de sol. Prix instantané en ligne ; livraison en Turquie et dans le monde.',
+        'es': 'Taller de impresión digital en Kadıköy, Estambul: pegatinas, etiquetas, vinilo impreso, lonas, pósteres, cartón pluma, one way vision, papel pintado, tarjetas de visita, invitaciones y transferencias DTF. También señalética de pequeño formato: señales de orientación y de hospital, placas de puerta, rótulos de latón y LED, señales de seguridad y de aparcamiento, números de puerta, vinilos de suelo. Precio al instante online; envíos a Turquía y a todo el mundo.',
+        'it': 'Laboratorio di stampa digitale a Kadıköy, Istanbul: adesivi, etichette, vinile stampato, striscioni, poster, pannelli forex, one way vision, carta da parati, biglietti da visita, inviti e transfer DTF. Anche segnaletica di piccolo formato: cartelli direzionali e ospedalieri, targhe per porte, insegne in ottone e LED, cartelli di sicurezza e parcheggio, numeri civici, adesivi da pavimento. Prezzo immediato online; spedizioni in Turchia e in tutto il mondo.',
+        'ur': 'کادیکوئے، استنبول میں ڈیجیٹل پرنٹنگ ورکشاپ: اسٹیکرز، لیبلز، پرنٹڈ وینائل، بینرز، پوسٹرز، فوم بورڈ، ون وے ویژن، وال پیپر، بزنس کارڈز، دعوتی کارڈز اور DTF ٹرانسفر۔ اس کے علاوہ چھوٹے سائن بورڈ: رہنمائی اور ہسپتال کے بورڈ، دروازے کی نام تختیاں، پیتل اور LED سائن، حفاظتی اور پارکنگ بورڈ، دروازوں کے نمبر، فرش کے اسٹیکر۔ آن لائن فوری قیمت؛ ترکی اور دنیا بھر میں ترسیل۔',
+        'fa': 'کارگاه چاپ دیجیتال در قاضی‌کوی، استانبول: برچسب، لیبل، وینیل چاپی، بنر، پوستر، فوم‌برد، وان‌وی‌ویژن، کاغذ دیواری، کارت ویزیت، کارت دعوت و انتقال DTF. همچنین تابلوهای کوچک: تابلوهای راهنما و بیمارستانی، تابلوی نام درب، تابلوهای برنجی و LED، تابلوهای ایمنی و پارکینگ، شماره درب، برچسب کف. قیمت فوری آنلاین؛ ارسال به سراسر ترکیه و جهان.'})
 TUM_DILLER = ['tr', 'en', 'ru', 'ar', 'de', 'fr', 'es', 'it', 'ur', 'fa']
 
 
@@ -1060,8 +1108,8 @@ def _sema_duzelt(j, dil):
             continue
         t = d.get('@type')
         if t in ('LocalBusiness', 'Organization'):
-            same = [x for x in (d.get('sameAs') or []) if x != ISLETME['harita']]
-            d['sameAs'] = same + [ISLETME['harita']]
+            same = [x for x in (d.get('sameAs') or []) if x not in ISLETME['profiller'] and x != ISLETME['harita']]
+            d['sameAs'] = same + [ISLETME['harita']] + ISLETME['profiller']
             d['logo'] = ISLETME['logo']
             d.setdefault('description', ISLETME['aciklama'].get(dil, ISLETME['aciklama']['en']))
         if t == 'LocalBusiness':
@@ -1111,6 +1159,30 @@ def _dizinlenir(url):
         return False
     s = oku(f)
     return not re.search(r'<meta name="robots" content="[^"]*noindex', s)
+
+
+def indexnow_listesi():
+    """Site haritasındaki her sayfanın özeti; canlı sitedeki özetle karşılaştırılır, değişen ve yeni adresler
+    /indexnow/degisen.json'a yazılır (yayından sonra netlify/functions/deploy-succeeded.mjs bildirir)."""
+    import hashlib
+    sm = oku('%s/sitemap.xml' % DIST)
+    ozet = {}
+    for u in re.findall(r'<loc>([^<]*)</loc>', sm):
+        yol = u[len(SITE_ADRES):]
+        f = os.path.join(DIST, yol.lstrip('/'), 'index.html') if yol.endswith('/') else os.path.join(DIST, yol.lstrip('/'))
+        if os.path.exists(f):
+            ozet[u] = hashlib.md5(re.sub(r'\s+', ' ', oku(f)).encode('utf-8')).hexdigest()[:12]
+    eski = {}
+    try:
+        with urllib.request.urlopen(SITE_ADRES + '/indexnow/ozet.json', timeout=15) as r:
+            eski = json.loads(r.read().decode('utf-8'))
+    except Exception:
+        pass
+    degisen = [u for u, h in ozet.items() if eski.get(u) != h]
+    os.makedirs('%s/indexnow' % DIST, exist_ok=True)
+    yaz('%s/indexnow/ozet.json' % DIST, json.dumps(ozet))
+    yaz('%s/indexnow/degisen.json' % DIST, json.dumps(degisen))
+    return len(degisen)
 
 
 SON_DEGISIKLIK = '2026-11-30'  # tarihi olmayan harita kayıtları için (yeni dil sayfalarının eklendiği gün)

@@ -1988,7 +1988,9 @@ const guzelAd = (slug) => slug.split('-').map((w, n) => (n ? w : w.charAt(0).toL
 // İçeriği doğrudan sayfa dosyasında duran hizmet sayfaları (başlık, yazı ve fotoğrafları panelden değişir)
 const HTML_HIZMET = [['folyo-yazi-kesim', 'Folyo yazı kesim'], ['kartvizit-baski', 'Kartvizit baskı'], ['davetiye-baski', 'Davetiye baskı'], ['sicak-dtf-baski', 'Sıcak DTF baskı'], ['soguk-dtf-baski', 'Soğuk DTF baskı'],
   ['pirinc-tabela', 'Pirinç tabela'], ['yonlendirme-tabelalari', 'Yönlendirme tabelaları'], ['vitrin-giydirme', 'Vitrin giydirme'], ['cam-yazisi-uygulama', 'Cam yazısı uygulama'], ['folyo-kaplama', 'Folyo kaplama'],
-  ['santiye-paravani-giydirme', 'Şantiye paravanı giydirme'], ['fuar-projeleri', 'Fuar projeleri'], ['ayakli-panolar', 'Ayaklı panolar']];
+  ['santiye-paravani-giydirme', 'Şantiye paravanı giydirme'], ['fuar-projeleri', 'Fuar projeleri'], ['ayakli-panolar', 'Ayaklı panolar'],
+  ['butik-tabela', 'Butik tabela (giriş sayfası)'], ['hastane-klinik-tabelalari', 'Hastane ve klinik tabelaları'], ['kapi-isimlikleri', 'Kapı isimlikleri'], ['led-tabela', 'LED tabela'],
+  ['uyari-levhalari', 'Uyarı ve iş güvenliği levhaları'], ['otopark-levhalari', 'Otopark levhaları'], ['kapi-daire-numaralari', 'Kapı, daire ve bina numaraları'], ['yer-folyosu', 'Yer folyosu']];
 function htmlAlbumleri(hi, hr) {
   const A = [];
   A.push({ id: 'html:site/index.html', tur: 'html', grup: 'ana', ad: 'Ana sayfa yazıları', aciklama: 'Ürün ve hizmet kutuları, bölüm yazıları ve fotoğraflar', dosya: 'site/index.html', alan: null, sayfa: '/', veri: null, oid: null, googleYok: true });
