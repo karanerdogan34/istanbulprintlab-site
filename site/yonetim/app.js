@@ -334,6 +334,7 @@ function ciz() {
   if (D.ekran.ad === 'album' && String(D.ekran.id).startsWith('html:')) { const a = D.albumler.find((x) => x.id === D.ekran.id); if (a) return htmlEkrani(a); }
   if (D.ekran.ad === 'album') return albumEkrani(D.ekran.id);
   if (D.ekran.ad === 'bolum') return bolumEkrani(D.ekran.k);
+  if (D.ekran.ad === 'kampanyalar') return kampanyalarEkrani();
   if (D.ekran.ad === 'urunler') return urunlerEkrani();
   if (D.ekran.ad === 'urun') return urunEkrani(D.ekran.kod);
   if (D.ekran.ad === 'kurallar') return kurallarEkrani();
@@ -454,6 +455,7 @@ function anaEkran() {
     ${baslik(5, 'Alt kısım', 'İletişim bilgileri ve alt bağlantılar', aS('iletisim', 'İletişim bilgileri', 'Telefon, e-posta, adres · bütün sayfalarda') + bS('menu_alt', 'Alt kısımdaki bağlantılar', 'Hizmetler, Araçlar, Kurumsal sütunları'), albumSay('iletisim') + bolumBekleyen('menu_alt'))}
     ${baslik(6, 'Fiyat ve sipariş kuralları', 'Asgari sipariş, kargo, yurt dışı farkı, diğer fiyatlar', anaSatir('Genel kurallar', 'Asgari sipariş, ücretsiz kargo sınırı, kargo ücreti, yurt dışı çarpanı', 'data-git="kurallar"', 0)
       + anaSatir('Ürün fiyatları', 'Hesaplayıcılardaki bütün fiyatlar', 'data-album="siparisFiyat"', albumSay('siparisFiyat'))
+      + anaSatir('Kampanyalar (indirim)', 'Üstü çizili fiyat, indirim oranı ve son gün', 'data-git="kampanyalar"', 0)
       + anaSatir('Sipariş, ödeme ve sistem yazıları', 'Düğmeler, adımlar, uyarılar, teslim süresi, ödeme ve 404 sayfaları', 'data-git="sistem"', albumSay('metinler')) + aS('fiyatlar', 'Diğer fiyatlar', 'Roll-up, takvim, cam filmi, dekupe'), albumSay('fiyatlar', 'siparisFiyat'))}
     ${baslik(7, 'Siparişler ve ödemeler', 'Anında çalışır, “Yayınla” beklemez', '<li><a class="ak-alt" href="/yonetim/talepler/"><span><b>Sipariş talepleri</b><small>Hesaplayıcıdan gelenler</small></span><span class="ok2">›</span></a></li><li><a class="ak-alt" href="/yonetim/odeme-linki/"><span><b>Ödeme linki oluştur</b><small>Kartla ödeme</small></span><span class="ok2">›</span></a></li><li><a class="ak-alt" href="/yonetim/odemeler/"><span><b>Ödemeler ve fatura bilgileri</b></span><span class="ok2">›</span></a></li>', 0)}
     ${baslik(8, 'Diller', '10 dil · çeviri durumu ve İngilizce sayfalar', anaSatir('Dillerin durumu', 'Hangi dilde kaç yazı çevrilmeyi bekliyor', 'data-git="diller"', 0), 0)}
@@ -967,6 +969,7 @@ function urunEkrani(kod) {
       ${(yapiBekliyor || !K.length) && malzemeli ? `<ul class="liste kartlar">${u.malzemeler.map((m) => `<li><button class="metin-kart" data-mz><span class="mk-ad">${kacir(m.ad)}</span><span class="mk-deger">${tl(m.m2)} / m² (KDV hariç)</span></button></li>`).join('')}</ul>` : ''}
       ${K.length || malzemeli ? '' : '<div class="aciklama-not">Bu ürünün fiyatları paket ya da özel kurallarla hesaplanıyor.</div>'}
       ${malzemeli ? `<button class="dugme ekle-dar ara-bosluk" id="malzemeler">Malzemeleri düzenle (ekle, sil, sırala, adlandır)</button>` : ''}
+      ${(sf.veri.urunler || {})[kod] ? `<ul class="liste kartlar"><li><button class="metin-kart" id="kmpAc"><span class="mk-ad">Kampanya (indirim)</span><span class="mk-deger">${u.kampanya && kmpDurum(u.kampanya) !== 'bitti' ? `%${u.kampanya.oran} · ${gunYaz(u.kampanya.baslangic)} – ${gunYaz(u.kampanya.bitis)}` : 'Kampanya yok · eklemek için dokunun'}</span></button></li></ul>` : ''}
       ${u.tur === 'rulo' ? `<ul class="liste kartlar"><li><button class="metin-kart" id="lamAc"><span class="mk-ad">Laminasyon seçeneği</span><span class="mk-deger">${u.laminasyon ? 'Açık — müşteri mat ya da parlak laminasyon seçebilir' : 'Kapalı — laminasyon seçeneği yok'}</span></button></li></ul>` : ''}`;
   } else if (sekme === 'yazi') {
     const g = gorunenAlbum(sf);
@@ -991,6 +994,7 @@ function urunEkrani(kod) {
     try { await taslakYaz(D.islemler.filter((i) => !at.includes(i))); await alanKaydet(an, def, L.filter((x) => x.kod !== kod)); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
     git({ ad: 'urunler' }, true);
   };
+  if ($('#kmpAc')) $('#kmpAc').onclick = () => kampanyaDuzenle(kod);
   if ($('#lamAc')) $('#lamAc').onclick = async () => {
     const sf2 = sfAlbum(); const u = (gorunenAlbum(sf2).veri.urunler || {})[kod]; const def = { yol: ['urunler', kod, 'laminasyon'], ad: 'Laminasyon', tip: 'yapi' };
     const yeni = u.laminasyon ? null : (sf2.veri.urunler[kod]?.laminasyon || { secenekler: ['yok', 'mat', 'parlak'], carpan: 1.75 });
@@ -1859,6 +1863,11 @@ function metinDegisikligiOzeti(i) {
     if (!ek.length && !cik.length) parca.push('sıra değişti');
     return `${kacir(ad)}: ${parca.join(' · ')}${fiyat}`;
   }
+  if (i.album === 'siparisFiyat' && i.yol[0] === 'urunler' && /^kampanya/.test(i.yol[2] || '')) {
+    const u = ((sfAlbum() || {}).veri?.urunler || {})[i.yol[1]] || {}; const kt = (k) => (k ? `%${k.oran} indirim, ${gunYaz(k.baslangic)} – ${gunYaz(k.bitis)}` : 'yok');
+    if (i.yol[2] === 'kampanya_gecmisi') return `${kacir(u.ad || i.yol[1])}: biten kampanya kayda geçer (30 gün kuralı için)`;
+    return `${kacir(u.ad || i.yol[1])} kampanyası: <s>${kacir(kt(i.eski))}</s> → <b>${kacir(kt(i.yeni))}</b>`;
+  }
   if (typeof i.yeni === 'boolean') return `${kacir(ad)}: ${i.yeni ? 'açıldı' : 'kapatıldı'}`;
   if (def && def.tip === 'gorsel') return `${kacir(ad)}: yeni fotoğraf <img class="ozet-kucuk" src="${kacir(resimAdresi(i.yeni))}" alt="">`;
   const k = (s) => { s = sade(s); return s.length > 50 ? s.slice(0, 50) + '…' : s; };
@@ -2185,10 +2194,11 @@ function fiyatlarEkrani() {
     <button class="dugme tam" id="sfGit">Sipariş fiyatlarına git</button>
     <button class="buyuk-ekle ikincil" id="toplu">Toplu zam / indirim</button>
     ${FIYAT_GRUPLARI.map((grp) => `<div class="bolum">${kacir(grp.ad)} <span class="kdv-rozet ${grp.kdv}">${kacir(grp.not)}</span></div><ul class="liste">${grp.kalemler.map((x) => satir(grp, x)).join('')}</ul>`).join('')}
-    <div class="aciklama-not">Kampanya (üstü çizili eski fiyat, bitiş tarihi) yasal kurallar gereği ayrı bir adımda eklenecek. Şimdilik indirimi fiyatı düşürerek yapabilirsiniz.</div>`;
+    <button class="dugme tam ara-bosluk" id="kmpGit">Kampanyalar (üstü çizili fiyat ve son gün)</button>`;
   $('#geri').onclick = () => history.back();
   $('#toplu').onclick = topluFiyat;
   $('#sfGit').onclick = () => git({ ad: 'album', id: 'siparisFiyat' });
+  $('#kmpGit').onclick = () => git({ ad: 'kampanyalar' });
   kok.querySelectorAll('[data-fiyat]').forEach((b) => b.onclick = () => fiyatDuzenle(b.dataset.fiyat));
   yayinCubugu();
 }
@@ -2253,6 +2263,127 @@ function fiyatDuzenle(k) {
     if (ikinciOnayGerekir(e, y) && !(await fiyatOnayEkrani([{ k, e, y }]))) return;
     try { await fiyatlariKaydet([{ k, e, y }]); } catch (x) { return hataPenceresi('Kaydedilemedi', x.message); }
     p.remove(); bildir('Telefona kaydedildi — henüz sitede değil. Hazır olunca “Yayınla”ya basın.', 3500); ciz();
+  };
+}
+
+// ---------- kampanyalar (indirim) ----------
+// siparis/src/fiyatlar.json → urunler[kod].kampanya = {oran, baslangic, bitis}; biten kampanyalar kampanya_gecmisi'ne yazılır.
+// Fiyat Etiketi Yönetmeliği: indirimden önceki fiyat = son 30 gündeki en düşük fiyat. Bu yüzden kampanya ancak
+// son 30 günde fiyat artışı ya da başka kampanya yoksa başlatılabilir; site eski ve indirimli fiyatı son günle birlikte gösterir.
+const gunTR = (d) => new Date((d ? new Date(d + 'T12:00:00Z').getTime() : Date.now()) + 3 * 3600 * 1000).toISOString().slice(0, 10);
+const gunEkle = (g, n) => new Date(new Date(g + 'T12:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10);
+const gunYaz = (g) => g ? g.split('-').reverse().join('.') : '';
+function kmpDurum(k) {
+  if (!k) return null; const b = gunTR();
+  if (k.bitis < b) return 'bitti'; if (k.baslangic > b) return 'bekliyor'; return 'suruyor';
+}
+// ürünün kampanyaya giren birim fiyatları: {anahtar: fiyat}
+function birimFiyatlar(u) {
+  const F = {};
+  (u.malzemeler || []).forEach((m) => { if (typeof m.m2 === 'number' && m.m2 > 0) F['m:' + m.kod] = m.m2; });
+  (u.kademeler || []).forEach((m, i) => { if (typeof m.m2 === 'number') F['k:' + (m.ad || i)] = m.m2; });
+  (u.paketler || []).forEach((m) => ['tek', 'cift'].forEach((t) => { if (typeof m[t] === 'number') F['p:' + m.adet + ':' + t] = m[t]; }));
+  if (typeof u.metre_fiyat === 'number') F.metre = u.metre_fiyat;
+  if (u.tabaka && typeof u.tabaka.fiyat === 'number') F.tabaka = u.tabaka.fiyat;
+  return F;
+}
+function enDusukBirim(u) { const v = Object.values(birimFiyatlar(u)); return v.length ? Math.min(...v) : null; }
+// Son 30 günde (başlangıçtan önce) bu ürünün fiyatı artırılmış mı? GitHub geçmişinden bakılır.
+async function fiyatArtisiVarMi(kod, baslangic) {
+  const simdi = birimFiyatlar((sfAlbum().veri.urunler || {})[kod] || {});
+  const j = await gh('/fiyatGecmisi', 'POST', { since: gunEkle(baslangic, -31) });
+  const S = [];
+  for (const s of (j.surumler || [])) { try { const u = (JSON.parse(s.text).urunler || {})[kod]; if (u) S.push({ tarih: s.tarih, F: birimFiyatlar(u) }); } catch (_) {} }
+  S.sort((a, b) => (a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0));
+  let sonuc = null;
+  for (const [k, v0] of Object.entries(simdi)) {
+    let son = -1; S.forEach((s, n) => { if (s.F[k] != null && s.F[k] < v0) son = n; });
+    if (son < 0) continue;
+    const artis = S[son + 1] ? S[son + 1].tarih : gunTR(); // fiyatın yükseldiği gün
+    if (!sonuc || artis > sonuc.tarih) sonuc = { tarih: artis, eski: S[son].F[k], yeni: v0 };
+  }
+  return sonuc ? { ...sonuc, enErken: gunEkle(sonuc.tarih, 31) } : null;
+}
+function kampanyalarEkrani() {
+  const sf = sfAlbum(); if (!sf) return git({ ad: 'ana' }, true);
+  const g = gorunenAlbum(sf); const U = g.veri.urunler || {};
+  const satir = (kod) => {
+    const u = U[kod]; const k = u.kampanya; const d = kmpDurum(k); const bek = D.islemler.some((i) => i.album === 'siparisFiyat' && esit(i.yol, ['urunler', kod, 'kampanya']));
+    const alt = !k || d === 'bitti' ? 'Kampanya yok' : `%${k.oran} · ${gunYaz(k.baslangic)} – ${gunYaz(k.bitis)} · ${d === 'suruyor' ? 'SÜRÜYOR' : 'başlamadı'}`;
+    return `<li><button class="fiyat-satir" data-kmp="${kacir(kod)}"><span class="fs-ad"><b>${kacir(u.ad)}</b><small>${kacir(alt)}${bek ? ' · yayın bekliyor' : ''}</small></span><span class="fs-tutar"><b>${k && d !== 'bitti' ? '−%' + k.oran : '›'}</b></span></button></li>`;
+  };
+  kok.innerHTML = `${ustCubuk('Kampanyalar', '/')}
+    <div class="aciklama-not">Bir ürüne indirim yapın: oranı, başlangıç ve son günü seçin. Sitede eski fiyat üstü çizili, yanında indirimli fiyat ve son gün görünür; hesaplayıcı ve kartla ödeme indirimli tutarı alır. Son gün bitince fiyat kendiliğinden eski haline döner.</div>
+    <div class="uyari kucuk-uyari">Yasa gereği üstü çizili fiyat, son 30 gündeki en düşük fiyat olmalı. Bu yüzden son 30 günde fiyatı artırılan ya da kampanyası biten üründe yeni kampanya başlatılamaz; uygulama bunu sizin yerinize kontrol eder.</div>
+    <ul class="liste">${Object.keys(U).map(satir).join('')}</ul>`;
+  $('#geri').onclick = () => history.back();
+  kok.querySelectorAll('[data-kmp]').forEach((b) => b.onclick = () => kampanyaDuzenle(b.dataset.kmp));
+  yayinCubugu();
+}
+function kampanyaDuzenle(kod) {
+  const sf = sfAlbum(); const g = gorunenAlbum(sf); const u = (g.veri.urunler || {})[kod]; if (!u) return;
+  const k = u.kampanya && kmpDurum(u.kampanya) !== 'bitti' ? u.kampanya : null; const bugun = gunTR();
+  const ornek = enDusukBirim(u);
+  const p = perde(`<h2>${kacir(u.ad)} · kampanya</h2>
+    ${k ? `<div class="uyari kucuk-uyari">Şu an: %${k.oran} indirim, ${gunYaz(k.baslangic)} – ${gunYaz(k.bitis)} (${kmpDurum(k) === 'suruyor' ? 'sürüyor' : 'henüz başlamadı'}).</div>` : ''}
+    <label class="alan"><span>İndirim oranı (%)</span><input class="duz fiyat-girdi" id="ko" inputmode="numeric" pattern="[0-9]*" value="${k ? k.oran : ''}" placeholder="örn. 15"></label>
+    <label class="alan"><span>Başlangıç günü</span><input class="duz" id="kb" type="date" min="${bugun}" value="${k ? k.baslangic : bugun}"></label>
+    <label class="alan"><span>Son gün (bu gün dahil)</span><input class="duz" id="ke" type="date" min="${bugun}" value="${k ? k.bitis : gunEkle(bugun, 14)}"></label>
+    <div id="kozet" class="fiyat-ozet"></div><div id="kuy"></div>
+    <button class="dugme ana tam" id="kkaydet">Taslağa kaydet</button>
+    ${k ? '<button class="dugme tehlike tam ara-bosluk" id="kbitir">Kampanyayı bitir / iptal et</button>' : ''}
+    <button class="dugme tam ara-bosluk" id="kvz">Vazgeç</button>`, { tam: true });
+  const oku = () => ({ oran: /^\d+$/.test($('#ko', p).value.trim()) ? parseInt($('#ko', p).value.trim(), 10) : NaN, baslangic: $('#kb', p).value, bitis: $('#ke', p).value });
+  const hata = (v) => {
+    if (!(v.oran >= 1 && v.oran <= 90)) return 'İndirim oranı 1 ile 90 arasında bir tam sayı olmalı.';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v.baslangic) || !/^\d{4}-\d{2}-\d{2}$/.test(v.bitis)) return 'Başlangıç ve son günü seçin.';
+    if (v.bitis < v.baslangic) return 'Son gün, başlangıçtan önce olamaz.';
+    if (v.bitis < bugun) return 'Son gün geçmişte olamaz.';
+    if (!(k && k.baslangic === v.baslangic) && v.baslangic < bugun) return 'Başlangıç bugünden önce olamaz.';
+    if (gunEkle(v.baslangic, 90) < v.bitis) return 'Kampanya en fazla 90 gün sürebilir.';
+    return '';
+  };
+  const goster = () => {
+    const v = oku(); const h = hata(v);
+    $('#kozet', p).innerHTML = h ? `<div class="hata-kutu bosluksuz">${kacir(h)}</div>` : (ornek ? `<div class="fo-satir"><span>Sitede görünecek</span><b><s>${tl(ornek)}</s> → ${tl(Math.round(ornek * (1 - v.oran / 100)))}</b></div>` : '')
+      + (h ? '' : `<div class="fo-satir"><span>Süre</span><b>${gunYaz(v.baslangic)} – ${gunYaz(v.bitis)}</b></div><div class="aciklama-not">Bütün malzeme ve paket fiyatlarına %${v.oran} indirim uygulanır (KDV hariç fiyatlar). Asgari sipariş tutarı ve kargo kuralları değişmez.</div>`);
+  };
+  ['#ko', '#kb', '#ke'].forEach((s) => $(s, p).oninput = goster); goster();
+  $('#kvz', p).onclick = () => p.remove();
+  const def = { yol: ['urunler', kod, 'kampanya'], ad: 'Kampanya: ' + u.ad, tip: 'yapi' };
+  const gdef = { yol: ['urunler', kod, 'kampanya_gecmisi'], ad: 'Kampanya geçmişi: ' + u.ad, tip: 'yapi' };
+  const gecmiseYaz = async (eski, bitis) => { // başlamış bir kampanya geçmişe yazılır (30 gün kuralı için)
+    if (!eski || eski.baslangic > gunTR()) return;
+    const G = kopya(u.kampanya_gecmisi || []); G.push({ oran: eski.oran, baslangic: eski.baslangic, bitis: bitis < eski.bitis ? bitis : eski.bitis });
+    await alanKaydet(sfAlbum(), gdef, G.slice(-20));
+  };
+  if ($('#kbitir', p)) $('#kbitir', p).onclick = async () => {
+    if (!confirm('Kampanya bitirilsin mi? Yayınlayınca sitede eski fiyat geri gelir.')) return;
+    try { await gecmiseYaz(k, gunTR()); await alanKaydet(sfAlbum(), def, null); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+    p.remove(); bildir('Telefona kaydedildi — yayınlayınca kampanya biter'); ciz();
+  };
+  $('#kkaydet', p).onclick = async () => {
+    const v = oku(); const h = hata(v); if (h) return goster();
+    const uy = (t) => { $('#kuy', p).innerHTML = `<div class="hata-kutu bosluksuz">${t}</div>`; };
+    // aynı ürünün yayın bekleyen fiyat değişikliği varsa önce o yayınlanmalı
+    if (D.islemler.some((i) => i.album === 'siparisFiyat' && i.yol[0] === 'urunler' && i.yol[1] === kod && !/^kampanya/.test(i.yol[2] || ''))) return uy('Bu ürünün yayın bekleyen fiyat değişikliği var. Önce onu yayınlayın, sonra kampanya ekleyin.');
+    const yeniBaslangic = !(k && k.baslangic === v.baslangic && kmpDurum(k) === 'suruyor');
+    if (yeniBaslangic) {
+      const sinir = gunEkle(v.baslangic, -30);
+      const onceki = [...(u.kampanya_gecmisi || []), ...(u.kampanya && kmpDurum(u.kampanya) === 'bitti' ? [u.kampanya] : [])].filter((x) => x.bitis >= sinir && x.bitis < v.baslangic);
+      if (onceki.length) { const son = onceki.map((x) => x.bitis).sort().pop(); return uy(`Bu üründe ${gunYaz(son)} tarihinde biten bir kampanya var. Yasa gereği yeni kampanya en erken <b>${gunYaz(gunEkle(son, 31))}</b> günü başlayabilir.`); }
+      $('#kkaydet', p).disabled = true; $('#kkaydet', p).textContent = 'Son 30 günün fiyatları kontrol ediliyor…';
+      try {
+        const a = await fiyatArtisiVarMi(kod, v.baslangic);
+        if (a) { $('#kkaydet', p).disabled = false; $('#kkaydet', p).textContent = 'Taslağa kaydet'; return uy(`Bu ürünün fiyatı ${gunYaz(a.tarih)} tarihinde ${tl(a.eski)} → ${tl(a.yeni)} artırılmış. Yasa gereği indirim son 30 günün en düşük fiyatından yapılmalı; kampanya en erken <b>${gunYaz(a.enErken)}</b> günü başlayabilir.`); }
+      } catch (e) { $('#kkaydet', p).disabled = false; $('#kkaydet', p).textContent = 'Taslağa kaydet'; return uy(kacir(e.message) + ' İnternet bağlantınızı kontrol edip tekrar deneyin.'); }
+    }
+    if (v.oran >= 50 && !confirm(`%${v.oran} indirim çok yüksek. Doğru mu?`)) { $('#kkaydet', p).disabled = false; $('#kkaydet', p).textContent = 'Taslağa kaydet'; return; }
+    try {
+      if (k && kmpDurum(k) === 'suruyor' && k.baslangic !== v.baslangic) await gecmiseYaz(k, gunTR());
+      await alanKaydet(sfAlbum(), def, { oran: v.oran, baslangic: v.baslangic, bitis: v.bitis });
+    } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+    p.remove(); bildir('Telefona kaydedildi — yayınlayınca kampanya sitede görünür', 3500); ciz();
   };
 }
 
@@ -2602,7 +2733,7 @@ function yayinOnay() {
     for (const i of I) { if (goruldu.has(i)) continue; const at = (i.tur === 'ekle' || i.tur === 'yeniVaka' || i.tur === 'yeniSayfa' || i.tasiHedef || i.tasindi) ? bagliIslemler(i) : [i]; at.forEach((x) => goruldu.add(x)); gruplar.push(i); }
     const fiyatVar = I.some((i) => (i.album === 'siparisFiyat' && (typeof i.yeni === 'number' || (i.yol && (i.yol.length === 2 || i.yol[2] === 'malzemeler' || i.yol[2] === 'laminasyon')))) || (i.album === 'fiyatlar' && typeof i.yeni === 'number'));
     const iletisimVar = I.some((i) => i.album === 'iletisim');
-    const ceviri = I.filter((i) => CEVRILEN_ALBUM(i.album) && typeof i.yeni !== 'number' && typeof i.yeni !== 'boolean' && !(i.tur === 'html' && /^g\d+$/.test(i.anahtar))).length;
+    const ceviri = I.filter((i) => CEVRILEN_ALBUM(i.album) && !/^kampanya/.test(String((i.yol || [])[2] || '')) && typeof i.yeni !== 'number' && typeof i.yeni !== 'boolean' && !(i.tur === 'html' && /^g\d+$/.test(i.anahtar))).length;
     const G = gecmisOku(); const son = G[G.length - 1];
     p.querySelector('.sayfa').innerHTML = `<div class="tutamak"></div><h2>Yayınlamadan önce</h2>
       ${I.length ? `<div class="aciklama-not perde-not">Bu ${I.length} değişiklik birlikte yayına çıkacak. İstemediğinizi geri alın; sitede hiçbir şey değişmez.</div>

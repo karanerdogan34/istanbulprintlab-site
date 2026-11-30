@@ -80,6 +80,23 @@ export default async (req) => {
     const [o, n] = REPO.split('/');
     yol = '/graphql';
     govde = { query: 'query($o:String!,$n:String!,$e:String!){repository(owner:$o,name:$n){d:object(expression:$e){...on Blob{text oid}}}}', variables: { o, n, e: sha + ':' + dosya } };
+  } else if (yol === '/fiyatGecmisi') {
+    // Kampanya denetimi (son 30 gün kuralı): fiyat dosyasının verilen günden bu yana sürümleri + o günden önceki son sürüm. Salt okuma.
+    const since = String((govde && govde.since) || '');
+    if (yontem !== 'POST' || !/^\d{4}-\d{2}-\d{2}$/.test(since)) return json({ message: 'Geçersiz istek' }, 400);
+    const H = { Authorization: 'Bearer ' + oturum.t, Accept: 'application/vnd.github+json', 'User-Agent': 'ipl-yonetim', 'X-GitHub-Api-Version': '2022-11-28' };
+    try {
+      const yolu = `https://api.github.com/repos/${REPO}/commits?path=siparis/src/fiyatlar.json`;
+      const [a, b] = await Promise.all([fetch(`${yolu}&since=${since}T00:00:00Z&per_page=40`, { headers: H }), fetch(`${yolu}&until=${since}T00:00:00Z&per_page=1`, { headers: H })]);
+      if (!a.ok || !b.ok) return json({ message: 'Fiyat geçmişi okunamadı' }, 502);
+      const L = [...(await a.json()), ...(await b.json())].slice(0, 41);
+      const surumler = await Promise.all(L.map(async (c) => {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/contents/siparis/src/fiyatlar.json?ref=${c.sha}`, { headers: { ...H, Accept: 'application/vnd.github.raw+json' } });
+        if (!r.ok) throw new Error('okunamadı');
+        return { tarih: String((c.commit && c.commit.committer && c.commit.committer.date) || '').slice(0, 10), text: await r.text() };
+      }));
+      return json({ surumler }, 200, yeniCerez ? { 'Set-Cookie': yeniCerez } : {});
+    } catch (_) { return json({ message: 'Fiyat geçmişi okunamadı' }, 502); }
   } else if (!izinli(yontem, yol, govde)) return json({ message: 'Bu işleme izin verilmiyor' }, 403);
   const gonder = () => fetch('https://api.github.com' + yol, {
       method: yontem,
