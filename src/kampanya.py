@@ -7,7 +7,8 @@
 - Gösterilen her parça data-kb/data-ke (başlangıç/bitiş) taşır; sayfadaki küçük betik, derlemeden sonra kampanya
   başlasa ya da bitse bile ziyaretçinin gördüğünü o günün tarihine göre (Türkiye saati) değiştirir.
 - Fiyat Etiketi Yönetmeliği: indirimden önceki fiyat ve indirimli fiyat birlikte, kampanyanın son günüyle gösterilir.
-  İndirimden önceki 30 günde fiyat artışı ya da başka kampanya olmaması panelde denetlenir (kampanya_gecmisi)."""
+  İndirimden önceki 10 günde (Fiyat Etiketi Yönetmeliği, 11.10.2025 değişikliği) fiyat artışı ya da başka kampanya olmaması
+  panelde denetlenir (fiyat geçmişi + kampanya_gecmisi). Başlangıç ve bitiş günü birlikte gösterilir."""
 import datetime
 import glob
 import json
@@ -107,7 +108,7 @@ def uygula(dist, urun_sema):
         fiyat = ('<span %s><s>%s ₺</s> <b>%s ₺</b></span><b %s>%s ₺</b>' % (_oz(k, 'kmp-on'), _tl(eski), _tl(yeni), _oz_off(k, 'kmp-off'), _tl(eski)))
         s = s[:m.start()] + m.group(1) + fiyat + s[m.end():]
         e = s.find('</p>', m.start())
-        rozet = '<p %s>%%%s kampanya indirimi · Son gün: %s</p>' % (_oz(k, 'kmp-on kmp-rozet'), _tl(k['oran']), _tarih(k['bitis']))
+        rozet = '<p %s>%%%s kampanya indirimi · %s – %s</p>' % (_oz(k, 'kmp-on kmp-rozet'), _tl(k['oran']), _tarih(k['baslangic']), _tarih(k['bitis']))
         s = s[:e + 4] + rozet + s[e + 4:]
         open(f, 'w', encoding='utf-8').write(_betik_ekle(s)); n += 1
     # 2) Ana sayfa kartları (bütün diller)
@@ -126,7 +127,7 @@ def uygula(dist, urun_sema):
                     a = re.sub(r'<small><span>(\d{1,3}(?:\.\d{3})*) ₺</span>',
                                lambda x: '<small><span><span %s><s>%s ₺</s> %s ₺</span><span %s>%s ₺</span></span>' % (
                                    _oz(k, 'kmp-on'), x.group(1), _tl(indirimli(_sayi(x.group(1)), k['oran'])), _oz_off(k, 'kmp-off'), x.group(1)), a, count=1)
-                return a[:-4] + '<em %s>−%s</em></a>' % (_oz(k, 'kmp-on ukart-kmp'), yz)
+                return a[:-4] + '<em %s title="%s – %s">−%s</em></a>' % (_oz(k, 'kmp-on ukart-kmp'), _tarih(k['baslangic']), _tarih(k['bitis']), yz)
             s = re.sub(r'<a class="ukart"[^>]*data-kod="%s"[^>]*>.*?</a>' % re.escape(kod), kart, s, flags=re.S)
         if s != s0:
             open(f, 'w', encoding='utf-8').write(_betik_ekle(s)); n += 1

@@ -1,4 +1,4 @@
-var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Son gün'];
+var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya süresi'];
 /* Sipariş talebi: seçimler, ön fiyat ve telefon sunucuya kaydedilir (info@ adresine mail), dosya Google Drive'a yüklenir;
    WhatsApp isteğe bağlı ikinci kanaldır.
    Kesin fiyat ve üretim onayı dosya kontrolünden sonra IPL tarafından verilir; ödeme onaydan sonra alınır. */

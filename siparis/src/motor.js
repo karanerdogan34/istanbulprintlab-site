@@ -279,7 +279,7 @@
     var r = hesapla1(fiyatlar, urunKod, girdi, indirimli(cfg0, k.oran));
     if (r && r.durum === 'tamam') {
       var r0 = hesapla1(fiyatlar, urunKod, girdi, cfg0);
-      if (r0 && r0.durum === 'tamam' && r0.araToplam > r.araToplam) r.kampanya = {oran: k.oran, bitis: k.bitis, eskiAraToplam: r0.araToplam, indirim: yuvarla(r0.araToplam - r.araToplam)};
+      if (r0 && r0.durum === 'tamam' && r0.araToplam > r.araToplam) r.kampanya = {oran: k.oran, baslangic: k.baslangic, bitis: k.bitis, eskiAraToplam: r0.araToplam, indirim: yuvarla(r0.araToplam - r.araToplam)};
     }
     return r;
   }
@@ -287,10 +287,11 @@
   // Sipariş özetindeki indirim satırı (Türkçe; yabancı dillerde sayfa çevirisi değiştirir)
   function kampanyaSatiri(r, tl, E) {
     if (!r || !r.kampanya) return '';
-    E = E || ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Son gün'];
-    var b = r.kampanya.bitis.split('-'), y = /^(en|de|fr|es|it|ru)/.test((typeof document !== 'undefined' && document.documentElement.lang) || 'tr') ? r.kampanya.oran + '%' : '%' + r.kampanya.oran;
+    E = E || ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya süresi'];
+    var t = function (g) { var x = String(g || '').split('-'); return x[2] + '.' + x[1] + '.' + x[0]; };
+    var y = /^(en|de|fr|es|it|ru)/.test((typeof document !== 'undefined' && document.documentElement.lang) || 'tr') ? r.kampanya.oran + '%' : '%' + r.kampanya.oran;
     return '<div class="line kmp"><span>' + E[0] + '</span><span><s>' + tl(r.kampanya.eskiAraToplam) + '</s></span></div>' +
-      '<div class="line kmp"><span>' + E[1] + ' ' + y + ' (' + E[2] + ') <small>' + E[3] + ': ' + b[2] + '.' + b[1] + '.' + b[0] + '</small></span><span>−' + tl(r.kampanya.indirim) + '</span></div>';
+      '<div class="line kmp"><span>' + E[1] + ' ' + y + ' (' + E[2] + ') <small>' + E[3] + ': ' + (r.kampanya.baslangic ? t(r.kampanya.baslangic) + ' – ' : '') + t(r.kampanya.bitis) + '</small></span><span>−' + tl(r.kampanya.indirim) + '</span></div>';
   }
 
   function hesapla1(fiyatlar, urunKod, girdi, cfg) {
