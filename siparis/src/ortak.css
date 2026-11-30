@@ -130,3 +130,4 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .fields>*{min-width:0}
 .fields .btn{white-space:normal;text-align:center;line-height:1.25;padding:6px 10px}
 @media (max-width:420px){#s-kg .fields{grid-template-columns:minmax(0,1fr)!important}}
+.line.kmp{color:#B5482E;font-size:14px}.line.kmp small{display:block;color:var(--soft);font-size:12px}.line.kmp s{color:var(--soft)}

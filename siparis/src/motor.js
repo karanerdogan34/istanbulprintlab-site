@@ -250,8 +250,51 @@
     return r;
   }
 
+  // ---- Kampanya (indirim) ----
+  // cfg.kampanya = {oran: 15, baslangic: 'YYYY-MM-DD', bitis: 'YYYY-MM-DD'} — iki gün de dahil, Türkiye saatiyle.
+  // İndirim birim fiyatlara uygulanır (m², metre, tabaka, paket); asgari tutar ve kargo kuralları indirimli tutar üzerinden işler.
+  function bugun(simdi) { var t = (typeof simdi === 'number' ? simdi : Date.now()) + 3 * 3600 * 1000; return new Date(t).toISOString().slice(0, 10); }
+  function kampanyaAktif(cfg, simdi) {
+    var k = cfg && cfg.kampanya;
+    if (!k || !(k.oran > 0 && k.oran < 100) || !/^\d{4}-\d{2}-\d{2}$/.test(k.baslangic || '') || !/^\d{4}-\d{2}-\d{2}$/.test(k.bitis || '')) return null;
+    var g = bugun(simdi);
+    return (g >= k.baslangic && g <= k.bitis) ? k : null;
+  }
+  function indirimli(cfg, oran) {
+    var c = JSON.parse(JSON.stringify(cfg)), f = 1 - oran / 100;
+    var y = function (v) { return Math.round(v * f); };
+    (c.malzemeler || []).forEach(function (m) { if (typeof m.m2 === 'number' && m.m2 > 0) m.m2 = y(m.m2); });
+    (c.kademeler || []).forEach(function (m) { if (typeof m.m2 === 'number') m.m2 = y(m.m2); });
+    (c.paketler || []).forEach(function (m) { ['tek', 'cift'].forEach(function (t) { if (typeof m[t] === 'number') m[t] = y(m[t]); }); });
+    if (typeof c.metre_fiyat === 'number') c.metre_fiyat = y(c.metre_fiyat);
+    if (c.tabaka && typeof c.tabaka.fiyat === 'number') c.tabaka.fiyat = y(c.tabaka.fiyat);
+    delete c.kampanya;
+    return c;
+  }
+
   function hesapla(fiyatlar, urunKod, girdi) {
-    var cfg = fiyatlar.urunler[urunKod], G = fiyatlar.genel;
+    var cfg0 = fiyatlar.urunler[urunKod];
+    var k = kampanyaAktif(cfg0, girdi && girdi._simdi);
+    if (!k) return hesapla1(fiyatlar, urunKod, girdi, cfg0);
+    var r = hesapla1(fiyatlar, urunKod, girdi, indirimli(cfg0, k.oran));
+    if (r && r.durum === 'tamam') {
+      var r0 = hesapla1(fiyatlar, urunKod, girdi, cfg0);
+      if (r0 && r0.durum === 'tamam' && r0.araToplam > r.araToplam) r.kampanya = {oran: k.oran, bitis: k.bitis, eskiAraToplam: r0.araToplam, indirim: yuvarla(r0.araToplam - r.araToplam)};
+    }
+    return r;
+  }
+
+  // Sipariş özetindeki indirim satırı (Türkçe; yabancı dillerde sayfa çevirisi değiştirir)
+  function kampanyaSatiri(r, tl, E) {
+    if (!r || !r.kampanya) return '';
+    E = E || ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Son gün'];
+    var b = r.kampanya.bitis.split('-'), y = /^(en|de|fr|es|it|ru)/.test((typeof document !== 'undefined' && document.documentElement.lang) || 'tr') ? r.kampanya.oran + '%' : '%' + r.kampanya.oran;
+    return '<div class="line kmp"><span>' + E[0] + '</span><span><s>' + tl(r.kampanya.eskiAraToplam) + '</s></span></div>' +
+      '<div class="line kmp"><span>' + E[1] + ' ' + y + ' (' + E[2] + ') <small>' + E[3] + ': ' + b[2] + '.' + b[1] + '.' + b[0] + '</small></span><span>−' + tl(r.kampanya.indirim) + '</span></div>';
+  }
+
+  function hesapla1(fiyatlar, urunKod, girdi, cfg) {
+    var G = fiyatlar.genel;
     if (!cfg) return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Ürün bulunamadı.'}]};
     var r;
     if (cfg.tur === 'rulo' && cfg.kesim) r = kesimHesapla(cfg, G, girdi);
@@ -286,6 +329,6 @@
     return 'Alıcı ödemeli';
   }
 
-  var M = {hesapla: hesapla, dosyaKontrol: dosyaKontrol, sayi: sayi, kargoYazi: kargoYazi};
+  var M = {hesapla: hesapla, dosyaKontrol: dosyaKontrol, sayi: sayi, kargoYazi: kargoYazi, kampanyaAktif: kampanyaAktif, kampanyaSatiri: kampanyaSatiri, bugun: bugun};
   if (typeof module === 'object' && module.exports) module.exports = M; else kok.IPLMotor = M;
 })(typeof self !== 'undefined' ? self : this);

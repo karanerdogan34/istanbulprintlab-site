@@ -588,6 +588,9 @@ def urun_semalari():
         if not r or not r[0]:
             continue
         fiyat, birim, den = r
+        kmp_bitis = None
+        if kod:
+            fiyat, kmp_bitis = kampanya.sema_fiyati(kod, fiyat)
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         ad = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip() if h1 else yol
         ac = re.search(r'<meta name="description" content="([^"]*)"', s)
@@ -603,6 +606,8 @@ def urun_semalari():
             ps['unitText'] = birim
         teklif = {'@type': 'Offer', 'url': '%s/%s/' % (taban, yol), 'priceCurrency': 'TRY', 'price': '%.2f' % fiyat_kdvli,
                   'availability': 'https://schema.org/InStock', 'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps}
+        if kmp_bitis:
+            teklif['priceValidUntil'] = kmp_bitis
         if kod and birim in ('MTK', 'MTR', 'tabaka'):
             teklif['eligibleTransactionVolume'] = {'@type': 'PriceSpecification', 'minPrice': '%.2f' % round(F_genel['asgari_baski'] * kdv, 2),
                                                    'priceCurrency': 'TRY', 'valueAddedTaxIncluded': True}
@@ -664,6 +669,9 @@ def yabanci_urun_semalari():
         if not r or not r[0]:
             continue
         fiyat, birim, den = r
+        kmp_bitis = None
+        if kod:
+            fiyat, kmp_bitis = kampanya.sema_fiyati(kod, fiyat)
         yd = round(fiyat * 1.2, 2)
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         ac = re.search(r'<meta name="description" content="([^"]*)"', s)
@@ -678,7 +686,7 @@ def yabanci_urun_semalari():
                 'name': html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip()) if h1 else yol,
                 'brand': {'@type': 'Brand', 'name': 'IstanbulPrintLab'}, 'url': url,
                 'offers': {'@type': 'Offer', 'url': url, 'priceCurrency': 'TRY', 'price': '%.2f' % yd, 'availability': 'https://schema.org/InStock',
-                           'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps,
+                           'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps, **({'priceValidUntil': kmp_bitis} if kmp_bitis else {}),
                            'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingDestination': {'@type': 'DefinedRegion', 'name': 'Worldwide'},
                                                'description': 'International shipping is paid by the buyer and quoted separately.'}}}
         if ac:
@@ -922,6 +930,7 @@ def main():
     # fiyat ve iletişim — bütün sayfalara
     P = js('content/fiyatlar.json')
     siparis_dogrula()
+    kampanya.denetle()
     P.update(siparis_fiyatlari())  # hesaplayıcılardaki fiyatlar tek kaynak: siparis/src/fiyatlar.json
     fiyatlari_dogrula(P)
     fiyat_raporu(P, onceki_fiyatlar())
@@ -980,6 +989,7 @@ def main():
     print('Panel yönlendirmeleri:', yonlendirmeler.uygula(DIST))
     print('Google listesi (panel):', gorunum.google_listesi(DIST))
     print('Yeni görünüm uygulanan sayfa:', yeni_gorunum.uygula(DIST))
+    print('Kampanya gösterilen sayfa:', kampanya.uygula(DIST, URUN_SEMA))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)
@@ -1190,6 +1200,7 @@ import sistem_metinleri  # noqa: E402
 import gorunum  # noqa: E402
 import yonlendirmeler  # noqa: E402
 import yeni_gorunum  # noqa: E402
+import kampanya  # noqa: E402
 CEREZ = dict(
     bant=False,  # True yapılırsa sağ alttaki çerez onay bandı geri gelir
     anahtar='ipl_cerez', posthog='phc_sXf3DbVV3R6LBHcQTHi7T4boryXwiLoVidPvEoB3XPY7',  # herkese açık proje anahtarı
