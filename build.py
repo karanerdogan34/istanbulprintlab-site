@@ -890,6 +890,7 @@ def main():
     print('Logo değişen sayfa:', gorunum.logo(DIST))
     print('Panel yönlendirmeleri:', yonlendirmeler.uygula(DIST))
     print('Google listesi (panel):', gorunum.google_listesi(DIST))
+    print('Yeni görünüm uygulanan sayfa:', yeni_gorunum.uygula(DIST))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)
@@ -960,6 +961,7 @@ import hizmetler  # noqa: E402
 import sistem_metinleri  # noqa: E402
 import gorunum  # noqa: E402
 import yonlendirmeler  # noqa: E402
+import yeni_gorunum  # noqa: E402
 CEREZ = dict(
     bant=False,  # True yapılırsa sağ alttaki çerez onay bandı geri gelir
     anahtar='ipl_cerez', posthog='phc_sXf3DbVV3R6LBHcQTHi7T4boryXwiLoVidPvEoB3XPY7',  # herkese açık proje anahtarı
