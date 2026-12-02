@@ -20,6 +20,16 @@
       "gorsel": "/img/rollup/rollup-butik.webp",
       "aciklama": "New season roll-up in a boutique",
       "kucuk_aciklama": "New season roll-up in a boutique"
+    },
+    {
+      "gorsel": "/img/rollup/rollup-butik-lunea.webp",
+      "aciklama": "85 × 200 cm roll-up next to the counter in a clothing store",
+      "kucuk_aciklama": "Roll-up in a store"
+    },
+    {
+      "gorsel": "/img/rollup/rollup-klinik-elara.webp",
+      "aciklama": "85 × 200 cm roll-up at a clinic reception",
+      "kucuk_aciklama": "Roll-up at a clinic reception"
     }
   ],
   "ozellikler": [],

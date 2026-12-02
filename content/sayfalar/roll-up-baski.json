@@ -20,6 +20,16 @@
       "gorsel": "/img/rollup/rollup-butik.webp",
       "aciklama": "Butik mağazada yeni sezon roll-up",
       "kucuk_aciklama": "Butik mağazada yeni sezon roll-up"
+    },
+    {
+      "gorsel": "/img/rollup/rollup-butik-lunea.webp",
+      "aciklama": "Giyim mağazasında kasanın yanında 85 × 200 cm roll-up",
+      "kucuk_aciklama": "Mağazada roll-up"
+    },
+    {
+      "gorsel": "/img/rollup/rollup-klinik-elara.webp",
+      "aciklama": "Klinik resepsiyonunda 85 × 200 cm roll-up",
+      "kucuk_aciklama": "Klinik resepsiyonunda roll-up"
     }
   ],
   "ozellikler": [],
