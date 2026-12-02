@@ -1,10 +1,10 @@
 {
   "yol": "yilbasi-ayakli-fotoblok",
-  "seo_baslik": "Yılbaşı Ayaklı Fotoblok ve Dekupe Figür | IstanbulPrintLab",
-  "seo_aciklama": "AVM ve mağazalar için yılbaşı ayaklı fotoblok, dekupe karakter figürü ve kampanya panoları. Kadıköy atölyemizde üretim, İstanbul'da teslim ve yerleşim.",
-  "etiket": "Yılbaşı · AVM ve mağazalar",
-  "baslik": "Yılbaşı için ayaklı fotoblok ve dekupe figür",
-  "giris": "AVM'lerdeki mağazalar ve markalar için yılbaşı karakter figürleri, mağaza önü karşılama panoları, kampanya ve yönlendirme fotoblokları. Tasarımınızı şekline göre kesiyor, arkasına ayak takarak ayakta duracak şekilde teslim ediyoruz.",
+  "seo_baslik": "Yılbaşı Ayaklı Fotoblok ve Ayaklı Reklam Panosu | IstanbulPrintLab",
+  "seo_aciklama": "AVM ve mağazalar için yılbaşı ayaklı fotoblok, ayaklı reklam panosu, dekupe figür ve fotoğraf köşesi. Kadıköy atölyemizde foreks baskı, İstanbul'da teslim. Son sipariş 15 Aralık.",
+  "etiket": "Yılbaşı · AVM ve mağazalar · Son sipariş 15 Aralık",
+  "baslik": "Yılbaşı ayaklı fotoblok, ayaklı pano ve dekupe figür",
+  "giris": "AVM'deki mağazalar ve markalar için yılbaşı **ayaklı fotoblok**, **ayaklı reklam panosu** ve karakter figürleri üretiyoruz. Tasarımınızı foreks levhaya basıyor, istenirse şekline göre kesiyor (**dekupe**), arkasına ayak takıp ayakta duracak şekilde teslim ediyoruz. Mağaza önü karşılama panosu, kampanya panosu, kaldırım panosu ve **yılbaşı fotoğraf köşesi** için de aynı yöntemle çalışıyoruz.",
   "neden": [],
   "fotolar": [
     {
@@ -26,15 +26,35 @@
   "ozellikler": [
     {
       "ad": "Ne üretiyoruz?",
-      "deger": "Ayaklı dekupe figür, yılbaşı ağacı ve karakter figürleri, karşılama ve kampanya panoları, fotoğraf köşesi panoları"
+      "deger": "Ayaklı fotoblok, ayaklı reklam panosu, ayaklı foreks pano, ayaklı poster panosu, dekupe yılbaşı ağacı ve karakter figürleri, karşılama ve kampanya panoları, kaldırım panosu, yılbaşı fotoğraf köşesi panoları"
+    },
+    {
+      "ad": "Ayaklı mı, düz mü?",
+      "deger": "**Ayaklı** pano yere kendi başına basar; arkasına destek ayağı takılır. **Düz** pano duvara ya da vitrine asılır, ayağı yoktur."
+    },
+    {
+      "ad": "Dekupe ne demek?",
+      "deger": "Panonun dikdörtgen değil, tasarımın şekline göre kesilmesi. Örneğin yılbaşı ağacı ya da Noel Baba figürü çizgisine göre kesilir."
+    },
+    {
+      "ad": "Malzeme",
+      "deger": "3 mm foreks levha üzerine yüksek çözünürlüklü dijital baskı; istenirse laminasyon"
     },
     {
       "ad": "Ölçü",
       "deger": "Tek parça en fazla 150 × 300 cm"
     },
     {
+      "ad": "Kalite",
+      "deger": "Baskı ve kesim Kadıköy'deki atölyemizde, Mimaki makinelerle yapılır. **GREENGUARD Gold** sertifikalı orijinal mürekkep kullanılır; AVM, mağaza ve çocukların olduğu alanlar için uygundur. Dosyanız baskıdan önce kontrol edilir, uygun değilse size haber veririz."
+    },
+    {
       "ad": "Fiyat",
-      "deger": "Ayaklı dekupe figür **{{dekupe}} ₺ + KDV'den başlayan fiyatlarla**; ölçü, tasarım ve adede göre teklif. Düz pano için [m² fiyatını hesaplayın](/fotoblok-baski/)."
+      "deger": "Düz fotoblok **{{foreks}} ₺ + KDV / m²**'den; [m² fiyatını hesaplayın](/fotoblok-baski/). Ayaklı dekupe figür **{{dekupe}} ₺ + KDV'den başlayan fiyatlarla**; ölçü, tasarım ve adede göre teklif."
+    },
+    {
+      "ad": "Hazırlık süresi",
+      "deger": "Dosya ve ödeme onayından sonra standart işler 1–2 iş gününde hazır"
     },
     {
       "ad": "Son sipariş",
@@ -50,6 +70,11 @@
     }
   ],
   "sss": [
+    {
+      "soru": "Ayaklı reklam panosu ile ayaklı fotoblok aynı şey mi?",
+      "cevap": "Evet, ikisi de foreks levhaya basılmış, arkasına ayak takılmış ve yere kendi başına basan panodur. Dikdörtgen olursa genelde ayaklı pano, şekline göre kesilirse (dekupe) ayaklı figür denir.",
+      "acik": false
+    },
     {
       "soru": "Ayaklı fotoblok nasıl ayakta duruyor?",
       "cevap": "Figürün arkasına destek ayağı takılır; yere sağlam basacak şekilde teslim edilir. Ölçüye göre ayak yapısını biz belirleriz.",
@@ -73,6 +98,11 @@
     {
       "soru": "Ne kadar önceden sipariş vermeliyim?",
       "cevap": "Standart işler dosya ve ödeme onayından sonra 1–2 iş gününde hazır olur. Yılbaşından önce teslim için son sipariş tarihi 15 Aralık; Aralık yoğunluğu nedeniyle Kasım'da veya Aralık başında sipariş etmenizi öneririz.",
+      "acik": false
+    },
+    {
+      "soru": "Yılbaşı fotoğraf köşesi hazırlıyor musunuz?",
+      "cevap": "Evet. Müşterilerinizin önünde fotoğraf çektirebileceği, ayaklı arka fon panoları ve figürler üretiyoruz. Ölçü ve tasarımı WhatsApp'tan gönderin, teklif verelim.",
       "acik": false
     }
   ]
