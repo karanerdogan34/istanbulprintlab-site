@@ -30,6 +30,11 @@
       "gorsel": "/img/rollup/rollup-fuar-forma.webp",
       "aciklama": "Fuar alanında stand yanında 85 × 200 cm roll-up",
       "kucuk_aciklama": "Fuarda roll-up"
+    },
+    {
+      "gorsel": "/img/rollup/rollup-ofis-novera.webp",
+      "aciklama": "Ofis lobisinde toplantı odası girişinde 85 × 200 cm roll-up",
+      "kucuk_aciklama": "Ofis lobisinde roll-up"
     }
   ],
   "ozellikler": [],
