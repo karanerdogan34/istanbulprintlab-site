@@ -1,9 +1,9 @@
 {
   "yol": "yilbasi-ayakli-fotoblok",
   "seo_baslik": "Yılbaşı Ayaklı Fotoblok ve Ayaklı Reklam Panosu | IstanbulPrintLab",
-  "seo_aciklama": "AVM ve mağazalar için yılbaşı ayaklı fotoblok, ayaklı reklam panosu, dekupe figür ve fotoğraf köşesi. Kadıköy atölyemizde foreks baskı, İstanbul'da teslim. Son sipariş 15 Aralık.",
+  "seo_aciklama": "AVM ve mağazalar için yılbaşı ayaklı fotoblok, ayaklı reklam panosu ve dekupe figür. Kadıköy atölyemizde foreks baskı, İstanbul'da teslim ve gece montajı. Son sipariş 15 Aralık.",
   "etiket": "Yılbaşı · AVM ve mağazalar · Son sipariş 15 Aralık",
-  "baslik": "Yılbaşı ayaklı fotoblok, ayaklı pano ve dekupe figür",
+  "baslik": "Yılbaşı ayaklı fotoblok, ayaklı reklam panosu ve dekupe figür",
   "giris": "AVM'deki mağazalar ve markalar için yılbaşı **ayaklı fotoblok**, **ayaklı reklam panosu** ve karakter figürleri üretiyoruz. Tasarımınızı foreks levhaya basıyor, istenirse şekline göre kesiyor (**dekupe**), arkasına ayak takıp ayakta duracak şekilde teslim ediyoruz. Mağaza önü karşılama panosu, kampanya panosu, kaldırım panosu ve **yılbaşı fotoğraf köşesi** için de aynı yöntemle çalışıyoruz.",
   "neden": [],
   "fotolar": [
@@ -26,47 +26,31 @@
   "ozellikler": [
     {
       "ad": "Ne üretiyoruz?",
-      "deger": "Ayaklı fotoblok, ayaklı reklam panosu, ayaklı foreks pano, ayaklı poster panosu, dekupe yılbaşı ağacı ve karakter figürleri, karşılama ve kampanya panoları, kaldırım panosu, yılbaşı fotoğraf köşesi panoları"
+      "deger": "Ayaklı fotoblok, ayaklı reklam panosu, ayaklı foreks pano, ayaklı poster panosu, yılbaşı ağacı ve karakter figürleri, kampanya ve kaldırım panoları, yılbaşı fotoğraf köşesi"
     },
     {
-      "ad": "Ayaklı mı, düz mü?",
-      "deger": "**Ayaklı** pano yere kendi başına basar; arkasına destek ayağı takılır. **Düz** pano duvara ya da vitrine asılır, ayağı yoktur."
+      "ad": "Ayaklı, düz ya da dekupe",
+      "deger": "**Ayaklı** pano arkasındaki destek ayağıyla yere kendi başına basar. **Düz** pano duvara ya da vitrine asılır. **Dekupe** ise panonun dikdörtgen değil, tasarımın şekline göre kesilmesidir (örneğin yılbaşı ağacı ya da Noel Baba figürü)."
     },
     {
-      "ad": "Dekupe ne demek?",
-      "deger": "Panonun dikdörtgen değil, tasarımın şekline göre kesilmesi. Örneğin yılbaşı ağacı ya da Noel Baba figürü çizgisine göre kesilir."
-    },
-    {
-      "ad": "Malzeme",
-      "deger": "3 mm foreks levha üzerine yüksek çözünürlüklü dijital baskı; istenirse laminasyon"
-    },
-    {
-      "ad": "Ölçü",
-      "deger": "Tek parça en fazla 150 × 300 cm"
+      "ad": "Malzeme ve ölçü",
+      "deger": "3 mm kalınlığında hafif ve sert foreks (PVC) levha üzerine dijital baskı; istenirse koruyucu şeffaf kaplama (laminasyon). Tek parça en fazla 150 × 300 cm."
     },
     {
       "ad": "Kalite",
-      "deger": "Baskı ve kesim Kadıköy'deki atölyemizde, Mimaki makinelerle yapılır. **GREENGUARD Gold** sertifikalı orijinal mürekkep kullanılır; AVM, mağaza ve çocukların olduğu alanlar için uygundur. Dosyanız baskıdan önce kontrol edilir, uygun değilse size haber veririz."
+      "deger": "Baskı ve kesim Kadıköy'deki atölyemizde, Mimaki makinelerle yapılır. Mürekkebimiz düşük kimyasal salınımı belgeleyen **GREENGUARD Gold** sertifikasına sahiptir; AVM, mağaza ve çocukların olduğu kapalı alanlar için uygundur. Dosyanız baskıdan önce kontrol edilir, uygun değilse size haber veririz."
     },
     {
       "ad": "Fiyat",
       "deger": "Düz fotoblok **{{foreks}} ₺ + KDV / m²**'den; [m² fiyatını hesaplayın](/fotoblok-baski/). Ayaklı dekupe figür **{{dekupe}} ₺ + KDV'den başlayan fiyatlarla**; ölçü, tasarım ve adede göre teklif."
     },
     {
-      "ad": "Hazırlık süresi",
-      "deger": "Dosya ve ödeme onayından sonra standart işler 1–2 iş gününde hazır"
-    },
-    {
-      "ad": "Son sipariş",
-      "deger": "**15 Aralık** — yılbaşından önce teslim için"
-    },
-    {
-      "ad": "Zincir mağazalar",
-      "deger": "Aynı tasarımı birden fazla mağaza için çok adet üretip şubelere ayrı ayrı gönderebiliyoruz."
+      "ad": "Süre ve son sipariş",
+      "deger": "Dosya ve ödeme onayından sonra standart işler 1–2 iş gününde hazır. Yılbaşından önce teslim için son sipariş **15 Aralık**."
     },
     {
       "ad": "Teslim ve montaj",
-      "deger": "İstanbul'daki AVM'lerde teslim ve yerleşimi kendi ekibimizle yapıyoruz; AVM kurallarına göre mağaza kapandıktan sonra **gece montajı** ve randevulu teslim. Diğer şehirlere sağlam paketle kargo."
+      "deger": "İstanbul'daki AVM'lerde teslim ve yerleşimi kendi ekibimizle yapıyoruz; AVM kurallarına göre mağaza kapandıktan sonra **gece montajı** ve randevulu teslim. Diğer şehirlere sağlam paketle kargo. Zincir mağazalar için aynı tasarımı çok adet üretip şubelere ayrı ayrı gönderiyoruz."
     }
   ],
   "sss": [
