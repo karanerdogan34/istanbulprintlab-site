@@ -31,6 +31,21 @@
       "gorsel": "/img/noel-baba-ayakli-fotoblok-magaza-onu.webp",
       "aciklama": "Pastane önünde ayaklı Noel Baba dekupe figür",
       "kucuk_aciklama": "Mağaza önü için ayaklı Noel Baba fotoblok"
+    },
+    {
+      "gorsel": "/img/yilbasi-agaci-ayakli-fotoblok-avm-magaza-onu.webp",
+      "aciklama": "AVM'de mağaza önünde ayaklı yılbaşı ağacı dekupe fotoblok",
+      "kucuk_aciklama": "AVM mağaza önü ayaklı yılbaşı ağacı"
+    },
+    {
+      "gorsel": "/img/noel-baba-ayakli-dekupe-figur-avm.webp",
+      "aciklama": "AVM'de mağaza girişinde ayaklı Noel Baba dekupe figür",
+      "kucuk_aciklama": "Mağaza girişi için ayaklı Noel Baba figürü"
+    },
+    {
+      "gorsel": "/img/noel-baba-ayakli-fotoblok-avm-girisi.webp",
+      "aciklama": "Mağaza kapısı önünde ayaklı Noel Baba fotoblok",
+      "kucuk_aciklama": "AVM mağaza kapısında Noel Baba fotoblok"
     }
   ],
   "ozellikler": [
