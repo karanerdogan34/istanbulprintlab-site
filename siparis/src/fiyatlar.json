@@ -166,7 +166,7 @@
    },
    "kesim": {
     "min_cm": 4,
-    "max_adet": 250,
+    "max_adet": 500,
     "ozel_mesaj": "Yıldız, logo konturu gibi özel ve girift kesimler ayrıca fiyatlandırılır. Dosyanızı WhatsApp'tan gönderin, fiyatı size iletelim."
    },
    "ppi": {
@@ -190,7 +190,7 @@
     },
     {
      "b": "Hangi işler teklifle?",
-     "m": "4 cm'den küçük kesimler, 250 adetten fazla siparişler, özel ve girift kesimler, rulo etiket, kağıt ve PP sticker ile diğer özel malzemeler teklifle fiyatlandırılır. Ölçünüzü ve dosyanızı WhatsApp'tan (+90 532 523 73 64) gönderin."
+     "m": "4 cm'den küçük kesimler, 500 adetten fazla siparişler, özel ve girift kesimler, rulo etiket, kağıt ve PP sticker ile diğer özel malzemeler teklifle fiyatlandırılır. Ölçünüzü ve dosyanızı WhatsApp'tan (+90 532 523 73 64) gönderin."
     },
     {
      "b": "Kesimsiz baskı mı istiyorsunuz?",
@@ -1074,6 +1074,45 @@
     {
      "b": "Özel davetiyeler",
      "m": "Farklı ölçü, dokulu, sedefli veya kraft kağıt, yaldız, katlamalı ve özel kesimli davetiyeler teklifle fiyatlandırılır. WhatsApp'tan bize yazın."
+    }
+   ]
+  },
+  "roll-up-baski": {
+   "ad": "Roll-up Baskı",
+   "tur": "sabit",
+   "fiyat_anahtar": "rollup",
+   "birim": 0,
+   "en": 85,
+   "boy": 200,
+   "max_adet": 20,
+   "ppi": {
+    "uygun": 72,
+    "uyari": 50
+   },
+   "kargo_hep_ucretsiz": true,
+   "kargo_metni": "Roll-up siparişlerinde Türkiye içi kargo ücretsizdir. Dilerseniz Kadıköy'deki atölyemizden teslim alabilirsiniz.",
+   "aciklama": "85 × 200 cm roll-up: 400 gr Avrupa dökme branda baskı, alüminyum mekanizma ve taşıma çantası dahil. Adedi seçin, dosyanızı yükleyin; fiyat anında ekranda, kartla hemen ödeyin.",
+   "chips": [
+    "85 × 200 cm",
+    "Mekanizma ve taşıma çantası dahil",
+    "Türkiye içi kargo ücretsiz"
+   ],
+   "bilgi": [
+    {
+     "b": "Fiyata neler dahil?",
+     "m": "85 × 200 cm baskı, alüminyum roll-up mekanizması ve taşıma çantası. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Dosya nasıl hazırlanır?",
+     "m": "Dosyayı 85 × 200 cm ölçüsünde hazırlayın; yazıları kontura çevirin. Alttaki yaklaşık 10 cm mekanizmanın içine girer, buraya yazı ve önemli görsel koymayın. Görsellerde baskı ölçüsünde en az 72 PPI yeterlidir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    },
+    {
+     "b": "Orijinal mürekkep, sertifikalı üretim",
+     "m": "Düşük kimyasal salınımlı, GREENGUARD Gold sertifikalı orijinal mürekkep kullanıyoruz; çocuk odaları için bile güvenle kullanılabilir."
     }
    ]
   }

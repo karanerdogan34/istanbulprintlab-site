@@ -79,6 +79,8 @@ def baslangic_fiyati(u):
     if t in ('kartvizit', 'davetiye'):
         p = u['paketler'][0]
         return '%s + KDV\'den' % _tl(min(v for k, v in p.items() if k in ('tek', 'cift')))
+    if t == 'sabit':  # roll-up: birim fiyat content/fiyatlar.json'dan (telefondan değişir)
+        return '%s + KDV / adet' % _tl(js('content/fiyatlar.json').get(u.get('fiyat_anahtar'), u.get('birim') or 0))
     return ''
 
 
@@ -1224,7 +1226,7 @@ def hesap_seridi():
         u = F[m.group(1)]
         fy = baslangic_fiyati(u).split(' + ', 1)
         fiyat = ('<b>%s</b> + %s' % (E(fy[0]), E(fy[1]))) if len(fy) > 1 else ''
-        asgari = '' if u['tur'] == 'davetiye' else 'Asgari sipariş tutarı %s + KDV · Tasarım, montaj ve kargo hariç' % _tl(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
+        asgari = 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else 'Asgari sipariş tutarı %s + KDV · Tasarım, montaj ve kargo hariç' % _tl(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
         # kalite notu: Mimaki'de basılan ürünlerde mürekkep + malzeme + geçiş; yazı kesimde malzeme
         kalite = {'rulo': 'GREENGUARD Gold sertifikalı orijinal Mimaki mürekkep · birinci sınıf malzeme · 8–10 geçişli yüksek kalite baskı',
                   'duvar': 'GREENGUARD Gold sertifikalı orijinal Mimaki mürekkep · çocuk odası dahil güvenle kullanılabilir · birinci sınıf malzeme',

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>__BASLIK__ — Sipariş | IstanbulPrintLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600&display=swap">
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<script>if(/[?&]gomulu=1/.test(location.search)){document.documentElement.classList.add('gomulu');if(/[?&]panel=1/.test(location.search))document.documentElement.classList.add('panel');var bt=document.createElement('base');bt.target='_top';document.head.appendChild(bt);}</script>
+<div class="testbar">Test ortamı — bu sayfa henüz yayında değil. Ödeme ve dosya gönderimi kapalıdır.</div>
+<header class="site"><div class="wrap"><a class="logo" href="/">IstanbulPrintLab®</a><span class="small" style="margin:0">Kadıköy, İstanbul</span></div></header>
+
+<main class="wrap">
+ <div class="crumb"><a href="/#urunler">Ürünler</a> / <span>__BASLIK__</span></div>
+ <section class="hero">
+  <h1>__BASLIK__</h1>
+  <p class="lead">__ACIKLAMA__</p>
+  <div class="chips" id="chips"></div>
+ </section>
+
+ <div class="layout">
+  <form id="f" novalidate>
+   <section class="step">
+    <h2><span class="n">01</span>Adet</h2>
+    <div class="fields">
+     <label class="f"><span>Adet</span><input id="adet" inputmode="numeric" autocomplete="off" value="1"></label>
+    </div>
+    <div class="err" id="olcuErr"></div>
+    <p class="hint" id="olcuNot"></p>
+   </section>
+
+   <section class="step">
+    <h2><span class="n">02</span>Baskı dosyası</h2>
+    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff"><b>Dosyanızı seçin veya buraya sürükleyin</b><span class="small">Dosyanızı 85 × 200 cm ölçüsünde hazırlayın. Birden fazla adet aynı tasarımsa tek dosya yeterli.</span></label>
+    <div id="dosyaSonuc"></div>
+   </section>
+
+   <section class="step">
+    <h2><span class="n">03</span>Onay</h2>
+    <label class="chk"><input type="checkbox" id="onay"><span>Seçtiğim ölçüleri, metinleri, görselleri ve yerleşimi kontrol edip onaylıyorum. Ekran ile baskı arasında minimal renk farklılıkları olabileceğini biliyorum.</span></label>
+   </section>
+   <section class="step" id="s-ulke" style="display:none">
+    <h2><span class="n">00</span>Teslimat yeri</h2>
+    <div class="opts" id="ulkeler">
+     <label class="opt"><input type="radio" name="ulke" value="yd" checked><b>Yurt dışına gönderim</b><small>KDV yok · euro ve dolar karşılığı gösterilir · kargo ücreti ayrıca</small></label>
+     <label class="opt"><input type="radio" name="ulke" value="tr"><b>Türkiye içinde teslim</b><small>Türk lirası fiyatı + KDV · Türkiye içi kargo kuralları geçerli</small></label>
+    </div>
+    <p class="hint">Yurt dışında ürün bedelini sitede hemen ödersiniz. Kargoyu biz ayarlarız: en uygun kargo firmasını bulup kargo ücretini size ayrıca bildiririz.</p>
+   </section>
+  </form>
+
+  <aside class="sum" id="ozet" aria-live="polite">
+   <h3>Sipariş özeti</h3>
+   <div id="ozetIc"><p class="small" style="margin:0">Adedi girdiğinizde fiyat burada görünür.</p></div>
+   <button class="btn" id="devam" type="button" disabled>Sipariş talebini gönder</button>
+   <p class="small" id="devamNot">Dosya kontrolü ve onay tamamlandığında sipariş talebinizi gönderebilirsiniz.</p>
+   <p class="small" id="kargoNot">Fiyatlara tasarım ve uygulama dahil değildir. __KARGO_METNI__</p>
+  </aside>
+ </div>
+</main>
+
+<section class="info"><div class="wrap grid" id="bilgi"></div></section>
+<footer><div class="wrap">IstanbulPrintLab · Kadıköy, İstanbul</div></footer>
+<div class="mbar"><div><span class="small" style="margin:0;display:block" id="mKdv">KDV dahil</span><b id="mTop">—</b></div><a href="#ozet">Özete git ↓</a></div>
+
+<script>
+__MOTOR__
+</script>
+<script>
+(function(){
+'use strict';
+var F = __FIYATLAR__;
+var KOD = '__URUN__';
+var C = F.urunler[KOD], G = F.genel;
+var WA = 'https://wa.me/905325237364?text=';
+var $ = function(id){return document.getElementById(id);};
+var tl = function(x){return x.toLocaleString(SAYI_YEREL,{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';};
+var DIL = window.IPL_DIL || 'tr', YABANCI = DIL !== 'tr', YD = YABANCI, SAYI_YEREL = YABANCI ? (window.IPL_YEREL || 'en-GB') : 'tr-TR';
+var tlYal = function(x){var k=Math.abs(x-Math.round(x))>0.004;return x.toLocaleString(SAYI_YEREL,{minimumFractionDigits:k?2:0,maximumFractionDigits:2})+' ₺';};
+var tl0 = function(x){return tlYal(Math.round(x*(YD ? (G.yurtdisi_carpan||1.2) : 1)*100)/100);}; // yapılandırmadaki birim fiyatlar (yurt dışında x1,2)
+window.IPL_TL0 = function(x){return tl0(x);};
+var P0 = function(x){return tl0(x)+(YD ? '' : ' + KDV');};
+var DAHIL = function(){return YD ? 'KDV yok' : 'KDV dahil';};
+var FX = null, YEREL = window.IPL_YEREL || 'en-GB';
+var doviz = function(x){ if (!FX || !x) return ''; var f=function(v){return Math.round(v).toLocaleString(YEREL);}; return '≈ € '+f(x/FX.EUR)+' · $ '+f(x/FX.USD); };
+var ydCiz = function(){ try { if (typeof chipsYaz === 'function') chipsYaz(); ciz(); } catch (x) {} };
+if (YABANCI) fetch('/api/kur',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(x){
+  var d=new DOMParser().parseFromString(x,'application/xml'),gk=function(c){var e=d.querySelector('Currency[CurrencyCode="'+c+'"] ForexSelling');return e?parseFloat(e.textContent):0;};
+  var E2=gk('EUR'),U2=gk('USD'),T=d.querySelector('Tarih_Date'); if(E2>0&&U2>0){ FX={EUR:E2,USD:U2,tarih:T?(T.getAttribute('Tarih')||''):''}; ydCiz(); }
+}).catch(function(){});
+var _girdiTR = girdi; girdi = function(){ var g = _girdiTR.apply(this, arguments); if (YD && g && typeof g === 'object') g.yurtdisi = true; return g; };
+document.addEventListener('DOMContentLoaded', function(){});
+var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+
+var chips = [{t: P0(C.birim)+' / adet', ink:true}].concat((C.chips||[]).map(function(t){return {t:t};}));
+function chipsYaz(){ $('chips').innerHTML = chips.map(function(c){return '<span class="chip'+(c.ink?' ink':'')+'">'+esc(c.t)+'</span>';}).join(''); }
+chipsYaz();
+$('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');
+$('olcuNot').textContent = 'Ölçü '+C.en+' × '+C.boy+' cm. Kaç adet istediğinizi yazın. '+C.max_adet+' adetten fazlası için bize WhatsApp\'tan yazın.';
+
+var dosya = null; // {ad, tur, px, url}
+function girdi(){ return {adet: $('adet').value}; }
+
+function dosyaDurum(){
+  if (!dosya) return null;
+  if (!dosya.px) return {sonuc:'inceleme', metin:'Bu dosya türünü (PDF/TIFF) otomatik kontrol edemiyoruz; dosyanıza biz bakacağız. Siparişinizi gönderin: dosyanız baskıya uygunsa size ödeme bağlantısı göndeririz, uygun değilse sizinle iletişime geçeriz.'};
+  var k = IPLMotor.dosyaKontrol(C, dosya.px, C.en, C.boy), t, sonuc = k.sonuc;
+  if (sonuc==='uygun') t = '✓ Dosyanız baskıya uygun. Siparişinizi gönderip hemen ödeyebilirsiniz.';
+  else if (sonuc==='inceleme') t = 'Dosyanız bu ölçü için biraz düşük kalitede: baskı olur ama yakından bakınca hafif bulanık görünebilir. Daha net bir dosyanız varsa onu yükleyin. Bu dosyayla devam ederseniz önce biz kontrol ederiz; ödeme kontrolden sonra alınır.';
+  else t = '✗ Dosyanız baskıya uygun değil: bu ölçüde basılırsa bulanık çıkar. Daha net (daha büyük) bir dosya yükleyin. Yardım isterseniz bize WhatsApp\'tan yazın.';
+  if (k.dondur) t += ' Dosyanız yatay, roll-up ise dikeydir. Dosyanızı 85 × 200 cm dikey olarak hazırlayın.';
+  if (k.oranSapma > 2) {
+    t += ' Dosyanızın şekli 85 × 200 cm ölçüsünden farklı: baskıda kenarlar kesilebilir ya da boş kalabilir. Dosyayı 85 × 200 cm ölçüsüne göre hazırlayın.';
+    if (sonuc==='uygun') sonuc='inceleme';
+  }
+  if (k.dondur && sonuc==='uygun') sonuc='inceleme';
+  if (k.sonuc==='uygun' && sonuc!=='uygun') t = t.replace('✓ Dosyanız baskıya uygun. Siparişinizi gönderip hemen ödeyebilirsiniz.', 'Dosyanızın netliği yeterli, ancak bir şeyi kontrol edin:') + ' Düzeltip yeniden yükleyebilir ya da bu hâliyle gönderebilirsiniz; o zaman önce biz kontrol ederiz, ödeme kontrolden sonra alınır.';
+  return {sonuc:sonuc, metin:t};
+}
+
+function ciz(){
+  var g = girdi(), r = IPLMotor.hesapla(F, KOD, g);
+  $('adet').removeAttribute('aria-invalid');
+  $('olcuErr').textContent = '';
+  var h = '';
+  if (r.durum==='hata') {
+    r.hatalar.forEach(function(e){ if ($(e.alan)) $(e.alan).setAttribute('aria-invalid','true'); }); $('olcuErr').textContent = r.hatalar.map(function(e){return e.mesaj;}).join(' ');
+    h = '<p class="small" style="margin:0">Adedi girdiğinizde fiyat burada görünür.</p>'; $('mTop').textContent = '—';
+  } else if (r.durum==='teklif') {
+    var txt = encodeURIComponent('Merhaba, '+C.ad+' için teklif almak istiyorum: '+g.adet+' adet.');
+    h = '<div class="msg warn" style="margin-top:0">'+esc(r.mesaj)+'</div><a class="btn ghost" href="'+WA+txt+'" target="_blank" rel="noopener">WhatsApp\'tan fiyat isteyin</a><p class="small">WhatsApp: +90 532 523 73 64</p>';
+    $('mTop').textContent = 'Teklif';
+  } else {
+    var k = r.kalemler;
+    h += '<div class="line"><span>Roll-up ('+C.en+' × '+C.boy+' cm)</span><span>'+esc(g.adet)+' adet</span></div>';
+    h += '<div class="line"><span>Baskı ve mekanizma ('+tl(k.birim)+' / adet'+')</span><span>'+tl(k.baski)+'</span></div>';
+    if (k.asgariFarki > 0) h += '<div class="line"><span>En az sipariş tutarına tamamlama</span><span>'+tl(k.asgariFarki)+'</span></div>';
+    if (!r.yurtdisi) h += '<div class=\"line total\"><span>Ara toplam (KDV hariç)</span><span>'+tl(r.araToplam)+'</span></div>'; h += IPLMotor.kampanyaSatiri(r, tl, typeof KMP_E !== 'undefined' ? KMP_E : null);
+    if (!r.yurtdisi) h += '<div class=\"line\"><span>KDV (%'+Math.round(G.kdv_orani*100)+')</span><span>'+tl(r.kdv)+'</span></div>';
+    if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödeme Türk lirası ile alınır.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; } else h += '<div class="line big"><span>Toplam</span><span>'+tl(r.toplam)+'</span></div>';
+    h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
+    $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
+  }
+  $('ozetIc').innerHTML = h;
+
+  var d = dosyaDurum(), dh = '';
+  if (dosya) {
+    dh = '<div class="filecard">'+(dosya.url?'<img alt="" src="'+dosya.url+'">':'')+'<div><b style="font-weight:500">'+esc(dosya.ad)+'</b><div class="small" style="margin:0">'+(dosya.px?dosya.px.w+' × '+dosya.px.h+' piksel':dosya.tur.toUpperCase()+' dosyası')+'</div></div></div>';
+    dh += '<div class="msg '+({uygun:'ok', inceleme:'warn', 'uygun-degil':'bad'}[d.sonuc])+'">'+esc(d.metin)+'</div>';
+    if (d.sonuc==='uygun-degil') dh += '<a class="btn ghost" style="margin-top:8px" href="https://wa.me/905325237364?text='+encodeURIComponent('Merhaba, '+C.ad+' için yüklediğim dosya baskıya uygun çıkmadı, yardımcı olur musunuz?')+'" target="_blank" rel="noopener">WhatsApp\'tan bize yazın</a>';
+  }
+  $('dosyaSonuc').innerHTML = dh;
+
+  var hazir = r.durum==='tamam' && dosya && d && (d.sonuc==='uygun' || d.sonuc==='inceleme') && $('onay').checked;
+  window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && d.sonuc==='uygun')}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
+  $('devam').disabled = !hazir;
+  $('devam').style.display = r.durum==='teklif' ? 'none' : '';
+  $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
+  var neden = r.durum!=='tamam' ? 'Adedi girin.' : !dosya ? 'Baskı dosyanızı yükleyin.' : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : ''));
+  $('devamNot').textContent = hazir ? ((window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' : 'Telefon numaranızı yazıp gönderin. Siparişinizi kontrol edip size ödeme bağlantısı göndeririz.') : (d && d.sonuc==='uygun-degil' ? 'Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp\'tan yazın.' : neden);
+}
+
+// PNG'de şeffaf piksel var mı (küçültülmüş örnekle)
+function seffafMi(im){
+  try { var s = Math.min(1, 400/Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1,Math.round(im.naturalWidth*s)), h = Math.max(1,Math.round(im.naturalHeight*s));
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h; var cx = cv.getContext('2d'); cx.drawImage(im,0,0,w,h);
+    var p = cx.getImageData(0,0,w,h).data; for (var i=3;i<p.length;i+=4) if (p[i] < 250) return true; return false; } catch(e){ return null; }
+}
+function dosyaAl(file){
+  if (!file) return;
+  var ad = file.name, uz = (ad.split('.').pop()||'').toLowerCase();
+  if (['pdf','jpg','jpeg','png','tif','tiff'].indexOf(uz) < 0) { $('dosyaSonuc').innerHTML = '<div class="msg bad">Bu dosya türü kabul edilmiyor. PNG, PDF, JPG veya TIFF yükleyin.</div>'; return; }
+  if (dosya && dosya.url) URL.revokeObjectURL(dosya.url);
+  dosya = {ad: ad, tur: uz, px: null, url: null, seffaf: null};
+  if (['jpg','jpeg','png'].indexOf(uz) >= 0) {
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function(){ dosya.px = {w: im.naturalWidth, h: im.naturalHeight}; dosya.url = url; if (uz==='png') dosya.seffaf = seffafMi(im); ciz(); };
+    im.onerror = function(){ ciz(); };
+    im.src = url;
+  }
+  ciz();
+}
+
+$('f').addEventListener('input', ciz);
+$('f').addEventListener('change', ciz);
+$('f').addEventListener('submit', function(e){e.preventDefault();});
+$('dosya').addEventListener('change', function(e){ dosyaAl(e.target.files[0]); });
+var drop = $('drop');
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('on');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('on');});});
+drop.addEventListener('drop', function(e){ dosyaAl(e.dataTransfer.files[0]); });
+ciz();
+if (YABANCI) { $('s-ulke').style.display = ''; $('ulkeler').addEventListener('change', function(){ YD = document.querySelector('input[name=ulke]:checked').value === 'yd'; ydCiz(); }); }
+})();
+</script>
+<script>__WA__</script>
+</body>
+</html>

@@ -587,7 +587,7 @@ function calc(){
   animTotal($('#sTotal'),total);
   $('#sShip').textContent=net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir';
   var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
-  if(Math.min(w,h)<4||cut==='kontur'||q>250)wn.push('Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 250 adetten fazla parça).');
+  if(Math.min(w,h)<4||cut==='kontur'||q>500)wn.push('Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).');
   var sw=$('#sWarn');if(sw)sw.textContent=wn.join(' ');
   $('#waLink').href='https://wa.me/905325237364?text='+encodeURIComponent('Merhaba, sticker baskı için teklif almak istiyorum: '+w+'×'+h+' cm, '+q+' adet, '+f.get('mat')+', laminasyon: '+lam+', '+f.get('cut')+' kesim. Ön fiyat: '+fmt(net)+' + KDV');
   draw(best);
@@ -787,7 +787,7 @@ $$('.mcalc').forEach(function(f){
     if(EN){animTotal($('.mTotal',f),total);f.__t=total;fxShow(f)}else animTotal($('.mTotal',f),total);
     var ms=$('.mShip',f);if(ms&&!EN)ms.textContent=bulky?'Kargo ile gönderilmez · atölyeden teslim veya nakliye':(net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir');
     var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari+kdv}} TRY applied.':'Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
-    if(ROLLM){var cutv=f.elements.cut?String(f.elements.cut.value):'';if(Math.min(w,h)<4||/^Kontur|^Contour/.test(cutv)||q>250)wn.push(EN?'Final price is confirmed by quote after file check (cut details under 4 cm, contour cut or more than 250 pieces).':'Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 250 adetten fazla parça).')}
+    if(ROLLM){var cutv=f.elements.cut?String(f.elements.cut.value):'';if(Math.min(w,h)<4||/^Kontur|^Contour/.test(cutv)||q>500)wn.push(EN?'Final price is confirmed by quote after file check (cut details under 4 cm, contour cut or more than 500 pieces).':'Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).')}
     var mw=$('.mWarn',f);if(mw)mw.textContent=wn.join(' ');
     var ex=f.elements.mat?', '+f.elements.mat.value+', '+f.elements.cut.value:'';
     var vv=f.querySelector('input[name="var"]:checked'),vx=vv?', '+vv.value:'';if(f.elements.lam)vx+=', '+(EN?'lamination: ':'laminasyon: ')+f.elements.lam.value;

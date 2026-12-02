@@ -8,6 +8,7 @@ FORM = {'banners': 'branda-baski', 'display-boards': 'foreks-baski', 'foam-board
         'invitations': 'davetiye-baski', 'uv-dtf-transfers': 'soguk-dtf-baski', 'dtf-heat-transfers': 'sicak-dtf-baski'}
 EK = {'poster-printing': 'afis-baski', 'posters-framed-prints': 'poster-baski'}
 BAG = {'custom-wallpaper': 'duvar-kagidi-baski'}
+SABIT = {'roll-up-banners': 'roll-up-baski'}  # sabit fiyatlı ürün: ölçü tablosu kalır, teklif düğmeleri yerine sipariş paneli
 BASLIK = {'en': 'Get a price and order', 'ru': 'Рассчитать цену и заказать', 'de': 'Preis berechnen und bestellen',
           'fr': 'Calculer le prix et commander', 'es': 'Calcular el precio y pedir', 'it': 'Calcola il prezzo e ordina',
           'ar': 'احسب السعر واطلب', 'fa': 'محاسبه قیمت و سفارش', 'ur': 'قیمت معلوم کریں اور آرڈر دیں'}
@@ -44,7 +45,7 @@ def uygula(dist, diller):
     betik = m.group(0) if m else ''
     n = 0
     for dil in diller:
-        for sayfa, k in list(FORM.items()) + list(EK.items()) + list(BAG.items()):
+        for sayfa, k in list(FORM.items()) + list(EK.items()) + list(BAG.items()) + list(SABIT.items()):
             p = os.path.join(dist, dil, sayfa, 'index.html')
             if not os.path.exists(p):
                 continue
@@ -54,6 +55,15 @@ def uygula(dist, diller):
             if sayfa in FORM:
                 s2, c = re.subn(r'<form class="conf mcalc"[^>]*>\s*(<div>.*?</div>).*?</form>',
                                 lambda mm: '<div class="conf">' + mm.group(1) + CSS + _iframe(dil, k) + '</div>', s, count=1, flags=re.S)
+            elif sayfa in SABIT:
+                i = s.find('<div class="conf">'); j = s.find('</section>', i)
+                c = 0
+                if i > 0 and j > 0:
+                    blok = s[i:j]
+                    blok2 = re.sub(r'<div class="row"><a class="btn" href="/[a-z]{2}/#en-quote".*?</div>\s*(<p class="note">.*?</p>\s*)*', '', blok, count=1, flags=re.S)
+                    s = s[:i] + blok2 + s[j:]; j = s.find('</section>', i)
+                    son = s.rfind('</div>', i, j)
+                    s2 = s[:son] + CSS + _iframe(dil, k) + s[son:]; c = 1
             elif sayfa in EK:
                 i = s.find('<div class="conf">'); j = s.find('</section>', i)
                 c = 0

@@ -11,9 +11,12 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   btn.textContent = 'Sipariş talebini gönder';
 
   var not = document.createElement('div');
-  not.className = 'msg warn';
-  not.style.margin = '12px 0';
-  not.textContent = 'Siparişinizi gönderin; dosyanızı kontrol edip size ödeme bağlantısı göndeririz. Ödeme, kontrolden sonra alınır.';
+  not.className = 'msg';
+  not.style.margin = '12px 0'; not.style.border = '1px solid var(--line)';
+  // Not, sipariş hazır olunca doğru akışı söyler: baskıya uygun dosyada gönderir göndermez kartla ödeme; kontrol gereken işte ödeme bağlantısı.
+  var NOT_ODE = 'Dosyanız baskıya uygun. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz.';
+  var NOT_GENEL = 'Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla ödersiniz. Dosyanızın kontrol edilmesi gerekiyorsa önce biz bakarız, ödeme bağlantısını size göndeririz.';
+  not.textContent = NOT_GENEL;
   btn.parentNode.insertBefore(not, btn);
 
   // Talep alanı: tek zorunlu bilgi telefon. Daha önce bu tarayıcıdan talep gönderildiyse numara ve ad hazır gelir.
@@ -118,6 +121,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }
     // baskıya hazır işte düğme "öde" adımını haber verir (gönderdikten sonra kartla ödeme açılır)
     if (!gonderiliyor && !document.getElementById('talepSonuc')) { var y = (window.IPLSiparis || {}).odenebilir ? 'Siparişi tamamla ve öde' : 'Sipariş talebini gönder'; if (btn.textContent !== y) btn.textContent = y; }
+    if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, nt = od ? NOT_ODE : NOT_GENEL, nc = od ? 'msg ok' : 'msg'; if (not.textContent !== nt) not.textContent = nt; if (not.className !== nc) not.className = nc; not.style.display = btn.style.display === 'none' ? 'none' : ''; }
   };
   if (window.MutationObserver) new MutationObserver(izle).observe(document.body, { childList: true, subtree: true, characterData: true });
   // ── Sipariş talebi akışı ──────────────────────────────────────────────────────────────

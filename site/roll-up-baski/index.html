@@ -408,7 +408,7 @@ main{counter-reset:sec}
 <!-- ============ PDP: Roll-up baskı ============ -->
 <div class="view" data-view="roll-up-baski" data-en="en-roll-ups">
 <div class="wrap crumbs"><a href="/">Ana sayfa</a> / <a href="/#hizmetler">Baskı hizmetleri</a> / Roll-up baskı</div>
-<section class="wrap pdp">
+<section class="wrap pdp" data-siparisli>
 <div><div class="crop"><i class="cm" aria-hidden="true"></i><img class="gal-main ph" src="/img/rollup/rollup-lobi.webp" alt="Şirket lobisinde 85 × 200 cm roll-up" width="960" height="1192"></div>
 <div class="thumbs" role="group" aria-label="Roll-up görselleri"><button type="button" aria-pressed="true" aria-label="Şirket lobisinde 85 × 200 cm roll-up" data-src="/img/rollup/rollup-lobi.webp" data-alt="Şirket lobisinde 85 × 200 cm roll-up"><img src="/img/rollup/rollup-lobi.webp" alt="Şirket lobisinde 85 × 200 cm roll-up"></button><button type="button" aria-pressed="false" aria-label="Butik mağazada yeni sezon roll-up" data-src="/img/rollup/rollup-butik.webp" data-alt="Butik mağazada yeni sezon roll-up"><img src="/img/rollup/rollup-butik.webp" alt="Butik mağazada yeni sezon roll-up" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Fuar standında roll-up bannerlar" data-src="/img/rollup/rollup-fuar.webp" data-alt="Fuar standında roll-up bannerlar"><img src="/img/rollup/rollup-fuar.webp" alt="Fuar standında roll-up bannerlar" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Roll-up, alüminyum kaset ve taşıma çantası" data-src="/img/rollup/rollup-studyo.webp" data-alt="Roll-up, alüminyum kaset ve taşıma çantası"><img src="/img/rollup/rollup-studyo.webp" alt="Roll-up, alüminyum kaset ve taşıma çantası" loading="lazy"></button><button type="button" aria-pressed="false" aria-label="Mağaza girişinde roll-up" data-src="/img/rollup/rollup-magaza.webp" data-alt="Mağaza girişinde roll-up"><img src="/img/rollup/rollup-magaza.webp" alt="Mağaza girişinde roll-up" loading="lazy"></button></div>
 <div class="sum" style="margin-top:20px;background:#fff">
@@ -423,19 +423,9 @@ main{counter-reset:sec}
 <div><span class="tag">Fuar · Mağaza · Etkinlik</span>
 <h1 style="margin-top:8px">Roll-up baskı</h1>
 <p class="lead" style="margin-top:10px">Fuar, mağaza, lansman ve etkinlikler için roll-up baskı. Kolay taşınır, dakikalar içinde kurulur; markanızı her ortama götürür.</p></div>
-<table class="spec"><tbody><tr><th scope="row">Standart ölçü</th><td>85×200 cm; farklı ölçüler teklifte</td></tr><tr><th scope="row">Fiyat</th><td>85×200 cm, baskı dahil: {{rollup}} ₺ + KDV (KDV dahil {{rollup+kdv}} ₺). Kargo alıcıya aittir.</td></tr><tr><th scope="row">Kullanım</th><td>Fuar standı, mağaza girişi, lansman, kongre ve seminer</td></tr><tr><th scope="row">Baskı</th><td>Atölyemizde dijital baskı</td></tr><tr><th scope="row">Gönderim</th><td>İstanbul içinde teslim; diğer şehirlere kargo</td></tr></tbody></table>
-<div class="sum sabit-urun" data-ad="Roll-up banner 85×200 cm" data-fiyat="{{rollup:ham}}" style="margin-top:20px;background:#fff">
-<b>Sipariş talebi</b>
-<p class="note" style="margin:6px 0 12px">Baskı, roll-up mekanizması ve taşıma çantası dahil. Baskı dosyanızı 85×200 cm ölçüsünde hazırlayın.</p>
-<label class="f">Adet<input class="inp su-adet" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
-<div class="line" style="margin-top:12px"><span>Birim fiyat</span><span>{{rollup}} ₺ + KDV</span></div>
-<div class="line"><span>Ara toplam <small class="muted">KDV hariç</small></span><span class="su-net">—</span></div>
-<div class="line" style="align-items:baseline;border-top:1px solid var(--line);padding-top:10px;margin-top:4px"><span>Toplam <small class="muted">KDV dahil · ön fiyat</small></span><span class="total su-top">—</span></div>
-<div class="line"><span>Kargo</span><span>Alıcıya ait · atölyeden teslim alınabilir</span></div>
-<a class="btn su-wa" href="https://wa.me/905325237364" target="_blank" rel="noopener" style="width:100%;margin-top:14px;text-align:center">WhatsApp'tan sipariş talebi gönder</a>
-<p class="note" style="margin-top:10px">Gösterilen tutar ön hesaplamadır. Dosyanız incelendikten sonra onaylanır; ödeme onayımızdan sonra alınır.</p>
-</div>
-<script>(function(){document.querySelectorAll('.sabit-urun').forEach(function(k){var ad=k.dataset.ad,f=+k.dataset.fiyat,i=k.querySelector('.su-adet'),fmt=function(n){return n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺'};function r(){var q=Math.max(1,Math.floor(+i.value||1)),net=q*f,top=net*1.2;k.querySelector('.su-net').textContent=fmt(net);k.querySelector('.su-top').textContent=fmt(top);k.querySelector('.su-wa').href='https://wa.me/905325237364?text='+encodeURIComponent('Merhaba, istanbulprintlab.com üzerinden sipariş talebi göndermek istiyorum.\n\nÜrün: '+ad+'\nAdet: '+q+'\nAra toplam (KDV hariç): '+fmt(net)+'\nToplam (KDV dahil): '+fmt(top)+'\n\nBaskı dosyamı bu mesaja ekliyorum.')}i.addEventListener('input',r);r()})})();</script>
+<table class="spec"><tbody><tr><th scope="row">Standart ölçü</th><td>85×200 cm; farklı ölçüler teklifte</td></tr><tr><th scope="row">Fiyat</th><td>85×200 cm, baskı dahil: {{rollup}} ₺ + KDV (KDV dahil {{rollup+kdv}} ₺). Mekanizma ve taşıma çantası dahil, Türkiye içi kargo ücretsiz.</td></tr><tr><th scope="row">Kullanım</th><td>Fuar standı, mağaza girişi, lansman, kongre ve seminer</td></tr><tr><th scope="row">Baskı</th><td>Atölyemizde dijital baskı</td></tr><tr><th scope="row">Gönderim</th><td>Türkiye'nin her yerine ücretsiz kargo; dilerseniz Kadıköy'deki atölyemizden teslim alın</td></tr></tbody></table>
+<style>.pdp[data-siparisli]{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}@media (max-width:900px){.pdp[data-siparisli]{grid-template-columns:1fr}}.sp-cerceve{margin-top:22px}.sp-cerceve iframe{width:100%;border:0;display:block;height:900px;background:transparent}</style>
+<div class="sp-cerceve"><iframe data-sp src="/siparis/roll-up-baski/?gomulu=1" title="Fiyat hesapla ve sipariş ver"></iframe><noscript><p><a class="btn" href="/siparis/roll-up-baski/">Fiyat hesapla ve sipariş ver</a></p></noscript></div>
 </div>
 </section>
 <section class="wrap" style="padding-bottom:96px;max-width:900px"><h2 class="h2" style="margin-bottom:24px">Roll-up baskı hakkında</h2><details><summary>Roll-up ile birlikte başka ne lazım olur?<span class="plus" aria-hidden="true">+</span></summary><p>Fuar ve etkinliklerde roll-up ile birlikte <a href="/fotoblok-baski/">fotoblok pano</a>, <a href="/sticker-baski/">sticker</a> ve <a href="/afis-baski/">afiş</a> en çok istenenlerdir. <a href="/rehber/fuar-ve-etkinlik-baski-listesi/">Fuar ve etkinlik baskı kontrol listemize</a> bakabilirsiniz.</p></details><details><summary>Ne kadar sürede hazır olur?<span class="plus" aria-hidden="true">+</span></summary><p>Standart işlerde dosya ve ödeme onayından sonra 1–2 iş günü içinde üretilir. Acil işleriniz için WhatsApp'tan yazın.</p></details><details><summary>Dosya ölçüsü nasıl olmalı?<span class="plus" aria-hidden="true">+</span></summary><p>Roll-up ölçüsünde, alt kısımda mekanizmaya giren pay bırakılmış PDF gönderin; dosyanızı kontrol edip provayı onayınıza sunarız.</p></details></section>
@@ -601,7 +591,7 @@ function calc(){
   animTotal($('#sTotal'),total);
   $('#sShip').textContent=net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir';
   var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
-  if(Math.min(w,h)<4||cut==='kontur'||q>250)wn.push('Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 250 adetten fazla parça).');
+  if(Math.min(w,h)<4||cut==='kontur'||q>500)wn.push('Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).');
   var sw=$('#sWarn');if(sw)sw.textContent=wn.join(' ');
   $('#waLink').href='https://wa.me/905325237364?text='+encodeURIComponent('Merhaba, sticker baskı için teklif almak istiyorum: '+w+'×'+h+' cm, '+q+' adet, '+f.get('mat')+', laminasyon: '+lam+', '+f.get('cut')+' kesim. Ön fiyat: '+fmt(net)+' + KDV');
   draw(best);
@@ -800,7 +790,7 @@ $$('.mcalc').forEach(function(f){
     if(EN){animTotal($('.mTotal',f),net);f.__t=net;fxShow(f)}else animTotal($('.mTotal',f),total);
     var ms=$('.mShip',f);if(ms&&!EN)ms.textContent=bulky?'Kargo ile gönderilmez · atölyeden teslim veya nakliye':(net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir');
     var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari}} TRY + VAT applied.':'Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
-    if(ROLLM){var cutv=f.elements.cut?String(f.elements.cut.value):'';if(Math.min(w,h)<4||/^Kontur|^Contour/.test(cutv)||q>250)wn.push(EN?'Final price is confirmed by quote after file check (cut details under 4 cm, contour cut or more than 250 pieces).':'Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 250 adetten fazla parça).')}
+    if(ROLLM){var cutv=f.elements.cut?String(f.elements.cut.value):'';if(Math.min(w,h)<4||/^Kontur|^Contour/.test(cutv)||q>500)wn.push(EN?'Final price is confirmed by quote after file check (cut details under 4 cm, contour cut or more than 500 pieces).':'Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).')}
     var mw=$('.mWarn',f);if(mw)mw.textContent=wn.join(' ');
     var ex=f.elements.mat?', '+f.elements.mat.value+', '+f.elements.cut.value:'';
     var vv=f.querySelector('input[name="var"]:checked'),vx=vv?', '+vv.value:'';if(f.elements.lam)vx+=', '+(EN?'lamination: ':'laminasyon: ')+f.elements.lam.value;
@@ -822,5 +812,6 @@ if(!reduce&&!navigator.webdriver&&'IntersectionObserver' in window){
 }
 })();
 </script>
+<script>(function(){var fs=function(){return document.querySelectorAll('iframe[data-sp]')};addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.ipl==='olay'&&[].some.call(document.querySelectorAll('iframe[data-sp]'),function(f){return f.contentWindow===e.source})&&/^(whatsapp_click|phone_click|email_click)$/.test(e.data.ad)&&typeof gtag==='function')try{gtag('event',e.data.ad,{link_location:'hesaplayici',urun:String(e.data.urun||'').slice(0,60),page_path:location.pathname,site_language:document.documentElement.lang})}catch(x){}});addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.ipl!=='yukseklik')return;fs().forEach(function(f){if(f.contentWindow===e.source)f.style.height=e.data.h+'px'})});var bekle=0;function konum(){bekle=0;fs().forEach(function(f){try{var hd=document.querySelector('header.site');f.contentWindow.postMessage({ipl:'konum',top:f.getBoundingClientRect().top,ust:hd?Math.max(0,hd.getBoundingClientRect().bottom):0,vh:innerHeight},location.origin)}catch(x){}})}addEventListener('scroll',function(){if(!bekle){bekle=1;requestAnimationFrame(konum)}},{passive:true});addEventListener('resize',konum)})();</script>
 </body>
 </html>

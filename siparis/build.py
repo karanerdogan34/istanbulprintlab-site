@@ -5,6 +5,15 @@ import json, os, shutil
 K = os.path.dirname(os.path.abspath(__file__))
 oku = lambda p: open(os.path.join(K, p), encoding='utf-8').read()
 F = json.loads(oku('src/fiyatlar.json'))
+# Sabit fiyatlı ürünlerde (roll-up) birim fiyat sitenin genel fiyat dosyasından okunur (content/fiyatlar.json — telefondan değişir):
+# ürün sayfasında ve hesaplayıcıda aynı fiyat görünür, iki yerde ayrı fiyat tutulmaz.
+try:
+    _GF = json.loads(open(os.path.join(K, '..', 'content', 'fiyatlar.json'), encoding='utf-8').read())
+except Exception:
+    _GF = {}
+for _u in F['urunler'].values():
+    if _u.get('fiyat_anahtar'):
+        _u['birim'] = _GF.get(_u['fiyat_anahtar'], _u.get('birim'))
 
 
 # Metinlerde fiyat yazmak için: {{metre_fiyat}}, {{tabaka.fiyat}} (ürünün kendi değeri) ya da {{genel.asgari_baski}}.
@@ -48,6 +57,7 @@ def _denetle():
             for y in ('tek', 'cift'):
                 if y in m: bak(m[y], '%s.paketler.%d.%s' % (kod, i, y))
         if 'metre_fiyat' in u: bak(u['metre_fiyat'], kod + '.metre_fiyat')
+        if u['tur'] == 'sabit': bak(u.get('birim'), kod + '.birim', 500, 50000)
         if 'tabaka' in u: bak(u['tabaka']['fiyat'], kod + '.tabaka.fiyat')
         if 'kusgozu' in u: bak(u['kusgozu']['fiyat'], kod + '.kusgozu.fiyat')
         if 'laminasyon' in u: bak(u['laminasyon']['carpan'], kod + '.laminasyon.carpan', 1, 4)

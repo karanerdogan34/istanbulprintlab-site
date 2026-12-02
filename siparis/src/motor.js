@@ -163,6 +163,22 @@
   }
 
 
+  // Sabit fiyatlı hazır ürünler (roll-up): ölçü sabit, adet × birim fiyat; max_adet üstü teklifle
+  function sabitHesapla(cfg, genel, g) {
+    var adet = sayi(g.adet);
+    if (!(adet >= 1) || Math.floor(adet) !== adet) return {durum: 'hata', hatalar: [{alan: 'adet', mesaj: 'Adet 1 veya daha büyük bir tam sayı olmalı.'}]};
+    if (cfg.max_adet && adet > cfg.max_adet) return {durum: 'teklif', mesaj: cfg.max_adet + ' adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp\'tan yazın, fiyatı size iletelim.'};
+    var birim = cfg.birim, baski = yuvarla(birim * adet);
+    if (!(birim > 0)) return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Fiyat tanımlı değil.'}]};
+    var tamamlama = baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0;
+    var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani);
+    return {durum: 'tamam', uyarilar: [],
+      kalemler: {adet: adet, birim: birim, baski: baski, asgariFarki: tamamlama},
+      araToplam: araToplam, kdv: kdv, toplam: yuvarla(araToplam + kdv),
+      kargoUcretsiz: !!cfg.kargo_hep_ucretsiz, kargoAyrica: false};
+  }
+
+
   // DTF transfer: tasarımlar rulo enine (aralıklı, gerekirse döndürülerek) dizilir; kullanılan uzunluk metre ile fiyatlanır
   function dtfYerlesim(E, a, w, h, adet) {
     var en = null;
@@ -267,6 +283,7 @@
     (c.kademeler || []).forEach(function (m) { if (typeof m.m2 === 'number') m.m2 = y(m.m2); });
     (c.paketler || []).forEach(function (m) { ['tek', 'cift'].forEach(function (t) { if (typeof m[t] === 'number') m[t] = y(m[t]); }); });
     if (typeof c.metre_fiyat === 'number') c.metre_fiyat = y(c.metre_fiyat);
+    if (typeof c.birim === 'number') c.birim = y(c.birim);
     if (c.tabaka && typeof c.tabaka.fiyat === 'number') c.tabaka.fiyat = y(c.tabaka.fiyat);
     delete c.kampanya;
     return c;
@@ -304,6 +321,7 @@
     else if (cfg.tur === 'kartvizit' || cfg.tur === 'davetiye') r = adetliHesapla(cfg, G, girdi);
     else if (cfg.tur === 'dtf') r = dtfHesapla(cfg, G, girdi);
     else if (cfg.tur === 'duvar') r = duvarHesapla(cfg, G, girdi);
+    else if (cfg.tur === 'sabit') r = sabitHesapla(cfg, G, girdi);
     else return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Bu ürün türü henüz tanımlı değil.'}]};
     if (girdi && girdi.yurtdisi && r && r.durum === 'tamam') return yurtdisiUygula(G, r);
     return kargoUygula(cfg, G, r);
