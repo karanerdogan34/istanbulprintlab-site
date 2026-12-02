@@ -7,8 +7,8 @@
   "giris": "Fuar, mağaza, lansman ve etkinlikler için roll-up baskı. Kolay taşınır, dakikalar içinde kurulur; markanızı her ortama götürür.",
   "neden": [
     "Kadıköy'deki atölyemizde, makine parkurumuzla eksiksiz üretim",
-    "Numaralı teklif ve dijital prova; onayınız olmadan üretim başlamaz",
-    "İstanbul içinde kendi ekibimizle montaj, Türkiye'ye ve dünyaya gönderim"
+    "Dosyanız baskıdan önce kontrol edilir; baskıya engel bir durum varsa üretime başlamadan size haber veririz",
+    "Türkiye'nin her yerine ücretsiz kargo; dünyaya gönderim"
   ],
   "fotolar": [
     {
@@ -20,21 +20,6 @@
       "gorsel": "/img/rollup/rollup-butik.webp",
       "aciklama": "Butik mağazada yeni sezon roll-up",
       "kucuk_aciklama": "Butik mağazada yeni sezon roll-up"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-fuar.webp",
-      "aciklama": "Fuar standında roll-up bannerlar",
-      "kucuk_aciklama": "Fuar standında roll-up bannerlar"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-studyo.webp",
-      "aciklama": "Roll-up, alüminyum kaset ve taşıma çantası",
-      "kucuk_aciklama": "Roll-up, alüminyum kaset ve taşıma çantası"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-magaza.webp",
-      "aciklama": "Mağaza girişinde roll-up",
-      "kucuk_aciklama": "Mağaza girişinde roll-up"
     }
   ],
   "ozellikler": [],
@@ -51,7 +36,7 @@
     },
     {
       "soru": "Dosya ölçüsü nasıl olmalı?",
-      "cevap": "Roll-up ölçüsünde, alt kısımda mekanizmaya giren pay bırakılmış PDF gönderin; dosyanızı kontrol edip provayı onayınıza sunarız.",
+      "cevap": "Dosyanızı 85 × 200 cm ölçüsünde hazırlayın. Alttaki yaklaşık 10 cm mekanizmanın içine girer; buraya yazı ve önemli görsel koymayın. Dosyanızı sipariş panelinden yükleyin; baskıya uygunsa hemen kartla ödersiniz.",
       "acik": false
     }
   ]
