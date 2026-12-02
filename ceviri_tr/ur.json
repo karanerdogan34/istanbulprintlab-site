@@ -1265,8 +1265,6 @@
  "Adedi girdiğinizde fiyat burada görünür.": "قیمت دیکھنے کے لیے تعداد لکھیں۔",
  "Adedi girin.": "تعداد لکھیں۔",
  "Baskı ve mekanizma (": "پرنٹ اور اسٹینڈ (",
- "Dosyanız baskıya uygun. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz.": "آپ کی فائل پرنٹ کے لیے تیار ہے۔ آرڈر بھیجتے ہی ادائیگی کا صفحہ کھلتا ہے؛ کارڈ سے، چاہیں تو اقساط میں ادائیگی کریں۔",
- "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla ödersiniz. Dosyanızın kontrol edilmesi gerekiyorsa önce biz bakarız, ödeme bağlantısını size göndeririz.": "اگر آپ کی فائل پرنٹ کے لیے تیار ہے تو آرڈر بھیجتے ہی کارڈ سے ادائیگی کرتے ہیں۔ اگر فائل کی جانچ ضروری ہو تو ہم پہلے دیکھتے ہیں اور آپ کو ادائیگی کا لنک بھیجتے ہیں۔",
  "Dosyanızı 85 × 200 cm ölçüsünde hazırlayın. Birden fazla adet aynı tasarımsa tek dosya yeterli.": "فائل 85 × 200 سینٹی میٹر میں تیار کریں۔ اگر کئی عدد ایک ہی ڈیزائن کے ہوں تو ایک فائل کافی ہے۔",
  "Dosyayı 85 × 200 cm ölçüsünde hazırlayın; yazıları kontura çevirin. Alttaki yaklaşık 10 cm mekanizmanın içine girer, buraya yazı ve önemli görsel koymayın. Görsellerde baskı ölçüsünde en az 72 PPI yeterlidir.": "فائل 85 × 200 سینٹی میٹر میں تیار کریں اور تحریر کو آؤٹ لائن میں بدلیں۔ نیچے کے تقریباً 10 سینٹی میٹر اسٹینڈ کے اندر جاتے ہیں، وہاں تحریر یا اہم تصویر نہ رکھیں۔ تصاویر کے لیے پرنٹ سائز پر 72 PPI کافی ہے۔",
  "Farklı ölçü ve çok adet": "دوسرے سائز اور زیادہ تعداد",
@@ -1284,5 +1282,8 @@
  "Ölçü ": "سائز ",
  "85 × 200 cm": "85 × 200 سینٹی میٹر",
  "400 gr Avrupa dökme branda, alüminyum mekanizma ve taşıma çantası": "400 گرام یورپی کاسٹ PVC بینر، ایلومینیم اسٹینڈ اور کیری بیگ",
- "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "منظوری کے 1–2 کاروباری دن بعد روانہ · ترکی کے اندر مفت شپنگ"
+ "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "منظوری کے 1–2 کاروباری دن بعد روانہ · ترکی کے اندر مفت شپنگ",
+ "Dosyanız ilk kontrolden geçti. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz. Baskıdan önce dosyanıza bir kez daha bakarız.": "آپ کی فائل پہلی جانچ میں کامیاب رہی۔ آرڈر بھیجتے ہی ادائیگی کا صفحہ کھلتا ہے؛ کارڈ سے، چاہیں تو اقساط میں ادائیگی کریں۔ پرنٹ سے پہلے ہم آپ کی فائل ایک بار پھر دیکھتے ہیں۔",
+ "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla, dilerseniz taksitle ödersiniz. Dosyanızı incelememiz gerekirse önce biz bakarız, sonra ödeme bağlantısını size göndeririz.": "اگر آپ کی فائل پرنٹ کے لیے تیار ہے تو آرڈر بھیجتے ہی کارڈ سے، چاہیں تو اقساط میں، ادائیگی کرتے ہیں۔ اگر ہمیں فائل دیکھنی ہو تو ہم پہلے دیکھتے ہیں، پھر آپ کو ادائیگی کا لنک بھیجتے ہیں۔",
+ "Sipariş ver": "ابھی آرڈر کریں"
 }

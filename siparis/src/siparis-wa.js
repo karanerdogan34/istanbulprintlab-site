@@ -14,8 +14,8 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   not.className = 'msg';
   not.style.margin = '12px 0'; not.style.border = '1px solid var(--line)';
   // Not, sipariş hazır olunca doğru akışı söyler: baskıya uygun dosyada gönderir göndermez kartla ödeme; kontrol gereken işte ödeme bağlantısı.
-  var NOT_ODE = 'Dosyanız baskıya uygun. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz.';
-  var NOT_GENEL = 'Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla ödersiniz. Dosyanızın kontrol edilmesi gerekiyorsa önce biz bakarız, ödeme bağlantısını size göndeririz.';
+  var NOT_ODE = 'Dosyanız ilk kontrolden geçti. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz. Baskıdan önce dosyanıza bir kez daha bakarız.';
+  var NOT_GENEL = 'Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla, dilerseniz taksitle ödersiniz. Dosyanızı incelememiz gerekirse önce biz bakarız, sonra ödeme bağlantısını size göndeririz.';
   not.textContent = NOT_GENEL;
   btn.parentNode.insertBefore(not, btn);
 

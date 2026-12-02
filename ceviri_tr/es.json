@@ -1265,8 +1265,6 @@
  "Adedi girdiğinizde fiyat burada görünür.": "Indique la cantidad para ver aquí el precio.",
  "Adedi girin.": "Indique la cantidad.",
  "Baskı ve mekanizma (": "Impresión y estructura (",
- "Dosyanız baskıya uygun. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz.": "Su archivo está listo para imprimir. Al enviar el pedido se abre la página de pago; pague con tarjeta, a plazos si lo desea.",
- "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla ödersiniz. Dosyanızın kontrol edilmesi gerekiyorsa önce biz bakarız, ödeme bağlantısını size göndeririz.": "Si su archivo está listo para imprimir, paga con tarjeta en cuanto envía el pedido. Si hay que revisarlo, primero lo miramos y le enviamos un enlace de pago.",
  "Dosyanızı 85 × 200 cm ölçüsünde hazırlayın. Birden fazla adet aynı tasarımsa tek dosya yeterli.": "Prepare su archivo en 85 × 200 cm. Si varias unidades llevan el mismo diseño, basta con un archivo.",
  "Dosyayı 85 × 200 cm ölçüsünde hazırlayın; yazıları kontura çevirin. Alttaki yaklaşık 10 cm mekanizmanın içine girer, buraya yazı ve önemli görsel koymayın. Görsellerde baskı ölçüsünde en az 72 PPI yeterlidir.": "Prepare el archivo en 85 × 200 cm y convierta los textos en trazados. Unos 10 cm inferiores entran en la estructura: no ponga ahí textos ni imágenes importantes. Para las imágenes bastan 72 PPI a tamaño de impresión.",
  "Farklı ölçü ve çok adet": "Otros tamaños y grandes cantidades",
@@ -1284,5 +1282,8 @@
  "Ölçü ": "Tamaño ",
  "85 × 200 cm": "85 × 200 cm",
  "400 gr Avrupa dökme branda, alüminyum mekanizma ve taşıma çantası": "Lona PVC europea fundida de 400 g, estructura de aluminio y bolsa",
- "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "Enviado 1–2 días hábiles tras la aprobación · envío gratis dentro de Turquía"
+ "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "Enviado 1–2 días hábiles tras la aprobación · envío gratis dentro de Turquía",
+ "Dosyanız ilk kontrolden geçti. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz. Baskıdan önce dosyanıza bir kez daha bakarız.": "Su archivo ha pasado la primera revisión. Al enviar el pedido se abre la página de pago; pague con tarjeta, a plazos si lo desea. Antes de imprimir revisamos su archivo una vez más.",
+ "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla, dilerseniz taksitle ödersiniz. Dosyanızı incelememiz gerekirse önce biz bakarız, sonra ödeme bağlantısını size göndeririz.": "Si su archivo está listo para imprimir, paga con tarjeta, a plazos si lo desea, en cuanto envía el pedido. Si necesitamos revisar su archivo, primero lo miramos y luego le enviamos un enlace de pago.",
+ "Sipariş ver": "Pedir ahora"
 }

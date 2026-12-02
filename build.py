@@ -1234,7 +1234,7 @@ def hesap_seridi():
         wa = 'https://wa.me/905325237364?text=' + urllib.parse.quote('Merhaba, %s için fiyat bilgisi almak istiyorum.' % u['ad'])
         serit = ('<div class="hs">' + ('<p class="hs-fiyat">%s%s</p>' % (fiyat, '<small>%s</small>' % asgari if asgari else '') if fiyat else '')
                  + ('<p class="hs-kalite">%s</p>' % E(kalite) if kalite else '')
-                 + '<div class="hs-btn"><a class="ana" href="#hesapla">Fiyatı hesapla</a><a class="ikinci" href="%s" target="_blank" rel="noopener">WhatsApp\'tan sor</a></div></div>' % E(wa))
+                 + '<div class="hs-btn"><a class="ana" href="#hesapla">%s</a>' % ('Sipariş ver' if u['tur'] == 'sabit' else 'Fiyatı hesapla') + '<a class="ikinci" href="%s" target="_blank" rel="noopener">WhatsApp\'tan sor</a></div></div>' % E(wa))
         # başlık açıklamasının hemen altına
         s2, n = re.subn(r'(<p class="lead"[^>]*>.*?</p>)', lambda mm: mm.group(1) + serit, s, count=1, flags=re.S)
         if not n:

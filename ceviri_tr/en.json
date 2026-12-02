@@ -1265,8 +1265,6 @@
  "Adedi girdiğinizde fiyat burada görünür.": "Enter the quantity to see the price here.",
  "Adedi girin.": "Enter the quantity.",
  "Baskı ve mekanizma (": "Print and stand (",
- "Dosyanız baskıya uygun. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz.": "Your file is print-ready. As soon as you send the order, the payment page opens; pay by card, in instalments if you like.",
- "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla ödersiniz. Dosyanızın kontrol edilmesi gerekiyorsa önce biz bakarız, ödeme bağlantısını size göndeririz.": "If your file is print-ready, you pay by card as soon as you send the order. If your file needs a check, we look at it first and send you a payment link.",
  "Dosyanızı 85 × 200 cm ölçüsünde hazırlayın. Birden fazla adet aynı tasarımsa tek dosya yeterli.": "Prepare your file at 85 × 200 cm. If several pieces share the same design, one file is enough.",
  "Dosyayı 85 × 200 cm ölçüsünde hazırlayın; yazıları kontura çevirin. Alttaki yaklaşık 10 cm mekanizmanın içine girer, buraya yazı ve önemli görsel koymayın. Görsellerde baskı ölçüsünde en az 72 PPI yeterlidir.": "Prepare the file at 85 × 200 cm and convert text to outlines. About 10 cm at the bottom goes into the stand — keep text and key images out of it. 72 PPI at print size is enough for images.",
  "Farklı ölçü ve çok adet": "Other sizes and large quantities",
@@ -1284,5 +1282,8 @@
  "Ölçü ": "Size ",
  "85 × 200 cm": "85 × 200 cm",
  "400 gr Avrupa dökme branda, alüminyum mekanizma ve taşıma çantası": "400 g European cast PVC banner, aluminium stand and carry bag",
- "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "Shipped 1–2 business days after approval · free shipping within Türkiye"
+ "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "Shipped 1–2 business days after approval · free shipping within Türkiye",
+ "Dosyanız ilk kontrolden geçti. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz. Baskıdan önce dosyanıza bir kez daha bakarız.": "Your file passed the first check. As soon as you send the order, the payment page opens; pay by card, in instalments if you like. We check your file once more before printing.",
+ "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla, dilerseniz taksitle ödersiniz. Dosyanızı incelememiz gerekirse önce biz bakarız, sonra ödeme bağlantısını size göndeririz.": "If your file is print-ready, you pay by card — in instalments if you like — as soon as you send the order. If we need to review your file, we look at it first and then send you a payment link.",
+ "Sipariş ver": "Order now"
 }

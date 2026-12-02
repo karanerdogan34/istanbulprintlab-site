@@ -1265,8 +1265,6 @@
  "Adedi girdiğinizde fiyat burada görünür.": "Geben Sie die Stückzahl ein, um den Preis zu sehen.",
  "Adedi girin.": "Geben Sie die Stückzahl ein.",
  "Baskı ve mekanizma (": "Druck und Kassette (",
- "Dosyanız baskıya uygun. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz.": "Ihre Datei ist druckfertig. Sobald Sie die Bestellung senden, öffnet sich die Zahlungsseite; Zahlung per Karte, auf Wunsch in Raten.",
- "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla ödersiniz. Dosyanızın kontrol edilmesi gerekiyorsa önce biz bakarız, ödeme bağlantısını size göndeririz.": "Ist Ihre Datei druckfertig, zahlen Sie direkt nach dem Absenden per Karte. Muss die Datei geprüft werden, sehen wir sie uns zuerst an und senden Ihnen einen Zahlungslink.",
  "Dosyanızı 85 × 200 cm ölçüsünde hazırlayın. Birden fazla adet aynı tasarımsa tek dosya yeterli.": "Legen Sie die Datei in 85 × 200 cm an. Haben mehrere Stück dasselbe Motiv, genügt eine Datei.",
  "Dosyayı 85 × 200 cm ölçüsünde hazırlayın; yazıları kontura çevirin. Alttaki yaklaşık 10 cm mekanizmanın içine girer, buraya yazı ve önemli görsel koymayın. Görsellerde baskı ölçüsünde en az 72 PPI yeterlidir.": "Legen Sie die Datei in 85 × 200 cm an und wandeln Sie Schriften in Pfade um. Etwa 10 cm unten verschwinden in der Kassette – dort keine Texte oder wichtigen Bilder platzieren. Für Bilder genügen 72 PPI in Druckgröße.",
  "Farklı ölçü ve çok adet": "Andere Größen und große Mengen",
@@ -1284,5 +1282,8 @@
  "Ölçü ": "Größe ",
  "85 × 200 cm": "85 × 200 cm",
  "400 gr Avrupa dökme branda, alüminyum mekanizma ve taşıma çantası": "400 g europäische gegossene PVC-Plane, Aluminiumkassette und Tragetasche",
- "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "Versand 1–2 Werktage nach Freigabe · kostenloser Versand innerhalb der Türkei"
+ "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "Versand 1–2 Werktage nach Freigabe · kostenloser Versand innerhalb der Türkei",
+ "Dosyanız ilk kontrolden geçti. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz. Baskıdan önce dosyanıza bir kez daha bakarız.": "Ihre Datei hat die erste Prüfung bestanden. Sobald Sie die Bestellung senden, öffnet sich die Zahlungsseite; Zahlung per Karte, auf Wunsch in Raten. Vor dem Druck prüfen wir Ihre Datei noch einmal.",
+ "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla, dilerseniz taksitle ödersiniz. Dosyanızı incelememiz gerekirse önce biz bakarız, sonra ödeme bağlantısını size göndeririz.": "Ist Ihre Datei druckfertig, zahlen Sie direkt nach dem Absenden per Karte, auf Wunsch in Raten. Müssen wir die Datei prüfen, sehen wir sie uns zuerst an und senden Ihnen dann einen Zahlungslink.",
+ "Sipariş ver": "Jetzt bestellen"
 }

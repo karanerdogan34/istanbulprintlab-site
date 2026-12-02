@@ -1265,8 +1265,6 @@
  "Adedi girdiğinizde fiyat burada görünür.": "اكتب الكمية ليظهر السعر هنا.",
  "Adedi girin.": "اكتب الكمية.",
  "Baskı ve mekanizma (": "الطباعة والحامل (",
- "Dosyanız baskıya uygun. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz.": "ملفك جاهز للطباعة. بمجرد إرسال الطلب تُفتح صفحة الدفع؛ ادفع بالبطاقة، وبالتقسيط إن شئت.",
- "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla ödersiniz. Dosyanızın kontrol edilmesi gerekiyorsa önce biz bakarız, ödeme bağlantısını size göndeririz.": "إذا كان ملفك جاهزًا للطباعة تدفع بالبطاقة فور إرسال الطلب. وإذا احتاج الملف إلى فحص نراجعه أولًا ثم نرسل لك رابط الدفع.",
  "Dosyanızı 85 × 200 cm ölçüsünde hazırlayın. Birden fazla adet aynı tasarımsa tek dosya yeterli.": "جهّز ملفك بمقاس 85 × 200 سم. إذا كانت عدة قطع بالتصميم نفسه فملف واحد يكفي.",
  "Dosyayı 85 × 200 cm ölçüsünde hazırlayın; yazıları kontura çevirin. Alttaki yaklaşık 10 cm mekanizmanın içine girer, buraya yazı ve önemli görsel koymayın. Görsellerde baskı ölçüsünde en az 72 PPI yeterlidir.": "جهّز الملف بمقاس 85 × 200 سم وحوّل النصوص إلى مسارات. نحو 10 سم من الأسفل تدخل في الحامل، فلا تضع فيها نصًا أو صورة مهمة. تكفي دقة 72 PPI بمقاس الطباعة للصور.",
  "Farklı ölçü ve çok adet": "مقاسات أخرى وكميات كبيرة",
@@ -1284,5 +1282,8 @@
  "Ölçü ": "المقاس ",
  "85 × 200 cm": "85 × 200 سم",
  "400 gr Avrupa dökme branda, alüminyum mekanizma ve taşıma çantası": "بانر PVC أوروبي مصبوب 400 غ، حامل ألومنيوم وحقيبة حمل",
- "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "يُشحن خلال 1–2 يوم عمل بعد الموافقة · شحن مجاني داخل تركيا"
+ "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "يُشحن خلال 1–2 يوم عمل بعد الموافقة · شحن مجاني داخل تركيا",
+ "Dosyanız ilk kontrolden geçti. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz. Baskıdan önce dosyanıza bir kez daha bakarız.": "اجتاز ملفك الفحص الأول. بمجرد إرسال الطلب تُفتح صفحة الدفع؛ ادفع بالبطاقة، وبالتقسيط إن شئت. نراجع ملفك مرة أخرى قبل الطباعة.",
+ "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla, dilerseniz taksitle ödersiniz. Dosyanızı incelememiz gerekirse önce biz bakarız, sonra ödeme bağlantısını size göndeririz.": "إذا كان ملفك جاهزًا للطباعة تدفع بالبطاقة، وبالتقسيط إن شئت، فور إرسال الطلب. وإذا احتجنا إلى مراجعة ملفك نطّلع عليه أولًا ثم نرسل لك رابط الدفع.",
+ "Sipariş ver": "اطلب الآن"
 }

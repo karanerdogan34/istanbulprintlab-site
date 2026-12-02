@@ -1265,8 +1265,6 @@
  "Adedi girdiğinizde fiyat burada görünür.": "Укажите количество — цена появится здесь.",
  "Adedi girin.": "Укажите количество.",
  "Baskı ve mekanizma (": "Печать и механизм (",
- "Dosyanız baskıya uygun. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz.": "Файл готов к печати. Сразу после отправки заказа откроется страница оплаты; оплата картой, при желании в рассрочку.",
- "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla ödersiniz. Dosyanızın kontrol edilmesi gerekiyorsa önce biz bakarız, ödeme bağlantısını size göndeririz.": "Если файл готов к печати, вы оплачиваете картой сразу после отправки заказа. Если файл нужно проверить, мы сначала посмотрим его и пришлём ссылку на оплату.",
  "Dosyanızı 85 × 200 cm ölçüsünde hazırlayın. Birden fazla adet aynı tasarımsa tek dosya yeterli.": "Подготовьте файл размером 85 × 200 см. Если несколько штук с одним дизайном, достаточно одного файла.",
  "Dosyayı 85 × 200 cm ölçüsünde hazırlayın; yazıları kontura çevirin. Alttaki yaklaşık 10 cm mekanizmanın içine girer, buraya yazı ve önemli görsel koymayın. Görsellerde baskı ölçüsünde en az 72 PPI yeterlidir.": "Подготовьте файл 85 × 200 см, переведите текст в кривые. Нижние ~10 см уходят в механизм — не размещайте там текст и важные изображения. Для изображений достаточно 72 PPI в размере печати.",
  "Farklı ölçü ve çok adet": "Другие размеры и большие тиражи",
@@ -1284,5 +1282,8 @@
  "Ölçü ": "Размер ",
  "85 × 200 cm": "85 × 200 см",
  "400 gr Avrupa dökme branda, alüminyum mekanizma ve taşıma çantası": "Европейский литой баннер 400 г, алюминиевый механизм и сумка",
- "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "Отправка через 1–2 рабочих дня после подтверждения · бесплатная доставка по Турции"
+ "Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz": "Отправка через 1–2 рабочих дня после подтверждения · бесплатная доставка по Турции",
+ "Dosyanız ilk kontrolden geçti. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz. Baskıdan önce dosyanıza bir kez daha bakarız.": "Файл прошёл первую проверку. Сразу после отправки заказа откроется страница оплаты; оплата картой, при желании в рассрочку. Перед печатью мы ещё раз проверим файл.",
+ "Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla, dilerseniz taksitle ödersiniz. Dosyanızı incelememiz gerekirse önce biz bakarız, sonra ödeme bağlantısını size göndeririz.": "Если файл готов к печати, вы оплачиваете картой (при желании в рассрочку) сразу после отправки заказа. Если файл нужно посмотреть, мы сначала проверим его, затем пришлём ссылку на оплату.",
+ "Sipariş ver": "Заказать"
 }
