@@ -12,29 +12,9 @@
   ],
   "fotolar": [
     {
-      "gorsel": "/img/rollup/rollup-lobi.webp",
-      "aciklama": "Şirket lobisinde 85 × 200 cm roll-up",
-      "kucuk_aciklama": "Şirket lobisinde 85 × 200 cm roll-up"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-butik.webp",
-      "aciklama": "Butik mağazada yeni sezon roll-up",
-      "kucuk_aciklama": "Butik mağazada yeni sezon roll-up"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-butik-lunea.webp",
-      "aciklama": "Giyim mağazasında kasanın yanında 85 × 200 cm roll-up",
-      "kucuk_aciklama": "Mağazada roll-up"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-fuar-forma.webp",
-      "aciklama": "Fuar alanında stand yanında 85 × 200 cm roll-up",
-      "kucuk_aciklama": "Fuarda roll-up"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-ofis-novera.webp",
-      "aciklama": "Ofis lobisinde toplantı odası girişinde 85 × 200 cm roll-up",
-      "kucuk_aciklama": "Ofis lobisinde roll-up"
+      "gorsel": "/img/rollup/rollup-cizim.webp",
+      "aciklama": "85 × 200 cm roll-up banner",
+      "kucuk_aciklama": "85 × 200 cm roll-up banner"
     }
   ],
   "ozellikler": [],

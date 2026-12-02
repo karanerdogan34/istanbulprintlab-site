@@ -12,29 +12,9 @@
   ],
   "fotolar": [
     {
-      "gorsel": "/img/rollup/rollup-lobi.webp",
-      "aciklama": "85 × 200 cm roll-up in a company lobby",
-      "kucuk_aciklama": "85 × 200 cm roll-up in a company lobby"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-butik.webp",
-      "aciklama": "New season roll-up in a boutique",
-      "kucuk_aciklama": "New season roll-up in a boutique"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-butik-lunea.webp",
-      "aciklama": "85 × 200 cm roll-up next to the counter in a clothing store",
-      "kucuk_aciklama": "Roll-up in a store"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-fuar-forma.webp",
-      "aciklama": "85 × 200 cm roll-up next to a trade fair stand",
-      "kucuk_aciklama": "Roll-up at a trade fair"
-    },
-    {
-      "gorsel": "/img/rollup/rollup-ofis-novera.webp",
-      "aciklama": "85 × 200 cm roll-up at a meeting room entrance in an office lobby",
-      "kucuk_aciklama": "Roll-up in an office lobby"
+      "gorsel": "/img/rollup/rollup-cizim.webp",
+      "aciklama": "85 × 200 cm roll-up banner",
+      "kucuk_aciklama": "85 × 200 cm roll-up banner"
     }
   ],
   "ozellikler": [],

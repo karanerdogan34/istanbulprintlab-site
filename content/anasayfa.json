@@ -195,8 +195,8 @@
       "fiyat": "{{rollup+kdv}} ₺ · KDV dahil ({{rollup}} ₺ + KDV)",
       "baglanti": "/roll-up-baski/#hesapla",
       "dugme": "Kartla sipariş ver",
-      "gorsel": "/img/rollup/rollup-ofis-novera.webp",
-      "gorsel_aciklama": "Ofis lobisinde 85×200 cm roll-up banner",
+      "gorsel": "/img/rollup-urun.webp",
+      "gorsel_aciklama": "85×200 cm roll-up banner",
       "goster": true
     }
   ],
