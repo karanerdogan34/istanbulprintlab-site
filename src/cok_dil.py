@@ -236,6 +236,7 @@ def uret(dist, diller_, yerel, rtl_css):
                 s = kart_fiyatlari(s, dil, C)
                 # Körfez/yurtdışı alıcısı için butik tabela vitrini, hızlı baskı kartlarından önce (yalnız yabancı diller)
                 vitrin = open(os.path.join(os.path.dirname(os.path.abspath(dist)), 'content', 'yabanci_vitrin.html'), encoding='utf-8').read()
+                s = re.sub(r'<p class="fiiller"[^>]*>.*?</p>\n?', '', s, count=1, flags=re.S)  # 1 Seç → 2 Ölç → 3 Öde: butik tabela ile karışmasın
                 s = s.replace('<section class="wrap" id="hizli-siparis"', vitrin + '\n<section class="wrap" id="hizli-siparis"', 1)
                 for t in metinler(vitrin):
                     if not C.get(t):
@@ -257,9 +258,9 @@ def uret(dist, diller_, yerel, rtl_css):
                 p = m.group(2)
                 yalin, _, ek = p.partition('#')
                 if yalin in ESLE_YABANCI:
-                    return '%s="%s"' % (m.group(1), ESLE_YABANCI[yalin].replace('/en/', '/%s/' % dil, 1) if not diller.yalniz_en(ESLE_YABANCI[yalin]) else ESLE_YABANCI[yalin])
+                    return '%s="%s"' % (m.group(1), ESLE_YABANCI[yalin].replace('/en/', '/%s/' % dil, 1) if not diller.yalniz_en(ESLE_YABANCI[yalin], dil) else ESLE_YABANCI[yalin])
                 if yalin in harita:
-                    hedef = harita[yalin] if diller.yalniz_en(harita[yalin]) else harita[yalin].replace('/en/', '/%s/' % dil, 1)
+                    hedef = harita[yalin] if diller.yalniz_en(harita[yalin], dil) else harita[yalin].replace('/en/', '/%s/' % dil, 1)
                     return '%s="%s%s"' % (m.group(1), hedef, ('#' + ek) if ek else '')
                 if yalin == '/':
                     return '%s="/%s/%s"' % (m.group(1), dil, ('#' + ek) if ek else '')

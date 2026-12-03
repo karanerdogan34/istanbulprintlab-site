@@ -19,17 +19,25 @@ YALNIZ_EN = ['about', 'business-customers', 'shipping-and-payment', 'brass-signs
              'standing-signs', 'year-planner-2027']
 
 
-def yalniz_en(yol):
-    """/en/<ad>/... ya da <ad> -> bu sayfa yalnız İngilizce mi"""
+# Yalnız İngilizce sayfalardan, çevirisi tamamlanıp o dilde de yayınlananlar (Körfez: Arapça)
+DILDE_ACIK = {'ar': ['about', 'business-customers', 'shipping-and-payment', 'brass-signs', 'wayfinding-signs', 'kids-room-wallpaper']}
+
+
+def yalniz_en(yol, dil=None):
+    """/en/<ad>/... ya da <ad> -> bu sayfa (verilen dil için) yalnız İngilizce mi"""
     p = yol.strip('/').split('/')
     if p and p[0] in ('en',) + tuple(DILLER):
         p = p[1:]
-    return bool(p) and p[0] in YALNIZ_EN
+    if not (bool(p) and p[0] in YALNIZ_EN):
+        return False
+    return not (dil and p[0] in DILDE_ACIK.get(dil, []))
 
 
 def en_e_cevir(s, dil):
     """dil sayfasında yalnız İngilizcesi olan sayfaya giden bağlantıları /en/ adresine döndürür"""
     for a in YALNIZ_EN:
+        if a in DILDE_ACIK.get(dil, []):
+            continue
         s = s.replace('href="/%s/%s/' % (dil, a), 'href="/en/%s/' % a).replace('%s/%s/%s/' % (SITE, dil, a), '%s/en/%s/' % (SITE, a))
     return s
 
@@ -128,7 +136,7 @@ def cevir(s, dil, C):
     return s
 
 
-RTL_CSS = ('<style>html[dir=rtl] body{font-family:"Noto Naskh Arabic","Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif}'
+RTL_CSS = ('<style>html[dir=rtl] .tag,html[dir=rtl] .eyebrow,html[dir=rtl] .hsmall{letter-spacing:0!important;font-family:inherit!important;text-transform:none!important}html[dir=rtl] body{font-family:"Noto Naskh Arabic","Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif}'
            'html[dir=rtl] input[type=number],html[dir=rtl] input[type=tel],html[dir=rtl] input[type=email],html[dir=rtl] [dir=ltr]{direction:ltr;text-align:right}'
            'html[dir=rtl] body>a[href="#icerik"]:not(:focus){left:auto!important;right:-9999px}'
            'html[dir=rtl] :not(a)[style*="left:-9999px"]{left:auto!important;right:-9999px!important}'
@@ -159,7 +167,7 @@ def uret(dist, kok='ceviri'):
         yol = os.path.join(kok, '%s.json' % dil)
         C = json.load(open(yol, encoding='utf-8')) if os.path.exists(yol) else {}
         for f in en_sayfalar(dist):
-            if yalniz_en(f[len(dist):]):
+            if yalniz_en(f[len(dist):], dil):
                 continue
             s = open(f, encoding='utf-8').read()
             hedef = f.replace('%s/en/' % dist, '%s/%s/' % (dist, dil), 1)
@@ -195,7 +203,7 @@ def _karsiliklar(dist):
         if tr:
             g['tr'] = tr.group(1)
         for d in DILLER:
-            if not yalniz_en(yol):
+            if not yalniz_en(yol, d):
                 g[d] = yol.replace('/en/', '/%s/' % d, 1)
         gruplar.append(g)
     return gruplar
