@@ -216,7 +216,7 @@ def one_cikan_fiyatlari(s):
 # hukuku belgeleri): bu bağlantılar yabancı dil sayfalarından çıkarılır; birkaçı İngilizce karşılığına yönlenir.
 YALNIZ_TR = ['/hakkimizda/#malzeme-secici', '/hakkimizda/#rehber', '/rehber/cam-filmi-secimi/', '/rehber/', '/istanbul/',
              '/cerez-politikasi/', '/on-bilgilendirme-formu/', '/mesafeli-satis-sozlesmesi/', '/iade-ve-degisim/', '/galeri/']
-YABANCI_GORSEL = ('folyo-baski', 'branda-baski', 'afis-baski')
+YABANCI_GORSEL = ()  # Karan Bey kararı (3 Ara): yabancı dillerde de orijinal görseller
 ESLE_YABANCI = {'/rehber/baski-dosyasi-hazirlama/': '/en/shipping-and-payment/#files'}
 
 
