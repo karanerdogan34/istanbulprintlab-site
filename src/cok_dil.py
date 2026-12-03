@@ -173,10 +173,10 @@ ONEK = {'en': 'from ', 'ru': 'от ', 'de': 'ab ', 'fr': 'dès ', 'es': 'desde '
 FX_JS = ('<script>(function(){var L=document.querySelectorAll("[data-tl]");if(!L.length)return;var UO=/^(ar|fa|ur)$/.test(window.IPL_DIL||"");'
          'var fm=function(v){return v<100?v.toFixed(2):Math.round(v).toLocaleString("en-US")};fetch("/api/kur",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()})'
          '.then(function(x){var d=new DOMParser().parseFromString(x,"application/xml"),g=function(c){var e=d.querySelector(\'Currency[CurrencyCode="\'+c+\'"] ForexSelling\');return e?parseFloat(e.textContent):0};'
-         'var E=g("EUR"),U=g("USD");if(!(E>0&&U>0))return;L.forEach(function(el){var t=+el.dataset.tl,a=el.querySelector("span");if(!a||el.dataset.fxok)return;el.dataset.fxok=1;'
+         'var E=g("EUR"),U=g("USD");if(!(E>0&&U>0))return;document.querySelectorAll(".tlp").forEach(function(el){var t=+el.dataset.tl;if(!t||el.dataset.fxok)return;el.dataset.fxok=1;var b=document.createElement("span");b.className="fxp";b.setAttribute("dir","ltr");b.textContent=" ≈ "+(UO?"$"+fm(t/U)+" · €"+fm(t/E):"€"+fm(t/E)+" · $"+fm(t/U));el.appendChild(b)});L.forEach(function(el){var t=+el.dataset.tl,a=el.querySelector("span");if(!a||el.dataset.fxok)return;el.dataset.fxok=1;'
          'var tl=a.textContent,m=tl.match(/[\\d.,]+\\s*₺/),on=m?tl.replace(m[0],"").trim():"",e="€"+fm(t/E),u="$"+fm(t/U);'
          'a.textContent=(on?on+" ":"")+"≈ "+(UO?u+" · "+e:e+" · "+u);a.setAttribute("dir","ltr");var s=document.createElement("span");s.className="fx";s.textContent=(m?m[0]:tl);el.appendChild(s)});var NT={en:"EUR and USD prices are indicative. Card payments are charged in Turkish lira (TRY); your bank\'s rate and fees may differ.",de:"Euro- und Dollarpreise sind Richtwerte. Kartenzahlungen werden in türkischen Lira (TRY) belastet; Kurs und Gebühren Ihrer Bank können abweichen.",fr:"Les prix en euros et en dollars sont indicatifs. Les paiements par carte sont débités en livres turques (TRY) ; le taux et les frais de votre banque peuvent varier.",es:"Los precios en euros y dólares son orientativos. Los pagos con tarjeta se cobran en liras turcas (TRY); el tipo de cambio y las comisiones de su banco pueden variar.",it:"I prezzi in euro e dollari sono indicativi. I pagamenti con carta sono addebitati in lire turche (TRY); tasso e commissioni della banca possono variare.",ru:"Цены в евро и долларах ориентировочные. Оплата картой списывается в турецких лирах (TRY); курс и комиссии вашего банка могут отличаться.",ar:"الأسعار بالدولار الأمريكي واليورو تقديرية. يتم الدفع بالبطاقة بالليرة التركية (TRY)، وقد يختلف سعر الصرف والرسوم حسب البنك.",fa:"قیمت‌های دلار و یورو تقریبی است. پرداخت کارتی به لیر ترکیه (TRY) انجام می‌شود؛ نرخ و کارمزد بانک شما ممکن است متفاوت باشد.",ur:"یورو اور ڈالر کی قیمتیں تخمینی ہیں۔ کارڈ کی ادائیگی ترکی لیرا (TRY) میں ہوتی ہے؛ آپ کے بینک کی شرح اور فیس مختلف ہو سکتی ہے۔"};var nt=document.querySelector(".ukart-not");if(nt&&NT[window.IPL_DIL]){var q=document.createElement("span");q.style.display="block";q.style.marginTop="6px";q.textContent=NT[window.IPL_DIL];nt.appendChild(q)}}).catch(function(){})})();</script>'
-         '<style>.ukart small .fx{display:block;font-size:12.5px;opacity:.75;margin-top:2px}html[dir=rtl] .ukart small span[dir=ltr]{unicode-bidi:isolate}</style>')
+         '<style>.ukart small .fx{display:block;font-size:12.5px;opacity:.75;margin-top:2px}html[dir=rtl] .ukart small span[dir=ltr]{unicode-bidi:isolate}.ukart small span[dir=ltr]{white-space:normal}.fxp{white-space:nowrap;color:var(--mute);font-weight:500}.tlp{unicode-bidi:isolate}@media (max-width:760px){.ukart small span:first-child{font-size:15px}}</style>')
 
 
 def kart_fiyatlari(s, dil, C=None):
@@ -189,7 +189,24 @@ def kart_fiyatlari(s, dil, C=None):
         birim = (C or {}).get(temel) or re.sub(r"\+ KDV\s*", '', temel).strip()
         return '<small data-tl="%.2f"><span>%s%s ₺</span>%s' % (tl, onek, _sayi(tl, dil), (' <span>%s</span>' % birim) if birim else '')
     s = re.sub(r'<small><span>([\d.]+) ₺</span> <span>([^<]*)</span>', f, s)
+
     return s.replace('</body>', FX_JS + '</body>', 1)
+
+
+def one_cikan_fiyatlari(s):
+    """Çeviriden SONRA: öne çıkan kartlardaki TL tutarlarına €/$ için işaret"""
+    # Öne çıkan ürün kartlarındaki sabit fiyatlar: TL tutarının yanına yaklaşık €/$ (tarayıcıda, günlük kurla)
+    def sayi_coz(x):
+        x = x.replace('\u00a0', '').replace(' ', '')
+        m = re.match(r'^(.*?)[.,](\d{2})$', x)
+        tam, kurus = (m.group(1), m.group(2)) if m else (x, '0')
+        return float(re.sub(r'[^\d]', '', tam) + '.' + kurus)
+
+    def p(m):
+        ic = re.sub(r'([\d][\d.,\u00a0 ]*\d|\d) ₺', lambda t: '<span class="tlp" dir="ltr" data-tl="%.2f">%s</span>' % (sayi_coz(t.group(1)), t.group(0)), m.group(2))
+        return m.group(1) + ic + '</p>'
+    s = re.sub(r'(<p class="price"[^>]*>)(.*?)</p>', p, s, flags=re.S)
+    return s
 
 
 # Yabancı dillerde karşılığı olmayan, Türkiye'ye özel sayfalar (yerel rehberler, İstanbul semt sayfaları, Türk tüketici
@@ -244,6 +261,8 @@ def uret(dist, diller_, yerel, rtl_css):
                     if not C.get(t):
                         eksik.setdefault(dil, set()).add(t)
             s = cevir(s, C)
+            if k == 'index.html':
+                s = one_cikan_fiyatlari(s)
             yol = '/' + k.replace('index.html', '')
             # dil, yön, dil değişkeni
             s = re.sub(r'<html lang="tr"', '<html lang="%s" dir="%s"' % (dil, yon), s, count=1)
