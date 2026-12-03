@@ -99,7 +99,8 @@ def uygula(dist, diller):
 
 
 LRI, PDI = '\u2066', '\u2069'
-ARALIK = re.compile(r'(?<![\d\u2066])(\d+(?:[.,]\d+)?)(\s*[–×]\s*)(\d+(?:[.,]\d+)?)(?![\d\u2069])')
+ARALIK = re.compile(r'(?<![\d\u2066:])(\d+(?:[.,]\d+)?)(\s*[–×]\s*)(\d+(?:[.,]\d+)?)(?![\d\u2069:])')
+SAAT = re.compile(r'(?<![\d\u2066])(\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2}(?:\s*\(GMT\+3\))?)(?![\d\u2069])')
 
 
 def rtl_sayilar(dist, diller=('ar', 'fa', 'ur')):
@@ -111,6 +112,7 @@ def rtl_sayilar(dist, diller=('ar', 'fa', 'ur')):
             parca = re.split(r'(<script type="application/ld\+json">.*?</script>|<head>.*?</head>)', s, flags=re.S)
             for i in range(0, len(parca), 2):
                 parca[i] = ARALIK.sub(lambda m: LRI + m.group(1) + m.group(2) + m.group(3) + PDI, parca[i])
+                parca[i] = SAAT.sub(lambda m: LRI + m.group(1) + PDI, parca[i])
             s2 = ''.join(parca)
             if s2 != s:
                 open(f, 'w', encoding='utf-8').write(s2); n += 1
