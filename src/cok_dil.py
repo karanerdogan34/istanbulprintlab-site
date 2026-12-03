@@ -194,6 +194,7 @@ def kart_fiyatlari(s, dil, C=None):
 # hukuku belgeleri): bu bağlantılar yabancı dil sayfalarından çıkarılır; birkaçı İngilizce karşılığına yönlenir.
 YALNIZ_TR = ['/hakkimizda/#malzeme-secici', '/hakkimizda/#rehber', '/rehber/cam-filmi-secimi/', '/rehber/', '/istanbul/',
              '/cerez-politikasi/', '/on-bilgilendirme-formu/', '/mesafeli-satis-sozlesmesi/', '/iade-ve-degisim/', '/galeri/']
+YABANCI_GORSEL = ('folyo-baski', 'branda-baski', 'afis-baski')
 ESLE_YABANCI = {'/rehber/baski-dosyasi-hazirlama/': '/en/shipping-and-payment/#files'}
 
 
@@ -244,6 +245,8 @@ def uret(dist, diller_, yerel, rtl_css):
             s = s.replace('href="%s%s"' % (SITE, yol), 'href="%s/%s%s"' % (SITE, dil, yol)).replace('content="%s%s"' % (SITE, yol), 'content="%s/%s%s"' % (SITE, dil, yol))
             s = s.replace("'/siparis/'+", "'/%s/siparis/'+" % dil).replace('src="/odeme/odeme.js"', 'src="/%s/odeme/odeme.js"' % dil)
             s = yalniz_tr_temizle(s)
+            for kod in YABANCI_GORSEL:  # Türkçe yazılı ürün görselleri yabancı dillerde yazısız/İngilizce olanla değişir
+                s = s.replace('/img/urun/%s-' % kod, '/img/urun/yabanci/%s-' % kod)
             def bag(m):
                 p = m.group(2)
                 yalin, _, ek = p.partition('#')
