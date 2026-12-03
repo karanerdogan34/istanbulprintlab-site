@@ -234,6 +234,12 @@ def uret(dist, diller_, yerel, rtl_css):
                 for g in gizli:
                     s = re.sub(r'<a class="ukart"[^>]*href="/%s"[^>]*>.*?</a>\n?' % re.escape(g.replace('index.html', '')), '', s, flags=re.S)
                 s = kart_fiyatlari(s, dil, C)
+                # Körfez/yurtdışı alıcısı için butik tabela vitrini, hızlı baskı kartlarından önce (yalnız yabancı diller)
+                vitrin = open(os.path.join(os.path.dirname(os.path.abspath(dist)), 'content', 'yabanci_vitrin.html'), encoding='utf-8').read()
+                s = s.replace('<section class="wrap" id="hizli-siparis"', vitrin + '\n<section class="wrap" id="hizli-siparis"', 1)
+                for t in metinler(vitrin):
+                    if not C.get(t):
+                        eksik.setdefault(dil, set()).add(t)
             s = cevir(s, C)
             yol = '/' + k.replace('index.html', '')
             # dil, yön, dil değişkeni
