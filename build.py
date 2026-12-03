@@ -367,7 +367,10 @@ def fiyat_isle(s, P, dosya=''):
         if tur == '+kdv':
             n = n * Decimal('1.2')
         n = int(n.quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-        return str(n) if tur == ':ham' else '{:,}'.format(n).replace(',', '.')
+        if tur == ':ham':
+            return str(n)
+        return '{:,}'.format(n) if ingilizce else '{:,}'.format(n).replace(',', '.')
+    ingilizce = bool(re.search(r'[/\\](en|ar|ur|fa)[/\\]', dosya or ''))  # bu dillerde binlik ayırıcı virgül
     out = TOK.sub(r, s)
     bozuk = [x for x in HER_TOK.findall(out) if not x.startswith('{{fields.')]
     if bozuk:
@@ -917,6 +920,29 @@ def sss_ekle():
         open(f, 'w', encoding='utf-8').write(s)
 
 
+def en_alt_bilgi():
+    """Eski şablonlu İngilizce sayfaların alt bilgisine yeni İngilizce sayfaları ekler (diğer diller bunlardan üretilir)."""
+    urun = ('<a href="/en/brass-signs/">Brass signs</a><a href="/en/wayfinding-signs/">Wayfinding signs</a>'
+            '<a href="/en/logo-stickers/">Logo stickers</a><a href="/en/clear-stickers/">Clear stickers</a><a href="/en/roll-labels/">Roll labels</a>'
+            '<a href="/en/kids-room-wallpaper/">Children\'s room wallpaper</a><a href="/en/shop-window-graphics/">Shop window graphics</a>'
+            '<a href="/en/window-lettering/">Window lettering</a><a href="/en/vinyl-wrapping/">Vinyl wrapping</a>'
+            '<a href="/en/trade-show-printing/">Trade show printing</a><a href="/en/construction-hoardings/">Construction hoardings</a>'
+            '<a href="/en/standing-signs/">Standing signs</a><a href="/en/christmas-displays/">Christmas displays</a>'
+            '<a href="/en/printing-for-schools/">Printing for schools</a><a href="/en/year-planner-2027/">2027 year planner</a>')
+    sirket = ('<a href="/en/about/">About us</a><a href="/en/business-customers/">Business customers</a>'
+              '<a href="/en/shipping-and-payment/">Shipping and payment</a>')
+    n = 0
+    for f in glob.glob('%s/en/**/index.html' % DIST, recursive=True):
+        if f == '%s/en/index.html' % DIST:
+            continue
+        s = oku(f)
+        s2 = re.sub(r'(<nav aria-label="Products"><b>Products</b>.*?)(</nav>)', lambda m: m.group(1) + urun + m.group(2), s, count=1, flags=re.S)
+        s2 = s2.replace('<nav aria-label="Company"><b>Company</b>', '<nav aria-label="Company"><b>Company</b>' + sirket, 1)
+        if s2 != s:
+            yaz(f, s2); n += 1
+    return n
+
+
 def main():
     KAPALI.update(hizmetler.kapali_oku())
     shutil.rmtree(DIST, ignore_errors=True)
@@ -945,7 +971,7 @@ def main():
     s = re.sub(r'<!--REFERANSLAR-->.*?<!--/REFERANSLAR-->', lambda m: '<!--REFERANSLAR-->' + grefs + '<!--/REFERANSLAR-->', s, flags=re.S)
     A = js('content/anasayfa.json')
     for isim, html_ in (('URUN_DUGMELERI', urun_dugmeleri_html(A)), ('ONE_CIKANLAR', one_cikanlar_html(A)), ('NE_YAPIYORUZ', ne_yapiyoruz_html(A)),
-                        ('HAKKIMIZDA_KISA', S.m2h(A.get('hakkimizda_kisa') or ''))):
+                        ('HAKKIMIZDA_KISA', '<span>%s</span>' % S.m2h(A.get('hakkimizda_kisa') or ''))):
         s = re.sub(r'<!--%s-->.*?<!--/%s-->' % (isim, isim), lambda m, h=html_, i=isim: '<!--%s-->%s<!--/%s-->' % (i, h, i), s, flags=re.S)
     yaz(p, s)
     hesap_seridi()
@@ -953,6 +979,7 @@ def main():
     vakalar()
     print('Yeni hizmet sayfaları:', hizmetler.uret(DIST))
     # ek diller (ar, ru, fr, de, ur): /en/ sayfalarından, fiyatlar işlenmeden önce üretilir
+    print('İngilizce alt bilgi:', en_alt_bilgi())
     import diller
     if os.environ.get('DIL_CIKAR'):
         diller.cikar(DIST, os.environ['DIL_CIKAR'])

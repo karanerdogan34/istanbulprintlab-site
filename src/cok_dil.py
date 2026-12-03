@@ -3,6 +3,7 @@
 Kaynak: derlenmiş Türkçe sayfa. Çeviri: ceviri_tr/<dil>.json (Türkçe metin -> hedef dil).
 Yalnızca sözlükte birebir karşılığı olan metin değişir; kod, fiyat mantığı ve formlar aynı kalır.
 """
+import diller
 import html, json, os, re
 
 TR_HARF = re.compile(r'[A-Za-zÇĞİÖŞÜçğıöşü]{2}')
@@ -189,7 +190,20 @@ def kart_fiyatlari(s, dil, C=None):
     return s.replace('</body>', FX_JS + '</body>', 1)
 
 
-def uret(dist, diller, yerel, rtl_css):
+# Yabancı dillerde karşılığı olmayan, Türkiye'ye özel sayfalar (yerel rehberler, İstanbul semt sayfaları, Türk tüketici
+# hukuku belgeleri): bu bağlantılar yabancı dil sayfalarından çıkarılır; birkaçı İngilizce karşılığına yönlenir.
+YALNIZ_TR = ['/hakkimizda/#malzeme-secici', '/hakkimizda/#rehber', '/rehber/cam-filmi-secimi/', '/rehber/', '/istanbul/',
+             '/cerez-politikasi/', '/on-bilgilendirme-formu/', '/mesafeli-satis-sozlesmesi/', '/iade-ve-degisim/', '/galeri/']
+ESLE_YABANCI = {'/rehber/baski-dosyasi-hazirlama/': '/en/shipping-and-payment/#files'}
+
+
+def yalniz_tr_temizle(s):
+    for y in YALNIZ_TR:
+        s = re.sub(r'<a\b[^>]*href="%s"[^>]*>.*?</a>\n?' % re.escape(y), '', s, flags=re.S)
+    return s
+
+
+def uret(dist, diller_, yerel, rtl_css):
     """Yeni tasarım sayfalarını (ana sayfa, sipariş panelleri, ödeme) her dile çevirir.
     diller: {kod: (ad, yon)} — 'en' dahil. Dönüş: {dil: çevirisi eksik metin sayısı}"""
     import glob, shutil
@@ -197,7 +211,7 @@ def uret(dist, diller, yerel, rtl_css):
     kaynaklar = ['index.html', 'odeme/index.html'] + sorted(f[len(dist) + 1:] for f in glob.glob('%s/siparis/*/index.html' % dist))
     eksik = {}
     EN = sozluk('en')
-    for dil, (ad, yon) in diller.items():
+    for dil, (ad, yon) in diller_.items():
         C = sozluk(dil) if dil == 'en' else dict(EN, **sozluk(dil))  # bir dilde eksik kalan metin Türkçe değil İngilizce görünür
         # Panelden yeni eklenen hesaplayıcılı ürünün adı bu dile (ya da İngilizceye) çevrilmemişse sayfası ve kartı bu dilde çıkmaz.
         gizli = set()
@@ -229,11 +243,15 @@ def uret(dist, diller, yerel, rtl_css):
             # adresler: kendi adresi, panel ve ödeme bu dilde; karşılığı olan sayfalara o dilin sayfası
             s = s.replace('href="%s%s"' % (SITE, yol), 'href="%s/%s%s"' % (SITE, dil, yol)).replace('content="%s%s"' % (SITE, yol), 'content="%s/%s%s"' % (SITE, dil, yol))
             s = s.replace("'/siparis/'+", "'/%s/siparis/'+" % dil).replace('src="/odeme/odeme.js"', 'src="/%s/odeme/odeme.js"' % dil)
+            s = yalniz_tr_temizle(s)
             def bag(m):
                 p = m.group(2)
                 yalin, _, ek = p.partition('#')
+                if yalin in ESLE_YABANCI:
+                    return '%s="%s"' % (m.group(1), ESLE_YABANCI[yalin].replace('/en/', '/%s/' % dil, 1) if not diller.yalniz_en(ESLE_YABANCI[yalin]) else ESLE_YABANCI[yalin])
                 if yalin in harita:
-                    return '%s="%s%s"' % (m.group(1), harita[yalin].replace('/en/', '/%s/' % dil, 1), ('#' + ek) if ek else '')
+                    hedef = harita[yalin] if diller.yalniz_en(harita[yalin]) else harita[yalin].replace('/en/', '/%s/' % dil, 1)
+                    return '%s="%s%s"' % (m.group(1), hedef, ('#' + ek) if ek else '')
                 if yalin == '/':
                     return '%s="/%s/%s"' % (m.group(1), dil, ('#' + ek) if ek else '')
                 return m.group(0)

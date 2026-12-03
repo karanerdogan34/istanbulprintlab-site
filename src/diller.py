@@ -11,6 +11,29 @@ DILLER = {  # kod: (adı kendi dilinde, yön) — sıra dil seçicideki sıradı
     'ur': ('اردو', 'rtl'), 'fa': ('فارسی', 'rtl'),
 }
 SITE = 'https://www.istanbulprintlab.com'
+# Yalnız İngilizcesi hazır olan sayfalar (/en/<ad>/): diğer dillere çevirisi eklenene kadar bu dillerde üretilmez;
+# diğer dillerdeki bağlantılar bu sayfaların İngilizcesine gider.
+YALNIZ_EN = ['about', 'business-customers', 'shipping-and-payment', 'brass-signs', 'wayfinding-signs', 'logo-stickers',
+             'clear-stickers', 'roll-labels', 'christmas-displays', 'kids-room-wallpaper', 'printing-for-schools',
+             'vinyl-wrapping', 'window-lettering', 'shop-window-graphics', 'trade-show-printing', 'construction-hoardings',
+             'standing-signs', 'year-planner-2027']
+
+
+def yalniz_en(yol):
+    """/en/<ad>/... ya da <ad> -> bu sayfa yalnız İngilizce mi"""
+    p = yol.strip('/').split('/')
+    if p and p[0] in ('en',) + tuple(DILLER):
+        p = p[1:]
+    return bool(p) and p[0] in YALNIZ_EN
+
+
+def en_e_cevir(s, dil):
+    """dil sayfasında yalnız İngilizcesi olan sayfaya giden bağlantıları /en/ adresine döndürür"""
+    for a in YALNIZ_EN:
+        s = s.replace('href="/%s/%s/' % (dil, a), 'href="/en/%s/' % a).replace('%s/%s/%s/' % (SITE, dil, a), '%s/en/%s/' % (SITE, a))
+    return s
+
+
 YEREL = {'ar': 'ar-AE-u-nu-latn', 'ru': 'ru-RU', 'fr': 'fr-FR', 'de': 'de-DE', 'ur': 'en-PK',
          'es': 'es-ES', 'it': 'it-IT', 'fa': 'fa-IR-u-nu-latn'}
 OG = {'ar': 'ar_AE', 'ru': 'ru_RU', 'fr': 'fr_FR', 'de': 'de_DE', 'ur': 'ur_PK', 'es': 'es_ES', 'it': 'it_IT', 'fa': 'fa_IR'}
@@ -90,6 +113,7 @@ def cevir(s, dil, C):
     # dil, yön, bağlantılar
     s = re.sub(r'<html lang="en"', '<html lang="%s" dir="%s"' % (dil, yon), s, count=1)
     s = s.replace('href="/en/', 'href="/%s/' % dil).replace(SITE + '/en/', '%s/%s/' % (SITE, dil))
+    s = en_e_cevir(s, dil)
     s = s.replace('<input type="hidden" name="language" value="en">', '<input type="hidden" name="language" value="%s">' % dil)
     s = re.sub(r'(<div class="view"[^>]*) lang="en"', r'\1 lang="%s"' % dil, s)
     s = s.replace("closest('[lang=en]')", "closest('[lang=%s]')" % dil)
@@ -135,6 +159,8 @@ def uret(dist, kok='ceviri'):
         yol = os.path.join(kok, '%s.json' % dil)
         C = json.load(open(yol, encoding='utf-8')) if os.path.exists(yol) else {}
         for f in en_sayfalar(dist):
+            if yalniz_en(f[len(dist):]):
+                continue
             s = open(f, encoding='utf-8').read()
             hedef = f.replace('%s/en/' % dist, '%s/%s/' % (dist, dil), 1)
             os.makedirs(os.path.dirname(hedef), exist_ok=True)
@@ -169,7 +195,8 @@ def _karsiliklar(dist):
         if tr:
             g['tr'] = tr.group(1)
         for d in DILLER:
-            g[d] = yol.replace('/en/', '/%s/' % d, 1)
+            if not yalniz_en(yol):
+                g[d] = yol.replace('/en/', '/%s/' % d, 1)
         gruplar.append(g)
     return gruplar
 

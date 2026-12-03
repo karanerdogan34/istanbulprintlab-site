@@ -1,4 +1,9 @@
 /api/kur  https://www.tcmb.gov.tr/kurlar/today.xml  200
+/en/page/*  /en/about/  301
+/bayilerimiz  /kurumsal/  301
+/belgelerimiz  /hakkimizda/  301
+/hesap-olustur  /kurumsal/  301
+/tema/*  /  301
 /hizmet/sticker-ve-etiket-baski  /sticker-baski/  301
 /urun/1-m2-sticker-etiket-baski-kesim-oracal-folyo-ozel-kesim  /sticker-baski/  301
 /urun-kategori/etiket-ve-sticker-baski  /sticker-baski/  301
@@ -24,9 +29,9 @@
 /icerik/iade-cayma-ve-degisim-kosullari  /iade-ve-degisim/  301
 /icerik/custom-sticker-and-label-printing-shipped-worldwide-from-istanbul  /en/stickers/  301
 /icerik/large-format-banner-and-vinyl-printing-shipped-worldwide-from-istanbul  /en/banners/  301
-/icerik/printing-and-signage-company-in-istanbul-turkey-worldwide-shipping  /en/  301
-/icerik/retail-and-window-graphics-for-international-brands-in-turkey  /en/office-window-film/  301
-/icerik/sign-manufacturer-in-turkey-illuminated-signs-and-channel-letters  /en/  301
+/icerik/printing-and-signage-company-in-istanbul-turkey-worldwide-shipping  /en/about/  301
+/icerik/retail-and-window-graphics-for-international-brands-in-turkey  /en/shop-window-graphics/  301
+/icerik/sign-manufacturer-in-turkey-illuminated-signs-and-channel-letters  /en/brass-signs/  301
 /hizmet/dekota-baski-ve-fotoblok  /fotoblok-baski/  301
 /hizmet/afis-poster-ve-cerceveli-baski  /afis-baski/  301
 /hizmet/roll-up-ve-banner-baski  /roll-up-baski/  301
