@@ -170,11 +170,13 @@ def _sayi(x, dil):
 
 YD_CARPAN = 1.2
 ONEK = {'en': 'from ', 'ru': 'от ', 'de': 'ab ', 'fr': 'dès ', 'es': 'desde ', 'it': 'da ', 'ar': 'من ', 'ur': 'از ', 'fa': 'از '}
-FX_JS = ('<script>(function(){var L=document.querySelectorAll("[data-tl]");if(!L.length)return;fetch("/api/kur",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()})'
+FX_JS = ('<script>(function(){var L=document.querySelectorAll("[data-tl]");if(!L.length)return;var UO=/^(ar|fa|ur)$/.test(window.IPL_DIL||"");'
+         'var fm=function(v){return v<100?v.toFixed(2):Math.round(v).toLocaleString("en-US")};fetch("/api/kur",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()})'
          '.then(function(x){var d=new DOMParser().parseFromString(x,"application/xml"),g=function(c){var e=d.querySelector(\'Currency[CurrencyCode="\'+c+\'"] ForexSelling\');return e?parseFloat(e.textContent):0};'
-         'var E=g("EUR"),U=g("USD");if(!(E>0&&U>0))return;L.forEach(function(el){var t=+el.dataset.tl,s=el.querySelector(".fx");if(!s){s=document.createElement("span");s.className="fx";el.appendChild(s)}'
-         's.textContent=" ≈ €"+Math.round(t/E)+" · $"+Math.round(t/U)})}).catch(function(){})})();</script>'
-         '<style>.ukart small .fx{display:block;font-size:12.5px;opacity:.9;margin-top:2px}</style>')
+         'var E=g("EUR"),U=g("USD");if(!(E>0&&U>0))return;L.forEach(function(el){var t=+el.dataset.tl,a=el.querySelector("span");if(!a||el.dataset.fxok)return;el.dataset.fxok=1;'
+         'var tl=a.textContent,m=tl.match(/[\\d.,]+\\s*₺/),on=m?tl.replace(m[0],"").trim():"",e="€"+fm(t/E),u="$"+fm(t/U);'
+         'a.textContent=(on?on+" ":"")+(UO?u+" · "+e:e+" · "+u);a.setAttribute("dir","ltr");var s=document.createElement("span");s.className="fx";s.textContent="≈ "+(m?m[0]:tl);el.appendChild(s)})}).catch(function(){})})();</script>'
+         '<style>.ukart small .fx{display:block;font-size:12.5px;opacity:.75;margin-top:2px}html[dir=rtl] .ukart small span[dir=ltr]{unicode-bidi:isolate}</style>')
 
 
 def kart_fiyatlari(s, dil, C=None):
@@ -252,6 +254,7 @@ def uret(dist, diller_, yerel, rtl_css):
             s = s.replace('href="%s%s"' % (SITE, yol), 'href="%s/%s%s"' % (SITE, dil, yol)).replace('content="%s%s"' % (SITE, yol), 'content="%s/%s%s"' % (SITE, dil, yol))
             s = s.replace("'/siparis/'+", "'/%s/siparis/'+" % dil).replace('src="/odeme/odeme.js"', 'src="/%s/odeme/odeme.js"' % dil)
             s = yalniz_tr_temizle(s)
+            s = re.sub(r'(<[^>]*\sdata-yd)\shidden', r'\1', s)  # yurtdışı teklif alanları yabancı dillerde görünür
             for kod in YABANCI_GORSEL:  # Türkçe yazılı ürün görselleri yabancı dillerde yazısız/İngilizce olanla değişir
                 s = s.replace('/img/urun/%s-' % kod, '/img/urun/yabanci/%s-' % kod)
             def bag(m):

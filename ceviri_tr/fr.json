@@ -855,7 +855,7 @@
  "Vurgu rengi": "Couleur d’accent",
  "Ad Soyad": "Nom et prénom",
  "Ünvan": "Fonction",
- "Firma": "Entreprise",
+ "Firma": "Société",
  "Web sitesi": "Site web",
  "Adres": "Adresse",
  "Logo ekleyin (isteğe bağlı)": "Ajouter un logo (facultatif)",
@@ -1305,5 +1305,14 @@
  "Ofis katında süit numaralarını gösteren yönlendirme panosu": "Panneau de signalétique indiquant les numéros de suites à un étage de bureaux",
  "Siyah panolar üzerinde pirinç kapı numaraları": "Numéros de porte en laiton sur panneaux noirs",
  "Çocuk odası için tasarlanan hayvanlı duvar kâğıdı": "Papier peint imprimé sur mesure à motif d'Istanbul sur le mur d'un café",
- "Bir mağaza için yapılmış süit tabelası": "Panneau de suite réalisé pour une marque"
+ "Bir mağaza için yapılmış süit tabelası": "Panneau de suite réalisé pour une marque",
+ "Pirinç tabela / kapı isimliği": "Plaques en laiton / plaques de porte",
+ "LED tabela": "Enseignes LED",
+ "Ülke": "Pays",
+ "Şehir ve posta kodu": "Ville et code postal",
+ "Ne zaman lazım?": "Pour quand en avez-vous besoin ?",
+ "Teklif para birimi": "Devise du devis",
+ "ABD doları (USD)": "Dollar US (USD)",
+ "Euro (EUR)": "Euro (EUR)",
+ "Çizim, logo veya baskı dosyanızı formdan sonra info@istanbulprintlab.com adresine ya da WhatsApp ile gönderebilirsiniz.": "Après l'envoi du formulaire, vous pouvez envoyer plans, logos ou fichiers d'impression à info@istanbulprintlab.com ou par WhatsApp."
 }

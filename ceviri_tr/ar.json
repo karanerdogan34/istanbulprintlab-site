@@ -1293,7 +1293,7 @@
  "Teklif isteyin": "اطلب عرض سعر",
  "Pirinç tabela ve kapı isimliği": "لافتات من النحاس الأصفر ولوحات أبواب",
  "Fırçalanmış pirinç, özel ölçü ve yazı": "نحاس أصفر مصقول بالفرشاة، بالمقاس والنص الذي تريده",
- "Otel ve ofis yönlendirme tabelaları": "أنظمة التوجيه والإرشاد للفنادق والمكاتب",
+ "Otel ve ofis yönlendirme tabelaları": "لافتات إرشادية للفنادق والمكاتب",
  "Kat, oda ve yön tabelaları; tam set": "لافتات الطوابق والغرف والاتجاهات كمجموعة متكاملة",
  "Oda ve kapı numaraları": "أرقام الغرف والأبواب",
  "Pirinç, akrilik ve kompozit": "نحاس أصفر وأكريليك وألمنيوم مركب (ACP)",
@@ -1305,5 +1305,14 @@
  "Ofis katında süit numaralarını gösteren yönlendirme panosu": "لوحة إرشادية تعرض أرقام الأجنحة في طابق مكاتب",
  "Siyah panolar üzerinde pirinç kapı numaraları": "أرقام أبواب من النحاس الأصفر على ألواح سوداء",
  "Çocuk odası için tasarlanan hayvanlı duvar kâğıdı": "ورق جدران مطبوع بزخارف إسطنبول على جدار مقهى",
- "Bir mağaza için yapılmış süit tabelası": "لافتة جناح صُنعت لعلامة تجارية"
+ "Bir mağaza için yapılmış süit tabelası": "لافتة جناح صُنعت لعلامة تجارية",
+ "Pirinç tabela / kapı isimliği": "لافتات من النحاس الأصفر / لوحات أبواب",
+ "LED tabela": "لافتات LED",
+ "Ülke": "الدولة",
+ "Şehir ve posta kodu": "المدينة والرمز البريدي",
+ "Ne zaman lazım?": "متى تحتاجه؟",
+ "Teklif para birimi": "عملة عرض السعر",
+ "ABD doları (USD)": "الدولار الأمريكي (USD)",
+ "Euro (EUR)": "اليورو (EUR)",
+ "Çizim, logo veya baskı dosyanızı formdan sonra info@istanbulprintlab.com adresine ya da WhatsApp ile gönderebilirsiniz.": "بعد إرسال النموذج يمكنك إرسال الرسومات أو الشعار أو ملفات الطباعة إلى info@istanbulprintlab.com أو عبر واتساب."
 }
