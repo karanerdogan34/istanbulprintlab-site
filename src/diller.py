@@ -136,7 +136,7 @@ def cevir(s, dil, C):
     return s
 
 
-RTL_CSS = ('<style>html[dir=rtl] .tag,html[dir=rtl] .eyebrow,html[dir=rtl] .hsmall{letter-spacing:0!important;font-family:inherit!important;text-transform:none!important}html[dir=rtl] body{font-family:"Noto Naskh Arabic","Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif}'
+RTL_CSS = ('<style>html[dir=rtl] a[href^="tel:"],html[dir=rtl] .tel{direction:ltr;unicode-bidi:isolate;display:inline-block}html[dir=rtl] .hfast{border-left:0!important;border-right:3px solid var(--ink,#0B0B0B);padding:4px 12px 4px 0!important}html[dir=rtl] .tag,html[dir=rtl] .eyebrow,html[dir=rtl] .hsmall{letter-spacing:0!important;font-family:inherit!important;text-transform:none!important}html[dir=rtl] body{font-family:"Noto Naskh Arabic","Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif}'
            'html[dir=rtl] input[type=number],html[dir=rtl] input[type=tel],html[dir=rtl] input[type=email],html[dir=rtl] [dir=ltr]{direction:ltr;text-align:right}'
            'html[dir=rtl] body>a[href="#icerik"]:not(:focus){left:auto!important;right:-9999px}'
            'html[dir=rtl] :not(a)[style*="left:-9999px"]{left:auto!important;right:-9999px!important}'
