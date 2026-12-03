@@ -31,9 +31,9 @@ CSS = ('<style>.hz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
 
 # Ürün sayfalarının hepsinde aynı yurt dışı bilgisi
 YURTDISI = [
-    ('Production', 'Made in our workshop in Kadıköy, Istanbul. You approve a digital proof before production starts.'),
+    ('Production', 'Made in our workshop in Kadıköy, Istanbul. We send you a digital proof to approve before production starts.'),
     ('Shipping', 'Worldwide, in export packing. The shipping cost is quoted for your address before you pay for it.'),
-    ('Customs', 'Prices for abroad exclude Turkish VAT. Import VAT and duties in your country are paid on arrival.'),
+    ('Customs', 'Prices for abroad exclude Turkish VAT. Import VAT, duties and clearance fees in your country are paid by the receiver (DAP).'),
     ('Payment', 'Card payment on our secure page or bank transfer. Details on your quote.'),
 ]
 KURUMSAL = {'about', 'business-customers', 'shipping-and-payment'}
@@ -62,7 +62,7 @@ def govde(d):
         calc = '<div class="ek-calc">%s</div>' % ''.join('<a class="link" href="%s">%s →</a>' % (E(a), E(b)) for a, b in d['calc'])
     not_ = d.get('cta') or 'Send the size, quantity and where it will be used; we prepare a numbered quote, usually within 1–2 business days.'
     sag = ('<div><span class="tag">%s</span>\n<h1 style="margin-top:8px">%s</h1>\n<p class="lead" style="margin-top:10px">%s</p>\n<ul>%s</ul>\n'
-           '<div class="row"><a class="btn" href="/en/#en-quote" style="flex:1">Get a quote</a><a class="btn ghost" href="%s">WhatsApp us</a></div>\n'
+           '<div class="row"><a class="btn" href="/en/#teklif" style="flex:1">Get a quote</a><a class="btn ghost" href="%s">WhatsApp us</a></div>\n'
            '%s<p class="note" style="margin-top:14px">%s</p></div>') % (E(d['tag']), E(d['h1']), zengin(d['lead']), madde, E(wa), calc, zengin(not_))
     s = ('<div class="wrap crumbs"><a href="/en/">Home</a> / %s%s</div>\n<section class="wrap hz">\n%s\n%s\n</section>\n') % (
         '' if d['slug'] in KURUMSAL else '<a href="/en/#print">What we print</a> / ', E(d['crumb']), sol, sag)

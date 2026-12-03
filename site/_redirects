@@ -1,5 +1,6 @@
 /api/kur  https://www.tcmb.gov.tr/kurlar/today.xml  200
-/en/page/*  /en/about/  301
+/en/page/printing-and-signage-company-in-istanbul-turkey-worldwide-shipping  /en/about/  301
+/en/page/printing-and-signage-company-in-istanbul-turkey-worldwide-shipping/  /en/about/  301
 /bayilerimiz  /kurumsal/  301
 /belgelerimiz  /hakkimizda/  301
 /hesap-olustur  /kurumsal/  301

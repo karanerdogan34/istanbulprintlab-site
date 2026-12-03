@@ -923,12 +923,8 @@ def sss_ekle():
 def en_alt_bilgi():
     """Eski şablonlu İngilizce sayfaların alt bilgisine yeni İngilizce sayfaları ekler (diğer diller bunlardan üretilir)."""
     urun = ('<a href="/en/brass-signs/">Brass signs</a><a href="/en/wayfinding-signs/">Wayfinding signs</a>'
-            '<a href="/en/logo-stickers/">Logo stickers</a><a href="/en/clear-stickers/">Clear stickers</a><a href="/en/roll-labels/">Roll labels</a>'
             '<a href="/en/kids-room-wallpaper/">Children\'s room wallpaper</a><a href="/en/shop-window-graphics/">Shop window graphics</a>'
-            '<a href="/en/window-lettering/">Window lettering</a><a href="/en/vinyl-wrapping/">Vinyl wrapping</a>'
-            '<a href="/en/trade-show-printing/">Trade show printing</a><a href="/en/construction-hoardings/">Construction hoardings</a>'
-            '<a href="/en/standing-signs/">Standing signs</a><a href="/en/christmas-displays/">Christmas displays</a>'
-            '<a href="/en/printing-for-schools/">Printing for schools</a><a href="/en/year-planner-2027/">2027 year planner</a>')
+            '<a href="/en/trade-show-printing/">Trade show printing</a>')
     sirket = ('<a href="/en/about/">About us</a><a href="/en/business-customers/">Business customers</a>'
               '<a href="/en/shipping-and-payment/">Shipping and payment</a>')
     n = 0
