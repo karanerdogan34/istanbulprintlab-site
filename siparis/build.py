@@ -73,6 +73,7 @@ css = oku('src/ortak.css')
 kpdf = oku('src/kartvizit-pdf.js')
 qr = oku('src/qrcode.min.js')
 wa = oku('src/siparis-wa.js')
+tasarim = oku('src/tasarim-motor.js') + '\n' + oku('src/tasarim-ui.js')
 import re
 YAYIN = bool(os.environ.get('YAYIN'))
 CIKTI = os.environ.get('CIKTI') or os.path.join(K, 'dist')  # site derlemesi dist/siparis klasörüne yazdırır
@@ -83,14 +84,15 @@ for kod, u in F['urunler'].items():
     kargo = u.get('kargo_metni') or ('KDV dahil %s ₺ altındaki siparişlerde kargo ücreti %s ₺, %s ₺ ve üzeri siparişlerde kargo ücretsizdir.%s Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.' % (format(esik, ',').replace(',', '.'), format(F['genel']['kargo_ucreti'], ',').replace(',', '.'), format(esik, ',').replace(',', '.'), '' if u['tur'] in ('kartvizit', 'davetiye') else ' %s m²\'nin üzerindeki siparişlerde kargo ücreti ayrıca bildirilir.' % F['genel']['kargo_max_m2']))
     # sayfaya yalnızca kendi ürününün fiyatları gömülür (daha hafif sayfa, daha hızlı açılış)
     for a, b in [('__CSS__', css), ('__MOTOR__', motor), ('__FIYATLAR__', json.dumps(dict(F, urunler={kod: u}), ensure_ascii=False)), ('__URUN__', kod),
-                 ('__BASLIK__', u['ad']), ('__ACIKLAMA__', u.get('aciklama', '')), ('__KARGO_METNI__', kargo), ('__KPDF__', kpdf), ('__QR__', qr), ('__WA__', wa)]:
+                 ('__BASLIK__', u['ad']), ('__ACIKLAMA__', u.get('aciklama', '')), ('__KARGO_METNI__', kargo), ('__KPDF__', kpdf), ('__QR__', qr), ('__WA__', wa), ('__TASARIM__', ('window.IPL_URUN_KODU=%s;\n' % json.dumps(kod)) + ('' if '__KPDF__' in s else kpdf + '\n') + tasarim)]:
         s = s.replace(a, b)
     if YAYIN: s = re.sub(r'<div class="testbar">.*?</div>\n?', '', s)
     os.makedirs(os.path.join(CIKTI, kod), exist_ok=True)
     open(os.path.join(CIKTI, kod, 'index.html'), 'w', encoding='utf-8').write(s)
-    if u['tur'] in ('kartvizit', 'davetiye'):  # baskı PDF'i için fontlar ve yazı motoru
-        shutil.copytree(os.path.join(K, 'src', 'fontlar'), os.path.join(CIKTI, kod, 'fontlar'), dirs_exist_ok=True)
     print('derlendi:', kod)
+
+# Baskı PDF'i ve tasarım önizlemesi için fontlar ve yazı motoru: tüm ürünler ve tüm diller tek klasörü kullanır (/siparis/fontlar/)
+shutil.copytree(os.path.join(K, 'src', 'fontlar'), os.path.join(CIKTI, 'fontlar'), dirs_exist_ok=True)
 
 # Sunucu (Netlify Function) için aynı motor ve aynı işlenmiş fiyatlar: doğrudan ödemede tutar sunucuda yeniden hesaplanır,
 # tarayıcının gönderdiği tutara hiç güvenilmez. Dosya derlemede üretilir (git'e girmez), fonksiyonlar bundan sonra paketlenir.

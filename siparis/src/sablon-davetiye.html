@@ -203,7 +203,7 @@ var DUZ = ['Montserrat','Poppins','Raleway','Roboto','Open Sans','Oswald','Josef
 var ISIM_F = SCRIPT.concat(['Playfair Display','Cormorant Garamond','Lora','Montserrat','Josefin Sans','Raleway']);
 var METIN_F = ['Montserrat','Raleway','Josefin Sans','Poppins','Open Sans','Lora','Playfair Display','Cormorant Garamond','Merriweather','Roboto'];
 var TUM = SCRIPT.concat(DUZ, ['Cormorant Garamond']);
-$('fontYuzleri').textContent = TUM.map(function(f){ return [400,700].map(function(w){ return "@font-face{font-family:'"+f+"';font-weight:"+w+";font-display:swap;src:url('fontlar/"+f.replace(/\s/g,'')+'-'+w+".woff') format('woff')}"; }).join('\n'); }).join('\n');
+$('fontYuzleri').textContent = TUM.map(function(f){ return [400,700].map(function(w){ return "@font-face{font-family:'"+f+"';font-weight:"+w+";font-display:swap;src:url('/siparis/fontlar/"+f.replace(/\s/g,'')+'-'+w+".woff') format('woff')}"; }).join('\n'); }).join('\n');
 
 function chipsYaz(){ $('chips').innerHTML = [{t:(YABANCI ? 'Başlangıç fiyatı: ' : '')+P0(C.paketler[0].tek)+''+(YABANCI ? '' : '\'den'), ink:true}].concat(C.chips.map(function(t){return {t:t};})).map(function(c){return '<span class="chip'+(c.ink?' ink':'')+'">'+esc(c.t)+'</span>';}).join(''); }
 chipsYaz();
@@ -460,7 +460,7 @@ function pdfUret(){
   var p = TPL[secili()], d = veri(false), c = renkAyarla();
   var yuzler = [svg(p.on(d,c), p.yon)]; if (girdi().yon==='cift') yuzler.push(svg(arka(d,c,p.yon), p.yon));
   $('pdfDurum').innerHTML = '<p class="small">Baskı dosyası hazırlanıyor…</p>';
-  return IPLKartvizitPDF.olustur({yuzler: yuzler, font: MF(), yol: 'fontlar/', olcu: boyut(p.yon)}).then(function(r){
+  return IPLKartvizitPDF.olustur({yuzler: yuzler, font: MF(), yol: '/siparis/fontlar/', olcu: boyut(p.yon)}).then(function(r){
     if (!r.blob) { $('pdfDurum').innerHTML = '<div class="msg bad">Seçtiğiniz yazı tipinde şu karakter'+(r.eksik.length>1?'ler':'')+' yok: '+esc(r.eksik.join(' '))+'. Bu karakteri değiştirin ya da başka bir yazı tipi seçin.</div>'; return null; }
     $('pdfDurum').innerHTML = ''; return r.blob;
   }, function(e){ $('pdfDurum').innerHTML = '<div class="msg bad">Baskı dosyası hazırlanamadı: '+esc(e.message)+' Sayfayı yenileyip tekrar deneyin.</div>'; return null; });

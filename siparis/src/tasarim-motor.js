@@ -9,7 +9,7 @@
     'Josefin Sans': 'JosefinSans', 'Playfair Display': 'PlayfairDisplay', 'Lora': 'Lora', 'Merriweather': 'Merriweather',
     'Cormorant Garamond': 'CormorantGaramond', 'Great Vibes': 'GreatVibes', 'Allura': 'Allura', 'Parisienne': 'Parisienne', 'Dancing Script': 'DancingScript'
   };
-  var yol = 'fontlar/', fontlar = {}, hazirSoz = null;
+  var yol = '/siparis/fontlar/', fontlar = {}, hazirSoz = null;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function n(x) { return String(Math.round(x * 10) / 10); }
@@ -75,7 +75,7 @@
   /* duzen: {zemin, ogeler[]} (mm), sec: {G, Y (mm), filigran: bool, gorseller: {logo: url, foto: url}, guvenli (mm)}
      Döner: {svg, tasan: bool} — tasan: güvenli alanın dışına taşan yazı/görsel var mı */
   function svg(duzen, sec) {
-    var cakisan = false, W = sec.G * 10, H = sec.Y * 10, T = 30, g = (sec.guvenli || 3) * 10, ic = [], tasan = false, gor = sec.gorseller || {}, kutular = [];
+    var cakisan = false, W = sec.G * 10, H = sec.Y * 10, T = 30, g = (sec.guvenli || 3) * 10, gAlt = (sec.guvenliAlt || sec.guvenli || 3) * 10, gUst = (sec.guvenliUst || sec.guvenli || 3) * 10, ic = [], tasan = false, gor = sec.gorseller || {}, kutular = [];
     ic.push('<rect x="' + (-T) + '" y="' + (-T) + '" width="' + (W + 2 * T) + '" height="' + (H + 2 * T) + '" style="fill:' + (duzen.zemin || '#FFFFFF') + '"/>');
     // Kenara değen zemin parçaları taşma payına uzatılır (kesimde kenarda ince zemin çizgisi kalmasın)
     function tasir(o) {
@@ -104,12 +104,12 @@
         ic.push('<path d="' + yolOlcekle(SEKIL[o.ad](), ts.x, ts.y, ts.w, ts.h) + '" style="' + stil(o) + '"/>');
       } else if (o.tur === 'gorsel' && gor[o.kaynak]) {
         ic.push('<image data-kaynak="' + o.kaynak + '" href="' + esc(gor[o.kaynak]) + '" x="' + n(o.x * 10) + '" y="' + n(o.y * 10) + '" width="' + n(o.w * 10) + '" height="' + n(o.h * 10) + '" preserveAspectRatio="xMidYMid meet"/>');
-        if (o.x * 10 < g - 1 || o.y * 10 < g - 1 || (o.x + o.w) * 10 > W - g + 1 || (o.y + o.h) * 10 > H - g + 1) tasan = true;
+        if (o.x * 10 < g - 1 || o.y * 10 < gUst - 1 || (o.x + o.w) * 10 > W - g + 1 || (o.y + o.h) * 10 > H - gAlt + 1) tasan = true;
       } else if (o.tur === 'yazi') {
         var boyut = o.boyut, gen = genislikOlc(o, boyut);
         if (gen > o.genislik) { boyut = boyut * o.genislik / gen; gen = o.genislik; }
         var x = o.x * 10, sol = o.hiza === 'orta' ? x - gen * 5 : o.hiza === 'sag' ? x - gen * 10 : x;
-        if (sol < g - 1 || sol + gen * 10 > W - g + 1 || o.y * 10 - boyut * 7 < g - 1 || o.y * 10 > H - g + 1) tasan = true;
+        if (sol < g - 1 || sol + gen * 10 > W - g + 1 || o.y * 10 - boyut * 7 < gUst - 1 || o.y * 10 > H - gAlt + 1) tasan = true;
         var kb = {x1: sol, x2: sol + gen * 10, y1: o.y * 10 - boyut * 7.2, y2: o.y * 10 + boyut * 1.8};
         kutular.forEach(function (k) { if (kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2) cakisan = true; });
         kutular.push(kb);
@@ -123,16 +123,16 @@
       }
     });
     if (sec.filigran && sec.yaziYol && olculer['Montserrat-700']) {
-      var adim2 = Math.max(W, H) / 4, fb2 = Math.max(W, H) / 28, yollar = [];
+      var adim2 = Math.max(W, H) / 3.2, fb2 = Math.max(W, H) / 40, yollar = [];
       var tek = olculer['Montserrat-700'].getPath('ÖNİZLEME · IstanbulPrintLab', 0, 0, fb2).toPathData(1);
       for (var y2 = -H; y2 < 2 * H; y2 += adim2) for (var x2 = -W; x2 < 2 * W; x2 += adim2 * 2.2) yollar.push('<path transform="translate(' + n(x2) + ' ' + n(y2) + ')" d="' + tek + '"/>');
-      ic.push('<g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="fill:#000;opacity:.13">' + yollar.join('') + '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ') translate(2 2)" style="fill:#FFF;opacity:.16">' + yollar.join('') + '</g>');
+      ic.push('<g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="fill:#000;opacity:.07">' + yollar.join('') + '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ') translate(2 2)" style="fill:#FFF;opacity:.10">' + yollar.join('') + '</g>');
     } else if (sec.filigran) {
-      var adim = Math.max(W, H) / 4, fb = Math.max(W, H) / 28, satir = [];
+      var adim = Math.max(W, H) / 3.2, fb = Math.max(W, H) / 40, satir = [];
       for (var yy = -H; yy < 2 * H; yy += adim) for (var xx = -W; xx < 2 * W; xx += adim * 2.2)
         satir.push('<text x="' + n(xx) + '" y="' + n(yy) + '">ÖNİZLEME · IstanbulPrintLab</text>');
-      ic.push('<g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#000;opacity:.13;pointer-events:none">' + satir.join('') +
-        '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#FFF;opacity:.16"><g transform="translate(2 2)">' + satir.join('') + '</g></g>');
+      ic.push('<g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#000;opacity:.07;pointer-events:none">' + satir.join('') +
+        '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#FFF;opacity:.10"><g transform="translate(2 2)">' + satir.join('') + '</g></g>');
     }
     var vb = sec.tasmaGoster ? (-T) + ' ' + (-T) + ' ' + (W + 2 * T) + ' ' + (H + 2 * T) : '0 0 ' + W + ' ' + H;
     return {svg: '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan};

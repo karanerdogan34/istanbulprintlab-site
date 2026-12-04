@@ -20,12 +20,12 @@ const GUNLUK_KISI = Number(process.env.TASARIM_GUNLUK_KISI || 40);
 export const FONTLAR = ['Montserrat', 'Poppins', 'Raleway', 'Roboto', 'Open Sans', 'Oswald', 'Josefin Sans', 'Playfair Display', 'Lora', 'Merriweather',
   'Cormorant Garamond', 'Great Vibes', 'Allura', 'Parisienne', 'Dancing Script'];
 const URUNLER = {
-  'folyo-baski': 'baskılı yapışkanlı folyo (vitrin, duvar, kapı)', 'branda-baski': 'PVC branda (dış mekân afişi, iskele, cephe)',
+  'folyo-baski': 'baskılı yapışkanlı folyo (vitrin, duvar, kapı)', 'branda-baski': 'PVC branda (dış mekân afişi, iskele, cephe; kenarlardan 30 mm içeride kuşgözü delikleri olur, oraya yazı koyma)',
   'sticker-etiket-baski': 'sticker / etiket', 'one-way-vision-baski': 'one way vision cam folyosu (dışarıdan görünür, içeriden dışarı görülür)',
   'folyo-yazi-kesim': 'kesilmiş folyo yazı (tek renk, zemin yok; yalnızca yazı ve basit şekil kesilir)', 'foreks-baski': 'sert PVC (foreks) levha',
-  'fotoblok-baski': 'fotoblok (köpük levha) pano', 'afis-baski': 'kâğıt afiş', 'mesh-baski': 'file (mesh) branda, büyük dış mekân', 'poster-baski': 'poster',
+  'fotoblok-baski': 'fotoblok (köpük levha) pano', 'afis-baski': 'kâğıt afiş', 'mesh-baski': 'file (mesh) branda, büyük dış mekân (kenarlardan 30 mm içeride kuşgözü delikleri olur)', 'poster-baski': 'poster',
   'kartvizit-baski': 'kartvizit', 'soguk-dtf-baski': 'UV DTF transfer etiket', 'sicak-dtf-baski': 'tekstil (tişört) transfer baskı',
-  'duvar-kagidi-baski': 'duvar kâğıdı', 'davetiye-baski': 'davetiye', 'roll-up-baski': 'roll-up banner (85 × 200 cm, dik)',
+  'duvar-kagidi-baski': 'duvar kâğıdı', 'davetiye-baski': 'davetiye', 'roll-up-baski': 'roll-up banner (85 × 200 cm, dik; alttaki 80 mm mekanizmanın kasetine girer ve görünmez, üstte 30 mm boşluk bırak)',
 };
 
 const SISTEM = `Sen IstanbulPrintLab'in baskı tasarımcısısın. Müşterinin isteğine göre baskıya hazır, sade, şık ve okunaklı tasarım düzenleri üretirsin.
@@ -120,7 +120,8 @@ export default async (req) => {
   if (!(await sayacArtir('tasarim/butce/' + ay, pay, AYLIK_SENT)))
     return json({ message: 'Yapay zekâ tasarım şu an çok yoğun. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.' }, 503);
 
-  const guvenli = Math.max(3, Math.min(G, Y) * 0.05);
+  let guvenli = Math.max(3, Math.min(25, Math.min(G, Y) * 0.05));
+  if (/^(branda|mesh)-/.test(urun)) guvenli = Math.max(guvenli, 30);
   const bilgi = [
     `Ürün: ${URUNLER[urun]} (${urun}). Tasarım alanı: G=${G} mm, Y=${Y} mm. guvenli=${Math.round(guvenli)} mm.`,
     gorseller.logo ? `Müşteri logo yükledi (en/boy oranı ${oranlar.logo.toFixed(2)}); "gorsel" öğesiyle kaynak "logo" kullanabilirsin.` : 'Logo yüklenmedi; "gorsel" öğesi kullanma, firma adını yazıyla tasarla.',
