@@ -39,7 +39,7 @@
     fontCss();
     if (!hazirSoz) hazirSoz = scriptYukle(yol + 'opentype.min.js');
     return hazirSoz.then(function () {
-      var is = [];
+      var is = [fontAl('Montserrat', true)];
       (duzenler || []).forEach(function (d) { (d && d.ogeler || []).forEach(function (o) { if (o.tur === 'yazi') is.push(fontAl(o.font, o.kalin)); }); });
       return Promise.all(is);
     });
@@ -75,7 +75,7 @@
   /* duzen: {zemin, ogeler[]} (mm), sec: {G, Y (mm), filigran: bool, gorseller: {logo: url, foto: url}, guvenli (mm)}
      Döner: {svg, tasan: bool} — tasan: güvenli alanın dışına taşan yazı/görsel var mı */
   function svg(duzen, sec) {
-    var W = sec.G * 10, H = sec.Y * 10, T = 30, g = (sec.guvenli || 3) * 10, ic = [], tasan = false, gor = sec.gorseller || {};
+    var cakisan = false, W = sec.G * 10, H = sec.Y * 10, T = 30, g = (sec.guvenli || 3) * 10, ic = [], tasan = false, gor = sec.gorseller || {}, kutular = [];
     ic.push('<rect x="' + (-T) + '" y="' + (-T) + '" width="' + (W + 2 * T) + '" height="' + (H + 2 * T) + '" style="fill:' + (duzen.zemin || '#FFFFFF') + '"/>');
     // Kenara değen zemin parçaları taşma payına uzatılır (kesimde kenarda ince zemin çizgisi kalmasın)
     function tasir(o) {
@@ -110,11 +110,24 @@
         if (gen > o.genislik) { boyut = boyut * o.genislik / gen; gen = o.genislik; }
         var x = o.x * 10, sol = o.hiza === 'orta' ? x - gen * 5 : o.hiza === 'sag' ? x - gen * 10 : x;
         if (sol < g - 1 || sol + gen * 10 > W - g + 1 || o.y * 10 - boyut * 7 < g - 1 || o.y * 10 > H - g + 1) tasan = true;
+        var kb = {x1: sol, x2: sol + gen * 10, y1: o.y * 10 - boyut * 7.2, y2: o.y * 10 + boyut * 1.8};
+        kutular.forEach(function (k) { if (kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2) cakisan = true; });
+        kutular.push(kb);
+        var fk = (FONT_DOSYA[o.font] || 'Montserrat') + (o.kalin ? '-700' : '-400');
+        if (sec.yaziYol && olculer[fk]) { // resme çevirmek için yazılar yola dönüştürülür (tarayıcı SVG resminde font yüklemez)
+          ic.push('<path d="' + olculer[fk].getPath(o.metin, sol, o.y * 10, boyut * 10, {kerning: true}).toPathData(1) + '" style="fill:' + o.renk + '"/>');
+          return;
+        }
         ic.push('<text x="' + n(x) + '" y="' + n(o.y * 10) + '" style="font-family:\'' + o.font + '\';font-size:' + n(boyut * 10) + 'px;font-weight:' + (o.kalin ? 700 : 400) +
           ';fill:' + o.renk + (o.hiza === 'orta' ? ';text-anchor:middle' : o.hiza === 'sag' ? ';text-anchor:end' : '') + '">' + esc(o.metin) + '</text>');
       }
     });
-    if (sec.filigran) {
+    if (sec.filigran && sec.yaziYol && olculer['Montserrat-700']) {
+      var adim2 = Math.max(W, H) / 4, fb2 = Math.max(W, H) / 28, yollar = [];
+      var tek = olculer['Montserrat-700'].getPath('ÖNİZLEME · IstanbulPrintLab', 0, 0, fb2).toPathData(1);
+      for (var y2 = -H; y2 < 2 * H; y2 += adim2) for (var x2 = -W; x2 < 2 * W; x2 += adim2 * 2.2) yollar.push('<path transform="translate(' + n(x2) + ' ' + n(y2) + ')" d="' + tek + '"/>');
+      ic.push('<g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="fill:#000;opacity:.13">' + yollar.join('') + '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ') translate(2 2)" style="fill:#FFF;opacity:.16">' + yollar.join('') + '</g>');
+    } else if (sec.filigran) {
       var adim = Math.max(W, H) / 4, fb = Math.max(W, H) / 28, satir = [];
       for (var yy = -H; yy < 2 * H; yy += adim) for (var xx = -W; xx < 2 * W; xx += adim * 2.2)
         satir.push('<text x="' + n(xx) + '" y="' + n(yy) + '">ÖNİZLEME · IstanbulPrintLab</text>');
@@ -122,7 +135,7 @@
         '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#FFF;opacity:.16"><g transform="translate(2 2)">' + satir.join('') + '</g></g>');
     }
     var vb = sec.tasmaGoster ? (-T) + ' ' + (-T) + ' ' + (W + 2 * T) + ' ' + (H + 2 * T) : '0 0 ' + W + ' ' + H;
-    return {svg: '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img">' + ic.join('') + '</svg>', tasan: tasan};
+    return {svg: '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan};
   }
 
   // Baskı PDF'i: filigransız SVG → IPLKartvizitPDF (her ölçü)

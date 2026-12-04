@@ -414,7 +414,7 @@ function dosyaAl(file){
   dosya = {ad: ad, tur: uz, px: null, url: null};
   if (['jpg','jpeg','png'].indexOf(uz) >= 0) {
     var url = URL.createObjectURL(file), im = new Image();
-    im.onload = function(){ dosya.px = {w: im.naturalWidth, h: im.naturalHeight}; dosya.url = url; ciz(); };
+    im.onload = function(){ dosya.px = file.iplPx || {w: im.naturalWidth, h: im.naturalHeight}; dosya.url = url; ciz(); };
     im.onerror = function(){ dosya.url = null; ciz(); };
     im.src = url;
   }
@@ -424,7 +424,7 @@ function dosyaAl(file){
 $('f').addEventListener('input', ciz);
 $('f').addEventListener('change', ciz);
 $('f').addEventListener('submit', function(e){e.preventDefault();});
-$('dosya').addEventListener('change', function(e){ dosyaAl(e.target.files[0]); });
+$('dosya').addEventListener('change', function(e){ if (!e.target.files[0] && e.target.dataset.iplTemizle) { delete e.target.dataset.iplTemizle; dosya = null; $('dosyaSonuc').innerHTML = ''; ciz(); return; } dosyaAl(e.target.files[0]); });
 var drop = $('drop');
 ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('on');});});
 ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('on');});});
@@ -432,6 +432,7 @@ drop.addEventListener('drop', function(e){ dosyaAl(e.dataTransfer.files[0]); });
 ciz();
 })();
 </script>
+<script>__TASARIM__</script>
 <script>__WA__</script>
 </body>
 </html>

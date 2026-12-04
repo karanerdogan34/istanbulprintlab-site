@@ -1,0 +1,349 @@
+/* IPL sipariş sayfası: "Tasarımınız nasıl olsun?" — 3 seçenek
+   A) Dosyam hazır  B) Hazır şablon seç  C) Yapay zekâ ile tasarla
+   Müşteri yalnızca filigranlı önizleme görür. Onaylanan tasarım, sipariş gönderilirken filigransız ve
+   yazıları eğriye çevrilmiş baskı PDF'i olarak bize ulaşır (müşteriye indirme verilmez). */
+(function () {
+  'use strict';
+  var KOD = window.IPL_URUN_KODU || '';
+  var T = window.IPLTasarim; if (!T) return;
+  var D = document, $ = function (id) { return D.getElementById(id); };
+  var API = '/.netlify/functions/tasarim-ai';
+  var DEGISIKLIK_HAKKI = 30, TASLAK_TUR_HAKKI = 6;
+
+  // Ürüne göre örnek istekler (tıklanınca kutuya yazılır)
+  var ORNEK = {
+    'roll-up-baski': ['Firmamın fuar standı için roll-up. Firma adı: Yıldız Mimarlık. Hizmetler: iç mimari, proje, uygulama. Telefon 0532 000 00 00', 'Düğün karşılama roll-up\'ı: "Hoş geldiniz — Elif & Mert — 14 Haziran 2027", zarif ve sade', 'Konferans için roll-up: "Dijital Dönüşüm Zirvesi 2027", lacivert ve turuncu, kurumsal'],
+    'afis-baski': ['Kahve dükkânımın açılış afişi: "Moda Kahve açıldı — ilk kahve bizden", sıcak tonlar', 'Kiralık daire afişi, telefon 0532 000 00 00, büyük ve uzaktan okunur olsun', 'Okul kermesi afişi: 12 Mayıs Cumartesi, 10:00–16:00, okul bahçesi'],
+    'branda-baski': ['İnşaat alanı brandası: "Çok yakında — Yıldız Konutları", firma telefonu 0212 000 00 00', 'Dükkân önüne "Büyük İndirim %50" brandası, kırmızı-beyaz', 'Spor salonu açılış brandası, enerjik renkler'],
+    'kartvizit-baski': ['Mimarlık ofisim için sade kartvizit: Ayşe Yılmaz, İç Mimar, 0532 000 00 00, ayse@ornek.com', 'Kuaför salonu kartviziti, şık ve kadınsı, salon adı: Lavin Kuaför', 'Oto servis kartviziti, güçlü ve okunaklı'],
+    'davetiye-baski': ['Düğün davetiyesi: Elif & Mert, 14 Haziran 2027 Cumartesi 19:00, Moda Sahnesi, zarif', 'Sünnet davetiyesi, mavi tonlar, Ali\'nin sünnet düğünü', 'Doğum günü davetiyesi, 5 yaş, renkli ve eğlenceli'],
+    'sticker-etiket-baski': ['Ev yapımı reçel kavanozu etiketi: "Ayşe\'nin Mutfağı — Vişne Reçeli"', 'Kafe için logo sticker\'ı, yuvarlak, adı: Moda Kahve', 'Instagram hesabım için sticker: @ornekhesap, sade'],
+    'folyo-baski': ['Kafe vitrini için "Taze kahve · Ev yapımı tatlılar" yazısı ve kahve fincanı süsü', 'Kuaför camı için çalışma saatleri ve telefon', 'Ofis camı için firma adı ve logo alanı'],
+    'folyo-yazi-kesim': ['Vitrin camına tek renk "MODA KAHVE" yazısı, şık serif font', 'Kapıya "Açık / Kapalı" yerine çalışma saatleri yazısı', 'Araç arka camına telefon ve firma adı'],
+    'one-way-vision-baski': ['Ofis camı için firma adı ve hizmetler, dışarıdan okunur', 'Mağaza vitrini için kampanya yazısı', 'Araç arka camı için reklam'],
+    'foreks-baski': ['Kapı yanına "Dr. Ayşe Yılmaz — Diş Hekimi" levhası', 'Otopark uyarı levhası: "Park yapmayınız"', 'Mağaza içi kampanya panosu'],
+    'fotoblok-baski': ['Mağaza içi kampanya panosu, yılbaşı temalı', 'Fuar için firma tanıtım panosu', 'Doğum günü için karşılama panosu'],
+    'mesh-baski': ['Bina cephesi için "Satılık daireler" mesh, telefon büyük', 'İnşaat iskelesi için firma reklamı', 'Konser alanı için sponsor mesh'],
+    'poster-baski': ['Salonum için minimal tipografik poster: "Her gün yeni bir başlangıç"', 'Kafe duvarı için kahve temalı poster', 'Çocuk odası için alfabe posteri'],
+    'soguk-dtf-baski': ['Ürün kutularım için logo etiketi, adı: Lavin', 'Termos ve kupalar için "Moda Kahve" yazılı etiket', 'Telefon kılıfı için isim etiketi'],
+    'sicak-dtf-baski': ['Ekip tişörtü: "Yıldız Mimarlık — Ekip 2027"', 'Bekarlığa veda tişörtü, eğlenceli', 'Koşu kulübü tişörtü logosu'],
+    'duvar-kagidi-baski': ['Çocuk odası için yıldız ve bulutlu sakin desen, pastel', 'Kafe duvarı için kahve çekirdeği deseni', 'Ofis için geometrik, kurumsal desen']
+  };
+  var FOTO_UYGUN = KOD !== 'folyo-yazi-kesim';
+
+  // ---- ölçü: sayfa sağlar ya da #en/#boy (cm)
+  function olcu() {
+    if (KOD === 'kartvizit-baski') return {G: 85, Y: 55};
+    if (KOD === 'davetiye-baski') return {G: 130, Y: 180};
+    if (typeof window.IPLTasarimOlcu === 'function') return window.IPLTasarimOlcu();
+    var en = parseFloat(String(($('en') || {}).value || '').replace(',', '.')), boy = parseFloat(String(($('boy') || {}).value || '').replace(',', '.'));
+    if (!(en > 0 && boy > 0)) return null;
+    return {G: Math.round(en * 10), Y: Math.round(boy * 10)};
+  }
+  function guvenli(o) { return Math.max(3, Math.min(25, Math.min(o.G, o.Y) * 0.05)); }
+
+  // ---- durum
+  var S = {mod: 'dosya', istek: '', logo: null, foto: null, taslaklar: [], secili: -1, gecmis: [], onayli: null, olcu: null, degisiklik: 0, tur: 0, bekliyor: false};
+  try { var k = JSON.parse(sessionStorage.getItem('ipl-tasarim-' + KOD) || 'null'); if (k) { S.degisiklik = k.d || 0; S.tur = k.t || 0; } } catch (e) {}
+  function sayacSakla() { try { sessionStorage.setItem('ipl-tasarim-' + KOD, JSON.stringify({d: S.degisiklik, t: S.tur})); } catch (e) {} }
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function gorseller(onizleme) { var g = {}; if (S.logo) g.logo = onizleme ? S.logo.kucuk : S.logo.url; if (S.foto) g.foto = onizleme ? S.foto.kucuk : S.foto.url; return g; }
+  function onizle(d, o) { return T.svg(d, {G: o.G, Y: o.Y, filigran: true, gorseller: gorseller(true), guvenli: guvenli(o)}); }
+
+  // ---- arayüz
+  var css = D.createElement('style');
+  css.textContent = '.tsec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}' +
+    '.tsec .opt b{font-size:17px}.tai{display:grid;gap:14px}.tai textarea{font:inherit;font-size:17px;width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;resize:vertical}' +
+    '.tai textarea:focus{outline:none;border-color:var(--ink)}.torn{display:flex;flex-wrap:wrap;gap:8px}.torn button{font:inherit;font-size:14px;text-align:left;border:1px solid var(--line);background:var(--stone);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--soft)}' +
+    '.torn button:hover{border-color:var(--ink)}.tek{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tek .drop{padding:14px}.tek .drop.var{border-style:solid;border-color:var(--ok);background:var(--okbg)}' +
+    '.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.tkart{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;cursor:pointer;display:grid;gap:8px}' +
+    '.tkart svg,.tbuyuk svg{width:100%;height:auto;display:block;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:2px;max-height:520px}.tkart.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.tkart small{color:var(--mute);font-size:13px}' +
+    '.tbuyuk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.tbuyuk .tsag{display:grid;gap:10px}.tbuyuk textarea{min-height:70px}' +
+    '.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;font:inherit;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}' +
+    '.tbtn.ghost{background:#fff;color:var(--ink)}.tbtn:disabled{background:#CFCCC7;border-color:#CFCCC7;cursor:not-allowed}.tsatir{display:flex;gap:10px;flex-wrap:wrap;align-items:center}' +
+    '.tyuk{display:flex;gap:10px;align-items:center;color:var(--soft);font-size:15px}.tyuk i{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:tdon 1s linear infinite}@keyframes tdon{to{transform:rotate(360deg)}}' +
+    '.tform{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}.tform input{font:inherit;font-size:17px;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 12px}' +
+    '.tform .gen{grid-column:1/-1}.tpal{display:flex;gap:8px;flex-wrap:wrap}.tpal label{cursor:pointer}.tpal input{position:absolute;opacity:0}.tpal span{display:flex;width:56px;height:30px;border-radius:6px;overflow:hidden;border:2px solid transparent}' +
+    '.tpal span i{flex:1}.tpal input:checked+span{border-color:var(--ink)}' +
+    '@media (max-width:700px){.tsec{grid-template-columns:1fr}.tgrid{grid-template-columns:1fr 1fr}.tbuyuk{grid-template-columns:1fr}.tek{grid-template-columns:1fr}.tform{grid-template-columns:1fr}}';
+  D.head.appendChild(css);
+
+  // Dosya bölümünü bul: dosya yükleme kutusunun olduğu adım
+  var giris = $('dosya') || $('pdf'), drop = $('drop');
+  if (!giris || !drop) return;
+  var kartvizitTuru = !!D.querySelector('input[name=mod]'); // sayfanın kendi tasarım seçimi var (kartvizit, davetiye, folyo yazı)
+  var dosyaDeger = giris.id === 'pdf' ? 'pdf' : 'dosya';
+  var bolum = drop.closest('section.step');
+
+  var kap = D.createElement('div');
+  kap.innerHTML =
+    (kartvizitTuru ? '' : '<div class="tsec" role="radiogroup" aria-label="Tasarım">' +
+      '<label class="opt"><input type="radio" name="tmod" value="dosya" checked><b>Dosyam hazır</b><small>Tasarım dosyanızı yükleyin.</small></label>' +
+      '<label class="opt"><input type="radio" name="tmod" value="sablon"><b>Hazır şablon seç</b><small>Bir şablon seçin, yazınızı girin.</small></label>' +
+      '<label class="opt"><input type="radio" name="tmod" value="ai"><b>Yapay zekâ ile tasarla</b><small>Ne istediğinizi yazın, 3 taslak görün.</small></label></div>') +
+    '<div id="tSablon" hidden></div><div id="tAi" hidden></div>';
+  if (kartvizitTuru) {
+    // Kartvizit ve davetiyede seçim zaten "01 Tasarım" adımında: üçüncü seçenek oraya eklenir, panel PDF adımında açılır
+    var opts = D.querySelector('input[name=mod]').closest('.opts');
+    var ls = opts.querySelectorAll('label.opt');
+    if (KOD !== 'folyo-yazi-kesim') { ls[0].querySelector('b').textContent = 'Hazır şablon seç'; ls[0].querySelector('small').textContent = 'Bir şablon seçin, yazınızı girin.'; }
+    ls[1].querySelector('b').textContent = 'Dosyam hazır'; ls[1].querySelector('small').textContent = KOD === 'folyo-yazi-kesim' ? 'Kesim dosyanızı yükleyin.' : 'Tasarım dosyanızı (PDF) yükleyin.';
+    opts.insertBefore(ls[1], ls[0]);
+    var l3 = D.createElement('label'); l3.className = 'opt';
+    l3.innerHTML = '<input type="radio" name="mod" value="' + dosyaDeger + '" data-ai="1"><b>Yapay zekâ ile tasarla</b><small>Ne istediğinizi yazın, 3 taslak görün.</small>';
+    opts.appendChild(l3);
+    opts.style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))';
+  }
+  drop.parentNode.insertBefore(kap, drop);
+  var sonuc = $('dosyaSonuc') || $('pdfSonuc');
+  if (sonuc) new MutationObserver(function () { // tasarlanan dosyada piksel bilgisi gösterilmez (vektör tasarım)
+    if (!S.onayli || S.mod === 'dosya') return;
+    sonuc.querySelectorAll('.filecard').forEach(function (k) { k.style.display = 'none'; });
+  }).observe(sonuc, {childList: true, subtree: true});
+  var baslik = bolum.querySelector('h2');
+  var baslikIlk = baslik ? baslik.lastChild.textContent : '';
+
+  function modDegis(m) {
+    S.mod = m;
+    drop.style.display = m === 'dosya' ? '' : 'none';
+    $('tAi').hidden = m !== 'ai'; $('tSablon').hidden = m !== 'sablon';
+    if (baslik) baslik.lastChild.textContent = m === 'dosya' ? baslikIlk : m === 'ai' ? (kartvizitTuru ? 'Yapay zekâ ile tasarım' : ' Tasarım') : ' Tasarım';
+    if (m !== 'dosya' && !S.onayli) dosyaTemizle();
+    if (m === 'ai') aiCiz(); if (m === 'sablon') sablonCiz();
+    if (m === 'dosya' && S.onayli) { S.onayli = null; dosyaTemizle(); }
+  }
+  if (kartvizitTuru) {
+    D.querySelectorAll('input[name=mod]').forEach(function (r) { r.addEventListener('change', function () {
+      if (!r.checked) return;
+      var ai = r.hasAttribute('data-ai');
+      if (r.value === dosyaDeger) modDegis(ai ? 'ai' : 'dosya'); else if (S.mod !== 'dosya') { S.mod = 'dosya'; S.onayli = null; }
+    }); });
+    if (baslik) baslik.lastChild.textContent = ' ' + baslikIlk.trim();
+  } else {
+    D.querySelectorAll('input[name=tmod]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) modDegis(r.value); }); });
+    if (baslik) { baslikIlk = ' Tasarım'; baslik.lastChild.textContent = baslikIlk; }
+  }
+
+  // ---- onaylanan tasarımı sayfanın dosya akışına bağlama
+  function dosyaTemizle() {
+    if (!giris.files || !giris.files.length) return;
+    var dt = new DataTransfer(); giris.files = dt.files; giris.dataset.iplTemizle = '1'; giris.dispatchEvent(new Event('change', {bubbles: true}));
+  }
+  function resimUret(d, o) { // filigranlı önizleme PNG (dosya kartında görünür)
+    return T.hazirla([d]).then(function () {
+      var s = T.svg(d, {G: o.G, Y: o.Y, filigran: true, gorseller: gorseller(true), guvenli: guvenli(o), yaziYol: true}).svg;
+      return new Promise(function (ok) {
+        var im = new Image(); im.onload = function () {
+          var sc = Math.min(1, 900 / Math.max(o.G, o.Y) * 10), w = Math.max(60, Math.round(o.G * sc / 10 * 10)), h = Math.max(60, Math.round(o.Y * sc / 10 * 10));
+          var r = 900 / Math.max(w, h); w = Math.round(w * r); h = Math.round(h * r);
+          var cv = D.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h);
+          cv.toBlob(function (b) { ok(b); }, 'image/png');
+        };
+        im.onerror = function () { ok(null); };
+        im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+      });
+    });
+  }
+  function onayla(d, o) {
+    S.onayli = {duzen: d, olcu: o};
+    resimUret(d, o).then(function (b) {
+      var ad = kartvizitTuru ? 'yapay-zeka-tasarimi.pdf' : (KOD === 'folyo-yazi-kesim' ? 'tasarim.pdf' : 'tasarim.png');
+      var f = new File([b || new Blob([''])], ad, {type: b && !/pdf$/.test(ad) ? 'image/png' : 'application/pdf'});
+      f.iplPx = {w: Math.round(o.G / 25.4 * 300), h: Math.round(o.Y / 25.4 * 300)}; // vektör tasarım: çözünürlük sorunu yok
+      f.iplTasarim = true;
+      var dt = new DataTransfer(); dt.items.add(f); giris.files = dt.files;
+      giris.dispatchEvent(new Event('change', {bubbles: true}));
+      aiCiz(); if (S.mod === 'sablon') sablonCiz();
+      setTimeout(function () { var k = bolum.querySelector('.tonay'); if (k) k.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 60);
+    });
+  }
+  // Sipariş gönderilirken: onaylı tasarımın filigransız baskı PDF'i (yalnızca bize gider)
+  window.IPLTasarimDosya = function () {
+    if (!S.onayli || S.mod === 'dosya') return null;
+    var o = S.onayli.olcu;
+    return T.pdf(S.onayli.duzen, {G: o.G, Y: o.Y, gorseller: gorseller(false), guvenli: guvenli(o)}).then(function (r) {
+      if (!r || !r.blob) return null;
+      return {blob: r.blob, ad: KOD + '-' + (S.mod === 'ai' ? 'yapay-zeka' : 'sablon') + '-tasarim-' + (o.G < 300 ? o.G + 'x' + o.Y + 'mm' : Math.round(o.G / 10) + 'x' + Math.round(o.Y / 10) + 'cm') + '.pdf', tur: 'application/pdf'};
+    });
+  };
+  window.IPLTasarimOzet = function () { // sipariş mesajına eklenir
+    if (!S.onayli || S.mod === 'dosya') return '';
+    return (S.mod === 'ai' ? 'Tasarım: yapay zekâ ile sitede tasarlandı' : 'Tasarım: hazır şablonla sitede tasarlandı') + ' (baskı PDF\'i ekte)' + (S.istek && S.mod === 'ai' ? '\nMüşterinin isteği: ' + S.istek : '');
+  };
+
+  // ---- görsel yükleme (logo / fotoğraf)
+  function gorselOku(f, enBuyuk) {
+    return new Promise(function (ok, red) {
+      if (!f || !/^image\/(png|jpeg)$/.test(f.type)) return red(new Error('Yalnızca PNG veya JPG yükleyin.'));
+      var url = URL.createObjectURL(f), im = new Image();
+      im.onload = function () {
+        var sc = Math.min(1, enBuyuk / Math.max(im.naturalWidth, im.naturalHeight)), cv = D.createElement('canvas');
+        cv.width = Math.round(im.naturalWidth * sc); cv.height = Math.round(im.naturalHeight * sc); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        ok({url: url, kucuk: cv.toDataURL(f.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.85), oran: im.naturalWidth / im.naturalHeight, ad: f.name, px: {w: im.naturalWidth, h: im.naturalHeight}});
+      };
+      im.onerror = function () { red(new Error('Görsel okunamadı.')); };
+      im.src = url;
+    });
+  }
+  function yukleKutusu(tur, baslik, alt) {
+    var v = S[tur];
+    return '<label class="drop' + (v ? ' var' : '') + '"><input type="file" accept=".png,.jpg,.jpeg" data-tg="' + tur + '"><b>' + (v ? esc(v.ad) + ' eklendi' : baslik) + '</b><span class="small">' + (v ? 'Değiştirmek için tıklayın' : alt) + '</span></label>';
+  }
+  function yukleBagla(kok, sonra) {
+    kok.querySelectorAll('input[data-tg]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var tur = inp.getAttribute('data-tg');
+        gorselOku(inp.files[0], 1400).then(function (g) { S[tur] = g; sonra(); }, function (e) { alert(e.message); });
+      });
+    });
+  }
+
+  // ---- C) Yapay zekâ paneli
+  function yukleniyor(m) { return '<div class="tyuk"><i></i>' + m + '</div>'; }
+  function aiCiz(hata, bekle) {
+    sonOlcu = JSON.stringify(olcu());
+    var p = $('tAi'), o = olcu(), ornek = ORNEK[KOD] || ORNEK['afis-baski'], h = [];
+    if (!o) { p.innerHTML = '<div class="msg warn">Yapay zekâ tasarımı için önce yukarıdan ölçüyü (genişlik ve yükseklik) girin.</div>'; return; }
+    var olcuMetin = (o.G / 10).toLocaleString('tr-TR') + ' × ' + (o.Y / 10).toLocaleString('tr-TR') + ' cm';
+    if (S.onayli) {
+      var r = onizle(S.onayli.duzen, S.onayli.olcu);
+      p.innerHTML = '<div class="tbuyuk tonay"><div>' + r.svg + '</div><div class="tsag"><div class="msg ok">Tasarımınız onaylandı. Siparişinizle birlikte bize ulaşır.</div>' +
+        '<p class="small" style="margin:0">Önizlemedeki filigran yalnızca ekranda görünür. Ödemeniz alındıktan sonra tasarımınız filigransız, baskıya hazır olarak basılır.</p>' +
+        (S.onayli.olcu.G !== o.G || S.onayli.olcu.Y !== o.Y ? '<div class="msg warn">Ölçüyü değiştirdiniz. Tasarımı yeni ölçüye göre yeniden hazırlamak için “Tasarımı değiştir”e basın.</div>' : '') +
+        '<div class="tsatir"><button type="button" class="tbtn ghost" id="tDuzenle">Tasarımı değiştir</button></div></div></div>';
+      $('tDuzenle').onclick = function () { S.onayli = null; dosyaTemizle(); aiCiz(); };
+      return;
+    }
+    h.push('<div class="tai">');
+    if (S.secili >= 0 && !hata && !bekle) {
+      h.push('<p class="small" style="margin:0">Tasarım ölçüsü: <b>' + olcuMetin + '</b> · İsteğiniz: “' + esc(S.istek.slice(0, 140)) + (S.istek.length > 140 ? '…' : '') + '”</p>');
+    } else {
+    h.push('<p class="small" style="margin:0">Tasarım ölçüsü: <b>' + olcuMetin + '</b>. Ne istediğinizi kendi cümlelerinizle yazın; yazılacak isim, telefon ve adresi de ekleyin.</p>');
+    h.push('<textarea id="tIstek" maxlength="1500" placeholder="Örnek: ' + esc(ornek[0]) + '">' + esc(S.istek) + '</textarea>');
+    h.push('<div class="torn">' + ornek.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + esc(x) + '</button>'; }).join('') + '</div>');
+    h.push('<div class="tek">' + yukleKutusu('logo', 'Logonuz varsa ekleyin', 'İsteğe bağlı · PNG veya JPG') + (FOTO_UYGUN ? yukleKutusu('foto', 'Fotoğraf eklemek isterseniz', 'İsteğe bağlı · ürün, mekân, kişi') : '') + '</div>');
+    if (hata) h.push('<div class="msg bad">' + esc(hata) + '</div>');
+    if (bekle) h.push(yukleniyor(bekle));
+    else h.push('<div class="tsatir"><button type="button" class="tbtn" id="tHazirla">' + (S.taslaklar.length ? 'Yeni 3 taslak hazırla' : 'Taslakları hazırla') + '</button>' +
+      (S.taslaklar.length ? '<span class="small" style="margin:0">Yeni taslak hakkı: ' + Math.max(0, TASLAK_TUR_HAKKI - S.tur) + '</span>' : '') + '</div>');
+    }
+    if (S.taslaklar.length && S.secili < 0) {
+      h.push('<p style="margin-top:6px"><b style="font-weight:500">Beğendiğiniz taslağı seçin</b></p><div class="tgrid">' + S.taslaklar.map(function (d, i) {
+        var r = onizle(d, S.olcu); return '<div class="tkart" data-i="' + i + '">' + r.svg + '<button type="button" class="tbtn ghost" data-sec="' + i + '">Bunu seç</button></div>';
+      }).join('') + '</div>');
+    }
+    if (S.secili >= 0) {
+      var d = S.gecmis[S.gecmis.length - 1], r2 = onizle(d, S.olcu);
+      h.push('<div class="tbuyuk"><div>' + r2.svg + '</div><div class="tsag">' +
+        (r2.tasan ? '<div class="msg warn">Bazı yazılar kenara çok yakın; kesimde kırpılabilir. “Yazıları kenardan biraz içeri al” diye yazabilirsiniz.</div>' : '') +
+        (r2.cakisan ? '<div class="msg warn">Bazı yazılar üst üste biniyor. “Yazılar birbirine binmesin” diye yazabilirsiniz.</div>' : '') +
+        '<label class="small" style="margin:0" for="tDeg">Değiştirmek istediğiniz bir şey var mı?</label>' +
+        '<textarea id="tDeg" maxlength="600" placeholder="Örnek: Başlığı büyüt, rengi koyu yeşil yap, telefonu en alta al"></textarea>' +
+        '<div class="tsatir"><button type="button" class="tbtn ghost" id="tDegistir"' + (S.degisiklik >= DEGISIKLIK_HAKKI || bekle ? ' disabled' : '') + '>Değiştir</button>' +
+        (S.gecmis.length > 1 ? '<button type="button" class="tbtn ghost" id="tGeri">Önceki hâline dön</button>' : '') +
+        '<span class="small" style="margin:0">Kalan değişiklik hakkı: ' + Math.max(0, DEGISIKLIK_HAKKI - S.degisiklik) + '</span></div>' +
+        '<button type="button" class="tbtn" id="tOnay">Bu tasarımı onayla</button>' +
+        '<button type="button" class="tbtn ghost" id="tDiger">Diğer taslaklara dön</button></div></div>');
+    }
+    h.push('<p class="small" style="margin:0">Taslaklar ücretsizdir; yalnızca baskıyı ödersiniz. Önizlemede filigran vardır, ödemeden sonra tasarımınız filigransız basılır. Bilinen marka logoları ve başkasına ait tasarımlar kullanılamaz.</p>');
+    h.push('</div>');
+    p.innerHTML = h.join('');
+    var ist = $('tIstek'); if (ist) ist.addEventListener('input', function () { S.istek = ist.value; });
+    p.querySelectorAll('.torn button').forEach(function (b) { b.onclick = function () { S.istek = ornek[+b.getAttribute('data-i')]; ist.value = S.istek; ist.focus(); }; });
+    yukleBagla(p, function () { aiCiz(); });
+    if ($('tHazirla')) $('tHazirla').onclick = taslakIste;
+    p.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { S.secili = +b.getAttribute('data-sec'); S.gecmis = [S.taslaklar[S.secili]]; aiCiz(); }; });
+    if ($('tDegistir')) $('tDegistir').onclick = degistir;
+    if ($('tGeri')) $('tGeri').onclick = function () { S.gecmis.pop(); aiCiz(); };
+    if ($('tDiger')) $('tDiger').onclick = function () { S.secili = -1; S.gecmis = []; aiCiz(); };
+    if ($('tOnay')) $('tOnay').onclick = function () { onayla(S.gecmis[S.gecmis.length - 1], S.olcu); };
+  }
+  function istek(veri) {
+    return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(veri)})
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.message || 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.'); return j; }); });
+  }
+  function temelVeri(o) {
+    return {urun: KOD, genislik: o.G, yukseklik: o.Y, istek: S.istek, gorseller: {logo: !!S.logo, foto: !!S.foto, logoOran: S.logo ? S.logo.oran : 1, fotoOran: S.foto ? S.foto.oran : 1}};
+  }
+  function taslakIste() {
+    var o = olcu(); if (!o) return aiCiz();
+    if ((S.istek || '').trim().length < 3) return aiCiz('Ne tasarlamak istediğinizi birkaç kelimeyle yazın.');
+    if (S.tur >= TASLAK_TUR_HAKKI) return aiCiz('Yeni taslak hakkınız doldu. Taslaklardan birini seçip değişiklik isteyebilir ya da WhatsApp\'tan bize yazabilirsiniz.');
+    aiCiz(null, 'Taslaklarınız hazırlanıyor… Bu 10–30 saniye sürebilir.');
+    istek(temelVeri(o)).then(function (j) {
+      return T.hazirla(j.taslaklar).then(function () {
+        S.tur++; sayacSakla(); S.olcu = o; S.taslaklar = j.taslaklar; S.secili = -1; S.gecmis = []; aiCiz();
+        var g = D.querySelector('.tgrid'); if (g) g.scrollIntoView({behavior: 'smooth', block: 'start'});
+      });
+    }).catch(function (e) { aiCiz(e.message); });
+  }
+  function degistir() {
+    var t = ($('tDeg').value || '').trim(); if (t.length < 2) return;
+    if (S.degisiklik >= DEGISIKLIK_HAKKI) return;
+    var v = temelVeri(S.olcu); v.onceki = S.gecmis[S.gecmis.length - 1]; v.degisiklik = t;
+    var btn = $('tDegistir'); btn.disabled = true; btn.textContent = 'Değiştiriliyor…';
+    istek(v).then(function (j) {
+      return T.hazirla(j.taslaklar).then(function () { S.degisiklik++; sayacSakla(); S.gecmis.push(j.taslaklar[0]); aiCiz(); });
+    }).catch(function (e) { aiCiz(e.message); });
+  }
+
+  // ---- B) Hazır şablon: kısa form + 6 şablon × renk paleti, aynı motorla
+  var PALET = [['#0F2A44', '#E8B04B', '#FFFFFF'], ['#1E5B45', '#F4F1EA', '#C9A24A'], ['#111111', '#FFFFFF', '#D9772B'], ['#7A1F2B', '#F4F1EA', '#111111'], ['#2F6FB0', '#FFFFFF', '#0F2A44'], ['#F4F1EA', '#3A3835', '#B08A3E']];
+  var SF = {baslik: '', alt: '', bilgi: '', palet: 0, secili: 0, font: 'Montserrat'};
+  function sablonlar(o, f) {
+    var G = o.G, Y = o.Y, m = Math.min(G, Y), gv = guvenli(o), p = PALET[f.palet], dik = Y > G * 1.2;
+    var b = f.baslik || 'Başlığınız', a = f.alt || '', bi = f.bilgi || '', tek = KOD === 'folyo-yazi-kesim';
+    var bb = Math.min(m * 0.22, G * 0.9 / Math.max(4, b.length) * 1.7), ab = bb * 0.45, ib = bb * 0.36, W = G - 2 * gv;
+    function y(t, yy, boy, renk, font, kalin) { return t ? {tur: 'yazi', metin: t, x: G / 2, y: yy, boyut: boy, font: font || f.font, kalin: kalin !== false, renk: renk, hiza: 'orta', genislik: W} : null; }
+    function dz(ad, zemin, og) { return {ad: ad, zemin: tek ? '#FFFFFF' : zemin, ogeler: og.filter(Boolean).map(function (x) { if (tek && x.renk) x.renk = '#111111'; return x; })}; }
+    var orta = Y / 2, ust = dik ? Y * 0.3 : Y * 0.42;
+    var L = [
+      dz('Sade', '#FFFFFF', [y(b, ust, bb, p[0]), y(a, ust + bb * 0.9, ab, '#3A3835', null, false), {tur: 'cizgi', x1: G * 0.3, y1: ust + bb * 1.4, x2: G * 0.7, y2: ust + bb * 1.4, renk: p[1] === '#FFFFFF' ? p[0] : p[1], kalinlik: Math.max(0.3, m * 0.006)}, y(bi, Y - gv - ib * 0.6, ib, p[0], null, false)]),
+      dz('Bant', '#FFFFFF', [tek ? null : {tur: 'kutu', x: 0, y: 0, w: G, h: Y * (dik ? 0.32 : 0.45), renk: p[0]}, y(b, Y * (dik ? 0.2 : 0.28), bb, tek ? '#111111' : (p[0] === '#F4F1EA' ? '#111111' : '#FFFFFF')), y(a, Y * (dik ? 0.47 : 0.62), ab, p[0], null, false), y(bi, Y - gv - ib * 0.6, ib, '#3A3835', null, false)]),
+      dz('Koyu', p[0], [y(b, ust, bb, p[1] === '#FFFFFF' ? p[1] : p[1]), y(a, ust + bb, ab, p[2] === '#FFFFFF' ? '#FFFFFF' : p[2], null, false), y(bi, Y - gv - ib * 0.6, ib, p[1], null, false)]),
+      dz('Çerçeve', p[1] === '#FFFFFF' ? '#FFFFFF' : p[1], [{tur: 'cerceve', x: gv, y: gv, w: G - 2 * gv, h: Y - 2 * gv, renk: p[0], kalinlik: Math.max(0.5, m * 0.012), yaricap: m * 0.02}, y(b, orta - bb * 0.2, bb * 0.9, p[0], 'Playfair Display'), y(a, orta + bb * 0.7, ab, '#3A3835', null, false), y(bi, Y - gv * 2 - ib, ib, p[0], null, false)]),
+      dz('Şerit', '#FFFFFF', [tek ? null : (dik ? {tur: 'kutu', x: 0, y: Y - Y * 0.18, w: G, h: Y * 0.18, renk: p[0]} : {tur: 'kutu', x: 0, y: 0, w: G * 0.08, h: Y, renk: p[0]}), y(b, ust, bb, '#111111'), y(a, ust + bb * 0.9, ab, p[0], null, false), y(bi, dik ? Y - Y * 0.09 + ib * 0.35 : Y - gv - ib * 0.6, ib, dik && !tek ? '#FFFFFF' : '#3A3835', null, false)]),
+      dz('Daire', p[1] === '#FFFFFF' ? '#FFFFFF' : p[1], [tek ? null : {tur: 'daire', cx: G / 2, cy: ust - bb * 0.3, r: Math.min(G * 0.42, (dik ? Y * 0.22 : Y * 0.34)), renk: p[0]}, y(b, ust, bb * 0.8, tek ? '#111111' : '#FFFFFF'), y(a, (dik ? Y * 0.62 : Y * 0.85) - ib, ab, p[0], null, false), y(bi, Y - gv - ib * 0.6, ib, '#3A3835', null, false)])
+    ];
+    if (S.logo) L.forEach(function (d) { d.ogeler.push({tur: 'gorsel', kaynak: 'logo', x: G / 2 - m * 0.12, y: gv, w: m * 0.24, h: m * 0.12}); });
+    return L;
+  }
+  function sablonCiz() {
+    sonOlcu = JSON.stringify(olcu());
+    var p = $('tSablon'), o = olcu();
+    if (!o) { p.innerHTML = '<div class="msg warn">Şablonları görmek için önce yukarıdan ölçüyü (genişlik ve yükseklik) girin.</div>'; return; }
+    if (S.onayli) {
+      var r = onizle(S.onayli.duzen, S.onayli.olcu);
+      p.innerHTML = '<div class="tbuyuk tonay"><div>' + r.svg + '</div><div class="tsag"><div class="msg ok">Tasarımınız hazır. Siparişinizle birlikte bize ulaşır.</div><p class="small" style="margin:0">Filigran yalnızca ekranda görünür; ödemeden sonra tasarımınız filigransız basılır.</p><div class="tsatir"><button type="button" class="tbtn ghost" id="tSDuz">Tasarımı değiştir</button></div></div></div>';
+      $('tSDuz').onclick = function () { S.onayli = null; dosyaTemizle(); sablonCiz(); };
+      return;
+    }
+    var L = sablonlar(o, SF);
+    p.innerHTML = '<div class="tai"><div class="tform"><label class="gen">Başlık (en büyük yazı)<input id="sfB" maxlength="60" value="' + esc(SF.baslik) + '" placeholder="ör. Moda Kahve"></label>' +
+      '<label>Alt yazı<input id="sfA" maxlength="80" value="' + esc(SF.alt) + '" placeholder="ör. Taze kahve, ev yapımı tatlılar"></label>' +
+      '<label>Bilgi satırı<input id="sfI" maxlength="80" value="' + esc(SF.bilgi) + '" placeholder="ör. 0532 000 00 00 · Kadıköy"></label></div>' +
+      (KOD === 'folyo-yazi-kesim' ? '' : '<div><p class="small" style="margin:0 0 6px">Renk</p><div class="tpal">' + PALET.map(function (pl, i) { return '<label><input type="radio" name="sfP" value="' + i + '"' + (i === SF.palet ? ' checked' : '') + '><span>' + pl.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span></label>'; }).join('') + '</div></div>') +
+      '<div class="tek">' + yukleKutusu('logo', 'Logonuz varsa ekleyin', 'İsteğe bağlı · PNG veya JPG') + '</div>' +
+      '<div class="tgrid" id="sfGrid"></div><button type="button" class="tbtn" id="sfOnay">Seçili şablonla devam et</button>' +
+      '<p class="small" style="margin:0">Önizlemede filigran vardır; ödemeden sonra tasarımınız filigransız basılır.</p></div>';
+    function grid() {
+      var L2 = sablonlar(o, SF);
+      $('sfGrid').innerHTML = L2.map(function (d, i) { return '<div class="tkart' + (i === SF.secili ? ' on' : '') + '" data-i="' + i + '">' + onizle(d, o).svg + '<small>' + (i + 1) + '. ' + d.ad + '</small></div>'; }).join('');
+      $('sfGrid').querySelectorAll('.tkart').forEach(function (k) { k.onclick = function () { SF.secili = +k.getAttribute('data-i'); grid(); }; });
+    }
+    T.hazirla(L).then(grid); grid();
+    [['sfB', 'baslik'], ['sfA', 'alt'], ['sfI', 'bilgi']].forEach(function (x) { $(x[0]).addEventListener('input', function (e) { SF[x[1]] = e.target.value; grid(); }); });
+    p.querySelectorAll('input[name=sfP]').forEach(function (r) { r.addEventListener('change', function () { SF.palet = +r.value; grid(); }); });
+    yukleBagla(p, sablonCiz);
+    $('sfOnay').onclick = function () { if (!SF.baslik.trim()) { $('sfB').focus(); $('sfB').setAttribute('aria-invalid', 'true'); return; } onayla(sablonlar(o, SF)[SF.secili], o); };
+  }
+
+  // Ölçü değişince açık panel yenilenir
+  var sonOlcu = '';
+  ['en', 'boy'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', function () {
+    var o = JSON.stringify(olcu()); if (o === sonOlcu) return; sonOlcu = o; // aynı ölçüde yeniden çizme (tıklamayı yutmasın)
+    if (S.mod === 'ai') aiCiz(); if (S.mod === 'sablon') sablonCiz();
+  }); });
+  T.hazirla([]);
+})();

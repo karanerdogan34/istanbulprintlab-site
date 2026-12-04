@@ -96,12 +96,14 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   function mesaj(o) {
     o = o || {};
     var urun = temiz((document.querySelector('h1') || {}).textContent);
-    var s = secimler(), f = fiyatSatirlari(), pdf = document.getElementById('pdfIndir');
+    var s = secimler(), f = fiyatSatirlari();
     var m = o.sunucu ? [] : [o.no ? 'Merhaba, istanbulprintlab.com üzerinden ' + o.no + ' numaralı sipariş talebimi gönderdim.' : 'Merhaba, istanbulprintlab.com üzerinden sipariş talebi göndermek istiyorum.', '', 'Ürün: ' + urun];
     if (s.satir.length) m.push(m.length ? '' : null, 'Seçimler:', s.satir.map(function (x) { return '• ' + x; }).join('\n'));
     f = f.filter(function (x) { return s.satir.indexOf(x) < 0; });
     if (f.length) m.push('', 'Ön hesaplama:', f.map(function (x) { return '• ' + x; }).join('\n'));
-    if (pdf && gorunur(pdf)) m.push('', o.sunucu ? 'Baskı dosyası: sitede tasarlandı (PDF siteden yüklenir).' : 'Baskı dosyam sitede tasarladığım PDF.');
+    var tOzet = typeof window.IPLTasarimOzet === 'function' ? window.IPLTasarimOzet() : '';
+    if (tOzet) m.push('', tOzet);
+    else if (sitedeKartvizit()) m.push('', o.sunucu ? 'Baskı dosyası: sitede tasarlandı (PDF siteden yüklenir).' : 'Baskı dosyam sitede tasarladığım PDF.');
     else if (s.dosyalar.length) m.push('', 'Baskı dosyası: ' + s.dosyalar.join(', '));
     if (document.querySelector('#dosyaSonuc .msg.warn')) m.push('', 'Dosya ön kontrolünde uyarı çıktı; dosyanın kontrol edilmesi gerekiyor.');
     if (!o.sunucu) m.push('', 'Seçimlerimi ve yazımları kontrol edip onayladım.');
@@ -136,9 +138,11 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var kutu = inp.closest('label');
     if (kutu) kutu.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) sonDosya[inp.id] = f; }, true);
   });
+  function sitedeKartvizit() { var p = document.getElementById('pdfIndir'); return !!(p && p.style.display !== 'none'); } // müşteriye indirme düğmesi gösterilmez; yalnızca durum için okunur
   function seciliDosya() {
-    var pdf = document.getElementById('pdfIndir');
-    if (pdf && gorunur(pdf) && typeof window.IPLPdfUret === 'function') // sitede tasarlanan kartvizit / davetiye
+    var td = typeof window.IPLTasarimDosya === 'function' ? window.IPLTasarimDosya() : null; // yapay zekâ / hazır şablon tasarımı: filigransız baskı PDF'i
+    if (td) return td;
+    if (sitedeKartvizit() && typeof window.IPLPdfUret === 'function') // sitede tasarlanan kartvizit / davetiye
       return window.IPLPdfUret().then(function (b) { return b ? { blob: b, ad: (temiz((document.querySelector('h1') || {}).textContent) || 'baski').toLocaleLowerCase('tr-TR').replace(/[^a-z0-9ğüşıöç]+/g, '-').replace(/^-|-$/g, '') + '.pdf', tur: 'application/pdf' } : null; });
     var bulunan = null;
     form.querySelectorAll('input[type=file]').forEach(function (inp) {

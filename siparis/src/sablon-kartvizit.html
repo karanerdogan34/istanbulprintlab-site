@@ -29,6 +29,7 @@
 @font-face{font-family:'Lora';font-weight:700;font-display:swap;src:url('fontlar/Lora-700.woff') format('woff')}
 @font-face{font-family:'Merriweather';font-weight:400;font-display:swap;src:url('fontlar/Merriweather-400.woff') format('woff')}
 @font-face{font-family:'Merriweather';font-weight:700;font-display:swap;src:url('fontlar/Merriweather-700.woff') format('woff')}
+#pdfIndir{display:none!important}
 </style>
 <style>
 __CSS__
@@ -297,7 +298,7 @@ function ciz(){
   h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
   $('ozetIc').innerHTML = h; $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
-  $('pdfSonuc').innerHTML = pdfAd ? '<div class="msg warn">'+esc(pdfAd)+' alındı. PDF dosyaları operatörümüz tarafından ölçü, taşma payı ve yazı kontrolünden geçirilir; sorun varsa üretimden önce sizinle iletişime geçilir.</div>' : '';
+  $('pdfSonuc').innerHTML = pdfAd && !/^yapay-zeka-tasarimi/.test(pdfAd) ? '<div class="msg warn">'+esc(pdfAd)+' alındı. PDF dosyaları operatörümüz tarafından ölçü, taşma payı ve yazı kontrolünden geçirilir; sorun varsa üretimden önce sizinle iletişime geçilir.</div>' : '';
   var dosyaTamam = m==='sablon' ? eksik.length===0 : !!pdfAd;
   $('pdfIndir').style.display = (m==='sablon' && dosyaTamam) ? '' : 'none';
   var hazir = dosyaTamam && $('onay').checked;
@@ -309,7 +310,7 @@ $('f').addEventListener('input', function(e){ if (e.target.id && e.target.id.ind
 $('f').addEventListener('change', function(e){ if (e.target.name==='renk' || e.target.name==='zemin' || e.target.name==='font') tplCiz(); ciz(); });
 $('logo').addEventListener('change', function(e){ var f=e.target.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ var im=new Image(); im.onload=function(){ logoPx=Math.max(im.naturalWidth, im.naturalHeight); logoURL=rd.result; tplCiz(); ciz(); }; im.src=rd.result; }; rd.readAsDataURL(f); });
 function pdfAl(f){ if(!f) return; if(!/\.pdf$/i.test(f.name)){ $('pdfSonuc').innerHTML='<div class="msg bad">Yalnızca PDF dosyası yükleyin.</div>'; return; } pdfAd=f.name; ciz(); }
-$('pdf').addEventListener('change', function(e){ pdfAl(e.target.files[0]); });
+$('pdf').addEventListener('change', function(e){ if (!e.target.files[0] && e.target.dataset.iplTemizle) { delete e.target.dataset.iplTemizle; pdfAd = null; ciz(); return; } pdfAl(e.target.files[0]); });
 var drop=$('drop');
 ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('on');});});
 ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('on');});});
@@ -338,6 +339,7 @@ if (document.fonts && document.fonts.load) Promise.all(FONTLAR.map(function(f){ 
 if (YABANCI) { $('s-ulke').style.display = ''; $('ulkeler').addEventListener('change', function(){ YD = document.querySelector('input[name=ulke]:checked').value === 'yd'; ydCiz(); }); }
 })();
 </script>
+<script>__TASARIM__</script>
 <script>__WA__</script>
 </body>
 </html>

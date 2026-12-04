@@ -275,7 +275,7 @@ function dosyaAl(file){
 }
 $('f').addEventListener('input', ciz);
 $('f').addEventListener('change', ciz);
-$('dosya').addEventListener('change', function(e){ dosyaAl(e.target.files[0]); });
+$('dosya').addEventListener('change', function(e){ if (!e.target.files[0] && e.target.dataset.iplTemizle) { delete e.target.dataset.iplTemizle; dosya = null; $('dosyaSonuc').innerHTML = ''; ciz(); return; } dosyaAl(e.target.files[0]); });
 var drop=$('drop');
 ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('on');});});
 ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('on');});});
@@ -287,6 +287,7 @@ ciz();
 if (YABANCI) { $('s-ulke').style.display = ''; $('ulkeler').addEventListener('change', function(){ YD = document.querySelector('input[name=ulke]:checked').value === 'yd'; ydCiz(); }); }
 })();
 </script>
+<script>__TASARIM__</script>
 <script>__WA__</script>
 </body>
 </html>

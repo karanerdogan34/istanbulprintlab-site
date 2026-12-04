@@ -48,7 +48,7 @@ Kurallar:
 - Fontlar yalnızca: ${FONTLAR.join(', ')}.
 - Önemli yazılar ve görseller kenarlardan en az "guvenli" mm içeride kalsın. Zemin rengi kenara kadar taşar, ayrıca kutu vermeye gerek yok.
 - Okunaklılık: zemin ile yazı arasında güçlü kontrast. Büyük ölçülerde (afiş, branda, roll-up) ana başlık uzaktan okunacak kadar büyük olsun.
-- En fazla 30 öğe. Sade, profesyonel, modern; kalabalık yapma. Türkçe karakterleri doğru yaz (ç ğ ı İ ö ş ü).
+- En fazla 30 öğe. Sade, profesyonel, modern; kalabalık yapma. Yazılar birbirinin üstüne binmesin; satırlar arasında boşluk bırak (alt satırın y değeri, üst satırın y + boyut × 1,3 değerinden büyük olsun). Türkçe karakterleri doğru yaz (ç ğ ı İ ö ş ü).
 - Müşterinin verdiği yazıları (firma adı, telefon, adres) aynen kullan; uydurma bilgi (telefon, adres, web sitesi) ekleme. Gerekirse "Firma Adı" gibi açıkça yer tutucu yaz.
 - Bilinen markaların logosunu, amblemini, karakterini taklit etme; başka bir markanın adını müşterinin markası gibi kullanma. Yasa dışı, nefret içeren, müstehcen içerik üretme; böyle bir istekte {"hata":"uygun-degil"} döndür.
 - "folyo-yazi-kesim" ürününde zemin "#FFFFFF" olur ve yalnızca TEK RENK yazı/şekil kullanılır (kesim plotteri renk basmaz); görsel ve saydamlık kullanma.
