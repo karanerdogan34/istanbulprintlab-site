@@ -84,7 +84,9 @@ export function duzenSuz(d, G, Y, gorseller) {
     } else continue;
     cikti.ogeler.push(s);
   }
-  return cikti.ogeler.length ? cikti : null;
+  if (!cikti.ogeler.length) return null;
+  if (d.arka && typeof d.arka === 'object' && !d.__arka) { const a = duzenSuz({ ...d.arka, __arka: true }, G, Y, gorseller); if (a) cikti.arka = { zemin: a.zemin, ogeler: a.ogeler }; }
+  return cikti;
 }
 
 function jsonCikar(metin) {
@@ -106,6 +108,7 @@ export default async (req) => {
   const istek = String(g.istek || '').trim().slice(0, 1500);
   const degisiklik = String(g.degisiklik || '').trim().slice(0, 600);
   const gorseller = { logo: !!(g.gorseller && g.gorseller.logo), foto: !!(g.gorseller && g.gorseller.foto) };
+  const cift = !!g.cift && ['kartvizit-baski', 'davetiye-baski', 'afis-baski', 'poster-baski', 'foreks-baski', 'fotoblok-baski', 'sticker-etiket-baski'].includes(urun);
   const oranlar = { logo: kirp(g.gorseller && g.gorseller.logoOran, 0.05, 20), foto: kirp(g.gorseller && g.gorseller.fotoOran, 0.05, 20) };
   if (istek.length < 3) return json({ message: 'Ne tasarlamak istediğinizi birkaç kelimeyle yazın.' }, 400);
   const onceki = degisiklik ? duzenSuz(g.onceki, G, Y, gorseller) : null;
@@ -125,11 +128,12 @@ export default async (req) => {
   const bilgi = [
     `Ürün: ${URUNLER[urun]} (${urun}). Tasarım alanı: G=${G} mm, Y=${Y} mm. guvenli=${Math.round(guvenli)} mm.`,
     gorseller.logo ? `Müşteri logo yükledi (en/boy oranı ${oranlar.logo.toFixed(2)}); "gorsel" öğesiyle kaynak "logo" kullanabilirsin.` : 'Logo yüklenmedi; "gorsel" öğesi kullanma, firma adını yazıyla tasarla.',
+    cift ? 'ÇİFT YÖNLÜ BASKI: Her düzene "arka" alanı ekle: "arka": {"zemin": "#RRGGBB", "ogeler": [ ... ]} (aynı ölçü ve aynı kurallar). Arka yüz ön yüzle aynı renk ve font ailesini kullansın, ama ön yüzü tekrarlamasın: kartvizitte arka yüzde genellikle logo/firma adı büyük ve ortada ya da iletişim bilgileri; davetiyede program, adres veya kısa bir not. Bilgi uydurma; müşterinin vermediği bilgi için arka yüzü sade tut.' : '',
     gorseller.foto ? `Müşteri fotoğraf yükledi (en/boy oranı ${oranlar.foto.toFixed(2)}); kaynak "foto" ile kullanabilirsin.` : '',
     `Müşterinin isteği: """${istek}"""`,
   ].filter(Boolean).join('\n');
   const mesaj = onceki
-    ? bilgi + `\n\nMüşterinin seçtiği taslak:\n${JSON.stringify(onceki)}\n\nİstenen değişiklik: """${degisiklik}"""\nBu taslağı yalnızca istenen değişikliği yaparak güncelle; geri kalanını koru. Tek düzen döndür: {"ad":..,"zemin":..,"ogeler":[..]}`
+    ? bilgi + `\n\nMüşterinin seçtiği taslak:\n${JSON.stringify(onceki)}\n\nİstenen değişiklik: """${degisiklik}"""\nBu taslağı yalnızca istenen değişikliği yaparak güncelle; geri kalanını koru. Tek düzen döndür: {"ad":..,"zemin":..,"ogeler":[..]${cift ? ',"arka":{"zemin":..,"ogeler":[..]}' : ''}}`
     : bilgi + '\n\nBirbirinden belirgin biçimde farklı 3 taslak üret (renk, yerleşim ve font açısından). Biçim: {"taslaklar":[düzen, düzen, düzen]}';
 
   let r, j;
@@ -137,7 +141,7 @@ export default async (req) => {
     r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, max_tokens: onceki ? 2500 : 6000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: (onceki ? 2500 : 6000) * (cift ? 2 : 1), system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
     });
     j = await r.json();
   } catch (_) { return json({ message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }, 502); }

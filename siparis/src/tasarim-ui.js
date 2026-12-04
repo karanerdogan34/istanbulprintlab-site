@@ -51,7 +51,14 @@
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function gorseller(onizleme) { var g = {}; if (S.logo) g.logo = onizleme ? S.logo.kucuk : S.logo.url; if (S.foto) g.foto = onizleme ? S.foto.kucuk : S.foto.url; return g; }
-  function onizle(d, o) { return T.svg(d, sec(o, {filigran: true})); }
+  function cift() { var r = D.querySelector('input[name=yon]:checked'); return !!(r && r.value === 'cift'); }
+  // Önizleme: çift yönde ön ve arka yüz yan yana (altında yazıyla)
+  function onizle(d, o) {
+    var on = T.svg(d, sec(o, {filigran: true}));
+    if (!cift() || !d.arka) return on;
+    var ar = T.svg(d.arka, sec(o, {filigran: true}));
+    return {svg: '<div class="tyuzler"><figure>' + on.svg + '<figcaption>Ön yüz</figcaption></figure><figure>' + ar.svg + '<figcaption>Arka yüz</figcaption></figure></div>', tasan: on.tasan || ar.tasan, cakisan: on.cakisan || ar.cakisan};
+  }
 
   // ---- arayüz
   var css = D.createElement('style');
@@ -68,7 +75,7 @@
     '.tform{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}.tform input{font:inherit;font-size:17px;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 12px}' +
     '.tform .gen{grid-column:1/-1}.tpal{display:flex;gap:8px;flex-wrap:wrap}.tpal label{cursor:pointer}.tpal input{position:absolute;opacity:0}.tpal span{display:flex;width:56px;height:30px;border-radius:6px;overflow:hidden;border:2px solid transparent}' +
     '.tpal span i{flex:1}.tpal input:checked+span{border-color:var(--ink)}' +
-    '.tlink{font:inherit;font-size:15px;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer}.tsablonbuyuk{max-width:560px}.tsablonbuyuk svg{width:100%;height:auto;display:block;box-shadow:0 2px 10px rgba(0,0,0,.15)}' +
+    '.tyuzler{display:grid;gap:8px}.tyuzler figure{margin:0}.tyuzler figcaption{font-size:13px;color:var(--mute);margin-top:4px}.tlink{font:inherit;font-size:15px;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer}.tsablonbuyuk{max-width:560px}.tsablonbuyuk svg{width:100%;height:auto;display:block;box-shadow:0 2px 10px rgba(0,0,0,.15)}' +
     '@media (max-width:700px){.tsec{grid-template-columns:1fr}.tgrid{grid-template-columns:1fr 1fr}.tgrid.tek-sutun{grid-template-columns:1fr}.tbuyuk{grid-template-columns:1fr}.tek{grid-template-columns:1fr}.tform{grid-template-columns:1fr}}';
   D.head.appendChild(css);
 
@@ -165,7 +172,7 @@
   window.IPLTasarimDosya = function () {
     if (!S.onayli || S.mod === 'dosya') return null;
     var o = S.onayli.olcu;
-    return T.pdf(S.onayli.duzen, {G: o.G, Y: o.Y, gorseller: gorseller(false), guvenli: guvenli(o)}).then(function (r) {
+    return T.pdf(S.onayli.duzen, {G: o.G, Y: o.Y, gorseller: gorseller(false), guvenli: guvenli(o), cift: cift()}).then(function (r) {
       if (!r || !r.blob) return null;
       return {blob: r.blob, ad: KOD + '-' + (S.mod === 'ai' ? 'yapay-zeka' : 'sablon') + '-tasarim-' + (o.G < 300 ? o.G + 'x' + o.Y + 'mm' : Math.round(o.G / 10) + 'x' + Math.round(o.Y / 10) + 'cm') + '.pdf', tur: 'application/pdf'};
     });
@@ -238,13 +245,14 @@
     if (S.secili >= 0) {
       var d = S.gecmis[S.gecmis.length - 1], r2 = onizle(d, S.olcu);
       h.push('<div class="tbuyuk"><div>' + r2.svg + '</div><div class="tsag">' +
+        (cift() && !d.arka ? '<div class="msg warn">Çift yön seçtiniz; bu tasarımın arka yüzü yok. <button type="button" class="tlink" id="tArka">Arka yüzü tasarla</button> (değişiklik hakkınızdan düşmez)</div>' : '') +
         (r2.cakisan || r2.tasan ? '<div class="msg warn">' + (r2.cakisan ? 'Bazı yazılar üst üste biniyor.' : 'Bazı yazılar kenara çok yakın.') + ' <button type="button" class="tlink" id="tOto">Otomatik düzelt</button> (değişiklik hakkınızdan düşmez)</div>' : '') +
         '<label class="small" style="margin:0" for="tDeg">Değiştirmek istediğiniz bir şey var mı?</label>' +
         '<textarea id="tDeg" maxlength="600" placeholder="Örnek: Başlığı büyüt, rengi koyu yeşil yap, telefonu en alta al"></textarea>' +
         '<div class="tsatir"><button type="button" class="tbtn ghost" id="tDegistir"' + (S.degisiklik >= DEGISIKLIK_HAKKI || bekle ? ' disabled' : '') + '>Değiştir</button>' +
         (S.gecmis.length > 1 ? '<button type="button" class="tlink" id="tGeri">Önceki hâline dön</button>' : '') + '</div>' +
         (DEGISIKLIK_HAKKI - S.degisiklik <= 5 ? '<span class="small" style="margin:0">Kalan değişiklik hakkı: ' + Math.max(0, DEGISIKLIK_HAKKI - S.degisiklik) + '</span>' : '') +
-        '<button type="button" class="tbtn" id="tOnay"' + (r2.cakisan ? ' disabled title="Önce üst üste binen yazıları düzeltin"' : '') + '>Bu tasarımı onayla</button>' +
+        '<button type="button" class="tbtn" id="tOnay"' + (r2.cakisan || (cift() && !d.arka) ? ' disabled title="Önce üst üste binen yazıları düzeltin"' : '') + '>Bu tasarımı onayla</button>' +
         '<button type="button" class="tlink" id="tDiger">Diğer taslaklara dön</button></div></div>');
     }
     h.push('<p class="small" style="margin:0">Taslaklar ücretsizdir; yalnızca baskıyı ödersiniz. Önizlemede filigran vardır, ödemeden sonra tasarımınız filigransız basılır. Bilinen marka logoları ve başkasına ait tasarımlar kullanılamaz.</p>');
@@ -256,6 +264,7 @@
     if ($('tHazirla')) $('tHazirla').onclick = taslakIste;
     p.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { S.secili = +b.getAttribute('data-sec'); S.gecmis = [S.taslaklar[S.secili]]; aiCiz(); }; });
     if ($('tDegistir')) $('tDegistir').onclick = function () { degistir(); };
+    if ($('tArka')) $('tArka').onclick = function () { degistir('Bu tasarıma uyumlu bir arka yüz ekle ("arka" alanı); ön yüzü değiştirme.', true); };
     if ($('tOto')) $('tOto').onclick = function () { degistir('Yazılar birbirinin üstüne binmesin ve kenarlardan güvenli uzaklıkta dursun; bunun dışında hiçbir şeyi değiştirme.', true); };
     if ($('tGeri')) $('tGeri').onclick = function () { S.gecmis.pop(); aiCiz(); };
     if ($('tDiger')) $('tDiger').onclick = function () { S.secili = -1; S.gecmis = []; aiCiz(); };
@@ -266,7 +275,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.message || 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.'); return j; }); });
   }
   function temelVeri(o) {
-    return {urun: KOD, genislik: o.G, yukseklik: o.Y, istek: S.istek, gorseller: {logo: !!S.logo, foto: !!S.foto, logoOran: S.logo ? S.logo.oran : 1, fotoOran: S.foto ? S.foto.oran : 1}};
+    return {urun: KOD, cift: cift(), genislik: o.G, yukseklik: o.Y, istek: S.istek, gorseller: {logo: !!S.logo, foto: !!S.foto, logoOran: S.logo ? S.logo.oran : 1, fotoOran: S.foto ? S.foto.oran : 1}};
   }
   function taslakIste() {
     var o = olcu(); if (!o) return aiCiz();
@@ -361,6 +370,10 @@
 
   // Ölçü değişince açık panel yenilenir
   var sonOlcu = '';
+  D.querySelectorAll('input[name=yon]').forEach(function (r) { r.addEventListener('change', function () { // tek/çift yön değişti
+    if (S.onayli && S.mod === 'ai' && cift() && !S.onayli.duzen.arka) { S.onayli = null; dosyaTemizle(); }
+    if (S.mod === 'ai') aiCiz();
+  }); });
   ['en', 'boy'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', function () {
     var o = JSON.stringify(olcu()); if (o === sonOlcu) return; sonOlcu = o; // aynı ölçüde yeniden çizme (tıklamayı yutmasın)
     if (S.onayli && o !== JSON.stringify(S.onayli.olcu)) { // ölçü değişti: eski onay geçersiz, tasarım yeni ölçüye göre yeniden hazırlanmalı

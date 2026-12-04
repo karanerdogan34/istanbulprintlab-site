@@ -40,7 +40,7 @@
     if (!hazirSoz) hazirSoz = scriptYukle(yol + 'opentype.min.js');
     return hazirSoz.then(function () {
       var is = [fontAl('Montserrat', true)];
-      (duzenler || []).forEach(function (d) { (d && d.ogeler || []).forEach(function (o) { if (o.tur === 'yazi') is.push(fontAl(o.font, o.kalin)); }); });
+      (duzenler || []).forEach(function (d) { ((d && d.ogeler || []).concat(d && d.arka && d.arka.ogeler || [])).forEach(function (o) { if (o.tur === 'yazi') is.push(fontAl(o.font, o.kalin)); }); });
       return Promise.all(is);
     });
   }
@@ -141,9 +141,10 @@
   // Baskı PDF'i: filigransız SVG → IPLKartvizitPDF (her ölçü)
   function pdf(duzen, sec) {
     return hazirla([duzen]).then(function () {
-      var s = svg(duzen, {G: sec.G, Y: sec.Y, filigran: false, gorseller: sec.gorseller, guvenli: sec.guvenli}).svg;
+      var s = svg(duzen, {G: sec.G, Y: sec.Y, filigran: false, gorseller: sec.gorseller, guvenli: sec.guvenli}).svg, yz = [s];
+      if (sec.cift && duzen.arka) yz.push(svg(duzen.arka, {G: sec.G, Y: sec.Y, filigran: false, gorseller: sec.gorseller, guvenli: sec.guvenli}).svg); // 2. sayfa: arka yüz
       var ilkFont = ((duzen.ogeler || []).filter(function (o) { return o.tur === 'yazi'; })[0] || {}).font || 'Montserrat';
-      return kok.IPLKartvizitPDF.olustur({yuzler: [s], font: ilkFont, yol: yol, gorseller: sec.gorseller || {}, olcu: {w: sec.G * 10, h: sec.Y * 10}});
+      return kok.IPLKartvizitPDF.olustur({yuzler: yz, font: ilkFont, yol: yol, gorseller: sec.gorseller || {}, olcu: {w: sec.G * 10, h: sec.Y * 10}});
     });
   }
 
