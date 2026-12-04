@@ -1,0 +1,158 @@
+// "Yapay zekâ ile tasarla" — müşterinin isteğinden baskı tasarımı taslakları üretir (Claude API).
+// Yapay zekâ dosya çizmez: yalnızca "hangi yazı, hangi renk, nereye" kararını düzen (JSON) olarak verir.
+// Önizleme ve baskıya hazır PDF, sitenin kendi tasarım motoruyla üretilir (yazılar eğriye çevrilir, Corel'de temiz açılır).
+//
+// Masraf ve kötüye kullanım önlemleri:
+// - Kişi (IP) başına günde en fazla TASARIM_GUNLUK_KISI istek (varsayılan 40: ilk taslaklar + 30 değişiklik + pay)
+// - Sitenin tamamı için aylık harcama tavanı TASARIM_AYLIK_USD (varsayılan 50 $); dolunca özellik nazikçe durur
+// - Model ortam değişkeninden seçilir (TASARIM_MODEL, varsayılan claude-haiku-5-5)
+// - Gelen düzen sunucuda süzülür: yalnızca izinli öğe türleri, fontlar, renkler; ölçüler tasarım alanına sıkıştırılır
+import { json } from '../lib/ortak.mjs';
+import { sayacArtir, ipOzet } from '../lib/talep.mjs';
+
+const MODEL = process.env.TASARIM_MODEL || 'claude-haiku-5-5';
+// 1 milyon token başına dolar (girdi, çıktı) — model değişirse ortam değişkeniyle güncellenir
+const FIYAT_GIRDI = Number(process.env.TASARIM_FIYAT_GIRDI || 1);
+const FIYAT_CIKTI = Number(process.env.TASARIM_FIYAT_CIKTI || 5);
+const AYLIK_SENT = Math.round(Number(process.env.TASARIM_AYLIK_USD || 50) * 100);
+const GUNLUK_KISI = Number(process.env.TASARIM_GUNLUK_KISI || 40);
+
+export const FONTLAR = ['Montserrat', 'Poppins', 'Raleway', 'Roboto', 'Open Sans', 'Oswald', 'Josefin Sans', 'Playfair Display', 'Lora', 'Merriweather',
+  'Cormorant Garamond', 'Great Vibes', 'Allura', 'Parisienne', 'Dancing Script'];
+const URUNLER = {
+  'folyo-baski': 'baskılı yapışkanlı folyo (vitrin, duvar, kapı)', 'branda-baski': 'PVC branda (dış mekân afişi, iskele, cephe)',
+  'sticker-etiket-baski': 'sticker / etiket', 'one-way-vision-baski': 'one way vision cam folyosu (dışarıdan görünür, içeriden dışarı görülür)',
+  'folyo-yazi-kesim': 'kesilmiş folyo yazı (tek renk, zemin yok; yalnızca yazı ve basit şekil kesilir)', 'foreks-baski': 'sert PVC (foreks) levha',
+  'fotoblok-baski': 'fotoblok (köpük levha) pano', 'afis-baski': 'kâğıt afiş', 'mesh-baski': 'file (mesh) branda, büyük dış mekân', 'poster-baski': 'poster',
+  'kartvizit-baski': 'kartvizit', 'soguk-dtf-baski': 'UV DTF transfer etiket', 'sicak-dtf-baski': 'tekstil (tişört) transfer baskı',
+  'duvar-kagidi-baski': 'duvar kâğıdı', 'davetiye-baski': 'davetiye', 'roll-up-baski': 'roll-up banner (85 × 200 cm, dik)',
+};
+
+const SISTEM = `Sen IstanbulPrintLab'in baskı tasarımcısısın. Müşterinin isteğine göre baskıya hazır, sade, şık ve okunaklı tasarım düzenleri üretirsin.
+Çıktın YALNIZCA geçerli JSON olur; açıklama, markdown, kod bloğu yazma.
+
+Düzen biçimi (tüm ölçüler milimetre; (0,0) sol üst köşe, tasarım alanı genişlik G × yükseklik Y):
+{"ad": "kısa taslak adı", "zemin": "#RRGGBB", "ogeler": [ ... ]}
+Öğe türleri:
+- {"tur":"kutu","x":..,"y":..,"w":..,"h":..,"renk":"#RRGGBB","yaricap":0,"saydamlik":1}  (dolgulu dikdörtgen; yaricap köşe yuvarlaklığı mm)
+- {"tur":"cerceve","x":..,"y":..,"w":..,"h":..,"renk":"#RRGGBB","kalinlik":..,"yaricap":0}  (içi boş çerçeve)
+- {"tur":"daire","cx":..,"cy":..,"r":..,"renk":"#RRGGBB","saydamlik":1}
+- {"tur":"cizgi","x1":..,"y1":..,"x2":..,"y2":..,"renk":"#RRGGBB","kalinlik":..}
+- {"tur":"yazi","metin":"...","x":..,"y":..,"boyut":..,"font":"Montserrat","kalin":false,"renk":"#RRGGBB","hiza":"sol|orta|sag","genislik":..}
+  x,y: hizalama noktası ve yazının taban çizgisi; boyut: harf yüksekliği (mm, font size); genislik: yazının sığması gereken en fazla genişlik (mm) — motor sığmazsa küçültür.
+  Her yazı öğesi TEK SATIRDIR; çok satırlı metni ayrı yazı öğelerine böl.
+- {"tur":"gorsel","kaynak":"logo|foto","x":..,"y":..,"w":..,"h":..}  (yalnızca müşteri logo ya da fotoğraf yüklediyse; görsel bu kutuya oranı korunarak sığdırılır)
+- {"tur":"sekil","ad":"yildiz|kalp|ok|dalga|yaprak|damla","x":..,"y":..,"w":..,"h":..,"renk":"#RRGGBB","saydamlik":1}
+
+Kurallar:
+- Fontlar yalnızca: ${FONTLAR.join(', ')}.
+- Önemli yazılar ve görseller kenarlardan en az "guvenli" mm içeride kalsın. Zemin rengi kenara kadar taşar, ayrıca kutu vermeye gerek yok.
+- Okunaklılık: zemin ile yazı arasında güçlü kontrast. Büyük ölçülerde (afiş, branda, roll-up) ana başlık uzaktan okunacak kadar büyük olsun.
+- En fazla 30 öğe. Sade, profesyonel, modern; kalabalık yapma. Türkçe karakterleri doğru yaz (ç ğ ı İ ö ş ü).
+- Müşterinin verdiği yazıları (firma adı, telefon, adres) aynen kullan; uydurma bilgi (telefon, adres, web sitesi) ekleme. Gerekirse "Firma Adı" gibi açıkça yer tutucu yaz.
+- Bilinen markaların logosunu, amblemini, karakterini taklit etme; başka bir markanın adını müşterinin markası gibi kullanma. Yasa dışı, nefret içeren, müstehcen içerik üretme; böyle bir istekte {"hata":"uygun-degil"} döndür.
+- "folyo-yazi-kesim" ürününde zemin "#FFFFFF" olur ve yalnızca TEK RENK yazı/şekil kullanılır (kesim plotteri renk basmaz); görsel ve saydamlık kullanma.
+- Duvar kâğıdında tekrar eden, sakin bir desen kur; yazıyı yalnızca istenirse kullan.`;
+
+function kirp(v, a, b) { v = Number(v); return Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : a; }
+const RENK = /^#[0-9A-Fa-f]{6}$/;
+function renk(v, d) { return RENK.test(String(v || '')) ? String(v).toUpperCase() : d; }
+
+// Yapay zekâdan gelen düzeni süzer: bilinmeyen alanlar atılır, sayılar sınırlanır.
+export function duzenSuz(d, G, Y, gorseller) {
+  if (!d || typeof d !== 'object' || !Array.isArray(d.ogeler)) return null;
+  const B = Math.max(G, Y) * 1.05, cikti = { ad: String(d.ad || '').slice(0, 40), zemin: renk(d.zemin, '#FFFFFF'), ogeler: [] };
+  for (const o of d.ogeler.slice(0, 40)) {
+    if (!o || typeof o !== 'object') continue;
+    const s = { tur: o.tur };
+    const say = (k, a = -B * 0.1, b = B) => { s[k] = kirp(o[k], a, b); };
+    if (o.tur === 'kutu' || o.tur === 'cerceve') {
+      ['x', 'y'].forEach((k) => say(k)); say('w', 0, B); say('h', 0, B); s.renk = renk(o.renk, '#000000'); s.yaricap = kirp(o.yaricap || 0, 0, B / 2);
+      if (o.tur === 'kutu') s.saydamlik = kirp(o.saydamlik == null ? 1 : o.saydamlik, 0.05, 1); else s.kalinlik = kirp(o.kalinlik || 0.5, 0.1, B / 20);
+    } else if (o.tur === 'daire') { say('cx'); say('cy'); say('r', 0, B); s.renk = renk(o.renk, '#000000'); s.saydamlik = kirp(o.saydamlik == null ? 1 : o.saydamlik, 0.05, 1); }
+    else if (o.tur === 'cizgi') { ['x1', 'y1', 'x2', 'y2'].forEach((k) => say(k)); s.renk = renk(o.renk, '#000000'); s.kalinlik = kirp(o.kalinlik || 0.5, 0.1, B / 20); }
+    else if (o.tur === 'yazi') {
+      const m = String(o.metin || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 120); if (!m) continue;
+      s.metin = m; say('x'); say('y'); s.boyut = kirp(o.boyut, 1, B / 2); s.font = FONTLAR.includes(o.font) ? o.font : 'Montserrat'; s.kalin = !!o.kalin;
+      s.renk = renk(o.renk, '#111111'); s.hiza = ['sol', 'orta', 'sag'].includes(o.hiza) ? o.hiza : 'sol'; s.genislik = kirp(o.genislik || G, 1, G);
+    } else if (o.tur === 'gorsel') {
+      if (!['logo', 'foto'].includes(o.kaynak) || !gorseller[o.kaynak]) continue;
+      s.kaynak = o.kaynak; say('x'); say('y'); say('w', 1, B); say('h', 1, B);
+    } else if (o.tur === 'sekil') {
+      if (!['yildiz', 'kalp', 'ok', 'dalga', 'yaprak', 'damla'].includes(o.ad)) continue;
+      s.ad = o.ad; say('x'); say('y'); say('w', 0.5, B); say('h', 0.5, B); s.renk = renk(o.renk, '#000000'); s.saydamlik = kirp(o.saydamlik == null ? 1 : o.saydamlik, 0.05, 1);
+    } else continue;
+    cikti.ogeler.push(s);
+  }
+  return cikti.ogeler.length ? cikti : null;
+}
+
+function jsonCikar(metin) {
+  const a = metin.indexOf('{'), b = metin.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { return JSON.parse(metin.slice(a, b + 1)); } catch (_) { return null; }
+}
+
+export default async (req) => {
+  if (req.method !== 'POST') return json({ message: 'İzin yok' }, 405);
+  const kaynak = req.headers.get('origin');
+  if (!kaynak || kaynak !== new URL(req.url).origin) return json({ message: 'İzin yok' }, 403);
+  if (!process.env.ANTHROPIC_API_KEY) return json({ message: 'Yapay zekâ ile tasarım şu an kapalı. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.' }, 503);
+
+  let g; try { g = await req.json(); } catch (_) { return json({ message: 'Geçersiz istek' }, 400); }
+  const urun = String(g.urun || '');
+  if (!URUNLER[urun]) return json({ message: 'Geçersiz ürün' }, 400);
+  const G = kirp(g.genislik, 10, 20000), Y = kirp(g.yukseklik, 10, 20000);
+  const istek = String(g.istek || '').trim().slice(0, 1500);
+  const degisiklik = String(g.degisiklik || '').trim().slice(0, 600);
+  const gorseller = { logo: !!(g.gorseller && g.gorseller.logo), foto: !!(g.gorseller && g.gorseller.foto) };
+  const oranlar = { logo: kirp(g.gorseller && g.gorseller.logoOran, 0.05, 20), foto: kirp(g.gorseller && g.gorseller.fotoOran, 0.05, 20) };
+  if (istek.length < 3) return json({ message: 'Ne tasarlamak istediğinizi birkaç kelimeyle yazın.' }, 400);
+  const onceki = degisiklik ? duzenSuz(g.onceki, G, Y, gorseller) : null;
+  if (degisiklik && !onceki) return json({ message: 'Değiştirilecek taslak bulunamadı. Taslaklardan birini seçip tekrar deneyin.' }, 400);
+
+  const ip = (req.headers.get('x-nf-client-connection-ip') || (req.headers.get('x-forwarded-for') || '').split(',')[0] || '').trim();
+  const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), ay = gun.slice(0, 7);
+  if (ip && !(await sayacArtir('tasarim/kisi/' + (await ipOzet(ip)) + '/' + gun, 1, GUNLUK_KISI)))
+    return json({ message: 'Bugünkü yapay zekâ tasarım hakkınız doldu. Yarın devam edebilir ya da WhatsApp\'tan (+90 532 523 73 64) bize yazabilirsiniz; tasarımı birlikte tamamlayalım.' }, 429);
+  // Harcama tavanı: istekten önce en kötü durum payı ayrılır (3 taslak ≈ 2 sent), sonra gerçek tutar kadar düzeltilmez; temkinli tahmin.
+  const pay = degisiklik ? 1 : 2;
+  if (!(await sayacArtir('tasarim/butce/' + ay, pay, AYLIK_SENT)))
+    return json({ message: 'Yapay zekâ tasarım şu an çok yoğun. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.' }, 503);
+
+  const guvenli = Math.max(3, Math.min(G, Y) * 0.05);
+  const bilgi = [
+    `Ürün: ${URUNLER[urun]} (${urun}). Tasarım alanı: G=${G} mm, Y=${Y} mm. guvenli=${Math.round(guvenli)} mm.`,
+    gorseller.logo ? `Müşteri logo yükledi (en/boy oranı ${oranlar.logo.toFixed(2)}); "gorsel" öğesiyle kaynak "logo" kullanabilirsin.` : 'Logo yüklenmedi; "gorsel" öğesi kullanma, firma adını yazıyla tasarla.',
+    gorseller.foto ? `Müşteri fotoğraf yükledi (en/boy oranı ${oranlar.foto.toFixed(2)}); kaynak "foto" ile kullanabilirsin.` : '',
+    `Müşterinin isteği: """${istek}"""`,
+  ].filter(Boolean).join('\n');
+  const mesaj = onceki
+    ? bilgi + `\n\nMüşterinin seçtiği taslak:\n${JSON.stringify(onceki)}\n\nİstenen değişiklik: """${degisiklik}"""\nBu taslağı yalnızca istenen değişikliği yaparak güncelle; geri kalanını koru. Tek düzen döndür: {"ad":..,"zemin":..,"ogeler":[..]}`
+    : bilgi + '\n\nBirbirinden belirgin biçimde farklı 3 taslak üret (renk, yerleşim ve font açısından). Biçim: {"taslaklar":[düzen, düzen, düzen]}';
+
+  let r, j;
+  try {
+    r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: MODEL, max_tokens: onceki ? 2500 : 6000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
+    });
+    j = await r.json();
+  } catch (_) { return json({ message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }, 502); }
+  if (!r.ok) { console.error('tasarim-ai', r.status, j && j.error && j.error.message); return json({ message: 'Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.' }, 502); }
+
+  // Gerçek harcamayı kaydet (sent cinsinden, yukarı yuvarlanır); önceden ayrılan payın üstündeyse fark eklenir
+  const u = j.usage || {}, sent = Math.ceil(((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1) * FIYAT_GIRDI / 1e4 + (u.output_tokens || 0) * FIYAT_CIKTI / 1e4);
+  if (sent > pay) await sayacArtir('tasarim/butce/' + ay, sent - pay, AYLIK_SENT * 2);
+
+  const metin = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
+  const cevap = jsonCikar(metin);
+  if (cevap && cevap.hata) return json({ message: 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.' }, 422);
+  const ham = onceki ? [cevap] : (cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : []);
+  const taslaklar = ham.map((d) => duzenSuz(d, G, Y, gorseller)).filter(Boolean).slice(0, 3);
+  if (!taslaklar.length) return json({ message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' }, 502);
+  return json({ taslaklar });
+};
+
+// Adres: /.netlify/functions/tasarim-ai (diğer fonksiyonlarla aynı düzen)

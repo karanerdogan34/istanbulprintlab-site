@@ -38,15 +38,18 @@
   }
   function sayi(v, d) { var x = parseFloat(v); return isNaN(x) ? d : x; }
 
-  // SVG path (M L H V Z, mutlak) → PDF yol komutları
+  // SVG path (M L H V C Q Z, mutlak) → PDF yol komutları (ikinci derece eğriler kübiğe çevrilir)
   function svgYol(d) {
-    var t = String(d).match(/[MLHVZmlhvz]|-?\d*\.?\d+(?:e-?\d+)?/g) || [], out = [], i = 0, cmd = '', x = 0, y = 0;
+    var t = String(d).match(/[MLHVCQZmlhvcqz]|-?\d*\.?\d+(?:e-?\d+)?/g) || [], out = [], i = 0, cmd = '', x = 0, y = 0, sx = 0, sy = 0;
     while (i < t.length) {
       if (/[A-Za-z]/.test(t[i])) cmd = t[i++].toUpperCase();
-      if (cmd === 'Z') { out.push('h'); continue; }
-      if (cmd === 'M' || cmd === 'L') { x = +t[i++]; y = +t[i++]; out.push(n(x) + ' ' + n(y) + (cmd === 'M' ? ' m' : ' l')); if (cmd === 'M') cmd = 'L'; }
+      if (cmd === 'Z') { out.push('h'); x = sx; y = sy; continue; }
+      if (cmd === 'M' || cmd === 'L') { x = +t[i++]; y = +t[i++]; out.push(n(x) + ' ' + n(y) + (cmd === 'M' ? ' m' : ' l')); if (cmd === 'M') { sx = x; sy = y; cmd = 'L'; } }
       else if (cmd === 'H') { x = +t[i++]; out.push(n(x) + ' ' + n(y) + ' l'); }
       else if (cmd === 'V') { y = +t[i++]; out.push(n(x) + ' ' + n(y) + ' l'); }
+      else if (cmd === 'C') { var c = t.slice(i, i + 6).map(Number); i += 6; out.push(c.map(n).join(' ') + ' c'); x = c[4]; y = c[5]; }
+      else if (cmd === 'Q') { var q = t.slice(i, i + 4).map(Number); i += 4;
+        out.push([x + 2 / 3 * (q[0] - x), y + 2 / 3 * (q[1] - y), q[2] + 2 / 3 * (q[0] - q[2]), q[3] + 2 / 3 * (q[1] - q[3]), q[2], q[3]].map(n).join(' ') + ' c'); x = q[2]; y = q[3]; }
       else i++;
     }
     return out.join('\n');
@@ -94,11 +97,11 @@
     return new Response(st).arrayBuffer().then(function (b) { return new Uint8Array(b); });
   }
   // Logo: tuval üzerinden RGB + alfa (SMask) olarak gömülür
-  function logoHazirla(url) {
+  function logoHazirla(url, enBuyuk) {
     return new Promise(function (ok, red) {
       var im = new Image();
       im.onload = function () {
-        var sc = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight));
+        var sc = Math.min(1, (enBuyuk || 2400) / Math.max(im.naturalWidth, im.naturalHeight));
         var w = Math.max(1, Math.round(im.naturalWidth * sc)), h = Math.max(1, Math.round(im.naturalHeight * sc));
         var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
         var cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, w, h);
@@ -115,9 +118,9 @@
 
   // Bir yüzü (SVG metni) PDF içerik akışına çevirir
   function aileAdi(s) { var f = (s['font-family'] || '').split(',')[0].replace(/['"]/g, '').trim(); return f; }
-  function yuzCiz(svgMetni, fontlar, varsayilan, logo, eksik) {
+  function yuzCiz(svgMetni, fontlar, varsayilan, gor, eksik) {
     var doc = new DOMParser().parseFromString(svgMetni, 'image/svg+xml'), kokEl = doc.documentElement;
-    var parca = ['q', [BIRIM, 0, 0, -BIRIM, TB, PH - TB].map(n).join(' ') + ' cm'], zemin = [0, 0, 0, 0], ilkRect = true, logoVar = false;
+    var parca = ['q', [BIRIM, 0, 0, -BIRIM, TB, PH - TB].map(n).join(' ') + ' cm'], zemin = [0, 0, 0, 0], ilkRect = true, kullanilan = {};
     Array.prototype.forEach.call(kokEl.querySelectorAll('rect,circle,path,text,image'), function (el) {
       var s = stilOku(el), op = sayi(s.opacity, 1), tag = el.tagName.toLowerCase();
       var dolgu = s.fill && s.fill !== 'none' ? cmyk(s.fill, tag === 'text') : null;
@@ -133,6 +136,7 @@
         if (s.stroke && s.stroke !== 'none') parca.push(renkKomut(cmyk(s.stroke), true) + ' ' + n(sayi(s['stroke-width'], 1)) + ' w\n' + yol + '\nS');
       } else if (tag === 'path') {
         if (dolgu) parca.push(renkKomut(dolgu) + '\n' + svgYol(el.getAttribute('d')) + '\nf');
+        if (s.stroke && s.stroke !== 'none') parca.push(renkKomut(cmyk(s.stroke), true) + ' ' + n(sayi(s['stroke-width'], 1)) + ' w\n' + svgYol(el.getAttribute('d')) + '\nS');
       } else if (tag === 'text') {
         var metin = el.textContent; if (!metin || !dolgu) return;
         var kalin = sayi(s['font-weight'], 400) >= 600, aile = fontlar[aileAdi(s)] || fontlar[varsayilan], font = aile[kalin ? 1 : 0], boyut = sayi(s['font-size'], 16);
@@ -141,33 +145,36 @@
         if (s['text-anchor'] === 'middle') tx -= gen / 2; else if (s['text-anchor'] === 'end') tx -= gen;
         var p = font.getPath(metin, tx, ty, boyut, {kerning: true});
         if (p.commands.length) parca.push(renkKomut(dolgu) + '\n' + glifYol(p.commands) + '\nf');
-      } else if (tag === 'image' && logo) {
+      } else if (tag === 'image' && gor[el.getAttribute('data-kaynak') || 'logo']) {
+        var ad = el.getAttribute('data-kaynak') || 'logo', logo = gor[ad];
         var ix = sayi(el.getAttribute('x'), 0), iy = sayi(el.getAttribute('y'), 0), iw = sayi(el.getAttribute('width'), 0), ih = sayi(el.getAttribute('height'), 0);
         var sc = Math.min(iw / logo.oranW, ih / logo.oranH), dw = logo.oranW * sc, dh = logo.oranH * sc, dx = ix + (iw - dw) / 2, dy = iy + (ih - dh) / 2;
-        parca.push('q ' + [dw, 0, 0, -dh, dx, dy + dh].map(n).join(' ') + ' cm /Logo Do Q'); logoVar = true;
+        parca.push('q ' + [dw, 0, 0, -dh, dx, dy + dh].map(n).join(' ') + ' cm /Im' + ad + ' Do Q'); kullanilan[ad] = true;
       }
     });
     parca.push('Q');
-    return {icerik: parca.join('\n'), logo: logoVar};
+    return {icerik: parca.join('\n'), gorsel: Object.keys(kullanilan)};
   }
 
-  function pdfYaz(yuzler, logo) {
+  function pdfYaz(yuzler, gor) {
     var enc = new TextEncoder(), parcalar = [], ofset = [], boy = 0, no = 0;
     function ekle(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parcalar.push(b); boy += b.length; }
     var nesneler = []; // [{dict, stream?}]
     function yeni() { nesneler.push(null); return nesneler.length; }
-    var katalog = yeni(), sayfalar = yeni(), bilgi = yeni(), logoNo = null, alfaNo = null;
-    if (logo) {
-      logoNo = yeni(); if (logo.alfa) alfaNo = yeni();
+    var katalog = yeni(), sayfalar = yeni(), bilgi = yeni(), gorNo = {};
+    Object.keys(gor).forEach(function (ad) {
+      var logo = gor[ad]; if (!logo) return;
+      var logoNo = yeni(), alfaNo = logo.alfa ? yeni() : null;
       if (alfaNo) nesneler[alfaNo - 1] = {d: '<< /Type /XObject /Subtype /Image /Width ' + logo.w + ' /Height ' + logo.h + ' /ColorSpace /DeviceGray /BitsPerComponent 8' + (logo.alfaZ ? ' /Filter /FlateDecode' : '') + ' /Length ' + logo.alfa.length + ' >>', s: logo.alfa};
       nesneler[logoNo - 1] = {d: '<< /Type /XObject /Subtype /Image /Width ' + logo.w + ' /Height ' + logo.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8' + (logo.rgbZ ? ' /Filter /FlateDecode' : '') + (alfaNo ? ' /SMask ' + alfaNo + ' 0 R' : '') + ' /Length ' + logo.rgb.length + ' >>', s: logo.rgb};
-    }
+      gorNo[ad] = logoNo;
+    });
     var kutu = '/MediaBox [0 0 ' + n(PW) + ' ' + n(PH) + '] /BleedBox [0 0 ' + n(PW) + ' ' + n(PH) + '] /TrimBox [' + [TB, TB, PW - TB, PH - TB].map(n).join(' ') + ']';
     var cocuklar = [];
     yuzler.forEach(function (y) {
       var sayfa = yeni(), icerik = yeni(), akis = enc.encode(y.icerik);
       nesneler[icerik - 1] = {d: '<< /Length ' + akis.length + ' >>', s: akis};
-      nesneler[sayfa - 1] = {d: '<< /Type /Page /Parent ' + sayfalar + ' 0 R ' + kutu + ' /Resources << ' + (y.logo && logoNo ? '/XObject << /Logo ' + logoNo + ' 0 R >> ' : '') + '>> /Contents ' + icerik + ' 0 R >>'};
+      nesneler[sayfa - 1] = {d: '<< /Type /Page /Parent ' + sayfalar + ' 0 R ' + kutu + ' /Resources << ' + (y.gorsel.length ? '/XObject << ' + y.gorsel.filter(function (a) { return gorNo[a]; }).map(function (a) { return '/Im' + a + ' ' + gorNo[a] + ' 0 R'; }).join(' ') + ' >> ' : '') + '>> /Contents ' + icerik + ' 0 R >>'};
       cocuklar.push(sayfa + ' 0 R');
     });
     nesneler[katalog - 1] = {d: '<< /Type /Catalog /Pages ' + sayfalar + ' 0 R >>'};
@@ -195,14 +202,15 @@
     return scriptYukle(yol + 'opentype.min.js').then(function () {
       var isler = [];
       aileler.forEach(function (a) { var d = a.replace(/\s/g, ''); isler.push(fontYukle(yol, d + '-400.woff'), fontYukle(yol, d + '-700.woff')); });
-      isler.push(secenek.logo ? logoHazirla(secenek.logo) : null);
-      return Promise.all(isler);
+      var gk = secenek.gorseller || (secenek.logo ? {logo: secenek.logo} : {}), adlar = Object.keys(gk).filter(function (a) { return gk[a]; });
+      adlar.forEach(function (a) { isler.push(logoHazirla(gk[a], a === 'foto' ? 7000 : 3000)); });
+      return Promise.all(isler).then(function (r) { r.adlar = adlar; return r; });
     }).then(function (r) {
       var fontlar = {}; aileler.forEach(function (a, i) { fontlar[a] = [r[2 * i], r[2 * i + 1]]; });
-      var logo = r[r.length - 1];
-      var eksik = [], yuzler = secenek.yuzler.map(function (s) { return yuzCiz(s, fontlar, secenek.font, logo, eksik); });
+      var gor = {}; r.adlar.forEach(function (a, i) { gor[a] = r[2 * aileler.length + i]; });
+      var eksik = [], yuzler = secenek.yuzler.map(function (s) { return yuzCiz(s, fontlar, secenek.font, gor, eksik); });
       if (eksik.length) return {blob: null, eksik: eksik};
-      return {blob: pdfYaz(yuzler, logo), eksik: []};
+      return {blob: pdfYaz(yuzler, gor), eksik: []};
     });
   }
 

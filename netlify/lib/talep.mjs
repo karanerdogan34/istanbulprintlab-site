@@ -87,7 +87,7 @@ export const anahtarDogru = async (no, a) => {
 };
 
 // Atomik sayaç (koşullu yazma ile): sınır aşıldıysa false döner, aşılmadıysa sayacı artırıp true döner.
-async function sayacArtir(k, artis, sinir) {
+export async function sayacArtir(k, artis, sinir) {
   const d = depo();
   for (let i = 0; i < 6; i++) {
     const o = await d.getWithMetadata(k, { type: 'json' });
@@ -99,6 +99,9 @@ async function sayacArtir(k, artis, sinir) {
   return false; // yoğun çakışmada temkinli davran
 }
 // IP başına saatte en fazla 10 talep
+export async function ipOzet(ip) {
+  return crypto.createHash('sha256').update('ipl-ip:' + (await gizli()) + ip).digest('hex').slice(0, 24);
+}
 export async function sinirAsildi(ip) {
   const h = crypto.createHash('sha256').update('ipl-ip:' + (await gizli()) + ip).digest('hex').slice(0, 24);
   return !(await sayacArtir('sinir/' + h + '/' + Math.floor(Date.now() / 3600e3), 1, 10));

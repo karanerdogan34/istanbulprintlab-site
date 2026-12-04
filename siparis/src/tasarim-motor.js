@@ -1,0 +1,142 @@
+/* IPL tasarım motoru — "Yapay zekâ ile tasarla" ve "Hazır şablon" aynı motoru kullanır.
+   Düzen (JSON, milimetre) → SVG (0,1 mm birim). Önizlemede filigran eklenir; baskı PDF'i filigransız SVG'den üretilir
+   (IPLKartvizitPDF: yazılar eğriye çevrilir, renkler CMYK, 3 mm taşma payı).
+   Yazılar opentype ile ölçülür; "genislik"e sığmayan yazı küçültülür. Böylece önizleme ile baskı birebir aynı olur. */
+(function (kok) {
+  'use strict';
+  var FONT_DOSYA = {
+    'Montserrat': 'Montserrat', 'Poppins': 'Poppins', 'Raleway': 'Raleway', 'Roboto': 'Roboto', 'Open Sans': 'OpenSans', 'Oswald': 'Oswald',
+    'Josefin Sans': 'JosefinSans', 'Playfair Display': 'PlayfairDisplay', 'Lora': 'Lora', 'Merriweather': 'Merriweather',
+    'Cormorant Garamond': 'CormorantGaramond', 'Great Vibes': 'GreatVibes', 'Allura': 'Allura', 'Parisienne': 'Parisienne', 'Dancing Script': 'DancingScript'
+  };
+  var yol = 'fontlar/', fontlar = {}, hazirSoz = null;
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function n(x) { return String(Math.round(x * 10) / 10); }
+
+  function scriptYukle(url) {
+    return new Promise(function (ok, red) {
+      if (kok.opentype) return ok();
+      var s = document.createElement('script'); s.src = url; s.onload = function () { ok(); }; s.onerror = function () { red(new Error('Yazı motoru yüklenemedi.')); };
+      document.head.appendChild(s);
+    });
+  }
+  // Önizlemede tarayıcının da aynı fontları kullanması için @font-face tanımları
+  function fontCss() {
+    if (document.getElementById('ipl-tasarim-font')) return;
+    var css = Object.keys(FONT_DOSYA).map(function (a) {
+      return [400, 700].map(function (w) { return "@font-face{font-family:'" + a + "';src:url('" + yol + FONT_DOSYA[a] + '-' + w + ".woff') format('woff');font-weight:" + w + ';font-display:swap}'; }).join('');
+    }).join('');
+    var st = document.createElement('style'); st.id = 'ipl-tasarim-font'; st.textContent = css; document.head.appendChild(st);
+  }
+  function fontAl(aile, kalin) {
+    var d = FONT_DOSYA[aile] || 'Montserrat', k = d + (kalin ? '-700' : '-400');
+    if (!fontlar[k]) fontlar[k] = fetch(yol + k + '.woff').then(function (r) { if (!r.ok) throw new Error('Font yüklenemedi'); return r.arrayBuffer(); }).then(function (b) { var f = kok.opentype.parse(b); olculer[k] = f; return f; });
+    return fontlar[k];
+  }
+  // Düzende geçen tüm fontları yükler (ölçüm için)
+  function hazirla(duzenler) {
+    fontCss();
+    if (!hazirSoz) hazirSoz = scriptYukle(yol + 'opentype.min.js');
+    return hazirSoz.then(function () {
+      var is = [];
+      (duzenler || []).forEach(function (d) { (d && d.ogeler || []).forEach(function (o) { if (o.tur === 'yazi') is.push(fontAl(o.font, o.kalin)); }); });
+      return Promise.all(is);
+    });
+  }
+  var olculer = {};
+  function genislikOlc(o, boyut) { // mm
+    var k = (FONT_DOSYA[o.font] || 'Montserrat') + (o.kalin ? '-700' : '-400'), f = olculer[k];
+    if (!f) return o.metin.length * boyut * 0.55;
+    return f.getAdvanceWidth(o.metin, boyut, {kerning: true});
+  }
+
+  // Basit şekiller: 0..1 kutusunda tanımlı yollar (yalnızca M, L, C, Z — PDF motoru bunları okur)
+  var SEKIL = {
+    yildiz: function () { var p = [], i, a, r; for (i = 0; i < 10; i++) { a = -Math.PI / 2 + i * Math.PI / 5; r = i % 2 ? 0.4 : 1; p.push([0.5 + 0.5 * r * Math.cos(a), 0.52 + 0.5 * r * Math.sin(a)]); } return 'M' + p.map(function (q) { return q[0] + ' ' + q[1]; }).join(' L') + ' Z'; },
+    kalp: function () { return 'M0.5 0.28 C0.5 0.1 0.25 0 0.1 0.12 C-0.05 0.25 0.02 0.48 0.18 0.62 L0.5 0.95 L0.82 0.62 C0.98 0.48 1.05 0.25 0.9 0.12 C0.75 0 0.5 0.1 0.5 0.28 Z'; },
+    ok: function () { return 'M0 0.35 L0.6 0.35 L0.6 0.1 L1 0.5 L0.6 0.9 L0.6 0.65 L0 0.65 Z'; },
+    dalga: function () { return 'M0 0.5 C0.17 0.2 0.33 0.2 0.5 0.5 C0.67 0.8 0.83 0.8 1 0.5 L1 1 L0 1 Z'; },
+    yaprak: function () { return 'M0.5 0 C0.95 0.25 0.95 0.75 0.5 1 C0.05 0.75 0.05 0.25 0.5 0 Z'; },
+    damla: function () { return 'M0.5 0 C0.65 0.3 0.95 0.5 0.95 0.72 C0.95 0.9 0.75 1 0.5 1 C0.25 1 0.05 0.9 0.05 0.72 C0.05 0.5 0.35 0.3 0.5 0 Z'; }
+  };
+  function yolOlcekle(d, x, y, w, h) {
+    return d.replace(/(-?\d*\.?\d+) (-?\d*\.?\d+)/g, function (_, a, b) { return n(x + (+a) * w) + ' ' + n(y + (+b) * h); });
+  }
+  function yuvarlakKutu(x, y, w, h, r) { // 0,1 mm birimde yol
+    r = Math.min(r, w / 2, h / 2); var k = 0.5523 * r;
+    return ['M' + n(x + r) + ' ' + n(y), 'L' + n(x + w - r) + ' ' + n(y), 'C' + [x + w - r + k, y, x + w, y + r - k, x + w, y + r].map(n).join(' '),
+      'L' + n(x + w) + ' ' + n(y + h - r), 'C' + [x + w, y + h - r + k, x + w - r + k, y + h, x + w - r, y + h].map(n).join(' '),
+      'L' + n(x + r) + ' ' + n(y + h), 'C' + [x + r - k, y + h, x, y + h - r + k, x, y + h - r].map(n).join(' '),
+      'L' + n(x) + ' ' + n(y + r), 'C' + [x, y + r - k, x + r - k, y, x + r, y].map(n).join(' '), 'Z'].join(' ');
+  }
+  function stil(o) { var s = 'fill:' + o.renk; if (o.saydamlik != null && o.saydamlik < 1) s += ';opacity:' + o.saydamlik; return s; }
+
+  /* duzen: {zemin, ogeler[]} (mm), sec: {G, Y (mm), filigran: bool, gorseller: {logo: url, foto: url}, guvenli (mm)}
+     Döner: {svg, tasan: bool} — tasan: güvenli alanın dışına taşan yazı/görsel var mı */
+  function svg(duzen, sec) {
+    var W = sec.G * 10, H = sec.Y * 10, T = 30, g = (sec.guvenli || 3) * 10, ic = [], tasan = false, gor = sec.gorseller || {};
+    ic.push('<rect x="' + (-T) + '" y="' + (-T) + '" width="' + (W + 2 * T) + '" height="' + (H + 2 * T) + '" style="fill:' + (duzen.zemin || '#FFFFFF') + '"/>');
+    // Kenara değen zemin parçaları taşma payına uzatılır (kesimde kenarda ince zemin çizgisi kalmasın)
+    function tasir(o) {
+      var x = o.x * 10, y = o.y * 10, w = o.w * 10, h = o.h * 10;
+      if (x <= 5) { w += x + T; x = -T; } if (y <= 5) { h += y + T; y = -T; }
+      if (x + w >= W - 5) w = W + T - x; if (y + h >= H - 5) h = H + T - y;
+      return {x: x, y: y, w: w, h: h};
+    }
+    (duzen.ogeler || []).forEach(function (o) {
+      if (o.tur === 'kutu' && !(o.yaricap > 0)) {
+        var t = tasir(o);
+        ic.push('<rect x="' + n(t.x) + '" y="' + n(t.y) + '" width="' + n(t.w) + '" height="' + n(t.h) + '" style="' + stil(o) + '"/>');
+      } else if (o.tur === 'kutu') {
+        if (o.yaricap > 0) ic.push('<path d="' + yuvarlakKutu(o.x * 10, o.y * 10, o.w * 10, o.h * 10, o.yaricap * 10) + '" style="' + stil(o) + '"/>');
+        else ic.push('<rect x="' + n(o.x * 10) + '" y="' + n(o.y * 10) + '" width="' + n(o.w * 10) + '" height="' + n(o.h * 10) + '" style="' + stil(o) + '"/>');
+      } else if (o.tur === 'cerceve') {
+        var k = o.kalinlik * 10;
+        ic.push('<path d="' + yuvarlakKutu(o.x * 10 + k / 2, o.y * 10 + k / 2, o.w * 10 - k, o.h * 10 - k, Math.max(0, o.yaricap * 10 - k / 2)) + '" style="fill:none;stroke:' + o.renk + ';stroke-width:' + n(k) + '"/>');
+      } else if (o.tur === 'daire') {
+        ic.push('<circle cx="' + n(o.cx * 10) + '" cy="' + n(o.cy * 10) + '" r="' + n(o.r * 10) + '" style="' + stil(o) + '"/>');
+      } else if (o.tur === 'cizgi') { // dolgulu ince dörtgen (PDF motoru yolları dolgu olarak basar)
+        var x1 = o.x1 * 10, y1 = o.y1 * 10, x2 = o.x2 * 10, y2 = o.y2 * 10, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, kx = -dy / L * o.kalinlik * 5, ky = dx / L * o.kalinlik * 5;
+        ic.push('<path d="M' + n(x1 + kx) + ' ' + n(y1 + ky) + ' L' + n(x2 + kx) + ' ' + n(y2 + ky) + ' L' + n(x2 - kx) + ' ' + n(y2 - ky) + ' L' + n(x1 - kx) + ' ' + n(y1 - ky) + ' Z" style="fill:' + o.renk + '"/>');
+      } else if (o.tur === 'sekil' && SEKIL[o.ad]) {
+        var ts = tasir(o);
+        ic.push('<path d="' + yolOlcekle(SEKIL[o.ad](), ts.x, ts.y, ts.w, ts.h) + '" style="' + stil(o) + '"/>');
+      } else if (o.tur === 'gorsel' && gor[o.kaynak]) {
+        ic.push('<image data-kaynak="' + o.kaynak + '" href="' + esc(gor[o.kaynak]) + '" x="' + n(o.x * 10) + '" y="' + n(o.y * 10) + '" width="' + n(o.w * 10) + '" height="' + n(o.h * 10) + '" preserveAspectRatio="xMidYMid meet"/>');
+        if (o.x * 10 < g - 1 || o.y * 10 < g - 1 || (o.x + o.w) * 10 > W - g + 1 || (o.y + o.h) * 10 > H - g + 1) tasan = true;
+      } else if (o.tur === 'yazi') {
+        var boyut = o.boyut, gen = genislikOlc(o, boyut);
+        if (gen > o.genislik) { boyut = boyut * o.genislik / gen; gen = o.genislik; }
+        var x = o.x * 10, sol = o.hiza === 'orta' ? x - gen * 5 : o.hiza === 'sag' ? x - gen * 10 : x;
+        if (sol < g - 1 || sol + gen * 10 > W - g + 1 || o.y * 10 - boyut * 7 < g - 1 || o.y * 10 > H - g + 1) tasan = true;
+        ic.push('<text x="' + n(x) + '" y="' + n(o.y * 10) + '" style="font-family:\'' + o.font + '\';font-size:' + n(boyut * 10) + 'px;font-weight:' + (o.kalin ? 700 : 400) +
+          ';fill:' + o.renk + (o.hiza === 'orta' ? ';text-anchor:middle' : o.hiza === 'sag' ? ';text-anchor:end' : '') + '">' + esc(o.metin) + '</text>');
+      }
+    });
+    if (sec.filigran) {
+      var adim = Math.max(W, H) / 4, fb = Math.max(W, H) / 28, satir = [];
+      for (var yy = -H; yy < 2 * H; yy += adim) for (var xx = -W; xx < 2 * W; xx += adim * 2.2)
+        satir.push('<text x="' + n(xx) + '" y="' + n(yy) + '">ÖNİZLEME · IstanbulPrintLab</text>');
+      ic.push('<g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#000;opacity:.13;pointer-events:none">' + satir.join('') +
+        '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#FFF;opacity:.16"><g transform="translate(2 2)">' + satir.join('') + '</g></g>');
+    }
+    var vb = sec.tasmaGoster ? (-T) + ' ' + (-T) + ' ' + (W + 2 * T) + ' ' + (H + 2 * T) : '0 0 ' + W + ' ' + H;
+    return {svg: '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img">' + ic.join('') + '</svg>', tasan: tasan};
+  }
+
+  // Baskı PDF'i: filigransız SVG → IPLKartvizitPDF (her ölçü)
+  function pdf(duzen, sec) {
+    return hazirla([duzen]).then(function () {
+      var s = svg(duzen, {G: sec.G, Y: sec.Y, filigran: false, gorseller: sec.gorseller, guvenli: sec.guvenli}).svg;
+      var ilkFont = ((duzen.ogeler || []).filter(function (o) { return o.tur === 'yazi'; })[0] || {}).font || 'Montserrat';
+      return kok.IPLKartvizitPDF.olustur({yuzler: [s], font: ilkFont, yol: yol, gorseller: sec.gorseller || {}, olcu: {w: sec.G * 10, h: sec.Y * 10}});
+    });
+  }
+
+  kok.IPLTasarim = {
+    ayarla: function (o) { if (o && o.yol) yol = o.yol; },
+    hazirla: hazirla,
+    svg: svg, pdf: pdf, FONTLAR: Object.keys(FONT_DOSYA)
+  };
+})(typeof self !== 'undefined' ? self : this);
