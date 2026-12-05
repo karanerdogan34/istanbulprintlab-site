@@ -193,3 +193,4 @@ details.ak[open] .ok{transform:rotate(90deg)}
 .gv-arac-d button{flex:none;background:#2a2a2a;color:#fff;border:1px solid #3a3a3a;border-radius:9px;padding:9px 12px;font-size:14.5px;font-weight:600}
 .gv-arac-d button.ana{background:#2563eb;border-color:#2563eb}
 .gv-arac-d button.tehlike{color:#ff9a9a}
+body:has(.perde) .gv-arac{display:none}
