@@ -1715,7 +1715,7 @@ function onIzlemeMetni(def, v) {
 const sade = (s) => String(s || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1').replace(FIYAT_TOK, '[otomatik fiyat]');
 
 // Otomatik çeviri henüz bağlı değil: yabancı dil sayfalarında da görünen Türkçe yazılar değişirse o dillerde Türkçe kalabilir.
-const CEVRILEN_ALBUM = (id) => id === 'anasayfa' || id === 'siparisFiyat' || id === 'html:site/index.html' || id === 'metinler' || id === 'gorunum' || id === 'yabanci';
+const CEVRILEN_ALBUM = (id) => id === 'anasayfa' || id === 'yazilar' || id === 'siparisFiyat' || id === 'html:site/index.html' || id === 'metinler' || id === 'gorunum' || id === 'yabanci';
 let CEVIRI_HAZIR = null; // sunucuda Claude API anahtarı tanımlı mı
 function ceviriDurumuOku() { fetch('/.netlify/functions/cevir', { credentials: 'same-origin', cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).then((j) => { CEVIRI_HAZIR = !!j.hazir; }).catch(() => { CEVIRI_HAZIR = false; }); }
 function CEVIRI_UYARI(al, def) {
@@ -2785,7 +2785,7 @@ function ceviriCiftleri() {
     if (!CEVRILEN_ALBUM(i.album)) continue;
     if (i.tur === 'html') { if (!/^g\d+$/.test(i.anahtar)) ekle(i.eski, i.yeni); else if (i.eski && i.yeni) ekle(i.eski.alt, i.yeni.alt); continue; }
     if (i.tur !== 'alan' && i.tur !== 'liste') continue;
-    if (i.album === 'metinler') { const ek = new Set((i.eski || []).map((x) => x.eski + '\u0000' + x.yeni)); for (const x of i.yeni || []) if (!ek.has(x.eski + '\u0000' + x.yeni)) ekle(x.eski, x.yeni); continue; }
+    if (i.album === 'metinler' || i.album === 'yazilar') { const ek = new Set((i.eski || []).map((x) => x.eski + '\u0000' + x.yeni)); for (const x of i.yeni || []) if (!ek.has(x.eski + '\u0000' + x.yeni)) ekle(x.eski, x.yeni); continue; }
     const E = metinleri(i.eski), Y = metinleri(i.yeni);
     if (E.length === Y.length) E.forEach((e, n) => ekle(e, Y[n]));
   }
@@ -3078,7 +3078,7 @@ function cevrilecekYazilar(dosyalar) {
     if (!CEVRILEN_ALBUM(i.album)) continue;
     if (i.tur === 'html') { if (/^g\d+$/.test(i.anahtar)) { if (i.yeni && i.yeni.alt) S.add(i.yeni.alt); } else if (typeof i.yeni === 'string') S.add(i.yeni); continue; }
     if (i.tur !== 'alan' && i.tur !== 'liste') continue;
-    if (i.album === 'metinler') { const eski = new Set((i.eski || []).map((x) => x.yeni)); for (const x of i.yeni || []) if (!eski.has(x.yeni)) S.add(x.yeni); continue; }
+    if (i.album === 'metinler' || i.album === 'yazilar') { const eski = new Set((i.eski || []).map((x) => x.yeni)); for (const x of i.yeni || []) if (!eski.has(x.yeni)) S.add(x.yeni); continue; }
     if (i.album === 'yabanci') { // ürün kodu ve dil kodları çevrilmez; yeni dil eklenince bütün yazılar yeniden gönderilir
       const al3 = (v, k) => (Array.isArray(v) ? v.flatMap((x) => al3(x, k)) : v && typeof v === 'object' ? Object.entries(v).flatMap(([kk, x]) => al3(x, kk)) : typeof v === 'string' && !['urun', 'diller'].includes(k) ? [v] : []);
       const son = i.yol[i.yol.length - 1];
@@ -3477,7 +3477,7 @@ function yaziDuzenle(parcalar, o) {
     ${P.map((e, n) => `<label class="alan"><span>${P.length > 1 ? (n + 1) + '. parça · ' : ''}sitedeki ilk hali: “${kacir(e)}”</span><textarea class="duz" data-n="${n}" rows="${e.length > 60 ? 4 : 2}">${kacir(varlar[n] ? varlar[n].yeni : e)}</textarea></label>`).join('')}
     <label class="anahtar"><input type="radio" name="kapsam" value="${kacir(GV.sayfa)}" ${!ilkKapsam || ilkKapsam.sayfa !== '*' ? 'checked' : ''}><span>Yalnız bu sayfada değişsin</span></label>
     ${adet > 1 ? `<label class="anahtar"><input type="radio" name="kapsam" value="*" ${ilkKapsam && ilkKapsam.sayfa === '*' ? 'checked' : ''}><span>Bu yazının geçtiği ${adet} sayfanın hepsinde değişsin</span></label>` : ''}
-    <div class="aciklama-not">Yabancı dil sayfalarında bu yazının çevirisi şimdilik değişmez.</div>
+    <div class="aciklama-not">Yayınlarken yabancı dillere de otomatik çevrilir.</div>
     <div id="uy"></div>
     <button class="dugme ana tam ara-bosluk" id="kaydet">Taslağa kaydet</button>
     ${ilkKapsam ? '<button class="dugme tam ara-bosluk" id="ilk">İlk haline döndür</button>' : ''}

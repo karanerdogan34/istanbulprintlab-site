@@ -257,6 +257,47 @@ def _js(y):
         return json.load(f)
 
 
+def yazilar(kok='.'):
+    """content/yazilar.json: panelden değiştirilen sabit yazılar → [(eski, yeni, sayfa)]"""
+    D = []
+    y = os.path.join(kok, 'content', 'yazilar.json')
+    if os.path.exists(y):
+        for x in (_js(y).get('degisiklikler') or []):
+            e, yn, sf = str(x.get('eski') or '').strip(), str(x.get('yeni') or '').strip(), str(x.get('sayfa') or '*')
+            if e and yn and e != yn and '{{' not in yn and '<' not in yn:
+                D.append((e, yn, sf))
+    return D
+
+
+def turkce_sayfalar(dist):
+    for p in sorted(glob.glob(os.path.join(dist, '**', 'index.html'), recursive=True)):
+        rel = os.path.relpath(p, dist).replace(os.sep, '/')
+        sayfa = '/' + rel[:-len('index.html')]
+        if sayfa.strip('/').split('/')[0] in YABANCI:
+            continue
+        yield p, sayfa
+
+
+def yazilari_uygula(dist, kok='.'):
+    """Yabancı dil sayfaları üretilmeden ÖNCE Türkçe sayfalara uygulanır; böylece çeviri sistemi yeni yazıyı görür."""
+    D = yazilar(kok)
+    n = 0
+    if not D:
+        return 0
+    for p, sayfa in turkce_sayfalar(dist):
+        C = {e: y for e, y, sf in D if sf in ('*', sayfa)}
+        if not C:
+            continue
+        with open(p, encoding='utf-8') as f:
+            s = f.read()
+        y = yazi_degistir(s, C)
+        if y != s:
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(y)
+            n += 1
+    return n
+
+
 def uygula(dist, kok='.'):
     c = lambda *p: os.path.join(kok, *p)
     ortak = []
@@ -286,13 +327,7 @@ def uygula(dist, kok='.'):
         if v.get('slug'):
             ekle('/galeri/' + v['slug'] + '/', 'content/galeri/' + os.path.basename(f), v)
 
-    # Panelden değiştirilen serbest yazılar (alanı olmayan sabit yazılar): {"eski", "yeni", "sayfa": "*" ya da "/yol/"}
-    D = []
-    if os.path.exists(c('content/yazilar.json')):
-        for x in (_js(c('content/yazilar.json')).get('degisiklikler') or []):
-            e, y, sf = str(x.get('eski') or '').strip(), str(x.get('yeni') or '').strip(), str(x.get('sayfa') or '*')
-            if e and y and e != y and '{{' not in y and '<' not in y:
-                D.append((e, y, sf))
+    D = yazilar(kok)
     kapsam = {}
     yazi_sayfa = {}
     for p in sorted(glob.glob(os.path.join(dist, '**', 'index.html'), recursive=True)):

@@ -1046,6 +1046,7 @@ def main():
     print('Sistem sayfalarında değişen yazı:', sistem_metinleri.uygula(DIST))
     print('Üst şerit ve Google başlıkları uygulanan sayfa:', gorunum.metinler(DIST))
     print('Ana sayfa video/fotoğrafı (panel):', gorunum.hero(DIST))
+    print('Panelden değişen sabit yazı uygulanan sayfa:', panel_isaret.yazilari_uygula(DIST, os.path.dirname(os.path.abspath(__file__))))
     EKSIK_YENI = cok_dil.uret(DIST, dict({'en': ('English', 'ltr')}, **diller.DILLER), dict(diller.YEREL, en='en-GB'), diller.RTL_CSS)
     print('Yeni tasarım sayfaları, çevirisi eksik metin:', EKSIK_YENI)
     print('Yabancı dil rehberler (dil: makale, eksik metin):', yabanci_rehber.uygula(DIST, os.path.dirname(os.path.abspath(__file__))))
