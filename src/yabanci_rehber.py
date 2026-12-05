@@ -118,6 +118,8 @@ def uygula(dist, kok):
     for dil in kalite_yabanci.P:
         f = os.path.join(kok, 'ceviri_tr', 'rehber', '%s.json' % dil)
         C = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+        import yabanci_urun
+        C = yabanci_urun.panel_ceviri(C, dil, kok)
         kabuk_f = os.path.join(dist, dil, 'privacy', 'index.html')
         if not os.path.exists(kabuk_f):
             continue

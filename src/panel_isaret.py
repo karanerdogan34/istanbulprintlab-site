@@ -132,7 +132,7 @@ class Tarayici(HTMLParser):
             self.yigin[-1][6].append(data)
 
 
-def isaretle(kaynak, aday_listesi, geri=None):
+def isaretle(kaynak, aday_listesi, geri=None, serbest=True):
     """Kaynak HTML'e data-ipl ekler. Döner: (yeni kaynak, bağlı yazı sayısı, toplam yazı sayısı, eksik yazılar)."""
     T = Tarayici(kaynak)
     T.feed(kaynak)
@@ -210,7 +210,7 @@ def isaretle(kaynak, aday_listesi, geri=None):
         parcalar = [uygun(bul(x), o[7]) for x in o[5]]
         if len(o[5]) > 1 and all(parcalar) and len({a for a, y in parcalar}) == 1:
             eklenecek[o[1]] = (parcalar[0][0], [])   # birkaç alandan oluşan satır (ör. adres): albümün kendisi
-        elif re.search(r'[A-Za-zÇĞİÖŞÜçğıöşü]', ' '.join(o[5])) and len(o[5]) <= 6:
+        elif serbest and re.search(r'[A-Za-zÇĞİÖŞÜçğıöşü]', ' '.join(o[5])) and len(o[5]) <= 6:
             eklenecek[o[1]] = ('yazi', [geri.get(x, x) for x in o[5]])
         else:
             continue
@@ -383,3 +383,99 @@ def uygula(dist, kok='.'):
 if __name__ == '__main__':
     import sys
     uygula(sys.argv[1] if len(sys.argv) > 1 else 'dist')
+
+
+# ---------- yabancı dil sayfaları: görünen yazı → Türkçe kaynağı (çeviriyi düzeltmek için) ----------
+DILLER = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur')
+
+
+def _sade_m(v):
+    v = re.sub(r'<[^>]+>', '', str(v))
+    return sade(html.unescape(v))
+
+
+def yabanci_uygula(dist, kok='.'):
+    """Yabancı dil sayfalarında her yazıya, çevrildiği Türkçe yazıyı gösteren kimlik eklenir: data-ipl="ceviri|[\"<Türkçe>\"]".
+    Panel bu kimlikle yazının 9 dildeki çevirisini açar. Kapsam /yonetim/kapsam-yabanci.json'a yazılır."""
+    import cok_dil
+    eski = os.getcwd()
+    os.chdir(kok)
+    try:
+        EN = cok_dil.sozluk('en')
+        S = {d: (EN if d == 'en' else dict(EN, **cok_dil.sozluk(d))) for d in DILLER}
+        import yabanci_urun
+        for d in DILLER:  # ürün ve rehber sayfalarının çevirileri de (panel düzeltmeleri en son)
+            for alt in ('urun', 'rehber'):
+                f = os.path.join('ceviri_tr', alt, '%s.json' % d)
+                if os.path.exists(f):
+                    S[d] = dict(json.load(open(f, encoding='utf-8')), **S[d])
+            S[d] = yabanci_urun.panel_ceviri(S[d], d, '.')
+    finally:
+        os.chdir(eski)
+    # İngilizce kaynaklı ürün sayfaları (content/sayfalar/en-*.json): yazılar doğrudan o sayfanın alanlarına bağlanır
+    en_aday = {}
+    for f in sorted(glob.glob(os.path.join(kok, 'content', 'sayfalar', '*.json'))):
+        v = _js(f)
+        y = str(v.get('yol') or '')
+        if y.startswith('en/'):
+            en_aday['/' + y.strip('/') + '/'] = list(adaylar('content/sayfalar/' + os.path.basename(f), v))
+    for sayfa, A in en_aday.items():
+        p = os.path.join(dist, sayfa.strip('/'), 'index.html')
+        if os.path.exists(p):
+            s0 = open(p, encoding='utf-8').read()
+            s1 = isaretle(s0, A, None, serbest=False)[0]
+            if s1 != s0:
+                open(p, 'w', encoding='utf-8').write(s1)
+    kapsam = {}
+    kullanilan = set()
+    for dil in DILLER:
+        ters = {}
+        for k, v in S[dil].items():
+            if not isinstance(v, str) or not isinstance(k, str):
+                continue
+            t = _sade_m(v)
+            if len(t) >= 2 and t not in ters:
+                ters[t] = k
+        for p in sorted(glob.glob(os.path.join(dist, dil, '**', 'index.html'), recursive=True)):
+            rel = '/' + os.path.relpath(p, dist).replace(os.sep, '/')[:-len('index.html')]
+            if '/siparis/' in rel or '/odeme/' in rel:
+                continue
+            with open(p, encoding='utf-8') as f:
+                s = f.read()
+            if '<body' not in s:
+                continue
+            T = Tarayici(s)
+            T.feed(s)
+            T.close()
+            ekle = {}
+            DIL_ADI = {'English', 'Türkçe', 'Deutsch', 'Français', 'Español', 'Italiano', 'Русский', 'العربية', 'فارسی', 'اردو', 'EN', 'TR', 'DE', 'FR', 'ES', 'IT', 'RU', 'AR', 'FA', 'UR'}
+            yaprak = [o for o in T.ogeler if o[6] and o[2] not in DIL_ADI]
+            mevcut = {o[1] for o in T.ogeler if 'data-ipl' in o[3]}
+            for o in T.ogeler:
+                if 'data-ipl' in o[3]:
+                    continue
+                k = ters.get(o[2])
+                if k is None and o[5] and len(o[5]) == 1:
+                    k = ters.get(o[5][0])
+                if k is not None and (o[6] or o[1] not in ekle):
+                    if not any(u > o[1] and ters.get(m) == k for m, u in []):
+                        ekle[o[1]] = k
+            # aynı yazı iç içe öğelerde: yalnız en içteki
+            yeni = s
+            kullanilan.update(ekle.values())
+            for uc in sorted(ekle, reverse=True):
+                yeni = yeni[:uc] + ' data-ipl="%s"' % html.escape('ceviri|' + json.dumps([ekle[uc]], ensure_ascii=False), quote=True) + yeni[uc:]
+            bagli = sum(1 for o in yaprak if o[1] in ekle or o[1] in mevcut)
+            kapsam[rel] = {'bagli': bagli, 'toplam': len(yaprak), 'eksik': [o[2][:80] for o in yaprak if o[1] not in ekle and o[1] not in mevcut][:40]}
+            if yeni != s:
+                with open(p, 'w', encoding='utf-8') as f:
+                    f.write(yeni)
+    # Panelde çeviri düzenleyicisi her yazının bugünkü çevirilerini gösterebilsin
+    sozluk = {k: {d: S[d][k] for d in DILLER if isinstance(S[d].get(k), str)} for k in sorted(kullanilan)}
+    with open(os.path.join(dist, 'yonetim', 'sozluk.json'), 'w', encoding='utf-8') as f:
+        json.dump(sozluk, f, ensure_ascii=False, separators=(',', ':'))
+    with open(os.path.join(dist, 'yonetim', 'kapsam-yabanci.json'), 'w', encoding='utf-8') as f:
+        json.dump(kapsam, f, ensure_ascii=False, separators=(',', ':'))
+    B = sum(v['bagli'] for v in kapsam.values()); T2 = sum(v['toplam'] for v in kapsam.values())
+    print('Yabancı dil sayfaları: %d sayfa, %d/%d yazının Türkçe kaynağı bulundu' % (len(kapsam), B, T2))
+    return kapsam

@@ -126,7 +126,19 @@ def _serit(hs, dil, C, ad):
 
 def sozluk(dil, kok):
     f = os.path.join(kok, 'ceviri_tr', 'urun', '%s.json' % dil)
-    return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    C = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    return panel_ceviri(C, dil, kok)
+
+
+def panel_ceviri(C, dil, kok):
+    """Panelden yapılan (otomatik ya da elle düzeltilmiş) çeviriler en son uygulanır."""
+    try:
+        import ceviriler, cok_dil
+        for a, b in ceviriler.ciftler(dil, cok_dil.metinler, os.path.join(kok, 'content', 'ceviriler.json')):
+            C[a] = b
+    except Exception:
+        pass
+    return C
 
 
 def gereken(dist):

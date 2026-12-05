@@ -1072,6 +1072,7 @@ def main():
     print('Yeni görünüm uygulanan sayfa:', yeni_gorunum.uygula(DIST))
     print('Kampanya gösterilen sayfa:', kampanya.uygula(DIST, URUN_SEMA))
     panel_isaret.uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
+    panel_isaret.yabanci_uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)

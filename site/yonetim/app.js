@@ -1311,13 +1311,14 @@ function sonCeviriler() {
   return `<div class="bolum">Panelden yapılan çeviriler (son ${L.length})</div><div class="aciklama-not">Bir yazıya dokunun; 9 dildeki çevirisini görüp düzeltebilirsiniz. Elle düzelttiğiniz çevirinin üzerine bir daha yazılmaz.</div>
     <ul class="liste kartlar">${L.map((k) => `<li><button class="metin-kart" data-ceviri="${kacir(k)}"><span class="mk-ad">${(V[k]._elle || []).length ? 'Elle düzeltildi · ' : ''}İngilizcesi: ${kacir(sade(V[k].en || '—').slice(0, 60))}</span><span class="mk-deger">${kacir(sade(k).slice(0, 120))}</span></button></li>`).join('')}</ul>`;
 }
-function ceviriDuzenle(tr) {
-  const al = alBul('ceviriler'); const V = gorunenAlbum(al).veri || {}; const e = V[tr] || {};
+function ceviriDuzenle(tr, odak) {
+  const al = alBul('ceviriler'); const V = gorunenAlbum(al).veri || {}; const e = { ...(GV_SOZLUK[tr] || {}), ...(V[tr] || {}) };
   const p = perde(`<h2>Çeviriler</h2><div class="aciklama-not perde-not2"><b>Türkçesi:</b> ${kacir(tr)}</div>
     ${DIL_ADLARI.filter(([k]) => k !== 'tr').map(([k, ad]) => `<label class="alan"><span>${ad}${(e._elle || []).includes(k) ? ' · elle düzeltildi' : ''}</span><textarea class="duz" rows="2" data-dil="${k}" ${['ar', 'fa', 'ur'].includes(k) ? 'dir="rtl"' : ''}>${kacir(e[k] || '')}</textarea></label>`).join('')}
     <div class="aciklama-not perde-not2">Sayıları, ₺ işaretini, **kalın** işaretlerini ve [bağlantı](adres) biçimini Türkçesindeki gibi bırakın.</div>
     <div id="cuy"></div><button class="dugme ana tam ara-bosluk" id="kaydet">Taslağa kaydet</button><button class="dugme tam ara-bosluk" id="vazgec">Vazgeç</button>`, { tam: true });
   $('#vazgec', p).onclick = () => p.remove();
+  if (odak) { const t = p.querySelector(`[data-dil="${odak}"]`); if (t) { t.closest('label').style.outline = '2px solid #2563eb'; setTimeout(() => t.focus(), 50); } }
   $('#kaydet', p).onclick = async () => {
     const yeni = { ...e }; const elle = new Set(e._elle || []);
     for (const t of p.querySelectorAll('[data-dil]')) { const v = t.value.replace(/\r/g, '').trim(); if (v !== (e[t.dataset.dil] || '')) { if (!v) { $('#cuy', p).innerHTML = '<div class="hata-kutu bosluksuz">Çeviri boş bırakılamaz.</div>'; return; } yeni[t.dataset.dil] = v; elle.add(t.dataset.dil); } }
@@ -3459,7 +3460,8 @@ function gvVeriYukle() {
     fetch('/yonetim/kapsam.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     fetch('/yonetim/google.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
     fetch('/yonetim/yazi-sayfa.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-  ]).then(([k, g, ys]) => { GV.kapsam = k || {}; GOOGLE_LISTE = GOOGLE_LISTE || g; GV.liste = g || []; GV.yaziSayfa = ys || {}; if (D.ekran.ad === 'gorsel') { gvCubuk(); } });
+    fetch('/yonetim/kapsam-yabanci.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+  ]).then(([k, g, ys, ky]) => { GV.kapsam = Object.assign({}, ky || {}, k || {}); GV.yabanci = ky || {}; GOOGLE_LISTE = GOOGLE_LISTE || g; GV.liste = g || []; GV.yaziSayfa = ys || {}; if (D.ekran.ad === 'gorsel') { gvCubuk(); } });
 }
 // Sayfa seçicideki sayfalar: menü sırasıyla hizmetler, sonra diğerleri.
 function gvSayfalar() {
@@ -3477,6 +3479,10 @@ function gvSayfalar() {
   return { tum, ad: (y) => (y === '/' ? 'Ana sayfa' : String(ad[y] || y).replace(/\s*\|\s*IstanbulPrintLab$/, '')), grup, GA };
 }
 
+let GV_SOZLUK = {}; let GV_SOZLUK_YUK = null;
+const gvSozlukYukle = () => GV_SOZLUK_YUK || (GV_SOZLUK_YUK = fetch('/yonetim/sozluk.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => { GV_SOZLUK = j || {}; }));
+const GV_DILLER = { en: 'İngilizce', de: 'Almanca', fr: 'Fransızca', es: 'İspanyolca', it: 'İtalyanca', ru: 'Rusça', ar: 'Arapça', fa: 'Farsça', ur: 'Urduca' };
+const gvDil = (y = GV.sayfa) => { const m = String(y).match(/^\/(en|de|fr|es|it|ru|ar|fa|ur)\//); return m ? m[1] : 'tr'; };
 function gorselEkran() {
   gvVeriYukle();
   const var_ = $('#gv-kok');
@@ -3498,8 +3504,10 @@ function gvCubuk() {
   const S = gvSayfalar();
   const k = (GV.kapsam || {})[GV.sayfa];
   const secenek = S.GA.map((g, n) => { const L = S.tum.filter((y) => S.grup(y) === n); return L.length ? `<optgroup label="${g}">${L.map((y) => `<option value="${kacir(y)}" ${y === GV.sayfa ? 'selected' : ''}>${kacir(S.ad(y))}</option>`).join('')}</optgroup>` : ''; }).join('');
+  const dl = gvDil();
+  const yabSec = dl !== 'tr' ? `<optgroup label="${GV_DILLER[dl]}"><option value="${kacir(GV.sayfa)}" selected>${kacir(GV_DILLER[dl] + ' · ' + GV.sayfa)}</option></optgroup>` : '';
   u.innerHTML = `<button class="gv-dugme" id="gv-liste" aria-label="Liste görünümü">☰</button>
-    <select id="gv-sayfa" aria-label="Sayfa seç">${secenek || `<option>${kacir(S.ad(GV.sayfa))}</option>`}</select>
+    <select id="gv-sayfa" aria-label="Sayfa seç">${yabSec}${secenek || `<option>${kacir(S.ad(GV.sayfa))}</option>`}</select>
     <div class="gv-kip" role="tablist"><button role="tab" data-kip="duzenle" class="${GV.kip === 'duzenle' ? 'secili' : ''}">Düzenle</button><button role="tab" data-kip="gez" class="${GV.kip === 'gez' ? 'secili' : ''}">Gez</button></div>
     <button class="gv-dugme" id="gv-ayar" aria-label="Sayfa ayarları">⚙︎</button>`;
   const n = bekleyenSayisi();
@@ -3577,7 +3585,7 @@ function gvTik(e, d) {
     if (u.origin !== location.origin) { e.preventDefault(); return; }
     if (u.pathname === d.location.pathname) return; // sayfa içi (#) bağlantı
     e.preventDefault();
-    if (/^\/(en|de|fr|es|it|ru|ar|fa|ur|yonetim|odeme)\//.test(u.pathname)) { bildir('Panel yalnız Türkçe sayfaları gösterir.'); return; }
+    if (/^\/(yonetim|odeme|siparis)\//.test(u.pathname) || /^\/(en|de|fr|es|it|ru|ar|fa|ur)\/(siparis|odeme)\//.test(u.pathname)) { bildir('Bu sayfa panelde açılmaz.'); return; }
     gvSayfaAc(u.pathname);
     return;
   }
@@ -3603,6 +3611,7 @@ async function gvAc(o, d) {
     const v = o.getAttribute('data-ipl'); const i = v.indexOf('|');
     const alId = v.slice(0, i); let yol; try { yol = JSON.parse(v.slice(i + 1)); } catch (_) { yol = []; }
     if (alId === 'yazi') return yaziDuzenle(yol.map(String), o);
+    if (alId === 'ceviri') { if (!alBul('ceviriler')) return bildir('Çeviriler dosyası bulunamadı.'); await gvSozlukYukle(); return ceviriDuzenle(String(yol[0] || ''), gvDil()); }
     const al = alBul(alId);
     if (!al) return bildir('Bu alan panelde bulunamadı.');
     if (alId === 'iletisim') return git({ ad: 'album', id: 'iletisim' });
@@ -3717,6 +3726,12 @@ function gvOnizleme() {
       });
       continue;
     }
+    if (alId === 'ceviri') {
+      const cv = alBul('ceviriler'); const dl = gvDil(); if (!cv || dl === 'tr' || !D.islemler.some((x) => x.album === 'ceviriler')) continue;
+      const yeniT = ((gorunenAlbum(cv).veri || {})[yol[0]] || {})[dl], eskiT = ((cv.veri || {})[yol[0]] || {})[dl];
+      if (typeof yeniT === 'string' && yeniT !== eskiT) yaz(e, gvMdHtml(yeniT));
+      continue;
+    }
     const al = alBul(alId); if (!al || !D.islemler.some((x) => x.album === alId)) continue;
     const yeni = yolAl(gorunenAlbum(al).veri, yol), eski = yolAl(al.veri, yol);
     if (esit(yeni, eski)) continue;
@@ -3762,6 +3777,8 @@ function gvAyarlar() {
   if (y === '/rehber/') S.push(['yeniRehber', '+ Yeni rehber yazısı', 'Rehber listesine eklenir']);
   if (y === '/istanbul/') S.push(['yeniSemt', '+ Yeni semt sayfası', 'Hizmet bölgeleri listesine eklenir']);
   if (kaldirAl) S.push(['kaldir', hizmetKapali(y) ? 'Bu sayfayı yeniden aç' : 'Bu sayfayı siteden kaldır', hizmetKapali(y) ? 'Şu an kapalı' : 'Silinmez; istediğiniz zaman geri açılır']);
+  if (gvDil(y) !== 'tr') S.length = 0; // yabancı dil sayfasında yalnız dil geçişleri (yazılara dokunarak çeviri düzeltilir)
+  try { const dd = $('#gv-ifr').contentDocument; const L2 = [...dd.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, new URL(l.href).pathname]).filter(([h, y2]) => h !== 'x-default' && y2 !== y); const gor = new Set(); for (const [h, y2] of L2) { const k = h.slice(0, 2); if (gor.has(k)) continue; gor.add(k); S.push(['dil:' + y2, k === 'tr' ? 'Türkçe sayfaya dön' : 'Bu sayfanın ' + (GV_DILLER[k] || k) + ' hali', k === 'tr' ? '' : 'Görün, yazılarına dokunup çevirisini düzeltin']); } } catch (_) {}
   S.push(['diller', 'Diller', 'Çeviri durumu']);
   const p = perde(`<h2>Sayfa ayarları</h2><div class="aciklama-not perde-not">${kacir(gvSayfalar().ad(y))} · ${kacir(y)}${k ? `<br>${k.bagli === k.toplam ? 'Bu sayfadaki bütün yazılar panelden değiştirilebilir.' : `Bu sayfadaki ${k.toplam - k.bagli} yazı henüz panelden değişmiyor (aşağıda).`}` : ''}</div>
     <ul class="liste">${S.map(([a, b, c]) => `<li><button class="ak-alt" data-a="${a}"><span><b>${kacir(b)}</b>${c ? `<small>${kacir(c)}</small>` : ''}</span><span class="ok2">›</span></button></li>`).join('')}</ul>
@@ -3777,6 +3794,7 @@ function gvAyarlar() {
     if (a === 'menu') return git({ ad: 'bolum', k: 'menu_ust' });
     if (a === 'alt') return git({ ad: 'bolum', k: 'menu_alt' });
     if (a === 'diller') return git({ ad: 'diller' });
+    if (a.startsWith('dil:')) return gvSayfaAc(a.slice(4));
     if (a === 'yeniHizmet') return yeniHizmetEkrani();
     if (a === 'yeniHesap') return yeniHesapEkrani();
     if (a === 'yeniRehber') return yeniBilgiEkrani('rehber');
