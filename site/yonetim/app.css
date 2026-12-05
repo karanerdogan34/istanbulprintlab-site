@@ -203,3 +203,6 @@ body:has(.perde) .gv-arac{display:none}
 .dugmeler-yan{display:flex;gap:8px;margin:14px 0 10px}.dugmeler-yan .dugme{flex:1}
 .tema-cubuk{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#111;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .tema-cubuk .dugme{width:auto}
+.alan .tema-satir{display:flex!important;flex-direction:row;gap:8px;align-items:center;margin:0}
+.alan .tema-satir>*{margin:0!important}
+.tema-cubuk .dugme{background:#fff!important;color:#111!important;flex:none;padding:0 16px;height:40px}
