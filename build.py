@@ -1048,6 +1048,7 @@ def main():
     print('Ana sayfa video/fotoğrafı (panel):', gorunum.hero(DIST))
     EKSIK_YENI = cok_dil.uret(DIST, dict({'en': ('English', 'ltr')}, **diller.DILLER), dict(diller.YEREL, en='en-GB'), diller.RTL_CSS)
     print('Yeni tasarım sayfaları, çevirisi eksik metin:', EKSIK_YENI)
+    print('Yabancı dil rehberler (dil: makale, eksik metin):', yabanci_rehber.uygula(DIST, os.path.dirname(os.path.abspath(__file__))))
     diller.site_haritasi(DIST, diller.baglantilar(DIST))
     diller.guven_ekle(DIST)
     print('Ülke kargo bölümü:', ulke_kargo.ekle(DIST))
@@ -1341,6 +1342,7 @@ import bilgi_kutusu  # noqa: E402
 import eski_panel  # noqa: E402
 import kalite_yabanci  # noqa: E402
 import yabanci_urun  # noqa: E402
+import yabanci_rehber  # noqa: E402
 import menu  # noqa: E402
 import hizmetler  # noqa: E402
 import sistem_metinleri  # noqa: E402

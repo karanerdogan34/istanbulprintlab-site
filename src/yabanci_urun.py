@@ -22,6 +22,11 @@ KUR = {'en': 'Card payments are charged in Turkish lira (TRY); € and $ amounts
        'ar': 'يتم الدفع بالبطاقة بالليرة التركية (TRY)، والمبالغ باليورو والدولار تقديرية. قد تُفرض رسوم جمركية أو ضرائب استيراد في بلدك.',
        'fa': 'پرداخت کارتی به لیر ترکیه (TRY) انجام می‌شود؛ مبالغ یورو و دلار تقریبی است. ممکن است در کشور شما عوارض یا مالیات واردات اعمال شود.',
        'ur': 'کارڈ کی ادائیگی ترکی لیرا (TRY) میں ہوتی ہے؛ یورو اور ڈالر کی رقوم تخمینی ہیں۔ آپ کے ملک میں درآمدی ڈیوٹی یا ٹیکس لاگو ہو سکتے ہیں۔'}
+REHBER = {'folyo-baski': '3m-or-oracal-vinyl-lifespan', 'folyo-yazi-kesim': '3m-or-oracal-vinyl-lifespan',
+          'branda-baski': 'how-to-spot-a-good-banner-print', 'afis-baski': 'how-to-spot-a-good-banner-print',
+          'one-way-vision-baski': 'what-is-one-way-vision', 'duvar-kagidi-baski': 'greenguard-gold-childrens-room-wallpaper'}
+NEDEN = {'en': 'Why it matters', 'de': 'Warum das wichtig ist', 'fr': 'Pourquoi c’est important', 'es': 'Por qué importa',
+         'it': 'Perché è importante', 'ru': 'Почему это важно', 'ar': 'لماذا يهم ذلك', 'fa': 'چرا مهم است', 'ur': 'یہ کیوں اہم ہے'}
 WA = {'en': 'Hello, I would like a price for %s.', 'de': 'Guten Tag, ich hätte gern einen Preis für %s.',
       'fr': 'Bonjour, je souhaiterais un prix pour %s.', 'es': 'Hola, quisiera un precio para %s.',
       'it': 'Buongiorno, vorrei un prezzo per %s.', 'ru': 'Здравствуйте, хотел(а) бы узнать цену на %s.',
@@ -58,6 +63,8 @@ def _baglar(x, dil):
     def bag(m):
         href, ic = m.group(1), m.group(2)
         yalin = href.split('#')[0]
+        if href in cok_dil.YALNIZ_TR and not href.startswith('/rehber/'):
+            return m.group(4) if m.lastindex >= 4 else m.group(2)
         if yalin in ESLE:
             return '<a href="%s">%s</a>' % (ESLE[yalin] % dil, ic)
         if yalin in HARITA:
@@ -107,7 +114,7 @@ def _serit(hs, dil, C, ad):
         pass
     ks = ''
     if kal:
-        ks = '<p class="hs-kalite">%s</p>' % html.escape(C['__kalite__']) if C.get('__kalite__') else ''
+        ks = '<p class="hs-kalite">%s%s</p>' % (html.escape(C['__kalite__']), C.get('__neden__', '')) if C.get('__kalite__') else ''
     for t in ('Fiyatı hesapla', "WhatsApp'tan sor"):
         if not C.get(t):
             return None
@@ -173,6 +180,8 @@ def uygula(dist, kok):
             ad = re.search(r'<h1[^>]*>(.*?)</h1>', sy, re.S)
             ad = html.unescape(re.sub('<[^>]+>', '', ad.group(1))).strip() if ad else yab
             Ck = dict(C, __kalite__=kalite_yabanci.satir(dil, tr))
+            if tr in REHBER and os.path.exists(os.path.join(dist, dil, 'guides', REHBER[tr], 'index.html')):
+                Ck['__neden__'] = ' · <a href="/%s/guides/%s/">%s</a>' % (dil, REHBER[tr], html.escape(NEDEN[dil]))
             serit = _serit(hs, dil, Ck, ad) if hs else ''
             if ek or serit is None:
                 eksik |= set(ek) | ({'(fiyat şeridi)'} if serit is None else set())

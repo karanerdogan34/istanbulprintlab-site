@@ -1,0 +1,174 @@
+"""Türkçe rehber makalelerinin yabancı dil sürümleri: /<dil>/guides/<ad>/ ve /<dil>/guides/
+Kabuk: o dilin gizlilik sayfası (üst menü, alt bilgi, dil). İçerik: Türkçe rehberin <main> bölümü, sözlükle çevrilir.
+Türk lirası/KDV geçen paragraf, madde ve soru-cevap yabancı dilde çıkarılır (yurt dışı fiyatıyla çelişmesin).
+Çeviri: ceviri_tr/rehber/<dil>.json. Bir dilde tek metin eksikse o dilde o makale üretilmez."""
+import html, json, os, re
+import cok_dil, kalite_yabanci
+
+SITE = 'https://www.istanbulprintlab.com'
+AD = {'3m-mi-oracal-mi-folyo-omru': '3m-or-oracal-vinyl-lifespan', 'baski-dosyasi-hazirlama': 'print-file-preparation',
+      'branda-mi-mesh-mi': 'banner-or-mesh', 'cam-filmi-secimi': 'choosing-window-film',
+      'fotoblok-foreks-baski': 'foam-board-printing-guide', 'fuar-ve-etkinlik-baski-listesi': 'trade-show-print-checklist',
+      'greenguard-gold-cocuk-odasi-duvar-kagidi': 'greenguard-gold-childrens-room-wallpaper',
+      'iyi-branda-baski-nasil-anlasilir': 'how-to-spot-a-good-banner-print', 'ofis-cam-filmi-fiyati': 'office-window-film-cost',
+      'ofis-cami-kumlama-mi-baskili-film-mi': 'office-glass-frosted-or-printed-film', 'one-way-vision-nedir': 'what-is-one-way-vision',
+      'sticker-mi-folyo-baski-mi': 'sticker-or-printed-vinyl', 'sticker-olcu-ve-kesim-payi': 'sticker-size-and-cut-margin'}
+KLASOR = 'guides'
+ISARET = {'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'es': 'es_ES', 'it': 'it_IT', 'ru': 'ru_RU', 'ar': 'ar_AR', 'fa': 'fa_IR', 'ur': 'ur_PK'}
+
+
+def _main(s):
+    i = s.find('<main id="icerik">')
+    return s[i:s.find('</main>', i) + len('</main>')]
+
+
+def _fiyatsiz(x):
+    F = lambda t: '₺' in t or 'KDV' in t
+    x = re.sub(r'<li\b.*?</li>', lambda m: '' if F(m.group(0)) else m.group(0), x, flags=re.S)
+    x = re.sub(r'(<h3\b[^>]*>.*?</h3>)(<p\b[^>]*>.*?</p>)', lambda m: '' if F(m.group(0)) else m.group(0), x, flags=re.S)
+    x = re.sub(r'<p\b.*?</p>', lambda m: '' if F(m.group(0)) else m.group(0), x, flags=re.S)
+    x = re.sub(r'<tr>.*?</tr>', lambda m: '' if F(m.group(0)) else m.group(0), x, flags=re.S)
+    x = re.sub(r'<ul\b[^>]*>\s*</ul>', '', x)
+    # altı boş kalan başlık (içeriği fiyat olduğu için çıkan bölüm)
+    for _ in range(3):
+        x = re.sub(r'<h2\b[^>]*>(?:(?!</h2>).)*</h2>\s*(?=<h2\b|</div>|<div class="row")', '', x, flags=re.S)
+    return x
+
+
+def _baglar(x, dil, harita):
+    def bag(m):
+        once, href, sonra, ic = m.group(1), m.group(2), m.group(3), m.group(4)
+        yalin, _, ek = href.partition('#')
+        ek = ('#' + ek) if ek else ''
+        if href in cok_dil.YALNIZ_TR and not href.startswith('/rehber/'):
+            return m.group(4) if m.lastindex >= 4 else m.group(2)
+        if yalin.startswith('/rehber/'):
+            k = yalin[len('/rehber/'):].strip('/')
+            if not k:
+                return '<a%shref="/%s/%s/"%s>%s</a>' % (once, dil, KLASOR, sonra, ic)
+            if k in AD:
+                return '<a%shref="/%s/%s/%s/"%s>%s</a>' % (once, dil, KLASOR, AD[k], sonra, ic)
+            return ic
+        if yalin == '/':
+            return '<a%shref="/%s/"%s>%s</a>' % (once, dil, sonra, ic)
+        if yalin in harita:
+            h = harita[yalin]
+            import diller
+            h = h if diller.yalniz_en(h, dil) else h.replace('/en/', '/%s/' % dil, 1)
+            return '<a%shref="%s%s"%s>%s</a>' % (once, h, ek, sonra, ic)
+        if href.startswith(('http', 'mailto:', 'tel:', '#')):
+            return m.group(0)
+        return ic
+    return re.sub(r'<a\b([^>]*?)href="([^"]*)"([^>]*)>(.*?)</a>', bag, x, flags=re.S)
+
+
+def _bas(s):
+    t = re.search(r'<title>(.*?)</title>', s, re.S)
+    d = re.search(r'<meta name="description" content="([^"]*)"', s)
+    return html.unescape(t.group(1)).strip() if t else '', html.unescape(d.group(1)).strip() if d else ''
+
+
+def _kaynaklar(dist):
+    out = []
+    for k in list(AD) + ['']:
+        f = os.path.join(dist, 'rehber', k, 'index.html')
+        if os.path.exists(f):
+            out.append((k, open(f, encoding='utf-8').read()))
+    return out
+
+
+def _icerik(s, dil, harita):
+    m = _main(s)
+    m = re.sub(r'<div class="wrap crumbs">.*?</div>', '', m, count=1, flags=re.S)
+    return _baglar(_fiyatsiz(m), dil, harita)
+
+
+def gereken(dist):
+    harita = cok_dil._tr_en_haritasi(dist)
+    out = []
+    for k, s in _kaynaklar(dist):
+        t, d = _bas(s)
+        out += [t, d] + cok_dil.metinler(_icerik(s, 'en', harita))
+    out += ['Ana sayfa', 'Rehber', 'Son güncelleme: 5 Aralık 2026']
+    seen = set()
+    return [x for x in out if x and not (x in seen or seen.add(x))]
+
+
+def _sema(dil, k, baslik, aciklama, govde, url):
+    sss = []
+    i = govde.find('<h2')
+    for h, p in re.findall(r'<h3\b[^>]*>(.*?)</h3><p\b[^>]*>(.*?)</p>', govde, re.S):
+        sss.append({'@type': 'Question', 'name': html.unescape(re.sub('<[^>]+>', '', h)).strip(),
+                    'acceptedAnswer': {'@type': 'Answer', 'text': html.unescape(re.sub('<[^>]+>', '', p)).strip()}})
+    g = [{'@type': 'Article', 'headline': baslik, 'description': aciklama, 'inLanguage': dil, 'mainEntityOfPage': url,
+          'datePublished': '2026-12-05', 'dateModified': '2026-12-05',
+          'author': {'@id': SITE + '/#kurum'}, 'publisher': {'@id': SITE + '/#kurum'}}] if k else []
+    if sss:
+        g.append({'@type': 'FAQPage', 'mainEntity': sss})
+    return ('<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False)) if g else ''
+
+
+def uygula(dist, kok):
+    harita = cok_dil._tr_en_haritasi(dist)
+    rapor = {}
+    kaynak = _kaynaklar(dist)
+    for dil in kalite_yabanci.P:
+        f = os.path.join(kok, 'ceviri_tr', 'rehber', '%s.json' % dil)
+        C = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+        kabuk_f = os.path.join(dist, dil, 'privacy', 'index.html')
+        if not os.path.exists(kabuk_f):
+            continue
+        kabuk = open(kabuk_f, encoding='utf-8').read()
+        kabuk = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', kabuk)
+        kabuk = re.sub(r'<script type="application/ld\+json">(?:(?!</script>).)*BreadcrumbList(?:(?!</script>).)*</script>\n?', '', kabuk, flags=re.S)
+        n, eksik = 0, set()
+        uretilen = set()
+        for k, s in kaynak:
+            t, d = _bas(s)
+            govde = _icerik(s, dil, harita)
+            ek = [x for x in [t, d, 'Ana sayfa', 'Rehber'] + cok_dil.metinler(govde) if not C.get(x)]
+            if ek:
+                eksik |= set(ek)
+                continue
+            govde = cok_dil.cevir(govde, C)
+            yol = '/%s/%s/%s' % (dil, KLASOR, (AD[k] + '/') if k else '')
+            tr_yol = '/rehber/%s' % ((k + '/') if k else '')
+            kirinti = '<div class="wrap crumbs"><a href="/%s/">%s</a> / %s%s</div>' % (
+                dil, html.escape(C['Ana sayfa']), ('<a href="/%s/%s/">%s</a> / ' % (dil, KLASOR, html.escape(C['Rehber']))) if k else '',
+                html.escape(re.sub(r'\s*\|\s*IstanbulPrintLab$', '', C[t])))
+            govde = govde.replace('<main id="icerik">', '<main id="icerik">' + '\n' + kirinti, 1)
+            # yalnız bu dilde üretilen makalelere bağlantı kalsın
+            sayfa = kabuk
+            sayfa = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(C[t]), sayfa, count=1, flags=re.S)
+            for a, v in (('name="description"', C[d]), ('property="og:title"', C[t]), ('property="og:description"', C[d]), ('property="og:url"', SITE + yol)):
+                sayfa = re.sub(r'(<meta %s content=")[^"]*(")' % re.escape(a), lambda m: m.group(1) + html.escape(v) + m.group(2), sayfa, count=1)
+            sayfa = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s%s">' % (SITE, yol), sayfa, count=1)
+            sayfa = sayfa.replace('</head>', '<link rel="alternate" hreflang="tr" href="%s%s">\n%s\n</head>' % (
+                SITE, tr_yol, _sema(dil, k, re.sub(r'\s*\|\s*IstanbulPrintLab$', '', C[t]), C[d], govde, SITE + yol)), 1)
+            i = sayfa.find('<main id="icerik">')
+            j = sayfa.find('</main>', i) + len('</main>')
+            sayfa = sayfa[:i] + govde + sayfa[j:]
+            hedef = os.path.join(dist, dil, KLASOR, AD[k] if k else '', 'index.html')
+            os.makedirs(os.path.dirname(hedef), exist_ok=True)
+            open(hedef, 'w', encoding='utf-8').write(sayfa)
+            uretilen.add(k)
+            n += 1
+        # dizin sayfasında, bu dilde üretilmeyen makalelerin satırı çıkar
+        fi = os.path.join(dist, dil, KLASOR, 'index.html')
+        if os.path.exists(fi):
+            x = open(fi, encoding='utf-8').read()
+            for k in AD:
+                if k not in uretilen:
+                    x = re.sub(r'<li\b[^>]*>(?:(?!</li>).)*/%s/%s/(?:(?!</li>).)*</li>' % (KLASOR, re.escape(AD[k])), '', x, flags=re.S)
+            open(fi, 'w', encoding='utf-8').write(x)
+        if n and C.get('Rehber'):
+            import glob
+            bag_ = '<a href="/%s/%s/">%s</a>' % (dil, KLASOR, html.escape(C['Rehber']))
+            for f in glob.glob(os.path.join(dist, dil, '**', 'index.html'), recursive=True):
+                x = open(f, encoding='utf-8').read()
+                hedef_ = '<a href="/%s/order-status/">' % dil
+                if '<footer' in x and bag_ not in x and hedef_ in x[x.find('<footer'):]:
+                    i = x.find('<footer'); j = x.find(hedef_, i)
+                    open(f, 'w', encoding='utf-8').write(x[:j] + bag_ + x[j:])
+        rapor[dil] = (n, len(eksik))
+    return rapor
