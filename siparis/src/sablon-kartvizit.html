@@ -268,7 +268,7 @@ function ciz(){
   var m = mod(), g = girdi(), yon = g.yon;
   $('s-sablon').style.display = m==='sablon' ? '' : 'none';
   $('s-pdf').style.display = m==='pdf' ? '' : 'none';
-  document.querySelectorAll('.pk').forEach(function(el){ var p = C.paketler.filter(function(x){return String(x.adet)===el.dataset.a;})[0]; el.textContent = P0(p[yon])+' · adet başı '+(p[yon]/p.adet).toLocaleString(SAYI_YEREL,{maximumFractionDigits:2})+' ₺'; });
+  document.querySelectorAll('.pk').forEach(function(el){ var p = C.paketler.filter(function(x){return String(x.adet)===el.dataset.a;})[0]; el.textContent = P0(p[yon])+' · adet başı '+(Math.round(p[yon]*(YD ? (G.yurtdisi_carpan||1.2) : 1)/p.adet*100)/100).toLocaleString(SAYI_YEREL,{maximumFractionDigits:2})+' ₺'; });
   var fontAdi = fontAyarla(); var c = renkAyarla();
   var eksik = [];
   if (m==='sablon') {

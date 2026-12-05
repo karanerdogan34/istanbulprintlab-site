@@ -263,6 +263,8 @@ def uret(dist, diller_, yerel, rtl_css):
                 for t in metinler(vitrin):
                     if not C.get(t):
                         eksik.setdefault(dil, set()).add(t)
+            if k == 'index.html':  # öne çıkan kartlar: yabancı dilde yurt dışı fiyat metni (KDV'siz) çevrilir
+                s = re.sub(r'(<p class="price"[^>]*?) data-ceviri="([^"]*)"([^>]*>).*?</p>', lambda m: m.group(1) + m.group(3) + html.unescape(m.group(2)) + '</p>', s, flags=re.S)
             s = cevir(s, C)
             if k == 'index.html':
                 s = one_cikan_fiyatlari(s)

@@ -150,7 +150,7 @@ def one_cikanlar_html(A):
             continue
         out.append('<article class="card"><img class="oc-img" src="%s" alt="%s" loading="lazy"><div class="in">%s<h3 style="font-size:19px">%s</h3><p class="muted" style="font-size:15px">%s</p>%s<a href="%s" class="btn sm">%s</a></div></article>' % (
             S.gorsel(d.get('gorsel')), S.attr(d.get('gorsel_aciklama') or d.get('baslik')), ('<span class="tag">%s</span>' % S.m2h(d['ust_yazi'])) if d.get('ust_yazi') else '',
-            S.m2h(d.get('baslik')), S.m2h(d.get('aciklama')), ('<p class="price" style="margin-top:auto">%s</p>' % S.m2h(d['fiyat'])) if d.get('fiyat') else '<p style="margin-top:auto"></p>',
+            S.m2h(d.get('baslik')), S.m2h(d.get('aciklama')), ('<p class="price" style="margin-top:auto"%s>%s</p>' % ((' data-ceviri="%s"' % S.attr(d['fiyat_yabanci'])) if d.get('fiyat_yabanci') else '', re.sub(r' \+ KDV$', ' <small>+ KDV</small>', S.m2h(d['fiyat'])))) if d.get('fiyat') else '<p style="margin-top:auto"></p>',
             S.guvenli_url(d.get('baglanti') or '#teklif'), S.m2h(d.get('dugme') or 'İncele')))
     return '\n' + '\n'.join(out) + '\n'
 
@@ -234,7 +234,7 @@ def galeri():
 
 
 # ---------- fiyatlar ----------
-TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|:ham)?\}\}')
+TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|-kdv|:ham)?\}\}')
 HER_TOK = re.compile(r'\{\{[^{}]{0,40}\}\}')
 KDV_DAHIL = {'takvim', 'takvim_cerceveli'}
 # Her fiyat için makul aralık (TL). Dışında kalan değer derlemeyi durdurur.
@@ -364,6 +364,12 @@ def fiyat_isle(s, P, dosya=''):
         if tur == '+kdv' and k in KDV_DAHIL:
             raise FiyatHatasi('%s: {{%s+kdv}} kullanılamaz; bu fiyat zaten KDV dahil.' % (dosya, k))
         n = Decimal(P[k]) * Decimal(carpan or '1')
+        if tur == '-kdv':  # KDV dahil fiyatın KDV hariç karşılığı (ör. takvim 999 → 832,50)
+            if k not in KDV_DAHIL:
+                raise FiyatHatasi('%s: {{%s-kdv}} yalnızca KDV dahil fiyatlarda kullanılır.' % (dosya, k))
+            n = (n / Decimal('1.2')).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+            t = '{:,.2f}'.format(n).rstrip('0').rstrip('.') if n == n.to_integral() else '{:,.2f}'.format(n)
+            return t if ingilizce else t.replace(',', 'X').replace('.', ',').replace('X', '.')
         if tur == '+kdv':
             n = n * Decimal('1.2')
         n = int(n.quantize(Decimal('1'), rounding=ROUND_HALF_UP))

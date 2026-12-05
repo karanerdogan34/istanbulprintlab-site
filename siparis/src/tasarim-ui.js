@@ -147,10 +147,11 @@
     S.mod = m;
     drop.style.display = m === 'dosya' ? '' : 'none';
     $('tAi').hidden = m !== 'ai'; $('tSablon').hidden = m !== 'sablon';
-    if (baslik) baslik.lastChild.textContent = m === 'dosya' ? baslikIlk : m === 'ai' ? (kartvizitTuru ? 'Yapay zekâ ile tasarım' : ' Tasarım') : ' Tasarım';
+    if (baslik) baslik.lastChild.textContent = m === 'dosya' ? baslikIlk : m === 'ai' ? (kartvizitTuru ? 'Yapay zekâ ile tasarım' : ' ' + 'Tasarım') : ' ' + 'Tasarım';
     if (m !== 'dosya' && !S.onayli) dosyaTemizle();
     if (m === 'ai') aiCiz(); if (m === 'sablon') sablonCiz();
     if (m === 'dosya' && S.onayli) { S.onayli = null; dosyaTemizle(); }
+    if (typeof window.ciz === 'function') { try { window.ciz(); } catch (e) {} } // alt ipucu seçilen yola göre güncellensin
   }
   if (kartvizitTuru) {
     D.querySelectorAll('input[name=mod]').forEach(function (r) { r.addEventListener('change', function () {
@@ -161,7 +162,7 @@
     if (baslik) baslik.lastChild.textContent = ' ' + baslikIlk.trim();
   } else {
     D.querySelectorAll('input[name=tmod]').forEach(function (r) { r.addEventListener('change', function () { if (r.checked) modDegis(r.value); }); });
-    if (baslik) { baslikIlk = ' Tasarım'; baslik.lastChild.textContent = baslikIlk; }
+    if (baslik) { baslikIlk = ' ' + 'Tasarım'; baslik.lastChild.textContent = baslikIlk; }
   }
 
   // ---- onaylanan tasarımı sayfanın dosya akışına bağlama
@@ -206,6 +207,7 @@
       return {blob: r.blob, ad: KOD + '-' + (S.mod === 'ai' ? 'yapay-zeka' : 'sablon') + '-tasarim-' + (o.G < 300 ? o.G + 'x' + o.Y + 'mm' : Math.round(o.G / 10) + 'x' + Math.round(o.Y / 10) + 'cm') + '.pdf', tur: 'application/pdf'};
     });
   };
+  window.IPLTasarimMod = function () { return S.mod; };
   window.IPLTasarimOzet = function () { // sipariş mesajına eklenir
     if (!S.onayli || S.mod === 'dosya') return '';
     return (S.mod === 'ai' ? 'Tasarım: yapay zekâ ile sitede tasarlandı' : 'Tasarım: hazır şablonla sitede tasarlandı') + ' (baskı PDF\'i ekte)' + (S.istek && S.mod === 'ai' ? '\nMüşterinin isteği: ' + S.istek : '');

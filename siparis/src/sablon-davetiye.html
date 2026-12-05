@@ -410,7 +410,7 @@ function ciz(){
   $('s-sablon').style.display = m==='sablon' ? '' : 'none';
   $('s-pdf').style.display = m==='pdf' ? '' : 'none';
   $('arkaAlanlar').style.display = yon==='cift' ? '' : 'none';
-  document.querySelectorAll('.pk').forEach(function(el){ var p = C.paketler.filter(function(x){return String(x.adet)===el.dataset.a;})[0]; el.textContent = P0(p[yon])+' · adet başı '+(p[yon]/p.adet).toLocaleString(SAYI_YEREL,{maximumFractionDigits:2})+' ₺'; });
+  document.querySelectorAll('.pk').forEach(function(el){ var p = C.paketler.filter(function(x){return String(x.adet)===el.dataset.a;})[0]; el.textContent = P0(p[yon])+' · adet başı '+(Math.round(p[yon]*(YD ? (G.yurtdisi_carpan||1.2) : 1)/p.adet*100)/100).toLocaleString(SAYI_YEREL,{maximumFractionDigits:2})+' ₺'; });
   var tk = tarihKontrol();
   $('tarihErr').textContent = (tk.durum==='gecmis') ? tk.mesaj : '';
   $('tarihNot').innerHTML = tk.durum==='yetismez' ? '<span style="color:var(--warn)">'+esc(tk.mesaj)+'</span> <a href="'+WA+encodeURIComponent('Merhaba, '+tarihYazi()+' tarihli etkinliğim için acil davetiye siparişi vermek istiyorum.')+'" target="_blank" rel="noopener">WhatsApp\'tan yazın</a>' : (tk.durum==='tamam' ? esc(tk.mesaj) : 'Davetiyeler '+C.uretim_is_gunu+' iş gününde kargoya verilir; etkinlik tarihiniz teslimata göre kontrol edilir.');

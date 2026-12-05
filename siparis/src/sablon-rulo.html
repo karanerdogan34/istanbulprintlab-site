@@ -113,7 +113,7 @@ __CSS__</style>
    <div id="ozetIc"><p class="small" style="margin:0">Ölçünüzü girdiğinizde fiyat burada görünür.</p></div>
    <button class="btn" id="devam" type="button" disabled>Sipariş talebini gönder</button>
    <p class="small" id="devamNot">Dosya kontrolü ve onay tamamlandığında sipariş talebinizi gönderebilirsiniz.</p>
-   <p class="small" id="kargoNot">Fiyatlara tasarım ve montaj dahil değildir. __KARGO_METNI__</p>
+   <p class="small" id="kargoNot">Fiyatlara montaj dahil değildir. Sitedeki hazır şablon ve yapay zekâ ile tasarım ücretsizdir; size özel tasarım ayrıca fiyatlanır. __KARGO_METNI__</p>
   </aside>
  </div>
 </main>
@@ -399,7 +399,7 @@ function ciz(){
   window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && d.sonuc==='uygun' && !r.kargoAyrica)}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
   $('devam').disabled = !hazir;
   $('devam').style.display = (r.durum==='teklif' || ozelTes) ? 'none' : '';
-  var neden = r.durum!=='tamam' ? 'Ölçüyü girin.' : !dosya ? 'Baskı dosyanızı yükleyin.' : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : 'Hazır.'));
+  var neden = r.durum!=='tamam' ? 'Ölçüyü girin.' : !dosya ? (window.IPLTasarimMod && window.IPLTasarimMod() === 'ai' ? 'Tasarımınızı bitirip onaylayın.' : window.IPLTasarimMod && window.IPLTasarimMod() === 'sablon' ? 'Bir şablon seçip tasarımı onaylayın.' : 'Baskı dosyanızı yükleyin.') : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : 'Hazır.'));
   $('devamNot').textContent = hazir ? (r.kargoYurtdisi && (window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır. Şimdi yalnızca ürün bedelini ödersiniz, kargo ücretini ayrıca bildiririz.' : (window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' : 'Telefon numaranızı yazıp gönderin. Siparişinizi kontrol edip size ödeme bağlantısı göndeririz.') : (d && d.sonuc==='uygun-degil' ? 'Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp\'tan yazın.' : neden);
   $('devamNot').style.display = (r.durum==='teklif' || ozelTes) ? 'none' : '';
 }

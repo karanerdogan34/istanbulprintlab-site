@@ -307,7 +307,7 @@
  "02 Ölç": "02 المقاس",
  "03 Öde": "03 ادفع",
  "Hesaplayıcı açılıyor…": "جارٍ فتح الحاسبة…",
- "Toplam · KDV dahil": "المجموع · شامل الضريبة",
+ "Toplam · KDV dahil": "المجموع",
  "Siparişe geç": "إلى الطلب",
  "Fiyat hesapla ve sipariş ver": "احسب السعر واطلب",
  "Daha az göster": "عرض أقل",
@@ -1449,5 +1449,14 @@
  "İstekleriniz:": "طلباتك:",
  "Düğün karşılama roll-up'ı: \"Hoş geldiniz — Elif & Mert — 12 Haziran 2027\", zarif ve sade": "رول أب ترحيبي لحفل زفاف: «أهلاً وسهلاً — سارة وآدم — 12 يونيو 2027»، أنيق وبسيط",
  "Okul kermesi afişi: 15 Mayıs Cumartesi, 10:00–16:00, okul bahçesi": "ملصق بازار المدرسة: السبت 15 مايو، 10:00–16:00، ساحة المدرسة",
- "Düğün davetiyesi: Elif & Mert, 12 Haziran 2027 Cumartesi 19:00, Moda Sahnesi, zarif": "دعوة زفاف: سارة وآدم، السبت 12 يونيو 2027، الساعة 19:00، قاعة المرفأ، أنيقة"
+ "Düğün davetiyesi: Elif & Mert, 12 Haziran 2027 Cumartesi 19:00, Moda Sahnesi, zarif": "دعوة زفاف: سارة وآدم، السبت 12 يونيو 2027، الساعة 19:00، قاعة المرفأ، أنيقة",
+ "Fiyatlara montaj dahil değildir. Sitedeki hazır şablon ve yapay zekâ ile tasarım ücretsizdir; size özel tasarım ayrıca fiyatlanır. KDV dahil 6.000 ₺ altındaki siparişlerde kargo ücreti 200 ₺, 6.000 ₺ ve üzeri siparişlerde kargo ücretsizdir. 16 m²'nin üzerindeki siparişlerde kargo ücreti ayrıca bildirilir. Dilerseniz Kadıköy'deki atölyemizden teslim alabilirsiniz.": "الأسعار لا تشمل التركيب. التصميم على الموقع بقالب جاهز أو بالذكاء الاصطناعي مجاني؛ أما التصميم الخاص بك فيُسعَّر بشكل منفصل. داخل تركيا: الشحن 200 ₺ للطلبات الأقل من 6,000 ₺ (شامل الضريبة) ومجاني من 6,000 ₺؛ للطلبات فوق 16 م² تُبلغ تكلفة الشحن بشكل منفصل. يمكنك أيضًا استلام طلبك من ورشتنا في قاضي كوي.",
+ "Fiyatlara montaj dahil değildir. Sitedeki hazır şablon ve yapay zekâ ile tasarım ücretsizdir; size özel tasarım ayrıca fiyatlanır. Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir. Fiyatlara ayak ve askı aparatı dahil değildir.": "الأسعار لا تشمل التركيب. التصميم على الموقع بقالب جاهز أو بالذكاء الاصطناعي مجاني؛ أما التصميم الخاص بك فيُسعَّر بشكل منفصل. لا يُرسل هذا المنتج عبر خدمات الطرود العادية لأنه قد يتضرر. إلى خارج تركيا نشحنه في صندوق خشبي عبر شركة شحن، ونُبلغك بتكلفة الشحن قبل بدء الإنتاج. في إسطنبول يمكنك استلامه من ورشتنا في قاضي كوي أو طلب التوصيل بسيارة نقل؛ نُبلغك بتكلفة التوصيل قبل تأكيد الطلب ويتحملها المشتري. الأسعار لا تشمل الحوامل وملحقات التعليق.",
+ "Fiyatlara uygulama dahil değildir. Sitedeki hazır şablon ve yapay zekâ ile tasarım ücretsizdir; size özel tasarım ayrıca fiyatlanır. KDV dahil 6.000 ₺ altındaki siparişlerde kargo ücreti 200 ₺, 6.000 ₺ ve üzeri siparişlerde kargo ücretsizdir. 16 m²'nin üzerindeki siparişlerde kargo ücreti ayrıca bildirilir. Dilerseniz Kadıköy'deki atölyemizden teslim alabilirsiniz.": "الأسعار لا تشمل التطبيق. التصميم على الموقع بقالب جاهز أو بالذكاء الاصطناعي مجاني؛ أما التصميم الخاص بك فيُسعَّر بشكل منفصل. داخل تركيا: الشحن 200 ₺ للطلبات أقل من 6,000 ₺ (شامل الضريبة) ومجاني من 6,000 ₺ فأكثر؛ للطلبات فوق 16 م² نخبرك بتكلفة الشحن على حدة. يمكنك أيضًا الاستلام من ورشتنا في قاضي كوي.",
+ "Fiyatlara tutkal ve montaj dahil değildir. Sitedeki hazır şablon ve yapay zekâ ile tasarım ücretsizdir; size özel tasarım ayrıca fiyatlanır. KDV dahil 6.000 ₺ altındaki siparişlerde kargo ücreti 200 ₺, 6.000 ₺ ve üzeri siparişlerde kargo ücretsizdir. 16 m²'nin üzerindeki siparişlerde kargo ücreti ayrıca bildirilir. Dilerseniz Kadıköy'deki atölyemizden teslim alabilirsiniz.": "الأسعار لا تشمل الغراء ولا التركيب. التصميم على الموقع بقالب جاهز أو بالذكاء الاصطناعي مجاني؛ أما التصميم الخاص بك فيُسعَّر بشكل منفصل. داخل تركيا: الشحن 200 ₺ للطلبات أقل من 6,000 ₺ (شامل الضريبة) ومجاني من 6,000 ₺ فأكثر؛ للطلبات فوق 16 م² نخبرك بتكلفة الشحن على حدة. يمكنك أيضًا الاستلام من ورشتنا في قاضي كوي.",
+ "Fiyatlara uygulama dahil değildir. Sitedeki hazır şablon ve yapay zekâ ile tasarım ücretsizdir; size özel tasarım ayrıca fiyatlanır. Roll-up siparişlerinde Türkiye içi kargo ücretsizdir. Dilerseniz Kadıköy'deki atölyemizden teslim alabilirsiniz.": "الأسعار لا تشمل التطبيق. التصميم على الموقع بقالب جاهز أو بالذكاء الاصطناعي مجاني؛ أما التصميم الخاص بك فيُسعَّر بشكل منفصل. شحن الرول أب داخل تركيا مجاني. ويمكنك أيضًا استلامه من ورشتنا في قاضي كوي.",
+ "Fiyatlara montaj dahil değildir. Sitedeki hazır şablon ve yapay zekâ ile tasarım ücretsizdir; size özel tasarım ayrıca fiyatlanır.": "الأسعار لا تشمل التركيب. التصميم على الموقع بقالب جاهز أو بالذكاء الاصطناعي مجاني؛ أما التصميم الخاص بك فيُسعَّر بشكل منفصل.",
+ "Tasarımınızı bitirip onaylayın.": "أكمل تصميمك ثم وافق عليه.",
+ "Bir şablon seçip tasarımı onaylayın.": "اختر قالبًا ثم وافق على التصميم.",
+ "999 ₺ · KDV dahil": "999 ₺ (السعر للطلبات الدولية)"
 }

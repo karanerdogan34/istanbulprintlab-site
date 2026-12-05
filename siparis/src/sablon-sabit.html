@@ -60,7 +60,7 @@ __CSS__
    <div id="ozetIc"><p class="small" style="margin:0">Adedi girdiğinizde fiyat burada görünür.</p></div>
    <button class="btn" id="devam" type="button" disabled>Sipariş talebini gönder</button>
    <p class="small" id="devamNot">Dosya kontrolü ve onay tamamlandığında sipariş talebinizi gönderebilirsiniz.</p>
-   <p class="small" id="kargoNot">Fiyatlara tasarım ve uygulama dahil değildir. __KARGO_METNI__</p>
+   <p class="small" id="kargoNot">Fiyatlara uygulama dahil değildir. Sitedeki hazır şablon ve yapay zekâ ile tasarım ücretsizdir; size özel tasarım ayrıca fiyatlanır. __KARGO_METNI__</p>
   </aside>
  </div>
 </main>
@@ -163,7 +163,7 @@ function ciz(){
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
   $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
-  var neden = r.durum!=='tamam' ? 'Adedi girin.' : !dosya ? 'Baskı dosyanızı yükleyin.' : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : ''));
+  var neden = r.durum!=='tamam' ? 'Adedi girin.' : !dosya ? (window.IPLTasarimMod && window.IPLTasarimMod() === 'ai' ? 'Tasarımınızı bitirip onaylayın.' : window.IPLTasarimMod && window.IPLTasarimMod() === 'sablon' ? 'Bir şablon seçip tasarımı onaylayın.' : 'Baskı dosyanızı yükleyin.') : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : ''));
   $('devamNot').textContent = hazir ? ((window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' : 'Telefon numaranızı yazıp gönderin. Siparişinizi kontrol edip size ödeme bağlantısı göndeririz.') : (d && d.sonuc==='uygun-degil' ? 'Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp\'tan yazın.' : neden);
 }
 
