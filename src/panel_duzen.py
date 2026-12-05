@@ -186,11 +186,14 @@ def uygula(dist, kok='.'):
                 continue
             open(q, 'w', encoding='utf-8').write(y2)
     import panel_tema  # renk ve yazı tipi (yalnız body.uf sayfaları)
+    tema_hata = []
     try:
-        panel_tema.uygula(dist, D.get('tema') or {})
+        _, h = panel_tema.uygula(dist, D.get('tema') or {})
+        tema_hata = ['%s (okunurluk %.2f, en az %.1f)' % x for x in h]
     except Exception as e:  # tema hatası siteyi durdurmasın
         print('Tema uygulanamadı:', e)
+        tema_hata = ['renk ayarı okunamadı']
     os.makedirs(os.path.join(dist, 'yonetim'), exist_ok=True)
     with open(os.path.join(dist, 'yonetim', 'duzen-durum.json'), 'w', encoding='utf-8') as f:
-        json.dump({'uygulanmayan': rapor}, f, ensure_ascii=False)
+        json.dump({'uygulanmayan': rapor, 'tema_hata': tema_hata}, f, ensure_ascii=False)
     return tamam, len(rapor)

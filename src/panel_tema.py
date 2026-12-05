@@ -50,6 +50,11 @@ def _font(liste, aile):
     return next((f for f in liste if f['aile'] == aile), None)
 
 
+def _kok(f):
+    # Sağdan sola diller kendi yazı tiplerini korur; Kiril harfi olmayan yazı tipi Rusça sayfalarda kullanılmaz
+    return 'html:not([dir=rtl])' + ('' if f.get('kiril', True) else ':not([lang=ru])')
+
+
 def stil(tema, T=None):
     """(<style>…</style>, ek font <link> listesi) — değişiklik yoksa ('', [])."""
     T = T or tanim()
@@ -65,12 +70,12 @@ def stil(tema, T=None):
     bf = _font(T['baslik_fontlari'], str(tema.get('baslik_font') or ''))
     gf = _font(T['govde_fontlari'], str(tema.get('govde_font') or ''))
     if bf and bf['aile'] != T['baslik_fontlari'][0]['aile']:
-        parcalar.append('html:not([dir=rtl]) body.uf %s{font-family:"%s",\'Helvetica Neue\',Arial,sans-serif}' % (T['baslik_secici'], bf['aile']))
+        parcalar.append('%s body.uf %s{font-family:"%s",\'Helvetica Neue\',Arial,sans-serif}' % (_kok(bf), T['baslik_secici'], bf['aile']))
         if bf['yuk']:
             linkler.append(bf['yuk'])
     if gf and gf['aile']:
-        parcalar.append('html:not([dir=rtl]) body.uf{font-family:"%s",%s}' % (gf['aile'], T['govde_varsayilan']))
-        parcalar.append('html:not([dir=rtl]) body.uf %s{font-family:%s}' % (T['kilit_secici'], T['govde_varsayilan']))
+        parcalar.append('%s body.uf{font-family:"%s",%s}' % (_kok(gf), gf['aile'], T['govde_varsayilan']))
+        parcalar.append('%s body.uf %s{font-family:%s}' % (_kok(gf), T['kilit_secici'], T['govde_varsayilan']))
         if gf['yuk']:
             linkler.append(gf['yuk'])
     if not parcalar:
@@ -86,7 +91,7 @@ def uygula(dist, tema):
     if hata:
         print('Renkler uygulanmadı, okunması zor çiftler:', '; '.join('%s (%.2f < %.1f)' % h for h in hata))
     if not s:
-        return 0
+        return 0, hata
     ek = s + ''.join('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=%s&display=swap">' % l for l in linkler)
     n = 0
     for kok, _, dosyalar in os.walk(dist):
@@ -102,4 +107,4 @@ def uygula(dist, tema):
             with open(yol, 'w', encoding='utf-8') as f:
                 f.write(h)
             n += 1
-    return n
+    return n, hata

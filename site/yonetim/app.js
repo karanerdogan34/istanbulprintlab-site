@@ -794,7 +794,9 @@ function duzenListesi(y) {
 async function duzenDurumSatiri(satir) {
   const j = await fetch('/yonetim/duzen-durum.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const U = (j && j.uygulanmayan) || [];
-  return satir(U.length ? false : true, 'Sayfa düzeni değişiklikleri', U.length ? `${U.length} değişiklik sitede uygulanamadı (öğe bulunamadı ya da değişmiş): ` + U.slice(0, 5).map((u) => u.sayfa + ' — ' + u.neden).join('; ') + '. Sayfanın ⚙ menüsündeki “düzen değişiklikleri”nden kaldırıp yeniden yapın.' : 'Hepsi uygulandı');
+  const TH = (j && j.tema_hata) || [];
+  const th = TH.length ? satir(false, 'Renk ve yazı tipi', 'Seçilen renkler sitede uygulanmadı, okunması zor: ' + TH.join('; ') + '. ⚙ → Renk ve yazı tipi ekranından düzeltin.') : '';
+  return th + satir(U.length ? false : true, 'Sayfa düzeni değişiklikleri', U.length ? `${U.length} değişiklik sitede uygulanamadı (öğe bulunamadı ya da değişmiş): ` + U.slice(0, 5).map((u) => u.sayfa + ' — ' + u.neden).join('; ') + '. Sayfanın ⚙ menüsündeki “düzen değişiklikleri”nden kaldırıp yeniden yapın.' : 'Hepsi uygulandı');
 }
 async function sistemDurumu() {
   const p = perde(`<h2>Sistem durumu</h2><div id="sd" class="aciklama-not perde-not">Kontrol ediliyor…</div><button class="dugme tam ara-bosluk" id="vz">Kapat</button>`);
@@ -4146,8 +4148,9 @@ function temaStil(tema, T) {
     P.push('body.uf ' + T.kilit_secici + '{' + Object.entries(V).map(([k, v]) => '--' + k + ':' + v).join(';') + '}');
   }
   const bf = T.baslik_fontlari.find((f) => f.aile === (tema.baslik_font || '')); const gf = T.govde_fontlari.find((f) => f.aile === (tema.govde_font || ''));
-  if (bf && bf.aile !== T.baslik_fontlari[0].aile) { P.push(`html:not([dir=rtl]) body.uf ${T.baslik_secici}{font-family:"${bf.aile}",'Helvetica Neue',Arial,sans-serif}`); if (bf.yuk) L.push(bf.yuk); }
-  if (gf && gf.aile) { P.push(`html:not([dir=rtl]) body.uf{font-family:"${gf.aile}",${T.govde_varsayilan}}`); P.push(`html:not([dir=rtl]) body.uf ${T.kilit_secici}{font-family:${T.govde_varsayilan}}`); if (gf.yuk) L.push(gf.yuk); }
+  const kok = (f) => 'html:not([dir=rtl])' + (f.kiril === false ? ':not([lang=ru])' : '');
+  if (bf && bf.aile !== T.baslik_fontlari[0].aile) { P.push(`${kok(bf)} body.uf ${T.baslik_secici}{font-family:"${bf.aile}",'Helvetica Neue',Arial,sans-serif}`); if (bf.yuk) L.push(bf.yuk); }
+  if (gf && gf.aile) { P.push(`${kok(gf)} body.uf{font-family:"${gf.aile}",${T.govde_varsayilan}}`); P.push(`${kok(gf)} body.uf ${T.kilit_secici}{font-family:${T.govde_varsayilan}}`); if (gf.yuk) L.push(gf.yuk); }
   return { css: P.join(''), linkler: L };
 }
 let TEMA_DENEME = null; // ekranda denenen (henüz kaydedilmemiş) seçim

@@ -201,7 +201,7 @@ body:has(.perde) .gv-arac{display:none}
 .tema-satir .duz{flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase}
 .tema-satir .kucuk{flex:none;width:40px;height:40px;justify-content:center;padding:0}
 .dugmeler-yan{display:flex;gap:8px;margin:14px 0 10px}.dugmeler-yan .dugme{flex:1}
-.tema-cubuk{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#111;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tema-cubuk{position:fixed;left:12px;right:12px;top:calc(76px + env(safe-area-inset-top));z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#111;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .tema-cubuk .dugme{width:auto}
 .alan .tema-satir{display:flex!important;flex-direction:row;gap:8px;align-items:center;margin:0}
 .alan .tema-satir>*{margin:0!important}
