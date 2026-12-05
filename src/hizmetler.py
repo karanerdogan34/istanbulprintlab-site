@@ -91,7 +91,7 @@ def _govde(d, wa):
     sss_html = ''.join('<details%s><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (' open' if x.get('acik') else '', S.m2h(x['soru']), S.m2h(x['cevap'])) for x in sss)
     hs = _hesaplayici(d)
     if hs:  # hesaplayıcılı ürün: teklif yerine fiyat hesaplama
-        sag = sag.replace('<a class="btn" href="#teklif" style="flex:1">Teklif al</a>', '<a class="btn" href="#hesapla" style="flex:1">Fiyatı hesapla</a>')
+        sag = re.sub(r'<div class="row">.*?</div></div>$', '</div>', sag, flags=re.S)  # düğmeleri fiyat şeridi verir
     return ('<div class="view" data-view="%s">\n<div class="wrap crumbs"><a href="/">Ana sayfa</a> / <a href="/#hizmetler">Baskı hizmetleri</a> / %s</div>\n%s\n'
             '<section class="wrap hz">\n%s\n%s\n</section>\n%s%s%s</div>') % (
         E(d['yol']), S.m2h(d['baslik']), STIL, sol, sag,
