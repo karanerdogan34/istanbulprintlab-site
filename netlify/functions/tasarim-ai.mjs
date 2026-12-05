@@ -48,7 +48,7 @@ Kurallar:
 - Fontlar yalnızca: ${FONTLAR.join(', ')}.
 - Önemli yazılar ve görseller kenarlardan en az "guvenli" mm içeride kalsın. Zemin rengi kenara kadar taşar, ayrıca kutu vermeye gerek yok.
 - Okunaklılık: zemin ile yazı arasında güçlü kontrast. Büyük ölçülerde (afiş, branda, roll-up) ana başlık uzaktan okunacak kadar büyük olsun.
-- En fazla 30 öğe. Sade, profesyonel, modern; kalabalık yapma. Yazılar birbirinin üstüne binmesin; satırlar arasında boşluk bırak (alt satırın y değeri, üst satırın y + boyut × 1,3 değerinden büyük olsun). Türkçe karakterleri doğru yaz (ç ğ ı İ ö ş ü).
+- En fazla 30 öğe. Sade, profesyonel, modern; kalabalık yapma. Yazılar birbirinin üstüne binmesin; satırlar arasında boşluk bırak (alt satırın y değeri, üst satırın y + boyut × 1,3 değerinden büyük olsun). Türkçe karakterleri doğru yaz (ç ğ ı İ ö ş ü). Kartvizit ve davetiye gibi küçük işlerde hiçbir yazının boyutu 2,8 mm'den (≈8 punto) küçük olmasın; ince yazı tipini açık zeminde küçük puntoda kullanma, okunurluk için yeterli kontrast bırak.
 - Tasarımdaki yazıları müşterinin isteği hangi dildeyse o dilde yaz (müşteri açıkça başka bir dil istemedikçe). Arapça, Farsça, Urduca ve Rusça yazılar desteklenir; uygun yazı tipi otomatik seçilir. Arapça/Farsça/Urduca yazılarda "hiza" olarak "sag" ya da "orta" kullan.
 - Müşterinin verdiği yazıları (firma adı, telefon, adres) aynen kullan; uydurma bilgi (telefon, adres, web sitesi) ekleme. Tasarım doğrudan baskıya gidebilir: "Firma Adı", "Logo", "Sloganınız", "Lorem ipsum" gibi yer tutucu yazılar ASLA yazma. Müşterinin vermediği bir bilgi için yer açma; yalnızca verdiği yazılarla tasarla.
 - Telefon numaralarını müşterinin rakamlarıyla, okunaklı ve doğru sırada yaz (örn. +971 50 000 0000, 0532 000 00 00); sağdan sola yazılmış ya da ters dönmüş görünen numarayı düzelt ("0500000000 971+" → "+971 50 000 0000").
@@ -75,7 +75,7 @@ export function duzenSuz(d, G, Y, gorseller) {
     else if (o.tur === 'cizgi') { ['x1', 'y1', 'x2', 'y2'].forEach((k) => say(k)); s.renk = renk(o.renk, '#000000'); s.kalinlik = kirp(o.kalinlik || 0.5, 0.1, B / 20); }
     else if (o.tur === 'yazi') {
       const m = String(o.metin || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 120); if (!m) continue;
-      s.metin = m; say('x'); say('y'); s.boyut = kirp(o.boyut, 1, B / 2); s.font = FONTLAR.includes(o.font) ? o.font : 'Montserrat'; s.kalin = !!o.kalin;
+      s.metin = m; say('x'); say('y'); s.boyut = kirp(o.boyut, Math.min(G, Y) <= 200 ? 2.8 : 1, B / 2); // kartvizit/davetiye gibi küçük işlerde en küçük yazı 2,8 mm ≈ 8 punto (baskıda okunur kalsın) s.font = FONTLAR.includes(o.font) ? o.font : 'Montserrat'; s.kalin = !!o.kalin;
       s.renk = renk(o.renk, '#111111'); s.hiza = ['sol', 'orta', 'sag'].includes(o.hiza) ? o.hiza : 'sol'; s.genislik = kirp(o.genislik || G, 1, G);
     } else if (o.tur === 'gorsel') {
       if (!['logo', 'foto'].includes(o.kaynak) || !gorseller[o.kaynak]) continue;
