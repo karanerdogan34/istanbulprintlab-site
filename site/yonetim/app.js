@@ -2152,7 +2152,7 @@ function metinDegisikligiOzeti(i) {
     if (degisen.length) parca.push('değişen: ' + degisen.join(', '));
     if (ek.length) parca.push('eklenen: ' + ek.map(ad1).map(kacir).join(', '));
     if (cik.length) parca.push('kaldırılan: ' + cik.map(ad1).map(kacir).join(', '));
-    if (!ek.length && !cik.length) parca.push('sıra değişti');
+    if (!parca.length) parca.push('sıra değişti');
     return `${kacir(ad)}: ${parca.join(' · ')}${fiyat}`;
   }
   if (i.album === 'gorunum' && i.yol[0] === 'hero') {
