@@ -12,7 +12,7 @@ SAYFA = {k: v for k, v in kalite_yabanci.SAYFA.items() if v not in ('ofis-cam-fi
 TERS = {}
 for _y, _t in SAYFA.items():
     TERS.setdefault(_t, _y)
-ESLE = {'/rehber/baski-dosyasi-hazirlama/': '/%s/shipping-and-payment/#files'}
+ESLE = {'/rehber/baski-dosyasi-hazirlama/': '/%s/guides/print-file-preparation/'}
 KUR = {'en': 'Card payments are charged in Turkish lira (TRY); € and $ amounts are approximate. Import duties or taxes in your country may apply.',
        'de': 'Kartenzahlungen werden in türkischen Lira (TRY) belastet; €- und $-Beträge sind Richtwerte. Einfuhrabgaben oder Steuern in Ihrem Land können anfallen.',
        'fr': 'Les paiements par carte sont débités en livres turques (TRY) ; les montants en € et en $ sont indicatifs. Des droits ou taxes d’importation peuvent s’appliquer dans votre pays.',
