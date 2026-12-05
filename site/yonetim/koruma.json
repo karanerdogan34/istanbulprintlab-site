@@ -1,0 +1,29 @@
+{
+ "aciklama": "Panelde silme, taşıma, kopyalama ve yeni bölüm ekleme işlemlerinin kapalı olduğu yerler. Hem panel (app.js) hem derleme (src/panel_islem.py) bu dosyayı okur.",
+ "sayfalar": [
+  "^/([a-z]{2}/)?siparis(/|$)",
+  "^/([a-z]{2}/)?siparis-durumu(/|$)",
+  "^/([a-z]{2}/)?odeme(/|$)",
+  "^/yonetim(/|$)",
+  "^/admin(/|$)",
+  "^/yayin-durumu(/|$)"
+ ],
+ "secici": [
+  "form",
+  "iframe",
+  "script",
+  "noscript",
+  "template",
+  "input",
+  "select",
+  "textarea",
+  "button[type=submit]",
+  "[data-sp]",
+  "[data-siparisli]",
+  "[data-hesap]",
+  ".hs-fiyat",
+  "#ozet",
+  "[data-kilit]"
+ ],
+ "not": "Bir öğe bu seçicilerden birine uyuyorsa, içinde böyle bir öğe varsa ya da böyle bir öğenin içindeyse yapısal işlem yapılamaz. Yazı ve fotoğraf değiştirme mevcut kurallarla çalışmaya devam eder."
+}
