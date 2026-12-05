@@ -2137,10 +2137,21 @@ function metinDegisikligiOzeti(i) {
   if (i.tur === 'liste') {
     const E = (i.eski || []).map((x) => JSON.stringify(x)), Y = (i.yeni || []).map((x) => JSON.stringify(x));
     const ad1 = (x) => { const o = JSON.parse(x); const t = typeof o === 'string' ? o : (o.ad || o.baslik || o.soru || o.eski || o.isim || Object.values(o).find((v) => typeof v === 'string') || ''); const z = sade(t); return z.length > 40 ? z.slice(0, 40) + '…' : z; };
-    const ek = Y.filter((x) => !E.includes(x)), cik = E.filter((x) => !Y.includes(x));
+    let ek = Y.filter((x) => !E.includes(x)), cik = E.filter((x) => !Y.includes(x));
+    // Aynı öğe (aynı kod/yol/ad) iki tarafta da varsa “değişen” sayılır; gizleme/gösterme ayrıca yazılır.
+    const anahtar = (x) => { const o = JSON.parse(x); return o && typeof o === 'object' ? (o.kod || o.yol || o.ad || o.baslik || o.soru || '') : ''; };
+    const degisen = [];
+    for (const y of [...ek]) {
+      const k = anahtar(y); const e = k && cik.find((c) => anahtar(c) === k);
+      if (!e) continue;
+      const oy = JSON.parse(y), oe = JSON.parse(e);
+      const not = oy.goster === false && oe.goster !== false ? ' (ana sayfada gizlendi)' : oy.goster !== false && oe.goster === false ? ' (ana sayfada gösterildi)' : '';
+      degisen.push(kacir(ad1(y)) + not); ek = ek.filter((z) => z !== y); cik = cik.filter((z) => z !== e);
+    }
     const parca = [];
-    if (ek.length) parca.push((cik.length && ek.length === cik.length ? 'değişen: ' : 'eklenen: ') + ek.map(ad1).map(kacir).join(', '));
-    if (cik.length && cik.length !== ek.length) parca.push('kaldırılan: ' + cik.map(ad1).map(kacir).join(', '));
+    if (degisen.length) parca.push('değişen: ' + degisen.join(', '));
+    if (ek.length) parca.push('eklenen: ' + ek.map(ad1).map(kacir).join(', '));
+    if (cik.length) parca.push('kaldırılan: ' + cik.map(ad1).map(kacir).join(', '));
     if (!ek.length && !cik.length) parca.push('sıra değişti');
     return `${kacir(ad)}: ${parca.join(' · ')}${fiyat}`;
   }
