@@ -81,7 +81,11 @@ def uygula(dist, kok='.'):
             rapor.append({'id': sy.get('id'), 'sayfa': yol, 'neden': 'adres geçersiz'})
             continue
         if yol in kapali:
-            yonlendir.append((yol, hedef.get(yol) or '/'))
+            h = hedef.get(yol) or '/'
+            yonlendir.append((yol, h))
+            for d in sy.get('diller') or []:
+                if d in panel_duzen.DILLER:
+                    yonlendir.append(('/%s%s' % (d, yol), hizmetler._yabanci_karsilik(dist, h, d) or '/%s/' % d))
             continue
         if os.path.exists(panel_duzen._dosya(dist, yol)):
             rapor.append({'id': sy.get('id'), 'sayfa': yol, 'neden': 'bu adreste zaten bir sayfa var'})
