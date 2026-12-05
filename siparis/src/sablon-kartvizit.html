@@ -267,8 +267,8 @@ function girdi(){ return {paket: document.querySelector('input[name=paket]:check
 // Gönder düğmesi kapalıyken: eksik olan her şeyi tek cümlede söyle (bilgiler/dosya + onay kutusu)
 function kvEksik(m, dosyaTamam, onayli){
   var ai = window.IPLTasarimMod && window.IPLTasarimMod() === 'ai';
-  if (!dosyaTamam && !onayli) return m==='sablon' ? 'Göndermek için: Ad Soyad ile telefon veya e-postanızı yazın ve “onaylıyorum” kutusunu işaretleyin.' : ai ? 'Göndermek için: tasarımınızı bitirip onaylayın ve “onaylıyorum” kutusunu işaretleyin.' : 'Göndermek için: PDF dosyanızı yükleyin ve “onaylıyorum” kutusunu işaretleyin.';
-  if (!dosyaTamam) return m==='sablon' ? 'Göndermek için: Ad Soyad ile telefon veya e-postanızı yazın.' : ai ? 'Göndermek için: tasarımınızı bitirip onaylayın.' : 'Göndermek için: PDF dosyanızı yükleyin.';
+  if (!dosyaTamam && !onayli) return m==='sablon' ? 'Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin ve “onaylıyorum” kutusunu işaretleyin.' : ai ? 'Göndermek için: tasarımınızı bitirip onaylayın ve “onaylıyorum” kutusunu işaretleyin.' : 'Göndermek için: PDF dosyanızı yükleyin ve “onaylıyorum” kutusunu işaretleyin.';
+  if (!dosyaTamam) return m==='sablon' ? 'Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin.' : ai ? 'Göndermek için: tasarımınızı bitirip onaylayın.' : 'Göndermek için: PDF dosyanızı yükleyin.';
   return 'Göndermek için: “onaylıyorum” kutusunu işaretleyin.';
 }
 function ciz(){

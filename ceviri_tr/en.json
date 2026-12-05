@@ -1478,5 +1478,7 @@
  "Göndermek için: tasarımınızı bitirip onaylayın.": "To send: complete and approve your design.",
  "Göndermek için: PDF dosyanızı yükleyin.": "To send: upload your PDF file.",
  "Göndermek için: “onaylıyorum” kutusunu işaretleyin.": "To send: tick the approval box.",
- "250 adet": "250 pcs"
+ "250 adet": "250 pcs",
+ "Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin ve “onaylıyorum” kutusunu işaretleyin.": "To send: enter the full name and the phone number or email to appear on the card, and tick the approval box.",
+ "Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin.": "To send: enter the full name and the phone number or email to appear on the card."
 }

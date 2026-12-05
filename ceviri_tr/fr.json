@@ -1478,5 +1478,7 @@
  "Göndermek için: tasarımınızı bitirip onaylayın.": "Pour envoyer : terminez et validez votre design.",
  "Göndermek için: PDF dosyanızı yükleyin.": "Pour envoyer : téléversez votre fichier PDF.",
  "Göndermek için: “onaylıyorum” kutusunu işaretleyin.": "Pour envoyer : cochez la case de validation.",
- "250 adet": "250 ex."
+ "250 adet": "250 ex.",
+ "Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin ve “onaylıyorum” kutusunu işaretleyin.": "Pour envoyer : saisissez les nom et prénom ainsi que le téléphone ou l’e-mail à faire figurer sur la carte, et cochez la case de validation.",
+ "Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin.": "Pour envoyer : saisissez les nom et prénom ainsi que le téléphone ou l’e-mail à faire figurer sur la carte."
 }

@@ -1478,5 +1478,7 @@
  "Göndermek için: tasarımınızı bitirip onaylayın.": "Zum Senden: Stellen Sie Ihr Design fertig und bestätigen Sie es.",
  "Göndermek için: PDF dosyanızı yükleyin.": "Zum Senden: Laden Sie Ihre PDF-Datei hoch.",
  "Göndermek için: “onaylıyorum” kutusunu işaretleyin.": "Zum Senden: Setzen Sie das Häkchen im Bestätigungsfeld.",
- "250 adet": "250 Stück"
+ "250 adet": "250 Stück",
+ "Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin ve “onaylıyorum” kutusunu işaretleyin.": "Zum Senden: Geben Sie den Namen und die Telefonnummer oder E-Mail ein, die auf der Karte stehen sollen, und setzen Sie das Häkchen im Bestätigungsfeld.",
+ "Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin.": "Zum Senden: Geben Sie den Namen und die Telefonnummer oder E-Mail ein, die auf der Karte stehen sollen."
 }

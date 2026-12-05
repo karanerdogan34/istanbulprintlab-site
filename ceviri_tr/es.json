@@ -1478,5 +1478,7 @@
  "Göndermek için: tasarımınızı bitirip onaylayın.": "Para enviar: termine y apruebe su diseño.",
  "Göndermek için: PDF dosyanızı yükleyin.": "Para enviar: suba su archivo PDF.",
  "Göndermek için: “onaylıyorum” kutusunu işaretleyin.": "Para enviar: marque la casilla de aprobación.",
- "250 adet": "250 uds."
+ "250 adet": "250 uds.",
+ "Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin ve “onaylıyorum” kutusunu işaretleyin.": "Para enviar: escriba el nombre completo y el teléfono o correo que aparecerán en la tarjeta, y marque la casilla de aprobación.",
+ "Göndermek için: kartvizitte yazacak Ad Soyad ile telefon veya e-postayı girin.": "Para enviar: escriba el nombre completo y el teléfono o correo que aparecerán en la tarjeta."
 }
