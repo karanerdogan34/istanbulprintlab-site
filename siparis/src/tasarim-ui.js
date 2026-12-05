@@ -30,6 +30,27 @@
     'duvar-kagidi-baski': ['Çocuk odası için yıldız ve bulutlu sakin desen, pastel', 'Kafe duvarı için kahve çekirdeği deseni', 'Ofis için geometrik, kurumsal desen']
   };
   var FOTO_UYGUN = KOD !== 'folyo-yazi-kesim';
+  // Serbest ölçülü ürünlerde tek dokunuşla seçilen standart ölçüler (cm; en × boy)
+  var STD = {
+    'afis-baski': [['A3', 29.7, 42], ['A2', 42, 59.4], ['A1', 59.4, 84.1], ['50 × 70', 50, 70], ['70 × 100', 70, 100]],
+    'poster-baski': [['30 × 40', 30, 40], ['50 × 70', 50, 70], ['70 × 100', 70, 100]],
+    'foreks-baski': [['30 × 20', 30, 20], ['50 × 70', 50, 70], ['70 × 100', 70, 100]],
+    'fotoblok-baski': [['50 × 70', 50, 70], ['70 × 100', 70, 100], ['100 × 150', 100, 150]],
+    'branda-baski': [['200 × 100', 200, 100], ['300 × 100', 300, 100], ['400 × 150', 400, 150]],
+    'mesh-baski': [['300 × 200', 300, 200], ['500 × 300', 500, 300]],
+    'sticker-etiket-baski': [['5 × 5', 5, 5], ['10 × 10', 10, 10], ['10 × 15', 10, 15]]
+  };
+  function olcuSecici(m) {
+    var L = STD[KOD];
+    return '<div class="msg warn" style="display:grid;gap:10px">' + m + (L ? '<div class="tsatir">' + L.map(function (x, i) { return '<button type="button" class="tsekme" data-std="' + i + '">' + x[0] + (/^A\d/.test(x[0]) ? '' : ' cm') + '</button>'; }).join('') + '</div>' : '') + '</div>';
+  }
+  function olcuBagla(kok, sonra) {
+    kok.querySelectorAll('[data-std]').forEach(function (b) { b.onclick = function () {
+      var x = STD[KOD][+b.getAttribute('data-std')];
+      ['en', 'boy'].forEach(function (id, i) { var el = $(id); if (!el) return; el.value = String(x[i + 1]).replace('.', ','); el.dispatchEvent(new Event('input', {bubbles: true})); });
+      $('boy').dispatchEvent(new Event('change', {bubbles: true})); sonra();
+    }; });
+  }
 
   // ---- ölçü: sayfa sağlar ya da #en/#boy (cm)
   function olcu() {
@@ -226,7 +247,7 @@
   function aiCiz() {
     sonOlcu = JSON.stringify(olcu());
     var p = $('tAi'), o = olcu(), ornek = ORNEK[KOD] || ORNEK['afis-baski'], h = [];
-    if (!o) { p.innerHTML = '<div class="msg warn">Önce yukarıdan ölçüyü (genişlik ve yükseklik) girin. Sonra burada o ölçüde boş bir alan çıkar.</div>'; return; }
+    if (!o) { p.innerHTML = olcuSecici(STD[KOD] ? 'Bir ölçü seçin ya da yukarıya kendi ölçünüzü yazın. Hemen o ölçüde boş bir alan çıkar.' : 'Önce yukarıdan ölçüyü (genişlik ve yükseklik) girin. Hemen o ölçüde boş bir alan çıkar.'); olcuBagla(p, aiCiz); return; }
     var olcuMetin = o.G < 300 ? o.G.toLocaleString('tr-TR') + ' × ' + o.Y.toLocaleString('tr-TR') + ' mm' : (o.G / 10).toLocaleString('tr-TR') + ' × ' + (o.Y / 10).toLocaleString('tr-TR') + ' cm';
     if (S.onayli) {
       var r = onizle(S.onayli.duzen, S.onayli.olcu);
@@ -358,7 +379,7 @@
   function sablonCiz() {
     sonOlcu = JSON.stringify(olcu());
     var p = $('tSablon'), o = olcu();
-    if (!o) { p.innerHTML = '<div class="msg warn">Şablonları görmek için önce yukarıdan ölçüyü (genişlik ve yükseklik) girin.</div>'; return; }
+    if (!o) { p.innerHTML = olcuSecici(STD[KOD] ? 'Bir ölçü seçin ya da yukarıya kendi ölçünüzü yazın.' : 'Şablonları görmek için önce yukarıdan ölçüyü (genişlik ve yükseklik) girin.'); olcuBagla(p, sablonCiz); return; }
     if (S.onayli) {
       var r = onizle(S.onayli.duzen, S.onayli.olcu);
       p.innerHTML = '<div class="tbuyuk tonay"><div>' + r.svg + '</div><div class="tsag"><div class="msg ok">Tasarımınız hazır. Siparişinizle birlikte bize ulaşır.</div><p class="small" style="margin:0">Filigran yalnızca ekranda görünür; ödemeden sonra tasarımınız filigransız basılır.</p><div class="tsatir"><button type="button" class="tbtn ghost" id="tSDuz">Tasarımı değiştir</button></div></div></div>';
