@@ -773,7 +773,18 @@ def llms_txt():
         '- Ürün fiyatları KDV hariç yazılır; hesaplayıcıda ve ödemede KDV dahil toplam gösterilir.',
         '- En az sipariş tutarı %s + KDV.' % tl(G['asgari_baski']),
         '- Kargo: KDV dahil %s altındaki siparişlerde %s; %s ve üzerinde ücretsiz (%s m²\'ye kadar). Kartvizitte kargo her zaman ücretsiz. Foreks ve fotoblok kargoyla gönderilmez; atölyeden teslim veya nakliye.' % (tl(G['kargo_ucretsiz_esik']), tl(G['kargo_ucreti']), tl(G['kargo_ucretsiz_esik']), G['kargo_max_m2']),
-        '- Orijinal GREENGUARD Gold sertifikalı Mimaki mürekkep kullanılır.',
+        "- Tüm Mimaki baskılarda Japonya'dan orijinal Mimaki CS250 mürekkep kullanılır; GREENGUARD Gold sertifikalı (no. 187835-420, 27 Mart 2027'ye kadar geçerli). UV DTF bu sertifikanın kapsamında değildir.",
+        '- Makineler: Mimaki CJV200-160B baskı-kesim makinesi ve üst segment Mimaki UV DTF makinesi. Folyolar: Oracal ve 3M.',
+        '- Büyük ölçekli tabela ve cephe işleri kardeş markamız Reklamİstanbul tarafından yapılır: https://www.reklamistanbul.com.tr/',
+        '',
+        '## Rehberler (sık sorulan sorulara net cevaplar)',
+        '- [GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı?](%s/rehber/greenguard-gold-cocuk-odasi-duvar-kagidi/)' % taban,
+        '- [3M mi Oracal mı? Hangi folyo kaç yıl dayanır?](%s/rehber/3m-mi-oracal-mi-folyo-omru/)' % taban,
+        '- [One way vision nedir, içeriden görünür mü?](%s/rehber/one-way-vision-nedir/)' % taban,
+        '- [Ofis camına kumlama mı, baskılı film mi?](%s/rehber/ofis-cami-kumlama-mi-baskili-film-mi/)' % taban,
+        '- [İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı](%s/rehber/iyi-branda-baski-nasil-anlasilir/)' % taban,
+        '- [Branda mı, mesh mi?](%s/rehber/branda-mi-mesh-mi/)' % taban,
+        '- [Sticker mı folyo baskı mı?](%s/rehber/sticker-mi-folyo-baski-mi/)' % taban,
         '',
         '## Ürünler ve başlangıç fiyatları (KDV hariç)',
     ] + urunler + [
@@ -977,6 +988,7 @@ def main():
         s = re.sub(r'<!--%s-->.*?<!--/%s-->' % (isim, isim), lambda m, h=html_, i=isim: '<!--%s-->%s<!--/%s-->' % (i, h, i), s, flags=re.S)
     yaz(p, s)
     hesap_seridi()
+    kalite_hizmet_ve_ri()
     ana_gorsel_oncelik()
     vakalar()
     print('Yeni hizmet sayfaları:', hizmetler.uret(DIST))
@@ -1261,13 +1273,13 @@ def hesap_seridi():
         MUR = "Japonya'dan orijinal Mimaki mürekkep"
         GG = 'GREENGUARD Gold sertifikalı, düşük kimyasal emisyonlu mürekkep'
         kalite = {
-            'folyo-baski': 'Orijinal Oracal folyo · %s · Mimaki CJV200 ile baskı' % MUR,
-            'sticker-etiket-baski': 'Küçük yazılarda ve ince detaylarda net, keskin baskı · Mimaki CJV200 ile baskı ve kesim · orijinal Oracal folyo · %s' % MUR,
-            'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · güneş ve yağmur koşullarına uygun baskı' % MUR,
-            'afis-baski': 'Dış mekâna dayanıklı branda veya ekonomik blueback · %s · keskin, okunaklı yazılar' % MUR,
+            'folyo-baski': 'Orijinal Oracal ve 3M folyo · %s · Mimaki CJV200-160B ile baskı' % MUR,
+            'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s' % MUR,
+            'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · dış mekâna dayanıklı, %s' % MUR,
+            'afis-baski': 'Dış mekâna dayanıklı Avrupa branda veya ekonomik blueback · %s · keskin, okunaklı yazılar' % MUR,
             'mesh-baski': 'Rüzgârı geçiren dayanıklı mesh branda · %s · uzaktan okunaklı baskı' % MUR,
-            'one-way-vision-baski': 'Dışarıdan reklam, içeriden görüş · orijinal Oracal one way vision · %s · %s' % (MUR, GG),
-            'poster-baski': 'Renk doğruluğu için renk ayarlı baskı · %s · 240 gr saten kağıt' % MUR,
+            'one-way-vision-baski': 'Kapalı alanlara uygun, %s · net baskı · orijinal Oracal one way vision · %s' % (GG, MUR),
+            'poster-baski': 'Ekrandaki renge yakın sonuç için renk ayarlı baskı · %s · 240 gr saten kağıt' % MUR,
             'foreks-baski': '%s · ince yazıda bile net baskı · birinci sınıf levha' % MUR,
             'fotoblok-baski': '%s · ince yazıda bile net baskı · birinci sınıf levha' % MUR,
             'duvar-kagidi-baski': '%s · çocuk odaları dahil iç mekâna uygun · %s · PVC içermeyen seçenek' % (GG, MUR),
@@ -1276,7 +1288,7 @@ def hesap_seridi():
         }.get(m.group(1), '')
         wa = 'https://wa.me/905325237364?text=' + urllib.parse.quote('Merhaba, %s için fiyat bilgisi almak istiyorum.' % u['ad'])
         serit = ('<div class="hs">' + ('<p class="hs-fiyat">%s%s</p>' % (fiyat, '<small>%s</small>' % asgari if asgari else '') if fiyat else '')
-                 + ('<p class="hs-kalite">%s</p>' % E(kalite) if kalite else '')
+                 + ('<p class="hs-kalite">%s%s</p>' % (E(kalite), (' · <a href="%s">Neden önemli?</a>' % REHBER_LINK[m.group(1)]) if m.group(1) in REHBER_LINK else '') if kalite else '')
                  + '<div class="hs-btn"><a class="ana" href="#hesapla">%s</a>' % ('Sipariş ver' if u['tur'] == 'sabit' else 'Fiyatı hesapla') + '<a class="ikinci" href="%s" target="_blank" rel="noopener">WhatsApp\'tan sor</a></div></div>' % E(wa))
         # başlık açıklamasının hemen altına
         s2, n = re.subn(r'(<p class="lead"[^>]*>.*?</p>)', lambda mm: mm.group(1) + serit, s, count=1, flags=re.S)
@@ -1289,6 +1301,35 @@ def hesap_seridi():
 
 
 SITE = 'https://www.istanbulprintlab.com'
+
+REHBER_LINK = {'duvar-kagidi-baski': '/rehber/greenguard-gold-cocuk-odasi-duvar-kagidi/', 'folyo-baski': '/rehber/3m-mi-oracal-mi-folyo-omru/',
+               'folyo-yazi-kesim': '/rehber/3m-mi-oracal-mi-folyo-omru/', 'one-way-vision-baski': '/rehber/one-way-vision-nedir/',
+               'branda-baski': '/rehber/iyi-branda-baski-nasil-anlasilir/', 'afis-baski': '/rehber/iyi-branda-baski-nasil-anlasilir/'}
+
+
+def kalite_hizmet_ve_ri():
+    # hesaplayıcısız hizmet sayfalarına kalite satırı + tüm sayfaların altına Reklamİstanbul yönlendirmesi
+    K = {'ofis-cam-filmi': ('Kapalı alanlara uygun, GREENGUARD Gold sertifikalı, düşük kimyasal emisyonlu mürekkep · net baskı · Japonya\'dan orijinal Mimaki mürekkep', '/rehber/ofis-cami-kumlama-mi-baskili-film-mi/'),
+         'cam-yazisi-uygulama': ('Orijinal Oracal ve 3M folyo · Mimaki ile net, temiz kesim', '/rehber/3m-mi-oracal-mi-folyo-omru/')}
+    for k, (t, l) in K.items():
+        f = '%s/%s/index.html' % (DIST, k)
+        s = oku(f)
+        if 'class="hs-kalite"' in s:
+            continue
+        s2 = re.sub(r'(<p class="lead"[^>]*>.*?</p>)', lambda mm: mm.group(1) + '<p class="hs-kalite" style="margin:12px 0 0;font-size:14px;line-height:1.45;padding:8px 12px;border-left:3px solid #0B0B0B;background:#F4F4F1;max-width:720px">%s · <a href="%s">Neden önemli?</a></p>' % (E(t), l), s, count=1, flags=re.S)
+        yaz(f, s2)
+    ri = '<a href="https://www.reklamistanbul.com.tr/" target="_blank" rel="noopener" style="color:var(--mute)">Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul</a>'
+    for f in glob.glob('%s/**/index.html' % DIST, recursive=True):
+        if '/admin/' in f or '/yonetim/' in f or '/siparis/' in f:
+            continue
+        s = oku(f)
+        a = '<div class="wrap base"><span>© 2026 IstanbulPrintLab</span>'
+        if a in s and 'reklamistanbul.com.tr/" target="_blank" rel="noopener" style="color:var(--mute)"' not in s:
+            dl = (re.search(r'<html lang="([a-z]+)', s) or [None, 'tr'])[1]
+            t = ri
+            if dl != 'tr' and os.path.exists('ceviri_tr/%s.json' % dl):
+                t = ri.replace('Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul', E(js('ceviri_tr/%s.json' % dl).get('Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul', 'Reklamİstanbul')))
+            yaz(f, s.replace(a, a + t, 1))
 
 # ---------- Çerez onayı + Google Consent Mode + PostHog (src/cerez_onay.py) ----------
 import cerez_onay  # noqa: E402
