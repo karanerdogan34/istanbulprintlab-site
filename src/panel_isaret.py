@@ -426,8 +426,42 @@ def yabanci_uygula(dist, kok='.'):
             s1 = isaretle(s0, A, None, serbest=False)[0]
             if s1 != s0:
                 open(p, 'w', encoding='utf-8').write(s1)
+    # İngilizce kaynaklı sözlükler (ceviri/<dil>.json): Türkçe karşılığı olmayan yazılar "en:<İngilizce>" kimliğiyle bağlanır
+    import ceviriler_en
+    ENK = {}
+    for d in DILLER:
+        if d == 'en':
+            continue
+        f = os.path.join(kok, 'ceviri', '%s.json' % d)
+        if os.path.exists(f):
+            ENK[d] = ceviriler_en.sozluge_ekle(json.load(open(f, encoding='utf-8')), d, kok)
+    ENK['en'] = {k: k for C in ENK.values() for k in C}
+    for k, v in ceviriler_en.oku(kok).items():
+        if v.get('en'):
+            ENK['en'][k] = v['en']
+    # Yabancı sayfaların üstündeki güven satırı (diller.GUVEN): İngilizce yazıyla anahtarlanır
+    import diller as _dl
+    for d in DILLER:
+        if d in _dl.GUVEN:
+            for en_, v_ in zip(_dl.GUVEN['en'], _dl.guven_metinleri(d, kok)):
+                ENK.setdefault(d, {})[en_] = v_
+    # İngilizce sayfalarda geçen bütün yazılar (çevrilmeden kalan İngilizce yazılar da düzeltilebilsin)
+    EN_METIN = set()
+    for p in glob.glob(os.path.join(dist, 'en', '**', 'index.html'), recursive=True):
+        if '/siparis/' in p.replace(os.sep, '/'):
+            continue
+        T0 = Tarayici(open(p, encoding='utf-8').read())
+        T0.feed(T0.kaynak)
+        T0.close()
+        for o in T0.ogeler:
+            if o[6]:
+                EN_METIN.add(o[2])
+    # İletişim bilgileri: yabancı sayfalarda da iletişim alanına bağlanır (değişince bütün dillerde değişir)
+    ILT = _js(os.path.join(kok, 'content', 'iletisim.json')) or {}
+    FIYAT = re.compile(r'[\d][\d.,\s]*\s*₺|₺\s*[\d][\d.,]*')
     kapsam = {}
     kullanilan = set()
+    kullanilan_en = set()
     for dil in DILLER:
         ters = {}
         for k, v in S[dil].items():
@@ -436,6 +470,12 @@ def yabanci_uygula(dist, kok='.'):
             t = _sade_m(v)
             if len(t) >= 2 and t not in ters:
                 ters[t] = k
+        for k, v in (ENK.get(dil) or {}).items():
+            if not isinstance(v, str) or not isinstance(k, str):
+                continue
+            t = _sade_m(v)
+            if len(t) >= 2 and t not in ters:
+                ters[t] = 'en:' + k
         for p in sorted(glob.glob(os.path.join(dist, dil, '**', 'index.html'), recursive=True)):
             rel = '/' + os.path.relpath(p, dist).replace(os.sep, '/')[:-len('index.html')]
             if '/siparis/' in rel or '/odeme/' in rel:
@@ -451,27 +491,44 @@ def yabanci_uygula(dist, kok='.'):
             DIL_ADI = {'English', 'Türkçe', 'Deutsch', 'Français', 'Español', 'Italiano', 'Русский', 'العربية', 'فارسی', 'اردو', 'EN', 'TR', 'DE', 'FR', 'ES', 'IT', 'RU', 'AR', 'FA', 'UR'}
             yaprak = [o for o in T.ogeler if o[6] and o[2] not in DIL_ADI]
             mevcut = {o[1] for o in T.ogeler if 'data-ipl' in o[3]}
+            fiyat = set()
             for o in T.ogeler:
                 if 'data-ipl' in o[3]:
                     continue
                 k = ters.get(o[2])
                 if k is None and o[5] and len(o[5]) == 1:
                     k = ters.get(o[5][0])
+                if k is None and o[6] and o[2] in EN_METIN and not FIYAT.search(o[2]):
+                    k = 'en:' + o[2]  # İngilizce kaynaklı yazı (İngilizcede kendisi, diğer dillerde çevrilmeden kalmış hâli)
+                if k is None and o[6] and len(o[2]) < 160:
+                    if ILT.get('adres') and ILT['adres'] in o[2]:
+                        k = ('iletisim', ['adres'])
+                    elif (ILT.get('telefon') and ILT['telefon'] in o[2]) or (ILT.get('eposta') and ILT['eposta'] in o[2]):
+                        k = ('iletisim', ['telefon'] if ILT.get('telefon') and ILT['telefon'] in o[2] else ['eposta'])
+                if k is None and o[6] and FIYAT.search(o[2]) and len(re.sub(r'[^A-Za-zÀ-ÿА-яЁё\u0600-\u06FF]', '', FIYAT.sub('', o[2]))) <= 12:
+                    fiyat.add(o[1])  # yalnız otomatik fiyat: fiyat ekranlarından yönetilir
+                    continue
                 if k is not None and (o[6] or o[1] not in ekle):
-                    if not any(u > o[1] and ters.get(m) == k for m, u in []):
-                        ekle[o[1]] = k
+                    ekle[o[1]] = k
             # aynı yazı iç içe öğelerde: yalnız en içteki
             yeni = s
-            kullanilan.update(ekle.values())
+            kullanilan.update(v for v in ekle.values() if isinstance(v, str) and not v.startswith('en:'))
+            kullanilan_en.update(v[3:] for v in ekle.values() if isinstance(v, str) and v.startswith('en:'))
             for uc in sorted(ekle, reverse=True):
-                yeni = yeni[:uc] + ' data-ipl="%s"' % html.escape('ceviri|' + json.dumps([ekle[uc]], ensure_ascii=False), quote=True) + yeni[uc:]
-            bagli = sum(1 for o in yaprak if o[1] in ekle or o[1] in mevcut)
-            kapsam[rel] = {'bagli': bagli, 'toplam': len(yaprak), 'eksik': [o[2][:80] for o in yaprak if o[1] not in ekle and o[1] not in mevcut][:40]}
+                v = ekle[uc]
+                deger = ('ceviri|' + json.dumps([v], ensure_ascii=False)) if isinstance(v, str) else (v[0] + '|' + json.dumps(v[1], ensure_ascii=False))
+                yeni = yeni[:uc] + ' data-ipl="%s"' % html.escape(deger, quote=True) + yeni[uc:]
+            bagli = sum(1 for o in yaprak if o[1] in ekle or o[1] in mevcut or o[1] in fiyat)
+            kapsam[rel] = {'bagli': bagli, 'toplam': len(yaprak), 'fiyat': sum(1 for o in yaprak if o[1] in fiyat),
+                           'eksik': [o[2][:80] for o in yaprak if o[1] not in ekle and o[1] not in mevcut and o[1] not in fiyat][:40]}
             if yeni != s:
                 with open(p, 'w', encoding='utf-8') as f:
                     f.write(yeni)
     # Panelde çeviri düzenleyicisi her yazının bugünkü çevirilerini gösterebilsin
     sozluk = {k: {d: S[d][k] for d in DILLER if isinstance(S[d].get(k), str)} for k in sorted(kullanilan)}
+    for k in sorted(kullanilan_en):
+        sozluk['en:' + k] = {d: (ENK.get(d) or {}).get(k) or (k if d == 'en' else None) for d in DILLER}
+        sozluk['en:' + k] = {d: v for d, v in sozluk['en:' + k].items() if isinstance(v, str)}
     with open(os.path.join(dist, 'yonetim', 'sozluk.json'), 'w', encoding='utf-8') as f:
         json.dump(sozluk, f, ensure_ascii=False, separators=(',', ':'))
     with open(os.path.join(dist, 'yonetim', 'kapsam-yabanci.json'), 'w', encoding='utf-8') as f:

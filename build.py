@@ -1054,7 +1054,7 @@ def main():
     print('Yeni tasarım sayfaları, çevirisi eksik metin:', EKSIK_YENI)
     print('Yabancı dil rehberler (dil: makale, eksik metin):', yabanci_rehber.uygula(DIST, os.path.dirname(os.path.abspath(__file__))))
     diller.site_haritasi(DIST, diller.baglantilar(DIST))
-    diller.guven_ekle(DIST)
+    diller.guven_ekle(DIST, js('content/iletisim.json'))
     print('Ülke kargo bölümü:', ulke_kargo.ekle(DIST))
     print('Google yorumları:', ulke_kargo.yorum_ekle(DIST))
     print('Eski sayfalara yeni panel:', eski_panel.uygula(DIST, ['en'] + list(diller.DILLER)))
@@ -1072,6 +1072,8 @@ def main():
     print('Yeni görünüm uygulanan sayfa:', yeni_gorunum.uygula(DIST))
     print('Kampanya gösterilen sayfa:', kampanya.uygula(DIST, URUN_SEMA))
     panel_isaret.uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
+    import ceviriler_en
+    print('Panelden düzeltilen yabancı dil yazısı (İngilizce kaynaklı) uygulanan sayfa:', ceviriler_en.uygula(DIST))
     panel_isaret.yabanci_uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
@@ -1207,7 +1209,8 @@ def indexnow_listesi():
         yol = u[len(SITE_ADRES):]
         f = os.path.join(DIST, yol.lstrip('/'), 'index.html') if yol.endswith('/') else os.path.join(DIST, yol.lstrip('/'))
         if os.path.exists(f):
-            ozet[u] = hashlib.md5(re.sub(r'\s+', ' ', oku(f)).encode('utf-8')).hexdigest()[:12]
+            ic = re.sub(r' data-ipl="[^"]*"', '', oku(f)).replace(panel_isaret.KORUMA, '')  # panelin görünmez işaretleri sayılmaz
+            ozet[u] = hashlib.md5(re.sub(r'\s+', ' ', ic).encode('utf-8')).hexdigest()[:12]
     eski = {}
     try:
         with urllib.request.urlopen(SITE_ADRES + '/indexnow/ozet.json', timeout=15) as r:

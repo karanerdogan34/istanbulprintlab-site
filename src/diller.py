@@ -290,14 +290,36 @@ GUVEN_CSS = ('<style>.guven{background:#F4F4F1;border-bottom:1px solid #E4E4E0;f
              '@media (min-width:761px){.guven bdi{white-space:nowrap}}@media (max-width:760px){.guven .adr,.guven .mur{display:none}}</style>')
 
 
-def guven_ekle(dist):
-    for dil, (atolye, murekkep, yaz) in GUVEN.items():
+def guven_metinleri(dil, kok='.'):
+    """Güven satırı yazıları; panelden düzeltilenler (content/ceviriler_en.json, İngilizce yazı anahtarıyla) önceliklidir."""
+    import ceviriler_en
+    D = ceviriler_en.oku(kok)
+    return tuple((D.get(en) or {}).get(dil) or v for en, v in zip(GUVEN['en'], GUVEN[dil]))
+
+
+def guven_ekle(dist, iletisim=None):
+    """Yabancı dil sayfalarının üstüne güven satırı. iletisim: content/iletisim.json (adres ve telefon oradan)."""
+    I = iletisim or {}
+    adres_ = ADRES
+    if (I.get('adres') or '').strip():
+        adres_ = '%s, %s / İstanbul' % (I['adres'].strip(), (I.get('ilce') or 'Kadıköy').strip())
+    wa_goster, wa_rakam = WA, '905325237364'
+    if (I.get('telefon') or '').strip():
+        d = re.sub(r'\D', '', I['telefon'])
+        if d.startswith('0'):
+            d = '90' + d[1:]
+        if not d.startswith('90'):
+            d = '90' + d
+        wa_rakam = d
+        wa_goster = '+90 %s %s %s %s' % (d[2:5], d[5:8], d[8:10], d[10:]) if len(d) == 12 else '+' + d
+    for dil in GUVEN:
+        atolye, murekkep, yaz = guven_metinleri(dil)
         for f in glob.glob('%s/%s/**/index.html' % (dist, dil), recursive=True):
             s = open(f, encoding='utf-8').read()
             if 'class="guven"' in s or '<main id="icerik">' not in s:
                 continue
             serit = ('<div class="guven"><div class="wrap"><span>%s<span class="adr">: <bdi dir="ltr">%s</bdi></span></span><span class="mur">%s</span>'
-                     '<span>%s: <a href="https://wa.me/905325237364" dir="ltr">%s</a></span></div></div>') % (atolye, ADRES, murekkep, yaz, WA)
+                     '<span>%s: <a href="https://wa.me/%s" dir="ltr">%s</a></span></div></div>') % (atolye, html.escape(adres_, quote=False), murekkep, yaz, wa_rakam, wa_goster)
             if '<header' in s:
                 i = s.index('<header'); s = s[:i] + serit + s[i:]
             else:
