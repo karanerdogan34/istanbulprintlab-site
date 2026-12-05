@@ -466,7 +466,16 @@ body.kilit{overflow:hidden}
 .uf-alt small{display:block;font-size:12px;color:#6B6258}
 .uf-alt b{font-size:22px;font-weight:700;color:#B5482E;letter-spacing:-.01em}
 .uf-alt button{height:48px;padding:0 22px;border:0;border-radius:999px;background:#2B2622;color:#FBF8F2;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
-@media (min-width:760px){.uf-cekmece{left:auto;top:10px;right:10px;bottom:10px;height:auto;width:min(540px,calc(100vw - 20px));border-radius:16px;transform:translateX(110%)}.uf-tutamak{display:none}}
+/* Bilgisayarda: sayfanın üstünde, dört kenarda boşluk bırakan geniş ve sakin bir pencere; arkadaki sayfa koyulaşır ve bulanıklaşır */
+@media (min-width:760px){
+.uf-perde{background:rgba(28,25,22,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.uf-cekmece{top:20px;bottom:20px;left:20px;right:20px;width:auto;max-width:1240px;margin:0 auto;height:auto;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);transform:translateY(14px) scale(.985);opacity:0;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s}
+.uf-cekmece.acik{transform:none;opacity:1}
+.uf-tutamak{display:none}
+.uf-bas{padding:14px 28px 0}.uf-govde{padding:8px 28px 28px}.uf-alt{padding:12px 28px}.uf-yuk{left:28px;right:28px}
+.uf-adim{max-width:560px}
+}
+@media (min-width:1100px){.uf-cekmece{top:28px;bottom:28px;left:32px;right:32px}}
 @media (prefers-reduced-motion:reduce){.uf-cekmece,.uf-perde,.ukart .ukutu{transition:none}}
 </style>
 </head>
@@ -1051,6 +1060,8 @@ perde.addEventListener('click',function(){kapat(true)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat(true)});
 addEventListener('popstate',function(){if(ck.classList.contains('acik')){gecmis=false;kapat(false)}});
 fr.addEventListener('load',function(){$('ufYuk').hidden=true});
+// geniş pencerede sağdaki sipariş özeti kaydırırken görünür kalsın
+govde.addEventListener('scroll',function(){try{fr.contentWindow.postMessage({ipl:'konum',top:fr.getBoundingClientRect().top-govde.getBoundingClientRect().top,ust:0},location.origin)}catch(x){}},{passive:true});
 $('ufOzete').addEventListener('click',function(){govde.scrollTo({top:Math.max(0,fr.offsetTop+ozetY-12),behavior:'smooth'})});
 addEventListener('message',function(e){
   if(e.origin!==location.origin||!e.data||e.source!==fr.contentWindow)return;

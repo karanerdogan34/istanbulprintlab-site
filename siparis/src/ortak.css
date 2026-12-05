@@ -117,6 +117,8 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .panel .btn{min-height:52px;font-weight:600;background:var(--ink);border-color:var(--ink)}
 .panel .btn.ghost{background:#fff;color:var(--ink)}
 .panel .btn:disabled{background:#D8D0C3;border-color:#D8D0C3;color:#fff}
+/* Geniş pencerede (bilgisayar): solda adımlar, sağda özet */
+@media (min-width:900px){.panel .layout{grid-template-columns:minmax(0,1fr) 340px;gap:36px}.panel aside.sum{margin-top:6px}}
 
 /* telefonda yana taşma olmasın */
 .layout>*,.step,.bilgiler{min-width:0}

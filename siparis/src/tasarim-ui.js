@@ -240,6 +240,8 @@
 
   // ---- C) Yapay zekâ: ölçüsünde boş beyaz bir alan + sohbet. Müşteri ne istediğini yazar, yapay zekâ doğrudan bu alana tasarlar;
   //      "şunu değiştir" diye devam eder, beğenince onaylar. Çift yönlü üründe "Ön yüz / Arka yüz" sekmeleri.
+  // Sayfa hesaplama penceresinin içinde açıldıysa (iframe) yükseklik pencereninkinden alınır; yoksa tuval aşırı büyür
+  function ekranH() { try { return (window.top || window).innerHeight || innerHeight; } catch (e) { return innerHeight; } }
   function yukleniyor(m) { return '<div class="tyuk"><i></i>' + m + '</div>'; }
   var Y = {aktif: 'on', on: [], arka: [], sohbet: [], bekliyor: false, hata: ''};  // on/arka: tasarım geçmişi (son eleman güncel)
   // Sayfa yanlışlıkla yenilenirse tasarım kaybolmasın (yalnızca bu sekmede, ölçüyle birlikte)
@@ -271,7 +273,7 @@
       return '<button type="button" class="tsekme' + (Y.aktif === y ? ' on' : '') + '" data-yuz="' + y + '">' + (y === 'on' ? 'Ön yüz' : 'Arka yüz') + (guncel(y) ? ' ✓' : '') + '</button>';
     }).join('') + '</div>');
     // tuval: ölçüsünde beyaz alan ya da güncel tasarım
-    h.push('<div class="ttuval"><div class="ttuval-ic" id="tTuval" title="Büyütmek için dokunun" style="width:min(100%, calc(' + (matchMedia('(max-width:700px)').matches ? 50 : 58) + 'vh * ' + (o.G / o.Y).toFixed(4) + '))">' + (d ? r2.svg : bos(o) + '<span class="ttuval-bos">Tasarımınız burada görünecek</span>') + '</div><p class="small" style="margin:6px 0 0;text-align:center"><bdi dir="ltr">' + olcuMetin + '</bdi>' + (ciftMi ? ' · ' + (Y.aktif === 'on' ? 'Ön yüz' : 'Arka yüz') : '') + '</p></div>');
+    h.push('<div class="ttuval"><div class="ttuval-ic" id="tTuval" title="Büyütmek için dokunun" style="width:min(100%, ' + Math.round(ekranH() * (matchMedia('(max-width:700px)').matches ? 0.5 : 0.58) * o.G / o.Y) + 'px)">' + (d ? r2.svg : bos(o) + '<span class="ttuval-bos">Tasarımınız burada görünecek</span>') + '</div><p class="small" style="margin:6px 0 0;text-align:center"><bdi dir="ltr">' + olcuMetin + '</bdi>' + (ciftMi ? ' · ' + (Y.aktif === 'on' ? 'Ön yüz' : 'Arka yüz') : '') + '</p></div>');
     if (d && (r2.cakisan || r2.tasan)) h.push('<div class="msg warn">' + (r2.cakisan ? 'Bazı yazılar üst üste biniyor.' : 'Bazı yazılar kenara çok yakın.') + ' <button type="button" class="tlink" id="tOto">Otomatik düzelt</button></div>');
     // sohbet geçmişi (bu yüz için)
     var mesajlar = Y.sohbet.filter(function (m) { return m.yuz === Y.aktif && m.kim === 'siz'; });
