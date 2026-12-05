@@ -167,7 +167,7 @@
         '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#FFF;opacity:.10"><g transform="translate(2 2)">' + satir.join('') + '</g></g>');
     }
     var vb = sec.tasmaGoster ? (-T) + ' ' + (-T) + ' ' + (W + 2 * T) + ' ' + (H + 2 * T) : '0 0 ' + W + ' ' + H;
-    return {svg: '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan};
+    return {svg: '<svg viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" role="img" direction="ltr" style="direction:ltr;unicode-bidi:isolate">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan};
   }
 
   // Baskı PDF'i: filigransız SVG → IPLKartvizitPDF (her ölçü)
