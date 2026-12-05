@@ -37,6 +37,7 @@ def _satirlar(k, u, G):
     elif t == 'kartvizit':
         malz = ['350 gr mat kuşe kağıt']
         olcu = '85 × 55 mm'
+        kargo = 'Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz'
     elif t == 'sabit':  # roll-up
         malz = ['400 gr Avrupa dökme branda, alüminyum mekanizma ve taşıma çantası']
         olcu = '%d × %d cm' % (u['en'], u['boy'])
@@ -79,7 +80,9 @@ def ekle(dist):
             sat.append((ETIKET[2], '<span>%s</span>' % E(olcu)))
         sat.append((ETIKET[3], '<span>%s</span>' % E(kargo)))
         sat.append((ETIKET[4], '<span>KDV hariç</span>'))
-        if t_ := (u['tur'] not in ('davetiye', 'sabit')):
+        if u['tur'] == 'kartvizit':  # kartvizitte asgari tutar değil, en az paket adedi geçerli
+            sat.append((ETIKET[5], '<span>%d adet</span>' % min(x['adet'] for x in u['paketler'])))
+        elif u['tur'] not in ('davetiye', 'sabit'):
             sat.append((ETIKET[5], '<span data-asgari></span>'))
         kutu = ('<dl class="bk" id="bilgiKutu" aria-label="%s">' % E(ETIKET[0])
                 + ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(a), b) for a, b in sat) + '</dl>'

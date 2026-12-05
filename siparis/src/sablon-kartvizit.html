@@ -264,6 +264,13 @@ $('paketler').innerHTML = C.paketler.map(function(p,i){ return '<label class="op
 function mod(){ return document.querySelector('input[name=mod]:checked').value; }
 function girdi(){ return {paket: document.querySelector('input[name=paket]:checked').value, yon: document.querySelector('input[name=yon]:checked').value}; }
 
+// Gönder düğmesi kapalıyken: eksik olan her şeyi tek cümlede söyle (bilgiler/dosya + onay kutusu)
+function kvEksik(m, dosyaTamam, onayli){
+  var ai = window.IPLTasarimMod && window.IPLTasarimMod() === 'ai';
+  if (!dosyaTamam && !onayli) return m==='sablon' ? 'Göndermek için: Ad Soyad ile telefon veya e-postanızı yazın ve “onaylıyorum” kutusunu işaretleyin.' : ai ? 'Göndermek için: tasarımınızı bitirip onaylayın ve “onaylıyorum” kutusunu işaretleyin.' : 'Göndermek için: PDF dosyanızı yükleyin ve “onaylıyorum” kutusunu işaretleyin.';
+  if (!dosyaTamam) return m==='sablon' ? 'Göndermek için: Ad Soyad ile telefon veya e-postanızı yazın.' : ai ? 'Göndermek için: tasarımınızı bitirip onaylayın.' : 'Göndermek için: PDF dosyanızı yükleyin.';
+  return 'Göndermek için: “onaylıyorum” kutusunu işaretleyin.';
+}
 function ciz(){
   var m = mod(), g = girdi(), yon = g.yon;
   $('s-sablon').style.display = m==='sablon' ? '' : 'none';
@@ -304,7 +311,7 @@ function ciz(){
   var hazir = dosyaTamam && $('onay').checked;
   window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && r.durum==='tamam')}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
   $('devam').disabled = !hazir;
-  $('devamNot').textContent = hazir ? (m==='sablon' ? 'Telefon numaranızı yazıp gönderin; tasarladığınız kartvizit baskı dosyası (PDF) olarak bize ulaşır.' : 'Telefon numaranızı yazıp gönderin; seçimleriniz, ön fiyat ve dosyanız bize ulaşır.') : (!dosyaTamam ? (m==='sablon' ? 'Ad soyad ve en az bir iletişim bilgisi girin.' : 'PDF dosyanızı yükleyin.') : 'Onay kutusunu işaretleyin.');
+  $('devamNot').textContent = hazir ? (m==='sablon' ? 'Telefon numaranızı yazıp gönderin; tasarladığınız kartvizit baskı dosyası (PDF) olarak bize ulaşır.' : 'Telefon numaranızı yazıp gönderin; seçimleriniz, ön fiyat ve dosyanız bize ulaşır.') : kvEksik(m, dosyaTamam, $('onay').checked);
 }
 $('f').addEventListener('input', function(e){ if (e.target.id && e.target.id.indexOf('k_')===0) tplCiz(); ciz(); });
 $('f').addEventListener('change', function(e){ if (e.target.name==='renk' || e.target.name==='zemin' || e.target.name==='font') tplCiz(); ciz(); });
