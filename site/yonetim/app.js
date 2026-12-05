@@ -2982,6 +2982,8 @@ async function butunlukKontrolu() {
     if (dz && D.islemler.some((i) => i.album === 'duzen')) for (const b of gorunenAlbum(dz).veri.bolumler || []) {
       const T = (GV_BLOK && GV_BLOK.bloklar.find((x) => x.tur === b.tur)) || {};
       const kalan = metinleri(b.veri || {}).filter((t) => yt.has(t));
+      const bos = (v, k) => (Array.isArray(v) ? v.some((x) => bos(x, k)) : v && typeof v === 'object' ? Object.entries(v).some(([kk, x]) => bos(x, kk)) : typeof v === 'string' && k !== 'ust' && !v.trim());
+      if (bos(b.veri || {}, '')) U.push({ ad: (T.ad || 'Hazır bölüm') + ' · ' + b.sayfa, s: 'Boş yazı ya da fotoğraf açıklaması kalmış', agir: true });
       if (kalan.length) U.push({ ad: (T.ad || 'Hazır bölüm') + ' · ' + b.sayfa, s: kalan.includes('/yonetim/yer-tutucu.svg') ? 'Fotoğraf eklenmemiş ya da hazır yazı değiştirilmemiş (“' + (kalan.find((t) => !t.startsWith('/')) || 'Fotoğraf ekleyin') + '”)' : 'Hazır yazı değiştirilmemiş: “' + kalan[0] + '”', agir: true });
     }
   }
@@ -4051,7 +4053,7 @@ async function bolumSec(el, d) {
   if (gvDil() !== 'tr') return hataPenceresi('Türkçe sayfadan ekleyin', 'Yeni bölümü Türkçe sayfada ekleyin; yazıları yayınlanırken 9 dile çevrilir ve yabancı dil sayfalarına da eklenir.');
   if (gvSayfaKorumali()) return hataPenceresi('Eklenemez', 'Bu sayfa korumalı (sipariş, ödeme ya da yönetim sayfası).');
   const yer = el ? gvYerBaglami(el, d) : null;
-  const p = perde(`<h2>Yeni bölüm ekle</h2><div class="aciklama-not perde-not2">${yer ? 'Bölüm seçtiğiniz bölümün altına eklenir.' : 'Bölüm sayfanın sonuna eklenir.'} Ekledikten sonra yazılarına ve fotoğraflarına dokunup değiştirin; “Bir üst bölümü seç” ile bölümün tamamını seçip ↑/↓ ile yerini değiştirebilirsiniz. Hazır yazı ve “Fotoğraf ekleyin” kutuları doldurulmadan yayınlanamaz.</div>
+  const p = perde(`<h2>Yeni bölüm ekle</h2><div class="aciklama-not perde-not2">${yer ? 'Bölüm seçtiğiniz bölümün altına eklenir.' : 'Bölüm sayfanın sonuna eklenir.'} Ekledikten sonra yazılarına ve fotoğraflarına dokunup değiştirin; “Bir üst bölümü seç” ile bölümün tamamını seçip ↑/↓ ile yerini değiştirebilirsiniz. Hazır yazı ve “Fotoğraf ekleyin” kutuları doldurulmadan yayınlanamaz. Yazılar yayınlanırken 9 dile çevrilir; yabancı dil sayfasında aynı yer bulunamazsa bölüm o sayfanın içeriğinin sonuna (alt bilginin üstüne) eklenir.</div>
     <ul class="liste">${GV_BLOK.bloklar.map((b, n) => `<li><button class="ak-alt" data-b="${n}"><span><b>${kacir(b.ad)}</b><small>${kacir(b.aciklama)}</small></span><span class="ok2">+</span></button></li>`).join('')}</ul>
     <button class="dugme tam ara-bosluk" id="vz">Vazgeç</button>`, { tam: true });
   $('#vz', p).onclick = () => p.remove();
