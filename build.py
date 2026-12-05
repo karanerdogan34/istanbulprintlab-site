@@ -1309,7 +1309,7 @@ REHBER_LINK = {'duvar-kagidi-baski': '/rehber/greenguard-gold-cocuk-odasi-duvar-
 
 def kalite_hizmet_ve_ri():
     # hesaplayıcısız hizmet sayfalarına kalite satırı + tüm sayfaların altına Reklamİstanbul yönlendirmesi
-    K = {'ofis-cam-filmi': ('Kapalı alanlara uygun, GREENGUARD Gold sertifikalı, düşük kimyasal emisyonlu mürekkep · net baskı · Japonya\'dan orijinal Mimaki mürekkep', '/rehber/ofis-cami-kumlama-mi-baskili-film-mi/'),
+    K = {'ofis-cam-filmi': ('Baskılı filmlerde Japonya\'dan orijinal Mimaki mürekkep: GREENGUARD Gold sertifikalı, düşük kimyasal salımlı · net baskı', '/rehber/ofis-cami-kumlama-mi-baskili-film-mi/'),
          'cam-yazisi-uygulama': ('Orijinal Oracal ve 3M folyo · Mimaki ile net, temiz kesim', '/rehber/3m-mi-oracal-mi-folyo-omru/')}
     for k, (t, l) in K.items():
         f = '%s/%s/index.html' % (DIST, k)
