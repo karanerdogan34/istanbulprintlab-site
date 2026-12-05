@@ -113,6 +113,7 @@ export default async (req) => {
   const onYuz = arkaYuz ? duzenSuz(g.on, G, Y, gorseller) : null;
   if (arkaYuz && !onYuz) return json({ message: 'Önce ön yüzü onaylayın.' }, 400);
   const arkaIstek = String(g.arkaIstek || '').trim().slice(0, 600);
+  const tek = !!g.tek; // boş alan + sohbet akışı: tek tasarım
   const oranlar = { logo: kirp(g.gorseller && g.gorseller.logoOran, 0.05, 20), foto: kirp(g.gorseller && g.gorseller.fotoOran, 0.05, 20) };
   if (istek.length < 3) return json({ message: 'Ne tasarlamak istediğinizi birkaç kelimeyle yazın.' }, 400);
   const onceki = degisiklik ? duzenSuz(g.onceki, G, Y, gorseller) : null;
@@ -123,7 +124,7 @@ export default async (req) => {
   if (ip && !(await sayacArtir('tasarim/kisi/' + (await ipOzet(ip)) + '/' + gun, 1, GUNLUK_KISI)))
     return json({ message: 'Bugünkü yapay zekâ tasarım hakkınız doldu. Yarın devam edebilir ya da WhatsApp\'tan (+90 532 523 73 64) bize yazabilirsiniz; tasarımı birlikte tamamlayalım.' }, 429);
   // Harcama tavanı: istekten önce en kötü durum payı ayrılır (3 taslak ≈ 2 sent), sonra gerçek tutar kadar düzeltilmez; temkinli tahmin.
-  const pay = degisiklik ? 1 : 2;
+  const pay = degisiklik || tek ? 1 : 2;
   if (!(await sayacArtir('tasarim/butce/' + ay, pay, AYLIK_SENT)))
     return json({ message: 'Yapay zekâ tasarım şu an çok yoğun. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.' }, 503);
 
@@ -136,17 +137,17 @@ export default async (req) => {
     `Müşterinin isteği: """${istek}"""`,
   ].filter(Boolean).join('\n');
   const mesaj = arkaYuz && !onceki
-    ? bilgi + `\n\nBu çift yönlü bir baskı. Müşterinin onayladığı ÖN YÜZ:\n${JSON.stringify(onYuz)}\n\nŞimdi buna uyumlu ARKA YÜZ tasarla: aynı renk ve font ailesini kullan ama ön yüzü tekrar etme. Kartvizitte arka yüzde genellikle logo ya da firma adı ortada ya da iletişim bilgileri olur; davetiyede program, adres veya kısa bir not. Müşterinin vermediği bilgiyi uydurma; bilgi azsa arka yüzü sade tut.` + (arkaIstek ? `\nMüşterinin arka yüz isteği: """${arkaIstek}"""` : '') + '\n\nBirbirinden belirgin biçimde farklı 3 arka yüz taslağı üret. Biçim: {"taslaklar":[düzen, düzen, düzen]}'
+    ? bilgi + `\n\nBu çift yönlü bir baskı. Müşterinin onayladığı ÖN YÜZ:\n${JSON.stringify(onYuz)}\n\nŞimdi buna uyumlu ARKA YÜZ tasarla: aynı renk ve font ailesini kullan ama ön yüzü tekrar etme. Kartvizitte arka yüzde genellikle logo ya da firma adı ortada ya da iletişim bilgileri olur; davetiyede program, adres veya kısa bir not. Müşterinin vermediği bilgiyi uydurma; bilgi azsa arka yüzü sade tut.` + (arkaIstek ? `\nMüşterinin arka yüz isteği: """${arkaIstek}"""` : '') + (tek ? '\n\nTek bir arka yüz düzeni üret. Biçim: {"taslaklar":[düzen]}' : '\n\nBirbirinden belirgin biçimde farklı 3 arka yüz taslağı üret. Biçim: {"taslaklar":[düzen, düzen, düzen]}')
     : onceki
     ? bilgi + (arkaYuz ? `\n\nBu, çift yönlü baskının ARKA YÜZÜ. Ön yüz (değiştirme, yalnızca uyum için):\n${JSON.stringify(onYuz)}` : '') + `\n\nMüşterinin seçtiği taslak:\n${JSON.stringify(onceki)}\n\nİstenen değişiklik: """${degisiklik}"""\nBu taslağı yalnızca istenen değişikliği yaparak güncelle; geri kalanını koru. Tek düzen döndür: {"ad":..,"zemin":..,"ogeler":[..]}`
-    : bilgi + '\n\nBirbirinden belirgin biçimde farklı 3 taslak üret (renk, yerleşim ve font açısından). Biçim: {"taslaklar":[düzen, düzen, düzen]}';
+    : bilgi + (tek ? '\n\nMüşterinin isteğine en uygun, özenli TEK bir düzen üret. Biçim: {"taslaklar":[düzen]}' : '\n\nBirbirinden belirgin biçimde farklı 3 taslak üret (renk, yerleşim ve font açısından). Biçim: {"taslaklar":[düzen, düzen, düzen]}');
 
   let r, j;
   try {
     r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, max_tokens: onceki ? 2500 : 6000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 3000 : 6000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
     });
     j = await r.json();
   } catch (_) { return json({ message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }, 502); }

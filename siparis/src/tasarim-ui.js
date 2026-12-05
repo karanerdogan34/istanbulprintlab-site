@@ -45,7 +45,7 @@
   function sec(o, ek) { var x = {G: o.G, Y: o.Y, guvenli: guvenli(o), gorseller: gorseller(true)}, e = guvenliEk(o); for (var k in e) x[k] = e[k]; for (k in (ek || {})) x[k] = ek[k]; return x; }
 
   // ---- durum
-  var S = {mod: 'dosya', yuz: 'on', onDuzen: null, onDurum: null, arkaIstek: '', istek: '', logo: null, foto: null, taslaklar: [], secili: -1, gecmis: [], onayli: null, olcu: null, degisiklik: 0, tur: 0, bekliyor: false};
+  var S = {mod: 'dosya', istek: '', logo: null, foto: null, taslaklar: [], secili: -1, gecmis: [], onayli: null, olcu: null, degisiklik: 0, tur: 0, bekliyor: false};
   try { var k = JSON.parse(sessionStorage.getItem('ipl-tasarim-' + KOD) || 'null'); if (k) { S.degisiklik = k.d || 0; S.tur = k.t || 0; } } catch (e) {}
   function sayacSakla() { try { sessionStorage.setItem('ipl-tasarim-' + KOD, JSON.stringify({d: S.degisiklik, t: S.tur})); } catch (e) {} }
 
@@ -77,6 +77,11 @@
     '.tpal span i{flex:1}.tpal input:checked+span{border-color:var(--ink)}' +
     '.tadim{display:flex;gap:8px;font-size:14px}.tadim span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}.tadim span.on{border-color:var(--ink);color:var(--ink);font-weight:500}.tadim span.bitti{color:var(--ok);border-color:var(--ok)}.tonkucuk{display:flex;gap:12px;align-items:center}.tonkucuk>div{width:150px;flex:none}.tonkucuk svg{width:100%;height:auto;display:block;box-shadow:0 1px 4px rgba(0,0,0,.15)}.tyuzler{display:grid;gap:8px}.tyuzler figure{margin:0}.tyuzler figcaption{font-size:13px;color:var(--mute);margin-top:4px}.tlink{font:inherit;font-size:15px;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer}.tsablonbuyuk{max-width:560px}.tsablonbuyuk svg{width:100%;height:auto;display:block;box-shadow:0 2px 10px rgba(0,0,0,.15)}' +
     '@media (max-width:700px){.tsec{grid-template-columns:1fr}.tgrid{grid-template-columns:1fr 1fr}.tgrid.tek-sutun{grid-template-columns:1fr}.tbuyuk{grid-template-columns:1fr}.tek{grid-template-columns:1fr}.tform{grid-template-columns:1fr}}';
+  css.textContent += '.ttuval{background:var(--stone);border-radius:10px;padding:18px;text-align:center}.ttuval-ic{margin:0 auto}.ttuval-ic svg{display:block;width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.18);background:#fff}' +
+    '.tsohbet{display:grid;gap:6px}.tsohbet p{margin:0;padding:8px 12px;border-radius:10px;font-size:15px;max-width:85%}.tsohbet .siz{background:var(--ink);color:#fff;justify-self:end}.tsohbet .yz{background:var(--stone);justify-self:start}' +
+    '.tyaz{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.tyaz textarea{min-height:56px}.tyukle{font-size:15px;border:1px dashed var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--soft)}.tyukle:hover{border-color:var(--ink)}' +
+    '.tsekme{font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}.tsekme.on{border-color:var(--ink);background:var(--ink);color:#fff}' +
+    '@media (max-width:700px){.tyaz{grid-template-columns:1fr}.ttuval{padding:10px}}';
   D.head.appendChild(css);
 
   // Dosya bölümünü bul: dosya yükleme kutusunun olduğu adım
@@ -209,155 +214,114 @@
     });
   }
 
-  // ---- C) Yapay zekâ paneli
+  // ---- C) Yapay zekâ: ölçüsünde boş beyaz bir alan + sohbet. Müşteri ne istediğini yazar, yapay zekâ doğrudan bu alana tasarlar;
+  //      "şunu değiştir" diye devam eder, beğenince onaylar. Çift yönlü üründe "Ön yüz / Arka yüz" sekmeleri.
   function yukleniyor(m) { return '<div class="tyuk"><i></i>' + m + '</div>'; }
-  function aiCiz(hata, bekle) {
+  var Y = {aktif: 'on', on: [], arka: [], sohbet: [], bekliyor: false, hata: ''};  // on/arka: tasarım geçmişi (son eleman güncel)
+  function guncel(y) { var g = Y[y || Y.aktif]; return g.length ? g[g.length - 1] : null; }
+  function bos(o) { // boş beyaz alan
+    var W = o.G * 10, H = o.Y * 10;
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg"><rect width="' + W + '" height="' + H + '" fill="#FFFFFF"/></svg>';
+  }
+  function aiCiz() {
     sonOlcu = JSON.stringify(olcu());
     var p = $('tAi'), o = olcu(), ornek = ORNEK[KOD] || ORNEK['afis-baski'], h = [];
-    if (!o) { p.innerHTML = '<div class="msg warn">Yapay zekâ tasarımı için önce yukarıdan ölçüyü (genişlik ve yükseklik) girin.</div>'; return; }
-    var olcuMetin = (o.G / 10).toLocaleString('tr-TR') + ' × ' + (o.Y / 10).toLocaleString('tr-TR') + ' cm';
+    if (!o) { p.innerHTML = '<div class="msg warn">Önce yukarıdan ölçüyü (genişlik ve yükseklik) girin. Sonra burada o ölçüde boş bir alan çıkar.</div>'; return; }
+    var olcuMetin = o.G < 300 ? o.G.toLocaleString('tr-TR') + ' × ' + o.Y.toLocaleString('tr-TR') + ' mm' : (o.G / 10).toLocaleString('tr-TR') + ' × ' + (o.Y / 10).toLocaleString('tr-TR') + ' cm';
     if (S.onayli) {
       var r = onizle(S.onayli.duzen, S.onayli.olcu);
       p.innerHTML = '<div class="tbuyuk tonay"><div>' + r.svg + '</div><div class="tsag"><div class="msg ok">Tasarımınız onaylandı. Siparişinizle birlikte bize ulaşır.</div>' +
-        '<p class="small" style="margin:0">Önizlemedeki filigran yalnızca ekranda görünür. Ödemeniz alındıktan sonra tasarımınız filigransız, baskıya hazır olarak basılır.</p>' +
-        '<div class="tsatir"><button type="button" class="tbtn ghost" id="tDuzenle">Tasarımı değiştir</button></div></div></div>';
-      $('tDuzenle').onclick = function () { S.onayli = null; dosyaTemizle(); aiCiz(); }; // çift yönde arka yüz adımına döner
+        '<p class="small" style="margin:0">Önizlemedeki filigran yalnızca ekranda görünür. Ödemeniz alındıktan sonra tasarımınız filigransız basılır.</p>' +
+        '<div class="tsatir"><button type="button" class="tbtn ghost" id="tDuzenle">Tasarıma geri dön</button></div></div></div>';
+      $('tDuzenle').onclick = function () { S.onayli = null; dosyaTemizle(); aiCiz(); };
       return;
     }
+    var ciftMi = cift(), d = guncel(), r2 = d ? T.svg(d, sec(o, {filigran: true})) : null;
     h.push('<div class="tai">');
-    if (cift()) h.push('<div class="tadim"><span class="' + (S.yuz === 'on' ? 'on' : 'bitti') + '">1 · Ön yüz' + (S.onDuzen ? ' ✓' : '') + '</span><span class="' + (S.yuz === 'arka' ? 'on' : '') + '">2 · Arka yüz</span></div>');
-    if (S.yuz === 'arka') return arkaCiz(p, h, o, olcuMetin, hata, bekle);
-    if (S.secili >= 0 && !hata && !bekle) {
-      h.push('<p class="small" style="margin:0">Tasarım ölçüsü: <b>' + olcuMetin + '</b> · İsteğiniz: “' + esc(S.istek.slice(0, 140)) + (S.istek.length > 140 ? '…' : '') + '”</p>');
-    } else {
-    h.push('<p class="small" style="margin:0">Tasarım ölçüsü: <b>' + olcuMetin + '</b>. Ne istediğinizi kendi cümlelerinizle yazın; yazılacak isim, telefon ve adresi de ekleyin.</p>');
-    h.push('<textarea id="tIstek" maxlength="1500" placeholder="Örnek: ' + esc(ornek[0]) + '">' + esc(S.istek) + '</textarea>');
-    h.push('<div class="torn">' + ornek.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + esc(x) + '</button>'; }).join('') + '</div>');
-    h.push('<div class="tek">' + yukleKutusu('logo', 'Logonuz varsa ekleyin', 'İsteğe bağlı · PNG veya JPG') + (FOTO_UYGUN ? yukleKutusu('foto', 'Fotoğraf eklemek isterseniz', 'İsteğe bağlı · ürün, mekân, kişi') : '') + '</div>');
-    if (hata) h.push('<div class="msg bad">' + esc(hata) + '</div>');
-    if (bekle) h.push(yukleniyor(bekle));
-    else h.push('<div class="tsatir"><button type="button" class="tbtn" id="tHazirla">' + (S.taslaklar.length ? 'Yeni 3 tasarım hazırla' : '3 tasarım hazırla') + '</button>' +
-      (S.taslaklar.length && TASLAK_TUR_HAKKI - S.tur <= 2 ? '<span class="small" style="margin:0">Kalan taslak hakkı: ' + Math.max(0, TASLAK_TUR_HAKKI - S.tur) + '</span>' : '') + '</div>');
+    if (ciftMi) h.push('<div class="tadim">' + ['on', 'arka'].map(function (y) {
+      return '<button type="button" class="tsekme' + (Y.aktif === y ? ' on' : '') + '" data-yuz="' + y + '">' + (y === 'on' ? 'Ön yüz' : 'Arka yüz') + (guncel(y) ? ' ✓' : '') + '</button>';
+    }).join('') + '</div>');
+    // tuval: ölçüsünde beyaz alan ya da güncel tasarım
+    h.push('<div class="ttuval"><div class="ttuval-ic" style="width:min(100%, calc(58vh * ' + (o.G / o.Y).toFixed(4) + '))">' + (d ? r2.svg : bos(o)) + '</div><p class="small" style="margin:6px 0 0;text-align:center">' + olcuMetin + (ciftMi ? ' · ' + (Y.aktif === 'on' ? 'Ön yüz' : 'Arka yüz') : '') + '</p></div>');
+    if (d && (r2.cakisan || r2.tasan)) h.push('<div class="msg warn">' + (r2.cakisan ? 'Bazı yazılar üst üste biniyor.' : 'Bazı yazılar kenara çok yakın.') + ' <button type="button" class="tlink" id="tOto">Otomatik düzelt</button></div>');
+    // sohbet geçmişi (bu yüz için)
+    var mesajlar = Y.sohbet.filter(function (m) { return m.yuz === Y.aktif; });
+    if (mesajlar.length) h.push('<div class="tsohbet">' + mesajlar.map(function (m) { return '<p class="' + m.kim + '">' + esc(m.metin) + '</p>'; }).join('') + '</div>');
+    if (Y.hata) h.push('<div class="msg bad">' + esc(Y.hata) + '</div>');
+    if (Y.bekliyor) h.push(yukleniyor(d ? 'Değiştiriliyor…' : 'Tasarlanıyor… Bu 10–30 saniye sürebilir.'));
+    else {
+      var ipucu = d ? 'Ne değişsin? Örnek: Başlığı büyüt, zemini lacivert yap, telefonu en alta al' :
+        (Y.aktif === 'arka' ? 'Arka yüzde ne olsun? Örnek: Ortada büyük logo, altında web adresi' : 'Ne yazılsın, nasıl görünsün? Örnek: ' + ornek[0]);
+      h.push('<div class="tyaz"><textarea id="tMesaj" maxlength="1500" rows="2" placeholder="' + esc(ipucu) + '"></textarea><button type="button" class="tbtn" id="tGonder">' + (d ? 'Değiştir' : 'Tasarla') + '</button></div>');
+      if (!d && Y.aktif === 'on') h.push('<div class="torn">' + ornek.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + esc(x) + '</button>'; }).join('') + '</div>');
+      h.push('<div class="tsatir">' + yukleDugme('logo', 'Logo ekle') + (FOTO_UYGUN ? yukleDugme('foto', 'Fotoğraf ekle') : '') +
+        (Y[Y.aktif].length > 1 ? '<button type="button" class="tlink" id="tGeri">Geri al</button>' : '') +
+        (d ? '<button type="button" class="tlink" id="tSifir">Baştan başla</button>' : '') + '</div>');
     }
-    if (S.taslaklar.length && S.secili < 0) {
-      h.push('<p style="margin-top:6px"><b style="font-weight:500">Beğendiğiniz taslağı seçin</b></p><div class="tgrid tek-sutun">' + S.taslaklar.map(function (d, i) {
-        var r = onizle(d, S.olcu); return '<div class="tkart" data-i="' + i + '">' + r.svg + '<button type="button" class="tbtn ghost" data-sec="' + i + '">Bunu seç</button></div>';
-      }).join('') + '</div>');
+    if (DEGISIKLIK_HAKKI - S.degisiklik <= 5) h.push('<span class="small" style="margin:0">Kalan değişiklik hakkı: ' + Math.max(0, DEGISIKLIK_HAKKI - S.degisiklik) + '</span>');
+    // onay
+    function binen(y) { var g = guncel(y); return !!(g && T.svg(g, sec(o, {})).cakisan); }
+    var eksikArka = ciftMi && !guncel('arka'), hazir = !!guncel('on') && !binen('on') && !(ciftMi && binen('arka')) && !Y.bekliyor;
+    if (guncel('on')) {
+      if (eksikArka && Y.aktif === 'on') h.push('<button type="button" class="tbtn" id="tArkaya"' + (hazir ? '' : ' disabled') + '>Ön yüz bitti, arka yüze geç</button>');
+      else if (eksikArka) h.push('<button type="button" class="tlink" id="tArkaBos">Arka yüz düz renk olsun</button>');
+      else {
+        var digerYuz = Y.aktif === 'on' ? 'arka' : 'on';
+        if (ciftMi && binen(digerYuz)) h.push('<div class="msg warn">' + (digerYuz === 'on' ? 'Ön' : 'Arka') + ' yüzde üst üste binen yazılar var. <button type="button" class="tlink" data-yuz="' + digerYuz + '">' + (digerYuz === 'on' ? 'Ön' : 'Arka') + ' yüze geçip</button> “Otomatik düzelt”e basın.</div>');
+        h.push('<button type="button" class="tbtn" id="tOnay"' + (hazir ? '' : ' disabled') + '>Tasarım bitti, onayla</button>');
+      }
     }
-    if (S.secili >= 0) {
-      var d = S.gecmis[S.gecmis.length - 1], r2 = onizle(d, S.olcu);
-      h.push('<div class="tbuyuk"><div>' + r2.svg + '</div><div class="tsag">' +
-        (r2.cakisan || r2.tasan ? '<div class="msg warn">' + (r2.cakisan ? 'Bazı yazılar üst üste biniyor.' : 'Bazı yazılar kenara çok yakın.') + ' <button type="button" class="tlink" id="tOto">Otomatik düzelt</button> (değişiklik hakkınızdan düşmez)</div>' : '') +
-        '<label class="small" style="margin:0" for="tDeg">Değiştirmek istediğiniz bir şey var mı?</label>' +
-        '<textarea id="tDeg" maxlength="600" placeholder="Örnek: Başlığı büyüt, rengi koyu yeşil yap, telefonu en alta al"></textarea>' +
-        '<div class="tsatir"><button type="button" class="tbtn ghost" id="tDegistir"' + (S.degisiklik >= DEGISIKLIK_HAKKI || bekle ? ' disabled' : '') + '>Değiştir</button>' +
-        (S.gecmis.length > 1 ? '<button type="button" class="tlink" id="tGeri">Önceki hâline dön</button>' : '') + '</div>' +
-        (DEGISIKLIK_HAKKI - S.degisiklik <= 5 ? '<span class="small" style="margin:0">Kalan değişiklik hakkı: ' + Math.max(0, DEGISIKLIK_HAKKI - S.degisiklik) + '</span>' : '') +
-        '<button type="button" class="tbtn" id="tOnay"' + (r2.cakisan ? ' disabled title="Önce üst üste binen yazıları düzeltin"' : '') + '>' + (cift() ? 'Ön yüzü onayla, arka yüze geç' : 'Bu tasarımı onayla') + '</button>' +
-        '<button type="button" class="tlink" id="tDiger">Diğer taslaklara dön</button></div></div>');
-    }
-    h.push('<p class="small" style="margin:0">Taslaklar ücretsizdir; yalnızca baskıyı ödersiniz. Önizlemede filigran vardır, ödemeden sonra tasarımınız filigransız basılır. Bilinen marka logoları ve başkasına ait tasarımlar kullanılamaz.</p>');
-    h.push('</div>');
+    h.push('<p class="small" style="margin:0">Tasarım ücretsizdir; yalnızca baskıyı ödersiniz. Önizlemede filigran vardır, ödemeden sonra filigransız basılır. Bilinen marka logoları ve başkasına ait tasarımlar kullanılamaz.</p></div>');
     p.innerHTML = h.join('');
-    var ist = $('tIstek'); if (ist) ist.addEventListener('input', function () { S.istek = ist.value; });
-    p.querySelectorAll('.torn button').forEach(function (b) { b.onclick = function () { S.istek = ornek[+b.getAttribute('data-i')]; ist.value = S.istek; ist.focus(); }; });
+    var ms = $('tMesaj');
+    if (ms) ms.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); gonder(); } });
+    if ($('tGonder')) $('tGonder').onclick = function () { gonder(); };
+    p.querySelectorAll('.torn button').forEach(function (b) { b.onclick = function () { ms.value = ornek[+b.getAttribute('data-i')]; ms.focus(); }; });
+    p.querySelectorAll('[data-yuz]').forEach(function (b) { b.onclick = function () { Y.aktif = b.getAttribute('data-yuz'); Y.hata = ''; aiCiz(); }; });
     yukleBagla(p, function () { aiCiz(); });
-    if ($('tHazirla')) $('tHazirla').onclick = taslakIste;
-    p.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { S.secili = +b.getAttribute('data-sec'); S.gecmis = [S.taslaklar[S.secili]]; aiCiz(); }; });
-    if ($('tDegistir')) $('tDegistir').onclick = function () { degistir(); };
-    if ($('tOto')) $('tOto').onclick = function () { degistir('Yazılar birbirinin üstüne binmesin ve kenarlardan güvenli uzaklıkta dursun; bunun dışında hiçbir şeyi değiştirme.', true); };
-    if ($('tGeri')) $('tGeri').onclick = function () { S.gecmis.pop(); aiCiz(); };
-    if ($('tDiger')) $('tDiger').onclick = function () { S.secili = -1; S.gecmis = []; aiCiz(); };
+    if ($('tGeri')) $('tGeri').onclick = function () { Y[Y.aktif].pop(); aiCiz(); };
+    if ($('tSifir')) $('tSifir').onclick = function () { Y[Y.aktif] = []; Y.sohbet = Y.sohbet.filter(function (m) { return m.yuz !== Y.aktif; }); aiCiz(); };
+    if ($('tOto')) $('tOto').onclick = function () { gonder('Yazılar birbirinin üstüne binmesin ve kenarlardan güvenli uzaklıkta dursun; bunun dışında hiçbir şeyi değiştirme.', true); };
+    if ($('tArkaya')) $('tArkaya').onclick = function () { Y.aktif = 'arka'; aiCiz(); var m = $('tMesaj'); if (m) m.focus(); };
+    if ($('tArkaBos')) $('tArkaBos').onclick = function () { var on = guncel('on'); Y.arka.push({zemin: on.zemin, ogeler: []}); aiCiz(); };
     if ($('tOnay')) $('tOnay').onclick = function () {
-      var d = S.gecmis[S.gecmis.length - 1];
-      if (cift()) return arkayaGec(d);
-      onayla(d, S.olcu);
+      var on = guncel('on'), son = {zemin: on.zemin, ogeler: on.ogeler, ad: on.ad};
+      if (cift() && guncel('arka')) son.arka = {zemin: guncel('arka').zemin, ogeler: guncel('arka').ogeler};
+      S.olcu = o; onayla(son, o);
     };
   }
-  // ---- Çift yön: ön yüz onaylanınca arka yüz ayrıca tasarlanır
-  function arkayaGec(on) {
-    S.onDuzen = {zemin: on.zemin, ogeler: on.ogeler, ad: on.ad};
-    S.onDurum = {taslaklar: S.taslaklar, secili: S.secili, gecmis: S.gecmis};
-    S.yuz = 'arka'; S.taslaklar = []; S.secili = -1; S.gecmis = [];
-    arkaIste();
-  }
-  function onaDon() {
-    S.yuz = 'on'; var d = S.onDurum || {}; S.taslaklar = d.taslaklar || []; S.secili = d.secili == null ? -1 : d.secili; S.gecmis = d.gecmis || []; S.onDuzen = null; aiCiz();
-  }
-  function arkaIste() {
-    aiCiz(null, 'Arka yüz taslakları hazırlanıyor… Bu 10–30 saniye sürebilir.');
-    var v = temelVeri(S.olcu); v.arkaYuz = true; v.on = S.onDuzen; v.arkaIstek = S.arkaIstek;
-    istek(v).then(function (j) {
-      return T.hazirla(j.taslaklar).then(function () { S.taslaklar = j.taslaklar; S.secili = -1; S.gecmis = []; aiCiz(); });
-    }).catch(function (e) { aiCiz(e.message); });
-  }
-  function arkaCiz(p, h, o, olcuMetin, hata, bekle) {
-    var onR = T.svg(S.onDuzen, sec(S.olcu, {filigran: true}));
-    h.push('<div class="tonkucuk"><div>' + onR.svg + '</div><p class="small" style="margin:0">Ön yüz onaylandı. <button type="button" class="tlink" id="tOnaDon">Ön yüzü değiştir</button></p></div>');
-    if (S.secili < 0) {
-      h.push('<label class="small" style="margin:0" for="tArkaIstek">Arka yüzde ne olsun? (isteğe bağlı)</label>' +
-        '<textarea id="tArkaIstek" maxlength="600" placeholder="Örnek: Ortada büyük logo / İletişim bilgileri ve adres / Kısa bir slogan">' + esc(S.arkaIstek) + '</textarea>');
-      if (hata) h.push('<div class="msg bad">' + esc(hata) + '</div>');
-      if (bekle) h.push(yukleniyor(bekle));
-      else h.push('<div class="tsatir"><button type="button" class="tbtn" id="tArkaHazirla">' + (S.taslaklar.length ? 'Yeni 3 arka yüz hazırla' : 'Arka yüz için 3 tasarım hazırla') + '</button>' +
-        '<button type="button" class="tlink" id="tArkaBos">Arka yüz düz renk olsun</button></div>');
-      if (S.taslaklar.length && !bekle) h.push('<p style="margin-top:6px"><b style="font-weight:500">Beğendiğiniz arka yüzü seçin</b></p><div class="tgrid tek-sutun">' + S.taslaklar.map(function (d, i) {
-        return '<div class="tkart">' + T.svg(d, sec(S.olcu, {filigran: true})).svg + '<button type="button" class="tbtn ghost" data-sec="' + i + '">Bunu seç</button></div>';
-      }).join('') + '</div>');
-    } else {
-      var d = S.gecmis[S.gecmis.length - 1], r2 = T.svg(d, sec(S.olcu, {filigran: true}));
-      h.push('<div class="tbuyuk"><div>' + r2.svg + '<p class="small" style="margin:4px 0 0">Arka yüz</p></div><div class="tsag">' +
-        (hata ? '<div class="msg bad">' + esc(hata) + '</div>' : '') +
-        (r2.cakisan || r2.tasan ? '<div class="msg warn">' + (r2.cakisan ? 'Bazı yazılar üst üste biniyor.' : 'Bazı yazılar kenara çok yakın.') + ' <button type="button" class="tlink" id="tOto">Otomatik düzelt</button> (değişiklik hakkınızdan düşmez)</div>' : '') +
-        '<label class="small" style="margin:0" for="tDeg">Arka yüzde değiştirmek istediğiniz bir şey var mı?</label>' +
-        '<textarea id="tDeg" maxlength="600" placeholder="Örnek: Logoyu büyüt, telefonu altına yaz"></textarea>' +
-        '<div class="tsatir"><button type="button" class="tbtn ghost" id="tDegistir"' + (S.degisiklik >= DEGISIKLIK_HAKKI || bekle ? ' disabled' : '') + '>Değiştir</button>' +
-        (S.gecmis.length > 1 ? '<button type="button" class="tlink" id="tGeri">Önceki hâline dön</button>' : '') + '</div>' +
-        (DEGISIKLIK_HAKKI - S.degisiklik <= 5 ? '<span class="small" style="margin:0">Kalan değişiklik hakkı: ' + Math.max(0, DEGISIKLIK_HAKKI - S.degisiklik) + '</span>' : '') +
-        '<button type="button" class="tbtn" id="tArkaOnay"' + (r2.cakisan ? ' disabled' : '') + '>Arka yüzü onayla</button>' +
-        '<button type="button" class="tlink" id="tDiger">Diğer arka yüz taslaklarına dön</button></div></div>');
-    }
-    h.push('</div>');
-    p.innerHTML = h.join('');
-    var ai = $('tArkaIstek'); if (ai) ai.addEventListener('input', function () { S.arkaIstek = ai.value; });
-    $('tOnaDon').onclick = onaDon;
-    if ($('tArkaHazirla')) $('tArkaHazirla').onclick = arkaIste;
-    if ($('tArkaBos')) $('tArkaBos').onclick = function () { onayla(Object.assign({}, S.onDuzen, {arka: {zemin: S.onDuzen.zemin, ogeler: []}}), S.olcu); };
-    p.querySelectorAll('[data-sec]').forEach(function (b) { b.onclick = function () { S.secili = +b.getAttribute('data-sec'); S.gecmis = [S.taslaklar[S.secili]]; aiCiz(); }; });
-    if ($('tDegistir')) $('tDegistir').onclick = function () { degistir(); };
-    if ($('tOto')) $('tOto').onclick = function () { degistir('Yazılar birbirinin üstüne binmesin ve kenarlardan güvenli uzaklıkta dursun; bunun dışında hiçbir şeyi değiştirme.', true); };
-    if ($('tGeri')) $('tGeri').onclick = function () { S.gecmis.pop(); aiCiz(); };
-    if ($('tDiger')) $('tDiger').onclick = function () { S.secili = -1; S.gecmis = []; aiCiz(); };
-    if ($('tArkaOnay')) $('tArkaOnay').onclick = function () { var a = S.gecmis[S.gecmis.length - 1]; onayla(Object.assign({}, S.onDuzen, {arka: {zemin: a.zemin, ogeler: a.ogeler}}), S.olcu); };
+  function yukleDugme(tur, ad) {
+    var v = S[tur];
+    return '<label class="tyukle"><input type="file" accept=".png,.jpg,.jpeg" data-tg="' + tur + '" hidden>' + (v ? '✓ ' + esc(v.ad.length > 18 ? v.ad.slice(0, 16) + '…' : v.ad) : '+ ' + ad) + '</label>';
   }
   function istek(veri) {
     return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(veri)})
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.message || 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.'); return j; }); });
   }
   function temelVeri(o) {
-    return {urun: KOD, genislik: o.G, yukseklik: o.Y, istek: S.istek, gorseller: {logo: !!S.logo, foto: !!S.foto, logoOran: S.logo ? S.logo.oran : 1, fotoOran: S.foto ? S.foto.oran : 1}};
+    return {urun: KOD, tek: true, genislik: o.G, yukseklik: o.Y, istek: S.istek, gorseller: {logo: !!S.logo, foto: !!S.foto, logoOran: S.logo ? S.logo.oran : 1, fotoOran: S.foto ? S.foto.oran : 1}};
   }
-  function taslakIste() {
-    var o = olcu(); if (!o) return aiCiz();
-    if ((S.istek || '').trim().length < 3) return aiCiz('Ne tasarlamak istediğinizi birkaç kelimeyle yazın.');
-    if (S.tur >= TASLAK_TUR_HAKKI) return aiCiz('Yeni taslak hakkınız doldu. Taslaklardan birini seçip değişiklik isteyebilir ya da WhatsApp\'tan bize yazabilirsiniz.');
-    aiCiz(null, 'Taslaklarınız hazırlanıyor… Bu 10–30 saniye sürebilir.');
-    istek(temelVeri(o)).then(function (j) {
-      return T.hazirla(j.taslaklar).then(function () {
-        S.tur++; sayacSakla(); S.olcu = o; S.taslaklar = j.taslaklar; S.secili = -1; S.gecmis = []; aiCiz();
-        var g = D.querySelector('.tgrid'); if (g) g.scrollIntoView({behavior: 'smooth', block: 'start'});
-      });
-    }).catch(function (e) { aiCiz(e.message); });
-  }
-  function degistir(oto, ucretsiz) {
-    var t = oto || ($('tDeg').value || '').trim(); if (t.length < 2) return;
-    if (!ucretsiz && S.degisiklik >= DEGISIKLIK_HAKKI) return;
-    var v = temelVeri(S.olcu); v.onceki = S.gecmis[S.gecmis.length - 1]; v.degisiklik = t;
-    if (S.yuz === 'arka') { v.arkaYuz = true; v.on = S.onDuzen; }
-    var btn = $('tDegistir'); btn.disabled = true; btn.textContent = 'Değiştiriliyor…'; if ($('tOto')) $('tOto').disabled = true;
+  // Müşterinin mesajı: alan boşsa ilk tasarım, doluysa değişiklik
+  function gonder(oto, ucretsiz) {
+    var o = olcu(); if (!o || Y.bekliyor) return;
+    var t = oto || (($('tMesaj') || {}).value || '').trim();
+    if (t.length < 2) { Y.hata = 'Ne istediğinizi birkaç kelimeyle yazın.'; return aiCiz(); }
+    if (!ucretsiz && S.degisiklik >= DEGISIKLIK_HAKKI) { Y.hata = 'Değişiklik hakkınız doldu. Tasarımı onaylayabilir ya da WhatsApp\'tan bize yazabilirsiniz.'; return aiCiz(); }
+    var yuz = Y.aktif, d = guncel(yuz), v;
+    if (yuz === 'on' && !d) S.istek = t;
+    v = temelVeri(o);
+    if (!S.istek) v.istek = t;
+    if (d) { v.onceki = d; v.degisiklik = t; }
+    if (yuz === 'arka') { v.arkaYuz = true; v.on = guncel('on'); if (!d) v.arkaIstek = t; }
+    if (!oto) Y.sohbet.push({kim: 'siz', metin: t, yuz: yuz});
+    Y.bekliyor = true; Y.hata = ''; aiCiz();
     istek(v).then(function (j) {
-      return T.hazirla(j.taslaklar).then(function () { if (!ucretsiz) S.degisiklik++; sayacSakla(); S.gecmis.push(j.taslaklar[0]); aiCiz(); });
-    }).catch(function (e) { aiCiz(e.message); });
+      return T.hazirla(j.taslaklar).then(function () {
+        Y.bekliyor = false; if (!ucretsiz) { S.degisiklik++; sayacSakla(); }
+        Y[yuz].push(j.taslaklar[0]); Y.sohbet.push({kim: 'yz', metin: d ? 'Değiştirdim. Başka bir şey ister misiniz?' : 'Tasarladım. Değiştirmek istediğiniz bir şey varsa yazın.', yuz: yuz});
+        aiCiz();
+      });
+    }).catch(function (e) { Y.bekliyor = false; Y.hata = e.message; aiCiz(); });
   }
 
   // ---- B) Hazır şablon: kısa form + 6 farklı karakterde şablon × renk paleti, aynı motorla
@@ -432,14 +396,15 @@
   // Ölçü değişince açık panel yenilenir
   var sonOlcu = '';
   D.querySelectorAll('input[name=yon]').forEach(function (r) { r.addEventListener('change', function () { // tek/çift yön değişti
-    if (S.mod === 'ai' && cift() && S.onayli && !S.onayli.duzen.arka) { var on = S.onayli.duzen; S.onayli = null; dosyaTemizle(); S.olcu = S.olcu || olcu(); return arkayaGec(on); }
-    if (S.mod === 'ai' && !cift() && S.yuz === 'arka' && !S.onayli) { onaDon(); return; }
-    if (S.mod === 'ai') aiCiz();
+    if (S.mod !== 'ai') return;
+    if (cift() && S.onayli && !S.onayli.duzen.arka) { S.onayli = null; dosyaTemizle(); Y.aktif = 'arka'; } // ön yüz hazır, arka yüze geç
+    if (!cift()) Y.aktif = 'on';
+    aiCiz();
   }); });
   ['en', 'boy'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', function () {
     var o = JSON.stringify(olcu()); if (o === sonOlcu) return; sonOlcu = o; // aynı ölçüde yeniden çizme (tıklamayı yutmasın)
     if (S.onayli && o !== JSON.stringify(S.onayli.olcu)) { // ölçü değişti: eski onay geçersiz, tasarım yeni ölçüye göre yeniden hazırlanmalı
-      S.onayli = null; dosyaTemizle(); S.taslaklar = []; S.secili = -1; S.gecmis = [];
+      S.onayli = null; dosyaTemizle(); Y.on = []; Y.arka = []; Y.sohbet = []; Y.aktif = 'on';
     }
     if (S.mod === 'ai') aiCiz(); if (S.mod === 'sablon') sablonCiz();
   }); });
