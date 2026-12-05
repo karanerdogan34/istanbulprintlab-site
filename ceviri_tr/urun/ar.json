@@ -81,7 +81,7 @@
  "Hangi yüzeylere uygulanır?": "على أي أسطح يمكن تطبيقه؟",
  "Duvar, kapı, vitrin, dolap ve düz, temiz yüzeylere. Pürüzlü, tozlu veya yeni boyanmış yüzeylerde yapışma zayıf olabilir; uygulama yerini bize yazın.": "الجدران والأبواب والواجهات الزجاجية والخزائن وغيرها من الأسطح الملساء والنظيفة. على الأسطح الخشنة أو المغبرة أو المطلية حديثًا قد يكون الالتصاق ضعيفًا؛ أخبرنا بمكان التطبيق.",
  "Mat mı parlak mı seçmeliyim?": "مطفأ أم لامع؟",
- "Parlak folyo renkleri daha canlı gösterir. Mat folyo ışığı yansıtmaz; ışıklı mekanlarda ve fotoğraf çekilen alanlarda daha rahat okunur.": "الفينيل اللامع يُظهر الألوان أكثر حيوية. أما المطفأ فلا يعكس الضوء، لذا يُقرأ بسهولة أكبر في الأماكن شديدة الإضاءة وحيث تُلتقط الصور.",
+ "Parlak folyo renkleri daha canlı gösterir. Mat folyo ışığı yansıtmaz; ışıklı mekanlarda ve fotoğraf çekilen alanlarda daha rahat okunur.": "الفينيل اللامع يُظهر الألوان أكثر حيوية. أما المطفأ فيقلّل الانعكاس، لذا يُقرأ بسهولة أكبر في الأماكن شديدة الإضاءة وحيث تُلتقط الصور.",
  "Şekilli kesim yapılabilir mi?": "هل يمكن قصّه بشكل معيّن؟",
  "Evet. Baskı ve kontur kesim aynı makinede yapılır; logo veya figür şeklinde kesebiliriz. Küçük ölçülü işler için": "نعم. الطباعة والقص على الحدود يتمّان على الآلة نفسها؛ ويمكننا القص على شكل شعار أو مجسّم. للأعمال الصغيرة راجع صفحة",
  "sticker baskı": "طباعة الملصقات",
@@ -152,7 +152,7 @@
  "En küçük ve en büyük ölçü nedir?": "ما أصغر وأكبر مقاس؟",
  "Genişlik en fazla 40 cm, uzunluk en fazla 49 metre. En küçük tasarım 2 cm.": "العرض حتى 40 سم، والطول حتى 49 مترًا. أصغر تصميم 2 سم.",
  "/ metre": "/ متر (بعرض 40 سم)",
- "Asgari sipariş tutarı": "الحد الأدنى للطلب",
+ "Asgari sipariş tutarı": "الحد الأدنى لقيمة الطلب",
  "Fiyatı hesapla": "احسب السعر",
  "WhatsApp'tan sor": "اسأل عبر واتساب",
  "Malzeme ayrıntısı": "تفاصيل الخامة"

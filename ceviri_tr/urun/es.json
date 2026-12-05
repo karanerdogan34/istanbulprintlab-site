@@ -81,7 +81,7 @@
  "Hangi yüzeylere uygulanır?": "¿En qué superficies se puede aplicar?",
  "Duvar, kapı, vitrin, dolap ve düz, temiz yüzeylere. Pürüzlü, tozlu veya yeni boyanmış yüzeylerde yapışma zayıf olabilir; uygulama yerini bize yazın.": "Paredes, puertas, escaparates, armarios y otras superficies lisas y limpias. En superficies rugosas, con polvo o recién pintadas la adherencia puede ser débil; díganos dónde se va a aplicar.",
  "Mat mı parlak mı seçmeliyim?": "¿Mate o brillo?",
- "Parlak folyo renkleri daha canlı gösterir. Mat folyo ışığı yansıtmaz; ışıklı mekanlarda ve fotoğraf çekilen alanlarda daha rahat okunur.": "El vinilo brillo hace que los colores se vean más vivos. El vinilo mate no refleja la luz, por lo que se lee mejor en espacios muy iluminados y donde se hacen fotos.",
+ "Parlak folyo renkleri daha canlı gösterir. Mat folyo ışığı yansıtmaz; ışıklı mekanlarda ve fotoğraf çekilen alanlarda daha rahat okunur.": "El vinilo brillo hace que los colores se vean más vivos. El vinilo mate reduce los reflejos, por lo que se lee mejor en espacios muy iluminados y donde se hacen fotos.",
  "Şekilli kesim yapılabilir mi?": "¿Se puede cortar con forma?",
  "Evet. Baskı ve kontur kesim aynı makinede yapılır; logo veya figür şeklinde kesebiliriz. Küçük ölçülü işler için": "Sí. La impresión y el corte de contorno se hacen en la misma máquina; podemos cortar con la forma de un logotipo o una figura. Para trabajos pequeños, vea la página de",
  "sticker baskı": "impresión de pegatinas",
@@ -152,7 +152,7 @@
  "En küçük ve en büyük ölçü nedir?": "¿Cuál es la medida más pequeña y la más grande?",
  "Genişlik en fazla 40 cm, uzunluk en fazla 49 metre. En küçük tasarım 2 cm.": "Ancho hasta 40 cm, largo hasta 49 metros. Diseño más pequeño 2 cm.",
  "/ metre": "/ metro (40 cm de ancho)",
- "Asgari sipariş tutarı": "Pedido mínimo",
+ "Asgari sipariş tutarı": "Importe mínimo del pedido",
  "Fiyatı hesapla": "Calcular el precio",
  "WhatsApp'tan sor": "Preguntar por WhatsApp",
  "Malzeme ayrıntısı": "Detalles del material"
