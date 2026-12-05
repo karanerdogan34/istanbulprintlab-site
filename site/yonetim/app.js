@@ -4029,7 +4029,7 @@ function gvIcerikListesi(d) {
   const m = d.querySelector('main'); if (!m) return [];
   const kap = d.querySelector('main .view') || m;
   const L = [...kap.children];
-  if (kap !== m) L.push(...[...m.children].filter((c) => c !== kap && (kap.compareDocumentPosition(c) & 4)));
+  if (kap !== m) L.push(...[...m.children].filter((c) => c !== kap && (kap.compareDocumentPosition(c) & 4))); // eski sürümde içerik kabının dışına eklenmiş bölümler
   return L.filter((e) => !/^(SCRIPT|STYLE|TEMPLATE|LINK)$/.test(e.tagName));
 }
 // İçerik düzeyindeki bir öğenin kalıcı yeri (panel_duzen.bul ile bulunur)
@@ -4122,7 +4122,7 @@ function gvBolumOnizle(d, sakla) {
       if (y && y.ib) { hedef = d.querySelector(`[data-ib="${CSS.escape(y.ib)}"]`); if (!hedef && tur < 2) return true; }
       else if (y) hedef = gvDuzenBul(d, y, dl === 'tr' ? null : dl);
       if (hedef) { sakla(hedef.parentElement); if (y.konum === 'once') hedef.before(yeni); else hedef.after(yeni); return false; }
-      const m = d.querySelector('main'); if (m) { sakla(m); m.appendChild(yeni); } return false;
+      const m = d.querySelector('main'); const kap = m && ([...m.children].find((c) => c.classList.contains('view')) || m); if (kap) { sakla(kap); kap.appendChild(yeni); } return false;
     });
   }
 }

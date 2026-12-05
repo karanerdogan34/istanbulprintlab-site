@@ -84,9 +84,16 @@ def _ekle(s, b, html_, dil):
             return s[:o.son] + html_ + s[o.son:], ''
         if not dil:
             return s, neden
-    i = s.rfind('</main>')  # çapa yoksa (ya da yabancı dilde bulunamazsa) içeriğin sonuna
-    if i < 0:
+    # çapa yoksa (ya da yabancı dilde bulunamazsa) içeriğin sonuna: sayfanın içerik kabı (main > .view) varsa onun içine
+    kok = ipl_dom.kur(s)
+    m = kok.ara('main')
+    if m is None:
         return s, 'sayfada içerik alanı yok'
+    kap = next((c for c in m.cocuk if 'view' in c.siniflar()), None)
+    if kap is not None and s[:kap.son].endswith('</div>'):
+        i = kap.son - len('</div>')
+    else:
+        i = s.rfind('</main>')
     return s[:i] + html_ + s[i:], ''
 
 
