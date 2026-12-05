@@ -26,12 +26,13 @@ GUVENLI_HREF = re.compile(r'^(https://|http://|mailto:|tel:|/|#)', re.I)
 def oku(kok='.'):
     p = os.path.join(kok, DOSYA)
     if not os.path.exists(p):
-        return {'islemler': []}
+        return {'islemler': [], 'bolumler': []}
     try:
         d = json.load(open(p, encoding='utf-8'))
     except ValueError:
-        return {'islemler': []}
+        return {'islemler': [], 'bolumler': []}
     d.setdefault('islemler', [])
+    d.setdefault('bolumler', [])
     return d
 
 
@@ -147,10 +148,10 @@ def uygula_islem(s, op, dil=None, dist=None):
 
 
 def uygula(dist, kok='.'):
-    """Bütün düzen işlemlerini uygular; sonucu /yonetim/duzen-durum.json'a yazar. Döner: (uygulanan, uygulanamayan)."""
+    """Hazır bölümleri ve bütün düzen işlemlerini uygular; sonucu /yonetim/duzen-durum.json'a yazar. Döner: (uygulanan, uygulanamayan)."""
     D = oku(kok)
-    rapor = []
-    tamam = 0
+    import panel_bolum  # önce hazır bölümler eklenir, sonra silme/taşıma/bağlantı işlemleri
+    tamam, rapor = panel_bolum.uygula(dist, kok)
     # Dil karşılıkları, işlemler uygulanmadan önce Türkçe sayfalardan okunur
     for op in D['islemler']:
         yol = str(op.get('sayfa') or '')

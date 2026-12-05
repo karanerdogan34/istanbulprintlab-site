@@ -1857,6 +1857,7 @@ const SEO_ALANLARI = [
 function tumAlanlar(tur) {
   if (tur === 'iletisim') return ILETISIM_ALANLARI;
   if (tur === 'menu') return menuAlanlari();
+  if (tur === 'duzen') return bolumAlanlari();
   if (tur === 'fiyatlar') { const a = sfAlbum(); if (!a) return []; const K = new Set([...Object.keys(a.veri.urunler || {}), ...Object.keys(gorunenAlbum(a).veri.urunler || {})]); return [...K].flatMap((k) => [...urunMetinAlanlari(k), ...urunYapiAlanlari(k)]); }
   const S = SEMA[tur]; if (!S) return [];
   return [...S.metin, ...(S.donemsel || []).flatMap((g) => g.alanlar), ...(S.google ? SEO_ALANLARI : [])];
@@ -1965,7 +1966,7 @@ function onIzlemeMetni(def, v) {
 const sade = (s) => String(s || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1').replace(FIYAT_TOK, '[otomatik fiyat]');
 
 // Otomatik çeviri henüz bağlı değil: yabancı dil sayfalarında da görünen Türkçe yazılar değişirse o dillerde Türkçe kalabilir.
-const CEVRILEN_ALBUM = (id) => id === 'anasayfa' || id === 'yazilar' || id === 'siparisFiyat' || id === 'html:site/index.html' || id === 'metinler' || id === 'gorunum' || id === 'yabanci';
+const CEVRILEN_ALBUM = (id) => id === 'duzen' || id === 'anasayfa' || id === 'yazilar' || id === 'siparisFiyat' || id === 'html:site/index.html' || id === 'metinler' || id === 'gorunum' || id === 'yabanci';
 let CEVIRI_HAZIR = null; // sunucuda Claude API anahtarı tanımlı mı
 function ceviriDurumuOku() { fetch('/.netlify/functions/cevir', { credentials: 'same-origin', cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).then((j) => { CEVIRI_HAZIR = !!j.hazir; }).catch(() => { CEVIRI_HAZIR = false; }); }
 function CEVIRI_UYARI(al, def) {
@@ -2972,6 +2973,15 @@ async function baglantiKontrolu() {
 // ---------- yayın öncesi bütünlük kontrolü (siteyi değiştirmez) ----------
 async function butunlukKontrolu() {
   const U = []; const adres = new Set();
+  { // Hazır bölümlerde doldurulmamış yazı ya da "Fotoğraf ekleyin" kutusu kalmışsa yayın yapılmaz (çeviriye de gönderilmez)
+    const dz = alBul('duzen'); await gvBlokYukle();
+    const yt = new Set((GV_BLOK && GV_BLOK.yer_tutucular) || []);
+    if (dz && D.islemler.some((i) => i.album === 'duzen')) for (const b of gorunenAlbum(dz).veri.bolumler || []) {
+      const T = (GV_BLOK && GV_BLOK.bloklar.find((x) => x.tur === b.tur)) || {};
+      const kalan = metinleri(b.veri || {}).filter((t) => yt.has(t));
+      if (kalan.length) U.push({ ad: (T.ad || 'Hazır bölüm') + ' · ' + b.sayfa, s: kalan.includes('/yonetim/yer-tutucu.svg') ? 'Fotoğraf eklenmemiş ya da hazır yazı değiştirilmemiş (“' + (kalan.find((t) => !t.startsWith('/')) || 'Fotoğraf ekleyin') + '”)' : 'Hazır yazı değiştirilmemiş: “' + kalan[0] + '”', agir: true });
+    }
+  }
   const varMi = async (y) => { if (D.onizleme[y]) return true; try { const r = await fetch(y, { method: 'HEAD', cache: 'no-store' }); return r.ok; } catch (_) { return null; } };
   for (const id of new Set(D.islemler.map((i) => i.album))) {
     const al = D.albumler.find((a) => a.id === id); if (!al) { U.push({ ad: id, s: 'Sayfa bulunamadı', agir: true }); continue; }
@@ -3061,6 +3071,7 @@ function islemOzeti(i) {
   if (i.tur === 'yeniVaka') return 'Yeni vaka çalışması sayfası: ' + kacir('/projeler/' + i.veri.slug + '/');
   if (i.tur === 'yeniSayfa') return /^content\/rehberler\//.test(i.album) ? 'Yeni rehber yazısı: ' + kacir('/rehber/' + i.veri.yol + '/') : /^content\/semtler\//.test(i.album) ? 'Yeni semt sayfası: ' + kacir('/istanbul/' + i.veri.yol + '/') : 'Yeni hizmet sayfası: ' + kacir('/' + i.veri.yol + '/');
   if (i.album === 'ceviriler') { const t = sade(String(i.yol[0] || '').replace(/^en:/, '')); return 'Çeviri düzeltildi: “' + kacir(t.length > 50 ? t.slice(0, 50) + '…' : t) + '”'; }
+  if (i.album === 'duzen' && i.yol[0] === 'bolumler') { const E = new Set((i.eski || []).map((b) => b.id)), Y = i.yeni || [], Ys = new Set(Y.map((b) => b.id)); const ad = (b) => ((GV_BLOK && GV_BLOK.bloklar.find((x) => x.tur === b.tur)) || {}).ad || b.tur; const yeni = Y.filter((b) => !E.has(b.id)).map((b) => 'Yeni bölüm: ' + kacir(ad(b)) + ' (' + kacir(b.sayfa) + ')'); const giden = (i.eski || []).filter((b) => !Ys.has(b.id)).map((b) => 'Bölüm kaldırılıyor: ' + kacir(ad(b)) + ' (' + kacir(b.sayfa) + ')'); const deg = Y.filter((b) => E.has(b.id) && !esit(b, (i.eski || []).find((x) => x.id === b.id))).map((b) => 'Bölüm değişti: ' + kacir(ad(b)) + ' (' + kacir(b.sayfa) + ')'); return [...yeni, ...deg, ...giden].join('<br>') || 'Hazır bölümler'; }
   if (i.album === 'duzen') { const E = new Set((i.eski || []).map((o) => o.id)); const Y = i.yeni || []; const Ys = new Set(Y.map((o) => o.id)); return [...Y.filter((o) => !E.has(o.id)).map((o) => kacir((o.t === 'sil' ? 'Kaldırılıyor · ' : o.t === 'tasi' ? (o.yon < 0 ? 'Yukarı taşınıyor · ' : 'Aşağı taşınıyor · ') : '') + (o.o || '') + ' (' + o.sayfa + (o.diller && o.diller.length ? ' + ' + o.diller.length + ' dil' : '') + ')')), ...(i.eski || []).filter((o) => !Ys.has(o.id)).map((o) => 'Geri alınıyor: ' + kacir(o.o || ''))].join('<br>') || 'Sayfa düzeni'; }
   if (i.album === 'durum' && i.yol && i.yol[0] === 'hedef') { const Y = i.yeni || {}, E = i.eski || {}; return Object.keys({ ...E, ...Y }).filter((k) => Y[k] !== E[k]).map((k) => Y[k] ? 'Yönlendirme: ' + kacir(k) + ' → ' + kacir(Y[k]) : 'Yönlendirme kaldırıldı: ' + kacir(k)).join('<br>') || 'Yönlendirme'; }
   if (i.album === 'durum') { const e = new Set(i.eski || []), y = new Set(i.yeni || []); return [...[...y].filter((x) => !e.has(x)).map((x) => 'Siteden kaldırılıyor: ' + kacir(x)), ...[...e].filter((x) => !y.has(x)).map((x) => 'Yeniden açılıyor: ' + kacir(x))].join('<br>') || 'Hizmet durumu'; }
@@ -3370,6 +3381,13 @@ function cevrilecekYazilar(dosyalar) {
     if (!CEVRILEN_ALBUM(i.album)) continue;
     if (i.tur === 'html') { if (/^g\d+$/.test(i.anahtar)) { if (i.yeni && i.yeni.alt) S.add(i.yeni.alt); } else if (typeof i.yeni === 'string') S.add(i.yeni); continue; }
     if (i.tur !== 'alan' && i.tur !== 'liste') continue;
+    if (i.album === 'duzen') { // yalnız hazır bölümlerin yazıları (fotoğraf ve bağlantı adresleri, düzen işlemleri çevrilmez)
+      if (i.yol[0] !== 'bolumler') continue;
+      const yt = new Set((GV_BLOK && GV_BLOK.yer_tutucular) || []);
+      const top = (v, k) => (Array.isArray(v) ? v.flatMap((x) => top(x, k)) : v && typeof v === 'object' ? Object.entries(v).flatMap(([kk, x]) => (['id', 'sayfa', 'tur', 'yer', 'diller', 'adres', 'foto'].includes(kk) || kk.endsWith('_foto') ? [] : top(x, kk))) : typeof v === 'string' && v.trim() && !yt.has(v) && !['adres', 'foto'].includes(k) ? [v] : []);
+      const eski = new Set(top(i.eski, '')); for (const x of top(i.yeni, '')) if (!eski.has(x)) S.add(x);
+      continue;
+    }
     if (i.album === 'metinler' || i.album === 'yazilar') { const eski = new Set((i.eski || []).map((x) => x.yeni)); for (const x of i.yeni || []) if (!eski.has(x.yeni)) S.add(x.yeni); continue; }
     if (i.album === 'yabanci') { // ürün kodu ve dil kodları çevrilmez; yeni dil eklenince bütün yazılar yeniden gönderilir
       const al3 = (v, k) => (Array.isArray(v) ? v.flatMap((x) => al3(x, k)) : v && typeof v === 'object' ? Object.entries(v).flatMap(([kk, x]) => al3(x, kk)) : typeof v === 'string' && !['urun', 'diller'].includes(k) ? [v] : []);
@@ -3668,6 +3686,8 @@ function gvYuklendi(ifr) {
   d.addEventListener('click', (e) => gvTik(e, d), true);
   gvKipUygula();
   gvOnizleme();
+  if (!GV_BLOK) gvBlokYukle().then(() => gvOnizleme());
+  gvKorumaYukle();
 }
 
 function gvKoru(w) {
@@ -3736,8 +3756,9 @@ const gvMetin = (e) => (e.textContent || '').replace(/\s+/g, ' ').trim();
 // Dokunulan öğe bir listenin elemanının içindeyse: { al, lp (liste yolu), i (sıra), oge (elemanın tamamı) }
 function gvListeBaglami(el) {
   const c = el.hasAttribute('data-ipl') ? el : el.querySelector('[data-ipl]'); const p = gvIpl(c);
-  if (!p || LISTE_DISI.has(p.al)) return null;
-  let k = -1; p.yol.forEach((x, n) => { if (typeof x === 'number') k = n; }); if (k < 0) return null;
+  const bolumIci = p && p.al === 'duzen' && p.yol[0] === 'bolumler';
+  if (!p || (LISTE_DISI.has(p.al) && !bolumIci)) return null;
+  let k = -1; p.yol.forEach((x, n) => { if (typeof x === 'number') k = n; }); if (k < 0 || (bolumIci && k < 2)) return null;
   const al = alBul(p.al); if (!al) return null;
   const lp = p.yol.slice(0, k), i = p.yol[k], lpS = JSON.stringify(lp);
   const ayniListe = (e) => { const q = gvIpl(e); return q && q.al === p.al && q.yol.length > k && typeof q.yol[k] === 'number' && JSON.stringify(q.yol.slice(0, k)) === lpS; };
@@ -3813,18 +3834,22 @@ async function gvSec(el, d) {
   const DB = LB ? null : gvDuzenBaglami(el, d);
   const a = el.tagName === 'A' ? el : (el.closest('a') || (el.querySelectorAll('a').length === 1 && !el.querySelector('img,h1,h2,h3,p') ? el.querySelector('a') : null));
   const korumali = gvSayfaKorumali() || gvKorumali(el);
+  const IB = el.hasAttribute('data-ib') ? el : null;
   const B = [];
   if (duzenlenir) B.push(['duzenle', 'Düzenle', 'ana']);
+  { const q = gvIpl(el); if (el.tagName === 'IMG' && q && q.al === 'duzen' && q.yol[q.yol.length - 1] === 'foto') B.push(['aciklama', 'Fotoğraf açıklaması']); }
   if (a && !gvKorumali(a) && !gvSayfaKorumali()) B.push(['baglanti', 'Bağlantı adresi']);
-  if (LB) {
+  if (IB) B.push(['ib-kopya', 'Kopyasını ekle'], ['ib-yukari', '↑'], ['ib-asagi', '↓'], ['ib-sil', 'Sil', 'tehlike']);
+  else if (LB) {
     const kart = LB.al.id === 'anasayfa' && esit(LB.lp, UD_YOL);
     if (!kart) B.push(['kopya', 'Kopyasını ekle']);
     B.push(['yukari', '↑'], ['asagi', '↓'], ['sil', 'Sil', 'tehlike']);
   } else if (DB) B.push(['yukari', '↑'], ['asagi', '↓'], ['sil', 'Sil', 'tehlike']);
   const ust = el.parentElement && !/^(BODY|HTML)$/.test(el.parentElement.tagName) ? el.parentElement : null;
   if (ust) B.push(['ust', 'Bir üst bölümü seç']);
+  if (gvDil() === 'tr' && !gvSayfaKorumali() && el.closest('main')) B.push(['bolum', 'Altına yeni bölüm']);
   B.push(['kapat', '×']);
-  const not = LB ? `Liste öğesi (${LB.i + 1}/${LB.L.length})` : DB ? '' : korumali ? 'Korumalı alan: yalnız yazı ve fotoğraf değişir' : '';
+  const not = IB ? 'Hazır bölüm' : LB ? `Liste öğesi (${LB.i + 1}/${LB.L.length})` : DB ? '' : korumali ? 'Korumalı alan: yalnız yazı ve fotoğraf değişir' : '';
   let ar = $('#gv-arac'); if (!ar) { ar = document.createElement('div'); ar.id = 'gv-arac'; ar.className = 'gv-arac'; document.body.appendChild(ar); }
   ar.innerHTML = `<div class="gv-arac-bas">${kacir(ogeAdi(LB ? LB.oge : el))}${gvMetin(el) ? ' · “' + kacir(gvMetin(el).slice(0, 40)) + (gvMetin(el).length > 40 ? '…' : '') + '”' : ''}${not ? ' · ' + kacir(not) : ''}</div>
     <div class="gv-arac-d">${B.map(([k, t, c]) => `<button data-a="${k}" class="${c || ''}">${kacir(t)}</button>`).join('')}</div>`;
@@ -3835,6 +3860,9 @@ async function gvAracIslem(k, el, d, LB, DB, a, ust) {
   if (k === 'ust') return gvSec(ust, d);
   if (k === 'duzenle') { gvSecimKaldir(); el.classList.add('ipl-secili'); return gvAc(el, d); }
   if (k === 'baglanti') return gvBaglanti(a, d);
+  if (k === 'bolum') return bolumSec(el, d);
+  if (k.startsWith('ib-')) return bolumIslem(k.slice(3), el, d);
+  if (k === 'aciklama') { const q = gvIpl(el); const al = alBul('duzen'); const def = al && yolDef(al, [...q.yol.slice(0, -1), 'foto_aciklama']); return def ? alanDuzenle(al, def) : bildir('Açıklama alanı yok.'); }
   if (LB) return gvListeIslem(k, LB, d);
   if (DB) return gvDuzenIslem(k, DB, el, d);
 }
@@ -3888,6 +3916,7 @@ async function gvDilKontrol(op, d) {
 async function gvBaglanti(a, d) {
   const p = gvIpl(a);
   if (p && p.al === 'menu') { const al = alBul('menu'); const def = al && yolDef(al, [...p.yol.slice(0, -1), 'adres']); if (def) return alanDuzenle(al, def); }
+  if (p && p.al === 'duzen' && p.yol[0] === 'bolumler') { const al = alBul('duzen'); const def = al && yolDef(al, [...p.yol.slice(0, -1), 'adres']); if (def) return alanDuzenle(al, def); }
   const DB = gvDuzenBaglami(a, d); if (!DB) return hataPenceresi('Değiştirilemez', 'Bu bağlantı korumalı bir alanda ya da panelde bağlı değil.');
   const h = a.getAttribute('href') || '';
   const pp = perde(`<h2>Bağlantı adresi</h2><div class="aciklama-not perde-not2">Site içi sayfa için /sticker-baski/ gibi; dış site için https:// ile başlayan adres; telefon için tel:+90…; e-posta için mailto:… yazın.${gvDil() === 'tr' ? ' Yabancı dil sayfalarında aynı bağlantı, gideceği sayfanın o dildeki karşılığına bağlanır.' : ''}</div>
@@ -3910,6 +3939,7 @@ async function gvBaglanti(a, d) {
 
 // Önizleme: taslaktaki liste değişiklikleri (sıra, kopya, silme) ve düzen işlemleri sayfada gösterilir.
 function gvYapiOnizle(d, sakla) {
+  try { gvBolumOnizle(d, sakla); } catch (er) { console.warn('bölüm önizlemesi', er); }
   // 1) Listeler
   const albumler = new Set(D.islemler.map((x) => x.album));
   for (const id of albumler) {
@@ -3951,6 +3981,126 @@ function gvYapiOnizle(d, sakla) {
     if (yayinda.has(op.id)) continue;
     if (op.sayfa === GV.sayfa) gvDuzenUygula(d, op, null, sakla);
     else if (dl !== 'tr' && op.sayfa === trYol && (op.diller || []).includes(dl)) gvDuzenUygula(d, op, dl, sakla);
+  }
+}
+
+// ---------- Hazır bölümler (content/duzen.json -> bolumler) ----------
+// Şablonlar site/yonetim/bloklar.json'da; src/panel_bolum.py ile aynı kuralla işlenir.
+let GV_BLOK = null; let GV_BLOK_YUK = null;
+const gvBlokYukle = () => GV_BLOK_YUK || (GV_BLOK_YUK = fetch('/yonetim/bloklar.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((j) => { GV_BLOK = j; return j; }));
+const ibMd = (t) => kacir(String(t || '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+function tplIsle(t, v, yol, cevir) {
+  t = t.replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, L, ic) => (Array.isArray((v || {})[L]) ? v[L] : []).map((x, i) => tplIsle(ic, x || {}, [...yol, L, i], cevir)).join(''));
+  return t.replace(/\{\{(ipl:|@)?(\w+)\}\}/g, (_, k, a) => {
+    const d = String((v || {})[a] || '');
+    if (k === '@') { if (a === 'foto' || a.endsWith('_foto')) return kacir(resimAdresi(d)); if (a === 'adres') return kacir(d); return kacir(cevir ? cevir(d) : d); }
+    if (k === 'ipl:') { if (cevir) return (a === 'foto' || a.endsWith('_foto') || !d) ? '' : ` data-ipl="${kacir('ceviri|' + JSON.stringify([d]))}"`; return ` data-ipl="${kacir('duzen|[' + [...yol, a].map((x) => JSON.stringify(x)).join(', ') + ']')}"`; }
+    return ibMd(cevir ? cevir(d) : d);
+  });
+}
+function ibHtml(b, n, cevir) {
+  const T = GV_BLOK && GV_BLOK.bloklar.find((x) => x.tur === b.tur); if (!T) return '';
+  return `<section class="ib ib-${kacir(b.tur)}" data-ib="${kacir(b.id)}"><div class="wrap">${tplIsle(T.sablon, b.veri || {}, ['bolumler', n, 'veri'], cevir)}</div></section>`;
+}
+const IB_AD = { ust: 'Üst başlık', baslik: 'Başlık', yazi: 'Yazı', foto: 'Fotoğraf', foto_aciklama: 'Fotoğrafta ne var?', alt_yazi: 'Alt yazı', soru: 'Soru', cevap: 'Cevap', soz: 'Alıntı', kim: 'Kimin sözü', dugme: 'Düğme yazısı', adres: 'Düğmenin gideceği adres', sayi: 'Sayı', etiket: 'Açıklama' };
+const IB_PARAGRAF = new Set(['yazi', 'cevap', 'soz']);
+// Panel alan tanımları (tumAlanlar('duzen')): bölümlerdeki her yazı ve fotoğraf için
+function bolumAlanlari() {
+  const al = alBul('duzen'); if (!al) return [];
+  const L = gorunenAlbum(al).veri.bolumler || []; const out = [];
+  const tanim = (yol, k) => k === 'foto' ? { yol, ad: IB_AD[k], tip: 'gorsel', klasor: 'sayfalar' }
+    : k === 'adres' ? { yol, ad: IB_AD[k], tip: 'satir', zorunlu: true, ipucu: 'Aynı sayfadaki teklif formu için #teklif; başka sayfa için /sticker-baski/ gibi; WhatsApp için https://wa.me/905325237364', dogrula: (v) => (/^(https:\/\/|mailto:|tel:|\/|#)[^\s"<>]*$/.test(v) ? '' : 'Adres geçerli değil.') }
+    : { yol, ad: IB_AD[k] || k, tip: IB_PARAGRAF.has(k) ? 'paragraf' : 'satir', zorunlu: k !== 'ust' };
+  L.forEach((b, n) => { const v = b.veri || {}; for (const [k, x] of Object.entries(v)) { if (typeof x === 'string') out.push(tanim(['bolumler', n, 'veri', k], k)); else if (Array.isArray(x)) x.forEach((o, i) => { for (const [k2, y] of Object.entries(o || {})) if (typeof y === 'string') out.push(tanim(['bolumler', n, 'veri', k, i, k2], k2)); }); } });
+  return out;
+}
+// Bölüm nereye eklenecek: seçilen öğenin bulunduğu üst bölümün altına (yoksa sayfanın sonuna)
+function gvYerBaglami(el, d) {
+  if (!el) return null;
+  const ib = el.closest('[data-ib]'); if (ib) return { ib: ib.getAttribute('data-ib'), konum: 'sonra' };
+  const kap = d.querySelector('main .view') || d.querySelector('main'); if (!kap) return null;
+  let s = el; while (s && s.parentElement && s.parentElement !== kap) s = s.parentElement;
+  if (!s || s.parentElement !== kap) return null;
+  const adaylar = [...(s.hasAttribute('data-ipl') ? [s] : []), ...s.querySelectorAll('[data-ipl]')].filter((e) => gvIpl(e));
+  const sayisiz = (e) => !gvIpl(e).yol.some((x) => typeof x === 'number');
+  const tr = gvDil() === 'tr';
+  const capa = tr ? (adaylar.find((e) => sayisiz(e) && gvIpl(e).al !== 'yazi') || adaylar.find(sayisiz)) : adaylar.find((e) => gvIpl(e).al === 'ceviri');
+  if (!capa) return null;
+  const v = capa.getAttribute('data-ipl');
+  const yer = { capa: v, sira: [...d.querySelectorAll('[data-ipl]')].filter((x) => x.getAttribute('data-ipl') === v).indexOf(capa), yukari: 0, e: s.tagName.toLowerCase(), konum: 'sonra' };
+  for (let x = capa; x !== s; x = x.parentElement) yer.yukari++;
+  if (tr) { const p = gvIpl(capa); let yazi = ''; if (p.al === 'yazi') yazi = String(p.yol[0] || ''); else { const a2 = alBul(p.al); const x = a2 && yolAl(a2.veri, p.yol); if (typeof x === 'string') yazi = sade(x).replace(/\s+/g, ' ').trim(); } if (yazi) { yer.yazi = yazi; yer.yazi_sira = [...d.querySelectorAll('[data-ipl]')].filter((x) => x.compareDocumentPosition(capa) & 4 && gvMetin(x) === gvMetin(capa)).length; } }
+  return yer;
+}
+async function bolumSec(el, d) {
+  await gvBlokYukle(); if (!GV_BLOK) return hataPenceresi('Açılamadı', 'Hazır bölümler yüklenemedi.');
+  if (gvDil() !== 'tr') return hataPenceresi('Türkçe sayfadan ekleyin', 'Yeni bölümü Türkçe sayfada ekleyin; yazıları yayınlanırken 9 dile çevrilir ve yabancı dil sayfalarına da eklenir.');
+  if (gvSayfaKorumali()) return hataPenceresi('Eklenemez', 'Bu sayfa korumalı (sipariş, ödeme ya da yönetim sayfası).');
+  const yer = el ? gvYerBaglami(el, d) : null;
+  const p = perde(`<h2>Yeni bölüm ekle</h2><div class="aciklama-not perde-not2">${yer ? 'Bölüm seçtiğiniz bölümün altına eklenir.' : 'Bölüm sayfanın sonuna eklenir.'} Ekledikten sonra yazılarına ve fotoğraflarına dokunup değiştirin; “Bir üst bölümü seç” ile bölümün tamamını seçip ↑/↓ ile yerini değiştirebilirsiniz. Hazır yazı ve “Fotoğraf ekleyin” kutuları doldurulmadan yayınlanamaz.</div>
+    <ul class="liste">${GV_BLOK.bloklar.map((b, n) => `<li><button class="ak-alt" data-b="${n}"><span><b>${kacir(b.ad)}</b><small>${kacir(b.aciklama)}</small></span><span class="ok2">+</span></button></li>`).join('')}</ul>
+    <button class="dugme tam ara-bosluk" id="vz">Vazgeç</button>`, { tam: true });
+  $('#vz', p).onclick = () => p.remove();
+  p.querySelectorAll('[data-b]').forEach((bt) => bt.onclick = async () => {
+    const T = GV_BLOK.bloklar[+bt.dataset.b]; p.remove();
+    const al = alBul('duzen'); if (!al) return hataPenceresi('Yapılamadı', 'Düzen dosyası bulunamadı.');
+    const diller = [...d.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => l.hreflang).filter((h) => GV_DILLER[h]);
+    const b = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), sayfa: GV.sayfa, tur: T.tur, veri: kopya(T.varsayilan), yer, diller: [...new Set(diller)].sort() };
+    try { await alanKaydet(al, { yol: ['bolumler'], ad: 'Hazır bölümler', tip: 'yapi' }, [...(gorunenAlbum(al).veri.bolumler || []), b]); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+    gvSecimKaldir(); gvOnizleme(); yayinCubugu();
+    const yeni = d.querySelector(`[data-ib="${b.id}"]`); if (yeni) { yeni.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+    bildir('Bölüm eklendi — yazılarına ve fotoğraflarına dokunup doldurun', 4500);
+  });
+}
+// Bölümün tamamı seçiliyken: sil, kopyala, yukarı/aşağı (yeri komşu öğeye göre yeniden belirlenir)
+async function bolumIslem(k, sec, d) {
+  const al = alBul('duzen'); const id = sec.getAttribute('data-ib');
+  const L = kopya(gorunenAlbum(al).veri.bolumler || []); const n = L.findIndex((b) => b.id === id); if (n < 0) return;
+  if (k === 'sil') { if (!confirm('Bu bölüm sayfadan kaldırılsın mı? (Yayınlamadan önce geri alabilirsiniz.)')) return; L.splice(n, 1); }
+  else if (k === 'kopya') L.splice(n + 1, 0, { ...kopya(L[n]), id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), yer: { ib: id, konum: 'sonra' } });
+  else {
+    const kom = k === 'yukari' ? sec.previousElementSibling : sec.nextElementSibling;
+    if (!kom) return bildir('Bu yönde taşınacak yer yok.');
+    const konum = k === 'yukari' ? 'once' : 'sonra';
+    let yer = kom.hasAttribute('data-ib') ? { ib: kom.getAttribute('data-ib'), konum } : (() => { const y = gvYerBaglami(kom, d); return y && y.e === kom.tagName.toLowerCase() ? { ...y, konum } : null; })();
+    if (!yer) return bildir('Bölümün yanındaki öğe panelde bağlı değil; bölümü silip istediğiniz yere yeniden ekleyin.', 4500);
+    // Komşusu bu bölüme bağlıysa (önce/sonra zinciri) onun yerini bu bölümün eski yeriyle değiştir
+    for (const x of L) if (x.yer && x.yer.ib === id) x.yer = L[n].yer;
+    L[n].yer = yer;
+  }
+  try { await alanKaydet(al, { yol: ['bolumler'], ad: 'Hazır bölümler', tip: 'yapi' }, L); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+  gvSecimKaldir(); gvOnizleme(); yayinCubugu(); bildir('Kaydedildi — yayınlayınca sitede değişir');
+}
+// Önizleme: taslaktaki bölümler sayfaya eklenir; yayındaki bölümlerin kimlikleri taslaktaki sıraya göre güncellenir.
+function gvBolumOnizle(d, sakla) {
+  const al = alBul('duzen'); if (!al || !GV_BLOK) return;
+  const L = gorunenAlbum(al).veri.bolumler || [];
+  if (!d.getElementById('ib-stil') && L.length) { const st = d.createElement('style'); st.id = 'ib-stil'; st.textContent = GV_BLOK.css; d.head.appendChild(st); }
+  const dl = gvDil(); let trYol = GV.sayfa;
+  if (dl !== 'tr') { const l = d.querySelector('link[rel=alternate][hreflang=tr]'); try { trYol = l ? new URL(l.href).pathname : null; } catch (_) { trYol = null; } }
+  const cv = alBul('ceviriler'); const V = cv ? gorunenAlbum(cv).veri || {} : {};
+  const cevir = dl === 'tr' ? null : (t) => ((V[t] || {})[dl]) || t;
+  const yayinda = new Map((al.veri.bolumler || []).map((b) => [b.id, b]));
+  // yayındaki bölümler: silinenler kalkar, yeri/içeriği değişenler yeniden çizilir
+  for (const s of [...d.querySelectorAll('[data-ib]')]) {
+    const id = s.getAttribute('data-ib'); const n = L.findIndex((b) => b.id === id);
+    sakla(s.parentElement);
+    if (n < 0) { s.remove(); continue; }
+    if (!esit(L[n].yer, yayinda.get(id)?.yer)) { s.remove(); continue; } // yeri değişti: aşağıda yeniden eklenir
+    const t = d.createElement('template'); t.innerHTML = ibHtml(L[n], n, cevir); s.replaceWith(t.content.firstElementChild);
+  }
+  const eklendi = new Set([...d.querySelectorAll('[data-ib]')].map((s) => s.getAttribute('data-ib')));
+  let kalan = L.map((b, n) => [b, n]).filter(([b]) => !eklendi.has(b.id) && (b.sayfa === GV.sayfa || (dl !== 'tr' && b.sayfa === trYol && (b.diller || []).includes(dl))));
+  for (let tur = 0; tur < 3 && kalan.length; tur++) {
+    kalan = kalan.filter(([b, n]) => {
+      const t = d.createElement('template'); t.innerHTML = ibHtml(b, n, cevir); const yeni = t.content.firstElementChild; if (!yeni) return false;
+      yeni.classList.add('ipl-degisti');
+      let hedef = null; const y = b.yer;
+      if (y && y.ib) { hedef = d.querySelector(`[data-ib="${CSS.escape(y.ib)}"]`); if (!hedef && tur < 2) return true; }
+      else if (y) hedef = gvDuzenBul(d, y, dl === 'tr' ? null : dl);
+      if (hedef) { sakla(hedef.parentElement); if (y.konum === 'once') hedef.before(yeni); else hedef.after(yeni); return false; }
+      const m = d.querySelector('main'); if (m) { sakla(m); m.appendChild(yeni); } return false;
+    });
   }
 }
 
@@ -4130,6 +4280,7 @@ function gvAyarlar() {
   if (kaldirAl) S.push(['kaldir', hizmetKapali(y) ? 'Bu sayfayı yeniden aç' : 'Bu sayfayı siteden kaldır', hizmetKapali(y) ? 'Şu an kapalı' : 'Silinmez; istediğiniz zaman geri açılır']);
   if (gvDil(y) !== 'tr') S.length = 0; // yabancı dil sayfasında yalnız dil geçişleri (yazılara dokunarak çeviri düzeltilir)
   try { const dd = $('#gv-ifr').contentDocument; const L2 = [...dd.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, new URL(l.href).pathname]).filter(([h, y2]) => h !== 'x-default' && y2 !== y); const gor = new Set(); for (const [h, y2] of L2) { const k = h.slice(0, 2); if (gor.has(k)) continue; gor.add(k); S.push(['dil:' + y2, k === 'tr' ? 'Türkçe sayfaya dön' : 'Bu sayfanın ' + (GV_DILLER[k] || k) + ' hali', k === 'tr' ? '' : 'Görün, yazılarına dokunup çevirisini düzeltin']); } } catch (_) {}
+  if (gvDil(y) === 'tr' && !gvSayfaKorumali(y)) S.push(['yeniBolum', '+ Yeni bölüm ekle (sayfanın sonuna)', 'Başlık ve yazı, kartlar, galeri, SSS… 12 hazır bölüm']);
   { const dz = duzenAl(); const n = dz ? (gorunenAlbum(dz).veri.islemler || []).filter((o) => o.sayfa === y).length : 0; if (n) S.push(['duzenListe', 'Bu sayfada yapılan düzen değişiklikleri (' + n + ')', 'Kaldırılan, yeri değişen öğeler ve bağlantılar · tek tek geri alınır']); }
   S.push(['diller', 'Diller', 'Çeviri durumu']);
   S.push(['durum', 'Sistem durumu', 'Site, yayın, çeviri ve panel dışındaki hizmetler']);
@@ -4150,6 +4301,7 @@ function gvAyarlar() {
     if (a.startsWith('dil:')) return gvSayfaAc(a.slice(4));
     if (a === 'durum') return sistemDurumu();
     if (a === 'duzenListe') return duzenListesi(y);
+    if (a === 'yeniBolum') { let dd = null; try { dd = $('#gv-ifr').contentDocument; } catch (_) {} return dd ? bolumSec(null, dd) : null; }
     if (a === 'yeniHizmet') return yeniHizmetEkrani();
     if (a === 'yeniHesap') return yeniHesapEkrani();
     if (a === 'yeniRehber') return yeniBilgiEkrani('rehber');

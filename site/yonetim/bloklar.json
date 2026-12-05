@@ -1,0 +1,236 @@
+{
+ "aciklama": "Panelden eklenen hazır bölümler. Şablonlar hem panelde (app.js) hem derlemede (src/panel_bolum.py) aynı kuralla işlenir.",
+ "css": ".ib{padding-top:72px;padding-bottom:72px}.ib .h2{margin:8px 0 16px}.ib .lead{margin:0}.ib-iki{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.ib-iki figure{margin:0}.ib-iki img,.ib-buyuk img{width:100%;height:auto;border-radius:6px;display:block;background:var(--stone)}.ib-ters>div{order:2}.ib-kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:32px}.ib-kart{background:var(--stone);border-radius:6px;padding:28px}.ib-kart img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin:-8px 0 18px;display:block;background:#fff}.ib-kart h3{margin:0 0 8px;font-size:22px;letter-spacing:-.01em}.ib-kart p{margin:0;color:var(--soft)}.ib-maddeler{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}.ib-maddeler li{padding-inline-start:28px;position:relative}.ib-maddeler li::before{content:\"\";position:absolute;inset-inline-start:0;top:.62em;width:14px;height:2px;background:var(--ink)}.ib-sayilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;border-top:1px solid var(--line);padding-top:32px}.ib-sayilar b{display:block;font-family:Archivo,sans-serif;font-size:44px;line-height:1.05;letter-spacing:-.02em}.ib-sayilar span{color:var(--mute)}.ib-buyuk{margin:0}.ib-buyuk figcaption{margin-top:12px;color:var(--mute);font-size:15px}.ib-galeri{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}.ib-galeri img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;background:var(--stone)}.ib-sss{margin-top:24px;border-top:1px solid var(--line)}.ib-sss details{border-bottom:1px solid var(--line);padding:18px 0}.ib-sss summary{cursor:pointer;font-weight:600;font-size:19px}.ib-sss p{margin:12px 0 0;color:var(--soft)}.ib-alinti{margin:0;border-inline-start:3px solid var(--ink);padding-inline-start:28px}.ib-alinti p{font-family:Archivo,sans-serif;font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 14px}.ib-alinti cite{font-style:normal;color:var(--mute)}.ib-teklif{background:var(--ink);color:#fff;border-radius:8px;padding:56px}.ib-teklif .lead{color:var(--dmute);margin-bottom:28px}.ib-teklif .btn{background:#fff;color:var(--ink);border-color:#fff}@media (max-width:760px){.ib{padding-top:48px;padding-bottom:48px}.ib-iki{grid-template-columns:1fr;gap:24px}.ib-ters>div{order:0}.ib-alinti p{font-size:26px}.ib-teklif{padding:32px 24px}.ib-sayilar b{font-size:36px}}",
+ "yer_tutucular": [
+  "Üst başlık",
+  "Bölüm başlığı",
+  "Bu bölümün açıklamasını buraya yazın.",
+  "Fotoğraf açıklaması",
+  "Kart başlığı",
+  "Kısa açıklama yazın.",
+  "Birinci madde",
+  "İkinci madde",
+  "Üçüncü madde",
+  "Açıklama yazın.",
+  "Fotoğrafın alt yazısı",
+  "Soru yazın?",
+  "Cevabı yazın.",
+  "Öne çıkarmak istediğiniz cümle.",
+  "İsim, firma",
+  "/yonetim/yer-tutucu.svg"
+ ],
+ "bloklar": [
+  {
+   "tur": "baslik_yazi",
+   "ad": "Başlık ve yazı",
+   "aciklama": "Üst başlık, büyük başlık ve açıklama paragrafı.",
+   "sablon": "<p class=\"eyebrow\"{{ipl:ust}}>{{ust}}</p><h2 class=\"h2\"{{ipl:baslik}}>{{baslik}}</h2><p class=\"lead\"{{ipl:yazi}}>{{yazi}}</p>",
+   "varsayilan": {
+    "ust": "Üst başlık",
+    "baslik": "Bölüm başlığı",
+    "yazi": "Bu bölümün açıklamasını buraya yazın."
+   }
+  },
+  {
+   "tur": "yazi_foto",
+   "ad": "Yazı ve fotoğraf",
+   "aciklama": "Solda yazı, sağda fotoğraf (telefonda alt alta).",
+   "sablon": "<div class=\"ib-iki\"><div><h2 class=\"h2\"{{ipl:baslik}}>{{baslik}}</h2><p class=\"lead\"{{ipl:yazi}}>{{yazi}}</p></div><figure><img src=\"{{@foto}}\" alt=\"{{@foto_aciklama}}\" loading=\"lazy\"{{ipl:foto}}></figure></div>",
+   "varsayilan": {
+    "baslik": "Bölüm başlığı",
+    "yazi": "Bu bölümün açıklamasını buraya yazın.",
+    "foto": "/yonetim/yer-tutucu.svg",
+    "foto_aciklama": "Fotoğraf açıklaması"
+   }
+  },
+  {
+   "tur": "foto_yazi",
+   "ad": "Fotoğraf ve yazı",
+   "aciklama": "Solda fotoğraf, sağda yazı (telefonda alt alta).",
+   "sablon": "<div class=\"ib-iki ib-ters\"><div><h2 class=\"h2\"{{ipl:baslik}}>{{baslik}}</h2><p class=\"lead\"{{ipl:yazi}}>{{yazi}}</p></div><figure><img src=\"{{@foto}}\" alt=\"{{@foto_aciklama}}\" loading=\"lazy\"{{ipl:foto}}></figure></div>",
+   "varsayilan": {
+    "baslik": "Bölüm başlığı",
+    "yazi": "Bu bölümün açıklamasını buraya yazın.",
+    "foto": "/yonetim/yer-tutucu.svg",
+    "foto_aciklama": "Fotoğraf açıklaması"
+   }
+  },
+  {
+   "tur": "kartlar",
+   "ad": "Kartlar",
+   "aciklama": "Başlık ve üç yazılı kart. Kart sayısı \"Kopyasını ekle\" ile artar.",
+   "sablon": "<h2 class=\"h2\"{{ipl:baslik}}>{{baslik}}</h2><div class=\"ib-kartlar\">{{#kartlar}}<div class=\"ib-kart\"><h3{{ipl:baslik}}>{{baslik}}</h3><p{{ipl:yazi}}>{{yazi}}</p></div>{{/kartlar}}</div>",
+   "varsayilan": {
+    "baslik": "Bölüm başlığı",
+    "kartlar": [
+     {
+      "baslik": "Kart başlığı",
+      "yazi": "Kısa açıklama yazın."
+     },
+     {
+      "baslik": "Kart başlığı",
+      "yazi": "Kısa açıklama yazın."
+     },
+     {
+      "baslik": "Kart başlığı",
+      "yazi": "Kısa açıklama yazın."
+     }
+    ]
+   }
+  },
+  {
+   "tur": "foto_kartlar",
+   "ad": "Fotoğraflı kartlar",
+   "aciklama": "Başlık ve üç fotoğraflı kart.",
+   "sablon": "<h2 class=\"h2\"{{ipl:baslik}}>{{baslik}}</h2><div class=\"ib-kartlar\">{{#kartlar}}<div class=\"ib-kart\"><img src=\"{{@foto}}\" alt=\"{{@foto_aciklama}}\" loading=\"lazy\"{{ipl:foto}}><h3{{ipl:baslik}}>{{baslik}}</h3><p{{ipl:yazi}}>{{yazi}}</p></div>{{/kartlar}}</div>",
+   "varsayilan": {
+    "baslik": "Bölüm başlığı",
+    "kartlar": [
+     {
+      "baslik": "Kart başlığı",
+      "yazi": "Kısa açıklama yazın.",
+      "foto": "/yonetim/yer-tutucu.svg",
+      "foto_aciklama": "Fotoğraf açıklaması"
+     },
+     {
+      "baslik": "Kart başlığı",
+      "yazi": "Kısa açıklama yazın.",
+      "foto": "/yonetim/yer-tutucu.svg",
+      "foto_aciklama": "Fotoğraf açıklaması"
+     },
+     {
+      "baslik": "Kart başlığı",
+      "yazi": "Kısa açıklama yazın.",
+      "foto": "/yonetim/yer-tutucu.svg",
+      "foto_aciklama": "Fotoğraf açıklaması"
+     }
+    ]
+   }
+  },
+  {
+   "tur": "maddeler",
+   "ad": "Madde listesi",
+   "aciklama": "Başlık ve maddeler halinde liste.",
+   "sablon": "<h2 class=\"h2\"{{ipl:baslik}}>{{baslik}}</h2><ul class=\"ib-maddeler\">{{#maddeler}}<li{{ipl:yazi}}>{{yazi}}</li>{{/maddeler}}</ul>",
+   "varsayilan": {
+    "baslik": "Bölüm başlığı",
+    "maddeler": [
+     {
+      "yazi": "Birinci madde"
+     },
+     {
+      "yazi": "İkinci madde"
+     },
+     {
+      "yazi": "Üçüncü madde"
+     }
+    ]
+   }
+  },
+  {
+   "tur": "sayilar",
+   "ad": "Sayılar",
+   "aciklama": "Öne çıkan rakamlar (ör. kuruluş yılı, teslim süresi).",
+   "sablon": "<div class=\"ib-sayilar\">{{#sayilar}}<div><b{{ipl:sayi}}>{{sayi}}</b><span{{ipl:etiket}}>{{etiket}}</span></div>{{/sayilar}}</div>",
+   "varsayilan": {
+    "sayilar": [
+     {
+      "sayi": "2012",
+      "etiket": "Açıklama yazın."
+     },
+     {
+      "sayi": "1–2 gün",
+      "etiket": "Açıklama yazın."
+     },
+     {
+      "sayi": "10 dil",
+      "etiket": "Açıklama yazın."
+     }
+    ]
+   }
+  },
+  {
+   "tur": "buyuk_foto",
+   "ad": "Büyük fotoğraf",
+   "aciklama": "Tam genişlikte tek fotoğraf ve alt yazı.",
+   "sablon": "<figure class=\"ib-buyuk\"><img src=\"{{@foto}}\" alt=\"{{@foto_aciklama}}\" loading=\"lazy\"{{ipl:foto}}><figcaption{{ipl:alt_yazi}}>{{alt_yazi}}</figcaption></figure>",
+   "varsayilan": {
+    "foto": "/yonetim/yer-tutucu.svg",
+    "foto_aciklama": "Fotoğraf açıklaması",
+    "alt_yazi": "Fotoğrafın alt yazısı"
+   }
+  },
+  {
+   "tur": "galeri",
+   "ad": "Fotoğraf galerisi",
+   "aciklama": "Dört fotoğraflık galeri. Fotoğraf sayısı \"Kopyasını ekle\" ile artar.",
+   "sablon": "<h2 class=\"h2\"{{ipl:baslik}}>{{baslik}}</h2><div class=\"ib-galeri\">{{#fotolar}}<img src=\"{{@foto}}\" alt=\"{{@foto_aciklama}}\" loading=\"lazy\"{{ipl:foto}}>{{/fotolar}}</div>",
+   "varsayilan": {
+    "baslik": "Bölüm başlığı",
+    "fotolar": [
+     {
+      "foto": "/yonetim/yer-tutucu.svg",
+      "foto_aciklama": "Fotoğraf açıklaması"
+     },
+     {
+      "foto": "/yonetim/yer-tutucu.svg",
+      "foto_aciklama": "Fotoğraf açıklaması"
+     },
+     {
+      "foto": "/yonetim/yer-tutucu.svg",
+      "foto_aciklama": "Fotoğraf açıklaması"
+     },
+     {
+      "foto": "/yonetim/yer-tutucu.svg",
+      "foto_aciklama": "Fotoğraf açıklaması"
+     }
+    ]
+   }
+  },
+  {
+   "tur": "sss",
+   "ad": "Sık sorulan sorular",
+   "aciklama": "Sorular ve cevaplar (dokununca açılır).",
+   "sablon": "<h2 class=\"h2\"{{ipl:baslik}}>{{baslik}}</h2><div class=\"ib-sss\">{{#sorular}}<details><summary{{ipl:soru}}>{{soru}}</summary><p{{ipl:cevap}}>{{cevap}}</p></details>{{/sorular}}</div>",
+   "varsayilan": {
+    "baslik": "Sık sorulan sorular",
+    "sorular": [
+     {
+      "soru": "Soru yazın?",
+      "cevap": "Cevabı yazın."
+     },
+     {
+      "soru": "Soru yazın?",
+      "cevap": "Cevabı yazın."
+     },
+     {
+      "soru": "Soru yazın?",
+      "cevap": "Cevabı yazın."
+     }
+    ]
+   }
+  },
+  {
+   "tur": "alinti",
+   "ad": "Alıntı",
+   "aciklama": "Öne çıkarmak istediğiniz bir cümle ya da müşteri sözü.",
+   "sablon": "<blockquote class=\"ib-alinti\"><p{{ipl:soz}}>{{soz}}</p><cite{{ipl:kim}}>{{kim}}</cite></blockquote>",
+   "varsayilan": {
+    "soz": "Öne çıkarmak istediğiniz cümle.",
+    "kim": "İsim, firma"
+   }
+  },
+  {
+   "tur": "teklif",
+   "ad": "Teklif çağrısı",
+   "aciklama": "Başlık, kısa yazı ve \"Teklif al\" düğmesi.",
+   "sablon": "<div class=\"ib-teklif\"><h2 class=\"h2\"{{ipl:baslik}}>{{baslik}}</h2><p class=\"lead\"{{ipl:yazi}}>{{yazi}}</p><a class=\"btn\" href=\"{{@adres}}\"{{ipl:dugme}}>{{dugme}}</a></div>",
+   "varsayilan": {
+    "baslik": "Bölüm başlığı",
+    "yazi": "Kısa açıklama yazın.",
+    "dugme": "Teklif al",
+    "adres": "#teklif"
+   }
+  }
+ ]
+}
