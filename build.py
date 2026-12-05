@@ -1054,6 +1054,7 @@ def main():
     print('Google yorumları:', ulke_kargo.yorum_ekle(DIST))
     print('Eski sayfalara yeni panel:', eski_panel.uygula(DIST, ['en'] + list(diller.DILLER)))
     print('RTL sayı aralıkları:', eski_panel.rtl_sayilar(DIST))
+    print('Yabancı sayfa kalite satırı:', kalite_yabanci.ekle(DIST))
     print('Kapatılan hizmetler:', hizmetler.kapat(DIST, KAPALI))
     print('Ana sayfa bölüm sırası:', gorunum.bolumler(DIST))
     print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST, kapali=KAPALI, gizli=gorunum.gizli()))
@@ -1337,6 +1338,7 @@ import cok_dil
 import ulke_kargo  # noqa: E402
 import bilgi_kutusu  # noqa: E402
 import eski_panel  # noqa: E402
+import kalite_yabanci  # noqa: E402
 import menu  # noqa: E402
 import hizmetler  # noqa: E402
 import sistem_metinleri  # noqa: E402
