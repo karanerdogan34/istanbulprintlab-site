@@ -781,7 +781,7 @@ function duzenListesi(y) {
   const L = gorunenAlbum(al).veri.islemler || []; const yayinda = new Set((al.veri.islemler || []).map((o) => o.id));
   const ad = (o) => (o.t === 'sil' ? 'Kaldırıldı' : o.t === 'tasi' ? (o.yon < 0 ? 'Yukarı taşındı' : 'Aşağı taşındı') : 'Bağlantı değişti') + (yayinda.has(o.id) ? ' · yayında' : ' · taslak');
   const p = perde(`<h2>Düzen değişiklikleri</h2><div class="aciklama-not perde-not2">${kacir(y)} sayfasında panelden yapılan yapı değişiklikleri. “Geri al” deyip yayınlarsanız o öğe eski hâline döner.</div>
-    <ul class="liste">${L.map((o, n) => o.sayfa === y ? `<li class="durum-satir"><b>${kacir(o.o || '')}</b><small>${kacir(ad(o))}${o.diller && o.diller.length ? ' · ' + o.diller.length + ' dilde de' : ''}</small><button class="dugme ekle-dar" data-geri="${n}">Geri al</button></li>` : '').join('')}</ul>
+    <ul class="liste">${L.map((o, n) => o.sayfa === y ? `<li class="durum-satir"><b>${kacir(o.o || '')}</b><br><small>${kacir(ad(o))}${o.diller && o.diller.length ? ' · ' + o.diller.length + ' dilde de' : ''}</small><button class="dugme ekle-dar" data-geri="${n}">Geri al</button></li>` : '').join('')}</ul>
     <button class="dugme tam ara-bosluk" id="vz">Kapat</button>`, { tam: true });
   $('#vz', p).onclick = () => p.remove();
   p.querySelectorAll('[data-geri]').forEach((b) => b.onclick = async () => {
@@ -3822,7 +3822,7 @@ async function gvSec(el, d) {
     B.push(['yukari', '↑'], ['asagi', '↓'], ['sil', 'Sil', 'tehlike']);
   } else if (DB) B.push(['yukari', '↑'], ['asagi', '↓'], ['sil', 'Sil', 'tehlike']);
   const ust = el.parentElement && !/^(BODY|HTML)$/.test(el.parentElement.tagName) ? el.parentElement : null;
-  if (ust) B.push(['ust', 'Üst öğeyi seç']);
+  if (ust) B.push(['ust', 'Bir üst bölümü seç']);
   B.push(['kapat', '×']);
   const not = LB ? `Liste öğesi (${LB.i + 1}/${LB.L.length})` : DB ? '' : korumali ? 'Korumalı alan: yalnız yazı ve fotoğraf değişir' : '';
   let ar = $('#gv-arac'); if (!ar) { ar = document.createElement('div'); ar.id = 'gv-arac'; ar.className = 'gv-arac'; document.body.appendChild(ar); }
@@ -3843,7 +3843,8 @@ async function gvListeIslem(k, LB, d) {
   if (k === 'sil') {
     if (al.id === 'anasayfa' && esit(lp, UD_YOL) && L[i] && L[i].tur !== 'sayfa') return hataPenceresi('Silinmez', 'Fiyat hesaplayıcılı ürün kartı silinmez; ana sayfada gizleyebilirsiniz (karta dokunun → Düzenle).');
     if (L.length <= 1) return hataPenceresi('Silinmez', 'Listenin son öğesi silinemez. Bölümü kaldırmak için bölümü seçin.');
-    if (!confirm('Bu öğe silinsin mi? (Yayınlamadan önce geri alabilirsiniz.)')) return;
+    const fiyatli = degiskenler(metinleri(L[i]).join('\n')).length;
+    if (!confirm((fiyatli ? 'DİKKAT: Bu öğede otomatik fiyat bilgisi var; silerseniz bu fiyat bu yerde artık görünmez (hesaplayıcı etkilenmez).\n\n' : '') + 'Bu öğe silinsin mi? (Yayınlamadan önce geri alabilirsiniz.)')) return;
     L.splice(i, 1);
   } else if (k === 'kopya') L.splice(i + 1, 0, kopya(L[i]));
   else if (k === 'yukari') { if (i === 0) return bildir('Zaten en üstte.'); [L[i - 1], L[i]] = [L[i], L[i - 1]]; }
@@ -3857,7 +3858,8 @@ async function gvDuzenIslem(k, DB, el, d) {
   const al = duzenAl(); if (!al) return hataPenceresi('Yapılamadı', 'Düzen dosyası bulunamadı.');
   const op = { ...DB, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: k === 'sil' ? 'sil' : 'tasi', o: ogeAdi(el) + (gvMetin(el) ? ': ' + gvMetin(el).slice(0, 50) : '') };
   if (op.t === 'tasi') { op.yon = k === 'yukari' ? -1 : 1; const kk = op.yon < 0 ? el.previousElementSibling : el.nextElementSibling; if (!kk) return bildir('Bu yönde taşınacak yer yok.'); if (gvKorumali(kk)) return bildir('Yanındaki öğe korumalı alan; yer değiştirilemez.'); }
-  if (op.t === 'sil' && !confirm(`Bu ${ogeAdi(el).toLowerCase()} sayfadan kaldırılsın mı? (Yayınlamadan önce geri alabilirsiniz.)`)) return;
+  const fiyatli = op.t === 'sil' && (el.querySelector('.ipl-fiyat') || /\d\s*₺/.test(gvMetin(el)));
+  if (op.t === 'sil' && !confirm((fiyatli ? 'DİKKAT: Bu öğede fiyat bilgisi var; silerseniz bu fiyat bu yerde artık görünmez (hesaplayıcı etkilenmez).\n\n' : '') + `Bu ${ogeAdi(el).toLowerCase()} sayfadan kaldırılsın mı? (Yayınlamadan önce geri alabilirsiniz.)`)) return;
   if (!(await gvDilKontrol(op, d))) return;
   const L = [...(gorunenAlbum(al).veri.islemler || []), op];
   try { await alanKaydet(al, { yol: ['islemler'], ad: 'Sayfa düzeni', tip: 'yapi' }, L); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }

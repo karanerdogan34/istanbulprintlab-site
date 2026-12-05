@@ -23,7 +23,9 @@
   "[data-hesap]",
   ".hs-fiyat",
   "#ozet",
-  "[data-kilit]"
+  "[data-kilit]",
+  ".crumbs",
+  "nav[aria-label=breadcrumb]"
  ],
  "not": "Bir öğe bu seçicilerden birine uyuyorsa, içinde böyle bir öğe varsa ya da böyle bir öğenin içindeyse yapısal işlem yapılamaz. Yazı ve fotoğraf değiştirme mevcut kurallarla çalışmaya devam eder."
 }
