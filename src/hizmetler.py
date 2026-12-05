@@ -207,6 +207,11 @@ def kapat(dist, kapali, hedefler=None):
             continue
         s = open(p, encoding='utf-8').read()
         m = re.search(r' data-en="en-([a-z0-9-]+)"', s)
+        # Yabancı dil karşılıkları sayfanın hreflang bağlantılarından (adresleri dile göre farklı olabilir)
+        karsilik = {}
+        for dil, ad in re.findall(r'<link rel="alternate" hreflang="([a-z]{2})" href="(?:https?://[^/"]+)?(/[a-z]{2}/[a-z0-9-]+(?:/[a-z0-9-]+)*/)"', s):
+            if dil in DILLER and ad.startswith('/%s/' % dil):
+                karsilik[dil] = ad
         shutil.rmtree(os.path.dirname(p))
         ust = re.match(r'^/(rehber|istanbul)/', yol)
         th, yh = secilen.get(yol, (None, {}))
@@ -223,6 +228,11 @@ def kapat(dist, kapali, hedefler=None):
                     if os.path.isdir(q):
                         shutil.rmtree(q)
                         giden.append(('/%s/%s/%s/' % (dil, yabanci_rehber.KLASOR, en), yh.get(dil) or '/%s/%s/' % (dil, yabanci_rehber.KLASOR)))
+        for dil, ad in sorted(karsilik.items() if not (ust and ust.group(1) == 'rehber') else []):
+            q = os.path.join(dist, ad.strip('/'))
+            if os.path.isdir(q) and os.path.exists(os.path.join(q, 'index.html')) and not any(g == ad for g, _ in giden):
+                shutil.rmtree(q)
+                giden.append((ad, yh.get(dil) or '/%s/' % dil))
         if m:  # yabancı dil karşılıkları (/en/stickers/ vb.)
             for dil in DILLER:
                 q = os.path.join(dist, dil, m.group(1))
