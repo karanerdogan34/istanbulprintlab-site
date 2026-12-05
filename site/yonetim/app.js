@@ -4065,7 +4065,8 @@ async function bolumSec(el, d) {
   p.querySelectorAll('[data-b]').forEach((bt) => bt.onclick = async () => {
     const T = GV_BLOK.bloklar[+bt.dataset.b]; p.remove();
     const al = alBul('duzen'); if (!al) return hataPenceresi('Yapılamadı', 'Düzen dosyası bulunamadı.');
-    const diller = [...d.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => l.hreflang).filter((h) => GV_DILLER[h]);
+    const ps = panelSayfasi(GV.sayfa);
+    const diller = ps ? (ps.diller || []) : [...d.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => l.hreflang).filter((h) => GV_DILLER[h]);
     const b = { id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), sayfa: GV.sayfa, tur: T.tur, veri: kopya(T.varsayilan), yer, diller: [...new Set(diller)].sort() };
     try { await alanKaydet(al, { yol: ['bolumler'], ad: 'Hazır bölümler', tip: 'yapi' }, [...(gorunenAlbum(al).veri.bolumler || []), b]); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
     gvSecimKaldir(); gvOnizleme(); yayinCubugu();

@@ -136,7 +136,8 @@ def uygula(dist, kok='.'):
             s2 = s2.replace('</head>', css + '</head>', 1)
         open(p, 'w', encoding='utf-8').write(s2)
         tamam += 1
-        for dil in b.get('diller') or []:
+        ps = next((x for x in D.get('sayfalar') or [] if x.get('yol') == yol), None)  # panelden açılan sayfa: bütün dil sürümlerine
+        for dil in sorted(set(b.get('diller') or []) | set((ps or {}).get('diller') or [])):
             if dil not in karsilik:
                 continue
             q = panel_duzen._dosya(dist, karsilik[dil])
