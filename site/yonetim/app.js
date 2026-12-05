@@ -4154,6 +4154,7 @@ function yeniSayfaEkrani() {
     <label class="alan"><span>Sayfanın adı (başlık)</span><input class="duz" id="ys1" maxlength="80" placeholder="ör. Otel Yönlendirme Tabelaları"></label>
     <label class="alan"><span>Sayfa adresi</span><input class="duz" id="ys2" maxlength="60" inputmode="url" autocapitalize="off"></label><div class="aciklama-not" id="ys2g"></div>
     <label class="alan"><span>Giriş yazısı (1–2 cümle)</span><textarea class="duz" id="ys3" rows="3"></textarea></label>
+    <label class="alan"><span>Google’da görünen açıklama (boş bırakılırsa giriş yazısı kullanılır)</span><textarea class="duz" id="ys6" rows="2" maxlength="200"></textarea></label>
     <label class="anahtar"><input type="checkbox" id="ys4"><span>Üst menüye ekle</span></label>
     <label class="anahtar"><input type="checkbox" id="ys5" checked><span>9 dilde de oluştur (yazılar otomatik çevrilir)</span></label>
     <div id="ysuy"></div><button class="dugme ana tam ara-bosluk" id="ysk">Sayfayı oluştur</button><button class="dugme tam ara-bosluk" id="ysv">Vazgeç</button>`, { tam: true });
@@ -4170,10 +4171,14 @@ function yeniSayfaEkrani() {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sl)) return hata('Adreste yalnızca küçük harf (Türkçe karakter olmadan), rakam ve tire kullanın.');
     if (PS_AYRILMIS.test(yol)) return hata('Bu adres sistem tarafından kullanılıyor; başka bir adres yazın.');
     if (panelSayfasi(yol) || (GV.kapsam || {})[yol] || D.albumler.some((a) => a.sayfa === yol)) return hata('Bu adreste zaten bir sayfa var.');
-    const var_ = await fetch(yol, { method: 'HEAD', cache: 'no-store' }).then((r) => r.ok).catch(() => false);
-    if (var_) return hata('Bu adreste zaten bir sayfa var.');
+    const varMi2 = (u) => fetch(u, { method: 'HEAD', cache: 'no-store', redirect: 'manual' }).then((r) => r.ok || r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400)).catch(() => false);
+    if (await varMi2(yol)) return hata('Bu adreste zaten bir sayfa ya da yönlendirme var.');
+    if (await varMi2('/en' + yol)) return hata('Bu adres yabancı dil sayfalarından birinde kullanılıyor; başka bir adres yazın.');
+    const yn = alBul('yonlendirmeler'); if (yn && JSON.stringify(gorunenAlbum(yn).veri).includes('"' + yol.slice(0, -1))) return hata('Bu adres bir yönlendirmede kullanılıyor; başka bir adres yazın.');
+    if (kapaliListe().includes(yol)) return hata('Bu adreste kapatılmış bir sayfa var; onu yeniden açın ya da başka bir adres yazın.');
     const al = alBul('duzen'); if (!al) return hata('Düzen dosyası bulunamadı.');
-    const sy = { id: 's' + Date.now().toString(36), yol, baslik, giris, aciklama: giris, diller: $('#ys5', p).checked ? Object.keys(GV_DILLER).sort() : [] };
+    const ga = $('#ys6', p).value.replace(/[<>]/g, '').trim();
+    const sy = { id: 's' + Date.now().toString(36), yol, baslik, giris, aciklama: ga || giris, diller: $('#ys5', p).checked ? Object.keys(GV_DILLER).sort() : [] };
     try {
       await alanKaydet(al, { yol: ['sayfalar'], ad: 'Yeni sayfalar', tip: 'yapi' }, [...panelSayfalari(), sy]);
       if ($('#ys4', p).checked) { const mn = alBul('menu'); const def = mn && yolDef(mn, ['ust_menu']); if (def) await alanKaydet(mn, def, [...(gorunenAlbum(mn).veri.ust_menu || []), { ad: baslik, adres: yol }]); }
