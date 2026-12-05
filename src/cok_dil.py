@@ -220,6 +220,11 @@ YABANCI_GORSEL = ()  # Karan Bey kararı (3 Ara): yabancı dillerde de orijinal 
 ESLE_YABANCI = {'/rehber/baski-dosyasi-hazirlama/': '/en/shipping-and-payment/#files'}
 
 
+ADET = {'en': 'pcs', 'de': 'Stk.', 'fr': 'pcs', 'es': 'uds.', 'it': 'pz', 'ru': 'шт.', 'ar': 'قطعة', 'fa': 'عدد', 'ur': 'عدد'}
+GIZLILIK = {'en': 'privacy policy', 'de': 'Datenschutz', 'fr': 'confidentialité', 'es': 'privacidad', 'it': 'privacy', 'ru': 'конфиденциальность',
+            'ar': 'سياسة الخصوصية', 'fa': 'حریم خصوصی', 'ur': 'رازداری پالیسی'}
+
+
 def yalniz_tr_temizle(s):
     for y in YALNIZ_TR:
         s = re.sub(r'<a\b[^>]*href="%s"[^>]*>.*?</a>\n?' % re.escape(y), '', s, flags=re.S)
@@ -278,6 +283,8 @@ def uret(dist, diller_, yerel, rtl_css):
             s = s.replace('href="%s%s"' % (SITE, yol), 'href="%s/%s%s"' % (SITE, dil, yol)).replace('content="%s%s"' % (SITE, yol), 'content="%s/%s%s"' % (SITE, dil, yol))
             s = s.replace("'/siparis/'+", "'/%s/siparis/'+" % dil).replace('src="/odeme/odeme.js"', 'src="/%s/odeme/odeme.js"' % dil)
             s = yalniz_tr_temizle(s)
+            # panel özetindeki adet birimi ve KVKK bağlantı yazısı (JS içinde kaldığı için sözlükten geçmiyordu)
+            s = s.replace("+' adet'", "+' %s'" % ADET.get(dil, 'pcs')).replace('>KVKK</a>', '>%s</a>' % GIZLILIK.get(dil, 'Privacy'))
             s = re.sub(r'(<[^>]*\sdata-yd)\shidden', r'\1', s)  # yurtdışı teklif alanları yabancı dillerde görünür
             for kod in YABANCI_GORSEL:  # Türkçe yazılı ürün görselleri yabancı dillerde yazısız/İngilizce olanla değişir
                 s = s.replace('/img/urun/%s-' % kod, '/img/urun/yabanci/%s-' % kod)
