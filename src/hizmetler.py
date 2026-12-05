@@ -57,6 +57,21 @@ def yeni_sayfalar(kaynak='content/hizmetler'):
     return L
 
 
+def _hesaplayici(d):
+    kod = str(d.get('hesap') or '')
+    if not re.fullmatch(r'[a-z0-9-]+', kod):
+        return ''
+    try:
+        F = json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler']
+    except Exception:
+        return ''
+    if kod not in F:
+        return ''
+    return ('<style>.sp-cerceve{margin-top:22px}.sp-cerceve iframe{width:100%%;border:0;display:block;height:900px;background:transparent}</style>'
+            '<div class="sp-cerceve"><iframe data-sp src="/siparis/%s/?gomulu=1" title="Fiyat hesapla ve sipariş ver"></iframe>'
+            '<noscript><p><a class="btn" href="/siparis/%s/">Fiyat hesapla ve sipariş ver</a></p></noscript></div>') % (kod, kod)
+
+
 def _govde(d, wa):
     fot = [x for x in d.get('fotolar') or [] if x.get('gorsel') and not x.get('gizle') and not str(x['gorsel']).endswith('.mp4')]
     kapak = fot[0] if fot else None
@@ -74,9 +89,13 @@ def _govde(d, wa):
     kareler = ''.join('<img class="ph" src="%s" alt="%s" width="1000" height="1000" loading="lazy">' % (S.gorsel(x['gorsel']), S.attr(x.get('aciklama'))) for x in fot[1:])
     sss = [x for x in d.get('sss') or [] if x.get('soru') and x.get('cevap')]
     sss_html = ''.join('<details%s><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (' open' if x.get('acik') else '', S.m2h(x['soru']), S.m2h(x['cevap'])) for x in sss)
+    hs = _hesaplayici(d)
+    if hs:  # hesaplayıcılı ürün: teklif yerine fiyat hesaplama
+        sag = sag.replace('<a class="btn" href="#teklif" style="flex:1">Teklif al</a>', '<a class="btn" href="#hesapla" style="flex:1">Fiyatı hesapla</a>')
     return ('<div class="view" data-view="%s">\n<div class="wrap crumbs"><a href="/">Ana sayfa</a> / <a href="/#hizmetler">Baskı hizmetleri</a> / %s</div>\n%s\n'
-            '<section class="wrap hz">\n%s\n%s\n</section>\n%s%s</div>') % (
+            '<section class="wrap hz">\n%s\n%s\n</section>\n%s%s%s</div>') % (
         E(d['yol']), S.m2h(d['baslik']), STIL, sol, sag,
+        ('<section class="wrap" style="padding-bottom:40px">%s</section>\n' % hs) if hs else '',
         ('<section class="wrap" style="padding-bottom:72px"><div class="hz-kare">%s</div></section>\n' % kareler) if kareler else '',
         ('<section class="wrap hz-sss"><h2 class="h2" style="font-size:32px">Sık sorulan sorular</h2><div style="border-top:1px solid var(--line);margin-top:20px">%s</div></section>\n' % sss_html) if sss_html else ''), sss
 
