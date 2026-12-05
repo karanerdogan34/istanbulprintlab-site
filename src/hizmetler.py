@@ -40,7 +40,7 @@ def kapali_oku(kaynak='content/hizmet_durumu.json'):
         d = json.load(open(kaynak, encoding='utf-8'))
     except ValueError:
         return set()
-    return {y for y in d.get('kapali') or [] if isinstance(y, str) and re.fullmatch(r'/[a-z0-9]+(?:-[a-z0-9]+)*/', y)}
+    return {y for y in d.get('kapali') or [] if isinstance(y, str) and re.fullmatch(r'/(?:(?:rehber|istanbul)/)?[a-z0-9]+(?:-[a-z0-9]+)*/', y)}
 
 
 def yeni_sayfalar(kaynak='content/hizmetler'):
@@ -138,7 +138,20 @@ def kapat(dist, kapali):
         s = open(p, encoding='utf-8').read()
         m = re.search(r' data-en="en-([a-z0-9-]+)"', s)
         shutil.rmtree(os.path.dirname(p))
-        giden.append((yol, '/'))
+        ust = re.match(r'^/(rehber|istanbul)/', yol)
+        giden.append((yol, '/%s/' % ust.group(1) if ust else '/'))
+        if ust and ust.group(1) == 'rehber':  # rehber yazısının yabancı dil karşılıkları (/en/guides/... vb.)
+            try:
+                import yabanci_rehber
+                en = yabanci_rehber.AD.get(yol.strip('/').split('/')[1])
+            except Exception:
+                en = None
+            if en:
+                for dil in DILLER:
+                    q = os.path.join(dist, dil, yabanci_rehber.KLASOR, en)
+                    if os.path.isdir(q):
+                        shutil.rmtree(q)
+                        giden.append(('/%s/%s/%s/' % (dil, yabanci_rehber.KLASOR, en), '/%s/%s/' % (dil, yabanci_rehber.KLASOR)))
         if m:  # yabancı dil karşılıkları (/en/stickers/ vb.)
             for dil in DILLER:
                 q = os.path.join(dist, dil, m.group(1))
@@ -162,6 +175,8 @@ def kapat(dist, kapali):
             if not hedef.search(s):
                 continue
             s2 = re.sub(r'<nav\b.*?</nav>', lambda m: hedef.sub('', m.group(0)), s, flags=re.S)
+            # Rehber ve bölge listelerinde satır tamamen çıkar
+            s2 = re.sub(r'<li\b[^>]*><b><a [^>]*>(?:(?!</?li\b).){0,600}?</li>', lambda m: '' if hedef.search(m.group(0)) else m.group(0), s2, flags=re.S)
             s2 = hedef.sub(lambda m: m.group(2), s2)
             s2 = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="(?:%s)?(?:%s)">\n?' % (re.escape(SITE), '|'.join(re.escape(y) for y in yollar)), '', s2)
             if s2 != s:

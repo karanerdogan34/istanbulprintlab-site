@@ -992,6 +992,7 @@ def main():
     ana_gorsel_oncelik()
     vakalar()
     print('Yeni hizmet sayfaları:', hizmetler.uret(DIST))
+    print('Yeni rehber ve semt sayfaları:', bilgi_sayfalari.uret(DIST, os.path.dirname(os.path.abspath(__file__))))
     # ek diller (ar, ru, fr, de, ur): /en/ sayfalarından, fiyatlar işlenmeden önce üretilir
     print('İngilizce alt bilgi:', en_alt_bilgi())
     import diller
@@ -1349,6 +1350,7 @@ import menu  # noqa: E402
 import hizmetler  # noqa: E402
 import sistem_metinleri  # noqa: E402
 import panel_isaret  # noqa: E402
+import bilgi_sayfalari  # noqa: E402
 import gorunum  # noqa: E402
 import yonlendirmeler  # noqa: E402
 import yeni_gorunum  # noqa: E402

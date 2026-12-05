@@ -318,6 +318,13 @@ def uygula(dist, kok='.'):
             v = _js(f)
             if v.get('yol') and not str(v.get('yol')).startswith('en/'):
                 ekle('/' + v['yol'].strip('/') + '/', 'content/%s/%s' % (klasor, os.path.basename(f)), v)
+    for klasor, kok2 in (('rehberler', 'rehber'), ('semtler', 'istanbul')):
+        for f in sorted(glob.glob(c('content', klasor, '*.json'))):
+            v = _js(f)
+            sl = v.get('yol') or os.path.splitext(os.path.basename(f))[0]
+            al = 'content/%s/%s' % (klasor, os.path.basename(f))
+            ekle('/%s/%s/' % (kok2, sl), al, v)
+            ekle('/%s/' % kok2, al, {'baslik': v.get('baslik', '')} if klasor == 'rehberler' else {'ilce': v.get('ilce', ''), 'kisa': v.get('kisa', '')})
     for f in sorted(glob.glob(c('content', 'vakalar', '*.json'))):
         v = _js(f)
         if v.get('slug'):

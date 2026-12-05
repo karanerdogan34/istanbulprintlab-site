@@ -110,6 +110,7 @@ async function sunucudanAl(t) {
   await DB.toplu((S) => { S.dosya.clear(); for (const [k, b] of dosyalar) S.dosya.put(b, k); S.kv.put(t.islemler, 'islemler'); S.kv.put(t.surum, 'surum'); S.kv.put(false, 'esitlenmedi'); S.kv.put(dosyalar.map(([k]) => k), 'sunucuDosyalari'); });
   D.islemler = t.islemler; D.surum = t.surum; D.esitlenmedi = false; D.cakisma = null;
   for (const [k, b] of dosyalar) D.onizleme[k] = URL.createObjectURL(b);
+  if (D.albumler && D.albumler.length) { taslakAlbumleri(D.albumler, 'yeniVaka'); taslakAlbumleri(D.albumler, 'yeniSayfa'); }
 }
 function taslakCakismasiSor() {
   const t = D.cakisma; if (!t || document.querySelector('#cakisma')) return;
@@ -157,12 +158,23 @@ async function icerikOku(sha) {
   dosyalar._htmlListe = { hi: r.hi && r.hi.entries, hr: r.hr && r.hr.entries };
   for (const e of (r.s?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/sayfalar/' + e.name] = e.object;
   for (const e of (r.hz?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/hizmetler/' + e.name] = e.object;
+  for (const e of (r.rh?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/rehberler/' + e.name] = e.object;
+  for (const e of (r.sm?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/semtler/' + e.name] = e.object;
   if (r.hd) dosyalar['content/hizmet_durumu.json'] = { text: r.hd.text, oid: r.hd.oid };
   for (const e of (r.v?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/vakalar/' + e.name] = e.object;
   for (const e of (r.g?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/galeri/' + e.name] = e.object;
   return { sha, dosyalar };
 }
 
+// Taslaktaki (henüz yayınlanmamış) yeni sayfalar albüm olarak eklenir. Taslak başka cihazdan sonradan gelirse de çağrılır.
+function taslakAlbumleri(A, tur) {
+  for (const i of D.islemler) {
+    if (i.tur !== tur || A.some((a) => a.id === i.album)) continue;
+    if (tur === 'yeniVaka') A.push({ id: i.album, tur: 'vaka', yeni: true, ad: i.veri.firma, aciklama: 'Yeni vaka çalışması — henüz sitede değil', yol: i.album, alan: 'kareler', klasor: 'vakalar', sayfa: '/projeler/' + i.veri.slug + '/', oid: null, veri: JSON.parse(JSON.stringify(i.veri)) });
+    else if (/^content\/(rehberler|semtler)\//.test(i.album)) { const bt = i.album.includes('/rehberler/') ? 'rehber' : 'semt'; A.push({ id: i.album, tur: 'bilgi', bilgiTur: bt, yeni: true, ad: (bt === 'semt' && i.veri.ilce) || i.veri.baslik, aciklama: 'Yeni ' + (bt === 'rehber' ? 'rehber yazısı' : 'semt sayfası') + ' — henüz sitede değil', yol: i.album, alan: 'fotolar', klasor: 'sayfalar', sayfa: '/' + (bt === 'rehber' ? 'rehber' : 'istanbul') + '/' + i.veri.yol + '/', oid: null, veri: JSON.parse(JSON.stringify(i.veri)) }); }
+    else A.push({ id: i.album, tur: 'sayfa', hizmet: true, yeni: true, ad: i.veri.baslik, aciklama: 'Yeni hizmet sayfası — henüz sitede değil', yol: i.album, alan: 'fotolar', klasor: 'urunler', sayfa: '/' + i.veri.yol + '/', oid: null, veri: JSON.parse(JSON.stringify(i.veri)) });
+  }
+}
 function albumleriKur(dosyalar) {
   const A = [];
   const an = dosyalar['content/anasayfa.json'];
@@ -188,9 +200,7 @@ function albumleriKur(dosyalar) {
     A.push({ id: yol, tur: 'vaka', ad: v.firma || v.baslik || yol, aciklama: 'Vaka çalışması', yol, alan: 'kareler', klasor: 'vakalar', sayfa: '/projeler/' + (v.slug || '') + '/', oid: d.oid, veri: v });
   }
   // Henüz yayınlanmamış yeni vaka çalışmaları (taslakta) da sayfa olarak görünür.
-  for (const i of D.islemler) if (i.tur === 'yeniVaka' && !A.some((a) => a.id === i.album)) {
-    A.push({ id: i.album, tur: 'vaka', yeni: true, ad: i.veri.firma, aciklama: 'Yeni vaka çalışması — henüz sitede değil', yol: i.album, alan: 'kareler', klasor: 'vakalar', sayfa: '/projeler/' + i.veri.slug + '/', oid: null, veri: JSON.parse(JSON.stringify(i.veri)) });
-  }
+  taslakAlbumleri(A, 'yeniVaka');
   const mt = dosyalar['content/metinler.json'];
   const yn = dosyalar['content/yonlendirmeler.json'];
   if (yn) A.push({ id: 'yonlendirmeler', tur: 'yonlendirmeler', ad: 'Adres yönlendirmeleri', aciklama: 'Eski ya da yanlış bir adrese gelen ziyaretçiyi doğru sayfaya gönderir', yol: 'content/yonlendirmeler.json', alan: null, sayfa: '/', oid: yn.oid, veri: JSON.parse(yn.text) });
@@ -211,8 +221,12 @@ function albumleriKur(dosyalar) {
     const v = JSON.parse(d.text);
     A.push({ id: yol, tur: 'sayfa', hizmet: true, ad: v.baslik || yol, aciklama: 'Panelden eklenen hizmet sayfası', yol, alan: 'fotolar', klasor: 'urunler', sayfa: '/' + (v.yol || '') + '/', oid: d.oid, veri: v });
   }
-  for (const i of D.islemler) if (i.tur === 'yeniSayfa' && !A.some((a) => a.id === i.album)) {
-    A.push({ id: i.album, tur: 'sayfa', hizmet: true, yeni: true, ad: i.veri.baslik, aciklama: 'Yeni hizmet sayfası — henüz sitede değil', yol: i.album, alan: 'fotolar', klasor: 'urunler', sayfa: '/' + i.veri.yol + '/', oid: null, veri: JSON.parse(JSON.stringify(i.veri)) });
+  taslakAlbumleri(A, 'yeniSayfa');
+  // Panelden eklenen rehber yazıları ve semt sayfaları
+  for (const [yol, d] of Object.entries(dosyalar)) {
+    const m = yol.match(/^content\/(rehberler|semtler)\/([a-z0-9-]+)\.json$/); if (!m) continue;
+    const v = JSON.parse(d.text); const bt = m[1] === 'rehberler' ? 'rehber' : 'semt';
+    A.push({ id: yol, tur: 'bilgi', bilgiTur: bt, ad: (bt === 'semt' && v.ilce) || v.baslik || yol, aciklama: bt === 'rehber' ? 'Panelden eklenen rehber yazısı' : 'Panelden eklenen semt sayfası', yol, alan: 'fotolar', klasor: 'sayfalar', sayfa: '/' + (bt === 'rehber' ? 'rehber' : 'istanbul') + '/' + m[2] + '/', oid: d.oid, veri: v });
   }
   for (const [yol, d] of Object.entries(dosyalar)) {
     if (!yol.startsWith('content/sayfalar/')) continue;
@@ -242,7 +256,7 @@ function islemUygula(al, i, siki) {
   }
   if (i.tur === 'yeniSayfa') {
     if (al.oid) { if (siki) throw Object.assign(new Error('Bu adreste zaten bir hizmet sayfası var. Yeni sayfayı iptal edip başka adresle oluşturun.'), { islem: i }); return; }
-    if (siki && (!i.veri.baslik || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(i.veri.yol) || !(i.veri.fotolar || []).length)) throw Object.assign(new Error('Yeni hizmet sayfasının adı, adresi ve fotoğrafı zorunludur.'), { islem: i });
+    if (siki && (!i.veri.baslik || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(i.veri.yol) || (!(i.veri.fotolar || []).length && !/^content\/(rehberler|semtler)\//.test(i.album)))) throw Object.assign(new Error('Yeni hizmet sayfasının adı, adresi ve fotoğrafı zorunludur.'), { islem: i });
     al.veri = kopya(i.veri); return;
   }
   if (i.tur === 'yeniVaka') {
@@ -459,7 +473,8 @@ function anaEkran() {
     ${baslik(3, 'Hizmet sayfaları', sayfalar.length + ' sayfa · yeni ekleyin, kaldırın', anaSatir('+ Yeni hizmet sayfası', 'Yeni bir hizmet için sayfa oluşturun', 'data-yenihizmet', 0) + sayfalar.map((a) => aS(a.id, a.ad, (hizmetKapali(a.sayfa) ? 'KAPALI · sitede görünmüyor · ' : a.yeni ? 'YENİ · henüz sitede değil · ' : '') + a.sayfa)).join(''), D.islemler.filter((i) => sayfalar.some((a) => a.id === i.album) || i.album === 'durum').length)}
     ${baslik(4, 'Bilgi sayfaları', 'Hakkımızda, projeler, rehberler, semtler', aS('html:site/hakkimizda/index.html') + aS('html:site/kurumsal/index.html') + aS('html:site/teslimat-ve-kargo/index.html')
       + vakalar.map((a) => aS(a.id, a.ad, 'Vaka çalışması · ' + a.sayfa)).join('') + anaSatir('+ Yeni vaka çalışması', '', 'data-yenivaka', 0)
-      + aS('projeler', 'Fotoğraf galerisi', '/galeri/') + html('rehber').map((a) => aS(a.id, a.ad, 'Rehber')).join('') + html('semt').map((a) => aS(a.id, a.ad, 'Semt sayfası')).join('')
+      + aS('projeler', 'Fotoğraf galerisi', '/galeri/') + html('rehber').map((a) => aS(a.id, a.ad, (hizmetKapali(a.sayfa) ? 'KAPALI · ' : '') + 'Rehber')).join('') + D.albumler.filter((a) => a.tur === 'bilgi' && a.bilgiTur === 'rehber').map((a) => aS(a.id, a.ad, (a.yeni ? 'YENİ · henüz sitede değil · ' : hizmetKapali(a.sayfa) ? 'KAPALI · ' : '') + 'Rehber')).join('') + anaSatir('+ Yeni rehber yazısı', '', 'data-yenibilgi="rehber"', 0)
+      + html('semt').map((a) => aS(a.id, a.ad, (hizmetKapali(a.sayfa) ? 'KAPALI · ' : '') + 'Semt sayfası')).join('') + D.albumler.filter((a) => a.tur === 'bilgi' && a.bilgiTur === 'semt').map((a) => aS(a.id, a.ad, (a.yeni ? 'YENİ · henüz sitede değil · ' : hizmetKapali(a.sayfa) ? 'KAPALI · ' : '') + 'Semt sayfası')).join('') + anaSatir('+ Yeni semt sayfası', '', 'data-yenibilgi="semt"', 0)
       + html('yasal').map((a) => aS(a.id, a.ad, 'Yasal metin')).join('') + aS('html:site/siparis-durumu/index.html', 'Sipariş durumu sorgulama') + anaSatir('Ödeme ve “bulunamadı” sayfaları', 'Yazıları', 'data-git="sistem"', 0), 0)}
     ${baslik(5, 'Alt kısım', 'İletişim bilgileri ve alt bağlantılar', aS('iletisim', 'İletişim bilgileri', 'Telefon, e-posta, adres · bütün sayfalarda') + bS('menu_alt', 'Alt kısımdaki bağlantılar', 'Hizmetler, Araçlar, Kurumsal sütunları'), albumSay('iletisim') + bolumBekleyen('menu_alt'))}
     ${baslik(6, 'Fiyat ve sipariş kuralları', 'Asgari sipariş, kargo, yurt dışı farkı, diğer fiyatlar', anaSatir('Genel kurallar', 'Asgari sipariş, ücretsiz kargo sınırı, kargo ücreti, yurt dışı çarpanı', 'data-git="kurallar"', 0)
@@ -501,6 +516,7 @@ function anaOlaylar() {
   kok.querySelectorAll('[data-git]').forEach((b) => b.onclick = () => git({ ad: b.dataset.git }));
   kok.querySelectorAll('[data-urun]').forEach((b) => b.onclick = () => git({ ad: 'urun', kod: b.dataset.urun }));
   kok.querySelectorAll('[data-yenivaka]').forEach((b) => b.onclick = yeniVakaEkrani);
+  kok.querySelectorAll('[data-yenibilgi]').forEach((b) => b.onclick = () => yeniBilgiEkrani(b.dataset.yenibilgi));
   kok.querySelectorAll('[data-yenihizmet]').forEach((b) => b.onclick = yeniHizmetEkrani);
   if ($('#cikis')) $('#cikis').onclick = async () => {
     if (!confirm('Bu telefondan çıkış yapılsın mı? Yayınlanmamış değişiklikler telefonda kalır.')) return;
@@ -598,6 +614,8 @@ const durumAl = () => alBul('durum');
 const kapaliListe = () => { const a = durumAl(); return a ? [...(gorunenAlbum(a).veri.kapali || [])] : []; };
 const hizmetKapali = (yol) => !!yol && kapaliListe().includes(String(yol).split('#')[0]);
 // Kapatılabilen sayfalar: Türkçe ürün/hizmet sayfaları (ana sayfa, yasal ve bilgi sayfaları hariç)
+// Kaldırılabilen sayfalar: hizmet sayfaları + rehber yazıları ve semt sayfaları (liste sayfaları hariç)
+const kaldirilabilirMi = (al) => hizmetSayfasiMi(al) || (!!al && !al.yeni && /^\/(rehber|istanbul)\/[a-z0-9-]+\/$/.test(al.sayfa || '') && (al.tur === 'bilgi' || al.tur === 'html'));
 const hizmetSayfasiMi = (al) => !!al && al.sayfa && /^\/[a-z0-9-]+\/$/.test(al.sayfa) && ((al.tur === 'sayfa' && !al.en) || (al.tur === 'html' && al.grup === 'hizmet'));
 function hizmetSecenekleri() {
   const L = D.albumler.filter((a) => hizmetSayfasiMi(a) && !hizmetKapali(a.sayfa)).map((a) => [a.sayfa, a.ad + ' · ' + a.sayfa]);
@@ -606,6 +624,10 @@ function hizmetSecenekleri() {
 const sayfaAdi = (yol) => { const a = D.albumler.find((x) => x.sayfa === yol && hizmetSayfasiMi(x)); return a ? a.ad + ' · ' + yol : yol; };
 function hizmetDurumKutusu(yol) {
   if (!durumAl()) return '';
+  const bilgi = /^\/(rehber|istanbul)\//.test(yol); const liste = yol.startsWith('/rehber/') ? 'Rehber listesine' : 'Hizmet bölgeleri listesine';
+  if (bilgi) return hizmetKapali(yol)
+    ? `<div class="uyari kapali-kutu"><b>Bu sayfa sitede kapalı.</b> Sayfa görünmüyor, adresi ${liste.replace('listesine', 'listesine')} yönleniyor; listelerdeki bağlantısı kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">Sayfayı yeniden aç</button></div>`
+    : `<button class="dugme tehlike ekle-dar ara-bosluk" data-hizmet-kapat="${kacir(yol)}">Bu sayfayı siteden kaldır (silinmez; sonra yeniden açabilirsiniz)</button>`;
   return hizmetKapali(yol)
     ? `<div class="uyari kapali-kutu"><b>Bu hizmet sitede kapalı.</b> Sayfa görünmüyor, adresi ana sayfaya yönleniyor; menü ve kartlardaki bağlantıları kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">Hizmeti yeniden aç</button></div>`
     : `<button class="dugme tehlike ekle-dar ara-bosluk" data-hizmet-kapat="${kacir(yol)}">Bu hizmeti kapat (siteden kalkar; sonra yeniden açabilirsiniz)</button>`;
@@ -616,7 +638,8 @@ function hizmetDurumOlaylari() {
 }
 async function hizmetDurumDegistir(yol, kapat, ekIslem) {
   const al = durumAl(); if (!al) return hataPenceresi('Yapılamadı', 'Hizmet durumu dosyası bulunamadı.');
-  if (kapat && !confirm(`${yol} siteden kaldırılsın mı?\n\nSayfa sitede görünmez, adresi ana sayfaya yönlenir; menüdeki ve ana sayfa kartlarındaki bağlantıları kalkar. Hiçbir şey silinmez; aynı yerden yeniden açabilirsiniz. “Yayınla”ya basana kadar sitede değişmez.`)) return;
+  const hedefYer = yol.startsWith('/rehber/') ? 'Rehber sayfasına' : yol.startsWith('/istanbul/') ? 'Hizmet bölgeleri sayfasına' : 'ana sayfaya';
+  if (kapat && !confirm(`${yol} siteden kaldırılsın mı?\n\nSayfa sitede görünmez, adresi ${hedefYer} yönlenir; menüdeki, listelerdeki ve ana sayfa kartlarındaki bağlantıları kalkar. Hiçbir şey silinmez; aynı yerden yeniden açabilirsiniz. “Yayınla”ya basana kadar sitede değişmez.`)) return;
   const L = kapaliListe().filter((x) => x !== yol); if (kapat) L.push(yol);
   try { await alanKaydet(al, yolDef(al, ['kapali']), L); if (ekIslem) await ekIslem(); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
   bildir(kapat ? 'Kaldırma taslağa eklendi — yayınlayınca sitede kalkar' : 'Yeniden açma taslağa eklendi'); ciz();
@@ -702,6 +725,46 @@ function yeniHizmetEkrani() {
       }
     } catch (e) { hataPenceresi('Kart ya da menü eklenemedi', e.message + ' Sayfa oluşturuldu; kartı “Ürün kartları”ndan ekleyebilirsiniz.'); }
     p.remove(); bildir('Sayfa oluşturuldu — şimdi maddeleri ve fotoğrafları ekleyin.', 3500); git({ ad: 'album', id, sekme: 'metin' });
+  };
+}
+
+// Yeni rehber yazısı ya da semt sayfası: temel bilgiler girilir, bölümler ve sorular sonra sayfanın kendi ekranından eklenir.
+function yeniBilgiEkrani(bt) {
+  let foto = null;
+  const rehber = bt === 'rehber', kokYol = rehber ? 'rehber' : 'istanbul';
+  const p = perde(`<h2>${rehber ? 'Yeni rehber yazısı' : 'Yeni semt sayfası'}</h2>
+    <div class="aciklama-not perde-not2">Diğer ${rehber ? 'rehber yazılarıyla' : 'semt sayfalarıyla'} aynı düzende yeni bir sayfa oluşur ve ${rehber ? '“Rehber”' : '“Hizmet bölgeleri”'} listesine eklenir. Şimdi temel bilgileri girin; bölümleri ve soruları sonra yazarsınız. Sayfa yalnız Türkçe yayınlanır.</div>
+    ${rehber ? '' : '<label class="alan"><span>İlçe ya da semt adı</span><input class="duz" id="b0" maxlength="40" placeholder="Örn: Üsküdar"></label><label class="alan"><span>Listede adın yanındaki kısa yazı</span><input class="duz" id="b5" maxlength="80" placeholder="Örn: Çarşı, kafe ve ofisler"></label>'}
+    <label class="alan"><span>Sayfa başlığı</span><input class="duz" id="b1" maxlength="100" placeholder="${rehber ? 'Örn: Kartvizit için hangi kağıt seçilmeli?' : 'Örn: Üsküdar’da dijital baskı ve cam filmi'}"></label>
+    <label class="alan"><span>Sayfa adresi</span><input class="duz" id="b2" maxlength="60" inputmode="url" autocapitalize="off"></label><div class="aciklama-not" id="b2g"></div>
+    <label class="alan"><span>Giriş yazısı (1–3 cümle)</span><textarea class="duz" id="b3" rows="3"></textarea></label>
+    <img class="onizleme yok" id="boz" alt=""><button class="dugme tam" id="bfoto">Fotoğraf seç (isteğe bağlı)</button>
+    <label class="alan"><span>Fotoğrafta ne var?</span><input class="duz" id="b4" maxlength="160"></label>
+    <div id="buy"></div><button class="dugme ana tam ara-bosluk" id="bolustur">Oluştur</button><button class="dugme tam ara-bosluk" id="bvz">Vazgeç</button>`, { tam: true });
+  let elle = false; const adres = () => { $('#b2g', p).textContent = 'istanbulprintlab.com/' + kokYol + '/' + ($('#b2', p).value || '…') + '/'; };
+  const oner = () => { if (!elle) { $('#b2', p).value = slug(rehber ? $('#b1', p).value : ($('#b0', p).value ? $('#b0', p).value + ' dijital baski' : '')).replace(/^foto$/, ''); adres(); } };
+  $('#b1', p).oninput = oner; if ($('#b0', p)) $('#b0', p).oninput = oner;
+  $('#b2', p).oninput = () => { elle = true; $('#b2', p).value = $('#b2', p).value.toLocaleLowerCase('tr').replace(/[^a-z0-9-]/g, ''); adres(); };
+  adres();
+  $('#bvz', p).onclick = () => p.remove();
+  $('#bfoto', p).onclick = () => fotoSecVe((h) => { foto = h; const im = $('#boz', p); im.src = URL.createObjectURL(h.blob); im.classList.remove('yok'); $('#bfoto', p).textContent = 'Fotoğrafı değiştir'; });
+  $('#bolustur', p).onclick = async () => {
+    const temiz = (x) => String(x || '').replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim();
+    const baslik = temiz($('#b1', p).value), sl = $('#b2', p).value.trim(), giris = temiz($('#b3', p).value), ac = temiz($('#b4', p).value);
+    const ilce = $('#b0', p) ? temiz($('#b0', p).value) : '', kisa = $('#b5', p) ? temiz($('#b5', p).value) : '';
+    const yolTam = '/' + kokYol + '/' + sl + '/';
+    const dolu = new Set(D.albumler.map((a) => a.sayfa));
+    const hata = !rehber && !ilce ? 'İlçe ya da semt adını yazın.' : !baslik ? 'Sayfa başlığını yazın.' : !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(sl) ? 'Sayfa adresi yalnızca küçük harf, rakam ve tire içerebilir.'
+      : dolu.has(yolTam) || kapaliListe().includes(yolTam) ? 'Bu adres sitede kullanılıyor; başka bir adres yazın.' : !giris ? 'Giriş yazısını yazın.' : foto && !ac ? 'Fotoğrafta ne olduğunu kısaca yazın.' : '';
+    if (hata) { $('#buy', p).innerHTML = `<div class="hata-kutu bosluksuz">${kacir(hata)}</div>`; return; }
+    try { const r = await fetch(yolTam, { method: 'HEAD', cache: 'no-store', redirect: 'manual' }); if (r.status === 200) { $('#buy', p).innerHTML = '<div class="hata-kutu bosluksuz">Bu adreste sitede zaten bir sayfa var; başka bir adres yazın.</div>'; return; } } catch (_) {}
+    const g = foto ? `/img/yuklenen/sayfalar/${sl}-${Date.now().toString(36)}.jpg` : null;
+    const veri = { yol: sl, seo_baslik: '', seo_aciklama: '', ...(rehber ? {} : { ilce, kisa }), baslik, giris, bolumler: [], sss: [], fotolar: g ? [{ gorsel: g, aciklama: ac }] : [] };
+    const id = 'content/' + (rehber ? 'rehberler' : 'semtler') + '/' + sl + '.json';
+    try { await taslakYaz([...D.islemler, { tur: 'yeniSayfa', album: id, veri, dosya: g }], g ? { dosyaEkle: [[g, foto.blob]] } : {}); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+    if (g) D.onizleme[g] = URL.createObjectURL(foto.blob);
+    taslakAlbumleri(D.albumler, 'yeniSayfa');
+    p.remove(); bildir('Sayfa oluşturuldu — şimdi bölümleri yazın.', 3500); git({ ad: 'album', id, sekme: 'metin' });
   };
 }
 
@@ -1259,7 +1322,7 @@ function albumEkrani(id) {
   kok.innerHTML = `<div class="ust"><button class="geri" id="geri" aria-label="Geri">‹</button><h1>${kacir(al.ad)}</h1>
       ${hizmetKapali(al.sayfa) || al.yeni ? '' : `<a class="dugme ust-baglanti" href="${kacir(siteYolu(al.sayfa))}" target="_blank" rel="noopener">Sayfayı aç</a>`}</div>
     ${al.yeni ? `<div class="degisiklik-kutu"><b>Bu sayfa henüz sitede yok.</b> “Yayınla” ile birlikte oluşturulur. ${al.tur === 'vaka' ? 'Metinler sekmesinden ihtiyaç, zorluk ve çözümü yazın; Fotoğraflar sekmesinden kareleri ekleyin.' : 'Metinler sekmesinden maddeleri, özellikleri ve sık sorulan soruları yazın; Fotoğraflar sekmesinden fotoğraf ekleyin.'}<button class="dugme tehlike tam ara-bosluk" id="vakaIptal">${al.tur === 'vaka' ? 'Bu yeni vakayı iptal et' : 'Bu yeni sayfayı iptal et'}</button></div>` : ''}
-    ${hizmetSayfasiMi(al) && !al.yeni ? hizmetDurumKutusu(al.sayfa) : ''}
+    ${kaldirilabilirMi(al) && !al.yeni ? hizmetDurumKutusu(al.sayfa) : ''}
     ${sekmeler.length > 1 ? `<div class="sekmeler" role="tablist">${sekmeler.map(([k, ad]) => `<button role="tab" data-sekme="${k}" aria-selected="${k === sekme}" class="${k === sekme ? 'secili' : ''}">${ad}</button>`).join('')}</div>` : ''}
     ${govde}`;
   $('#geri').onclick = () => history.back();
@@ -1482,6 +1545,17 @@ const SEMA = {
       { yol: ['giris'], ad: 'Giriş yazısı', tip: 'paragraf', ipucu: 'Başlığın altındaki tanıtım paragrafı.' },
       { yol: ['neden'], ad: 'Ürün avantajları', tip: 'liste', oge: 'metin', ogeAd: 'Madde' },
       { yol: ['ozellikler'], ad: 'Teknik özellikler', tip: 'liste', oge: 'cift', ogeAd: 'Özellik', alanlar: [['ad', 'Özellik adı (örn. Malzeme)'], ['deger', 'Değeri']] },
+      { yol: ['sss'], ad: 'Sık sorulan sorular', tip: 'liste', oge: 'sss', ogeAd: 'Soru' },
+    ],
+    google: true,
+  },
+  bilgi: {
+    metin: [
+      { yol: ['ilce'], ad: 'İlçe adı (yalnız semt sayfası)', tip: 'satir', ipucu: 'Listede ve sayfa yolunda görünen kısa ad. Örn: Üsküdar' },
+      { yol: ['kisa'], ad: 'Listede ilçe adının yanındaki kısa yazı (yalnız semt)', tip: 'satir', ipucu: 'Örn: Çarşı, kafe ve ofisler' },
+      { yol: ['baslik'], ad: 'Sayfa başlığı', tip: 'satir', zorunlu: true, ipucu: 'Sayfanın en büyük başlığı.' },
+      { yol: ['giris'], ad: 'Giriş yazısı', tip: 'paragraf', ipucu: 'Başlığın altındaki ilk paragraf.' },
+      { yol: ['bolumler'], ad: 'Bölümler (ara başlık + yazı)', tip: 'liste', oge: 'cift', ogeAd: 'Bölüm', alanlar: [['baslik', 'Ara başlık'], ['yazi', 'Yazı (paragrafları boş satırla ayırın)']] },
       { yol: ['sss'], ad: 'Sık sorulan sorular', tip: 'liste', oge: 'sss', ogeAd: 'Soru' },
     ],
     google: true,
@@ -1874,7 +1948,7 @@ function listeDuzenle(al, def, ilk) {
     const alanlar = def.oge === 'metin' ? [['_', def.ogeAd]] : def.oge === 'cift' ? def.alanlar : [['soru', 'Soru'], ['cevap', 'Cevap']];
     const deg = (k) => (k === '_' ? o : o[k]) || '';
     const f = perde(`<h2>${n >= 0 ? kacir(def.ogeAd) + ' düzenle' : 'Yeni ' + kacir(def.ogeAd.toLocaleLowerCase('tr'))}</h2>
-      ${alanlar.map(([k, ad]) => `<label class="alan"><span>${kacir(ad)}</span>${k === 'cevap' || k === 'm' || (def.oge === 'metin' && String(deg(k)).length > 60) ? `<textarea class="duz" rows="5" data-k="${k}">${kacir(deg(k))}</textarea>` : `<input class="duz" data-k="${k}" value="${kacir(deg(k))}">`}</label>`).join('')}
+      ${alanlar.map(([k, ad]) => `<label class="alan"><span>${kacir(ad)}</span>${k === 'cevap' || k === 'm' || k === 'yazi' || (def.oge === 'metin' && String(deg(k)).length > 60) ? `<textarea class="duz" rows="5" data-k="${k}">${kacir(deg(k))}</textarea>` : `<input class="duz" data-k="${k}" value="${kacir(deg(k))}">`}</label>`).join('')}
       ${degiskenler(metinleri(o).join(' ')).length ? '<div class="kilit-not">🔒 {{…}} otomatik fiyattır; değiştirmeyin.</div>' : ''}
       <div id="uy2"></div>
       <button class="dugme ana tam" id="tm">Taslağa kaydet</button>
@@ -2167,7 +2241,7 @@ function htmlEkrani(al) {
   }
   kok.innerHTML = `<div class="ust"><button class="geri" id="geri" aria-label="Geri">‹</button><h1>${kacir(al.ad)}</h1>
       ${hizmetKapali(al.sayfa) || al.yeni ? '' : `<a class="dugme ust-baglanti" href="${kacir(siteYolu(al.sayfa))}" target="_blank" rel="noopener">Sayfayı aç</a>`}</div>
-    ${hizmetSayfasiMi(al) ? hizmetDurumKutusu(al.sayfa) : ''}
+    ${kaldirilabilirMi(al) ? hizmetDurumKutusu(al.sayfa) : ''}
     <div class="sekmeler" role="tablist">${(al.googleYok ? [['metin', 'Yazılar ve fotoğraflar']] : [['metin', 'Metinler'], ['google', 'Google']]).map(([k, ad]) => `<button role="tab" data-sekme="${k}" class="${k === sekme ? 'secili' : ''}">${ad}</button>`).join('')}</div>${govde}`;
   $('#geri').onclick = () => history.back();
   kok.querySelectorAll('[data-sekme]').forEach((b) => b.onclick = () => { D.ekran = { ...D.ekran, sekme: b.dataset.sekme }; history.replaceState(D.ekran, ''); ciz(); });
@@ -2795,7 +2869,7 @@ function ceviriCiftleri() {
 function islemOzeti(i) {
   const al = alBul(i.album);
   if (i.tur === 'yeniVaka') return 'Yeni vaka çalışması sayfası: ' + kacir('/projeler/' + i.veri.slug + '/');
-  if (i.tur === 'yeniSayfa') return 'Yeni hizmet sayfası: ' + kacir('/' + i.veri.yol + '/');
+  if (i.tur === 'yeniSayfa') return /^content\/rehberler\//.test(i.album) ? 'Yeni rehber yazısı: ' + kacir('/rehber/' + i.veri.yol + '/') : /^content\/semtler\//.test(i.album) ? 'Yeni semt sayfası: ' + kacir('/istanbul/' + i.veri.yol + '/') : 'Yeni hizmet sayfası: ' + kacir('/' + i.veri.yol + '/');
   if (i.album === 'ceviriler') { const t = sade(String(i.yol[0] || '')); return 'Çeviri düzeltildi: “' + kacir(t.length > 50 ? t.slice(0, 50) + '…' : t) + '”'; }
   if (i.album === 'durum') { const e = new Set(i.eski || []), y = new Set(i.yeni || []); return [...[...y].filter((x) => !e.has(x)).map((x) => 'Siteden kaldırılıyor: ' + kacir(x)), ...[...e].filter((x) => !y.has(x)).map((x) => 'Yeniden açılıyor: ' + kacir(x))].join('<br>') || 'Hizmet durumu'; }
   if (i.tur === 'html') return htmlDegisikligiOzeti(i);

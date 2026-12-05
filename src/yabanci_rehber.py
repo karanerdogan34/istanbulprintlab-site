@@ -73,7 +73,10 @@ def _kaynaklar(dist):
     for k in list(AD) + ['']:
         f = os.path.join(dist, 'rehber', k, 'index.html')
         if os.path.exists(f):
-            out.append((k, open(f, encoding='utf-8').read()))
+            s = open(f, encoding='utf-8').read()
+            if not k:  # dizin: yabancı dilde karşılığı olmayan (panelden yeni eklenen) rehberlerin satırı çıkar
+                s = re.sub(r'<li\b[^>]*>(?:(?!</li>).)*?href="/rehber/([a-z0-9-]+)/"(?:(?!</li>).)*</li>', lambda m: m.group(0) if m.group(1) in AD else '', s, flags=re.S)
+            out.append((k, s))
     return out
 
 
