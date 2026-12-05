@@ -739,7 +739,7 @@ async function sistemDurumu() {
   const sd = $('#sd', p); if (!sd) return;
   sd.outerHTML = `<ul class="liste durum-liste">
     ${satir(site, 'Site', site ? 'Açılıyor' : 'Şu an açılmıyor ya da internet bağlantısı yok')}
-    ${satir(sy ? (sy.durum === 'hata' ? false : sy.durum === 'yayinda' ? true : null) : true, 'Son yayın', sy ? (sy.durum === 'hazirlaniyor' ? 'Hazırlanıyor (1–2 dakika)' : sy.durum === 'hata' ? 'Derleme hatası — site eski haliyle çalışıyor' : 'Yayında') : 'Bekleyen yayın yok')}
+    ${satir(sy ? (sy.durum === 'hata' ? false : sy.durum === 'yayinda' ? true : null) : true, 'Son yayın', sy ? (sy.durum === 'hazirlaniyor' ? 'Hazırlanıyor (1–2 dakika)' : sy.durum === 'hata' ? 'Derleme hatası — site eski haliyle çalışıyor' : 'Yayında') : (() => { const G = gecmisOku(); const g = G[G.length - 1]; return g ? 'Yayında · ' + tarihYaz(g.zaman) : 'Bekleyen yayın yok'; })())}
     ${satir(CEVIRI_HAZIR === null ? null : CEVIRI_HAZIR, 'Otomatik çeviri (Claude)', CEVIRI_HAZIR ? 'Bağlı — yayınlarken 9 dile çevrilir' : 'Bağlı değil')}
     ${satir(null, 'Kartla ödeme', 'PayTR · ayarlar PayTR mağaza panelinde, panelden değişmez')}
     ${satir(null, 'Alan adı', 'istanbulprintlab.com · GoDaddy hesabında')}
@@ -3047,7 +3047,7 @@ function yayinOnay() {
       ${ceviri ? (CEVIRI_HAZIR ? `<div class="aciklama-not perde-not">${ceviri} yazı değişikliği yayınlanırken 9 dile otomatik çevrilecek (Claude). Çeviri yapılamazsa hiçbir şey yayınlanmaz, size sorulur.</div>` : `<div class="uyari">${ceviri} yazı değişikliği yabancı dil sayfalarında da görünen bir yerde. Otomatik çeviri henüz bağlı değil: değişen yazıların yabancı dillerde çoğunlukla eski çevirisi kalır; tamamen yeni eklenen yazılar çevrilene kadar Türkçe görünür.</div>`) : ''}
       ${fiyatVar || iletisimVar ? `<label class="anahtar"><input type="checkbox" id="fkontrol"><span>${fiyatVar ? 'Fiyat değişikliklerini' : 'Değişiklikleri'} kontrol ettim</span></label>` : ''}
       <div id="kontrol">${!kontrolBitti ? '<div class="aciklama-not perde-not2">Kontrol ediliyor: boş yazı, eksik fotoğraf, açılmayan bağlantı…</div>'
-        : !U.length ? '<div class="durum iyi">✓ Kontrol tamam: boş zorunlu yazı yok; fotoğraflar ve bağlantılar yerinde.</div>'
+        : !U.length ? '<div class="durum iyi">✓ Temel kontrol tamam: boş zorunlu yazı yok; fotoğraflar ve bağlantılar yerinde.</div>'
         : `<div class="${agir ? 'hata-kutu' : 'uyari'} bosluksuz"><b>${agir ? 'Yayından önce düzeltilmesi gerekenler' : 'Kontrol uyarıları'}</b><ul>${U.map((x) => `<li>${x.id ? `<button class="bag-dugme" data-git="${kacir(x.id)}">${kacir(x.ad)} ›</button>` : kacir(x.ad)}: ${kacir(x.s)}</li>`).join('')}</ul></div>${agir ? '' : '<label class="anahtar"><input type="checkbox" id="ukontrol"><span>Uyarıları gördüm, yine de yayınla</span></label>'}`}</div>
       <div class="aciklama-not perde-not2">Hepsi tek seferde gönderilir; site yaklaşık 2 dakikada güncellenir. Yayın başarısız olursa değişiklikleriniz taslakta kalır, site eski haliyle çalışmaya devam eder.</div>
       <button class="dugme yesil tam" id="evet" ${!kontrolBitti || agir ? 'disabled' : ''}>Şimdi yayınla</button>
