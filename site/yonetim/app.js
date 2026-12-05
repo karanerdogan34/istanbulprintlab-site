@@ -155,6 +155,7 @@ async function icerikOku(sha) {
   if (r.yb) dosyalar['content/yabanci.json'] = { text: r.yb.text, oid: r.yb.oid };
   if (r.yn) dosyalar['content/yonlendirmeler.json'] = { text: r.yn.text, oid: r.yn.oid };
   if (r.yz) dosyalar['content/yazilar.json'] = { text: r.yz.text, oid: r.yz.oid };
+  if (r.dz) dosyalar['content/duzen.json'] = { text: r.dz.text, oid: r.dz.oid };
   dosyalar._htmlListe = { hi: r.hi && r.hi.entries, hr: r.hr && r.hr.entries };
   for (const e of (r.s?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/sayfalar/' + e.name] = e.object;
   for (const e of (r.hz?.entries || [])) if (e.name.endsWith('.json')) dosyalar['content/hizmetler/' + e.name] = e.object;
@@ -206,6 +207,8 @@ function albumleriKur(dosyalar) {
   if (yn) A.push({ id: 'yonlendirmeler', tur: 'yonlendirmeler', ad: 'Adres yönlendirmeleri', aciklama: 'Eski ya da yanlış bir adrese gelen ziyaretçiyi doğru sayfaya gönderir', yol: 'content/yonlendirmeler.json', alan: null, sayfa: '/', oid: yn.oid, veri: JSON.parse(yn.text) });
   const yb = dosyalar['content/yabanci.json'];
   if (yb) A.push({ id: 'yabanci', tur: 'yabanci', ad: 'Yabancı dillere özel bölümler', aciklama: 'Yalnız yabancı dil ana sayfalarında: ülkelere kargo ve “İstanbul’a mı geliyorsunuz?”', yol: 'content/yabanci.json', alan: null, sayfa: '/en/#kargo-ulkeler', oid: yb.oid, veri: JSON.parse(yb.text) });
+  const dz = dosyalar['content/duzen.json'];
+  if (dz) A.push({ id: 'duzen', tur: 'duzen', ad: 'Sayfa düzeni', aciklama: 'Sayfadan kaldırılan, yeri değişen öğeler ve bağlantı adresleri (görsel düzenlemeden)', yol: 'content/duzen.json', alan: null, sayfa: '/', oid: dz.oid, veri: JSON.parse(dz.text) });
   const yz = dosyalar['content/yazilar.json'];
   if (yz) A.push({ id: 'yazilar', tur: 'yazilar', ad: 'Sabit yazılar', aciklama: 'Düğmeler, form etiketleri, alt kısım gibi kendi alanı olmayan yazılar (görsel düzenlemeden)', yol: 'content/yazilar.json', alan: null, sayfa: '/', oid: yz.oid, veri: JSON.parse(yz.text) });
   const gr = dosyalar['content/gorunum.json'];
@@ -1755,6 +1758,7 @@ const SEMA = {
   },
   iletisim: { metin: [], google: false }, // alanlar ILETISIM_ALANLARI'nda (aşağıda)
   durum: { metin: [{ yol: ['kapali'], ad: 'Kapalı hizmetler', tip: 'liste', oge: 'metin', ogeAd: 'Sayfa' }] },
+  duzen: { metin: [], google: false },
   yonlendirmeler: { metin: [
       { yol: ['kurallar'], ad: 'Yönlendirmeler', tip: 'liste', oge: 'kart', ogeAd: 'Yönlendirme', baslikAlan: 'eski', ozet: (o) => o.eski + ' → ' + o.yeni + (o.kalici === false ? ' · geçici' : ''),
         alanlar: [['eski', 'Eski adres (örn. /eski-sayfa/ ya da https://www.istanbulprintlab.com/eski-sayfa/)', 'adres'], ['yeni', 'Gideceği adres (örn. /sticker-baski/)', 'adres'], ['kalici', 'Kalıcı yönlendirme (eski adres bir daha kullanılmayacaksa açık bırakın; geçiciyse kapatın)', 'anahtar']],
@@ -3021,6 +3025,7 @@ function islemOzeti(i) {
   if (i.tur === 'yeniVaka') return 'Yeni vaka çalışması sayfası: ' + kacir('/projeler/' + i.veri.slug + '/');
   if (i.tur === 'yeniSayfa') return /^content\/rehberler\//.test(i.album) ? 'Yeni rehber yazısı: ' + kacir('/rehber/' + i.veri.yol + '/') : /^content\/semtler\//.test(i.album) ? 'Yeni semt sayfası: ' + kacir('/istanbul/' + i.veri.yol + '/') : 'Yeni hizmet sayfası: ' + kacir('/' + i.veri.yol + '/');
   if (i.album === 'ceviriler') { const t = sade(String(i.yol[0] || '').replace(/^en:/, '')); return 'Çeviri düzeltildi: “' + kacir(t.length > 50 ? t.slice(0, 50) + '…' : t) + '”'; }
+  if (i.album === 'duzen') { const E = new Set((i.eski || []).map((o) => o.id)); const Y = i.yeni || []; const Ys = new Set(Y.map((o) => o.id)); return [...Y.filter((o) => !E.has(o.id)).map((o) => kacir((o.t === 'sil' ? 'Kaldırılıyor · ' : o.t === 'tasi' ? (o.yon < 0 ? 'Yukarı taşınıyor · ' : 'Aşağı taşınıyor · ') : '') + (o.o || '') + ' (' + o.sayfa + (o.diller && o.diller.length ? ' + ' + o.diller.length + ' dil' : '') + ')')), ...(i.eski || []).filter((o) => !Ys.has(o.id)).map((o) => 'Geri alınıyor: ' + kacir(o.o || ''))].join('<br>') || 'Sayfa düzeni'; }
   if (i.album === 'durum' && i.yol && i.yol[0] === 'hedef') { const Y = i.yeni || {}, E = i.eski || {}; return Object.keys({ ...E, ...Y }).filter((k) => Y[k] !== E[k]).map((k) => Y[k] ? 'Yönlendirme: ' + kacir(k) + ' → ' + kacir(Y[k]) : 'Yönlendirme kaldırıldı: ' + kacir(k)).join('<br>') || 'Yönlendirme'; }
   if (i.album === 'durum') { const e = new Set(i.eski || []), y = new Set(i.yeni || []); return [...[...y].filter((x) => !e.has(x)).map((x) => 'Siteden kaldırılıyor: ' + kacir(x)), ...[...e].filter((x) => !y.has(x)).map((x) => 'Yeniden açılıyor: ' + kacir(x))].join('<br>') || 'Hizmet durumu'; }
   if (i.tur === 'html') return htmlDegisikligiOzeti(i);
@@ -3592,10 +3597,11 @@ function gvCubuk() {
   $('#gv-liste').onclick = () => git({ ad: 'ana' });
   $('#gv-ayar').onclick = gvAyarlar;
   $('#gv-sayfa').onchange = (e) => gvSayfaAc(e.target.value);
-  u.querySelectorAll('[data-kip]').forEach((b) => b.onclick = () => { GV.kip = b.dataset.kip; gvSakla(); gvCubuk(); gvKipUygula(); });
+  u.querySelectorAll('[data-kip]').forEach((b) => b.onclick = () => { GV.kip = b.dataset.kip; gvSecimKaldir(); gvSakla(); gvCubuk(); gvKipUygula(); });
 }
 
 function gvSayfaAc(y) {
+  gvSecimKaldir();
   y = String(y || '/').replace(/[?#].*$/, ''); if (!y.endsWith('/')) y += '/';
   GV.sayfa = y; gvSakla();
   const r = $('#gv-kok'); if (r) r.dataset.sayfa = '';
@@ -3665,19 +3671,248 @@ function gvTik(e, d) {
     gvSayfaAc(u.pathname);
     return;
   }
-  // Düzenle kipi: hiçbir bağlantı/düğme çalışmaz; dokunulan öğe düzenlenir.
+  // Düzenle kipi: hiçbir bağlantı/düğme çalışmaz; dokunulan öğe seçilir, altta araç çubuğu açılır.
   const ogeli = e.target.closest && e.target.closest('[data-ipl],[data-y],img[data-g],.ipl-fiyat');
   const sss = e.target.closest && e.target.closest('summary');
   if (!ogeli && sss) return; // SSS açılıp kapanabilsin
   e.preventDefault(); e.stopPropagation();
-  if (!ogeli) {
-    const t = (e.target.textContent || '').trim();
-    if (t) bildir('Bu öğe panelden değişmiyor. Claude’a iletin: “' + t.slice(0, 40) + '”', 4000);
-    return;
+  const hedef = ogeli || (e.target.nodeType === 1 && !/^(HTML|BODY)$/.test(e.target.tagName) ? e.target : null);
+  if (!hedef) return;
+  gvSec(hedef, d);
+}
+
+// ---------- Dokunma araç çubuğu: seçilen öğeyi düzenle, kopyala, taşı, sil, bağlantısını değiştir ----------
+// Listeye bağlı öğeler (kart, SSS, galeri, menü, madde) kendi listelerinde değişir; böylece çeviri ve veri yapısı bozulmaz.
+// Listeye bağlı olmayan öğeler content/duzen.json'a "düzen işlemi" olarak yazılır ve derlemede src/panel_duzen.py ile
+// aynı kuralla uygulanır. Korumalı alanlar (site/yonetim/koruma.json: hesaplayıcı, form, sipariş/ödeme) hiçbir işleme açılmaz.
+let GV_KORUMA = null; let GV_KORUMA_YUK = null;
+const gvKorumaYukle = () => GV_KORUMA_YUK || (GV_KORUMA_YUK = fetch('/yonetim/koruma.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((j) => { GV_KORUMA = j || { sayfalar: ['.'], secici: [] }; return GV_KORUMA; }));
+const gvSayfaKorumali = (yol = GV.sayfa) => !GV_KORUMA || GV_KORUMA.sayfalar.some((d) => new RegExp(d).test(yol));
+function gvKorumali(el) { // panel_koruma.oge_korumali ile aynı
+  if (!el || !GV_KORUMA || /^(HTML|HEAD|BODY)$/.test(el.tagName)) return true;
+  for (const s of GV_KORUMA.secici) { try { if (el.matches(s) || el.querySelector(s) || (el.parentElement && el.parentElement.closest(s))) return true; } catch (_) {} }
+  return false;
+}
+const gvIpl = (e) => { const v = e && e.getAttribute && e.getAttribute('data-ipl'); if (!v) return null; const i = v.indexOf('|'); if (i < 0) return null; try { return { al: v.slice(0, i), yol: JSON.parse(v.slice(i + 1)), v }; } catch (_) { return null; } };
+const LISTE_DISI = new Set(['fiyatlar', 'siparisFiyat', 'metinler', 'durum', 'ceviriler', 'yazilar', 'gorunum', 'iletisim', 'yonlendirmeler', 'duzen', 'yabanci', 'ceviri', 'yazi']);
+const gvMetin = (e) => (e.textContent || '').replace(/\s+/g, ' ').trim();
+
+// Dokunulan öğe bir listenin elemanının içindeyse: { al, lp (liste yolu), i (sıra), oge (elemanın tamamı) }
+function gvListeBaglami(el) {
+  const c = el.hasAttribute('data-ipl') ? el : el.querySelector('[data-ipl]'); const p = gvIpl(c);
+  if (!p || LISTE_DISI.has(p.al)) return null;
+  let k = -1; p.yol.forEach((x, n) => { if (typeof x === 'number') k = n; }); if (k < 0) return null;
+  const al = alBul(p.al); if (!al) return null;
+  const lp = p.yol.slice(0, k), i = p.yol[k], lpS = JSON.stringify(lp);
+  const ayniListe = (e) => { const q = gvIpl(e); return q && q.al === p.al && q.yol.length > k && typeof q.yol[k] === 'number' && JSON.stringify(q.yol.slice(0, k)) === lpS; };
+  let oge = c;
+  while (oge.parentElement && oge.parentElement.tagName !== 'BODY') {
+    const par = oge.parentElement;
+    if ([...par.querySelectorAll('[data-ipl]')].some((e) => ayniListe(e) && gvIpl(e).yol[k] !== i)) break;
+    oge = par;
   }
+  if (oge !== el && !oge.contains(el)) return null; // seçilen öğe listenin tamamını kapsıyor
+  const L = yolAl(gorunenAlbum(al).veri, lp);
+  if (!Array.isArray(L) || i >= L.length) return null;
+  return { al, lp, i, k, oge, L };
+}
+
+// Listeye bağlı olmayan öğe için düzen kaydı (panel_duzen.py ile aynı bulma kuralı)
+function gvDuzenBaglami(el, d) {
+  if (gvSayfaKorumali() || gvKorumali(el)) return null;
+  const adaylar = [...(el.hasAttribute('data-ipl') ? [el] : []), ...el.querySelectorAll('[data-ipl]')].filter((e) => gvIpl(e));
+  const sayisiz = (e) => !gvIpl(e).yol.some((x) => typeof x === 'number');
+  const tr = gvDil() === 'tr';
+  const capa = tr ? (adaylar.find((e) => sayisiz(e) && gvIpl(e).al !== 'yazi') || adaylar.find(sayisiz)) : adaylar.find((e) => gvIpl(e).al === 'ceviri');
+  if (!capa) return null;
+  const v = capa.getAttribute('data-ipl');
+  const sira = [...d.querySelectorAll('[data-ipl]')].filter((x) => x.getAttribute('data-ipl') === v).indexOf(capa);
+  let yukari = 0; for (let x = capa; x !== el; x = x.parentElement) yukari++;
+  const op = { sayfa: GV.sayfa, capa: v, sira, yukari, e: el.tagName.toLowerCase() };
+  if (tr) { // yabancı dil karşılıklarında bulmak için çapanın yayındaki Türkçe yazısı
+    const p = gvIpl(capa); let yazi = '';
+    if (p.al === 'yazi') yazi = String(p.yol[0] || '');
+    else { const al = alBul(p.al); const x = al && yolAl(al.veri, p.yol); if (typeof x === 'string') yazi = sade(x).replace(/\s+/g, ' ').trim(); }
+    if (yazi) { op.yazi = yazi; op.yazi_sira = [...d.querySelectorAll('[data-ipl]')].filter((x) => x.compareDocumentPosition(capa) & 4 && gvMetin(x) === gvMetin(capa)).length; }
+  }
+  return op;
+}
+// panel_duzen.bul ile aynı
+function gvDuzenBul(doc, op, dil) {
+  let aday, n;
+  if (!dil) { aday = [...doc.querySelectorAll('[data-ipl]')].filter((x) => x.getAttribute('data-ipl') === op.capa); n = op.sira || 0; }
+  else { if (!op.yazi) return null; const a = 'ceviri|' + JSON.stringify([op.yazi]); aday = [...doc.querySelectorAll('[data-ipl]')].filter((x) => x.getAttribute('data-ipl') === a); n = op.yazi_sira || 0; }
+  let o = aday[n]; if (!o) return null;
+  for (let j = 0; j < (op.yukari || 0); j++) { o = o.parentElement; if (!o) return null; }
+  return o.tagName.toLowerCase() === op.e ? o : null;
+}
+function gvDuzenUygula(doc, op, dil, sakla) {
+  const o = gvDuzenBul(doc, op, dil); if (!o || gvKorumali(o)) return false;
+  if (op.t === 'sil') { if (sakla) sakla(o.parentElement); o.remove(); return true; }
+  if (op.t === 'tasi') {
+    const k = op.yon < 0 ? o.previousElementSibling : o.nextElementSibling; if (!k || gvKorumali(k)) return false;
+    if (sakla) sakla(o.parentElement);
+    if (op.yon < 0) k.before(o); else k.after(o); return true;
+  }
+  if (op.t === 'baglanti') { if (o.tagName !== 'A') return false; if (sakla) sakla(o.parentElement); o.setAttribute('href', op.href); return true; }
+  return false;
+}
+const duzenAl = () => alBul('duzen');
+
+// Seçim ve araç çubuğu
+let GV_SECILI = null;
+function gvSecimKaldir() {
+  const ifr = $('#gv-ifr'); let d; try { d = ifr && ifr.contentDocument; } catch (_) { d = null; }
+  if (d) d.querySelectorAll('.ipl-secili').forEach((x) => x.classList.remove('ipl-secili'));
+  GV_SECILI = null; const a = $('#gv-arac'); if (a) a.remove();
+}
+const OGE_ADI = { H1: 'Ana başlık', H2: 'Başlık', H3: 'Alt başlık', H4: 'Alt başlık', P: 'Paragraf', A: 'Bağlantı / düğme', BUTTON: 'Düğme', IMG: 'Fotoğraf', LI: 'Madde', UL: 'Liste', OL: 'Liste', SECTION: 'Bölüm', HEADER: 'Üst kısım', FOOTER: 'Alt kısım', NAV: 'Menü', FIGURE: 'Fotoğraf kutusu', DETAILS: 'Soru', SUMMARY: 'Soru', BLOCKQUOTE: 'Alıntı', ARTICLE: 'Kart' };
+const ogeAdi = (e) => OGE_ADI[e.tagName] || (e.children.length > 2 ? 'Bölüm' : 'Öğe');
+async function gvSec(el, d) {
+  await gvKorumaYukle();
   d.querySelectorAll('.ipl-secili').forEach((x) => x.classList.remove('ipl-secili'));
-  ogeli.classList.add('ipl-secili');
-  gvAc(ogeli, d);
+  el.classList.add('ipl-secili'); GV_SECILI = el;
+  const duzenlenir = el.matches('[data-ipl],[data-y],img[data-g],.ipl-fiyat');
+  const LB = gvListeBaglami(el);
+  const DB = LB ? null : gvDuzenBaglami(el, d);
+  const a = el.tagName === 'A' ? el : (el.closest('a') || (el.querySelectorAll('a').length === 1 && !el.querySelector('img,h1,h2,h3,p') ? el.querySelector('a') : null));
+  const korumali = gvSayfaKorumali() || gvKorumali(el);
+  const B = [];
+  if (duzenlenir) B.push(['duzenle', 'Düzenle', 'ana']);
+  if (a && !gvKorumali(a) && !gvSayfaKorumali()) B.push(['baglanti', 'Bağlantı adresi']);
+  if (LB) {
+    const kart = LB.al.id === 'anasayfa' && esit(LB.lp, UD_YOL);
+    if (!kart) B.push(['kopya', 'Kopyasını ekle']);
+    B.push(['yukari', '↑'], ['asagi', '↓'], ['sil', 'Sil', 'tehlike']);
+  } else if (DB) B.push(['yukari', '↑'], ['asagi', '↓'], ['sil', 'Sil', 'tehlike']);
+  const ust = el.parentElement && !/^(BODY|HTML)$/.test(el.parentElement.tagName) ? el.parentElement : null;
+  if (ust) B.push(['ust', 'Üst öğeyi seç']);
+  B.push(['kapat', '×']);
+  const not = LB ? `Liste öğesi (${LB.i + 1}/${LB.L.length})` : DB ? '' : korumali ? 'Korumalı alan: yalnız yazı ve fotoğraf değişir' : '';
+  let ar = $('#gv-arac'); if (!ar) { ar = document.createElement('div'); ar.id = 'gv-arac'; ar.className = 'gv-arac'; document.body.appendChild(ar); }
+  ar.innerHTML = `<div class="gv-arac-bas">${kacir(ogeAdi(LB ? LB.oge : el))}${gvMetin(el) ? ' · “' + kacir(gvMetin(el).slice(0, 40)) + (gvMetin(el).length > 40 ? '…' : '') + '”' : ''}${not ? ' · ' + kacir(not) : ''}</div>
+    <div class="gv-arac-d">${B.map(([k, t, c]) => `<button data-a="${k}" class="${c || ''}">${kacir(t)}</button>`).join('')}</div>`;
+  ar.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => gvAracIslem(b.dataset.a, el, d, LB, DB, a, ust));
+}
+async function gvAracIslem(k, el, d, LB, DB, a, ust) {
+  if (k === 'kapat') return gvSecimKaldir();
+  if (k === 'ust') return gvSec(ust, d);
+  if (k === 'duzenle') { gvSecimKaldir(); el.classList.add('ipl-secili'); return gvAc(el, d); }
+  if (k === 'baglanti') return gvBaglanti(a, d);
+  if (LB) return gvListeIslem(k, LB, d);
+  if (DB) return gvDuzenIslem(k, DB, el, d);
+}
+async function gvListeIslem(k, LB, d) {
+  const { al, lp, i } = LB; const L = kopya(yolAl(gorunenAlbum(al).veri, lp));
+  if (k === 'sil') {
+    if (al.id === 'anasayfa' && esit(lp, UD_YOL) && L[i] && L[i].tur !== 'sayfa') return hataPenceresi('Silinmez', 'Fiyat hesaplayıcılı ürün kartı silinmez; ana sayfada gizleyebilirsiniz (karta dokunun → Düzenle).');
+    if (L.length <= 1) return hataPenceresi('Silinmez', 'Listenin son öğesi silinemez. Bölümü kaldırmak için bölümü seçin.');
+    if (!confirm('Bu öğe silinsin mi? (Yayınlamadan önce geri alabilirsiniz.)')) return;
+    L.splice(i, 1);
+  } else if (k === 'kopya') L.splice(i + 1, 0, kopya(L[i]));
+  else if (k === 'yukari') { if (i === 0) return bildir('Zaten en üstte.'); [L[i - 1], L[i]] = [L[i], L[i - 1]]; }
+  else if (k === 'asagi') { if (i >= L.length - 1) return bildir('Zaten en altta.'); [L[i + 1], L[i]] = [L[i], L[i + 1]]; }
+  try { await alanKaydet(al, { yol: lp, ad: 'Liste', tip: 'yapi' }, L); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+  gvSecimKaldir(); gvOnizleme(); yayinCubugu();
+  bildir(k === 'kopya' ? 'Kopya eklendi — yazısına dokunup değiştirin' : 'Kaydedildi — yayınlayınca sitede değişir');
+}
+async function gvDuzenIslem(k, DB, el, d) {
+  const al = duzenAl(); if (!al) return hataPenceresi('Yapılamadı', 'Düzen dosyası bulunamadı.');
+  const op = { ...DB, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: k === 'sil' ? 'sil' : 'tasi', o: ogeAdi(el) + (gvMetin(el) ? ': ' + gvMetin(el).slice(0, 50) : '') };
+  if (op.t === 'tasi') { op.yon = k === 'yukari' ? -1 : 1; const kk = op.yon < 0 ? el.previousElementSibling : el.nextElementSibling; if (!kk) return bildir('Bu yönde taşınacak yer yok.'); if (gvKorumali(kk)) return bildir('Yanındaki öğe korumalı alan; yer değiştirilemez.'); }
+  if (op.t === 'sil' && !confirm(`Bu ${ogeAdi(el).toLowerCase()} sayfadan kaldırılsın mı? (Yayınlamadan önce geri alabilirsiniz.)`)) return;
+  if (!(await gvDilKontrol(op, d))) return;
+  const L = [...(gorunenAlbum(al).veri.islemler || []), op];
+  try { await alanKaydet(al, { yol: ['islemler'], ad: 'Sayfa düzeni', tip: 'yapi' }, L); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+  gvSecimKaldir(); gvOnizleme(); yayinCubugu();
+  bildir('Kaydedildi — yayınlayınca sitede değişir');
+}
+// Türkçe sayfadaki işlemin yabancı dil karşılıklarında bulunup bulunmadığı önceden denetlenir; sonuç kullanıcıya gösterilir.
+async function gvDilKontrol(op, d) {
+  if (gvDil() !== 'tr') { op.diller = []; return true; }
+  const L = [...d.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, (() => { try { return new URL(l.href).pathname; } catch (_) { return ''; } })()]).filter(([h, y]) => GV_DILLER[h] && y.startsWith('/' + h + '/'));
+  if (!L.length) { op.diller = []; return true; }
+  bildir('Yabancı dil sayfaları kontrol ediliyor…', 2500);
+  const bulunan = [], yok = [];
+  await Promise.all(L.map(async ([dl, y]) => {
+    try { const h = await fetch(y + '?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')); const doc = new DOMParser().parseFromString(h, 'text/html'); (gvDuzenBul(doc, op, dl) ? bulunan : yok).push(dl); } catch (_) { yok.push(dl); }
+  }));
+  op.diller = bulunan.sort();
+  if (!yok.length) return true;
+  return new Promise((coz) => {
+    const p = perde(`<h2>Yabancı dil sayfaları</h2><div class="aciklama-not perde-not2">Bu değişiklik Türkçe sayfada yapılacak. ${bulunan.length ? `Aynı öğe şu dillerde de bulundu ve orada da uygulanacak: <b>${bulunan.map((x) => GV_DILLER[x]).join(', ')}</b>. ` : ''}Şu dillerin sayfası farklı hazırlanmış, aynı öğe bulunamadı: <b>${yok.map((x) => GV_DILLER[x]).join(', ')}</b>. Bu dillerde sayfa değişmez; isterseniz o dilin sayfasını açıp orada ayrıca yapabilirsiniz.</div>
+      <button class="dugme ana tam ara-bosluk" id="dk-evet">Türkçede${bulunan.length ? ' ve bulunan dillerde' : ''} uygula</button><button class="dugme tam ara-bosluk" id="dk-hayir">Vazgeç</button>`, { tam: true });
+    $('#dk-evet', p).onclick = () => { p.remove(); coz(true); };
+    $('#dk-hayir', p).onclick = () => { p.remove(); coz(false); };
+  });
+}
+async function gvBaglanti(a, d) {
+  const p = gvIpl(a);
+  if (p && p.al === 'menu') { const al = alBul('menu'); const def = al && yolDef(al, [...p.yol.slice(0, -1), 'adres']); if (def) return alanDuzenle(al, def); }
+  const DB = gvDuzenBaglami(a, d); if (!DB) return hataPenceresi('Değiştirilemez', 'Bu bağlantı korumalı bir alanda ya da panelde bağlı değil.');
+  const h = a.getAttribute('href') || '';
+  const pp = perde(`<h2>Bağlantı adresi</h2><div class="aciklama-not perde-not2">Site içi sayfa için /sticker-baski/ gibi; dış site için https:// ile başlayan adres; telefon için tel:+90…; e-posta için mailto:… yazın.${gvDil() === 'tr' ? ' Yabancı dil sayfalarında aynı bağlantı, gideceği sayfanın o dildeki karşılığına bağlanır.' : ''}</div>
+    <label class="alan"><span>Adres</span><input class="duz" id="bg1" value="${kacir(h)}" autocapitalize="off" inputmode="url"></label><div id="bguy"></div>
+    <button class="dugme ana tam ara-bosluk" id="bgk">Taslağa kaydet</button><button class="dugme tam ara-bosluk" id="bgv">Vazgeç</button>`, { tam: true });
+  $('#bgv', pp).onclick = () => pp.remove();
+  $('#bgk', pp).onclick = async () => {
+    const v = $('#bg1', pp).value.trim(); const hata = (t) => { $('#bguy', pp).innerHTML = `<div class="hata-kutu bosluksuz">${kacir(t)}</div>`; };
+    if (v === h) return pp.remove();
+    if (!/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(v) || /^javascript/i.test(v) || /["<>\s]/.test(v)) return hata('Adres geçerli değil.');
+    if (v.startsWith('/') && !v.startsWith('//')) { const ok = await fetch(v.split('#')[0] || '/', { method: 'HEAD', cache: 'no-store' }).then((r) => r.ok).catch(() => false); if (!ok) return hata('Sitede bu adreste bir sayfa yok. Adresi kontrol edin.'); }
+    const al = duzenAl(); if (!al) return hata('Düzen dosyası bulunamadı.');
+    const op = { ...DB, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: 'baglanti', href: v, o: 'Bağlantı: ' + gvMetin(a).slice(0, 40) + ' → ' + v };
+    pp.remove();
+    if (!(await gvDilKontrol(op, d))) return;
+    try { await alanKaydet(al, { yol: ['islemler'], ad: 'Sayfa düzeni', tip: 'yapi' }, [...(gorunenAlbum(al).veri.islemler || []), op]); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+    gvSecimKaldir(); gvOnizleme(); yayinCubugu(); bildir('Kaydedildi — yayınlayınca sitede değişir');
+  };
+}
+
+// Önizleme: taslaktaki liste değişiklikleri (sıra, kopya, silme) ve düzen işlemleri sayfada gösterilir.
+function gvYapiOnizle(d, sakla) {
+  // 1) Listeler
+  const albumler = new Set(D.islemler.map((x) => x.album));
+  for (const id of albumler) {
+    if (LISTE_DISI.has(id)) continue;
+    const al = alBul(id); if (!al) continue;
+    const els = [...d.querySelectorAll('[data-ipl]')].map((e) => [e, gvIpl(e)]).filter(([, p]) => p && p.al === id);
+    const listeler = new Map();
+    for (const [, p] of els) p.yol.forEach((x, k) => { if (typeof x === 'number') { const lp = p.yol.slice(0, k); listeler.set(JSON.stringify(lp), lp); } });
+    for (const lp of listeler.values()) {
+      const yeni = yolAl(gorunenAlbum(al).veri, lp), eski = yolAl(al.veri, lp);
+      if (!Array.isArray(yeni) || !Array.isArray(eski) || esit(yeni, eski)) continue;
+      const k = lp.length, lpS = JSON.stringify(lp);
+      const uyan = (e, i) => { const q = gvIpl(e); return q && q.al === id && q.yol.length > k && q.yol[k] === i && JSON.stringify(q.yol.slice(0, k)) === lpS; };
+      const ogeBul = (i) => { const c = [...d.querySelectorAll('[data-ipl]')].find((e) => uyan(e, i)); if (!c) return null; let o = c; while (o.parentElement && o.parentElement.tagName !== 'BODY' && ![...o.parentElement.querySelectorAll('[data-ipl]')].some((e) => { const q = gvIpl(e); return q && q.al === id && q.yol.length > k && typeof q.yol[k] === 'number' && q.yol[k] !== i && JSON.stringify(q.yol.slice(0, k)) === lpS; })) o = o.parentElement; return o; };
+      const O = eski.map((_, i) => ogeBul(i));
+      if (O.some((o) => !o) || O.some((o) => o.parentElement !== O[0].parentElement)) continue;
+      // yeni sıradaki her öğenin eski karşılığı: önce birebir aynı içerik, sonra aynı sıra
+      const es = eski.map((x) => JSON.stringify(x)), kullan = new Set(), M = [];
+      yeni.forEach((x, n) => { const j = es.findIndex((s, i) => s === JSON.stringify(x) && !kullan.has(i)); if (j >= 0) { M[n] = j; kullan.add(j); } });
+      yeni.forEach((x, n) => { if (M[n] != null) return; const j = es.findIndex((s) => s === JSON.stringify(x)); M[n] = j >= 0 ? j : (n < eski.length && !kullan.has(n) ? n : 0); kullan.add(M[n]); });
+      const par = O[0].parentElement; sakla(par);
+      const temiz = O.map((o) => o.cloneNode(true)); const isaret = d.createComment('ipl'); par.insertBefore(isaret, O[0]);
+      O.forEach((o) => o.remove());
+      const ilkKez = new Set();
+      M.forEach((j, n) => {
+        const node = ilkKez.has(j) ? temiz[j].cloneNode(true) : O[j]; ilkKez.add(j);
+        [node, ...node.querySelectorAll('[data-ipl]')].forEach((e) => { const q = gvIpl(e); if (q && q.al === id && uyan(e, j)) { q.yol[k] = n; e.setAttribute('data-ipl', id + '|' + JSON.stringify(q.yol)); } });
+        node.classList.add('ipl-degisti'); par.insertBefore(node, isaret);
+      });
+      isaret.remove();
+    }
+  }
+  // 2) Düzen işlemleri (taslakta olanlar; yayındakiler sayfanın kendisinde zaten var)
+  const dz = duzenAl(); if (!dz) return;
+  const yayinda = new Set((dz.veri.islemler || []).map((o) => o.id));
+  const dl = gvDil(); let trYol = GV.sayfa;
+  if (dl !== 'tr') { const l = d.querySelector('link[rel=alternate][hreflang=tr]'); try { trYol = l ? new URL(l.href).pathname : null; } catch (_) { trYol = null; } }
+  for (const op of gorunenAlbum(dz).veri.islemler || []) {
+    if (yayinda.has(op.id)) continue;
+    if (op.sayfa === GV.sayfa) gvDuzenUygula(d, op, null, sakla);
+    else if (dl !== 'tr' && op.sayfa === trYol && (op.diller || []).includes(dl)) gvDuzenUygula(d, op, dl, sakla);
+  }
 }
 
 // Dokunulan öğenin düzenleyicisi
@@ -3784,6 +4019,7 @@ function gvOnizleme() {
   // Önce önceki önizlemeleri geri al (değişiklik geri alınmış olabilir)
   for (const [e, o] of ilk) { if (e.tagName === 'IMG' || e.tagName === 'SOURCE') { if (o.s != null) e.setAttribute('src', o.s); if (o.ss != null) e.setAttribute('srcset', o.ss); } else e.innerHTML = o.h; }
   ilk.clear();
+  try { gvYapiOnizle(d, sakla); } catch (er) { console.warn('yapı önizlemesi', er); }
   for (const e of d.querySelectorAll('[data-ipl]')) {
     const v = e.getAttribute('data-ipl'); const i = v.indexOf('|'); const alId = v.slice(0, i); let yol; try { yol = JSON.parse(v.slice(i + 1)); } catch (_) { continue; }
     if (alId === 'yazi') {

@@ -1075,6 +1075,8 @@ def main():
     import ceviriler_en
     print('Panelden düzeltilen yabancı dil yazısı (İngilizce kaynaklı) uygulanan sayfa:', ceviriler_en.uygula(DIST))
     panel_isaret.yabanci_uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
+    import panel_duzen
+    print('Panelden sayfa düzeni işlemi (uygulanan, uygulanamayan):', panel_duzen.uygula(DIST))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)
