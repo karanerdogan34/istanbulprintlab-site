@@ -623,14 +623,15 @@ function hizmetSecenekleri() {
   return L.sort((a, b) => a[1].localeCompare(b[1], 'tr'));
 }
 const sayfaAdi = (yol) => { const a = D.albumler.find((x) => x.sayfa === yol && hizmetSayfasiMi(x)); return a ? a.ad + ' · ' + yol : yol; };
+const hedefYazi = (yol, varsayilan) => { const a = durumAl(); const h = a && (gorunenAlbum(a).veri.hedef || {})[yol]; return h ? h + ' sayfasına' : varsayilan; };
 function hizmetDurumKutusu(yol) {
   if (!durumAl()) return '';
   const bilgi = /^\/(rehber|istanbul)\//.test(yol); const liste = yol.startsWith('/rehber/') ? 'Rehber listesine' : 'Hizmet bölgeleri listesine';
   if (bilgi) return hizmetKapali(yol)
-    ? `<div class="uyari kapali-kutu"><b>Bu sayfa sitede kapalı.</b> Sayfa görünmüyor, adresi ${liste.replace('listesine', 'listesine')} yönleniyor; listelerdeki bağlantısı kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">Sayfayı yeniden aç</button></div>`
+    ? `<div class="uyari kapali-kutu"><b>Bu sayfa sitede kapalı.</b> Sayfa görünmüyor, adresi ${kacir(hedefYazi(yol, liste))} yönleniyor; listelerdeki bağlantısı kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">Sayfayı yeniden aç</button></div>`
     : `<button class="dugme tehlike ekle-dar ara-bosluk" data-hizmet-kapat="${kacir(yol)}">Bu sayfayı siteden kaldır (silinmez; sonra yeniden açabilirsiniz)</button>`;
   return hizmetKapali(yol)
-    ? `<div class="uyari kapali-kutu"><b>Bu hizmet sitede kapalı.</b> Sayfa görünmüyor, adresi ana sayfaya yönleniyor; menü ve kartlardaki bağlantıları kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">Hizmeti yeniden aç</button></div>`
+    ? `<div class="uyari kapali-kutu"><b>Bu hizmet sitede kapalı.</b> Sayfa görünmüyor, adresi ${kacir(hedefYazi(yol, 'ana sayfaya'))} yönleniyor; menü ve kartlardaki bağlantıları kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">Hizmeti yeniden aç</button></div>`
     : `<button class="dugme tehlike ekle-dar ara-bosluk" data-hizmet-kapat="${kacir(yol)}">Bu hizmeti kapat (siteden kalkar; sonra yeniden açabilirsiniz)</button>`;
 }
 function hizmetDurumOlaylari() {
@@ -639,11 +640,37 @@ function hizmetDurumOlaylari() {
 }
 async function hizmetDurumDegistir(yol, kapat, ekIslem) {
   const al = durumAl(); if (!al) return hataPenceresi('Yapılamadı', 'Hizmet durumu dosyası bulunamadı.');
-  const hedefYer = yol.startsWith('/rehber/') ? 'Rehber sayfasına' : yol.startsWith('/istanbul/') ? 'Hizmet bölgeleri sayfasına' : 'ana sayfaya';
-  if (kapat && !confirm(`${yol} siteden kaldırılsın mı?\n\nSayfa sitede görünmez, adresi ${hedefYer} yönlenir; menüdeki, listelerdeki ve ana sayfa kartlarındaki bağlantıları kalkar. Hiçbir şey silinmez; aynı yerden yeniden açabilirsiniz. “Yayınla”ya basana kadar sitede değişmez.`)) return;
+  const varsayilan = yol.startsWith('/rehber/') ? '/rehber/' : yol.startsWith('/istanbul/') ? '/istanbul/' : '/';
+  let hedef = null;
+  if (kapat) { hedef = await yonlendirmeSec(yol, varsayilan); if (hedef == null) return; }
   const L = kapaliListe().filter((x) => x !== yol); if (kapat) L.push(yol);
-  try { await alanKaydet(al, yolDef(al, ['kapali']), L); if (ekIslem) await ekIslem(); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+  const H = { ...(gorunenAlbum(al).veri.hedef || {}) }; delete H[yol];
+  if (kapat && hedef !== varsayilan) H[yol] = hedef;
+  // Bu sayfaya yönlenen başka kapalı sayfa varsa (zincir olmasın) onları da yeni hedefe bağla
+  if (kapat) for (const k of Object.keys(H)) if (H[k] === yol) H[k] = hedef;
+  try {
+    await alanKaydet(al, yolDef(al, ['kapali']), L);
+    const eskiH = gorunenAlbum(al).veri.hedef || {};
+    if (JSON.stringify(eskiH) !== JSON.stringify(H)) await alanKaydet(al, { yol: ['hedef'], ad: 'Yönlendirme hedefleri', tip: 'yapi' }, H);
+    if (ekIslem) await ekIslem();
+  } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
   bildir(kapat ? 'Kaldırma taslağa eklendi — yayınlayınca sitede kalkar' : 'Yeniden açma taslağa eklendi'); ciz();
+}
+// Kaldırılan sayfanın ziyaretçilerini hangi sayfaya göndereceğini kullanıcı seçer.
+function yonlendirmeSec(yol, varsayilan) {
+  return new Promise((coz) => {
+    const S = gvSayfalar(); const kapali = new Set(kapaliListe());
+    const L = S.tum.filter((y) => gvDil(y) === 'tr' && y !== yol && !kapali.has(y) && !/^\/(siparis|odeme|siparis-durumu|yonetim)(\/|$)/.test(y));
+    if (!L.includes(varsayilan)) L.unshift(varsayilan);
+    const ad = (y) => y === '/' ? 'Ana sayfa' : (S.ad(y) || y);
+    const p = perde(`<h2>Sayfayı siteden kaldır</h2>
+      <div class="aciklama-not perde-not2"><b>${kacir(yol)}</b> sitede görünmez; menüdeki, listelerdeki ve kartlardaki bağlantıları kalkar. Bu adrese gelen ziyaretçiler aşağıda seçtiğiniz sayfaya gönderilir. Yabancı dil sürümleri de seçtiğiniz sayfanın aynı dildeki karşılığına gider (karşılığı yoksa o dilin ana sayfasına).</div>
+      <label class="alan"><span>Ziyaretçiler hangi sayfaya gitsin?</span><select class="duz" id="yh">${L.map((y) => `<option value="${kacir(y)}" ${y === varsayilan ? 'selected' : ''}>${kacir(ad(y))}${y === varsayilan ? ' (önerilen)' : ''}</option>`).join('')}</select></label>
+      <div class="aciklama-not">Hiçbir şey silinmez; aynı yerden yeniden açabilirsiniz. “Yayınla”ya basana kadar sitede değişmez.</div>
+      <button class="dugme tehlike tam ara-bosluk" id="ykal">Kaldır</button><button class="dugme tam ara-bosluk" id="yvz">Vazgeç</button>`, { tam: true });
+    $('#yvz', p).onclick = () => { p.remove(); coz(null); };
+    $('#ykal', p).onclick = () => { const v = $('#yh', p).value; p.remove(); coz(v); };
+  });
 }
 // Yılbaşı kampanyası: ana sayfa bandı + kampanya sayfası birlikte
 async function kampanyaDegistir(kaldir) {

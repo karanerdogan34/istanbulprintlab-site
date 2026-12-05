@@ -1061,7 +1061,7 @@ def main():
     print('RTL sayı aralıkları:', eski_panel.rtl_sayilar(DIST))
     print('Yabancı sayfa kalite satırı:', kalite_yabanci.ekle(DIST))
     print('Yabancı ürün sayfalarına yeni bölümler (dil: sayfa, eksik metin):', yabanci_urun.uygula(DIST, os.path.dirname(os.path.abspath(__file__))))
-    print('Kapatılan hizmetler:', hizmetler.kapat(DIST, KAPALI))
+    print('Kapatılan hizmetler:', hizmetler.kapat(DIST, KAPALI, hizmetler.hedef_oku()))
     print('Ana sayfa bölüm sırası:', gorunum.bolumler(DIST))
     print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST, kapali=KAPALI, gizli=gorunum.gizli()))
     print('Teklif bölümü ana sayfayla aynı:', menu.teklif_esitle(DIST))

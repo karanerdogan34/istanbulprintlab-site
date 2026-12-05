@@ -43,6 +43,48 @@ def kapali_oku(kaynak='content/hizmet_durumu.json'):
     return {y for y in d.get('kapali') or [] if isinstance(y, str) and re.fullmatch(r'/(?:(?:rehber|istanbul)/)?[a-z0-9]+(?:-[a-z0-9]+)*/', y)}
 
 
+def hedef_oku(kaynak='content/hizmet_durumu.json'):
+    """Panelde seçilen yönlendirme hedefleri: {kapatılan yol: gideceği yol}. Geçersiz olanlar atlanır."""
+    if not os.path.exists(kaynak):
+        return {}
+    try:
+        d = json.load(open(kaynak, encoding='utf-8'))
+    except ValueError:
+        return {}
+    H = d.get('hedef') or {}
+    yol_re = re.compile(r'/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*')
+    return {k: v for k, v in H.items() if isinstance(k, str) and isinstance(v, str) and yol_re.fullmatch(k) and yol_re.fullmatch(v) and k != v}
+
+
+def _hedef_sec(dist, yol, varsayilan, hedefler, kapali, kaldirilan):
+    """Seçilen hedef geçerliyse onu, değilse varsayılanı döndürür. Döngü, zincir ve kapalı sayfaya yönlenme engellenir."""
+    h = hedefler.get(yol)
+    if not h:
+        return varsayilan
+    gorulen = {yol}
+    while h in hedefler and h in kapali and h not in gorulen:  # kapatılan bir sayfaya gidiyorsa onun hedefini izle
+        gorulen.add(h)
+        h = hedefler[h]
+    if h in gorulen or h in kapali or h in kaldirilan:
+        return varsayilan
+    if h != '/' and not os.path.exists(os.path.join(dist, h.strip('/'), 'index.html')):
+        return varsayilan
+    return h
+
+
+def _yabanci_karsilik(dist, hedef, dil):
+    """Türkçe hedef sayfanın verilen dildeki karşılığı (hreflang bağlantısından); yoksa None."""
+    if hedef == '/':
+        return '/%s/' % dil
+    p = os.path.join(dist, hedef.strip('/'), 'index.html')
+    if not os.path.exists(p):
+        return None
+    m = re.search(r'<link rel="alternate" hreflang="%s" href="(?:https?://[^/"]+)?(/%s/[^"]*)"' % (dil, dil), open(p, encoding='utf-8').read())
+    if m and os.path.exists(os.path.join(dist, m.group(1).strip('/'), 'index.html')):
+        return m.group(1)
+    return None
+
+
 def yeni_sayfalar(kaynak='content/hizmetler'):
     L = []
     for f in sorted(glob.glob(os.path.join(kaynak, '*.json'))):
@@ -144,12 +186,21 @@ def uret(dist, wa='905325237364'):
     return out
 
 
-def kapat(dist, kapali):
-    """Kapalı hizmetleri siteden kaldırır. Kaldırılan adreslerin listesini döndürür (Türkçe + yabancı dil karşılıkları)."""
+def kapat(dist, kapali, hedefler=None):
+    """Kapalı hizmetleri siteden kaldırır. Kaldırılan adreslerin listesini döndürür (Türkçe + yabancı dil karşılıkları).
+    hedefler: panelde seçilen yönlendirme hedefleri; seçilmemişse ana sayfa / ilgili liste sayfası."""
     if not kapali:
         return []
     import shutil
+    hedefler = hedefler or {}
     giden = []
+    # Hedefler, sayfalar silinmeden önce belirlenir (yabancı karşılıklar hedef sayfanın hreflang bağlantısından okunur)
+    secilen = {}
+    for yol in sorted(kapali):
+        ust = re.match(r'^/(rehber|istanbul)/', yol)
+        v = '/%s/' % ust.group(1) if ust else '/'
+        h = _hedef_sec(dist, yol, v, hedefler, kapali, set())
+        secilen[yol] = (h, {dil: _yabanci_karsilik(dist, h, dil) for dil in DILLER} if h != v else {})
     for yol in sorted(kapali):
         p = os.path.join(dist, yol.strip('/'), 'index.html')
         if not os.path.exists(p):
@@ -158,7 +209,8 @@ def kapat(dist, kapali):
         m = re.search(r' data-en="en-([a-z0-9-]+)"', s)
         shutil.rmtree(os.path.dirname(p))
         ust = re.match(r'^/(rehber|istanbul)/', yol)
-        giden.append((yol, '/%s/' % ust.group(1) if ust else '/'))
+        th, yh = secilen.get(yol, (None, {}))
+        giden.append((yol, th or ('/%s/' % ust.group(1) if ust else '/')))
         if ust and ust.group(1) == 'rehber':  # rehber yazısının yabancı dil karşılıkları (/en/guides/... vb.)
             try:
                 import yabanci_rehber
@@ -170,13 +222,13 @@ def kapat(dist, kapali):
                     q = os.path.join(dist, dil, yabanci_rehber.KLASOR, en)
                     if os.path.isdir(q):
                         shutil.rmtree(q)
-                        giden.append(('/%s/%s/%s/' % (dil, yabanci_rehber.KLASOR, en), '/%s/%s/' % (dil, yabanci_rehber.KLASOR)))
+                        giden.append(('/%s/%s/%s/' % (dil, yabanci_rehber.KLASOR, en), yh.get(dil) or '/%s/%s/' % (dil, yabanci_rehber.KLASOR)))
         if m:  # yabancı dil karşılıkları (/en/stickers/ vb.)
             for dil in DILLER:
                 q = os.path.join(dist, dil, m.group(1))
                 if os.path.isdir(q):
                     shutil.rmtree(q)
-                    giden.append(('/%s/%s/' % (dil, m.group(1)), '/%s/' % dil))
+                    giden.append(('/%s/%s/' % (dil, m.group(1)), yh.get(dil) or '/%s/' % dil))
     smy = os.path.join(dist, 'sitemap.xml')
     sm = open(smy, encoding='utf-8').read()
     for y, _ in giden:
