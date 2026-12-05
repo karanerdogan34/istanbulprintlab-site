@@ -3046,6 +3046,21 @@ function yayinOnay() {
 
 // Bu telefondan yapılan son yayını geri alır: o yayında değişen içerik dosyaları, yayından önceki hallerine döner.
 // Güvenlik: yayından sonra aynı dosya başka yerden değiştiyse hiçbir şey yapılmaz; yeni sayfa oluşturan yayın geri alınmaz; fotoğraf dosyaları silinmez.
+// Üç yönlü geri alma: once (yayından önce), sonra (yayından hemen sonra), simdi (bugün). Yayının değiştirdiği her alan,
+// bugün hâlâ yayındaki gibiyse önceki haline döner; sonradan değiştiyse çakışma sayılır.
+function geriBirlestir(once, sonra, simdi) {
+  if (esit(once, sonra)) return { deger: simdi };
+  if (esit(simdi, sonra)) return { deger: kopya(once) };
+  const nesne = (x) => x && typeof x === 'object' && !Array.isArray(x);
+  if (!nesne(once) || !nesne(sonra) || !nesne(simdi)) return { cakisma: true };
+  const out = kopya(simdi);
+  for (const k of new Set([...Object.keys(once), ...Object.keys(sonra)])) {
+    const r = geriBirlestir(once[k], sonra[k], simdi[k]);
+    if (r.cakisma) return r;
+    if (r.deger === undefined || r.deger === null && once[k] === undefined) delete out[k]; else out[k] = r.deger;
+  }
+  return { deger: out };
+}
 async function sonYayiniGeriAl(sira) {
   const G = gecmisOku(); const g = G[sira == null ? G.length - 1 : sira]; if (!g || g.geriAlindi || g.geriAlma) return;
   const onay = await new Promise((coz) => { const q = perde(`<h2>Bu yayın geri alınsın mı?</h2><div class="aciklama-not perde-not2">${kacir(tarihYaz(g.zaman))} tarihli yayındaki ${g.n} değişiklik, yayından önceki haline döner. Bu da yeni bir yayındır; site yaklaşık 2 dakikada güncellenir. Yüklenen fotoğraf dosyaları silinmez.</div>${D.islemler.length ? '<div class="uyari">Telefonunuzda yayınlanmamış değişiklikler de var; onlara dokunulmaz, taslakta kalırlar.</div>' : ''}<button class="dugme ana tam ara-bosluk" id="evet">Evet, geri al</button><button class="dugme tam ara-bosluk" id="hayir">Vazgeç</button>`, { kilitli: true }); $('#evet', q).onclick = () => { q.remove(); coz(true); }; $('#hayir', q).onclick = () => { q.remove(); coz(false); }; });
@@ -3055,19 +3070,30 @@ async function sonYayiniGeriAl(sira) {
   try {
     if (await dalSha() === g.parent) throw new Error('Bu yayın sitede bulunamadı (zaten geri alınmış olabilir).');
     const c = await gh(`/repos/${REPO}/compare/${g.parent}...${g.sha}`);
-    const dosyalar = (c.files || []).map((f) => f.filename).filter((f) => !/\.jpg$/.test(f));
+    // Çeviri depoları (ceviriler, ceviri_esleme) yalnız eklenerek büyür; geri almada olduğu gibi kalır (eski yazının çevirisi de içinde durur).
+    const dosyalar = (c.files || []).map((f) => f.filename).filter((f) => !/\.(jpg|png|mp4)$/.test(f) && !/^content\/(ceviriler|ceviri_esleme)\.json$/.test(f));
     if (!dosyalar.length) throw new Error('Geri alınacak içerik bulunamadı.');
     if ((c.files || []).some((f) => f.status === 'added' && !/\.jpg$/.test(f.filename))) throw new Error('Bu yayın yeni bir sayfa oluşturduğu için panelden geri alınamaz. Sayfayı düzenleyerek değiştirebilirsiniz.');
     const ana = await dalSha();
     const oku = async (sha) => { const { dosyalar: D2 } = await icerikOku(sha); const M = {}; for (const f of dosyalar) M[f] = f.endsWith('.html') ? (await sayfaOku(sha, f)).text : (D2[f] && D2[f].text); return M; };
     $('#ym', p).textContent = 'Önceki hal okunuyor';
     const [once, sonra, simdi] = [await oku(g.parent), await oku(g.sha), await oku(ana)];
-    const degisen = dosyalar.filter((f) => simdi[f] !== sonra[f]);
-    if (degisen.length) throw new Error('Bu yayından sonra aynı bölümler başka yerden de değiştirilmiş (' + degisen.join(', ') + '). Sonraki değişiklikler silinmesin diye geri alma yapılmadı.');
     if (dosyalar.some((f) => typeof once[f] !== 'string')) throw new Error('Bir dosyanın önceki hali okunamadı; geri alma yapılmadı.');
+    // Yayından sonra aynı dosya başka bir yayında da değiştiyse: JSON dosyalarında yalnız bu yayının değiştirdiği alanlar geri alınır,
+    // o alanlara sonradan dokunulduysa hiçbir şey yapılmaz. HTML sayfalarında dosya bütün olarak değerlendirilir.
+    const yeniIcerik = {}; const cakisan = [];
+    for (const f of dosyalar) {
+      if (simdi[f] === sonra[f]) { yeniIcerik[f] = once[f]; continue; }
+      if (!f.endsWith('.json')) { cakisan.push(f); continue; }
+      let O, S2, N; try { O = JSON.parse(once[f]); S2 = JSON.parse(sonra[f]); N = JSON.parse(simdi[f]); } catch (_) { cakisan.push(f); continue; }
+      const sonuc = geriBirlestir(O, S2, N);
+      if (sonuc.cakisma) { cakisan.push(f); continue; }
+      yeniIcerik[f] = JSON.stringify(sonuc.deger, null, f === 'content/ceviriler.json' ? 1 : 2) + '\n';
+    }
+    if (cakisan.length) throw new Error('Bu yayında değişen bazı yerler sonradan başka bir yayında da değiştirilmiş (' + cakisan.join(', ') + '). Sonraki değişiklikler silinmesin diye geri alma yapılmadı; o yerleri elle düzeltebilirsiniz.');
     $('#ym', p).textContent = 'Kaydediliyor';
     const temel = await gh(`/repos/${REPO}/git/commits/${ana}`);
-    const tree = await gh(`/repos/${REPO}/git/trees`, 'POST', { base_tree: temel.tree.sha, tree: dosyalar.map((f) => ({ path: f, mode: '100644', type: 'blob', content: once[f] })) });
+    const tree = await gh(`/repos/${REPO}/git/trees`, 'POST', { base_tree: temel.tree.sha, tree: dosyalar.map((f) => ({ path: f, mode: '100644', type: 'blob', content: yeniIcerik[f] })) });
     const yc = await gh(`/repos/${REPO}/git/commits`, 'POST', { message: `Yönetim uygulaması: ${tarihYaz(g.zaman)} tarihli yayın geri alındı`, tree: tree.sha, parents: [ana] });
     await gh(`/repos/${REPO}/git/refs/heads/${DAL}`, 'PATCH', { sha: yc.sha, force: false });
     g.geriAlindi = true; G.push({ sha: yc.sha, parent: ana, zaman: Date.now(), n: g.n, geriAlma: true }); gecmisKaydet(G);
