@@ -757,6 +757,16 @@ function yeniHizmetEkrani() {
 }
 
 // Sistem durumu: panelden değişmeyen ama sitenin çalışması için gereken hizmetler; yalnız okunur, hiçbir şeyi değiştirmez.
+// Panelden düzenlenebilen yazıların ölçülen oranı (derlemede hesaplanır: /yonetim/kapsam.json ve kapsam-yabanci.json)
+async function kapsamSatiri(satir) {
+  const al = (u) => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [tr, yb] = await Promise.all([al('/yonetim/kapsam.json'), al('/yonetim/kapsam-yabanci.json')]);
+  const topla = (K, f) => Object.entries(K || {}).filter(([y]) => f(y)).reduce((a, [, v]) => [a[0] + (v.bagli || 0), a[1] + (v.toplam || 0)], [0, 0]);
+  const yuzde = ([b, t]) => (t ? (100 * b / t).toFixed(1).replace('.', ',') : '—');
+  const t1 = topla(tr, () => true), t2 = topla(yb, () => true);
+  const diller = Object.keys(GV_DILLER).map((d) => GV_DILLER[d] + ' %' + yuzde(topla(yb, (y) => y.startsWith('/' + d + '/')))).join(' · ');
+  return satir(null, 'Panelden düzenlenebilen yazılar', `Türkçe %${yuzde(t1)} · yabancı diller %${yuzde(t2)} (${diller}). Otomatik fiyatlar fiyat ekranlarından yönetilir.`);
+}
 async function sistemDurumu() {
   const p = perde(`<h2>Sistem durumu</h2><div id="sd" class="aciklama-not perde-not">Kontrol ediliyor…</div><button class="dugme tam ara-bosluk" id="vz">Kapat</button>`);
   $('#vz', p).onclick = () => p.remove();
@@ -768,6 +778,7 @@ async function sistemDurumu() {
     ${satir(site, 'Site', site ? 'Açılıyor' : 'Şu an açılmıyor ya da internet bağlantısı yok')}
     ${satir(sy ? (sy.durum === 'hata' ? false : sy.durum === 'yayinda' ? true : null) : true, 'Son yayın', sy ? (sy.durum === 'hazirlaniyor' ? 'Hazırlanıyor (1–2 dakika)' : sy.durum === 'hata' ? 'Derleme hatası — site eski haliyle çalışıyor' : 'Yayında') : (() => { const G = gecmisOku(); const g = G[G.length - 1]; return g ? 'Yayında · ' + tarihYaz(g.zaman) : 'Bekleyen yayın yok'; })())}
     ${satir(CEVIRI_HAZIR === null ? null : CEVIRI_HAZIR, 'Otomatik çeviri (Claude)', CEVIRI_HAZIR ? 'Bağlı — yayınlarken 9 dile çevrilir' : 'Bağlı değil')}
+    ${await kapsamSatiri(satir)}
     ${satir(null, 'Kartla ödeme', 'PayTR · ayarlar PayTR mağaza panelinde, panelden değişmez')}
     ${satir(null, 'Alan adı', 'istanbulprintlab.com · GoDaddy hesabında')}
     ${satir(null, 'Barındırma ve yayın', 'Netlify · her yayın sitenin yeniden derlenmesiyle çıkar')}
