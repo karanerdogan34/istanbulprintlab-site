@@ -102,7 +102,10 @@
     '.tsohbet{display:grid;gap:6px}.tsohbet p{margin:0;padding:8px 12px;border-radius:10px;font-size:15px;max-width:85%}.tsohbet .siz{background:var(--ink);color:#fff;justify-self:end}.tsohbet .yz{background:var(--stone);justify-self:start}' +
     '.tyaz{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.tyaz textarea{min-height:56px}.tyukle{font-size:15px;border:1px dashed var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--soft)}.tyukle:hover{border-color:var(--ink)}' +
     '.tsekme{font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}.tsekme.on{border-color:var(--ink);background:var(--ink);color:#fff}' +
-    '@media (max-width:700px){.tyaz{grid-template-columns:1fr}.ttuval{padding:10px}}';
+    '.ttuval-ic{position:relative;cursor:zoom-in}.ttuval-bos{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;color:#A8A49E;font-size:15px;pointer-events:none}' +
+    '.tsohbet{max-height:180px;overflow-y:auto}.taraclar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tonaybtn{width:100%}.tneden{margin:6px 0 0;font-size:14px;color:var(--soft)}.thak{font-size:13px;color:var(--mute);margin:0}' +
+    '.tbuyut{position:fixed;inset:0;z-index:9999;background:rgba(20,20,20,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}.tbuyut svg{max-width:100%;max-height:100%;width:auto;height:auto;background:#fff}' +
+    '@media (max-width:700px){.tyaz{grid-template-columns:1fr}.tyaz .tbtn{width:100%}.ttuval{padding:10px}.taraclar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.taraclar .tyukle,.taraclar .tlink{text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center}.tai{padding-bottom:8px}}';
   D.head.appendChild(css);
 
   // Dosya bölümünü bul: dosya yükleme kutusunun olduğu adım
@@ -239,6 +242,10 @@
   //      "şunu değiştir" diye devam eder, beğenince onaylar. Çift yönlü üründe "Ön yüz / Arka yüz" sekmeleri.
   function yukleniyor(m) { return '<div class="tyuk"><i></i>' + m + '</div>'; }
   var Y = {aktif: 'on', on: [], arka: [], sohbet: [], bekliyor: false, hata: ''};  // on/arka: tasarım geçmişi (son eleman güncel)
+  // Sayfa yanlışlıkla yenilenirse tasarım kaybolmasın (yalnızca bu sekmede, ölçüyle birlikte)
+  function yAnahtar() { return 'ipl-tasarim-y-' + KOD + '-' + JSON.stringify(olcu()); }
+  function ySakla() { try { sessionStorage.setItem(yAnahtar(), JSON.stringify({aktif: Y.aktif, on: Y.on.slice(-10), arka: Y.arka.slice(-10), sohbet: Y.sohbet.slice(-40), istek: S.istek})); } catch (e) {} }
+  function yYukle() { try { var k = JSON.parse(sessionStorage.getItem(yAnahtar()) || 'null'); if (k && !Y.on.length && !Y.arka.length) { Y.aktif = k.aktif || 'on'; Y.on = k.on || []; Y.arka = k.arka || []; Y.sohbet = k.sohbet || []; S.istek = k.istek || ''; return true; } } catch (e) {} return false; }
   function guncel(y) { var g = Y[y || Y.aktif]; return g.length ? g[g.length - 1] : null; }
   function bos(o) { // boş beyaz alan
     var W = o.G * 10, H = o.Y * 10;
@@ -248,6 +255,7 @@
     sonOlcu = JSON.stringify(olcu());
     var p = $('tAi'), o = olcu(), ornek = ORNEK[KOD] || ORNEK['afis-baski'], h = [];
     if (!o) { p.innerHTML = olcuSecici(STD[KOD] ? 'Bir ölçü seçin ya da yukarıya kendi ölçünüzü yazın. Hemen o ölçüde boş bir alan çıkar.' : 'Önce yukarıdan ölçüyü (genişlik ve yükseklik) girin. Hemen o ölçüde boş bir alan çıkar.'); olcuBagla(p, aiCiz); return; }
+    if (yYukle()) { T.hazirla(Y.on.concat(Y.arka)).then(aiCiz); }
     var olcuMetin = o.G < 300 ? o.G.toLocaleString('tr-TR') + ' × ' + o.Y.toLocaleString('tr-TR') + ' mm' : (o.G / 10).toLocaleString('tr-TR') + ' × ' + (o.Y / 10).toLocaleString('tr-TR') + ' cm';
     if (S.onayli) {
       var r = onizle(S.onayli.duzen, S.onayli.olcu);
@@ -263,33 +271,35 @@
       return '<button type="button" class="tsekme' + (Y.aktif === y ? ' on' : '') + '" data-yuz="' + y + '">' + (y === 'on' ? 'Ön yüz' : 'Arka yüz') + (guncel(y) ? ' ✓' : '') + '</button>';
     }).join('') + '</div>');
     // tuval: ölçüsünde beyaz alan ya da güncel tasarım
-    h.push('<div class="ttuval"><div class="ttuval-ic" style="width:min(100%, calc(58vh * ' + (o.G / o.Y).toFixed(4) + '))">' + (d ? r2.svg : bos(o)) + '</div><p class="small" style="margin:6px 0 0;text-align:center">' + olcuMetin + (ciftMi ? ' · ' + (Y.aktif === 'on' ? 'Ön yüz' : 'Arka yüz') : '') + '</p></div>');
+    h.push('<div class="ttuval"><div class="ttuval-ic" id="tTuval" title="Büyütmek için dokunun" style="width:min(100%, calc(' + (matchMedia('(max-width:700px)').matches ? 50 : 58) + 'vh * ' + (o.G / o.Y).toFixed(4) + '))">' + (d ? r2.svg : bos(o) + '<span class="ttuval-bos">Tasarımınız burada görünecek</span>') + '</div><p class="small" style="margin:6px 0 0;text-align:center">' + olcuMetin + (ciftMi ? ' · ' + (Y.aktif === 'on' ? 'Ön yüz' : 'Arka yüz') : '') + '</p></div>');
     if (d && (r2.cakisan || r2.tasan)) h.push('<div class="msg warn">' + (r2.cakisan ? 'Bazı yazılar üst üste biniyor.' : 'Bazı yazılar kenara çok yakın.') + ' <button type="button" class="tlink" id="tOto">Otomatik düzelt</button></div>');
     // sohbet geçmişi (bu yüz için)
-    var mesajlar = Y.sohbet.filter(function (m) { return m.yuz === Y.aktif; });
-    if (mesajlar.length) h.push('<div class="tsohbet">' + mesajlar.map(function (m) { return '<p class="' + m.kim + '">' + esc(m.metin) + '</p>'; }).join('') + '</div>');
+    var mesajlar = Y.sohbet.filter(function (m) { return m.yuz === Y.aktif && m.kim === 'siz'; });
+    if (mesajlar.length) h.push('<p class="thak">İstekleriniz:</p><div class="tsohbet" id="tSohbet">' + mesajlar.map(function (m) { return '<p class="' + m.kim + '">' + esc(m.metin) + '</p>'; }).join('') + '</div>');
     if (Y.hata) h.push('<div class="msg bad">' + esc(Y.hata) + '</div>');
     if (Y.bekliyor) h.push(yukleniyor(d ? 'Değiştiriliyor…' : 'Tasarlanıyor… Bu 10–30 saniye sürebilir.'));
     else {
       var ipucu = d ? 'Ne değişsin? Örnek: Başlığı büyüt, zemini lacivert yap, telefonu en alta al' :
-        (Y.aktif === 'arka' ? 'Arka yüzde ne olsun? Örnek: Ortada büyük logo, altında web adresi' : 'Ne yazılsın, nasıl görünsün? Örnek: ' + ornek[0]);
-      h.push('<div class="tyaz"><textarea id="tMesaj" maxlength="1500" rows="2" placeholder="' + esc(ipucu) + '"></textarea><button type="button" class="tbtn" id="tGonder">' + (d ? 'Değiştir' : 'Tasarla') + '</button></div>');
-      if (!d && Y.aktif === 'on') h.push('<div class="torn">' + ornek.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + esc(x) + '</button>'; }).join('') + '</div>');
-      h.push('<div class="tsatir">' + yukleDugme('logo', 'Logo ekle') + (FOTO_UYGUN ? yukleDugme('foto', 'Fotoğraf ekle') : '') +
+        (Y.aktif === 'arka' ? 'Arka yüzde ne olsun? Örnek: Ortada büyük logo, altında web adresi' : 'Ne yazılsın, nasıl görünsün? Firma adı, telefon, renk…');
+      h.push('<div class="tyaz"><textarea id="tMesaj" maxlength="1500" rows="2" placeholder="' + esc(ipucu) + '"></textarea><button type="button" class="tbtn' + (d ? ' ghost' : '') + '" id="tGonder">' + (d ? 'Değiştir' : 'Tasarla') + '</button></div>');
+      if (!d && Y.aktif === 'on') h.push('<p class="thak">Örnekler (dokunun, sonra kendinize göre değiştirin):</p><div class="torn">' + ornek.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + esc(x) + '</button>'; }).join('') + '</div>');
+      h.push('<div class="taraclar">' + yukleDugme('logo', 'Logo ekle') + (FOTO_UYGUN ? yukleDugme('foto', 'Fotoğraf ekle') : '') +
         (Y[Y.aktif].length > 1 ? '<button type="button" class="tlink" id="tGeri">Geri al</button>' : '') +
-        (d ? '<button type="button" class="tlink" id="tSifir">Baştan başla</button>' : '') + '</div>');
+        (d ? '<button type="button" class="tlink" id="tSifir">' + (Y.silOnay ? 'Emin misiniz? Evet, tasarımı sil' : 'Baştan başla') + '</button>' : '') + '</div>');
     }
-    if (DEGISIKLIK_HAKKI - S.degisiklik <= 5) h.push('<span class="small" style="margin:0">Kalan değişiklik hakkı: ' + Math.max(0, DEGISIKLIK_HAKKI - S.degisiklik) + '</span>');
+    if (d) h.push('<p class="thak">Kalan değişiklik hakkı: ' + Math.max(0, DEGISIKLIK_HAKKI - S.degisiklik) + '</p>');
     // onay
     function binen(y) { var g = guncel(y); return !!(g && T.svg(g, sec(o, {})).cakisan); }
     var eksikArka = ciftMi && !guncel('arka'), hazir = !!guncel('on') && !binen('on') && !(ciftMi && binen('arka')) && !Y.bekliyor;
+    function neden() { return '<p class="tneden">' + (Y.bekliyor ? 'Tasarım hazırlanırken bekleyin.' : 'Onaylamadan önce üst üste binen yazıları düzeltin (“Otomatik düzelt”e basın).') + '</p>'; }
     if (guncel('on')) {
-      if (eksikArka && Y.aktif === 'on') h.push('<button type="button" class="tbtn" id="tArkaya"' + (hazir ? '' : ' disabled') + '>Ön yüz bitti, arka yüze geç</button>');
+      if (eksikArka && Y.aktif === 'on') h.push('<button type="button" class="tbtn tonaybtn" id="tArkaya"' + (hazir ? '' : ' disabled') + '>Ön yüz bitti, arka yüze geç</button>' + (hazir ? '' : neden()));
       else if (eksikArka) h.push('<button type="button" class="tlink" id="tArkaBos">Arka yüz düz renk olsun</button>');
       else {
         var digerYuz = Y.aktif === 'on' ? 'arka' : 'on';
-        if (ciftMi && binen(digerYuz)) h.push('<div class="msg warn">' + (digerYuz === 'on' ? 'Ön' : 'Arka') + ' yüzde üst üste binen yazılar var. <button type="button" class="tlink" data-yuz="' + digerYuz + '">' + (digerYuz === 'on' ? 'Ön' : 'Arka') + ' yüze geçip</button> “Otomatik düzelt”e basın.</div>');
-        h.push('<button type="button" class="tbtn" id="tOnay"' + (hazir ? '' : ' disabled') + '>Tasarım bitti, onayla</button>');
+        var digerUyari = ciftMi && binen(digerYuz);
+        if (digerUyari) h.push('<div class="msg warn">' + (digerYuz === 'on' ? 'Ön' : 'Arka') + ' yüzde üst üste binen yazılar var. <button type="button" class="tlink" data-yuz="' + digerYuz + '">' + (digerYuz === 'on' ? 'Ön' : 'Arka') + ' yüze geçip</button> “Otomatik düzelt”e basın.</div>');
+        h.push('<button type="button" class="tbtn tonaybtn" id="tOnay"' + (hazir ? '' : ' disabled') + '>Tasarım bitti, onayla</button>' + (hazir || digerUyari ? '' : neden()));
       }
     }
     h.push('<p class="small" style="margin:0">Tasarım ücretsizdir; yalnızca baskıyı ödersiniz. Önizlemede filigran vardır, ödemeden sonra filigransız basılır. Bilinen marka logoları ve başkasına ait tasarımlar kullanılamaz.</p></div>');
@@ -300,11 +310,18 @@
     p.querySelectorAll('.torn button').forEach(function (b) { b.onclick = function () { ms.value = ornek[+b.getAttribute('data-i')]; ms.focus(); }; });
     p.querySelectorAll('[data-yuz]').forEach(function (b) { b.onclick = function () { Y.aktif = b.getAttribute('data-yuz'); Y.hata = ''; aiCiz(); }; });
     yukleBagla(p, function () { aiCiz(); });
-    if ($('tGeri')) $('tGeri').onclick = function () { Y[Y.aktif].pop(); aiCiz(); };
-    if ($('tSifir')) $('tSifir').onclick = function () { Y[Y.aktif] = []; Y.sohbet = Y.sohbet.filter(function (m) { return m.yuz !== Y.aktif; }); aiCiz(); };
+    if ($('tGeri')) $('tGeri').onclick = function () { Y[Y.aktif].pop(); Y.silOnay = false; ySakla(); aiCiz(); };
+    if ($('tSifir')) $('tSifir').onclick = function () {
+      if (!Y.silOnay) { Y.silOnay = true; aiCiz(); return; }
+      Y.silOnay = false; Y[Y.aktif] = []; Y.sohbet = Y.sohbet.filter(function (m) { return m.yuz !== Y.aktif; }); ySakla(); aiCiz();
+    };
+    var sh = $('tSohbet'); if (sh) sh.scrollTop = sh.scrollHeight;
+    if ($('tTuval')) $('tTuval').onclick = function () {
+      var b = D.createElement('div'); b.className = 'tbuyut'; b.innerHTML = this.querySelector('svg').outerHTML; b.onclick = function () { b.remove(); }; D.body.appendChild(b);
+    };
     if ($('tOto')) $('tOto').onclick = function () { gonder('Yazılar birbirinin üstüne binmesin ve kenarlardan güvenli uzaklıkta dursun; bunun dışında hiçbir şeyi değiştirme.', true); };
     if ($('tArkaya')) $('tArkaya').onclick = function () { Y.aktif = 'arka'; aiCiz(); var m = $('tMesaj'); if (m) m.focus(); };
-    if ($('tArkaBos')) $('tArkaBos').onclick = function () { var on = guncel('on'); Y.arka.push({zemin: on.zemin, ogeler: []}); aiCiz(); };
+    if ($('tArkaBos')) $('tArkaBos').onclick = function () { var on = guncel('on'); Y.arka.push({zemin: on.zemin, ogeler: []}); ySakla(); aiCiz(); };
     if ($('tOnay')) $('tOnay').onclick = function () {
       var on = guncel('on'), son = {zemin: on.zemin, ogeler: on.ogeler, ad: on.ad};
       if (cift() && guncel('arka')) son.arka = {zemin: guncel('arka').zemin, ogeler: guncel('arka').ogeler};
@@ -335,11 +352,11 @@
     if (d) { v.onceki = d; v.degisiklik = t; }
     if (yuz === 'arka') { v.arkaYuz = true; v.on = guncel('on'); if (!d) v.arkaIstek = t; }
     if (!oto) Y.sohbet.push({kim: 'siz', metin: t, yuz: yuz});
-    Y.bekliyor = true; Y.hata = ''; aiCiz();
+    Y.bekliyor = true; Y.hata = ''; Y.silOnay = false; aiCiz();
     istek(v).then(function (j) {
       return T.hazirla(j.taslaklar).then(function () {
         Y.bekliyor = false; if (!ucretsiz) { S.degisiklik++; sayacSakla(); }
-        Y[yuz].push(j.taslaklar[0]); Y.sohbet.push({kim: 'yz', metin: d ? 'Değiştirdim. Başka bir şey ister misiniz?' : 'Tasarladım. Değiştirmek istediğiniz bir şey varsa yazın.', yuz: yuz});
+        Y[yuz].push(j.taslaklar[0]); ySakla();
         aiCiz();
       });
     }).catch(function (e) { Y.bekliyor = false; Y.hata = e.message; aiCiz(); });
@@ -424,9 +441,9 @@
   }); });
   ['en', 'boy'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', function () {
     var o = JSON.stringify(olcu()); if (o === sonOlcu) return; sonOlcu = o; // aynı ölçüde yeniden çizme (tıklamayı yutmasın)
-    if (S.onayli && o !== JSON.stringify(S.onayli.olcu)) { // ölçü değişti: eski onay geçersiz, tasarım yeni ölçüye göre yeniden hazırlanmalı
-      S.onayli = null; dosyaTemizle(); Y.on = []; Y.arka = []; Y.sohbet = []; Y.aktif = 'on';
-    }
+    // ölçü değişti: eski onay geçersiz; o ölçüdeki tasarım saklı kalır (geri dönülürse gelir), yeni ölçüde boş alandan başlanır
+    if (S.onayli && o !== JSON.stringify(S.onayli.olcu)) { S.onayli = null; dosyaTemizle(); }
+    Y.on = []; Y.arka = []; Y.sohbet = []; Y.aktif = 'on'; Y.silOnay = false;
     if (S.mod === 'ai') aiCiz(); if (S.mod === 'sablon') sablonCiz();
   }); });
   T.hazirla([]);
