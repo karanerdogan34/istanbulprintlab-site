@@ -1275,7 +1275,7 @@ def hesap_seridi():
         kalite = {
             'folyo-baski': 'Orijinal Oracal ve 3M folyo · %s · Mimaki CJV200-160B ile baskı' % MUR,
             'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s' % MUR,
-            'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · dış mekâna dayanıklı, %s' % MUR,
+            'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · tecrübemize göre dış mekânda en az 3 yıl' % MUR,
             'afis-baski': 'Dış mekâna dayanıklı Avrupa branda veya ekonomik blueback · %s · keskin, okunaklı yazılar' % MUR,
             'mesh-baski': 'Rüzgârı geçiren dayanıklı mesh branda · %s · uzaktan okunaklı baskı' % MUR,
             'one-way-vision-baski': 'Kapalı alanlara uygun, %s · net baskı · orijinal Oracal one way vision · %s' % (GG, MUR),
