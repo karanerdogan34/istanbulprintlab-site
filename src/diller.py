@@ -291,7 +291,7 @@ GUVEN_CSS = ('<style>.guven{background:#F4F4F1;border-bottom:1px solid #E4E4E0;f
 
 
 def guven_metinleri(dil, kok='.'):
-    """Güven satırı yazıları; panelden düzeltilenler (content/ceviriler_en.json, İngilizce yazı anahtarıyla) önceliklidir."""
+    """Güven satırı yazıları; panelden düzeltilenler (content/ceviriler.json, "en:" + İngilizce yazı anahtarıyla) önceliklidir."""
     import ceviriler_en
     D = ceviriler_en.oku(kok)
     return tuple((D.get(en) or {}).get(dil) or v for en, v in zip(GUVEN['en'], GUVEN[dil]))

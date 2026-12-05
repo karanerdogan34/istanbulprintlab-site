@@ -39,7 +39,7 @@ def ciftler(dil, metinler, kaynak=KAYNAK):
         except ValueError:
             V = {}
         for tr, d in (V.items() if isinstance(V, dict) else []):
-            if tr.startswith('_') or not isinstance(d, dict) or not isinstance(d.get(dil), str):
+            if tr.startswith('_') or tr.startswith('en:') or not isinstance(d, dict) or not isinstance(d.get(dil), str):
                 continue
             a, b = _ham(tr), _ham(d[dil])
             if len(a) == len(b):

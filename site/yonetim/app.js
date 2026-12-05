@@ -1360,9 +1360,10 @@ function sonCeviriler() {
 }
 function ceviriDuzenle(tr, odak) {
   const al = alBul('ceviriler'); const V = gorunenAlbum(al).veri || {}; const e = { ...(GV_SOZLUK[tr] || {}), ...(V[tr] || {}) };
-  const p = perde(`<h2>Çeviriler</h2><div class="aciklama-not perde-not2"><b>Türkçesi:</b> ${kacir(tr)}</div>
+  const enK = tr.startsWith('en:');
+  const p = perde(`<h2>Çeviriler</h2><div class="aciklama-not perde-not2">${enK ? `<b>İngilizce kaynak:</b> ${kacir(tr.slice(3))}<br>Bu yazının Türkçe karşılığı yok; yabancı dil sayfaları İngilizcesinden çevrilmiştir. Değişiklik, bu yazının geçtiği bütün sayfalarda o dilde uygulanır.` : `<b>Türkçesi:</b> ${kacir(tr)}`}</div>
     ${DIL_ADLARI.filter(([k]) => k !== 'tr').map(([k, ad]) => `<label class="alan"><span>${ad}${(e._elle || []).includes(k) ? ' · elle düzeltildi' : ''}</span><textarea class="duz" rows="2" data-dil="${k}" ${['ar', 'fa', 'ur'].includes(k) ? 'dir="rtl"' : ''}>${kacir(e[k] || '')}</textarea></label>`).join('')}
-    <div class="aciklama-not perde-not2">Sayıları, ₺ işaretini, **kalın** işaretlerini ve [bağlantı](adres) biçimini Türkçesindeki gibi bırakın.</div>
+    <div class="aciklama-not perde-not2">Sayıları, ₺ işaretini, **kalın** işaretlerini ve [bağlantı](adres) biçimini ${enK ? 'İngilizcesindeki' : 'Türkçesindeki'} gibi bırakın.</div>
     <div id="cuy"></div><button class="dugme ana tam ara-bosluk" id="kaydet">Taslağa kaydet</button><button class="dugme tam ara-bosluk" id="vazgec">Vazgeç</button>`, { tam: true });
   $('#vazgec', p).onclick = () => p.remove();
   if (odak) { const t = p.querySelector(`[data-dil="${odak}"]`); if (t) { t.closest('label').style.outline = '2px solid #2563eb'; setTimeout(() => t.focus(), 50); } }
@@ -1371,7 +1372,7 @@ function ceviriDuzenle(tr, odak) {
     for (const t of p.querySelectorAll('[data-dil]')) { const v = t.value.replace(/\r/g, '').trim(); if (v !== (e[t.dataset.dil] || '')) { if (!v) { $('#cuy', p).innerHTML = '<div class="hata-kutu bosluksuz">Çeviri boş bırakılamaz.</div>'; return; } yeni[t.dataset.dil] = v; elle.add(t.dataset.dil); } }
     const say = (x) => (String(x).match(/\d+/g) || []).join('|');
     const bozuk = [...elle].filter((d) => yeni[d] !== e[d] && say(yeni[d]).split('|').sort().join() !== say(tr).split('|').sort().join());
-    if (bozuk.length) { $('#cuy', p).innerHTML = `<div class="hata-kutu bosluksuz">${bozuk.map((d) => DIL_ADLARI.find((x) => x[0] === d)[1]).join(', ')}: sayılar Türkçesindekiyle aynı olmalı.</div>`; return; }
+    if (bozuk.length) { $('#cuy', p).innerHTML = `<div class="hata-kutu bosluksuz">${bozuk.map((d) => DIL_ADLARI.find((x) => x[0] === d)[1]).join(', ')}: sayılar ${enK ? 'İngilizcesindekiyle' : 'Türkçesindekiyle'} aynı olmalı.</div>`; return; }
     if (elle.size) yeni._elle = [...elle];
     try { await alanKaydet(al, { yol: [tr], ad: 'Çeviri', tip: 'satir' }, yeni); } catch (er) { return hataPenceresi('Kaydedilemedi', er.message); }
     p.remove(); bildir('Çeviri taslağa kaydedildi — yayınlayınca sitede değişir'); ciz();
@@ -3003,7 +3004,7 @@ function islemOzeti(i) {
   const al = alBul(i.album);
   if (i.tur === 'yeniVaka') return 'Yeni vaka çalışması sayfası: ' + kacir('/projeler/' + i.veri.slug + '/');
   if (i.tur === 'yeniSayfa') return /^content\/rehberler\//.test(i.album) ? 'Yeni rehber yazısı: ' + kacir('/rehber/' + i.veri.yol + '/') : /^content\/semtler\//.test(i.album) ? 'Yeni semt sayfası: ' + kacir('/istanbul/' + i.veri.yol + '/') : 'Yeni hizmet sayfası: ' + kacir('/' + i.veri.yol + '/');
-  if (i.album === 'ceviriler') { const t = sade(String(i.yol[0] || '')); return 'Çeviri düzeltildi: “' + kacir(t.length > 50 ? t.slice(0, 50) + '…' : t) + '”'; }
+  if (i.album === 'ceviriler') { const t = sade(String(i.yol[0] || '').replace(/^en:/, '')); return 'Çeviri düzeltildi: “' + kacir(t.length > 50 ? t.slice(0, 50) + '…' : t) + '”'; }
   if (i.album === 'durum' && i.yol && i.yol[0] === 'hedef') { const Y = i.yeni || {}, E = i.eski || {}; return Object.keys({ ...E, ...Y }).filter((k) => Y[k] !== E[k]).map((k) => Y[k] ? 'Yönlendirme: ' + kacir(k) + ' → ' + kacir(Y[k]) : 'Yönlendirme kaldırıldı: ' + kacir(k)).join('<br>') || 'Yönlendirme'; }
   if (i.album === 'durum') { const e = new Set(i.eski || []), y = new Set(i.yeni || []); return [...[...y].filter((x) => !e.has(x)).map((x) => 'Siteden kaldırılıyor: ' + kacir(x)), ...[...e].filter((x) => !y.has(x)).map((x) => 'Yeniden açılıyor: ' + kacir(x))].join('<br>') || 'Hizmet durumu'; }
   if (i.tur === 'html') return htmlDegisikligiOzeti(i);

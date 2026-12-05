@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Panelden düzeltilen, İngilizce kaynaklı çeviriler (content/ceviriler_en.json).
+"""Panelden düzeltilen, İngilizce kaynaklı çeviriler (content/ceviriler.json içinde "en:" ile başlayan kayıtlar).
 
 Yabancı dil sayfalarının bir kısmı İngilizce sayfalardan ceviri/<dil>.json sözlüğüyle üretilir.
-Panel bu yazıları "en:<İngilizce kaynak>" kimliğiyle açar ve düzeltmeyi buraya yazar:
-  {"<İngilizce kaynak>": {"en": "...", "de": "...", ...}}
+Panel bu yazıları "en:<İngilizce kaynak>" kimliğiyle açar ve düzeltmeyi aynı anahtarla yazar:
+  {"en:<İngilizce kaynak>": {"en": "...", "de": "...", ...}}
 Düzeltmeler derlemenin en sonunda, her dilin sayfalarındaki yazıya uygulanır (uygula). Sözlük
 anahtarları (İngilizce kaynak) değişmez; düzeltme kaldırılınca eski çeviri geri gelir."""
 import glob
@@ -12,11 +12,12 @@ import json
 import os
 import re
 
-DOSYA = 'content/ceviriler_en.json'
+DOSYA = 'content/ceviriler.json'  # panelin çeviri dosyası; İngilizce kaynaklı kayıtlar "en:" ile başlar
 DILLER = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur')
 
 
 def oku(kok='.'):
+    """{"<İngilizce kaynak>": {"en": "...", "de": "...", ...}} — content/ceviriler.json içindeki "en:" kayıtları."""
     p = os.path.join(kok, DOSYA)
     if not os.path.exists(p):
         return {}
@@ -25,9 +26,9 @@ def oku(kok='.'):
     except ValueError:
         return {}
     out = {}
-    for k, v in (d.get('ceviriler') or {}).items() if isinstance(d, dict) else []:
-        if isinstance(k, str) and isinstance(v, dict):
-            out[k] = {dl: t.strip() for dl, t in v.items() if dl in DILLER and isinstance(t, str) and t.strip() and '<' not in t}
+    for k, v in (d.items() if isinstance(d, dict) else []):
+        if isinstance(k, str) and k.startswith('en:') and len(k) > 3 and isinstance(v, dict):
+            out[k[3:]] = {dl: t.strip() for dl, t in v.items() if dl in DILLER and isinstance(t, str) and t.strip() and '<' not in t}
     return out
 
 
