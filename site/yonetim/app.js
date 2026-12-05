@@ -21,7 +21,10 @@ const kacir = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;',
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 function bildir(m, sure = 2600) {
   document.querySelectorAll('.toast').forEach((t) => t.remove());
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t);
+  const gv = !!document.querySelector('#gv-kok');
+  if (gv && /^(Telefona kaydedildi|Kaydedildi)/.test(m)) { m = 'Taslağa kaydedildi'; sure = 2000; }
+  const t = document.createElement('div'); t.className = 'toast' + (gv ? ' alt' : ''); t.textContent = m; document.body.appendChild(t);
+  document.addEventListener('pointerdown', () => t.remove(), { once: true });
   setTimeout(() => t.remove(), sure);
 }
 function slug(s) {
@@ -3281,11 +3284,14 @@ function gvVeriYukle() {
   Promise.all([
     fetch('/yonetim/kapsam.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     fetch('/yonetim/google.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
-  ]).then(([k, g]) => { GV.kapsam = k || {}; GOOGLE_LISTE = GOOGLE_LISTE || g; GV.liste = g || []; if (D.ekran.ad === 'gorsel') { gvCubuk(); } });
+    fetch('/yonetim/yazi-sayfa.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+  ]).then(([k, g, ys]) => { GV.kapsam = k || {}; GOOGLE_LISTE = GOOGLE_LISTE || g; GV.liste = g || []; GV.yaziSayfa = ys || {}; if (D.ekran.ad === 'gorsel') { gvCubuk(); } });
 }
 // Sayfa seçicideki sayfalar: menü sırasıyla hizmetler, sonra diğerleri.
 function gvSayfalar() {
   const ad = {};
+  const mn = alBul('menu'); if (mn) { const v = gorunenAlbum(mn).veri; for (const g of [...(v.ust_menu || []), ...(v.alt_menu || []).flatMap((x) => x.baglantilar || [])]) if (g && g.adres && g.ad && !ad[g.adres]) ad[g.adres] = g.ad; }
+  for (const u of (gorunenAlbum(alBul('anasayfa') || { veri: {} }).veri.urun_dugmeleri || [])) if (u.yol && !ad[u.yol]) ad[u.yol] = u.ad;
   for (const a of D.albumler) if (a.sayfa && !a.en && a.sayfa !== '/' && /^(sayfa|html|vaka|galeri)$/.test(a.tur) && !ad[a.sayfa.replace(/#.*$/, '')]) ad[a.sayfa.replace(/#.*$/, '')] = a.ad;
   for (const x of GV.liste || []) if (!ad[x.yol]) ad[x.yol] = x.ad;
   const T = Object.keys(GV.kapsam || {});
@@ -3324,7 +3330,7 @@ function gvCubuk() {
     <button class="gv-dugme" id="gv-ayar" aria-label="Sayfa ayarları">⚙︎</button>`;
   const n = bekleyenSayisi();
   $('#gv-serit').innerHTML = (n ? `<span class="gv-taslak">Taslak · ${n} değişiklik henüz yayında değil</span>` : '<span class="gv-yayinda">Siteniz güncel</span>')
-    + (GV.kip === 'duzenle' ? ` <span class="gv-ipucu">Değiştirmek istediğiniz yazıya ya da fotoğrafa dokunun${k ? ` · ${k.toplam} yazının ${k.bagli}’i düzenlenebilir` : ''}</span>` : ' <span class="gv-ipucu">Site normal çalışır; bağlantılar panelde açılır</span>');
+    + (GV.kip === 'duzenle' ? ' <span class="gv-ipucu">Değiştirmek istediğiniz öğeye dokunun</span>' : ' <span class="gv-ipucu">Site normal çalışır; bağlantılar panelde açılır</span>');
   $('#gv-liste').onclick = () => git({ ad: 'ana' });
   $('#gv-ayar').onclick = gvAyarlar;
   $('#gv-sayfa').onchange = (e) => gvSayfaAc(e.target.value);
@@ -3357,11 +3363,28 @@ function gvYuklendi(ifr) {
   const st = d.createElement('style'); st.textContent = GV_STIL; d.head.appendChild(st);
   // Fiyat rakamları (ör. "920 ₺"): dokununca ürünün fiyat ekranı açılır.
   d.querySelectorAll('b,strong,span').forEach((e) => { if (!e.children.length && /^\s*[\d.]+\s*₺\s*$/.test(e.textContent) && !e.closest('[data-ipl],[data-y]')) e.classList.add('ipl-fiyat'); });
-  // Formlar panelde gönderilmez; bağlantılar panelin içinde açılır.
-  d.addEventListener('submit', (e) => { e.preventDefault(); e.stopPropagation(); bildir('Panelde form gönderilmez (önizleme).'); }, true);
+  // Formlar, sipariş, ödeme ve yapay zekâ istekleri panelde çalışmaz (sayfanın içindeki hesaplayıcı dahil).
+  gvKoru(ifr.contentWindow);
   d.addEventListener('click', (e) => gvTik(e, d), true);
   gvKipUygula();
   gvOnizleme();
+}
+
+function gvKoru(w) {
+  try {
+    if (!w || w.__iplKoru) return; w.__iplKoru = 1;
+    const d = w.document;
+    d.addEventListener('submit', (e) => { e.preventDefault(); e.stopPropagation(); bildir('Panelde form gönderilmez (önizleme).'); }, true);
+    const yasak = (u, m) => /\/\.netlify\/functions\//.test(String(u)) && String(m || 'GET').toUpperCase() !== 'GET';
+    const f0 = w.fetch && w.fetch.bind(w);
+    if (f0) w.fetch = (u, o) => { if (yasak(u && u.url ? u.url : u, (o && o.method) || (u && u.method))) { bildir('Panelde sipariş, ödeme ve form gönderilmez (önizleme).'); return Promise.reject(new Error('panel önizlemesi')); } return f0(u, o); };
+    const X = w.XMLHttpRequest && w.XMLHttpRequest.prototype;
+    if (X) { const ac = X.open, gon = X.send; X.open = function (m, u) { this.__iplYasak = yasak(u, m); return ac.apply(this, arguments); }; X.send = function () { if (this.__iplYasak) { bildir('Panelde sipariş, ödeme ve form gönderilmez (önizleme).'); return; } return gon.apply(this, arguments); }; }
+    if (w.navigator && w.navigator.sendBeacon) w.navigator.sendBeacon = () => true;
+    // Sayfanın içindeki hesaplayıcı gibi alt pencereler
+    const altlar = () => d.querySelectorAll('iframe').forEach((f) => { if (f.__iplDin) return; f.__iplDin = 1; const k = () => { try { gvKoru(f.contentWindow); } catch (_) {} }; k(); f.addEventListener('load', k); });
+    altlar(); new w.MutationObserver(altlar).observe(d.documentElement, { childList: true, subtree: true });
+  } catch (_) {}
 }
 
 function gvKipUygula() {
@@ -3429,7 +3452,8 @@ async function gvAc(o, d) {
 }
 const gvHtmlAlbum = () => alBul('html:site/' + (GV.sayfa === '/' ? '' : GV.sayfa.replace(/^\//, '')) + 'index.html');
 
-function gvFiyat(o) {
+function gvFiyat(o, metin) {
+  if (/asgari|en az sipariş|kargo/i.test(metin || '')) return git({ ad: 'kurallar' });
   const ud = (gorunenAlbum(alBul('anasayfa') || { veri: {} }).veri.urun_dugmeleri || []);
   const a = o.closest('a[href]'); let yol = GV.sayfa;
   if (a) { try { yol = new URL(a.getAttribute('href'), location.origin).pathname; } catch (_) {} }
@@ -3447,10 +3471,12 @@ function yaziDuzenle(parcalar, o) {
   const P = parcalar.filter(Boolean);
   const varlar = P.map(bul);
   const ilkKapsam = varlar.find(Boolean);
+  const adet = Math.max(1, ...P.map((e) => (GV.yaziSayfa || {})[e] || 1));
+  if (P.some((e) => /₺/.test(e))) return gvFiyat(o, P.join(' '));
   const p = perde(`<h2>Yazı</h2>
     ${P.map((e, n) => `<label class="alan"><span>${P.length > 1 ? (n + 1) + '. parça · ' : ''}sitedeki ilk hali: “${kacir(e)}”</span><textarea class="duz" data-n="${n}" rows="${e.length > 60 ? 4 : 2}">${kacir(varlar[n] ? varlar[n].yeni : e)}</textarea></label>`).join('')}
-    <label class="anahtar"><input type="radio" name="kapsam" value="*" ${!ilkKapsam || ilkKapsam.sayfa === '*' ? 'checked' : ''}><span>Bu yazının geçtiği bütün sayfalarda değişsin</span></label>
-    <label class="anahtar"><input type="radio" name="kapsam" value="${kacir(GV.sayfa)}" ${ilkKapsam && ilkKapsam.sayfa !== '*' ? 'checked' : ''}><span>Yalnız bu sayfada değişsin</span></label>
+    <label class="anahtar"><input type="radio" name="kapsam" value="${kacir(GV.sayfa)}" ${!ilkKapsam || ilkKapsam.sayfa !== '*' ? 'checked' : ''}><span>Yalnız bu sayfada değişsin</span></label>
+    ${adet > 1 ? `<label class="anahtar"><input type="radio" name="kapsam" value="*" ${ilkKapsam && ilkKapsam.sayfa === '*' ? 'checked' : ''}><span>Bu yazının geçtiği ${adet} sayfanın hepsinde değişsin</span></label>` : ''}
     <div class="aciklama-not">Yabancı dil sayfalarında bu yazının çevirisi şimdilik değişmez.</div>
     <div id="uy"></div>
     <button class="dugme ana tam ara-bosluk" id="kaydet">Taslağa kaydet</button>
@@ -3462,7 +3488,7 @@ function yaziDuzenle(parcalar, o) {
   const kalan = L.filter((x) => !varlar.includes(x));
   if ($('#ilk', p)) $('#ilk', p).onclick = () => kaydet(kalan);
   $('#kaydet', p).onclick = () => {
-    const sf = (p.querySelector('[name=kapsam]:checked') || {}).value || '*';
+    const sf = (p.querySelector('[name=kapsam]:checked') || {}).value || GV.sayfa;
     const Y = [];
     for (let n = 0; n < P.length; n++) {
       const y = $(`[data-n="${n}"]`, p).value.replace(/\s+/g, ' ').trim();
@@ -3549,16 +3575,16 @@ function gvAyarlar() {
   const k = (GV.kapsam || {})[y];
   const S = [];
   S.push(['google', 'Google’da görünüm', 'Arama sonuçlarındaki başlık ve açıklama']);
-  if (y === '/') { S.push(['sira', 'Bölümlerin sırası ve gizleme', 'Hangi bölüm önce gelsin, hangisi görünmesin']); S.push(['kampanya', 'Yılbaşı kampanyası', 'Bandı ve kampanya sayfasını açın/kapatın']); S.push(['hero', 'En üstteki video / fotoğraf', 'Başlığın yanındaki video ya da fotoğraf']); }
+  if (y === '/') { S.push(['sira', 'Bölümlerin sırası ve gizleme', 'Hangi bölüm önce gelsin, hangisi görünmesin']); S.push(['kampanya', 'Yılbaşı kampanyası', hizmetKapali('/yilbasi-ayakli-fotoblok/') ? 'Şu an KAPALI · açmak için dokunun' : 'Şu an AÇIK · bandı ve kampanya sayfasını kapatabilirsiniz']); S.push(['hero', 'En üstteki video / fotoğraf', 'Başlığın yanındaki video ya da fotoğraf']); }
   const ud = (gorunenAlbum(alBul('anasayfa') || { veri: {} }).veri.urun_dugmeleri || []).find((x) => x.yol === y);
   if (ud) S.push(['urun', 'Fiyatlar ve fiyat hesaplayıcı', 'Birim fiyatlar, malzemeler, hesaplayıcıdaki yazılar']);
   S.push(['menu', 'Üst menü', 'Bağlantılar, sırası ve adresleri']);
   S.push(['alt', 'Alt kısım', 'İletişim bilgileri ve alt bağlantılar']);
-  if (hizmet) S.push(['liste', 'Bu sayfanın bütün alanları', 'Fotoğraflar, maddeler, sık sorulanlar, aç/kapat']);
-  else if (hal) S.push(['liste', 'Bu sayfanın bütün yazıları (liste)', 'Sayfadaki yazı ve fotoğraflar sırayla']);
+  if (hizmet) S.push(['liste', 'Bu sayfadaki tüm alanlar (liste halinde)', 'Fotoğraflar, maddeler, sık sorulanlar, sayfayı kapatma']);
+  else if (hal) S.push(['liste', 'Bu sayfadaki tüm yazılar (liste halinde)', 'Sayfayı görmeden, sırayla']);
   if (jsonAl && jsonAl.tur !== 'sayfa') S.push(['liste', 'Bu sayfanın bütün alanları', '']);
   S.push(['diller', 'Diller', 'Çeviri durumu']);
-  const p = perde(`<h2>Sayfa ayarları</h2><div class="aciklama-not perde-not">${kacir(gvSayfalar().ad(y))} · ${kacir(y)}${k ? `<br>Bu sayfadaki ${k.toplam} yazının ${k.bagli}’i panelden düzenlenebilir.` : ''}</div>
+  const p = perde(`<h2>Sayfa ayarları</h2><div class="aciklama-not perde-not">${kacir(gvSayfalar().ad(y))} · ${kacir(y)}${k ? `<br>${k.bagli === k.toplam ? 'Bu sayfadaki bütün yazılar panelden değiştirilebilir.' : `Bu sayfadaki ${k.toplam - k.bagli} yazı henüz panelden değişmiyor (aşağıda).`}` : ''}</div>
     <ul class="liste">${S.map(([a, b, c]) => `<li><button class="ak-alt" data-a="${a}"><span><b>${kacir(b)}</b>${c ? `<small>${kacir(c)}</small>` : ''}</span><span class="ok2">›</span></button></li>`).join('')}</ul>
     ${k && k.eksik && k.eksik.length ? `<div class="bolum">Henüz panele bağlı olmayan yazılar (${k.eksik.length})</div><div class="aciklama-not">${k.eksik.map((x) => '• ' + kacir(x)).join('<br>')}</div>` : ''}
     <button class="dugme tam ara-bosluk" id="vz">Kapat</button>`);

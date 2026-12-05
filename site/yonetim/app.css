@@ -182,3 +182,4 @@ details.ak[open] .ok{transform:rotate(90deg)}
 .gv ~ .yayin-cubugu,#uygulama:has(.gv) .yayin-cubugu{box-shadow:0 -4px 14px rgba(0,0,0,.08)}
 #uygulama:has(.gv){padding-bottom:0}
 #uygulama:has(.gv .gv-cerceve) .gv{bottom:var(--gv-alt,0px)}
+.toast.alt{top:auto;bottom:calc(96px + var(--alt));font-size:15px;padding:10px 16px;border-radius:999px;max-width:80vw}

@@ -294,6 +294,7 @@ def uygula(dist, kok='.'):
             if e and y and e != y and '{{' not in y and '<' not in y:
                 D.append((e, y, sf))
     kapsam = {}
+    yazi_sayfa = {}
     for p in sorted(glob.glob(os.path.join(dist, '**', 'index.html'), recursive=True)):
         rel = os.path.relpath(p, dist).replace(os.sep, '/')
         sayfa = '/' + rel[:-len('index.html')]
@@ -320,9 +321,18 @@ def uygula(dist, kok='.'):
             with open(p, 'w', encoding='utf-8') as f:
                 f.write(yeni)
         kapsam[sayfa] = {'bagli': bagli, 'toplam': toplam, 'eksik': eksik[:60]}
+        for m in re.finditer(r'data-ipl="yazi\|([^"]*)"', yeni):
+            try:
+                L = json.loads(html.unescape(m.group(1)))
+            except ValueError:
+                continue
+            for t in L:
+                yazi_sayfa.setdefault(t, set()).add(sayfa)
     os.makedirs(os.path.join(dist, 'yonetim'), exist_ok=True)
     with open(os.path.join(dist, 'yonetim', 'kapsam.json'), 'w', encoding='utf-8') as f:
         json.dump(kapsam, f, ensure_ascii=False, separators=(',', ':'))
+    with open(os.path.join(dist, 'yonetim', 'yazi-sayfa.json'), 'w', encoding='utf-8') as f:
+        json.dump({k: len(v) for k, v in yazi_sayfa.items()}, f, ensure_ascii=False, separators=(',', ':'))
     T = sum(v['toplam'] for v in kapsam.values()); B = sum(v['bagli'] for v in kapsam.values())
     print('Panel işaretleri: %d sayfa, %d/%d yazı panele bağlı' % (len(kapsam), B, T))
     return kapsam
