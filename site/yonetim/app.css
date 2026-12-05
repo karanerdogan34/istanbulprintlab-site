@@ -194,3 +194,12 @@ details.ak[open] .ok{transform:rotate(90deg)}
 .gv-arac-d button.ana{background:#2563eb;border-color:#2563eb}
 .gv-arac-d button.tehlike{color:#ff9a9a}
 body:has(.perde) .gv-arac{display:none}
+
+/* Renk ve yazı tipi ekranı */
+.tema-satir{display:flex;gap:8px;align-items:center}
+.tema-satir input[type=color]{width:44px;height:40px;padding:2px;border:1px solid #ccc;border-radius:8px;background:#fff;flex:none}
+.tema-satir .duz{flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase}
+.tema-satir .kucuk{flex:none;width:40px;height:40px;justify-content:center;padding:0}
+.dugmeler-yan{display:flex;gap:8px;margin:14px 0 10px}.dugmeler-yan .dugme{flex:1}
+.tema-cubuk{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#111;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tema-cubuk .dugme{width:auto}

@@ -3076,6 +3076,7 @@ function islemOzeti(i) {
   if (i.tur === 'yeniVaka') return 'Yeni vaka çalışması sayfası: ' + kacir('/projeler/' + i.veri.slug + '/');
   if (i.tur === 'yeniSayfa') return /^content\/rehberler\//.test(i.album) ? 'Yeni rehber yazısı: ' + kacir('/rehber/' + i.veri.yol + '/') : /^content\/semtler\//.test(i.album) ? 'Yeni semt sayfası: ' + kacir('/istanbul/' + i.veri.yol + '/') : 'Yeni hizmet sayfası: ' + kacir('/' + i.veri.yol + '/');
   if (i.album === 'ceviriler') { const t = sade(String(i.yol[0] || '').replace(/^en:/, '')); return 'Çeviri düzeltildi: “' + kacir(t.length > 50 ? t.slice(0, 50) + '…' : t) + '”'; }
+  if (i.album === 'duzen' && i.yol[0] === 'tema') return temaOzet(i.eski, i.yeni);
   if (i.album === 'duzen' && i.yol[0] === 'sayfalar') { const E = new Set((i.eski || []).map((x) => x.yol)), Y = Array.isArray(i.yeni) ? i.yeni : [], Ys = new Set(Y.map((x) => x.yol)); return [...Y.filter((x) => !E.has(x.yol)).map((x) => 'Yeni sayfa: ' + kacir(x.baslik) + ' (' + kacir(x.yol) + (x.diller && x.diller.length ? ' + ' + x.diller.length + ' dil' : '') + ')'), ...Y.filter((x) => E.has(x.yol) && !esit(x, (i.eski || []).find((z) => z.yol === x.yol))).map((x) => 'Sayfa bilgisi değişti: ' + kacir(x.baslik)), ...(i.eski || []).filter((x) => !Ys.has(x.yol)).map((x) => 'Sayfa silindi: ' + kacir(x.yol))].join('<br>') || 'Yeni sayfalar'; }
   if (i.album === 'duzen' && i.yol[0] === 'bolumler') { const E = new Set((i.eski || []).map((b) => b.id)), Y = i.yeni || [], Ys = new Set(Y.map((b) => b.id)); const ad = (b) => ((GV_BLOK && GV_BLOK.bloklar.find((x) => x.tur === b.tur)) || {}).ad || b.tur; const yeni = Y.filter((b) => !E.has(b.id)).map((b) => 'Yeni bölüm: ' + kacir(ad(b)) + ' (' + kacir(b.sayfa) + ')'); const giden = (i.eski || []).filter((b) => !Ys.has(b.id)).map((b) => 'Bölüm kaldırılıyor: ' + kacir(ad(b)) + ' (' + kacir(b.sayfa) + ')'); const deg = Y.filter((b) => E.has(b.id) && !esit(b, (i.eski || []).find((x) => x.id === b.id))).map((b) => 'Bölüm değişti: ' + kacir(ad(b)) + ' (' + kacir(b.sayfa) + ')'); return [...yeni, ...deg, ...giden].join('<br>') || 'Hazır bölümler'; }
   if (i.album === 'duzen') { const E = new Set((i.eski || []).map((o) => o.id)); const Y = i.yeni || []; const Ys = new Set(Y.map((o) => o.id)); return [...Y.filter((o) => !E.has(o.id)).map((o) => kacir((o.t === 'sil' ? 'Kaldırılıyor · ' : o.t === 'tasi' ? (o.yon < 0 ? 'Yukarı taşınıyor · ' : 'Aşağı taşınıyor · ') : '') + (o.o || '') + ' (' + o.sayfa + (o.diller && o.diller.length ? ' + ' + o.diller.length + ' dil' : '') + ')')), ...(i.eski || []).filter((o) => !Ys.has(o.id)).map((o) => 'Geri alınıyor: ' + kacir(o.o || ''))].join('<br>') || 'Sayfa düzeni'; }
@@ -3949,6 +3950,7 @@ async function gvBaglanti(a, d) {
 
 // Önizleme: taslaktaki liste değişiklikleri (sıra, kopya, silme) ve düzen işlemleri sayfada gösterilir.
 function gvYapiOnizle(d, sakla) {
+  try { gvTemaOnizle(d); } catch (er) { console.warn('tema önizlemesi', er); }
   try { gvBolumOnizle(d, sakla); } catch (er) { console.warn('bölüm önizlemesi', er); }
   // 1) Listeler
   const albumler = new Set(D.islemler.map((x) => x.album));
@@ -4126,6 +4128,96 @@ function gvBolumOnizle(d, sakla) {
     });
   }
 }
+
+// ---------- Renk ve yazı tipi (content/duzen.json -> tema; tanım: /yonetim/tema.json, derleme: src/panel_tema.py) ----------
+let TEMA_T = null;
+async function temaTanim() { if (!TEMA_T) TEMA_T = await fetch('/yonetim/tema.json', { cache: 'no-store' }).then((r) => r.json()); return TEMA_T; }
+const RENK_RE = /^#[0-9A-Fa-f]{6}$/;
+function temaRenkler(tema, T) { const S = (tema && tema.renkler) || {}; return Object.fromEntries(T.renkler.map((r) => [r.k, (RENK_RE.test(S[r.k] || '') ? S[r.k] : r.varsayilan).toUpperCase()])); }
+function temaParlak(h) { return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((t, x, i) => t + x * [0.2126, 0.7152, 0.0722][i], 0); }
+function temaOran(a, b) { const [x, y] = [temaParlak(a), temaParlak(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }
+function temaKontrast(R, T) { return T.kontrast.map(([on, arka, enaz, ad]) => { const o = temaOran(on.startsWith('#') ? on : R[on], arka.startsWith('#') ? arka : R[arka]); return { ad, o: Math.round(o * 100) / 100, enaz, ok: o >= enaz }; }); }
+// src/panel_tema.py stil() ile aynı kurallar
+function temaStil(tema, T) {
+  tema = tema || {}; const V = Object.fromEntries(T.renkler.map((r) => [r.k, r.varsayilan.toUpperCase()])); const R = temaRenkler(tema, T);
+  const P = [], L = [];
+  if (!esit(R, V) && temaKontrast(R, T).every((x) => x.ok)) {
+    P.push('body.uf{' + Object.entries(R).map(([k, v]) => '--' + k + ':' + v).join(';') + '}');
+    P.push('body.uf ' + T.kilit_secici + '{' + Object.entries(V).map(([k, v]) => '--' + k + ':' + v).join(';') + '}');
+  }
+  const bf = T.baslik_fontlari.find((f) => f.aile === (tema.baslik_font || '')); const gf = T.govde_fontlari.find((f) => f.aile === (tema.govde_font || ''));
+  if (bf && bf.aile !== T.baslik_fontlari[0].aile) { P.push(`html:not([dir=rtl]) body.uf ${T.baslik_secici}{font-family:"${bf.aile}",'Helvetica Neue',Arial,sans-serif}`); if (bf.yuk) L.push(bf.yuk); }
+  if (gf && gf.aile) { P.push(`html:not([dir=rtl]) body.uf{font-family:"${gf.aile}",${T.govde_varsayilan}}`); P.push(`html:not([dir=rtl]) body.uf ${T.kilit_secici}{font-family:${T.govde_varsayilan}}`); if (gf.yuk) L.push(gf.yuk); }
+  return { css: P.join(''), linkler: L };
+}
+let TEMA_DENEME = null; // ekranda denenen (henüz kaydedilmemiş) seçim
+function temaTaslak() { const al = duzenAl(); return al ? (gorunenAlbum(al).veri.tema || {}) : {}; }
+function gvTemaOnizle(d, tema) {
+  if (!TEMA_T || !d || !d.head) return;
+  const t = tema || TEMA_DENEME || temaTaslak(); const { css, linkler } = temaStil(t, TEMA_T);
+  let st = d.getElementById('ipl-tema');
+  if (!st) { st = d.createElement('style'); st.id = 'ipl-tema'; d.head.appendChild(st); }
+  st.textContent = css;
+  for (const l of linkler) { const h = 'https://fonts.googleapis.com/css2?family=' + l + '&display=swap'; if (!d.querySelector(`link[href="${CSS.escape(h)}"]`)) { const k = d.createElement('link'); k.rel = 'stylesheet'; k.href = h; d.head.appendChild(k); } }
+}
+function temaOzet(eski, yeni) {
+  const T = TEMA_T; if (!T) return 'Renk ve yazı tipi';
+  const A = temaRenkler(eski, T), B = temaRenkler(yeni, T); const out = [];
+  for (const r of T.renkler) if (A[r.k] !== B[r.k]) out.push('Renk · ' + kacir(r.ad) + ': ' + A[r.k] + ' → ' + B[r.k]);
+  const fa = (L, a) => (L.find((f) => f.aile === (a || '')) || L[0]).ad;
+  if ((eski || {}).baslik_font !== (yeni || {}).baslik_font) out.push('Başlık yazı tipi: ' + kacir(fa(T.baslik_fontlari, (eski || {}).baslik_font)) + ' → ' + kacir(fa(T.baslik_fontlari, (yeni || {}).baslik_font)));
+  if ((eski || {}).govde_font !== (yeni || {}).govde_font) out.push('Metin yazı tipi: ' + kacir(fa(T.govde_fontlari, (eski || {}).govde_font)) + ' → ' + kacir(fa(T.govde_fontlari, (yeni || {}).govde_font)));
+  return out.join('<br>') || 'Renk ve yazı tipi (ilk hâline döndü)';
+}
+function gvIfrBelge() { try { return $('#gv-ifr').contentDocument; } catch (_) { return null; } }
+async function temaEkrani() {
+  const al = duzenAl(); if (!al) return hataPenceresi('Yapılamadı', 'Düzen dosyası bulunamadı.');
+  let T; try { T = await temaTanim(); } catch (e) { return hataPenceresi('Yapılamadı', 'Renk tanımları okunamadı.'); }
+  const t = kopya(temaTaslak()); t.renkler = temaRenkler(t, T);
+  const p = perde(`<h2>Renk ve yazı tipi</h2>
+    <div class="aciklama-not perde-not">Seçimler bütün sayfalarda geçerli olur. Düğme, form, hesaplayıcı ve sipariş ekranlarının renkleri değişmez. Arapça, Farsça ve Urduca sayfalar kendi yazı tiplerini korur. Okunması zor bir renk seçilirse kaydedilmez.</div>
+    <div class="bolum">Renkler</div>
+    ${T.renkler.map((r) => `<label class="alan tema-renk"><span>${kacir(r.ad)}</span><span class="tema-satir"><input type="color" data-r="${r.k}" value="${t.renkler[r.k].toLowerCase()}"><input class="duz" data-h="${r.k}" value="${t.renkler[r.k]}" maxlength="7" inputmode="text" autocomplete="off"><button class="ak-alt kucuk" data-sifir="${r.k}" title="İlk rengi">↺</button></span></label>`).join('')}
+    <div class="bolum">Yazı tipleri</div>
+    <label class="alan"><span>Başlıklar</span><select class="duz" id="tb">${T.baslik_fontlari.map((f) => `<option value="${kacir(f.aile)}"${(t.baslik_font || T.baslik_fontlari[0].aile) === f.aile ? ' selected' : ''}>${kacir(f.ad)}</option>`).join('')}</select></label>
+    <label class="alan"><span>Metinler</span><select class="duz" id="tg">${T.govde_fontlari.map((f) => `<option value="${kacir(f.aile)}"${(t.govde_font || '') === f.aile ? ' selected' : ''}>${kacir(f.ad)}</option>`).join('')}</select></label>
+    <div id="tk"></div>
+    <div class="dugmeler-yan"><button class="dugme" id="tgor">Sayfada gör</button><button class="dugme" id="tilk">İlk hâline dön</button></div>
+    <button class="dugme ana tam" id="tkay">Kaydet</button><button class="dugme tam ara-bosluk" id="vazgec">Vazgeç</button>`, { kapaninca: () => temaBitir() });
+  const oku = () => { const o = { renkler: {} }; for (const r of T.renkler) { const v = $(`[data-h="${r.k}"]`, p).value.trim().toUpperCase(); o.renkler[r.k] = RENK_RE.test(v) ? v : t.renkler[r.k]; } const b = $('#tb', p).value, g = $('#tg', p).value; if (b && b !== T.baslik_fontlari[0].aile) o.baslik_font = b; if (g) o.govde_font = g; return o; };
+  const sade2 = (o) => { const V = Object.fromEntries(T.renkler.map((r) => [r.k, r.varsayilan.toUpperCase()])); const r = {}; const R = Object.fromEntries(Object.entries(o.renkler).filter(([k, v]) => v !== V[k])); if (Object.keys(R).length) r.renkler = R; if (o.baslik_font) r.baslik_font = o.baslik_font; if (o.govde_font) r.govde_font = o.govde_font; return r; };
+  const yenile = () => {
+    const o = oku(); const K = temaKontrast(o.renkler, T); const kotu = K.filter((x) => !x.ok);
+    $('#tk', p).innerHTML = kotu.length ? `<div class="hata-kutu bosluksuz"><b>Okunması zor renkler — bu hâliyle kaydedilemez:</b><br>${kotu.map((x) => '• ' + kacir(x.ad) + ' (okunurluk ' + x.o + ', en az ' + x.enaz + ')').join('<br>')}</div>` : '<div class="aciklama-not">✓ Bütün yazılar zeminleri üzerinde okunabilir.</div>';
+    $('#tkay', p).disabled = !!kotu.length;
+    TEMA_DENEME = sade2(o); gvTemaOnizle(gvIfrBelge(), TEMA_DENEME);
+    return kotu;
+  };
+  T.renkler.forEach((r) => {
+    const c = $(`[data-r="${r.k}"]`, p), h = $(`[data-h="${r.k}"]`, p);
+    c.oninput = () => { h.value = c.value.toUpperCase(); yenile(); };
+    h.oninput = () => { const v = h.value.trim(); if (RENK_RE.test(v)) { c.value = v.toLowerCase(); yenile(); } };
+    $(`[data-sifir="${r.k}"]`, p).onclick = (e) => { e.preventDefault(); h.value = r.varsayilan; c.value = r.varsayilan.toLowerCase(); yenile(); };
+  });
+  $('#tb', p).onchange = yenile; $('#tg', p).onchange = yenile;
+  $('#tilk', p).onclick = () => { for (const r of T.renkler) { $(`[data-h="${r.k}"]`, p).value = r.varsayilan; $(`[data-r="${r.k}"]`, p).value = r.varsayilan.toLowerCase(); } $('#tb', p).value = T.baslik_fontlari[0].aile; $('#tg', p).value = ''; yenile(); };
+  $('#tgor', p).onclick = () => {
+    if (yenile().length) return bildir('Önce okunması zor renkleri düzeltin.', 3500);
+    p.style.display = 'none';
+    const c = document.createElement('div'); c.className = 'tema-cubuk'; c.innerHTML = '<span>Renk denemesi · kaydedilmedi</span><button class="dugme" id="tgeri">Ayarlara dön</button>';
+    document.body.appendChild(c); $('#tgeri', c).onclick = () => { c.remove(); p.style.display = ''; };
+  };
+  $('#vazgec', p).onclick = () => { p.remove(); temaBitir(); };
+  $('#tkay', p).onclick = async () => {
+    if (yenile().length) return;
+    const yeni = sade2(oku());
+    if (esit(yeni, temaTaslak())) { p.remove(); temaBitir(); return bildir('Değişiklik yok.'); }
+    try { await alanKaydet(al, { yol: ['tema'], ad: 'Renk ve yazı tipi', tip: 'yapi' }, yeni); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+    p.remove(); temaBitir(); yayinCubugu(); bildir('Kaydedildi — yayınlayınca bütün sayfalarda değişir');
+  };
+  yenile();
+}
+function temaBitir() { TEMA_DENEME = null; document.querySelectorAll('.tema-cubuk').forEach((x) => x.remove()); gvTemaOnizle(gvIfrBelge()); }
 
 // ---------- Yeni sayfa (content/duzen.json -> sayfalar) ----------
 // Türkçe sayfa /hakkimizda/ kabuğuyla, yabancı dil sürümleri o dilin /privacy/ kabuğuyla üretilir (src/panel_sayfa.py).
@@ -4380,6 +4472,7 @@ function gvAyarlar() {
   if (gvDil(y) === 'tr') S.push(['yeniSayfa', '+ Yeni sayfa', 'Boş sayfa: sonra hazır bölümlerle doldurulur']);
   if (gvDil(y) === 'tr' && !gvSayfaKorumali(y)) S.push(['yeniBolum', '+ Yeni bölüm ekle (sayfanın sonuna)', 'Başlık ve yazı, kartlar, galeri, SSS… 12 hazır bölüm']);
   { const dz = duzenAl(); const n = dz ? (gorunenAlbum(dz).veri.islemler || []).filter((o) => o.sayfa === y).length : 0; if (n) S.push(['duzenListe', 'Bu sayfada yapılan düzen değişiklikleri (' + n + ')', 'Kaldırılan, yeri değişen öğeler ve bağlantılar · tek tek geri alınır']); }
+  if (duzenAl()) S.push(['tema', 'Renk ve yazı tipi', 'Bütün sayfalarda geçerli · düğme, form ve sipariş renkleri kilitli']);
   S.push(['diller', 'Diller', 'Çeviri durumu']);
   S.push(['durum', 'Sistem durumu', 'Site, yayın, çeviri ve panel dışındaki hizmetler']);
   const p = perde(`<h2>Sayfa ayarları</h2><div class="aciklama-not perde-not">${kacir(gvSayfalar().ad(y))} · ${kacir(y)}${k ? `<br>${k.bagli === k.toplam ? 'Bu sayfadaki bütün yazılar panelden değiştirilebilir.' : `Bu sayfadaki ${k.toplam - k.bagli} yazı henüz panelden değişmiyor (aşağıda).`}` : ''}</div>
@@ -4399,6 +4492,7 @@ function gvAyarlar() {
     if (a.startsWith('dil:')) return gvSayfaAc(a.slice(4));
     if (a === 'durum') return sistemDurumu();
     if (a === 'duzenListe') return duzenListesi(y);
+    if (a === 'tema') return temaEkrani();
     if (a === 'yeniSayfa') return yeniSayfaEkrani();
     if (a === 'psKaldir') return panelSayfasiKaldir(y);
     if (a === 'psAyar' || (a === 'google' && panelSayfasi(y))) { const n = panelSayfalari().findIndex((x) => x.yol === y); const al = alBul('duzen'); const D2 = sayfaAlanlari().filter((d) => d.yol[1] === n);
@@ -4417,6 +4511,7 @@ function gvAyarlar() {
 
 // ---------- başlangıç ----------
 async function basla() {
+  temaTanim().catch(() => {});
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get('hata')) D.girisHatasi = h.get('hata');
   if (location.hash) history.replaceState(null, '', '/yonetim/');

@@ -1,0 +1,50 @@
+{
+  "_aciklama": "Renk ve yazı tipi ayarlarının tanımı (panel ve derleme aynı dosyayı kullanır). Düğme, form, hesaplayıcı ve sipariş alanlarının renkleri kilitlidir; sipariş sayfaları ve Arapça/Farsça/Urduca yazı tipleri değişmez.",
+  "renkler": [
+    {"k": "paper", "ad": "Sayfa zemini", "varsayilan": "#F4EEE3"},
+    {"k": "kagit", "ad": "Kart ve kutu zemini", "varsayilan": "#FBF8F2"},
+    {"k": "stone", "ad": "İkinci zemin (bant ve kutular)", "varsayilan": "#EDE5D7"},
+    {"k": "ink", "ad": "Ana yazı ve koyu bölümler", "varsayilan": "#2B2622"},
+    {"k": "soft", "ad": "İkinci yazı", "varsayilan": "#4A433C"},
+    {"k": "mute", "ad": "Soluk yazı (açıklamalar)", "varsayilan": "#6B6258"},
+    {"k": "line", "ad": "Çizgiler ve kenarlar", "varsayilan": "#DCD3C2"},
+    {"k": "kiremit", "ad": "Vurgu rengi (küçük başlıklar, işaretler)", "varsayilan": "#B5482E"}
+  ],
+  "kontrast": [
+    ["ink", "paper", 4.5, "Ana yazı, sayfa zemininde"],
+    ["ink", "kagit", 4.5, "Ana yazı, kartların üstünde"],
+    ["ink", "stone", 4.5, "Ana yazı, ikinci zeminde"],
+    ["soft", "paper", 4.5, "İkinci yazı, sayfa zemininde"],
+    ["mute", "paper", 4.5, "Soluk yazı, sayfa zemininde"],
+    ["mute", "kagit", 4.5, "Soluk yazı, kartların üstünde"],
+    ["mute", "stone", 4.5, "Soluk yazı, ikinci zeminde"],
+    ["kiremit", "paper", 4.5, "Vurgu rengi, sayfa zemininde"],
+    ["kiremit", "kagit", 4.5, "Vurgu rengi, kartların üstünde"],
+    ["kagit", "ink", 4.5, "Koyu bölümlerdeki açık yazı"],
+    ["paper", "ink", 4.5, "Koyu bölümlerdeki açık yazı"],
+    ["#EFE7DA", "ink", 4.5, "En üstteki koyu şeritteki yazı"]
+  ],
+  "baslik_fontlari": [
+    {"ad": "Archivo (şu anki)", "aile": "Archivo", "yuk": ""},
+    {"ad": "Jost", "aile": "Jost", "yuk": ""},
+    {"ad": "Inter", "aile": "Inter", "yuk": "Inter:wght@500;600;700;800"},
+    {"ad": "Manrope", "aile": "Manrope", "yuk": "Manrope:wght@500;600;700;800"},
+    {"ad": "Montserrat", "aile": "Montserrat", "yuk": "Montserrat:wght@500;600;700;800"},
+    {"ad": "Poppins", "aile": "Poppins", "yuk": "Poppins:wght@500;600;700;800"},
+    {"ad": "Space Grotesk", "aile": "Space Grotesk", "yuk": "Space+Grotesk:wght@500;600;700"},
+    {"ad": "Playfair Display (tırnaklı)", "aile": "Playfair Display", "yuk": "Playfair+Display:wght@500;600;700;800"},
+    {"ad": "DM Serif Display (tırnaklı)", "aile": "DM Serif Display", "yuk": "DM+Serif+Display"}
+  ],
+  "govde_fontlari": [
+    {"ad": "Cihazın kendi yazısı (şu anki)", "aile": "", "yuk": ""},
+    {"ad": "Jost", "aile": "Jost", "yuk": ""},
+    {"ad": "Inter", "aile": "Inter", "yuk": "Inter:wght@400;500;600"},
+    {"ad": "Manrope", "aile": "Manrope", "yuk": "Manrope:wght@400;500;600"},
+    {"ad": "Source Sans 3", "aile": "Source Sans 3", "yuk": "Source+Sans+3:wght@400;500;600"},
+    {"ad": "Nunito Sans", "aile": "Nunito Sans", "yuk": "Nunito+Sans:wght@400;600"},
+    {"ad": "Open Sans", "aile": "Open Sans", "yuk": "Open+Sans:wght@400;500;600"}
+  ],
+  "baslik_secici": ":is(h1,h2,.h2,h3,.disp,.scrolly .big)",
+  "kilit_secici": ":is(.btn,button,input,select,textarea,form,.quickbar,[data-hesap],[data-sp],[data-siparisli],#ozet,.hs-fiyat,iframe)",
+  "govde_varsayilan": "system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",Arial,sans-serif"
+}
