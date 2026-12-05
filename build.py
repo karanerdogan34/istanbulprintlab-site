@@ -1067,6 +1067,7 @@ def main():
     print('Google listesi (panel):', gorunum.google_listesi(DIST))
     print('Yeni görünüm uygulanan sayfa:', yeni_gorunum.uygula(DIST))
     print('Kampanya gösterilen sayfa:', kampanya.uygula(DIST, URUN_SEMA))
+    panel_isaret.uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     diller.isletme_sema(DIST)
@@ -1346,6 +1347,7 @@ import yabanci_rehber  # noqa: E402
 import menu  # noqa: E402
 import hizmetler  # noqa: E402
 import sistem_metinleri  # noqa: E402
+import panel_isaret  # noqa: E402
 import gorunum  # noqa: E402
 import yonlendirmeler  # noqa: E402
 import yeni_gorunum  # noqa: E402

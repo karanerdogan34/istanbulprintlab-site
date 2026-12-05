@@ -1,0 +1,333 @@
+# Görsel yönetim paneli için işaretleme.
+# Derlenmiş Türkçe sayfalarda, panelden düzenlenen içerik alanlarının sitede göründüğü öğelere
+# görünmez bir kimlik ekler: data-ipl="<albüm>|<alan yolu JSON>". Panel bu kimlikle öğeyi alana bağlar.
+# Sayfa HTML'si yeniden yazılmaz: yalnızca eşleşen öğenin açılış etiketine öznitelik eklenir.
+# Ayrıca her sayfa için kaç yazının panele bağlı olduğu /yonetim/kapsam.json'a yazılır.
+import glob, html, json, os, re
+from html.parser import HTMLParser
+
+YABANCI = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur', 'yonetim', 'odeme', 'img', 'fonts', 'api', 'siparis')
+TOK = re.compile(r'\{\{[a-z0-9_]+(?:\*[\d.]+)?(?:\+kdv|:ham)?\}\}')
+GORSEL = re.compile(r'^/img/[^\s"<>]+\.(?:webp|jpe?g|png|avif|svg|mp4)$', re.I)
+METINSIZ = {'script', 'style', 'noscript', 'template', 'svg', 'head', 'title', 'select', 'option', 'textarea'}
+BOS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
+YAZI_OGE = {'h1', 'h2', 'h3', 'h4', 'p', 'li', 'summary', 'figcaption', 'blockquote', 'dt', 'dd', 'td', 'th', 'label', 'button', 'a', 'span', 'b', 'strong', 'small', 'em', 'div'}
+
+
+def bosluk(s):
+    return re.sub(r'\s+', ' ', s.replace(' ', ' ')).strip()
+
+
+def sade(deger):
+    """Panel alanının sitede görünen düz yazısı: **kalın** ve [yazı](adres) işaretleri kaldırılır."""
+    s = re.sub(r'\*\*(.+?)\*\*', r'\1', deger)
+    s = re.sub(r'\[([^\]]+)\]\([^)\s]+\)', r'\1', s)
+    return bosluk(s)
+
+
+def desen(deger):
+    """Alan değerinden sayfa yazısını yakalayan düzenli ifade (otomatik fiyatlar herhangi bir sayı olabilir)."""
+    s = sade(deger)
+    if len(s) < 2:
+        return None
+    parcalar = TOK.split(s)
+    if len(parcalar) == 1:
+        return s  # düz karşılaştırma
+    return re.compile('^' + r'[\d.,\s]+'.join(re.escape(p) for p in parcalar) + '$')
+
+
+def adaylar(album, veri, yol=()):
+    """JSON içindeki her yazı ve görsel yolu: (albüm, yol, değer). Satır listeleri ayrıca birleşik halde."""
+    if isinstance(veri, str):
+        yield album, list(yol), veri
+    elif isinstance(veri, list):
+        if veri and all(isinstance(x, str) for x in veri) and len(veri) > 1:
+            yield album, list(yol), ' '.join(veri)
+        for i, x in enumerate(veri):
+            yield from adaylar(album, x, yol + (i,))
+    elif isinstance(veri, dict):
+        for k, x in veri.items():
+            if k in ('seo_baslik', 'seo_aciklama', 'yol', 'slug', 'kod', 'sira', 'goster', 'href', 'id'):
+                continue
+            yield from adaylar(album, x, yol + (k,))
+
+
+class Tarayici(HTMLParser):
+    def __init__(self, kaynak):
+        super().__init__(convert_charrefs=True)
+        self.kaynak = kaynak
+        satirlar = kaynak.split('\n')
+        self.bas = [0]
+        for s in satirlar:
+            self.bas.append(self.bas[-1] + len(s) + 1)
+        self.yigin = []   # [etiket, açılış ucu (öznitelik ekleme yeri), metin parçaları, öznitelikler]
+        self.ogeler = []  # (etiket, ekleme yeri, metin, öznitelikler, derinlik)
+        self.gorseller = []  # (ekleme yeri, src)
+        self.atla = 0
+        self.govde = False
+
+    def konum(self):
+        s, k = self.getpos()
+        return self.bas[s - 1] + k
+
+    def _uc(self, bas):
+        # Açılış etiketinin '>' ya da '/>' öncesi
+        t = self.get_starttag_text()
+        son = bas + len(t)
+        return son - (2 if t.endswith('/>') else 1)
+
+    def handle_starttag(self, tag, attrs):
+        bas = self.konum()
+        if tag == 'body':
+            self.govde = True
+        A = dict(attrs)
+        if tag in ('img', 'source') and self.govde and not self.atla:
+            for k in ('src', 'srcset'):
+                v = A.get(k)
+                if v:
+                    self.gorseller.append((self._uc(bas), v.split(',')[0].split()[0], tag, 'data-ipl' in A))
+                    break
+        if tag in BOS:
+            if self.yigin and tag != 'br':
+                self.yigin[-1][4] += 1
+            return
+        if tag in METINSIZ:
+            self.atla += 1
+        if self.yigin:
+            self.yigin[-1][4] += 1
+        self.yigin.append([tag, self._uc(bas), [], A, 0, False, []])
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag in BOS:
+            return
+        # Kapanmamış öğeleri atla
+        for i in range(len(self.yigin) - 1, -1, -1):
+            if self.yigin[i][0] == tag:
+                break
+        else:
+            return
+        while len(self.yigin) > i:
+            t, uc, parca, A, cocuk, alt_yazi, dogrudan = self.yigin.pop()
+            metin = ''.join(parca)
+            yazi = False
+            if t in METINSIZ:
+                self.atla = max(0, self.atla - 1)
+            elif self.govde and not self.atla:
+                m = bosluk(metin)
+                yazi = t in YAZI_OGE and len(m) >= 2 and bool(re.search(r'[A-Za-zÇĞİÖŞÜçğıöşü]', m))
+                dg = [bosluk(x) for x in dogrudan if bosluk(x)]
+                bolge = 'footer' if any(x[0] == 'footer' for x in self.yigin) or t == 'footer' else 'header' if any(x[0] == 'header' for x in self.yigin) or t == 'header' else 'main' if any(x[0] == 'main' for x in self.yigin) else 'diger'
+                self.ogeler.append((t, uc, m, A, len(self.yigin), dg, yazi and not alt_yazi, bolge))
+            if self.yigin and (yazi or alt_yazi):
+                self.yigin[-1][5] = True
+            if self.yigin:
+                self.yigin[-1][2].append(metin if t not in METINSIZ else '')
+
+    def handle_data(self, data):
+        if self.yigin:
+            self.yigin[-1][2].append(data)
+            self.yigin[-1][6].append(data)
+
+
+def isaretle(kaynak, aday_listesi, geri=None):
+    """Kaynak HTML'e data-ipl ekler. Döner: (yeni kaynak, bağlı yazı sayısı, toplam yazı sayısı, eksik yazılar)."""
+    T = Tarayici(kaynak)
+    T.feed(kaynak)
+    T.close()
+    duz = {}
+    desenli = []
+    gorsel = {}
+    for album, yol, deger in aday_listesi:
+        if GORSEL.match(deger.strip()):
+            gorsel.setdefault(deger.strip(), (album, yol))
+            continue
+        d = desen(deger)
+        if d is None:
+            continue
+        if isinstance(d, str):
+            duz.setdefault(d, []).append((album, yol))
+        else:
+            desenli.append((d, album, yol))
+
+    def uygun(L, bolge):
+        for a, y in L or []:
+            if a == 'menu':
+                ok = (bolge == 'footer') if (y and y[0] == 'alt_menu') else (bolge == 'header')
+            elif a in ('iletisim', 'gorunum'):
+                ok = True
+            else:
+                ok = bolge == 'main'
+            if ok:
+                return a, y
+        return None
+
+    def bul(metin):
+        """Yazıya uyan bütün adaylar (sırayla)."""
+        L = []
+        for m in (metin, metin[:-1].strip() if metin.endswith('+') else None):
+            if m and m in duz:
+                L += duz[m]
+        for r in (r'^(.+) / İstanbul$', r'^— (.+) · Google$'):
+            m2 = re.match(r, metin)
+            if m2 and m2.group(1) in duz:
+                L += duz[m2.group(1)]
+        for d, a, y in desenli:
+            if d.match(metin):
+                L.append((a, y))
+        return L
+
+    eklenecek = {}
+    isaretli_metin = []  # aynı yazı için yalnız en içteki öğe
+    # Öğeler kapanış sırasıyla gelir (önce içtekiler).
+    for t, uc, metin, A, der, tek, yap, bolge in T.ogeler:
+        if not metin or 'data-ipl' in A:
+            continue
+        b = uygun(bul(metin), bolge)
+        if not b:
+            continue
+        if any(m == metin and u > uc for m, u in isaretli_metin):
+            continue  # içteki öğe zaten bu yazıyla işaretli
+        eklenecek[uc] = b
+        isaretli_metin.append((metin, uc))
+    for uc, src, tag, var in T.gorseller:
+        if var:
+            continue
+        b = gorsel.get(src)
+        if b:
+            eklenecek[uc] = b
+
+    bagli_uclar = set(eklenecek)
+    mevcut = {o[1] for o in T.ogeler if 'data-ipl' in o[3] or 'data-y' in o[3]}
+    yaprak = [o for o in T.ogeler if o[6]]
+    # Hiçbir alana bağlı olmayan, içinde başka etiket olmayan yazılar: "yazı değişikliği" ile düzenlenir.
+    geri = geri or {}
+    for o in yaprak:
+        if o[1] in bagli_uclar or o[1] in mevcut or not o[5]:
+            continue
+        parcalar = [uygun(bul(x), o[7]) for x in o[5]]
+        if len(o[5]) > 1 and all(parcalar) and len({a for a, y in parcalar}) == 1:
+            eklenecek[o[1]] = (parcalar[0][0], [])   # birkaç alandan oluşan satır (ör. adres): albümün kendisi
+        elif re.search(r'[A-Za-zÇĞİÖŞÜçğıöşü]', ' '.join(o[5])) and len(o[5]) <= 6:
+            eklenecek[o[1]] = ('yazi', [geri.get(x, x) for x in o[5]])
+        else:
+            continue
+        bagli_uclar.add(o[1])
+    bagli = [o for o in yaprak if o[1] in bagli_uclar or o[1] in mevcut]
+    eksik = [o[2][:80] for o in yaprak if o[1] not in bagli_uclar and o[1] not in mevcut]
+
+    yeni = kaynak
+    for uc in sorted(eklenecek, reverse=True):
+        a, y = eklenecek[uc]
+        deger = html.escape(a + '|' + json.dumps(y, ensure_ascii=False), quote=True)
+        yeni = yeni[:uc] + ' data-ipl="' + deger + '"' + yeni[uc:]
+    return yeni, len(bagli), len(yaprak), eksik
+
+
+# Panel önizlemesinde (iframe, ?ipl_panel=1) Google Tag Manager yüklenmez; PostHog zaten gomulu=1 ile kapalı.
+KORUMA = '<script>if(window.parent!==window&&/[?&]ipl_panel=1/.test(location.search))window.__gtm=1;</script>'
+
+
+BETIK = re.compile(r'(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<head\b[\s\S]*?</head>)', re.I)
+METIN = re.compile(r'>([^<>]+)<')
+
+
+def yazi_degistir(s, C):
+    """Yalnızca sayfa gövdesindeki görünen yazılar değişir (betikler, stiller ve <head> dokunulmaz):
+    bir etiketin içindeki yazı, baştaki/sondaki boşluklar hariç, eski yazıyla birebir aynıysa."""
+    def r(m):
+        ham = m.group(1)
+        t = html.unescape(ham)
+        k = bosluk(t)
+        if k in C:
+            bas = t[:len(t) - len(t.lstrip())]
+            son = t[len(t.rstrip()):]
+            return '>' + bas + html.escape(C[k], quote=False) + son + '<'
+        return m.group(0)
+    P = BETIK.split(s)
+    for i in range(0, len(P), 2):
+        P[i] = METIN.sub(r, P[i])
+    return ''.join(P)
+
+
+def _js(y):
+    with open(y, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def uygula(dist, kok='.'):
+    c = lambda *p: os.path.join(kok, *p)
+    ortak = []
+    for ad, yol in (('menu', 'content/menu.json'), ('iletisim', 'content/iletisim.json'), ('gorunum', 'content/gorunum.json')):
+        if os.path.exists(c(yol)):
+            ortak += list(adaylar(ad, _js(c(yol))))
+    sayfaya = {}
+    def ekle(sayfa, al, veri):
+        sayfaya.setdefault(sayfa, []).extend(adaylar(al, veri))
+    if os.path.exists(c('content/anasayfa.json')):
+        ekle('/', 'anasayfa', _js(c('content/anasayfa.json')))
+    if os.path.exists(c('content/yorumlar.json')):
+        ekle('/', 'yorumlar', _js(c('content/yorumlar.json')))
+    if os.path.exists(c('content/projeler.json')):
+        ekle('/', 'projeler', _js(c('content/projeler.json')))
+    for klasor in ('sayfalar', 'hizmetler'):
+        for f in sorted(glob.glob(c('content', klasor, '*.json'))):
+            v = _js(f)
+            if v.get('yol') and not str(v.get('yol')).startswith('en/'):
+                ekle('/' + v['yol'].strip('/') + '/', 'content/%s/%s' % (klasor, os.path.basename(f)), v)
+    for f in sorted(glob.glob(c('content', 'vakalar', '*.json'))):
+        v = _js(f)
+        if v.get('slug'):
+            ekle('/projeler/' + v['slug'] + '/', 'content/vakalar/' + os.path.basename(f), v)
+    for f in sorted(glob.glob(c('content', 'galeri', '*.json'))):
+        v = _js(f)
+        if v.get('slug'):
+            ekle('/galeri/' + v['slug'] + '/', 'content/galeri/' + os.path.basename(f), v)
+
+    # Panelden değiştirilen serbest yazılar (alanı olmayan sabit yazılar): {"eski", "yeni", "sayfa": "*" ya da "/yol/"}
+    D = []
+    if os.path.exists(c('content/yazilar.json')):
+        for x in (_js(c('content/yazilar.json')).get('degisiklikler') or []):
+            e, y, sf = str(x.get('eski') or '').strip(), str(x.get('yeni') or '').strip(), str(x.get('sayfa') or '*')
+            if e and y and e != y and '{{' not in y and '<' not in y:
+                D.append((e, y, sf))
+    kapsam = {}
+    for p in sorted(glob.glob(os.path.join(dist, '**', 'index.html'), recursive=True)):
+        rel = os.path.relpath(p, dist).replace(os.sep, '/')
+        sayfa = '/' + rel[:-len('index.html')]
+        if sayfa.strip('/').split('/')[0] in YABANCI:
+            continue
+        with open(p, encoding='utf-8') as f:
+            s = f.read()
+        if '<body' not in s:
+            continue
+        C = {e: y for e, y, sf in D if sf in ('*', sayfa)}
+        if C:
+            s = yazi_degistir(s, C)
+        geri = {y: e for e, y in C.items()}
+        if KORUMA not in s and '<head>' in s:
+            s = s.replace('<head>', '<head>' + KORUMA, 1)
+        yeni, bagli, toplam, eksik = isaretle(s, sayfaya.get(sayfa, []) + ortak, geri)
+        if C:
+            yeni = yeni  # değişiklikler zaten s'ye uygulandı
+        if C or yeni != s:
+            pass
+        with open(p, encoding='utf-8') as f:
+            eski_dosya = f.read()
+        if yeni != eski_dosya:
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(yeni)
+        kapsam[sayfa] = {'bagli': bagli, 'toplam': toplam, 'eksik': eksik[:60]}
+    os.makedirs(os.path.join(dist, 'yonetim'), exist_ok=True)
+    with open(os.path.join(dist, 'yonetim', 'kapsam.json'), 'w', encoding='utf-8') as f:
+        json.dump(kapsam, f, ensure_ascii=False, separators=(',', ':'))
+    T = sum(v['toplam'] for v in kapsam.values()); B = sum(v['bagli'] for v in kapsam.values())
+    print('Panel işaretleri: %d sayfa, %d/%d yazı panele bağlı' % (len(kapsam), B, T))
+    return kapsam
+
+
+if __name__ == '__main__':
+    import sys
+    uygula(sys.argv[1] if len(sys.argv) > 1 else 'dist')

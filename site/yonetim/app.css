@@ -164,3 +164,21 @@ details.ak[open] .ok{transform:rotate(90deg)}
 .logo-kutu{background:#fff;border:1px solid var(--cizgi,#ddd);border-radius:10px;padding:14px;margin:8px 0;text-align:center}.logo-kutu img{max-width:100%;max-height:90px}
 .logo-kutu.koyu{background:#151515;border-color:#151515}
 .hero-onizleme{border-radius:12px;overflow:hidden;background:#eee;aspect-ratio:16/9;margin:8px 0}.hero-onizleme video,.hero-onizleme img{width:100%;height:100%;object-fit:cover;display:block}
+/* görsel düzenleme: sitenin gerçek görünümü */
+.gv{position:fixed;inset:0;display:flex;flex-direction:column;background:#f2f2f2}
+.gv-ust{display:flex;align-items:center;gap:8px;padding:calc(8px + var(--ust)) 10px 8px;background:#fff;border-bottom:1px solid var(--cizgi)}
+.gv-dugme{width:40px;height:40px;border-radius:10px;background:var(--kart);font-size:20px;flex:none;display:flex;align-items:center;justify-content:center}
+.gv-ust select{flex:1;min-width:0;height:40px;border:1px solid var(--cizgi);border-radius:10px;background:#fafafa;padding:0 10px;font-size:15px;font-weight:600}
+.gv-kip{display:flex;background:var(--kart);border-radius:10px;padding:3px;flex:none}
+.gv-kip button{padding:7px 10px;border-radius:8px;font-size:14px;font-weight:600;color:var(--soluk)}
+.gv-kip button.secili{background:#fff;color:var(--yazi);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.gv-kip button.secili[data-kip=duzenle]{background:#2563eb;color:#fff}
+.gv-serit{padding:6px 12px;font-size:13px;background:#fff;border-bottom:1px solid var(--cizgi);color:var(--soluk);line-height:1.35}
+.gv-taslak{color:#92400e;font-weight:700;background:#fef3c7;border-radius:6px;padding:1px 6px}
+.gv-yayinda{color:var(--yesil);font-weight:700}
+.gv-cerceve{position:relative;flex:1;min-height:0}
+.gv-cerceve iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.gv-yukleniyor{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soluk);background:#fff}
+.gv ~ .yayin-cubugu,#uygulama:has(.gv) .yayin-cubugu{box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+#uygulama:has(.gv){padding-bottom:0}
+#uygulama:has(.gv .gv-cerceve) .gv{bottom:var(--gv-alt,0px)}
