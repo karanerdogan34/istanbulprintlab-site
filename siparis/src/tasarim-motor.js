@@ -22,6 +22,7 @@
     if (KIRIL.test(m)) return (KIRIL_VAR[a] ? a : KIRIL_YEDEK[a] || 'Montserrat') + ' Kiril';
     return a;
   }
+  var FILIGRAN = {metin: 'ÖNİZLEME · IstanbulPrintLab', font: 'Montserrat', kalin: true}; // dil sayfalarında çevrilir; alfabesine uygun fontla çizilir
   function anahtar(o) { return aile(o).replace(/\s/g, '') + (o.kalin ? '-700' : '-400'); }
   // Arapça yazıyı yola çevirir: Arapça parçalar sağdan sola, numara/Latin parçalar soldan sağa okunur (telefon numarası bozulmaz)
   // sağdan sola satırda Latin/numara parçası: baştaki ve sondaki boşluk/noktalama Arapça tarafa geçer ("هاتف: 050" → "050 :هاتف")
@@ -67,7 +68,7 @@
     fontCss();
     if (!hazirSoz) hazirSoz = scriptYukle(yol + 'opentype.min.js');
     return hazirSoz.then(function () {
-      var is = [fontAl('Montserrat-700')];
+      var is = [fontAl('Montserrat-700'), fontAl(anahtar(FILIGRAN))];
       (duzenler || []).forEach(function (d) { ((d && d.ogeler || []).concat(d && d.arka && d.arka.ogeler || [])).forEach(function (o) { if (o.tur === 'yazi') is.push(fontAl(anahtar(o))); }); });
       return Promise.all(is);
     });
@@ -152,15 +153,16 @@
           ';fill:' + o.renk + (o.hiza === 'orta' ? ';text-anchor:middle' : o.hiza === 'sag' ? ';text-anchor:end' : '') + '">' + esc(o.metin) + '</text>');
       }
     });
-    if (sec.filigran && sec.yaziYol && olculer['Montserrat-700']) {
+    var fFil = olculer[anahtar(FILIGRAN)];
+    if (sec.filigran && sec.yaziYol && fFil) {
       var adim2 = Math.max(W, H) / 3.2, fb2 = Math.max(W, H) / 40, yollar = [];
-      var tek = olculer['Montserrat-700'].getPath('ÖNİZLEME · IstanbulPrintLab', 0, 0, fb2).toPathData(1);
+      var tek = yaziYolu(fFil, FILIGRAN.metin, 0, 0, fb2);
       for (var y2 = -H; y2 < 2 * H; y2 += adim2) for (var x2 = -W; x2 < 2 * W; x2 += adim2 * 2.2) yollar.push('<path transform="translate(' + n(x2) + ' ' + n(y2) + ')" d="' + tek + '"/>');
       ic.push('<g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="fill:#000;opacity:.07">' + yollar.join('') + '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ') translate(2 2)" style="fill:#FFF;opacity:.10">' + yollar.join('') + '</g>');
     } else if (sec.filigran) {
       var adim = Math.max(W, H) / 3.2, fb = Math.max(W, H) / 40, satir = [];
       for (var yy = -H; yy < 2 * H; yy += adim) for (var xx = -W; xx < 2 * W; xx += adim * 2.2)
-        satir.push('<text x="' + n(xx) + '" y="' + n(yy) + '">ÖNİZLEME · IstanbulPrintLab</text>');
+        satir.push('<text x="' + n(xx) + '" y="' + n(yy) + '">' + esc(FILIGRAN.metin) + '</text>');
       ic.push('<g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#000;opacity:.07;pointer-events:none">' + satir.join('') +
         '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#FFF;opacity:.10"><g transform="translate(2 2)">' + satir.join('') + '</g></g>');
     }

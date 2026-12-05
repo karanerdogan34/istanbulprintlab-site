@@ -271,7 +271,7 @@
       return '<button type="button" class="tsekme' + (Y.aktif === y ? ' on' : '') + '" data-yuz="' + y + '">' + (y === 'on' ? 'Ön yüz' : 'Arka yüz') + (guncel(y) ? ' ✓' : '') + '</button>';
     }).join('') + '</div>');
     // tuval: ölçüsünde beyaz alan ya da güncel tasarım
-    h.push('<div class="ttuval"><div class="ttuval-ic" id="tTuval" title="Büyütmek için dokunun" style="width:min(100%, calc(' + (matchMedia('(max-width:700px)').matches ? 50 : 58) + 'vh * ' + (o.G / o.Y).toFixed(4) + '))">' + (d ? r2.svg : bos(o) + '<span class="ttuval-bos">Tasarımınız burada görünecek</span>') + '</div><p class="small" style="margin:6px 0 0;text-align:center">' + olcuMetin + (ciftMi ? ' · ' + (Y.aktif === 'on' ? 'Ön yüz' : 'Arka yüz') : '') + '</p></div>');
+    h.push('<div class="ttuval"><div class="ttuval-ic" id="tTuval" title="Büyütmek için dokunun" style="width:min(100%, calc(' + (matchMedia('(max-width:700px)').matches ? 50 : 58) + 'vh * ' + (o.G / o.Y).toFixed(4) + '))">' + (d ? r2.svg : bos(o) + '<span class="ttuval-bos">Tasarımınız burada görünecek</span>') + '</div><p class="small" style="margin:6px 0 0;text-align:center"><bdi dir="ltr">' + olcuMetin + '</bdi>' + (ciftMi ? ' · ' + (Y.aktif === 'on' ? 'Ön yüz' : 'Arka yüz') : '') + '</p></div>');
     if (d && (r2.cakisan || r2.tasan)) h.push('<div class="msg warn">' + (r2.cakisan ? 'Bazı yazılar üst üste biniyor.' : 'Bazı yazılar kenara çok yakın.') + ' <button type="button" class="tlink" id="tOto">Otomatik düzelt</button></div>');
     // sohbet geçmişi (bu yüz için)
     var mesajlar = Y.sohbet.filter(function (m) { return m.yuz === Y.aktif && m.kim === 'siz'; });
