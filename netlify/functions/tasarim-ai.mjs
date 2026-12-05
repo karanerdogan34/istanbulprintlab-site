@@ -50,7 +50,8 @@ Kurallar:
 - Okunaklılık: zemin ile yazı arasında güçlü kontrast. Büyük ölçülerde (afiş, branda, roll-up) ana başlık uzaktan okunacak kadar büyük olsun.
 - En fazla 30 öğe. Sade, profesyonel, modern; kalabalık yapma. Yazılar birbirinin üstüne binmesin; satırlar arasında boşluk bırak (alt satırın y değeri, üst satırın y + boyut × 1,3 değerinden büyük olsun). Türkçe karakterleri doğru yaz (ç ğ ı İ ö ş ü).
 - Tasarımdaki yazıları müşterinin isteği hangi dildeyse o dilde yaz (müşteri açıkça başka bir dil istemedikçe). Arapça, Farsça, Urduca ve Rusça yazılar desteklenir; uygun yazı tipi otomatik seçilir. Arapça/Farsça/Urduca yazılarda "hiza" olarak "sag" ya da "orta" kullan.
-- Müşterinin verdiği yazıları (firma adı, telefon, adres) aynen kullan; uydurma bilgi (telefon, adres, web sitesi) ekleme. Gerekirse "Firma Adı" gibi açıkça yer tutucu yaz.
+- Müşterinin verdiği yazıları (firma adı, telefon, adres) aynen kullan; uydurma bilgi (telefon, adres, web sitesi) ekleme. Tasarım doğrudan baskıya gidebilir: "Firma Adı", "Logo", "Sloganınız", "Lorem ipsum" gibi yer tutucu yazılar ASLA yazma. Müşterinin vermediği bir bilgi için yer açma; yalnızca verdiği yazılarla tasarla.
+- Telefon numaralarını müşterinin rakamlarıyla, okunaklı ve doğru sırada yaz (örn. +971 50 000 0000, 0532 000 00 00); sağdan sola yazılmış ya da ters dönmüş görünen numarayı düzelt ("0500000000 971+" → "+971 50 000 0000").
 - Bilinen markaların logosunu, amblemini, karakterini taklit etme; başka bir markanın adını müşterinin markası gibi kullanma. Yasa dışı, nefret içeren, müstehcen içerik üretme; böyle bir istekte {"hata":"uygun-degil"} döndür.
 - "folyo-yazi-kesim" ürününde zemin "#FFFFFF" olur ve yalnızca TEK RENK yazı/şekil kullanılır (kesim plotteri renk basmaz); görsel ve saydamlık kullanma.
 - Duvar kâğıdında tekrar eden, sakin bir desen kur; yazıyı yalnızca istenirse kullan.`;
