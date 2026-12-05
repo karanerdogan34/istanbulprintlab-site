@@ -3023,12 +3023,12 @@ function yayinOnay() {
       <button class="dugme tehlike tam ara-bosluk" id="hepsi">Yayınlanmamış değişiklikleri sil</button>`
       : '<div class="durum iyi">✓ Yayın bekleyen değişiklik yok.</div><button class="dugme tam ara-bosluk" id="hayir">Kapat</button>'}
       <div class="bolum perde-bolum">Önceki yayınlar (bütün cihazlardan)</div>
-      ${G.length ? G.slice(-5).reverse().map((g) => `<div class="gecmis-satir"><span>${kacir(tarihYaz(g.zaman))} · ${g.n} değişiklik${g.geriAlindi ? ' · geri alındı' : ''}</span>${g === son && !g.geriAlindi && !g.geriAlma ? '<button id="sonGeri">Bu yayını geri al</button>' : ''}</div>`).join('') : '<div class="aciklama-not perde-not">Henüz panelden yayın yapılmadı.</div>'}`;
+      ${G.length ? G.slice(-5).reverse().map((g) => `<div class="gecmis-satir"><span>${kacir(tarihYaz(g.zaman))} · ${g.n} değişiklik${g.geriAlindi ? ' · geri alındı' : ''}${g.geriAlma ? ' · geri alma' : ''}</span>${!g.geriAlindi && !g.geriAlma ? `<button data-yayingeri="${G.indexOf(g)}">Bu yayını geri al</button>` : ''}</div>`).join('') : '<div class="aciklama-not perde-not">Henüz panelden yayın yapılmadı.</div>'}`;
     $('#hayir', p).onclick = () => p.remove();
     p.querySelectorAll('[data-geri]').forEach((b) => b.onclick = async () => { try { await islemGeriAl(gruplar[+b.dataset.geri]); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); } bildir('Geri alındı'); ciz(); if (!D.islemler.length) kontrolBitti = true; ciz4(); });
     p.querySelectorAll('[data-git]').forEach((b) => b.onclick = () => { p.remove(); git({ ad: 'album', id: b.dataset.git }); });
     if ($('#hepsi', p)) $('#hepsi', p).onclick = async () => { if (!confirm('Henüz yayınlanmamış ' + D.islemler.length + ' değişikliğin HEPSİ silinsin mi? Sitedeki hiçbir şey değişmez.')) return; try { await taslakYaz([], { dosyaTemizle: true }); } catch (e) { return bildir(e.message, 5000); } p.remove(); ciz(); };
-    if ($('#sonGeri', p)) $('#sonGeri', p).onclick = () => { p.remove(); sonYayiniGeriAl(); };
+    p.querySelectorAll('[data-yayingeri]').forEach((b) => b.onclick = () => { p.remove(); sonYayiniGeriAl(+b.dataset.yayingeri); });
     const kilit = () => { const e = $('#evet', p); if (!e) return; e.disabled = !kontrolBitti || agir || ($('#fkontrol', p) && !$('#fkontrol', p).checked) || (uyari && $('#ukontrol', p) && !$('#ukontrol', p).checked); };
     p.querySelectorAll('#fkontrol,#ukontrol').forEach((x) => x.onchange = kilit); kilit();
     if ($('#evet', p)) $('#evet', p).onclick = () => {
@@ -3046,9 +3046,9 @@ function yayinOnay() {
 
 // Bu telefondan yapılan son yayını geri alır: o yayında değişen içerik dosyaları, yayından önceki hallerine döner.
 // Güvenlik: yayından sonra aynı dosya başka yerden değiştiyse hiçbir şey yapılmaz; yeni sayfa oluşturan yayın geri alınmaz; fotoğraf dosyaları silinmez.
-async function sonYayiniGeriAl() {
-  const G = gecmisOku(); const g = G[G.length - 1]; if (!g || g.geriAlindi) return;
-  const onay = await new Promise((coz) => { const q = perde(`<h2>Son yayın geri alınsın mı?</h2><div class="aciklama-not perde-not2">${kacir(tarihYaz(g.zaman))} tarihli yayındaki ${g.n} değişiklik, yayından önceki haline döner. Bu da yeni bir yayındır; site yaklaşık 2 dakikada güncellenir. Yüklenen fotoğraf dosyaları silinmez.</div>${D.islemler.length ? '<div class="uyari">Telefonunuzda yayınlanmamış değişiklikler de var; onlara dokunulmaz, taslakta kalırlar.</div>' : ''}<button class="dugme ana tam ara-bosluk" id="evet">Evet, geri al</button><button class="dugme tam ara-bosluk" id="hayir">Vazgeç</button>`, { kilitli: true }); $('#evet', q).onclick = () => { q.remove(); coz(true); }; $('#hayir', q).onclick = () => { q.remove(); coz(false); }; });
+async function sonYayiniGeriAl(sira) {
+  const G = gecmisOku(); const g = G[sira == null ? G.length - 1 : sira]; if (!g || g.geriAlindi || g.geriAlma) return;
+  const onay = await new Promise((coz) => { const q = perde(`<h2>Bu yayın geri alınsın mı?</h2><div class="aciklama-not perde-not2">${kacir(tarihYaz(g.zaman))} tarihli yayındaki ${g.n} değişiklik, yayından önceki haline döner. Bu da yeni bir yayındır; site yaklaşık 2 dakikada güncellenir. Yüklenen fotoğraf dosyaları silinmez.</div>${D.islemler.length ? '<div class="uyari">Telefonunuzda yayınlanmamış değişiklikler de var; onlara dokunulmaz, taslakta kalırlar.</div>' : ''}<button class="dugme ana tam ara-bosluk" id="evet">Evet, geri al</button><button class="dugme tam ara-bosluk" id="hayir">Vazgeç</button>`, { kilitli: true }); $('#evet', q).onclick = () => { q.remove(); coz(true); }; $('#hayir', q).onclick = () => { q.remove(); coz(false); }; });
   if (!onay || yayinSuruyor) return;
   yayinSuruyor = true;
   const p = perde(`<h2>Geri alınıyor…</h2><div class="aciklama-not perde-not" id="ym">Kontrol ediliyor</div>`, { kilitli: true });
