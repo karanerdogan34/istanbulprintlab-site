@@ -462,6 +462,7 @@ def yabanci_uygula(dist, kok='.'):
     kapsam = {}
     kullanilan = set()
     kullanilan_en = set()
+    SAYI = {}  # yazı kimliği -> {dil: geçtiği sayfa sayısı} (panel "N sayfada değişir" diye gösterir)
     for dil in DILLER:
         ters = {}
         for k, v in S[dil].items():
@@ -514,6 +515,9 @@ def yabanci_uygula(dist, kok='.'):
             yeni = s
             kullanilan.update(v for v in ekle.values() if isinstance(v, str) and not v.startswith('en:'))
             kullanilan_en.update(v[3:] for v in ekle.values() if isinstance(v, str) and v.startswith('en:'))
+            for v in {v for v in ekle.values() if isinstance(v, str)}:
+                SAYI.setdefault(v, {}).setdefault(dil, 0)
+                SAYI[v][dil] += 1
             for uc in sorted(ekle, reverse=True):
                 v = ekle[uc]
                 deger = ('ceviri|' + json.dumps([v], ensure_ascii=False)) if isinstance(v, str) else (v[0] + '|' + json.dumps(v[1], ensure_ascii=False))
@@ -529,6 +533,9 @@ def yabanci_uygula(dist, kok='.'):
     for k in sorted(kullanilan_en):
         sozluk['en:' + k] = {d: (ENK.get(d) or {}).get(k) or (k if d == 'en' else None) for d in DILLER}
         sozluk['en:' + k] = {d: v for d, v in sozluk['en:' + k].items() if isinstance(v, str)}
+    for k in sozluk:
+        if k in SAYI:
+            sozluk[k]['_n'] = SAYI[k]
     with open(os.path.join(dist, 'yonetim', 'sozluk.json'), 'w', encoding='utf-8') as f:
         json.dump(sozluk, f, ensure_ascii=False, separators=(',', ':'))
     with open(os.path.join(dist, 'yonetim', 'kapsam-yabanci.json'), 'w', encoding='utf-8') as f:

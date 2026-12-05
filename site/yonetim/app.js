@@ -662,6 +662,11 @@ function yonlendirmeSec(yol, varsayilan) {
     const S = gvSayfalar(); const kapali = new Set(kapaliListe());
     const L = S.tum.filter((y) => gvDil(y) === 'tr' && y !== yol && !kapali.has(y) && !/^\/(siparis|odeme|siparis-durumu|yonetim)(\/|$)/.test(y));
     if (!L.includes(varsayilan)) L.unshift(varsayilan);
+    // Öneri: adresi en çok ortak kelime taşıyan açık sayfa (ör. foreks-baski → fotoblok-baski); yoksa varsayılan
+    const kel = (y) => new Set(y.split(/[\/-]+/).filter((k) => k.length > 2 && !['baski', 'icin'].includes(k)));
+    const K = kel(yol); let oneri = varsayilan, en = 0;
+    for (const y of L) { if (y === '/' || y.split('/').length !== yol.split('/').length) continue; const n = [...kel(y)].filter((k) => K.has(k)).length; if (n > en) { en = n; oneri = y; } }
+    varsayilan = oneri;
     const ad = (y) => y === '/' ? 'Ana sayfa' : (S.ad(y) || y);
     const p = perde(`<h2>Sayfayı siteden kaldır</h2>
       <div class="aciklama-not perde-not2"><b>${kacir(yol)}</b> sitede görünmez; menüdeki, listelerdeki ve kartlardaki bağlantıları kalkar. Bu adrese gelen ziyaretçiler aşağıda seçtiğiniz sayfaya gönderilir. Yabancı dil sürümleri de seçtiğiniz sayfanın aynı dildeki karşılığına gider (karşılığı yoksa o dilin ana sayfasına).</div>
@@ -1370,10 +1375,10 @@ function sonCeviriler() {
     <ul class="liste kartlar">${L.map((k) => `<li><button class="metin-kart" data-ceviri="${kacir(k)}"><span class="mk-ad">${(V[k]._elle || []).length ? 'Elle düzeltildi · ' : ''}İngilizcesi: ${kacir(sade(V[k].en || '—').slice(0, 60))}</span><span class="mk-deger">${kacir(sade(k).slice(0, 120))}</span></button></li>`).join('')}</ul>`;
 }
 function ceviriDuzenle(tr, odak) {
-  const al = alBul('ceviriler'); const V = gorunenAlbum(al).veri || {}; const e = { ...(GV_SOZLUK[tr] || {}), ...(V[tr] || {}) };
+  const al = alBul('ceviriler'); const V = gorunenAlbum(al).veri || {}; const { _n: _sayi, ...sz } = GV_SOZLUK[tr] || {}; const e = { ...sz, ...(V[tr] || {}) };
   const enK = tr.startsWith('en:');
   const p = perde(`<h2>Çeviriler</h2><div class="aciklama-not perde-not2">${enK ? `<b>İngilizce kaynak:</b> ${kacir(tr.slice(3))}<br>Bu yazının Türkçe karşılığı yok; yabancı dil sayfaları İngilizcesinden çevrilmiştir. Değişiklik, bu yazının geçtiği bütün sayfalarda o dilde uygulanır.` : `<b>Türkçesi:</b> ${kacir(tr)}`}</div>
-    ${DIL_ADLARI.filter(([k]) => k !== 'tr').map(([k, ad]) => `<label class="alan"><span>${ad}${(e._elle || []).includes(k) ? ' · elle düzeltildi' : ''}</span><textarea class="duz" rows="2" data-dil="${k}" ${['ar', 'fa', 'ur'].includes(k) ? 'dir="rtl"' : ''}>${kacir(e[k] || '')}</textarea></label>`).join('')}
+    ${DIL_ADLARI.filter(([k]) => k !== 'tr').map(([k, ad]) => `<label class="alan"><span>${ad}${(e._elle || []).includes(k) ? ' · elle düzeltildi' : ''}${((GV_SOZLUK[tr] || {})._n || {})[k] > 1 ? ' · ' + (GV_SOZLUK[tr]._n[k]) + ' sayfada değişir' : ''}</span><textarea class="duz" rows="2" data-dil="${k}" ${['ar', 'fa', 'ur'].includes(k) ? 'dir="rtl"' : ''}>${kacir(e[k] || '')}</textarea></label>`).join('')}
     <div class="aciklama-not perde-not2">Sayıları, ₺ işaretini, **kalın** işaretlerini ve [bağlantı](adres) biçimini ${enK ? 'İngilizcesindeki' : 'Türkçesindeki'} gibi bırakın.</div>
     <div id="cuy"></div><button class="dugme ana tam ara-bosluk" id="kaydet">Taslağa kaydet</button><button class="dugme tam ara-bosluk" id="vazgec">Vazgeç</button>`, { tam: true });
   $('#vazgec', p).onclick = () => p.remove();
