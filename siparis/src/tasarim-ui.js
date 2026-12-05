@@ -12,11 +12,11 @@
 
   // Ürüne göre örnek istekler (tıklanınca kutuya yazılır)
   var ORNEK = {
-    'roll-up-baski': ['Firmamın fuar standı için roll-up. Firma adı: Yıldız Mimarlık. Hizmetler: iç mimari, proje, uygulama. Telefon 0532 000 00 00', 'Düğün karşılama roll-up\'ı: "Hoş geldiniz — Elif & Mert — 14 Haziran 2027", zarif ve sade', 'Konferans için roll-up: "Dijital Dönüşüm Zirvesi 2027", lacivert ve turuncu, kurumsal'],
-    'afis-baski': ['Kahve dükkânımın açılış afişi: "Moda Kahve açıldı — ilk kahve bizden", sıcak tonlar', 'Kiralık daire afişi, telefon 0532 000 00 00, büyük ve uzaktan okunur olsun', 'Okul kermesi afişi: 12 Mayıs Cumartesi, 10:00–16:00, okul bahçesi'],
+    'roll-up-baski': ['Firmamın fuar standı için roll-up. Firma adı: Yıldız Mimarlık. Hizmetler: iç mimari, proje, uygulama. Telefon 0532 000 00 00', 'Düğün karşılama roll-up\'ı: "Hoş geldiniz — Elif & Mert — 12 Haziran 2027", zarif ve sade', 'Konferans için roll-up: "Dijital Dönüşüm Zirvesi 2027", lacivert ve turuncu, kurumsal'],
+    'afis-baski': ['Kahve dükkânımın açılış afişi: "Moda Kahve açıldı — ilk kahve bizden", sıcak tonlar', 'Kiralık daire afişi, telefon 0532 000 00 00, büyük ve uzaktan okunur olsun', 'Okul kermesi afişi: 15 Mayıs Cumartesi, 10:00–16:00, okul bahçesi'],
     'branda-baski': ['İnşaat alanı brandası: "Çok yakında — Yıldız Konutları", firma telefonu 0212 000 00 00', 'Dükkân önüne "Büyük İndirim %50" brandası, kırmızı-beyaz', 'Spor salonu açılış brandası, enerjik renkler'],
     'kartvizit-baski': ['Mimarlık ofisim için sade kartvizit: Ayşe Yılmaz, İç Mimar, 0532 000 00 00, ayse@ornek.com', 'Kuaför salonu kartviziti, şık ve kadınsı, salon adı: Lavin Kuaför', 'Oto servis kartviziti, güçlü ve okunaklı'],
-    'davetiye-baski': ['Düğün davetiyesi: Elif & Mert, 14 Haziran 2027 Cumartesi 19:00, Moda Sahnesi, zarif', 'Sünnet davetiyesi, mavi tonlar, Ali\'nin sünnet düğünü', 'Doğum günü davetiyesi, 5 yaş, renkli ve eğlenceli'],
+    'davetiye-baski': ['Düğün davetiyesi: Elif & Mert, 12 Haziran 2027 Cumartesi 19:00, Moda Sahnesi, zarif', 'Sünnet davetiyesi, mavi tonlar, Ali\'nin sünnet düğünü', 'Doğum günü davetiyesi, 5 yaş, renkli ve eğlenceli'],
     'sticker-etiket-baski': ['Ev yapımı reçel kavanozu etiketi: "Ayşe\'nin Mutfağı — Vişne Reçeli"', 'Kafe için logo sticker\'ı, yuvarlak, adı: Moda Kahve', 'Instagram hesabım için sticker: @ornekhesap, sade'],
     'folyo-baski': ['Kafe vitrini için "Taze kahve · Ev yapımı tatlılar" yazısı ve kahve fincanı süsü', 'Kuaför camı için çalışma saatleri ve telefon', 'Ofis camı için firma adı ve logo alanı'],
     'folyo-yazi-kesim': ['Vitrin camına tek renk "MODA KAHVE" yazısı, şık serif font', 'Kapıya "Açık / Kapalı" yerine çalışma saatleri yazısı', 'Araç arka camına telefon ve firma adı'],
@@ -319,7 +319,14 @@
     };
     var sh = $('tSohbet'); if (sh) sh.scrollTop = sh.scrollHeight;
     if ($('tTuval')) $('tTuval').onclick = function () {
-      var b = D.createElement('div'); b.className = 'tbuyut'; b.innerHTML = this.querySelector('svg').outerHTML; b.onclick = function () { b.remove(); }; D.body.appendChild(b);
+      // hesaplama penceresinin içindeysek büyük görünüm üst sayfada açılır (iframe çok uzun olduğundan ortalanamaz)
+      var UD = D; try { if (window.top !== window && window.top.document) UD = window.top.document; } catch (e) {}
+      var b = UD.createElement('div'); b.className = 'tbuyut';
+      b.setAttribute('style', 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,20,20,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out');
+      b.innerHTML = this.querySelector('svg').outerHTML; var sv = b.querySelector('svg'); sv.removeAttribute('width'); sv.removeAttribute('height');
+      sv.setAttribute('style', 'max-width:100%;max-height:100%;width:auto;height:100%;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4)');
+      function kapa(e) { if (!e || e.type === 'click' || e.key === 'Escape') { b.remove(); UD.removeEventListener('keydown', kapa, true); D.removeEventListener('keydown', kapa, true); if (e && e.stopPropagation) e.stopPropagation(); } }
+      b.onclick = kapa; UD.addEventListener('keydown', kapa, true); D.addEventListener('keydown', kapa, true); UD.body.appendChild(b);
     };
     if ($('tOto')) $('tOto').onclick = function () { gonder('Yazılar birbirinin üstüne binmesin ve kenarlardan güvenli uzaklıkta dursun; bunun dışında hiçbir şeyi değiştirme.', true); };
     if ($('tArkaya')) $('tArkaya').onclick = function () { Y.aktif = 'arka'; aiCiz(); var m = $('tMesaj'); if (m) m.focus(); };

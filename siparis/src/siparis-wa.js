@@ -349,6 +349,8 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var bildir = function () { var h = Math.ceil(document.body.getBoundingClientRect().height) + 4; if (Math.abs(h - son) > 2) { son = h; window.parent.postMessage({ ipl: 'yukseklik', h: h, yol: location.pathname, ozet: ozetEl ? Math.round(ozetEl.getBoundingClientRect().top + window.scrollY) : null }, location.origin); } };
     if (window.ResizeObserver) new ResizeObserver(bildir).observe(document.body);
     window.addEventListener('load', bildir); setInterval(bildir, 1500); bildir();
+    // Hesaplama penceresinde Esc tuşu pencereyi kapatsın (odak içerideyken de)
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !(window.top.document.querySelector('.tbuyut'))) try { window.parent.postMessage({ ipl: 'kapat' }, location.origin); } catch (x) {} });
     // Üst sayfa kaydırıldıkça sipariş özeti görünür alanda kalır (masaüstünde iki sütunlu düzende)
     var ozet = document.getElementById('ozet'), duzen = ozet && ozet.parentElement;
     window.addEventListener('message', function (e) {
