@@ -775,6 +775,27 @@ async function kapsamSatiri(satir) {
   const diller = Object.keys(GV_DILLER).map((d) => GV_DILLER[d] + ' %' + yuzde(topla(yb, (y) => y.startsWith('/' + d + '/')))).join(' · ');
   return satir(null, 'Panelden düzenlenebilen yazılar', `Türkçe %${yuzde(t1)} · yabancı diller %${yuzde(t2)} (${diller}). Otomatik fiyatlar fiyat ekranlarından yönetilir.`);
 }
+// Bir sayfadaki düzen işlemleri: her biri tek tek geri alınabilir (yayınlanınca sayfa eski hâline döner).
+function duzenListesi(y) {
+  const al = duzenAl(); if (!al) return;
+  const L = gorunenAlbum(al).veri.islemler || []; const yayinda = new Set((al.veri.islemler || []).map((o) => o.id));
+  const ad = (o) => (o.t === 'sil' ? 'Kaldırıldı' : o.t === 'tasi' ? (o.yon < 0 ? 'Yukarı taşındı' : 'Aşağı taşındı') : 'Bağlantı değişti') + (yayinda.has(o.id) ? ' · yayında' : ' · taslak');
+  const p = perde(`<h2>Düzen değişiklikleri</h2><div class="aciklama-not perde-not2">${kacir(y)} sayfasında panelden yapılan yapı değişiklikleri. “Geri al” deyip yayınlarsanız o öğe eski hâline döner.</div>
+    <ul class="liste">${L.map((o, n) => o.sayfa === y ? `<li class="durum-satir"><b>${kacir(o.o || '')}</b><small>${kacir(ad(o))}${o.diller && o.diller.length ? ' · ' + o.diller.length + ' dilde de' : ''}</small><button class="dugme ekle-dar" data-geri="${n}">Geri al</button></li>` : '').join('')}</ul>
+    <button class="dugme tam ara-bosluk" id="vz">Kapat</button>`, { tam: true });
+  $('#vz', p).onclick = () => p.remove();
+  p.querySelectorAll('[data-geri]').forEach((b) => b.onclick = async () => {
+    const Y = L.filter((_, n) => n !== +b.dataset.geri);
+    try { await alanKaydet(al, { yol: ['islemler'], ad: 'Sayfa düzeni', tip: 'yapi' }, Y); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+    p.remove(); bildir('Geri alındı — yayınlayınca sitede eski hâline döner'); gvOnizleme(); yayinCubugu();
+  });
+}
+// Derlemede uygulanamayan düzen işlemleri (öğe bulunamadı vb.): /yonetim/duzen-durum.json
+async function duzenDurumSatiri(satir) {
+  const j = await fetch('/yonetim/duzen-durum.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const U = (j && j.uygulanmayan) || [];
+  return satir(U.length ? false : true, 'Sayfa düzeni değişiklikleri', U.length ? `${U.length} değişiklik sitede uygulanamadı (öğe bulunamadı ya da değişmiş): ` + U.slice(0, 5).map((u) => u.sayfa + ' — ' + u.neden).join('; ') + '. Sayfanın ⚙ menüsündeki “düzen değişiklikleri”nden kaldırıp yeniden yapın.' : 'Hepsi uygulandı');
+}
 async function sistemDurumu() {
   const p = perde(`<h2>Sistem durumu</h2><div id="sd" class="aciklama-not perde-not">Kontrol ediliyor…</div><button class="dugme tam ara-bosluk" id="vz">Kapat</button>`);
   $('#vz', p).onclick = () => p.remove();
@@ -787,6 +808,7 @@ async function sistemDurumu() {
     ${satir(sy ? (sy.durum === 'hata' ? false : sy.durum === 'yayinda' ? true : null) : true, 'Son yayın', sy ? (sy.durum === 'hazirlaniyor' ? 'Hazırlanıyor (1–2 dakika)' : sy.durum === 'hata' ? 'Derleme hatası — site eski haliyle çalışıyor' : 'Yayında') : (() => { const G = gecmisOku(); const g = G[G.length - 1]; return g ? 'Yayında · ' + tarihYaz(g.zaman) : 'Bekleyen yayın yok'; })())}
     ${satir(CEVIRI_HAZIR === null ? null : CEVIRI_HAZIR, 'Otomatik çeviri (Claude)', CEVIRI_HAZIR ? 'Bağlı — yayınlarken 9 dile çevrilir' : 'Bağlı değil')}
     ${await kapsamSatiri(satir)}
+    ${await duzenDurumSatiri(satir)}
     ${satir(null, 'Kartla ödeme', 'PayTR · ayarlar PayTR mağaza panelinde, panelden değişmez')}
     ${satir(null, 'Alan adı', 'istanbulprintlab.com · GoDaddy hesabında')}
     ${satir(null, 'Barındırma ve yayın', 'Netlify · her yayın sitenin yeniden derlenmesiyle çıkar')}
@@ -1848,6 +1870,17 @@ const FIYAT_TOK = /\{\{[a-z0-9_]+(?:\*[\d.]+)?(?:\+kdv|:ham)?\}\}/g; // build.py
 function degiskenler(s) { return s.match(FIYAT_TOK) || []; }
 function adresler(s) { return [...s.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)].map((m) => m[2]); }
 function korumaHatasi(eski, yeni) {
+  // Liste: öğe silme, kopyalama ve yer değiştirme serbesttir; her öğenin kendi fiyat işaretleri ve bağlantıları korunmalıdır.
+  if (Array.isArray(eski) && Array.isArray(yeni)) {
+    const imza = (x) => { const t = metinleri(x).join('\n'); return say(degiskenler(t)) + '\u0002' + say(adresler(t)); };
+    const E = new Set(eski.map(imza));
+    for (let n = 0; n < yeni.length; n++) {
+      if (E.has(imza(yeni[n]))) { const t = metinleri(yeni[n]).join('\n'); if (/\{\{|\}\}/.test(t.replace(FIYAT_TOK, ''))) return 'Otomatik fiyat işareti ({{…}}) bozulmuş.'; continue; }
+      const h = korumaHatasi(n < eski.length ? eski[n] : eski[eski.length - 1], yeni[n]); if (h) return h;
+    }
+    for (const t of metinleri(yeni)) if (((t.match(/\*\*/g) || []).length) % 2) return 'Kalın yazı işareti (**) eksik kalmış: her ** açılışın bir kapanışı olmalı.';
+    return '';
+  }
   const E = metinleri(eski).join('\n'), Y = metinleri(yeni).join('\n');
   const kalan = Y.replace(FIYAT_TOK, '');
   if (/\{\{|\}\}/.test(kalan)) return 'Otomatik fiyat işareti ({{…}}) bozulmuş.';
@@ -2185,7 +2218,9 @@ function metinDegisikligiOzeti(i) {
   if (i.tur === 'liste') {
     const E = (i.eski || []).map((x) => JSON.stringify(x)), Y = (i.yeni || []).map((x) => JSON.stringify(x));
     const ad1 = (x) => { const o = JSON.parse(x); const t = typeof o === 'string' ? o : (o.ad || o.baslik || o.soru || o.eski || o.isim || Object.values(o).find((v) => typeof v === 'string') || ''); const z = sade(t); return z.length > 40 ? z.slice(0, 40) + '…' : z; };
-    let ek = Y.filter((x) => !E.includes(x)), cik = E.filter((x) => !Y.includes(x));
+    // Çoklu küme farkı: kopyalanan (aynısı eklenen) öğe de "eklenen" sayılır
+    const fark = (A, B) => { const kalan = [...B]; return A.filter((x) => { const j = kalan.indexOf(x); if (j >= 0) { kalan.splice(j, 1); return false; } return true; }); };
+    let ek = fark(Y, E), cik = fark(E, Y);
     // Aynı öğe (aynı kod/yol/ad) iki tarafta da varsa “değişen” sayılır; gizleme/gösterme ayrıca yazılır.
     const anahtar = (x) => { const o = JSON.parse(x); return o && typeof o === 'object' ? (o.kod || o.yol || o.ad || o.baslik || o.soru || '') : ''; };
     const degisen = [];
@@ -2200,7 +2235,8 @@ function metinDegisikligiOzeti(i) {
     if (degisen.length) parca.push('değişen: ' + degisen.join(', '));
     if (ek.length) parca.push('eklenen: ' + ek.map(ad1).map(kacir).join(', '));
     if (cik.length) parca.push('kaldırılan: ' + cik.map(ad1).map(kacir).join(', '));
-    if (!parca.length) parca.push('sıra değişti');
+    const ortakY = fark(Y, fark(Y, E)), ortakE = fark(E, fark(E, Y));
+    if (!parca.length || ortakY.join('\u0001') !== ortakE.join('\u0001')) parca.push('sıra değişti');
     return `${kacir(ad)}: ${parca.join(' · ')}${fiyat}`;
   }
   if (i.album === 'gorunum' && i.yol[0] === 'hero') {
@@ -3812,7 +3848,8 @@ async function gvListeIslem(k, LB, d) {
   } else if (k === 'kopya') L.splice(i + 1, 0, kopya(L[i]));
   else if (k === 'yukari') { if (i === 0) return bildir('Zaten en üstte.'); [L[i - 1], L[i]] = [L[i], L[i - 1]]; }
   else if (k === 'asagi') { if (i >= L.length - 1) return bildir('Zaten en altta.'); [L[i + 1], L[i]] = [L[i], L[i + 1]]; }
-  try { await alanKaydet(al, { yol: lp, ad: 'Liste', tip: 'yapi' }, L); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
+  const def = yolDef(al, lp); const df = def && def.tip === 'liste' ? { ...def, yol: lp } : { yol: lp, ad: 'Liste', tip: 'liste' };
+  try { await alanKaydet(al, df, L); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
   gvSecimKaldir(); gvOnizleme(); yayinCubugu();
   bildir(k === 'kopya' ? 'Kopya eklendi — yazısına dokunup değiştirin' : 'Kaydedildi — yayınlayınca sitede değişir');
 }
@@ -3897,7 +3934,7 @@ function gvYapiOnizle(d, sakla) {
       const ilkKez = new Set();
       M.forEach((j, n) => {
         const node = ilkKez.has(j) ? temiz[j].cloneNode(true) : O[j]; ilkKez.add(j);
-        [node, ...node.querySelectorAll('[data-ipl]')].forEach((e) => { const q = gvIpl(e); if (q && q.al === id && uyan(e, j)) { q.yol[k] = n; e.setAttribute('data-ipl', id + '|' + JSON.stringify(q.yol)); } });
+        [node, ...node.querySelectorAll('[data-ipl]')].forEach((e) => { const q = gvIpl(e); if (q && q.al === id && uyan(e, j)) { q.yol[k] = n; e.setAttribute('data-ipl', id + '|[' + q.yol.map((x) => JSON.stringify(x)).join(', ') + ']'); } });
         node.classList.add('ipl-degisti'); par.insertBefore(node, isaret);
       });
       isaret.remove();
@@ -4091,6 +4128,7 @@ function gvAyarlar() {
   if (kaldirAl) S.push(['kaldir', hizmetKapali(y) ? 'Bu sayfayı yeniden aç' : 'Bu sayfayı siteden kaldır', hizmetKapali(y) ? 'Şu an kapalı' : 'Silinmez; istediğiniz zaman geri açılır']);
   if (gvDil(y) !== 'tr') S.length = 0; // yabancı dil sayfasında yalnız dil geçişleri (yazılara dokunarak çeviri düzeltilir)
   try { const dd = $('#gv-ifr').contentDocument; const L2 = [...dd.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, new URL(l.href).pathname]).filter(([h, y2]) => h !== 'x-default' && y2 !== y); const gor = new Set(); for (const [h, y2] of L2) { const k = h.slice(0, 2); if (gor.has(k)) continue; gor.add(k); S.push(['dil:' + y2, k === 'tr' ? 'Türkçe sayfaya dön' : 'Bu sayfanın ' + (GV_DILLER[k] || k) + ' hali', k === 'tr' ? '' : 'Görün, yazılarına dokunup çevirisini düzeltin']); } } catch (_) {}
+  { const dz = duzenAl(); const n = dz ? (gorunenAlbum(dz).veri.islemler || []).filter((o) => o.sayfa === y).length : 0; if (n) S.push(['duzenListe', 'Bu sayfada yapılan düzen değişiklikleri (' + n + ')', 'Kaldırılan, yeri değişen öğeler ve bağlantılar · tek tek geri alınır']); }
   S.push(['diller', 'Diller', 'Çeviri durumu']);
   S.push(['durum', 'Sistem durumu', 'Site, yayın, çeviri ve panel dışındaki hizmetler']);
   const p = perde(`<h2>Sayfa ayarları</h2><div class="aciklama-not perde-not">${kacir(gvSayfalar().ad(y))} · ${kacir(y)}${k ? `<br>${k.bagli === k.toplam ? 'Bu sayfadaki bütün yazılar panelden değiştirilebilir.' : `Bu sayfadaki ${k.toplam - k.bagli} yazı henüz panelden değişmiyor (aşağıda).`}` : ''}</div>
@@ -4109,6 +4147,7 @@ function gvAyarlar() {
     if (a === 'diller') return git({ ad: 'diller' });
     if (a.startsWith('dil:')) return gvSayfaAc(a.slice(4));
     if (a === 'durum') return sistemDurumu();
+    if (a === 'duzenListe') return duzenListesi(y);
     if (a === 'yeniHizmet') return yeniHizmetEkrani();
     if (a === 'yeniHesap') return yeniHesapEkrani();
     if (a === 'yeniRehber') return yeniBilgiEkrani('rehber');
