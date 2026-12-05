@@ -729,6 +729,26 @@ function yeniHizmetEkrani() {
   };
 }
 
+// Sistem durumu: panelden değişmeyen ama sitenin çalışması için gereken hizmetler; yalnız okunur, hiçbir şeyi değiştirmez.
+async function sistemDurumu() {
+  const p = perde(`<h2>Sistem durumu</h2><div id="sd" class="aciklama-not perde-not">Kontrol ediliyor…</div><button class="dugme tam ara-bosluk" id="vz">Kapat</button>`);
+  $('#vz', p).onclick = () => p.remove();
+  const site = await fetch('/', { method: 'HEAD', cache: 'no-store' }).then((r) => r.ok).catch(() => false);
+  const sy = D.sonYayin;
+  const satir = (ok, ad, not) => `<li class="durum-satir"><b>${ok === true ? '✓' : ok === false ? '✕' : '•'} ${kacir(ad)}</b><small>${kacir(not)}</small></li>`;
+  const sd = $('#sd', p); if (!sd) return;
+  sd.outerHTML = `<ul class="liste durum-liste">
+    ${satir(site, 'Site', site ? 'Açılıyor' : 'Şu an açılmıyor ya da internet bağlantısı yok')}
+    ${satir(sy ? (sy.durum === 'hata' ? false : sy.durum === 'yayinda' ? true : null) : true, 'Son yayın', sy ? (sy.durum === 'hazirlaniyor' ? 'Hazırlanıyor (1–2 dakika)' : sy.durum === 'hata' ? 'Derleme hatası — site eski haliyle çalışıyor' : 'Yayında') : 'Bekleyen yayın yok')}
+    ${satir(CEVIRI_HAZIR === null ? null : CEVIRI_HAZIR, 'Otomatik çeviri (Claude)', CEVIRI_HAZIR ? 'Bağlı — yayınlarken 9 dile çevrilir' : 'Bağlı değil')}
+    ${satir(null, 'Kartla ödeme', 'PayTR · ayarlar PayTR mağaza panelinde, panelden değişmez')}
+    ${satir(null, 'Alan adı', 'istanbulprintlab.com · GoDaddy hesabında')}
+    ${satir(null, 'Barındırma ve yayın', 'Netlify · her yayın sitenin yeniden derlenmesiyle çıkar')}
+    ${satir(null, 'E-posta', 'info@istanbulprintlab.com · Google Workspace')}
+    ${satir(null, 'Google İşletme Profili', 'Google hesabından yönetilir')}
+  </ul><div class="aciklama-not">Ödeme, alan adı, e-posta ve sunucu ayarları güvenlik için panelden değiştirilemez.</div>`;
+}
+
 // Yeni hesaplayıcılı ürün: var olan bir hesaplayıcı (ölçü, malzeme, fiyat yapısı) kopyalanır; yeni ürünün kendi sayfası ve ana sayfa kartı oluşur.
 // Hesaplama yöntemi kopyalanan üründe nasılsa aynıdır; fiyatlar, malzemeler ve yazılar sonra ürünün ekranından değiştirilir.
 const HESAP_TURU = { rulo: 'm² ile (ölçü girilir)', yazi: 'Yazı kesim (harf yüksekliği)', kartvizit: 'Paket / adet', dtf: 'Metre ya da tabaka', duvar: 'Duvar ölçüsü', davetiye: 'Paket / adet', sabit: 'Sabit fiyat × adet' };
@@ -3471,7 +3491,7 @@ function gvSayfalar() {
   for (const a of D.albumler) if (a.sayfa && !a.en && a.sayfa !== '/' && /^(sayfa|html|vaka|galeri|rehberSayfa|semtSayfa)$/.test(a.tur) && !ad[a.sayfa.replace(/#.*$/, '')]) ad[a.sayfa.replace(/#.*$/, '')] = a.ad;
   for (const x of GV.liste || []) if (!ad[x.yol]) ad[x.yol] = x.ad;
   const T = Object.keys(GV.kapsam || {});
-  const tum = [...new Set(['/', ...T])].filter((y) => !hizmetKapali(y));
+  const tum = [...new Set(['/', ...T])].filter((y) => !hizmetKapali(y) && gvDil(y) === 'tr');
   const sira = hizmetSirasi();
   const grup = (y) => (y === '/' ? 0 : sira.includes(y) ? 1 : /^\/rehber\//.test(y) ? 3 : /^\/istanbul\//.test(y) ? 4 : /^\/(kvkk|mesafeli|on-bilgilendirme|iade|cerez)/.test(y) ? 5 : 2);
   tum.sort((a, b) => grup(a) - grup(b) || (grup(a) === 1 ? sira.indexOf(a) - sira.indexOf(b) : String(ad[a] || a).localeCompare(String(ad[b] || b), 'tr')));
@@ -3780,6 +3800,7 @@ function gvAyarlar() {
   if (gvDil(y) !== 'tr') S.length = 0; // yabancı dil sayfasında yalnız dil geçişleri (yazılara dokunarak çeviri düzeltilir)
   try { const dd = $('#gv-ifr').contentDocument; const L2 = [...dd.querySelectorAll('link[rel=alternate][hreflang]')].map((l) => [l.hreflang, new URL(l.href).pathname]).filter(([h, y2]) => h !== 'x-default' && y2 !== y); const gor = new Set(); for (const [h, y2] of L2) { const k = h.slice(0, 2); if (gor.has(k)) continue; gor.add(k); S.push(['dil:' + y2, k === 'tr' ? 'Türkçe sayfaya dön' : 'Bu sayfanın ' + (GV_DILLER[k] || k) + ' hali', k === 'tr' ? '' : 'Görün, yazılarına dokunup çevirisini düzeltin']); } } catch (_) {}
   S.push(['diller', 'Diller', 'Çeviri durumu']);
+  S.push(['durum', 'Sistem durumu', 'Site, yayın, çeviri ve panel dışındaki hizmetler']);
   const p = perde(`<h2>Sayfa ayarları</h2><div class="aciklama-not perde-not">${kacir(gvSayfalar().ad(y))} · ${kacir(y)}${k ? `<br>${k.bagli === k.toplam ? 'Bu sayfadaki bütün yazılar panelden değiştirilebilir.' : `Bu sayfadaki ${k.toplam - k.bagli} yazı henüz panelden değişmiyor (aşağıda).`}` : ''}</div>
     <ul class="liste">${S.map(([a, b, c]) => `<li><button class="ak-alt" data-a="${a}"><span><b>${kacir(b)}</b>${c ? `<small>${kacir(c)}</small>` : ''}</span><span class="ok2">›</span></button></li>`).join('')}</ul>
     ${k && k.eksik && k.eksik.length ? `<div class="bolum">Henüz panele bağlı olmayan yazılar (${k.eksik.length})</div><div class="aciklama-not">${k.eksik.map((x) => '• ' + kacir(x)).join('<br>')}</div>` : ''}
@@ -3795,6 +3816,7 @@ function gvAyarlar() {
     if (a === 'alt') return git({ ad: 'bolum', k: 'menu_alt' });
     if (a === 'diller') return git({ ad: 'diller' });
     if (a.startsWith('dil:')) return gvSayfaAc(a.slice(4));
+    if (a === 'durum') return sistemDurumu();
     if (a === 'yeniHizmet') return yeniHizmetEkrani();
     if (a === 'yeniHesap') return yeniHesapEkrani();
     if (a === 'yeniRehber') return yeniBilgiEkrani('rehber');
