@@ -1923,6 +1923,9 @@ function seoUyarilari(al, def, v) {
 
 // Aynı bölümün değişiklikleri tek işlemde birleşir; başlangıç değeri (sitedeki hal) korunur.
 async function alanKaydet(al, def, yeni, dosya, coklu = []) {
+  // Tek fotoğraf da çoklu dosya gibi izlenir: değişiklik sonradan daha kapsayıcı bir kayda katılsa ya da üzerine
+  // yazı değişikliği gelse bile fotoğraf, kayıtta kullanıldığı sürece taslakta kalır.
+  if (dosya) { coklu = [...coklu, dosya]; dosya = null; }
   // Aynı yerde yayın bekleyen daha kapsayıcı bir değişiklik varsa (örn. yeni eklenen ürünün tamamı), bu değişiklik onun içine yazılır.
   const kapsayan = D.islemler.find((i) => i.album === al.id && i.tur === 'alan' && i.yol.length < def.yol.length && esit(i.yol, def.yol.slice(0, i.yol.length)) && i.yeni && typeof i.yeni === 'object');
   if (kapsayan) {
@@ -4014,23 +4017,34 @@ function bolumAlanlari() {
   L.forEach((b, n) => { const v = b.veri || {}; for (const [k, x] of Object.entries(v)) { if (typeof x === 'string') out.push(tanim(['bolumler', n, 'veri', k], k)); else if (Array.isArray(x)) x.forEach((o, i) => { for (const [k2, y] of Object.entries(o || {})) if (typeof y === 'string') out.push(tanim(['bolumler', n, 'veri', k, i, k2], k2)); }); } });
   return out;
 }
-// Bölüm nereye eklenecek: seçilen öğenin bulunduğu üst bölümün altına (yoksa sayfanın sonuna)
-function gvYerBaglami(el, d) {
-  if (!el) return null;
-  const ib = el.closest('[data-ib]'); if (ib) return { ib: ib.getAttribute('data-ib'), konum: 'sonra' };
-  const kap = d.querySelector('main .view') || d.querySelector('main'); if (!kap) return null;
-  let s = el; while (s && s.parentElement && s.parentElement !== kap) s = s.parentElement;
-  if (!s || s.parentElement !== kap) return null;
+// Sayfanın içerik düzeyindeki öğeleri (bölümler): ana içerik kabının çocukları + sona eklenmiş hazır bölümler
+function gvIcerikListesi(d) {
+  const m = d.querySelector('main'); if (!m) return [];
+  const kap = d.querySelector('main .view') || m;
+  const L = [...kap.children];
+  if (kap !== m) L.push(...[...m.children].filter((c) => c !== kap && (kap.compareDocumentPosition(c) & 4)));
+  return L.filter((e) => !/^(SCRIPT|STYLE|TEMPLATE|LINK)$/.test(e.tagName));
+}
+// İçerik düzeyindeki bir öğenin kalıcı yeri (panel_duzen.bul ile bulunur)
+function gvIcerikYeri(s, d, konum) {
+  if (s.hasAttribute('data-ib')) return { ib: s.getAttribute('data-ib'), konum };
   const adaylar = [...(s.hasAttribute('data-ipl') ? [s] : []), ...s.querySelectorAll('[data-ipl]')].filter((e) => gvIpl(e));
   const sayisiz = (e) => !gvIpl(e).yol.some((x) => typeof x === 'number');
   const tr = gvDil() === 'tr';
   const capa = tr ? (adaylar.find((e) => sayisiz(e) && gvIpl(e).al !== 'yazi') || adaylar.find(sayisiz)) : adaylar.find((e) => gvIpl(e).al === 'ceviri');
   if (!capa) return null;
   const v = capa.getAttribute('data-ipl');
-  const yer = { capa: v, sira: [...d.querySelectorAll('[data-ipl]')].filter((x) => x.getAttribute('data-ipl') === v).indexOf(capa), yukari: 0, e: s.tagName.toLowerCase(), konum: 'sonra' };
+  const yer = { capa: v, sira: [...d.querySelectorAll('[data-ipl]')].filter((x) => x.getAttribute('data-ipl') === v).indexOf(capa), yukari: 0, e: s.tagName.toLowerCase(), konum };
   for (let x = capa; x !== s; x = x.parentElement) yer.yukari++;
   if (tr) { const p = gvIpl(capa); let yazi = ''; if (p.al === 'yazi') yazi = String(p.yol[0] || ''); else { const a2 = alBul(p.al); const x = a2 && yolAl(a2.veri, p.yol); if (typeof x === 'string') yazi = sade(x).replace(/\s+/g, ' ').trim(); } if (yazi) { yer.yazi = yazi; yer.yazi_sira = [...d.querySelectorAll('[data-ipl]')].filter((x) => x.compareDocumentPosition(capa) & 4 && gvMetin(x) === gvMetin(capa)).length; } }
   return yer;
+}
+// Bölüm nereye eklenecek: seçilen öğenin bulunduğu içerik bölümünün altına (yoksa sayfanın sonuna)
+function gvYerBaglami(el, d) {
+  if (!el) return null;
+  const ib = el.closest('[data-ib]'); if (ib) return { ib: ib.getAttribute('data-ib'), konum: 'sonra' };
+  const L = gvIcerikListesi(d); const s = L.find((x) => x === el || x.contains(el));
+  return s ? gvIcerikYeri(s, d, 'sonra') : null;
 }
 async function bolumSec(el, d) {
   await gvBlokYukle(); if (!GV_BLOK) return hataPenceresi('Açılamadı', 'Hazır bölümler yüklenemedi.');
@@ -4059,10 +4073,11 @@ async function bolumIslem(k, sec, d) {
   if (k === 'sil') { if (!confirm('Bu bölüm sayfadan kaldırılsın mı? (Yayınlamadan önce geri alabilirsiniz.)')) return; L.splice(n, 1); }
   else if (k === 'kopya') L.splice(n + 1, 0, { ...kopya(L[n]), id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), yer: { ib: id, konum: 'sonra' } });
   else {
-    const kom = k === 'yukari' ? sec.previousElementSibling : sec.nextElementSibling;
+    const E = gvIcerikListesi(d); const j = E.indexOf(sec);
+    const kom = j < 0 ? null : E[k === 'yukari' ? j - 1 : j + 1];
     if (!kom) return bildir('Bu yönde taşınacak yer yok.');
     const konum = k === 'yukari' ? 'once' : 'sonra';
-    let yer = kom.hasAttribute('data-ib') ? { ib: kom.getAttribute('data-ib'), konum } : (() => { const y = gvYerBaglami(kom, d); return y && y.e === kom.tagName.toLowerCase() ? { ...y, konum } : null; })();
+    const yer = gvIcerikYeri(kom, d, konum);
     if (!yer) return bildir('Bölümün yanındaki öğe panelde bağlı değil; bölümü silip istediğiniz yere yeniden ekleyin.', 4500);
     // Komşusu bu bölüme bağlıysa (önce/sonra zinciri) onun yerini bu bölümün eski yeriyle değiştir
     for (const x of L) if (x.yer && x.yer.ib === id) x.yer = L[n].yer;
