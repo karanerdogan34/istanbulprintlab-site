@@ -10,6 +10,33 @@
     'Cormorant Garamond': 'CormorantGaramond', 'Great Vibes': 'GreatVibes', 'Allura': 'Allura', 'Parisienne': 'Parisienne', 'Dancing Script': 'DancingScript'
   };
   var yol = '/siparis/fontlar/', fontlar = {}, hazirSoz = null;
+  // Yabancı alfabeler: Arapça/Farsça/Urduca yazılar Cairo ile, Kiril yazılar fontun Kiril sürümüyle çizilir
+  // (Latin fontlar küçük tutuldu; bu dosyalar yalnızca gerektiğinde yüklenir).
+  var AH = '\u0600-\u065F\u066A-\u06EF\u06FA-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF', ARAP = new RegExp('[' + AH + ']'), KIRIL = /[\u0400-\u04FF]/;
+  var ARAP_PARCA = new RegExp('[' + AH + ']+(?:[\\s\u0640]+[' + AH + ']+)*|[^' + AH + ']+', 'g');
+  var KIRIL_VAR = {'Montserrat': 1, 'Raleway': 1, 'Roboto': 1, 'Open Sans': 1, 'Oswald': 1, 'Playfair Display': 1, 'Lora': 1, 'Merriweather': 1, 'Cormorant Garamond': 1, 'Great Vibes': 1};
+  var KIRIL_YEDEK = {'Poppins': 'Montserrat', 'Josefin Sans': 'Raleway', 'Allura': 'Great Vibes', 'Parisienne': 'Great Vibes', 'Dancing Script': 'Great Vibes'};
+  function aile(o) { // yazının gerçekte çizileceği font ailesi
+    var a = FONT_DOSYA[o.font] ? o.font : 'Montserrat', m = String(o.metin || '');
+    if (ARAP.test(m)) return 'Cairo';
+    if (KIRIL.test(m)) return (KIRIL_VAR[a] ? a : KIRIL_YEDEK[a] || 'Montserrat') + ' Kiril';
+    return a;
+  }
+  function anahtar(o) { return aile(o).replace(/\s/g, '') + (o.kalin ? '-700' : '-400'); }
+  // Arapça yazıyı yola çevirir: Arapça parçalar sağdan sola, numara/Latin parçalar soldan sağa okunur (telefon numarası bozulmaz)
+  // sağdan sola satırda Latin/numara parçası: baştaki ve sondaki boşluk/noktalama Arapça tarafa geçer ("هاتف: 050" → "050 :هاتف")
+  function ters(p) {
+    var m = p.match(/^([^0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0660-\u0669\u06F0-\u06F9]*)([\s\S]*?)([^0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0660-\u0669\u06F0-\u06F9]*)$/);
+    return m[3].split('').reverse().join('') + m[2] + m[1].split('').reverse().join('');
+  }
+  function yaziYolu(f, metin, x, y, px) {
+    if (!ARAP.test(metin)) return f.getPath(metin, x, y, px, {kerning: true}).toPathData(1);
+    var parcalar = metin.match(ARAP_PARCA) || [], ilkGuclu = (metin.match(new RegExp('[' + AH + 'A-Za-z\u00C0-\u024F\u0400-\u04FF]')) || [''])[0];
+    if (ARAP.test(ilkGuclu)) parcalar = parcalar.reverse().map(function (p) { return ARAP.test(p) ? p : ters(p); });
+    var d = '', cx = x;
+    parcalar.forEach(function (p) { d += f.getPath(p, cx, y, px, {kerning: true}).toPathData(1); cx += f.getAdvanceWidth(p, px, {kerning: true}); });
+    return d;
+  }
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function n(x) { return String(Math.round(x * 10) / 10); }
@@ -26,11 +53,12 @@
     if (document.getElementById('ipl-tasarim-font')) return;
     var css = Object.keys(FONT_DOSYA).map(function (a) {
       return [400, 700].map(function (w) { return "@font-face{font-family:'" + a + "';src:url('" + yol + FONT_DOSYA[a] + '-' + w + ".woff') format('woff');font-weight:" + w + ';font-display:swap}'; }).join('');
+    }).join('') + Object.keys(KIRIL_VAR).map(function (a) {
+      return [400, 700].map(function (w) { return "@font-face{font-family:'" + a + " Kiril';src:url('" + yol + a.replace(/\s/g, '') + 'Kiril-' + w + ".woff') format('woff');font-weight:" + w + ';font-display:swap}'; }).join('');
     }).join('');
     var st = document.createElement('style'); st.id = 'ipl-tasarim-font'; st.textContent = css; document.head.appendChild(st);
   }
-  function fontAl(aile, kalin) {
-    var d = FONT_DOSYA[aile] || 'Montserrat', k = d + (kalin ? '-700' : '-400');
+  function fontAl(k) {
     if (!fontlar[k]) fontlar[k] = fetch(yol + k + '.woff').then(function (r) { if (!r.ok) throw new Error('Font yüklenemedi'); return r.arrayBuffer(); }).then(function (b) { var f = kok.opentype.parse(b); olculer[k] = f; return f; });
     return fontlar[k];
   }
@@ -39,14 +67,14 @@
     fontCss();
     if (!hazirSoz) hazirSoz = scriptYukle(yol + 'opentype.min.js');
     return hazirSoz.then(function () {
-      var is = [fontAl('Montserrat', true)];
-      (duzenler || []).forEach(function (d) { ((d && d.ogeler || []).concat(d && d.arka && d.arka.ogeler || [])).forEach(function (o) { if (o.tur === 'yazi') is.push(fontAl(o.font, o.kalin)); }); });
+      var is = [fontAl('Montserrat-700')];
+      (duzenler || []).forEach(function (d) { ((d && d.ogeler || []).concat(d && d.arka && d.arka.ogeler || [])).forEach(function (o) { if (o.tur === 'yazi') is.push(fontAl(anahtar(o))); }); });
       return Promise.all(is);
     });
   }
   var olculer = {};
   function genislikOlc(o, boyut) { // mm
-    var k = (FONT_DOSYA[o.font] || 'Montserrat') + (o.kalin ? '-700' : '-400'), f = olculer[k];
+    var k = anahtar(o), f = olculer[k];
     if (!f) return o.metin.length * boyut * 0.55;
     return f.getAdvanceWidth(o.metin, boyut, {kerning: true});
   }
@@ -113,12 +141,14 @@
         var kb = {x1: sol, x2: sol + gen * 10, y1: o.y * 10 - boyut * 7.2, y2: o.y * 10 + boyut * 1.8};
         kutular.forEach(function (k) { if (kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2) cakisan = true; });
         kutular.push(kb);
-        var fk = (FONT_DOSYA[o.font] || 'Montserrat') + (o.kalin ? '-700' : '-400');
-        if (sec.yaziYol && olculer[fk]) { // resme çevirmek için yazılar yola dönüştürülür (tarayıcı SVG resminde font yüklemez)
-          ic.push('<path d="' + olculer[fk].getPath(o.metin, sol, o.y * 10, boyut * 10, {kerning: true}).toPathData(1) + '" style="fill:' + o.renk + '"/>');
+        var fk = anahtar(o);
+        // resme çevirmek için yazılar yola dönüştürülür (tarayıcı SVG resminde font yüklemez); Arapça her zaman yol olarak çizilir
+        // (tarayıcının sağdan sola dizmesi baskıdakiyle aynı olsun diye)
+        if ((sec.yaziYol || ARAP.test(o.metin)) && olculer[fk]) {
+          ic.push('<path d="' + yaziYolu(olculer[fk], o.metin, sol, o.y * 10, boyut * 10) + '" style="fill:' + o.renk + '"/>');
           return;
         }
-        ic.push('<text x="' + n(x) + '" y="' + n(o.y * 10) + '" style="font-family:\'' + o.font + '\';font-size:' + n(boyut * 10) + 'px;font-weight:' + (o.kalin ? 700 : 400) +
+        ic.push('<text x="' + n(x) + '" y="' + n(o.y * 10) + '" style="font-family:\'' + aile(o) + '\';font-size:' + n(boyut * 10) + 'px;font-weight:' + (o.kalin ? 700 : 400) +
           ';fill:' + o.renk + (o.hiza === 'orta' ? ';text-anchor:middle' : o.hiza === 'sag' ? ';text-anchor:end' : '') + '">' + esc(o.metin) + '</text>');
       }
     });

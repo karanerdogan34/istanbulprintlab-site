@@ -120,7 +120,7 @@
     (kartvizitTuru ? '' : '<div class="tsec" role="radiogroup" aria-label="Tasarım">' +
       '<label class="opt"><input type="radio" name="tmod" value="dosya" checked><b>Dosyam hazır</b><small>Tasarım dosyanızı yükleyin.</small></label>' +
       '<label class="opt"><input type="radio" name="tmod" value="sablon"><b>Hazır şablon seç</b><small>Bir şablon seçin, yazınızı girin.</small></label>' +
-      '<label class="opt"><input type="radio" name="tmod" value="ai"><b>Yapay zekâ ile tasarla</b><small>Ne istediğinizi yazın, 3 taslak görün.</small></label></div>') +
+      '<label class="opt"><input type="radio" name="tmod" value="ai"><b>Yapay zekâ ile tasarla</b><small>Ne istediğinizi yazın, yapay zekâ tasarlasın.</small></label></div>') +
     '<div id="tSablon" hidden></div><div id="tAi" hidden></div>';
   if (kartvizitTuru) {
     // Kartvizit ve davetiyede seçim zaten "01 Tasarım" adımında: üçüncü seçenek oraya eklenir, panel PDF adımında açılır
@@ -130,7 +130,7 @@
     ls[1].querySelector('b').textContent = 'Dosyam hazır'; ls[1].querySelector('small').textContent = KOD === 'folyo-yazi-kesim' ? 'Kesim dosyanızı yükleyin.' : 'Tasarım dosyanızı (PDF) yükleyin.';
     opts.insertBefore(ls[1], ls[0]);
     var l3 = D.createElement('label'); l3.className = 'opt';
-    l3.innerHTML = '<input type="radio" name="mod" value="' + dosyaDeger + '" data-ai="1"><b>Yapay zekâ ile tasarla</b><small>Ne istediğinizi yazın, 3 taslak görün.</small>';
+    l3.innerHTML = '<input type="radio" name="mod" value="' + dosyaDeger + '" data-ai="1"><b>Yapay zekâ ile tasarla</b><small>Ne istediğinizi yazın, yapay zekâ tasarlasın.</small>';
     opts.appendChild(l3);
     opts.style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))';
   }
@@ -298,7 +298,7 @@
       else {
         var digerYuz = Y.aktif === 'on' ? 'arka' : 'on';
         var digerUyari = ciftMi && binen(digerYuz);
-        if (digerUyari) h.push('<div class="msg warn">' + (digerYuz === 'on' ? 'Ön' : 'Arka') + ' yüzde üst üste binen yazılar var. <button type="button" class="tlink" data-yuz="' + digerYuz + '">' + (digerYuz === 'on' ? 'Ön' : 'Arka') + ' yüze geçip</button> “Otomatik düzelt”e basın.</div>');
+        if (digerUyari) h.push('<div class="msg warn">' + (digerYuz === 'on' ? 'Ön yüzde üst üste binen yazılar var.' : 'Arka yüzde üst üste binen yazılar var.') + ' <button type="button" class="tlink" data-yuz="' + digerYuz + '">' + (digerYuz === 'on' ? 'Ön yüze geçin' : 'Arka yüze geçin') + '</button> ' + 've “Otomatik düzelt”e basın.' + '</div>');
         h.push('<button type="button" class="tbtn tonaybtn" id="tOnay"' + (hazir ? '' : ' disabled') + '>Tasarım bitti, onayla</button>' + (hazir || digerUyari ? '' : neden()));
       }
     }
