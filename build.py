@@ -1255,22 +1255,24 @@ def hesap_seridi():
         u = F[m.group(1)]
         fy = baslangic_fiyati(u).split(' + ', 1)
         fiyat = ('<b>%s</b> + %s' % (E(fy[0]), E(fy[1]))) if len(fy) > 1 else ''
-        asgari = 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV · Montaj ve kargo hariç · Sitede tasarım ücretsiz' % _tl(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
+        asgari = 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV · Montaj ve kargo hariç · Sitede şablonla ve yapay zekâyla tasarım ücretsiz' % _tl(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
         # kalite notu: Mimaki'de basılan ürünlerde mürekkep + malzeme + geçiş; yazı kesimde malzeme
         # her ürüne kendi alıcısının derdine göre kalite farkı (garanti yılı yok: belgeyle doğrulanınca eklenecek)
-        MUR = "Japonya'da üretilen orijinal Mimaki mürekkep"
+        MUR = "Japonya'dan orijinal Mimaki mürekkep"
+        GG = 'GREENGUARD Gold sertifikalı, düşük kimyasal emisyonlu mürekkep'
         kalite = {
-            'folyo-baski': 'Orijinal Oracal folyo · %s · renkler canlı ve uzun ömürlü' % MUR,
-            'sticker-etiket-baski': 'En küçük yazıda bile net, keskin baskı · orijinal Oracal folyo · %s' % MUR,
-            'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · güneşte ve yağmurda renkleri korur' % MUR,
+            'folyo-baski': 'Orijinal Oracal folyo · %s · Mimaki CJV200 ile baskı' % MUR,
+            'sticker-etiket-baski': 'Küçük yazılarda ve ince detaylarda net, keskin baskı · Mimaki CJV200 ile baskı ve kesim · orijinal Oracal folyo · %s' % MUR,
+            'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · güneş ve yağmur koşullarına uygun baskı' % MUR,
             'afis-baski': 'Dış mekâna dayanıklı branda veya ekonomik blueback · %s · keskin, okunaklı yazılar' % MUR,
             'mesh-baski': 'Rüzgârı geçiren dayanıklı mesh branda · %s · uzaktan okunaklı baskı' % MUR,
-            'one-way-vision-baski': 'Orijinal Oracal one way vision · %s · iç mekânda sağlıklı: GREENGUARD Gold sertifikalı' % MUR,
-            'poster-baski': 'Ekrandaki renge en yakın sonuç için renk ayarlı baskı · %s · 240 gr saten kağıt' % MUR,
+            'one-way-vision-baski': 'Dışarıdan reklam, içeriden görüş · orijinal Oracal one way vision · %s · %s' % (MUR, GG),
+            'poster-baski': 'Renk doğruluğu için renk ayarlı baskı · %s · 240 gr saten kağıt' % MUR,
             'foreks-baski': '%s · ince yazıda bile net baskı · birinci sınıf levha' % MUR,
             'fotoblok-baski': '%s · ince yazıda bile net baskı · birinci sınıf levha' % MUR,
-            'duvar-kagidi-baski': 'GREENGUARD Gold sertifikalı mürekkep: çocuk odası dahil güvenle kullanılır · %s · PVC içermeyen seçenek' % MUR,
-            'folyo-yazi-kesim': 'Orijinal Oracal ve 3M kesim folyosu · transfer bandı dahil · net, temiz kesim',
+            'duvar-kagidi-baski': '%s · çocuk odaları dahil iç mekâna uygun · %s · PVC içermeyen seçenek' % (GG, MUR),
+            'folyo-yazi-kesim': 'Orijinal Oracal ve 3M kesim folyosu · Mimaki ile net, temiz kesim · transfer bandı dahil',
+            'soguk-dtf-baski': 'Üst segment Mimaki UV DTF makinesinde baskı · küçük yazılarda ve ince detaylarda net sonuç',
         }.get(m.group(1), '')
         wa = 'https://wa.me/905325237364?text=' + urllib.parse.quote('Merhaba, %s için fiyat bilgisi almak istiyorum.' % u['ad'])
         serit = ('<div class="hs">' + ('<p class="hs-fiyat">%s%s</p>' % (fiyat, '<small>%s</small>' % asgari if asgari else '') if fiyat else '')
