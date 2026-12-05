@@ -3144,7 +3144,7 @@ function yayinOnay() {
     for (const i of I) { if (goruldu.has(i)) continue; const at = (i.tur === 'ekle' || i.tur === 'yeniVaka' || i.tur === 'yeniSayfa' || i.tasiHedef || i.tasindi) ? bagliIslemler(i) : [i]; at.forEach((x) => goruldu.add(x)); gruplar.push(i); }
     const fiyatVar = I.some((i) => (i.album === 'siparisFiyat' && (typeof i.yeni === 'number' || (i.yol && (i.yol.length === 2 || i.yol[2] === 'malzemeler' || i.yol[2] === 'laminasyon')))) || (i.album === 'fiyatlar' && typeof i.yeni === 'number'));
     const iletisimVar = I.some((i) => i.album === 'iletisim');
-    const ceviri = I.filter((i) => CEVRILEN_ALBUM(i.album) && !/^kampanya/.test(String((i.yol || [])[2] || '')) && typeof i.yeni !== 'number' && typeof i.yeni !== 'boolean' && !(i.tur === 'html' && /^g\d+$/.test(i.anahtar)) && (() => { const e = new Set(metinleri(i.eski == null ? [] : [i.eski])); return metinleri([i.yeni]).some((t) => !e.has(t)); })()).length;
+    const ceviri = I.filter((i) => CEVRILEN_ALBUM(i.album) && !(i.album === 'duzen' && !['bolumler', 'sayfalar'].includes((i.yol || [])[0])) && !/^kampanya/.test(String((i.yol || [])[2] || '')) && typeof i.yeni !== 'number' && typeof i.yeni !== 'boolean' && !(i.tur === 'html' && /^g\d+$/.test(i.anahtar)) && (() => { const e = new Set(metinleri(i.eski == null ? [] : [i.eski])); return metinleri([i.yeni]).some((t) => !e.has(t)); })()).length;
     const G = gecmisOku(); const son = G[G.length - 1];
     p.querySelector('.sayfa').innerHTML = `<div class="tutamak"></div><h2>Yayınlamadan önce</h2>
       ${I.length ? `<div class="aciklama-not perde-not">Bu ${I.length} değişiklik birlikte yayına çıkacak. İstemediğinizi geri alın; sitede hiçbir şey değişmez.</div>
