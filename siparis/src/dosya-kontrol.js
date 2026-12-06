@@ -495,7 +495,7 @@
       if (!d) return h;
       var sinif = {uygun: 'ok', onay: 'warn', 'uygun-degil': 'bad', yazi: 'warn', 'iki-secenek': 'warn', bekle: 'warn', arka: 'warn'}[d.sonuc] || 'warn';
       h += '<div class="msg ' + sinif + '">' + esc(d.metin) + '</div>';
-      var wa = WA + encodeURIComponent('Merhaba, ' + (o.urunAd || 'baskı') + ' için yüklediğim dosya hakkında yardım istiyorum.');
+      var wa = WA + encodeURIComponent('Merhaba, yüklediğim dosya hakkında yardım istiyorum.' + ' (' + (o.urunAd || '') + ', ' + b.ad + ')');
       if (d.sonuc === 'uygun-degil') {
         h += '<p class="small" style="margin:8px 0 6px">Ne yapabilirsiniz?</p><div class="ipl-dugmeler">' +
           '<button type="button" class="btn ghost" data-ipl-dosya="yeni">Yeni dosya yükle</button>' +
