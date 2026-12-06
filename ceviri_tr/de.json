@@ -1566,5 +1566,9 @@
  "Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.": "Ihre Texte wurden in Pfade umgewandelt. Sehen Sie sich das kleine Bild an: Wenn die Texte gleich aussehen, setzen Sie das Häkchen.",
  "Küçük resmi büyük göster": "Bild größer anzeigen",
  "Yazılarımı kontrol ettim, aynı görünüyor.": "Ich habe meine Texte geprüft; sie sehen gleich aus.",
- "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Mit KI ein ganz neues Design erstellen"
+ "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Mit KI ein ganz neues Design erstellen",
+ "✗ Dosyanızda 3 mm'den küçük parçalar var: bunlar kesimde kopar ya da yapıştırılamaz. Bize WhatsApp'tan ya da e-postayla ulaşın, birlikte çözelim.": "✗ Ihre Datei enthält Teile unter 3 mm: Sie reißen beim Schneiden ab oder lassen sich nicht aufkleben. Schreiben Sie uns per WhatsApp oder E-Mail, wir finden gemeinsam eine Lösung.",
+ "Dosyam hakkında yardım": "Hilfe zu meiner Datei",
+ "E-postayla yardım al": "Hilfe per E-Mail",
+ "Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp'tan veya e-postayla ulaşın.": "Ihre Datei ist nicht druckfähig. Laden Sie eine neue Datei hoch oder schreiben Sie uns per WhatsApp oder E-Mail."
 }

@@ -1566,5 +1566,9 @@
  "Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.": "Vos textes ont été vectorisés. Regardez la petite image : si vos textes sont identiques, cochez la case de validation.",
  "Küçük resmi büyük göster": "Afficher l’image en grand",
  "Yazılarımı kontrol ettim, aynı görünüyor.": "J’ai vérifié mes textes ; ils sont identiques.",
- "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Créer un tout nouveau design avec l’IA"
+ "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Créer un tout nouveau design avec l’IA",
+ "✗ Dosyanızda 3 mm'den küçük parçalar var: bunlar kesimde kopar ya da yapıştırılamaz. Bize WhatsApp'tan ya da e-postayla ulaşın, birlikte çözelim.": "✗ Votre fichier contient des éléments de moins de 3 mm : ils se déchirent à la découpe ou ne peuvent pas être posés. Contactez-nous sur WhatsApp ou par e-mail, nous trouverons une solution ensemble.",
+ "Dosyam hakkında yardım": "Aide pour mon fichier",
+ "E-postayla yardım al": "Obtenir de l’aide par e-mail",
+ "Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp'tan veya e-postayla ulaşın.": "Votre fichier ne convient pas à l’impression. Téléchargez un nouveau fichier ou contactez-nous sur WhatsApp ou par e-mail."
 }

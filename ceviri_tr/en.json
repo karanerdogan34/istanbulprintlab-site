@@ -1566,5 +1566,9 @@
  "Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.": "Your text has been converted to outlines. Look at the small image: if your text looks the same, tick the approval box.",
  "Küçük resmi büyük göster": "Show the image larger",
  "Yazılarımı kontrol ettim, aynı görünüyor.": "I have checked my text; it looks the same.",
- "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Create a brand-new design with AI"
+ "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Create a brand-new design with AI",
+ "✗ Dosyanızda 3 mm'den küçük parçalar var: bunlar kesimde kopar ya da yapıştırılamaz. Bize WhatsApp'tan ya da e-postayla ulaşın, birlikte çözelim.": "✗ Your file has parts smaller than 3 mm: they tear during cutting or cannot be applied. Contact us on WhatsApp or by email and we will solve it together.",
+ "Dosyam hakkında yardım": "Help with my file",
+ "E-postayla yardım al": "Get help by email",
+ "Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp'tan veya e-postayla ulaşın.": "Your file is not suitable for print. Upload a new file or contact us on WhatsApp or by email."
 }

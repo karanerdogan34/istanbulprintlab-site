@@ -320,7 +320,7 @@
       if (b.dxf && !b.birimBelli) notlar.push('DXF dosyanızda ölçü birimi yazmıyor; milimetre kabul ettik.');
       if (o.kesim && b.enKucukMm !== null && b.enKucukMm !== undefined && b.enKucukMm > 0) {
         var gercek = b.enKucukMm * (b.mm ? Math.max(enCm, boyCm) * 10 / Math.max(b.mm.w, b.mm.h) : 1);
-        if (gercek < 3) { sonuc = 'onay'; notlar.push('Dosyanızda 3 mm\'den küçük parçalar var; kesimde kopabilir ya da uygulanamayabilir.'); }
+        if (gercek < 3) return {sonuc: 'uygun-degil', metin: '✗ Dosyanızda 3 mm\'den küçük parçalar var: bunlar kesimde kopar ya da yapıştırılamaz. Bize WhatsApp\'tan ya da e-postayla ulaşın, birlikte çözelim.'};
       }
       if (b.yazi) {
         if (b.grup === 'vektor') return {sonuc: 'iki-secenek', metin: 'Dosyanızdaki yazılar eğriye çevrilmemiş.'};
@@ -469,7 +469,7 @@
     // gönder düğmesinin altındaki "ne eksik" yazısı
     ctl.neden = function (d) {
       d = d || ctl.durum(); if (!d) return '';
-      return {bekle: ctl.bekliyor ? 'Dosyanız kontrol ediliyor, lütfen bekleyin.' : 'Önce ölçüyü yazın.', onay: 'Dosya uyarısını okuyup onay kutusunu işaretleyin.', arka: 'Arka planı silin ya da arka planıyla basılmasını onaylayın.', 'uygun-degil': 'Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp\'tan yazın.'}[d.sonuc] || '';
+      return {bekle: ctl.bekliyor ? 'Dosyanız kontrol ediliyor, lütfen bekleyin.' : 'Önce ölçüyü yazın.', onay: 'Dosya uyarısını okuyup onay kutusunu işaretleyin.', arka: 'Arka planı silin ya da arka planıyla basılmasını onaylayın.', 'uygun-degil': 'Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp\'tan veya e-postayla ulaşın.'}[d.sonuc] || '';
     };
     ctl.var = function () { return !!(ctl.bilgi || ctl.bekliyor); };
     ctl.durum = function () {
@@ -503,7 +503,8 @@
         h += '<p class="small" style="margin:8px 0 6px">Ne yapabilirsiniz?</p><div class="ipl-dugmeler">' +
           '<button type="button" class="btn ghost" data-ipl-dosya="yeni">Yeni dosya yükle</button>' +
           (aiSecici() ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile sıfırdan yeni tasarım oluştur</button>' : '') +
-          '<a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">WhatsApp\'tan yardım al</a></div>';
+          '<a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">WhatsApp\'tan yardım al</a>' +
+          '<a class="btn ghost" href="mailto:info@istanbulprintlab.com?subject=' + encodeURIComponent('Dosyam hakkında yardım') + '&body=' + encodeURIComponent('Merhaba, yüklediğim dosya hakkında yardım istiyorum.' + ' (' + (o.urunAd || '') + ', ' + b.ad + ')') + '">' + esc('E-postayla yardım al') + '</a></div>';
       } else if (d.sonuc === 'onay') {
         if (d.egri && b.url) h += '<p class="small" style="margin:6px 0 0"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc('Küçük resmi büyük göster') + '</a></p>';
         h += '<label class="ipl-onay"><input type="checkbox" data-ipl-dosya="onay"' + (ctl.ozelOnay ? ' checked' : '') + '> <span>' + (d.egri ? 'Yazılarımı kontrol ettim, aynı görünüyor.' : 'Gördüm, bu hâliyle basılmasını onaylıyorum.') + '</span></label>' +
