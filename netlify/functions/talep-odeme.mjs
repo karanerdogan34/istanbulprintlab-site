@@ -1,7 +1,7 @@
 // Hesaplayıcı: baskıya hazır siparişte müşteri beklemeden kartla öder.
 // Talep kaydedildikten (ve dosyası yüklendikten) sonra tarayıcı bu adrese talep no + anahtarla gelir; tutar sunucuda
 // aynı fiyat motoruyla yeniden hesaplanır, imzalı ödeme bağlantısı üretilir ve müşteri doğrudan /odeme/ sayfasına geçer.
-// Teklif gerektiren, kargosu ayrıca belirlenecek ya da dosyası henüz gelmemiş talepler için bağlantı üretilmez.
+// Teklif gerektiren ya da dosyası henüz gelmemiş talepler için bağlantı üretilmez. Kargosu ayrıca belirlenecek işte ürün bedeli alınır, kargo sonra bildirilir.
 import crypto from 'node:crypto';
 import { json } from '../lib/ortak.mjs';
 import { ayarlar, linkImzala, SITE } from '../lib/paytr.mjs';
@@ -20,10 +20,9 @@ export function tutarHesapla(k) {
   let r;
   try { r = motor.hesapla(fiyatlar, h.kod, h.girdi || {}); } catch (_) { return { neden: 'hesap' }; }
   if (!r || r.durum !== 'tamam') return { neden: 'teklif' };
-  if (r.kargoAyrica) return { neden: 'kargo' };
   const toplam = Number(r.genelToplam || r.toplam), kargo = Number(r.kargoUcret || 0);
   if (!(toplam >= 1) || toplam > 1000000) return { neden: 'hesap' };
-  return { kurus: Math.round(toplam * 100), kargoKurus: Math.round(kargo * 100), nakliye: !!r.kargoYok, yurtdisi: !!r.kargoYurtdisi, aciklama: String(k.urunAd || 'Baskı siparişi').slice(0, 100) };
+  return { kurus: Math.round(toplam * 100), kargoKurus: Math.round(kargo * 100), nakliye: !!r.kargoYok, yurtdisi: !!r.kargoYurtdisi, kargoAyrica: !!r.kargoAyrica, aciklama: String(k.urunAd || 'Baskı siparişi').slice(0, 100) };
 }
 
 export default async (req) => {
@@ -78,6 +77,7 @@ export default async (req) => {
   const veri = { i: id, n: no, a: t.aciklama, k: t.kurus, t: 12, b: Date.now() + 3 * GUN };
   if (t.kargoKurus > 0) veri.kg = t.kargoKurus;
   if (t.yurtdisi) { veri.yd = 1; veri.a = ('Yurt dışı · ' + veri.a).slice(0, 100); } // KDV yok, kargo hariç; kargo ücreti ayrıca bildirilir
+  if (t.kargoAyrica) veri.a = ('Kargo hariç · ' + veri.a).slice(0, 100); // 16 m² üstü: ürün bedeli şimdi, kargo ücreti ayrıca bildirilir
   if (t.nakliye) veri.ny = 1; // kargoyla gönderilmeyen ürün (foreks, fotoblok): ödeme sayfasında teslimat uyarısı gösterilir
   // Ödemeye esas sipariş kaydı (sonradan değişmez): ürün, seçimler, tutar, kargo ve Drive'daki dosya kimliği
   await linkYaz(id, { ...veri, durum: 'bekliyor', olusturma: new Date().toISOString(), test: a.test === '1', kaynak: 'hesaplayici',

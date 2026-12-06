@@ -112,8 +112,8 @@ label.f textarea:focus,label.f select:focus{outline:none;border-color:var(--ink)
    </section>
 
    <section class="step" id="s-pdf" style="display:none">
-    <h2><span class="n">04</span>PDF dosyanız</h2>
-    <label class="drop" id="drop"><input type="file" id="pdf" accept=".pdf"><b>PDF dosyanızı seçin veya buraya sürükleyin</b><span class="small">Dosya ölçüsü 136 × 186 mm (130 × 180 mm + her kenarda 3 mm taşma). Yazılar konturda, önemli yazılar kesim çizgisinden en az 5 mm içeride. Çift yönde 1. sayfa ön yüz, 2. sayfa arka yüz.</span></label>
+    <h2><span class="n">04</span>Baskı dosyanız</h2>
+    <label class="drop" id="drop"><input type="file" id="pdf" accept=".pdf"><b>Dosyanızı seçin veya buraya sürükleyin</b><span class="small">Dosya ölçüsü 136 × 186 mm (130 × 180 mm + her kenarda 3 mm taşma). Önemli yazılar kesim çizgisinden en az 5 mm içeride. PDF, AI, EPS, CDR, JPG, PNG ya da TIFF yükleyebilirsiniz. Çift yönde 1. sayfa ön yüz, 2. sayfa arka yüz.</span></label>
     <div id="pdfSonuc"></div>
    </section>
 
@@ -404,6 +404,7 @@ function mod(){ return document.querySelector('input[name=mod]:checked').value; 
 function girdi(){ return {paket: document.querySelector('input[name=paket]:checked').value, yon: document.querySelector('input[name=yon]:checked').value}; }
 function secili(){ return parseInt(document.querySelector('input[name=tpl]:checked').value,10); }
 var pdfAd = null;
+var ctl = IPLDosya.kur({input: $('pdf'), drop: $('drop'), sonuc: $('pdfSonuc'), C: C, urunAd: C.ad, ciz: function(){ ciz(); }, ciftSayfa: true, sabitMm: {w: 136, h: 186}});
 
 function ciz(){
   var m = mod(), g = girdi(), yon = g.yon;
@@ -442,15 +443,17 @@ function ciz(){
   h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
   $('ozetIc').innerHTML = h; $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
-  $('pdfSonuc').innerHTML = pdfAd && !/^yapay-zeka-tasarimi/.test(pdfAd) ? '<div class="msg warn">'+esc(pdfAd)+' alındı. PDF dosyaları operatörümüz tarafından ölçü, taşma payı ve yazı kontrolünden geçirilir; sorun varsa üretimden önce sizinle iletişime geçilir.</div>' : '';
-  var dosyaTamam = m==='sablon' ? eksik.length===0 : !!pdfAd;
+  var dd = m==='sablon' ? null : ctl.durum();
+  pdfAd = ctl.var() ? (ctl.bilgi ? ctl.bilgi.ad : '…') : null;
+  $('pdfSonuc').innerHTML = m==='sablon' ? '' : ctl.html(dd);
+  var dosyaTamam = m==='sablon' ? eksik.length===0 : ctl.gonderilebilir(dd);
   var tarihTamam = tk.durum==='tamam';
   $('pdfIndir').style.display = (m==='sablon' && dosyaTamam) ? '' : 'none';
   var hazir = dosyaTamam && tarihTamam && $('onay').checked;
-  window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && r.durum==='tamam')}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
+  window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && r.durum==='tamam' && (m==='sablon' || ctl.odenebilir(dd)))}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
   $('devam').disabled = !hazir;
   $('devamNot').textContent = hazir ? (m==='sablon' ? 'Telefon numaranızı yazıp gönderin; tasarladığınız davetiye baskı dosyası (PDF) olarak bize ulaşır.' : 'Telefon numaranızı yazıp gönderin; seçimleriniz, ön fiyat ve dosyanız bize ulaşır.')
-    : (!tarihTamam ? (tk.durum==='yetismez' ? 'Etkinlik tarihi teslim süresine yetişmiyor; WhatsApp\'tan bize yazın.' : 'Geçerli bir etkinlik tarihi seçin.') : (!dosyaTamam ? (m==='sablon' ? 'İsim ve mekan bilgilerini girin.' : 'PDF dosyanızı yükleyin.') : 'Onay kutusunu işaretleyin.'));
+    : (!tarihTamam ? (tk.durum==='yetismez' ? 'Etkinlik tarihi teslim süresine yetişmiyor; WhatsApp\'tan bize yazın.' : 'Geçerli bir etkinlik tarihi seçin.') : (!dosyaTamam ? (m==='sablon' ? 'İsim ve mekan bilgilerini girin.' : ((ctl.var() && ctl.neden(dd)) || 'Baskı dosyanızı yükleyin.')) : 'Onay kutusunu işaretleyin.'));
 }
 
 // ---------- baskı PDF'i ----------
@@ -475,12 +478,6 @@ window.IPLPdfUret = function(){ return mod()==='sablon' ? pdfUret() : Promise.re
 function onaySifirla(e){ if (e.target.id!=='onay' && $('onay').checked) $('onay').checked = false; }
 $('f').addEventListener('input', function(e){ onaySifirla(e); if (e.target.id && e.target.id.indexOf('d_')===0) tplCiz(); ciz(); });
 $('f').addEventListener('change', function(e){ onaySifirla(e); if (e.target.id==='d_tur') { turUygula(); } if (['renk','zemin','ifont','mfont'].indexOf(e.target.name)>=0 || e.target.id==='d_tur' || e.target.id==='d_tarih') tplCiz(); ciz(); });
-function pdfAl(f){ if(!f) return; if(!/\.pdf$/i.test(f.name)){ $('pdfSonuc').innerHTML='<div class="msg bad">Yalnızca PDF dosyası yükleyin.</div>'; return; } pdfAd=f.name; ciz(); }
-$('pdf').addEventListener('change', function(e){ if (!e.target.files[0] && e.target.dataset.iplTemizle) { delete e.target.dataset.iplTemizle; pdfAd = null; ciz(); return; } pdfAl(e.target.files[0]); });
-var drop=$('drop');
-['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('on');});});
-['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('on');});});
-drop.addEventListener('drop', function(e){ pdfAl(e.dataTransfer.files[0]); });
 tplCiz(); ciz();
 if (document.fonts && document.fonts.load) Promise.all(TUM.map(function(f){ return Promise.all([document.fonts.load("400 20px '"+f+"'"), document.fonts.load("700 20px '"+f+"'")]); })).then(function(){ tplCiz(); ciz(); }, function(){ tplCiz(); ciz(); });
 if (YABANCI) { $('s-ulke').style.display = ''; $('ulkeler').addEventListener('change', function(){ YD = document.querySelector('input[name=ulke]:checked').value === 'yd'; ydCiz(); }); }

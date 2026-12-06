@@ -1,0 +1,7 @@
+Sipariş sayfalarında dosya kontrolü için kullanılan açık kaynak bileşenler:
+- u2netp.onnx — U^2-Net (Xuebin Qin ve ark.), Apache License 2.0: https://github.com/xuebinqin/U-2-Net
+- pdf.js (pdfjs-dist 4.10.38), Apache License 2.0 — jsDelivr üzerinden yüklenir: https://github.com/mozilla/pdf.js
+- Ghostscript WASM (@jspawn/ghostscript-wasm 0.0.2), AGPL-3.0 — değiştirilmeden jsDelivr üzerinden yüklenir.
+  Kaynak kodu: https://github.com/jsscheller/ghostscript-wasm ve https://ghostscript.com (Artifex). Bu sitenin kaynak kodu da herkese açıktır.
+- UTIF (utif2 4.1.0), MIT — jsDelivr üzerinden yüklenir.
+- ONNX Runtime Web 1.20.1, MIT — jsDelivr üzerinden yüklenir.

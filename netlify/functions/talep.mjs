@@ -22,7 +22,7 @@ function hesapBilgisi(g) {
   }
   return { kod, girdi, odenebilir: g.odenebilir === true };
 }
-const UZANTILAR = ['pdf', 'ai', 'eps', 'svg', 'dxf', 'cdr', 'png', 'jpg', 'jpeg', 'tif', 'tiff', 'psd', 'zip'];
+const UZANTILAR = ['pdf', 'ai', 'eps', 'svg', 'dxf', 'dwg', 'cdr', 'png', 'jpg', 'jpeg', 'tif', 'tiff', 'psd', 'zip'];
 
 export default async (req, context) => {
   const url = new URL(req.url), kaynak = req.headers.get('origin');

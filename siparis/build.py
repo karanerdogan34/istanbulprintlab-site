@@ -69,6 +69,7 @@ def _denetle():
 
 _denetle()
 motor = oku('src/motor.js')
+dosya_js = oku('src/dosya-kontrol.js')  # dosya kontrolü yalnız sayfalara gömülür (sunucu motoruna değil)
 css = oku('src/ortak.css')
 kpdf = oku('src/kartvizit-pdf.js')
 qr = oku('src/qrcode.min.js')
@@ -83,7 +84,7 @@ for kod, u in F['urunler'].items():
     esik = F['genel']['kargo_ucretsiz_esik']
     kargo = u.get('kargo_metni') or ('KDV dahil %s ₺ altındaki siparişlerde kargo ücreti %s ₺, %s ₺ ve üzeri siparişlerde kargo ücretsizdir.%s Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.' % (format(esik, ',').replace(',', '.'), format(F['genel']['kargo_ucreti'], ',').replace(',', '.'), format(esik, ',').replace(',', '.'), '' if u['tur'] in ('kartvizit', 'davetiye') else ' %s m²\'nin üzerindeki siparişlerde kargo ücreti ayrıca bildirilir.' % F['genel']['kargo_max_m2']))
     # sayfaya yalnızca kendi ürününün fiyatları gömülür (daha hafif sayfa, daha hızlı açılış)
-    for a, b in [('__CSS__', css), ('__MOTOR__', motor), ('__FIYATLAR__', json.dumps(dict(F, urunler={kod: u}), ensure_ascii=False)), ('__URUN__', kod),
+    for a, b in [('__CSS__', css), ('__MOTOR__', motor + '\n' + dosya_js), ('__FIYATLAR__', json.dumps(dict(F, urunler={kod: u}), ensure_ascii=False)), ('__URUN__', kod),
                  ('__BASLIK__', u['ad']), ('__ACIKLAMA__', u.get('aciklama', '')), ('__KARGO_METNI__', kargo), ('__KPDF__', kpdf), ('__QR__', qr), ('__WA__', wa), ('__TASARIM__', ('window.IPL_URUN_KODU=%s;\n' % json.dumps(kod)) + ('' if '__KPDF__' in s else kpdf + '\n') + tasarim)]:
         s = s.replace(a, b)
     if YAYIN: s = re.sub(r'<div class="testbar">.*?</div>\n?', '', s)
@@ -93,6 +94,8 @@ for kod, u in F['urunler'].items():
 
 # Baskı PDF'i ve tasarım önizlemesi için fontlar ve yazı motoru: tüm ürünler ve tüm diller tek klasörü kullanır (/siparis/fontlar/)
 shutil.copytree(os.path.join(K, 'src', 'fontlar'), os.path.join(CIKTI, 'fontlar'), dirs_exist_ok=True)
+# Dosya kontrolü kütüphaneleri (arka plan silme modeli, lisanslar): /siparis/kutuphane/
+shutil.copytree(os.path.join(K, 'src', 'kutuphane'), os.path.join(CIKTI, 'kutuphane'), dirs_exist_ok=True)
 
 # Sunucu (Netlify Function) için aynı motor ve aynı işlenmiş fiyatlar: doğrudan ödemede tutar sunucuda yeniden hesaplanır,
 # tarayıcının gönderdiği tutara hiç güvenilmez. Dosya derlemede üretilir (git'e girmez), fonksiyonlar bundan sonra paketlenir.

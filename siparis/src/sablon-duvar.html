@@ -53,7 +53,7 @@ __CSS__
 
    <section class="step">
     <h2><span class="n">03</span>Baskı dosyası</h2>
-    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff"><b>Dosyanızı seçin veya buraya sürükleyin</b><span class="small">PDF, JPG, PNG veya TIFF. Görseli duvarın tamamı için tek parça yükleyin; şeritlere bölme işini biz yaparız.</span></label>
+    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff"><b>Dosyanızı seçin veya buraya sürükleyin</b><span class="small">PDF, AI, EPS, JPG, PNG, TIFF ve diğer türler; dosyanız yüklenir yüklenmez kontrol edilir. Görseli duvarın tamamı için tek parça yükleyin; şeritlere bölme işini biz yaparız.</span></label>
     <div id="dosyaSonuc"></div>
    </section>
 
@@ -125,6 +125,7 @@ $('bilgi').innerHTML = C.bilgi.map(function(b){return '<div><h3>'+esc(b.b)+'</h3
 $('olcuNot').textContent = 'Duvarın genişliğini ve yüksekliğini santimetre olarak girin. Her kenara '+C.emniyet_cm+' cm kesim payı eklenir; fiyat bu üretim ölçüsü üzerinden hesaplanır. Kenarlar en fazla '+(G.tek_parca_max_boy/100)+' metre olabilir.';
 
 var dosya = null;
+var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, dtf: C.tur==='dtf', olcu: function(){ var g = girdi(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
 // Örnek ölçü: alanlar boşken örneğin tutarı gösterilir, tek dokunuşla uygulanır
 var ORNEK = {en:'300',boy:'250'};
 function ornekMetni(){ return ORNEK.en+' × '+ORNEK.boy+' cm'+(ORNEK.adet?', '+ORNEK.adet+' adet':''); }
@@ -147,26 +148,9 @@ function planCiz(r, g){
    + '<p class="small" style="margin-top:6px">Kesikli çizgi duvarın sınırını, kırmızı çizgiler şerit birleşim yerlerini gösterir. Yazı ve yüz gibi önemli öğeleri birleşim yerlerine denk getirmeyin.</p></div>';
 }
 
-function dosyaDurum(){
-  if (!dosya) return null;
-  var g = girdi(), en = IPLMotor.sayi(g.en), boy = IPLMotor.sayi(g.boy);
-  if (!dosya.px) return {sonuc:'inceleme', metin:'Bu dosya türünü (PDF/TIFF) otomatik kontrol edemiyoruz; dosyanıza biz bakacağız. Siparişinizi gönderin: dosyanız baskıya uygunsa size ödeme bağlantısı göndeririz, uygun değilse sizinle iletişime geçeriz.'};
-  if (!(en>0 && boy>0)) return {sonuc:'bekle', metin:'Dosyanızın baskıya uygun olup olmadığını görmek için önce duvar ölçüsünü yazın.'};
-  var k = IPLMotor.dosyaKontrol(C, dosya.px, en, boy), t, sonuc = k.sonuc;
-  if (sonuc==='uygun') t = '✓ Dosyanız baskıya uygun. Siparişinizi gönderip hemen ödeyebilirsiniz.';
-  else if (sonuc==='inceleme') t = 'Dosyanız bu ölçü için biraz düşük kalitede: baskı olur ama yakından bakınca hafif bulanık görünebilir. Daha net bir dosyanız varsa onu yükleyin. Bu dosyayla devam ederseniz önce biz kontrol ederiz; ödeme kontrolden sonra alınır.';
-  else t = '✗ Dosyanız baskıya uygun değil: bu ölçüde basılırsa bulanık çıkar. Daha net (daha büyük) bir dosya yükleyin. Yardım isterseniz bize WhatsApp\'tan yazın.';
-  if (k.dondur) t += ' Dosyanız ile girdiğiniz ölçü ters: biri yatay, diğeri dikey. Genişlik ile yüksekliği yer değiştirin ya da dosyayı düzeltin.';
-  if (k.oranSapma > 2) {
-    t += ' Dosyanızın şekli duvarınızdan farklı: resim duvarı dolduracak şekilde kenarlarından kırpılır. Kırpılmasın istiyorsanız dosyayı duvar ölçüsüne göre hazırlayın.';
-    if (sonuc==='uygun') sonuc='inceleme';
-  }
-  if (k.dondur && sonuc==='uygun') sonuc='inceleme';
-  if (k.sonuc==='uygun' && sonuc!=='uygun') t = t.replace('✓ Dosyanız baskıya uygun. Siparişinizi gönderip hemen ödeyebilirsiniz.', 'Dosyanızın netliği yeterli, ancak bir şeyi kontrol edin:') + ' Düzeltip yeniden yükleyebilir ya da bu hâliyle gönderebilirsiniz; o zaman önce biz kontrol ederiz, ödeme kontrolden sonra alınır.';
-  return {sonuc:sonuc, metin:t};
-}
 
 function ciz(){
+  dosya = ctl ? ctl.ozet() : null;
   var g = girdi(), r = IPLMotor.hesapla(F, KOD, g);
   var mz = C.malzemeler.filter(function(m){return m.kod===g.malzeme;})[0];
   var uyg = mz && mz.uygulama && C.uygulamalar[mz.uygulama];
@@ -203,44 +187,21 @@ function ciz(){
   $('ozetIc').innerHTML = h;
   planCiz(r, g);
 
-  var d = dosyaDurum(), dh = '';
-  if (dosya) {
-    dh = '<div class="filecard">'+(dosya.url?'<img alt="" src="'+dosya.url+'">':'')+'<div><b style="font-weight:500">'+esc(dosya.ad)+'</b><div class="small" style="margin:0">'+(dosya.px?dosya.px.w+' × '+dosya.px.h+' piksel':dosya.tur.toUpperCase()+' dosyası')+'</div></div></div>';
-    dh += '<div class="msg '+({uygun:'ok', inceleme:'warn', 'uygun-degil':'bad', bekle:'warn'}[d.sonuc])+'">'+esc(d.metin)+'</div>';
-    if (d.sonuc==='uygun-degil') dh += '<a class="btn ghost" style="margin-top:8px" href="https://wa.me/905325237364?text='+encodeURIComponent('Merhaba, duvar kağıdı için yüklediğim dosya baskıya uygun çıkmadı, yardımcı olur musunuz?')+'" target="_blank" rel="noopener">WhatsApp\'tan bize yazın</a>';
-  }
+  var d = ctl.durum(), dh = ctl.html(d);
   $('dosyaSonuc').innerHTML = dh;
-  var hazir = r.durum==='tamam' && dosya && d && (d.sonuc==='uygun' || d.sonuc==='inceleme') && $('onay').checked;
-  window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && d.sonuc==='uygun' && !r.kargoAyrica)}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
+  var hazir = r.durum==='tamam' && ctl.gonderilebilir(d) && $('onay').checked;
+  window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && ctl.odenebilir(d))}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
   $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
-  var neden = r.durum!=='tamam' ? 'Duvar ölçüsünü girin.' : !dosya ? (window.IPLTasarimMod && window.IPLTasarimMod() === 'ai' ? 'Tasarımınızı bitirip onaylayın.' : window.IPLTasarimMod && window.IPLTasarimMod() === 'sablon' ? 'Bir şablon seçip tasarımı onaylayın.' : 'Baskı dosyanızı yükleyin.') : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : ''));
-  $('devamNot').textContent = hazir ? ((window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' : 'Telefon numaranızı yazıp gönderin. Siparişinizi kontrol edip size ödeme bağlantısı göndeririz.') : (d && d.sonuc==='uygun-degil' ? 'Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp\'tan yazın.' : neden);
+  var neden = r.durum!=='tamam' ? 'Duvar ölçüsünü girin.' : !ctl.var() ? (window.IPLTasarimMod && window.IPLTasarimMod() === 'ai' ? 'Tasarımınızı bitirip onaylayın.' : window.IPLTasarimMod && window.IPLTasarimMod() === 'sablon' ? 'Bir şablon seçip tasarımı onaylayın.' : 'Baskı dosyanızı yükleyin.') : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : ''));
+  if (r.durum==='tamam' && ctl.var() && !ctl.gonderilebilir(d)) neden = ctl.neden(d) || neden;
+  $('devamNot').textContent = hazir ? ((window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' + (r.kargoAyrica ? ' ' + 'Şimdi yalnızca ürün bedelini ödersiniz, kargo ücretini ayrıca bildiririz.' : '') : 'Telefon numaranızı yazıp gönderin. Siparişinizi kontrol edip size ödeme bağlantısı göndeririz.') : neden;
 }
 
-function dosyaAl(file){
-  if (!file) return;
-  var ad = file.name, uz = (ad.split('.').pop()||'').toLowerCase();
-  if (['pdf','jpg','jpeg','png','tif','tiff'].indexOf(uz) < 0) { $('dosyaSonuc').innerHTML = '<div class="msg bad">Bu dosya türü kabul edilmiyor. PDF, JPG, PNG veya TIFF yükleyin.</div>'; return; }
-  if (dosya && dosya.url) URL.revokeObjectURL(dosya.url);
-  dosya = {ad: ad, tur: uz, px: null, url: null};
-  if (['jpg','jpeg','png'].indexOf(uz) >= 0) {
-    var url = URL.createObjectURL(file), im = new Image();
-    im.onload = function(){ dosya.px = file.iplPx || {w: im.naturalWidth, h: im.naturalHeight}; dosya.url = url; ciz(); };
-    im.onerror = function(){ ciz(); };
-    im.src = url;
-  }
-  ciz();
-}
 $('f').addEventListener('input', ciz);
 $('f').addEventListener('change', ciz);
 $('f').addEventListener('submit', function(e){e.preventDefault();});
-$('dosya').addEventListener('change', function(e){ if (!e.target.files[0] && e.target.dataset.iplTemizle) { delete e.target.dataset.iplTemizle; dosya = null; $('dosyaSonuc').innerHTML = ''; ciz(); return; } dosyaAl(e.target.files[0]); });
-var drop = $('drop');
-['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('on');});});
-['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('on');});});
-drop.addEventListener('drop', function(e){ dosyaAl(e.dataTransfer.files[0]); });
 ciz();
 if (YABANCI) { $('s-ulke').style.display = ''; $('ulkeler').addEventListener('change', function(){ YD = document.querySelector('input[name=ulke]:checked').value === 'yd'; ydCiz(); }); }
 })();

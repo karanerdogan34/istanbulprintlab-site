@@ -14,8 +14,8 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   not.className = 'msg';
   not.style.margin = '12px 0'; not.style.border = '1px solid var(--line)';
   // Not, sipariş hazır olunca doğru akışı söyler: baskıya uygun dosyada gönderir göndermez kartla ödeme; kontrol gereken işte ödeme bağlantısı.
-  var NOT_ODE = 'Dosyanız ilk kontrolden geçti. Siparişi gönderdiğiniz anda ödeme sayfası açılır; kartla, dilerseniz taksitle ödersiniz. Baskıdan önce dosyanıza bir kez daha bakarız.';
-  var NOT_GENEL = 'Dosyanız baskıya uygunsa siparişi gönderdiğiniz anda kartla, dilerseniz taksitle ödersiniz. Dosyanızı incelememiz gerekirse önce biz bakarız, sonra ödeme bağlantısını size göndeririz.';
+  var NOT_GENEL = 'Dosyanızı yükleyin, sistem hemen kontrol etsin.';
+  var NOT_ODE = 'Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.';
   not.textContent = NOT_GENEL;
   btn.parentNode.insertBefore(not, btn);
 
@@ -142,6 +142,9 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   function seciliDosya() {
     var td = typeof window.IPLTasarimDosya === 'function' ? window.IPLTasarimDosya() : null; // yapay zekâ / hazır şablon tasarımı: filigransız baskı PDF'i
     if (td) return td;
+    // dosya sitede dönüştürüldüyse (yazılar eğriye, EPS/AI → PDF, arka plan silindi): baskı dosyası + müşterinin asıl dosyası tek ZIP
+    var dz = typeof window.IPLDosyaHazir === 'function' ? window.IPLDosyaHazir() : null;
+    if (dz) return dz;
     if (sitedeKartvizit() && typeof window.IPLPdfUret === 'function') // sitede tasarlanan kartvizit / davetiye
       return window.IPLPdfUret().then(function (b) { return b ? { blob: b, ad: (temiz((document.querySelector('h1') || {}).textContent) || 'baski').toLocaleLowerCase('tr-TR').replace(/[^a-z0-9ğüşıöç]+/g, '-').replace(/^-|-$/g, '') + '.pdf', tur: 'application/pdf' } : null; });
     var bulunan = null;
@@ -269,7 +272,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
       var buyuk = d && d.blob.size > AZAMI;
       var veri = { istemci: istemci, telefon: tel, ad: tAd.value.trim(), web: document.getElementById('tWeb').value, urunAd: temiz((document.querySelector('h1') || {}).textContent),
         ozet: mesaj({ sunucu: true }), toplam: mTop ? temiz(mTop.textContent) : '', sayfa: location.href,
-        not: buyuk ? 'Dosya 300 MB\'tan büyük (' + d.ad + ', ' + Math.round(d.blob.size / 1048576) + ' MB); WhatsApp/WeTransfer ile gönderecek.' : '',
+        not: buyuk ? 'Dosya 300 MB\'tan büyük (' + d.ad + ', ' + Math.round(d.blob.size / 1048576) + ' MB); WhatsApp/WeTransfer ile gönderecek.' : (d && d.not ? d.not + ' — ZIP içinde baskı dosyası ve müşterinin asıl dosyası var.' : ''),
         dosya: d && !buyuk ? { ad: d.ad, boyut: d.blob.size, tur: d.tur } : null,
         urunKod: sip.kod, girdi: sip.girdi, odenebilir: odenebilir };
       return postJSON('talep', veri).then(function (j) {
@@ -329,7 +332,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (gonderiliyor || btn.style.display === 'none') return;
     var o = !!((window.IPLSiparis || {}).odenebilir);
     if (o === sonDurum) return; sonDurum = o;
-    not.textContent = o ? 'Dosyanız baskıya uygun. Siparişi gönderince kartla ya da taksitle hemen ödeyebilirsiniz.' : notOnay;
+    not.textContent = o ? 'Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.' : notOnay;
   }
   setInterval(durumYaz, 600); durumYaz();
   // Ana sayfadaki panelde: güncel tutar üst sayfanın alt çubuğunda da görünür

@@ -46,7 +46,7 @@ textarea.yazi:focus{outline:none;border-color:var(--ink)}
     <h2><span class="n">01</span>Yazınızı nasıl ileteceksiniz?</h2>
     <div class="opts">
      <label class="opt"><input type="radio" name="mod" value="yaz" checked><b>Sitede yazacağım</b><small>Yazı, font ve harf yüksekliğini seçin</small></label>
-     <label class="opt"><input type="radio" name="mod" value="dosya"><b>Kesim dosyamı yükleyeceğim</b><small>Vektörel dosya: PDF, AI, EPS, SVG, DXF</small></label>
+     <label class="opt"><input type="radio" name="mod" value="dosya"><b>Kesim dosyamı yükleyeceğim</b><small>PDF, AI, EPS, SVG, CDR, DWG, DXF ya da resim</small></label>
     </div>
    </section>
 
@@ -66,7 +66,7 @@ textarea.yazi:focus{outline:none;border-color:var(--ink)}
 
    <section class="step" id="s-dosya" style="display:none">
     <h2><span class="n">02</span>Kesim dosyası ve ölçü</h2>
-    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.ai,.eps,.svg,.dxf"><b>Kesim dosyanızı seçin veya buraya sürükleyin</b><span class="small">PDF, AI, EPS, SVG veya DXF. Yazılar kontura çevrilmiş, vektörel olmalı.</span></label>
+    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.ai,.eps,.svg,.dxf"><b>Kesim dosyanızı seçin veya buraya sürükleyin</b><span class="small">PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF. Dosyanız yüklenir yüklenmez kontrol edilir.</span></label>
     <div id="dosyaSonuc"></div>
     <div class="fields" style="margin-top:14px">
      <label class="f">Toplam genişlik (cm)<input id="en" inputmode="decimal" autocomplete="off" placeholder="ör. 120"></label>
@@ -162,6 +162,7 @@ $('renkler').innerHTML = C.renkler.map(function(r,i){
 $('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');
 
 var dosya = null;
+var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, kesim: true, olcu: function(){ var g = girdi(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
 function mod(){ return document.querySelector('input[name=mod]:checked').value; }
 function renk(){ var r=document.querySelector('input[name=renk]:checked'); return C.renkler.filter(function(x){return x.kod===r.value;})[0]; }
 
@@ -253,33 +254,23 @@ function ciz(){
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
     if (r.kargoAyrica) h += '<p class="small">Sipariş alanı '+r.kargoMaxM2+' m² sınırının üzerinde olduğu için ücretsiz kargo uygulanmaz; kargo ücreti alıcıya aittir. Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.</p>';
-    if (m==='dosya') h += '<div class="msg warn">Fiyat girdiğiniz ölçülere göre hesaplandı. Operatörümüz dosyanızı kontrol eder; dosyadaki ölçüler farklıysa güncel fiyatı onayınıza sunarız, onayınız olmadan üretime başlanmaz.</div>';
+    if (m==='dosya') h += '<p class="small">Fiyat girdiğiniz ölçülere göre hesaplandı; dosyanız bu ölçüde kesilir.</p>';
     h += '<p class="small">'+esc(k.kademe)+' fiyatı uygulandı. Alan, yazının toplam genişliği × yüksekliği üzerinden hesaplanır.'+(k.asgariFarki>0?' Asgari sipariş tutarı '+P0(G.asgari_baski)+'\'dir.':'')+'</p>';
     $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
   $('ozetIc').innerHTML = h;
-  if (m==='dosya') $('dosyaSonuc').innerHTML = dosya ? '<div class="msg warn">'+esc(dosya)+' alındı. Kesim dosyaları operatörümüz tarafından kontrol edilir; ölçü ve harf yüksekliği dosyayla uyuşmazsa sizinle iletişime geçilir.</div>' : '';
-  var hazir = r.durum==='tamam' && (m==='yaz' || dosya) && $('onay').checked;
-  window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && m==='yaz' && !r.kargoAyrica)}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
+  var d = m==='dosya' ? ctl.durum() : null;
+  if (m==='dosya') $('dosyaSonuc').innerHTML = ctl.html(d);
+  var hazir = r.durum==='tamam' && (m==='yaz' || ctl.gonderilebilir(d)) && $('onay').checked;
+  window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && (m==='yaz' || ctl.odenebilir(d)))}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
   $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
-  $('devamNot').textContent = hazir ? 'Telefon numaranızı yazıp gönderin; seçimleriniz ve ön fiyat bize ulaşır.' : (r.durum!=='tamam' ? (m==='yaz'?'Yazınızı ve harf yüksekliğini girin.':'Ölçüleri girin.') : (m==='dosya' && !dosya ? 'Kesim dosyanızı yükleyin.' : 'Onay kutusunu işaretleyin.'));
+  $('devamNot').textContent = hazir ? ((window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' + (r.kargoAyrica ? ' ' + 'Şimdi yalnızca ürün bedelini ödersiniz, kargo ücretini ayrıca bildiririz.' : '') : 'Telefon numaranızı yazıp gönderin. Siparişinizi kontrol edip size ödeme bağlantısı göndeririz.') : (r.durum!=='tamam' ? (m==='yaz'?'Yazınızı ve harf yüksekliğini girin.':'Ölçüleri girin.') : (m==='dosya' && !ctl.var() ? 'Kesim dosyanızı yükleyin.' : (m==='dosya' && !ctl.gonderilebilir(d) ? ctl.neden(d) : 'Onay kutusunu işaretleyin.')));
 }
 
-function dosyaAl(file){
-  if (!file) return;
-  var uz = (file.name.split('.').pop()||'').toLowerCase();
-  if (['pdf','ai','eps','svg','dxf'].indexOf(uz)<0) { $('dosyaSonuc').innerHTML='<div class="msg bad">Bu dosya türü kabul edilmiyor. Vektörel dosya yükleyin: PDF, AI, EPS, SVG veya DXF.</div>'; return; }
-  dosya = file.name; ciz();
-}
 $('f').addEventListener('input', ciz);
 $('f').addEventListener('change', ciz);
-$('dosya').addEventListener('change', function(e){ if (!e.target.files[0] && e.target.dataset.iplTemizle) { delete e.target.dataset.iplTemizle; dosya = null; $('dosyaSonuc').innerHTML = ''; ciz(); return; } dosyaAl(e.target.files[0]); });
-var drop=$('drop');
-['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('on');});});
-['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('on');});});
-drop.addEventListener('drop', function(e){ dosyaAl(e.dataTransfer.files[0]); });
 if (document.fonts && document.fonts.ready) {
   Promise.all(C.fontlar.map(function(f){ return document.fonts.load('200px "'+f+'"'); })).then(ciz, ciz);
 }
