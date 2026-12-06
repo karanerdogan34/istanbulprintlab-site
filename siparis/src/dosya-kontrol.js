@@ -9,14 +9,21 @@
    Dönüştürülen dosyada (eğri, PDF, arka plan) baskı dosyası ile müşterinin asıl dosyası birlikte ZIP olarak gönderilir. */
 (function () {
   'use strict';
+  // Kütüphaneler önce kendi sitemizden, açılmazsa yedek olarak jsDelivr'den yüklenir.
+  var KUT = '/siparis/kutuphane/', JSD = 'https://cdn.jsdelivr.net/npm/';
   var CDN = {
-    pdfjs: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/',
-    gs: 'https://cdn.jsdelivr.net/npm/@jspawn/ghostscript-wasm@0.0.2/',
-    utif: 'https://cdn.jsdelivr.net/npm/utif2@4.1.0/UTIF.js',
-    ort: 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/',
-    u2: '/siparis/kutuphane/u2netp.onnx'
+    pdfjs: [KUT + 'pdfjs-4.10.38/', JSD + 'pdfjs-dist@4.10.38/legacy/build/'],
+    gs: [KUT + 'gs-0.0.2/', JSD + '@jspawn/ghostscript-wasm@0.0.2/'],
+    utif: [KUT + 'utif2-4.1.0/UTIF.js', JSD + 'utif2@4.1.0/UTIF.js'],
+    ort: [KUT + 'ort-1.20.1/', JSD + 'onnxruntime-web@1.20.1/dist/'],
+    u2: KUT + 'u2netp.onnx'
   };
   if (window.IPL_CDN) for (var _k in window.IPL_CDN) CDN[_k] = window.IPL_CDN[_k]; // yalnız deneme ortamı
+  function sirayla(liste, fn) { // ilk kaynak açılmazsa sıradakini dener
+    liste = [].concat(liste);
+    function dene(i) { return fn(liste[i]).catch(function (e) { if (i + 1 < liste.length && !(e && e.kalici)) return dene(i + 1); throw e; }); }
+    return dene(0);
+  }
   var KABUL = ['pdf', 'ai', 'eps', 'svg', 'cdr', 'dwg', 'dxf', 'jpg', 'jpeg', 'png', 'tif', 'tiff'];
   var KABUL_ATTR = '.pdf,.ai,.eps,.svg,.cdr,.dwg,.dxf,.jpg,.jpeg,.png,.tif,.tiff';
   var WA = 'https://wa.me/905325237364?text=';
@@ -31,21 +38,26 @@
   }
   var _pdfjs = null;
   function pdfjsYukle() {
-    if (!_pdfjs) _pdfjs = import(CDN.pdfjs + 'pdf.min.mjs').then(function (m) { m.GlobalWorkerOptions.workerSrc = CDN.pdfjs + 'pdf.worker.min.mjs'; return m; });
+    if (!_pdfjs) _pdfjs = sirayla(CDN.pdfjs, function (k) { return import(k + 'pdf.min.mjs').then(function (m) { m.GlobalWorkerOptions.workerSrc = k + 'pdf.worker.min.mjs'; return m; }); });
+    _pdfjs.catch(function () { _pdfjs = null; }); // açılamadıysa bir sonraki dosyada yeniden dener
     return _pdfjs;
   }
 
   // ---- Ghostscript (tarayıcıda, ayrı işçide): EPS/AI → PDF, yazıları eğriye çevirme
   function gsCalistir(veri, args) {
+    return sirayla(CDN.gs, function (k) { return gsKaynak(k, veri.slice(0), args); });
+  }
+  function gsKaynak(k, veri, args) {
+    if (k.charAt(0) === '/') k = location.origin + k; // işçi blob adresinden çalışır: tam adres gerekir
     return new Promise(function (ok, red) {
-      var kod = "import Module from '" + CDN.gs + "gs.mjs';" +
-        "self.onmessage=async(e)=>{try{const gs=await Module({locateFile:(p)=>'" + CDN.gs + "'+p,print(){},printErr(){}});" +
+      var kod = "import Module from '" + k + "gs.mjs';" +
+        "self.onmessage=async(e)=>{try{const gs=await Module({locateFile:(p)=>'" + k + "'+p,print(){},printErr(){}});" +
         "gs.FS.writeFile('girdi',new Uint8Array(e.data.veri));const k=gs.callMain(e.data.args);let o=null;try{o=gs.FS.readFile('cikti.pdf');}catch(_){}" +
         "if(o&&o.length>200)self.postMessage({kod:k,o:o},[o.buffer]);else self.postMessage({hata:'cikti yok '+k});}catch(err){self.postMessage({hata:String(err&&err.message||err)});}};";
       var w;
       try { w = new Worker(URL.createObjectURL(new Blob([kod], {type: 'text/javascript'})), {type: 'module'}); } catch (e) { red(e); return; }
       var sure = setTimeout(function () { w.terminate(); red(new Error('zaman aşımı')); }, 180000);
-      w.onmessage = function (e) { clearTimeout(sure); w.terminate(); if (e.data.hata) red(new Error(e.data.hata)); else ok(new Blob([e.data.o], {type: 'application/pdf'})); };
+      w.onmessage = function (e) { clearTimeout(sure); w.terminate(); if (e.data.hata) { var h = new Error(e.data.hata); h.kalici = /^cikti yok/.test(e.data.hata); red(h); } else ok(new Blob([e.data.o], {type: 'application/pdf'})); };
       w.onerror = function (e) { clearTimeout(sure); w.terminate(); red(new Error(e.message || 'işçi hatası')); };
       w.postMessage({veri: veri, args: args});
     });
@@ -137,7 +149,7 @@
 
   // ---- TIFF
   function tiffOku(file) {
-    return (window.UTIF ? Promise.resolve() : scriptYukle(CDN.utif)).then(function () {
+    return (window.UTIF ? Promise.resolve() : sirayla(CDN.utif, scriptYukle)).then(function () {
       return file.arrayBuffer().then(function (buf) {
         var ifds = window.UTIF.decode(buf), f = ifds[0];
         var w = f.width || (f.t256 && f.t256[0]), h = f.height || (f.t257 && f.t257[0]), url = null;
@@ -367,10 +379,15 @@
   }
   var _ort = null;
   function modelSil(cv, w, h) {
-    if (!_ort) _ort = scriptYukle(CDN.ort + 'ort.min.js').then(function () {
-      window.ort.env.wasm.wasmPaths = CDN.ort; window.ort.env.wasm.numThreads = 1;
-      return window.ort.InferenceSession.create(CDN.u2, {executionProviders: ['wasm']});
-    });
+    if (!_ort) {
+      _ort = sirayla(CDN.ort, function (k) {
+        return (window.ort ? Promise.resolve() : scriptYukle(k + 'ort.wasm.min.js')).then(function () {
+          window.ort.env.wasm.wasmPaths = k; window.ort.env.wasm.numThreads = 1;
+          return window.ort.InferenceSession.create(CDN.u2, {executionProviders: ['wasm']});
+        });
+      });
+      _ort.catch(function () { _ort = null; });
+    }
     return _ort.then(function (ses) {
       var S = 320, k = tuval(S, S), kx = k.getContext('2d'); kx.drawImage(cv, 0, 0, S, S);
       var d = kx.getImageData(0, 0, S, S).data, g = new Float32Array(3 * S * S), mu = [0.485, 0.456, 0.406], sd = [0.229, 0.224, 0.225];

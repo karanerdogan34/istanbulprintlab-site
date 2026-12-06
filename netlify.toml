@@ -32,3 +32,49 @@
   for = "/llms.txt"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/siparis/kutuphane/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/siparis/kutuphane/pdfjs-4.10.38/pdf.min.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/siparis/kutuphane/pdfjs-4.10.38/pdf.worker.min.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/siparis/kutuphane/gs-0.0.2/gs.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/siparis/kutuphane/gs-0.0.2/gs.js"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/siparis/kutuphane/gs-0.0.2/browser.js"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/siparis/kutuphane/ort-1.20.1/ort-wasm-simd-threaded.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+
+[[headers]]
+  for = "/siparis/kutuphane/gs-0.0.2/gs.wasm"
+  [headers.values]
+    Content-Type = "application/wasm"
+
+[[headers]]
+  for = "/siparis/kutuphane/ort-1.20.1/ort-wasm-simd-threaded.wasm"
+  [headers.values]
+    Content-Type = "application/wasm"
