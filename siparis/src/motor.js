@@ -65,7 +65,7 @@
     }
     var cerBedel = cerOn;
     var araToplam = yuvarla(baski + tamamlama + lamBedel + kgBedel + cerBedel);
-    var kmax = ('kargo_max_m2' in malz) ? malz.kargo_max_m2 : (('kargo_max_m2' in cfg) ? cfg.kargo_max_m2 : genel.kargo_max_m2); // 16 m² üzeri ücretsiz kargo yok
+    var kmax = ('kargo_max_m2' in malz) ? malz.kargo_max_m2 : (('kargo_max_m2' in cfg) ? cfg.kargo_max_m2 : genel.kargo_max_m2); // m² sınırı üzerinde ücretsiz kargo yok, kargo ayrıca bildirilir
     var kdv = yuvarla(araToplam * genel.kdv_orani);
     return {
       durum: 'tamam',

@@ -4,10 +4,10 @@
   "kdv_orani": 0.2,
   "yurtdisi_carpan": 1.2,
   "asgari_baski": 999,
-  "kargo_ucretsiz_esik": 6000,
+  "kargo_ucretsiz_esik": 3000,
   "kargo_ucreti": 200,
   "tek_parca_max_boy": 4900,
-  "kargo_max_m2": 16
+  "kargo_max_m2": 50
  },
  "urunler": {
   "folyo-baski": {
@@ -127,7 +127,7 @@
      "m": "Dosyayı baskı ölçüsünde hazırlayın; yazıları kontura çevirin. Uzaktan bakılan brandalarda baskı ölçüsünde en az 72 PPI yeterlidir; 1 metreden küçük, yakından bakılan işlerde en az 100 PPI önerilir. Kuşgözü gelecek kenarlardan 3 cm içeriye yazı ve önemli öğe koymayın."
     }
    ],
-   "kargo_max_m2": 16,
+   "kargo_max_m2": 50,
    "ppi_kucuk": {
     "sinir_cm": 100,
     "uygun": 100,
@@ -535,14 +535,14 @@
      "kod": "branda",
      "ad": "Branda (400 gr)",
      "m2": 369,
-     "kargo_max_m2": 16,
+     "kargo_max_m2": 50,
      "not": "Uzun süreli iç ve dış mekan kullanımı için dayanıklı Avrupa dökme branda. Afişler kesilmiş olarak teslim edilir; kuşgözü dahil değildir. Kuşgözlü branda için Branda Baskı sayfasını kullanın."
     },
     {
      "kod": "blueback",
      "ad": "Blueback afiş kağıdı",
      "m2": 249,
-     "kargo_max_m2": 16,
+     "kargo_max_m2": 50,
      "uyari": "Blueback, kısa süreli (yaklaşık 4–6 hafta) dış mekan kampanyaları için uygundur. Uzun süreli kullanım için branda seçin."
     },
     {
@@ -595,7 +595,7 @@
    "ad": "Mesh Baskı",
    "tur": "rulo",
    "net_en": 160,
-   "kargo_max_m2": 16,
+   "kargo_max_m2": 50,
    "malzemeler": [
     {
      "kod": "mesh",
