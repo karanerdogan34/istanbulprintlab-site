@@ -283,7 +283,7 @@
     if (b.grup === 'ikili') {
       var t = {cdr: 'Sistemimiz CorelDRAW (CDR) dosyalarının içini otomatik kontrol edemiyor.', dwg: 'Sistemimiz AutoCAD (DWG) dosyalarının içini otomatik kontrol edemiyor.',
         eps: 'Bu EPS dosyasını sistemimiz açamadı.', ai: 'Bu Illustrator (AI) dosyası "PDF uyumlu" seçeneği kapalı kaydedildiği için sistemimiz içini açamıyor.'}[b.neden] || 'Bu dosyayı sistemimiz açamadı.';
-      if (b.neden === 'cdr' && b.surum && b.surum > 20) t += ' ' + 'Dosyanız CorelDRAW {s} ile kaydedilmiş; atölyemizde CorelDRAW 2018 kullanıyoruz, bu sürümde açılmayabilir.'.replace('{s}', CDR_SURUM[b.surum] || b.surum);
+      if (b.neden === 'cdr' && b.surum && b.surum > 20) t += ' ' + 'Dosyanız CorelDRAW 2018 sürümünden daha yeni bir sürümle kaydedilmiş; atölyemizdeki CorelDRAW 2018 ile açılmayabilir.' + ' (CorelDRAW ' + (CDR_SURUM[b.surum] || b.surum) + ')';
       return {sonuc: 'iki-secenek', metin: t};
     }
     if (o.sabitMm) { enCm = o.sabitMm.w / 10; boyCm = o.sabitMm.h / 10; }
@@ -326,7 +326,7 @@
         if (b.grup === 'vektor') return {sonuc: 'iki-secenek', metin: 'Dosyanızdaki yazılar eğriye çevrilmemiş.'};
         return {sonuc: 'yazi', metin: 'Dosyanızdaki yazılar eğriye çevrilmemiş. Yazı tipi bizde farklı görünebilir.' + (notlar.length ? ' ' + notlar.join(' ') : ''), alt: sonuc};
       }
-      if (b.sayfa > 1 && !o.ciftSayfa) notlar.push('Dosyanızda {n} sayfa var; yalnızca ilk sayfa basılır.'.replace('{n}', b.sayfa));
+      if (b.sayfa > 1 && !o.ciftSayfa) notlar.push('Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.');
     }
     if (sonuc === 'uygun') return {sonuc: 'uygun', metin: M_UYGUN + (notlar.length ? ' ' + notlar.join(' ') : '')};
     return {sonuc: 'onay', metin: notlar.join(' ')};
@@ -488,7 +488,7 @@
       var b = ctl.bilgi, h = '';
       if (ctl.bekliyor) return bekleKutusu(ctl.bekliyor);
       if (!b) return '';
-      var ayrinti = b.px ? b.px.w + ' × ' + b.px.h + ' piksel' : (b.mm ? Math.round(b.mm.w) + ' × ' + Math.round(b.mm.h) + ' mm' : (b.uz || '').toUpperCase() + ' dosyası');
+      var ayrinti = b.px ? b.px.w + ' × ' + b.px.h + ' px' : (b.mm ? Math.round(b.mm.w) + ' × ' + Math.round(b.mm.h) + ' mm' : (b.uz || '').toUpperCase());
       if (ctl.baski && ctl.baski.on) ayrinti += ' · ' + ctl.baski.on;
       h += '<div class="filecard">' + (b.url ? '<img alt="" src="' + esc(ctl.baski && ctl.baski.url ? ctl.baski.url : b.url) + '"' + (o.dtf ? ' style="background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/12px 12px"' : '') + '>' : '') + '<div><b style="font-weight:500">' + esc(b.ad) + '</b><div class="small" style="margin:0">' + esc(ayrinti) + '</div></div></div>';
       if (ctl.hata) h += '<div class="msg bad">' + esc(ctl.hata) + '</div>';
