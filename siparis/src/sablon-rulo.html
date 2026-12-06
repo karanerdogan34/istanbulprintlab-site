@@ -363,7 +363,7 @@ function ciz(){
   // dosya
   var d = ctl.durum(), dh = ctl.html(d);
   if (dosya && dosya.url && g.sekil==='yuvarlak') dh += '<p class="hint">Önizleme yuvarlak kesimi gösterir: dairenin dışında kalan köşeler kesilir. Önemli öğeleri dairenin içinde tutun.</p>';
-  $('dosyaSonuc').innerHTML = dh;
+  IPLDosya.yaz($('dosyaSonuc'), dh);
 
   // devam butonu
   var ozelTes = C.teslimat && document.querySelector('input[name=teslim]:checked').value==='ozel';

@@ -2828,6 +2828,7 @@ function siparisKalemleri(V) {
   ekle(['genel', 'asgari_baski'], 'Genel', 'Asgari baskı tutarı', 'sipariş başı');
   ekle(['genel', 'kargo_ucretsiz_esik'], 'Genel', 'Ücretsiz kargo sınırı (KDV dahil)', 'sipariş tutarı');
   ekle(['genel', 'kargo_ucreti'], 'Genel', 'Kargo ücreti, sınırın altında (KDV dahil)', 'sipariş başı');
+  if (typeof V.genel?.kargo_max_m2 === 'number') ekle(['genel', 'kargo_max_m2'], 'Genel', 'Ücretsiz kargo m² sınırı', 'üstünde ürün bedeli hemen ödenir, kargo ayrıca bildirilir', 'm2');
   if (typeof V.genel?.yurtdisi_carpan === 'number') ekle(['genel', 'yurtdisi_carpan'], 'Genel', 'Yurt dışı fiyat çarpanı (KDV’siz fiyat ×, KDV alınmaz)', 'çarpan', 'carpan');
   for (const [kod, u] of Object.entries(V.urunler || {})) {
     const ad = u.ad || URUN_ADI[kod] || kod; const y = (...p) => ['urunler', kod, ...p];
@@ -2843,8 +2844,8 @@ function siparisKalemleri(V) {
   return K;
 }
 const sfAlbum = () => D.albumler.find((a) => a.id === 'siparisFiyat');
-const sfYaz = (k, v) => k.tip === 'carpan' ? (k.yol.includes('laminasyon') ? '+ %' + Math.round((v - 1) * 100) + ' (× ' + String(v).replace('.', ',') + ')' : '× ' + String(v).replace('.', ',')) : tl(v);
-const sfAralik = (k) => k.yol[1] === 'yurtdisi_carpan' ? [1, 3] : k.tip === 'carpan' ? [1, 4] : k.yol[1] === 'kargo_ucretsiz_esik' ? [0, 200000] : k.yol[1] === 'kargo_ucreti' ? [0, 5000] : k.yol[1] === 'asgari_baski' ? [0, 20000] : k.birim === 'adet' && k.ad === 'Kuşgözü' ? [1, 1000] : [50, 60000];
+const sfYaz = (k, v) => k.tip === 'm2' ? String(v).replace('.', ',') + ' m²' : k.tip === 'carpan' ? (k.yol.includes('laminasyon') ? '+ %' + Math.round((v - 1) * 100) + ' (× ' + String(v).replace('.', ',') + ')' : '× ' + String(v).replace('.', ',')) : tl(v);
+const sfAralik = (k) => k.yol[1] === 'kargo_max_m2' ? [1, 1000] : k.yol[1] === 'yurtdisi_carpan' ? [1, 3] : k.tip === 'carpan' ? [1, 4] : k.yol[1] === 'kargo_ucretsiz_esik' ? [0, 200000] : k.yol[1] === 'kargo_ucreti' ? [0, 5000] : k.yol[1] === 'asgari_baski' ? [0, 20000] : k.birim === 'adet' && k.ad === 'Kuşgözü' ? [1, 1000] : [50, 60000];
 function siparisFiyatEkrani() {
   const al = sfAlbum(); if (!al) return git({ ad: 'ana' }, true);
   const g = gorunenAlbum(al); const K = siparisKalemleri(al.veri);
@@ -2876,8 +2877,8 @@ function siparisFiyatDuzenle(yol) {
   if (yol[0] === 'urunler' && kampanyaFiyatEngeli(yol[1])) return;
   const al = sfAlbum(); const k = siparisKalemleri(al.veri).find((x) => esit(x.yol, yol)); if (!k) return;
   const e = yolAl(al.veri, yol), simdi = yolAl(gorunenAlbum(al).veri, yol); const [lo, hi] = sfAralik(k);
-  const p = perde(`<h2>${kacir(k.urun)}</h2><div class="kdv-rozet buyuk haric">${kacir(k.ad)} · ${kacir(k.birim)}${k.tip === 'tl' ? ' · KDV hariç girilir' : ''}</div>
-    <label class="alan"><span>${k.tip === 'carpan' ? 'Yeni çarpan (örn. 1,75)' : 'Yeni fiyat (₺)'}</span><input class="duz fiyat-girdi" id="fg" inputmode="${k.tip === 'carpan' ? 'decimal' : 'numeric'}" value="${String(simdi).replace('.', ',')}"></label>
+  const p = perde(`<h2>${kacir(k.urun)}</h2><div class="kdv-rozet buyuk haric">${kacir(k.ad)} · ${kacir(k.birim)}${k.tip === 'tl' && !/^kargo_/.test(k.yol[1]) ? ' · KDV hariç girilir' : k.tip === 'tl' ? ' · KDV dahil girilir' : ''}</div>
+    <label class="alan"><span>${k.tip === 'carpan' ? 'Yeni çarpan (örn. 1,75)' : k.tip === 'm2' ? 'Yeni sınır (m²)' : 'Yeni fiyat (₺)'}</span><input class="duz fiyat-girdi" id="fg" inputmode="${k.tip === 'carpan' ? 'decimal' : 'numeric'}" value="${String(simdi).replace('.', ',')}"></label>
     <div id="fo" class="fiyat-ozet"></div><div id="uy"></div>
     <button class="dugme ana tam" id="kaydet">Taslağa kaydet</button>
     ${simdi !== e ? '<button class="dugme tam ara-bosluk" id="geri">Sitedeki fiyata dön</button>' : ''}

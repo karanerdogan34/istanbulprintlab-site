@@ -275,7 +275,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
       var buyuk = d && d.blob.size > AZAMI;
       var veri = { istemci: istemci, telefon: tel, ad: tAd.value.trim(), web: document.getElementById('tWeb').value, urunAd: temiz((document.querySelector('h1') || {}).textContent),
         ozet: mesaj({ sunucu: true }), toplam: mTop ? temiz(mTop.textContent) : '', sayfa: location.href,
-        not: buyuk ? 'Dosya 300 MB\'tan büyük (' + d.ad + ', ' + Math.round(d.blob.size / 1048576) + ' MB); WhatsApp/WeTransfer ile gönderecek.' : (d && d.not ? d.not + ' — ZIP içinde baskı dosyası ve müşterinin asıl dosyası var.' : ''),
+        not: buyuk ? 'Dosya 300 MB\'tan büyük (' + d.ad + ', ' + Math.round(d.blob.size / 1048576) + ' MB); WhatsApp/WeTransfer ile gönderecek.' : [d && d.not ? d.not + ' — ZIP içinde baskı dosyası ve müşterinin asıl dosyası var.' : '', typeof window.IPLDosyaNot === 'function' ? window.IPLDosyaNot() : ''].filter(Boolean).join(' · '),
         dosya: d && !buyuk ? { ad: d.ad, boyut: d.blob.size, tur: d.tur } : null,
         urunKod: sip.kod, girdi: sip.girdi, odenebilir: odenebilir };
       return postJSON('talep', veri).then(function (j) {

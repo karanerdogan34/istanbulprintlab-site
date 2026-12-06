@@ -445,7 +445,7 @@ function ciz(){
   $('ozetIc').innerHTML = h; $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   var dd = m==='sablon' ? null : ctl.durum();
   pdfAd = ctl.var() ? (ctl.bilgi ? ctl.bilgi.ad : '…') : null;
-  $('pdfSonuc').innerHTML = m==='sablon' ? '' : ctl.html(dd);
+  IPLDosya.yaz($('pdfSonuc'), m==='sablon' ? '' : ctl.html(dd));
   var dosyaTamam = m==='sablon' ? eksik.length===0 : ctl.gonderilebilir(dd);
   var tarihTamam = tk.durum==='tamam';
   $('pdfIndir').style.display = (m==='sablon' && dosyaTamam) ? '' : 'none';

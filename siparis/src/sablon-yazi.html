@@ -260,7 +260,7 @@ function ciz(){
   }
   $('ozetIc').innerHTML = h;
   var d = m==='dosya' ? ctl.durum() : null;
-  if (m==='dosya') $('dosyaSonuc').innerHTML = ctl.html(d);
+  if (m==='dosya') IPLDosya.yaz($('dosyaSonuc'), ctl.html(d));
   var hazir = r.durum==='tamam' && (m==='yaz' || ctl.gonderilebilir(d)) && $('onay').checked;
   window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && (m==='yaz' || ctl.odenebilir(d)))}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
   $('devam').disabled = !hazir;

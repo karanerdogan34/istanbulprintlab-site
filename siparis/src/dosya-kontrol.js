@@ -460,7 +460,7 @@
     function yeniDosya(file) {
       if (!file) return;
       var uz = uzanti(file.name);
-      if (KABUL.indexOf(uz) < 0 && !file.iplTasarim) { o.sonuc.innerHTML = '<div class="msg bad">Bu dosya türü kabul edilmiyor. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF yükleyin.</div>'; return; }
+      if (KABUL.indexOf(uz) < 0 && !file.iplTasarim) { yaz(o.sonuc, '<div class="msg bad">' + 'Bu dosya türü kabul edilmiyor. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF yükleyin.' + '</div>'); return; }
       if (ctl.bilgi && ctl.bilgi.url && /^blob:/.test(ctl.bilgi.url)) try { URL.revokeObjectURL(ctl.bilgi.url); } catch (_) {}
       ctl.bilgi = null; ctl.ozelOnay = false; ctl.asil = file; ctl.baski = null; ctl.hata = '';
       ctl.bekliyor = /\.(eps|ai)$/i.test(file.name) ? 'Dosyanız açılıyor ve PDF\'e çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.' : 'Dosyanız kontrol ediliyor…';
@@ -474,7 +474,7 @@
       });
     }
     input.addEventListener('change', function (e) {
-      if (!e.target.files[0] && e.target.dataset.iplTemizle) { delete e.target.dataset.iplTemizle; ctl.bilgi = null; ctl.asil = null; ctl.baski = null; o.sonuc.innerHTML = ''; o.ciz(); return; }
+      if (!e.target.files[0] && e.target.dataset.iplTemizle) { delete e.target.dataset.iplTemizle; ctl.bilgi = null; ctl.asil = null; ctl.baski = null; yaz(o.sonuc, ''); o.ciz(); return; }
       yeniDosya(e.target.files[0]);
     });
     if (o.drop) {
@@ -610,6 +610,15 @@
       });
     };
     window.IPLDosyaHazir = function () { return ctl.gonderilecek(); };
+    // atölye için sipariş notu: müşterinin dosya kontrolünde onayladığı ya da bizim bakmamız gereken durum
+    window.IPLDosyaNot = function () {
+      var b = ctl.bilgi, d = ctl.durum(); if (!b || !d || b.tasarim) return '';
+      if (b.arkaOnay && !ctl.baski) return 'Müşteri tasarımın arka planıyla (dikdörtgen) basılmasını seçti.';
+      if (d.sonuc === 'onay' && ctl.ozelOnay) return 'Dosya kontrolü uyarısı: ' + d.metin + ' — Müşteri bu hâliyle basılmasını onayladı.';
+      if (d.sonuc === 'iki-secenek') return 'Dosya otomatik kontrol edilemedi: ' + d.metin + ' — Kontrol edip ödeme bağlantısı gönderin.';
+      if (d.sonuc === 'yazi') return 'Dosyadaki yazılar eğriye çevrilmemiş; kontrol edin.';
+      return '';
+    };
     window.IPLDosyaNotu = function () { return ctl.baski ? ctl.baski.neden : ''; };
     return ctl;
   }
@@ -627,5 +636,8 @@
     '@media(max-width:520px){.ipl-iki{grid-template-columns:1fr}}';
   try { var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st); } catch (_) {}
 
-  window.IPLDosya = {kur: kur, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
+  // sonuç kutusu yalnızca içerik değiştiğinde yeniden yazılır: müşteri bir alandan çıkıp düğmeye/kutuya basarken
+  // (alanın "change" olayıyla sayfa yeniden çizilince) tıklanan öğe silinmesin
+  function yaz(el, h) { if (!el || el.__iplSon === h) return; el.__iplSon = h; el.innerHTML = h; }
+  window.IPLDosya = {kur: kur, yaz: yaz, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
 })();

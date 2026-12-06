@@ -137,7 +137,7 @@ function ciz(){
   $('ozetIc').innerHTML = h;
 
   var d = ctl.durum(), dh = ctl.html(d);
-  $('dosyaSonuc').innerHTML = dh;
+  IPLDosya.yaz($('dosyaSonuc'), dh);
 
   var hazir = r.durum==='tamam' && ctl.gonderilebilir(d) && $('onay').checked;
   window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && ctl.odenebilir(d))}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır

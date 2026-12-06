@@ -265,7 +265,7 @@ def siparis_dogrula():
     (site önceki haliyle yayında kalır)."""
     F = js('siparis/src/fiyatlar.json')
     G = F['genel']
-    kural = {'asgari_baski': (0, 20000), 'kargo_ucretsiz_esik': (0, 200000), 'kargo_ucreti': (0, 5000), 'yurtdisi_carpan': (1, 3), 'kdv_orani': (0.2, 0.2)}
+    kural = {'asgari_baski': (0, 20000), 'kargo_ucretsiz_esik': (0, 200000), 'kargo_ucreti': (0, 5000), 'kargo_max_m2': (1, 1000), 'yurtdisi_carpan': (1, 3), 'kdv_orani': (0.2, 0.2)}
     for k, (lo, hi) in kural.items():
         v = G.get(k)
         if not isinstance(v, (int, float)) or isinstance(v, bool) or not lo <= v <= hi:

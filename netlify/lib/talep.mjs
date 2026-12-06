@@ -164,7 +164,7 @@ export function mailMetni(k) {
     '',
     'DOSYA: ' + (d.ad ? d.ad + ' (' + MB(d.boyut) + ') — ' : '') + DOSYA_DURUMU[d.durum || 'yok'] + (d.link ? '\n' + d.link : ''),
     '',
-    k.not ? 'Müşteri notu: ' + k.not + '\n' : null,
+    k.not ? 'Not: ' + k.not + '\n' : null,
     '— Müşterinin seçimleri —',
     k.ozet,
     '',
