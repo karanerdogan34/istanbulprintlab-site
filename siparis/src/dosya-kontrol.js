@@ -463,7 +463,7 @@
       if (KABUL.indexOf(uz) < 0 && !file.iplTasarim) { o.sonuc.innerHTML = '<div class="msg bad">Bu dosya türü kabul edilmiyor. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF yükleyin.</div>'; return; }
       if (ctl.bilgi && ctl.bilgi.url && /^blob:/.test(ctl.bilgi.url)) try { URL.revokeObjectURL(ctl.bilgi.url); } catch (_) {}
       ctl.bilgi = null; ctl.ozelOnay = false; ctl.asil = file; ctl.baski = null; ctl.hata = '';
-      ctl.bekliyor = /\.(eps|ai)$/i.test(file.name) ? 'Dosyanız açılıyor ve PDF\'e çevriliyor… (ilk seferde biraz sürebilir)' : 'Dosyanız kontrol ediliyor…';
+      ctl.bekliyor = /\.(eps|ai)$/i.test(file.name) ? 'Dosyanız açılıyor ve PDF\'e çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.' : 'Dosyanız kontrol ediliyor…';
       o.ciz();
       var bu = ctl.bekleyen = {};
       oku(file).then(function (b) {
@@ -559,7 +559,7 @@
     o.sonuc.addEventListener('change', function (e) { kutu(e); if (e.target && e.target.closest && e.target.closest('input[data-ipl-dosya]')) o.ciz(); }, true);
     function egriyeCevir() {
       var b = ctl.bilgi; if (!b) return;
-      ctl.bekliyor = 'Yazılar eğriye çevriliyor… (ilk seferde biraz sürebilir)'; o.ciz();
+      ctl.bekliyor = 'Yazılar eğriye çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.'; o.ciz();
       pdfeCevir(ctl.asil, false).then(function (pdf) {
         return pdf.arrayBuffer().then(pdfCozumle).then(function (r) {
           for (var k in r) b[k] = r[k];
@@ -573,7 +573,7 @@
     }
     function arkaSil() {
       var b = ctl.bilgi; if (!b || !b.url) return;
-      ctl.bekliyor = 'Arka plan siliniyor…'; o.ciz();
+      ctl.bekliyor = 'Arka plan siliniyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.'; o.ciz();
       arkaPlanSil(b).then(function (r) { ctl.bekliyor = null; o.ciz(); onizle(r); }, function (e) {
         ctl.bekliyor = null; ctl.hata = (e && e.message === 'buyuk' ? 'Dosyanız çok büyük olduğu için arka planı burada silemiyoruz.' : 'Arka plan otomatik silinemedi.') + ' ' + 'Arka planı silinmiş (şeffaf) bir PNG yükleyin ya da WhatsApp\'tan yazın.'; o.ciz();
       });
