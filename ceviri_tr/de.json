@@ -1562,5 +1562,9 @@
  "arka planı silindi": "Hintergrund entfernt",
  "yazılar eğriye çevrildi": "Texte in Pfade umgewandelt",
  "Dosyanız CorelDRAW 2018 sürümünden daha yeni bir sürümle kaydedilmiş; atölyemizdeki CorelDRAW 2018 ile açılmayabilir.": "Ihre Datei wurde mit einer neueren CorelDRAW-Version als 2018 gespeichert; in unserer Werkstatt (CorelDRAW 2018) lässt sie sich eventuell nicht öffnen.",
- "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Ihre Datei hat mehrere Seiten; nur die erste Seite wird gedruckt."
+ "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Ihre Datei hat mehrere Seiten; nur die erste Seite wird gedruckt.",
+ "Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.": "Ihre Texte wurden in Pfade umgewandelt. Sehen Sie sich das kleine Bild an: Wenn die Texte gleich aussehen, setzen Sie das Häkchen.",
+ "Küçük resmi büyük göster": "Bild größer anzeigen",
+ "Yazılarımı kontrol ettim, aynı görünüyor.": "Ich habe meine Texte geprüft; sie sehen gleich aus.",
+ "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Mit KI ein ganz neues Design erstellen"
 }

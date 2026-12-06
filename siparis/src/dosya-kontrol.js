@@ -478,7 +478,10 @@
       var x = o.olcu ? o.olcu() : {};
       var anahtar = (x.en || '') + 'x' + (x.boy || '');
       if (ctl.onayOlcu !== anahtar) { ctl.ozelOnay = false; if (ctl.bilgi.arkaOnay && !ctl.baski) ctl.bilgi.arkaOnay = false; ctl.onayOlcu = anahtar; } // ölçü değişince onay yenilenir
-      return durum(o.C, ctl.bilgi, x.en, x.boy, {dtf: o.dtf, kesim: o.kesim, sabitMm: o.sabitMm, ciftSayfa: o.ciftSayfa});
+      var d = durum(o.C, ctl.bilgi, x.en, x.boy, {dtf: o.dtf, kesim: o.kesim, sabitMm: o.sabitMm, ciftSayfa: o.ciftSayfa});
+      // yazılar sistemde çevrildiyse müşteri yazıların aynı göründüğünü onaylamadan ödeme açılmaz (yazı tipi değişmiş olabilir)
+      if (d && ctl.baski && ctl.baski.egri && (d.sonuc === 'uygun' || d.sonuc === 'onay')) { d.metin = 'Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.' + (d.sonuc === 'onay' ? ' ' + d.metin : ''); d.sonuc = 'onay'; d.egri = true; }
+      return d;
     };
     // gönderilebilir: talep olarak gönderilebilir; odenebilir: hemen kartla ödenebilir
     ctl.gonderilebilir = function (d) { d = d || ctl.durum(); return !!d && (d.sonuc === 'uygun' || d.sonuc === 'iki-secenek' || d.sonuc === 'yazi' || (d.sonuc === 'onay' && ctl.ozelOnay)); };
@@ -499,10 +502,11 @@
       if (d.sonuc === 'uygun-degil') {
         h += '<p class="small" style="margin:8px 0 6px">Ne yapabilirsiniz?</p><div class="ipl-dugmeler">' +
           '<button type="button" class="btn ghost" data-ipl-dosya="yeni">Yeni dosya yükle</button>' +
-          (aiSecici() ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile yeni tasarım oluştur</button>' : '') +
+          (aiSecici() ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile sıfırdan yeni tasarım oluştur</button>' : '') +
           '<a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">WhatsApp\'tan yardım al</a></div>';
       } else if (d.sonuc === 'onay') {
-        h += '<label class="ipl-onay"><input type="checkbox" data-ipl-dosya="onay"' + (ctl.ozelOnay ? ' checked' : '') + '> <span>Gördüm, bu hâliyle basılmasını onaylıyorum.</span></label>' +
+        if (d.egri && b.url) h += '<p class="small" style="margin:6px 0 0"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc('Küçük resmi büyük göster') + '</a></p>';
+        h += '<label class="ipl-onay"><input type="checkbox" data-ipl-dosya="onay"' + (ctl.ozelOnay ? ' checked' : '') + '> <span>' + (d.egri ? 'Yazılarımı kontrol ettim, aynı görünüyor.' : 'Gördüm, bu hâliyle basılmasını onaylıyorum.') + '</span></label>' +
           '<p class="small" style="margin:6px 0 0">' + esc('Ya da dosyanızı düzeltip yeniden yükleyin.') + ' <button type="button" class="linkbtn" data-ipl-dosya="yeni">' + esc('Yeni dosya yükle') + '</button></p>';
       } else if (d.sonuc === 'yazi') {
         h += '<div class="ipl-dugmeler"><button type="button" class="btn" data-ipl-dosya="egri">Yazıları otomatik eğriye çevir</button></div>' +
@@ -542,8 +546,8 @@
         return pdf.arrayBuffer().then(pdfCozumle).then(function (r) {
           for (var k in r) b[k] = r[k];
           b.yazi = r.yazi; // çevrildiyse artık yazı yok
-          ctl.baski = {blob: pdf, ad: ctl.asil.name.replace(/\.[^.]+$/, '') + '-egri.pdf', neden: 'Yazılar sistemde eğriye çevrildi', on: 'yazılar eğriye çevrildi'};
-          ctl.bekliyor = null; o.ciz();
+          ctl.baski = {blob: pdf, ad: ctl.asil.name.replace(/\.[^.]+$/, '') + '-egri.pdf', neden: 'Yazılar sistemde eğriye çevrildi (müşteri görünümü onayladı)', on: 'yazılar eğriye çevrildi', egri: true};
+          ctl.ozelOnay = false; ctl.bekliyor = null; o.ciz();
         });
       }).catch(function () {
         ctl.bekliyor = null; ctl.hata = 'Yazılar otomatik çevrilemedi. Yazıları eğriye çevirip yeniden yükleyin ya da bu dosyayla gönderin; biz kontrol edip onaylayınca ödeme bağlantınızı göndeririz.'; o.ciz();
@@ -597,7 +601,7 @@
     '.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}' +
     '.ipl-don{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ipldon .8s linear infinite;flex:none}@keyframes ipldon{to{transform:rotate(360deg)}}' +
     '.ipl-perde{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px}' +
-    '.ipl-pencere{background:#fff;color:#111;border-radius:14px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:16px}' +
+    '.ipl-pencere{background:#fff;color:#111;border-radius:14px;max-width:720px;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:16px}' +
     '.ipl-iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ipl-iki figure{margin:0;text-align:center}.ipl-iki img{width:100%;height:auto;border:1px solid #ddd;border-radius:8px;cursor:zoom-in;transition:transform .2s}' +
     '.ipl-iki img.buyuk{transform:scale(2);transform-origin:center;position:relative;z-index:2;cursor:zoom-out}' +
     '.ipl-sonuc.dama{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/14px 14px}.ipl-sonuc.acik{background:#fff}.ipl-sonuc.koyu{background:#222}' +

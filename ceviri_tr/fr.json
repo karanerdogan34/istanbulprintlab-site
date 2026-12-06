@@ -1562,5 +1562,9 @@
  "arka planı silindi": "fond supprimé",
  "yazılar eğriye çevrildi": "textes vectorisés",
  "Dosyanız CorelDRAW 2018 sürümünden daha yeni bir sürümle kaydedilmiş; atölyemizdeki CorelDRAW 2018 ile açılmayabilir.": "Votre fichier a été enregistré avec une version de CorelDRAW plus récente que 2018 ; il risque de ne pas s’ouvrir avec CorelDRAW 2018 dans notre atelier.",
- "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Votre fichier comporte plusieurs pages ; seule la première sera imprimée."
+ "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Votre fichier comporte plusieurs pages ; seule la première sera imprimée.",
+ "Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.": "Vos textes ont été vectorisés. Regardez la petite image : si vos textes sont identiques, cochez la case de validation.",
+ "Küçük resmi büyük göster": "Afficher l’image en grand",
+ "Yazılarımı kontrol ettim, aynı görünüyor.": "J’ai vérifié mes textes ; ils sont identiques.",
+ "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Créer un tout nouveau design avec l’IA"
 }

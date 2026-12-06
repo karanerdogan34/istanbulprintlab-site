@@ -1562,5 +1562,9 @@
  "arka planı silindi": "фон удалён",
  "yazılar eğriye çevrildi": "текст переведён в кривые",
  "Dosyanız CorelDRAW 2018 sürümünden daha yeni bir sürümle kaydedilmiş; atölyemizdeki CorelDRAW 2018 ile açılmayabilir.": "Файл сохранён в версии CorelDRAW новее 2018; в нашей мастерской (CorelDRAW 2018) он может не открыться.",
- "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "В файле несколько страниц; печатается только первая."
+ "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "В файле несколько страниц; печатается только первая.",
+ "Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.": "Текст переведён в кривые. Посмотрите на миниатюру: если текст выглядит так же, поставьте галочку.",
+ "Küçük resmi büyük göster": "Показать крупнее",
+ "Yazılarımı kontrol ettim, aynı görünüyor.": "Я проверил(а) текст, он выглядит так же.",
+ "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Создать полностью новый дизайн с ИИ"
 }

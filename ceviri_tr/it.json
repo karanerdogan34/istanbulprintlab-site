@@ -1562,5 +1562,9 @@
  "arka planı silindi": "sfondo rimosso",
  "yazılar eğriye çevrildi": "testi convertiti in tracciati",
  "Dosyanız CorelDRAW 2018 sürümünden daha yeni bir sürümle kaydedilmiş; atölyemizdeki CorelDRAW 2018 ile açılmayabilir.": "Il file è stato salvato con una versione di CorelDRAW più recente della 2018; potrebbe non aprirsi con il CorelDRAW 2018 del nostro laboratorio.",
- "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Il file ha più pagine; viene stampata solo la prima."
+ "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Il file ha più pagine; viene stampata solo la prima.",
+ "Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.": "I testi sono stati convertiti in tracciati. Guardi l’immagine piccola: se i testi appaiono uguali, spunti la casella di approvazione.",
+ "Küçük resmi büyük göster": "Mostra l’immagine più grande",
+ "Yazılarımı kontrol ettim, aynı görünüyor.": "Ho controllato i miei testi; sono uguali.",
+ "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Crea un design completamente nuovo con l’IA"
 }

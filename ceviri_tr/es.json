@@ -1562,5 +1562,9 @@
  "arka planı silindi": "fondo eliminado",
  "yazılar eğriye çevrildi": "textos convertidos a curvas",
  "Dosyanız CorelDRAW 2018 sürümünden daha yeni bir sürümle kaydedilmiş; atölyemizdeki CorelDRAW 2018 ile açılmayabilir.": "Su archivo se guardó con una versión de CorelDRAW posterior a 2018; puede que no se abra con el CorelDRAW 2018 de nuestro taller.",
- "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Su archivo tiene más de una página; solo se imprime la primera."
+ "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Su archivo tiene más de una página; solo se imprime la primera.",
+ "Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.": "Sus textos se convirtieron a curvas. Mire la imagen pequeña: si los textos se ven igual, marque la casilla de aprobación.",
+ "Küçük resmi büyük göster": "Ver la imagen más grande",
+ "Yazılarımı kontrol ettim, aynı görünüyor.": "He revisado mis textos; se ven igual.",
+ "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Crear un diseño totalmente nuevo con IA"
 }

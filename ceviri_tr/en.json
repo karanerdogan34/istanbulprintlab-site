@@ -1562,5 +1562,9 @@
  "arka planı silindi": "background removed",
  "yazılar eğriye çevrildi": "text converted to outlines",
  "Dosyanız CorelDRAW 2018 sürümünden daha yeni bir sürümle kaydedilmiş; atölyemizdeki CorelDRAW 2018 ile açılmayabilir.": "Your file was saved with a CorelDRAW version newer than 2018; it may not open in the CorelDRAW 2018 we use in our workshop.",
- "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Your file has more than one page; only the first page is printed."
+ "Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.": "Your file has more than one page; only the first page is printed.",
+ "Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.": "Your text has been converted to outlines. Look at the small image: if your text looks the same, tick the approval box.",
+ "Küçük resmi büyük göster": "Show the image larger",
+ "Yazılarımı kontrol ettim, aynı görünüyor.": "I have checked my text; it looks the same.",
+ "Yapay zekâ ile sıfırdan yeni tasarım oluştur": "Create a brand-new design with AI"
 }
