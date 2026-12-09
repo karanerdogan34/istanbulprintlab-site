@@ -12,7 +12,7 @@
     var x = para === 'TL' || !D.dovizler ? { kurus: D.kurus, kargoKurus: D.kargoKurus } : D.dovizler[para];
     $('odTutar').textContent = tl(x.kurus, para);
     if (x.kargoKurus > 0) { $('odUrun').textContent = tl(x.kurus - x.kargoKurus, para); $('odKargo').textContent = tl(x.kargoKurus, para); $('odKalem').hidden = false; }
-    $('odTaksitNot').textContent = para !== 'TL' ? 'Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı günlük döviz kuru esas alınarak hesaplanır ve ödeme anında güncellenir.'
+    $('odTaksitNot').textContent = para !== 'TL' ? 'Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı, TCMB\'nin yayımladığı son döviz kuru ve fiyatlandırma payımız esas alınarak hesaplanır; ödemeden önce kesinleşir.' + ' Uygulanan kur: 1 ' + para + ' = ' + x.kur.toLocaleString(dil === 'tr' ? 'tr-TR' : 'en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + ' TL.'
       : D.maxTaksit === 1 ? 'Bu sipariş için tek çekim ödeme alınır.'
       : 'Taksit seçenekleri ödeme ekranında kartınıza göre gösterilir' + (D.maxTaksit > 1 ? ' (en fazla ' + D.maxTaksit + ' taksit)' : '') + '. Taksitli ödemelerde bankanın vade farkı toplam tutara eklenir; tek çekimde yukarıdaki tutar çekilir.';
   }

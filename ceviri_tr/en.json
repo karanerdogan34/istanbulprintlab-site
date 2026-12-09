@@ -1575,5 +1575,6 @@
  "Dosyanız açılıyor ve PDF'e çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "Opening your file and converting it to PDF… It may take up to 30 seconds the first time; after that it is quick. Please do not close the page.",
  "Arka plan siliniyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "Removing the background… It may take up to 30 seconds the first time; after that it is quick. Please do not close the page.",
  "Ödeme para birimi": "Payment currency",
- "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı günlük döviz kuru esas alınarak hesaplanır ve ödeme anında güncellenir.": "Payments in foreign currency are taken in a single payment; there are no instalments. The amount is calculated from the daily exchange rate and updated at the moment of payment."
+ "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı, TCMB'nin yayımladığı son döviz kuru ve fiyatlandırma payımız esas alınarak hesaplanır; ödemeden önce kesinleşir.": "Payments in foreign currency are taken in a single payment; there are no instalments. The amount is calculated from the latest exchange rate published by the Central Bank of the Republic of Türkiye (CBRT) plus our pricing margin, and is confirmed before payment.",
+ " Uygulanan kur: 1 ": " Applied rate: 1 "
 }

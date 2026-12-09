@@ -2,7 +2,8 @@
 // - Kayıt 6 saatten yeniyse doğrudan kullanılır; eskiyse TCMB'den yenilenir.
 // - TCMB'ye ulaşılamazsa en fazla 4 günlük son kayıt kullanılır (hafta sonu / bayram: TCMB yeni kur yayımlamaz).
 // - Hiç geçerli kur yoksa döviz ile ödeme kapanır (müşteri TL ile öder) — tahmini kurla tahsilat yapılmaz.
-// Satış fiyatı = TCMB satış kuru × (1 + pay). Pay, fiyatlar.json genel.doviz_pay (varsayılan %3): PayTR yabancı kartta
+// Döviz tutarı = TL tutarı ÷ TCMB satış kuru × (1 + pay); yani uygulanan kur = TCMB kuru ÷ (1 + pay) → müşteri pay kadar fazla döviz öder.
+// Pay, fiyatlar.json genel.doviz_pay (varsayılan %3): PayTR yabancı kartta
 // parayı 21 gün sonra yatırdığı için bu sürede oluşabilecek kur farkına karşı.
 import { sistemOku, sistemYaz } from './kayit.mjs';
 import { fiyatlar } from './uretilen/siparis-motor.mjs';
@@ -36,7 +37,7 @@ async function tcmbGetir() {
   return k;
 }
 
-// Dönüş: { USD, EUR, tarih, alindi, pay, satis: { USD, EUR } } ya da null (döviz kapalı)
+// Dönüş: { USD, EUR (TCMB), tarih, alindi, pay, satis: { USD, EUR } (uygulanan kur) } ya da null (döviz kapalı)
 export async function kurOku({ getir = tcmbGetir, simdi = Date.now() } = {}) {
   let kayit = await sistemOku('kur').catch(() => null);
   const yas = kayit && kayit.alindi ? simdi - Date.parse(kayit.alindi) : Infinity;
@@ -51,7 +52,7 @@ export async function kurOku({ getir = tcmbGetir, simdi = Date.now() } = {}) {
     }
   }
   if (!kayit || !kayit.USD || !kayit.EUR) return null;
-  const pay = kurPayi(), yuvarla = (x) => Math.round(x * (1 + pay) * 10000) / 10000;
+  const pay = kurPayi(), yuvarla = (x) => Math.round(x / (1 + pay) * 10000) / 10000; // uygulanan kur (1 döviz = ? TL)
   return { USD: kayit.USD, EUR: kayit.EUR, tarih: kayit.tarih || '', alindi: kayit.alindi, pay, satis: { USD: yuvarla(kayit.USD), EUR: yuvarla(kayit.EUR) } };
 }
 

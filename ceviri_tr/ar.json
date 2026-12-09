@@ -1575,5 +1575,6 @@
  "Dosyanız açılıyor ve PDF'e çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "جارٍ فتح ملفك وتحويله إلى PDF… قد يستغرق ذلك حتى 30 ثانية في المرة الأولى، ثم يصبح سريعًا. يُرجى عدم إغلاق الصفحة.",
  "Arka plan siliniyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "جارٍ إزالة الخلفية… قد يستغرق ذلك حتى 30 ثانية في المرة الأولى، ثم يصبح سريعًا. يُرجى عدم إغلاق الصفحة.",
  "Ödeme para birimi": "عملة الدفع",
- "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı günlük döviz kuru esas alınarak hesaplanır ve ödeme anında güncellenir.": "تُدفع المبالغ بالعملة الأجنبية دفعة واحدة دون تقسيط. يُحسب المبلغ وفق سعر الصرف اليومي ويُحدَّث لحظة الدفع."
+ "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı, TCMB'nin yayımladığı son döviz kuru ve fiyatlandırma payımız esas alınarak hesaplanır; ödemeden önce kesinleşir.": "تُدفع المبالغ بالعملة الأجنبية دفعة واحدة دون تقسيط. يُحسب المبلغ وفق آخر سعر صرف أعلنه البنك المركزي التركي (TCMB) مضافًا إليه هامش التسعير لدينا، ويُثبَّت قبل الدفع.",
+ " Uygulanan kur: 1 ": " السعر المطبّق: 1 "
 }

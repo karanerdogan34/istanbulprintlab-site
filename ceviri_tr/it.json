@@ -1575,5 +1575,6 @@
  "Dosyanız açılıyor ve PDF'e çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "Apertura e conversione del file in PDF… La prima volta può richiedere fino a 30 secondi, poi è veloce. Non chiuda la pagina.",
  "Arka plan siliniyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "Rimozione dello sfondo… La prima volta può richiedere fino a 30 secondi, poi è veloce. Non chiuda la pagina.",
  "Ödeme para birimi": "Valuta di pagamento",
- "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı günlük döviz kuru esas alınarak hesaplanır ve ödeme anında güncellenir.": "I pagamenti in valuta estera avvengono in un’unica soluzione; non sono previste rate. L’importo è calcolato in base al tasso di cambio del giorno e aggiornato al momento del pagamento."
+ "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı, TCMB'nin yayımladığı son döviz kuru ve fiyatlandırma payımız esas alınarak hesaplanır; ödemeden önce kesinleşir.": "I pagamenti in valuta estera avvengono in un’unica soluzione; non sono previste rate. L’importo è calcolato in base all’ultimo tasso di cambio pubblicato dalla Banca centrale della Turchia (TCMB) più il nostro margine di prezzo, e viene confermato prima del pagamento.",
+ " Uygulanan kur: 1 ": " Tasso applicato: 1 "
 }

@@ -1575,5 +1575,6 @@
  "Dosyanız açılıyor ve PDF'e çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "آپ کی فائل کھل رہی ہے اور PDF میں تبدیل ہو رہی ہے… پہلی بار 30 سیکنڈ تک لگ سکتے ہیں، اس کے بعد جلدی ہوتا ہے۔ براہ کرم صفحہ بند نہ کریں۔",
  "Arka plan siliniyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "پس منظر ہٹایا جا رہا ہے… پہلی بار 30 سیکنڈ تک لگ سکتے ہیں، اس کے بعد جلدی ہوتا ہے۔ براہ کرم صفحہ بند نہ کریں۔",
  "Ödeme para birimi": "ادائیگی کی کرنسی",
- "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı günlük döviz kuru esas alınarak hesaplanır ve ödeme anında güncellenir.": "غیر ملکی کرنسی میں ادائیگی یکمشت ہوتی ہے؛ قسطیں نہیں ہیں۔ رقم روزانہ شرحِ تبادلہ کی بنیاد پر حساب ہوتی ہے اور ادائیگی کے وقت اپ ڈیٹ ہوتی ہے۔"
+ "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı, TCMB'nin yayımladığı son döviz kuru ve fiyatlandırma payımız esas alınarak hesaplanır; ödemeden önce kesinleşir.": "غیر ملکی کرنسی میں ادائیگی یکمشت ہوتی ہے؛ قسطیں نہیں ہیں۔ رقم ترکی کے مرکزی بینک (TCMB) کی جاری کردہ تازہ ترین شرحِ تبادلہ اور ہمارے قیمتی مارجن کی بنیاد پر حساب ہوتی ہے اور ادائیگی سے پہلے طے ہو جاتی ہے۔",
+ " Uygulanan kur: 1 ": " لاگو شرح: 1 "
 }

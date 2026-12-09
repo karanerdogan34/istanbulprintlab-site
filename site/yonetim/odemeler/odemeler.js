@@ -27,7 +27,7 @@
       k.appendChild(el('div', (DURUM[d.durum] || d.durum) + (d.test ? ' · TEST' : ''), 'font-weight:700;font-size:13px;color:' + (uyari ? '#c62828' : ok ? '#1b7f3b' : '#777')));
       k.appendChild(el('div', d.siparisNo + ' — ' + d.aciklama, 'font-weight:600;margin-top:4px'));
       k.appendChild(el('div', 'Sipariş tutarı: ' + tl(d.kurus, d.para) + (d.sonuc && d.sonuc.toplam ? ' · Müşterinin ödediği: ' + tl(d.sonuc.toplam, d.para) + ' · ' + (d.sonuc.taksit || '1') + ' taksit' : ''), 'font-size:14px;margin-top:2px'));
-      if (d.kur && d.kur.tlKurus) k.appendChild(el('div', 'Dövizle ödeme: TL karşılığı ' + tl(d.kur.tlKurus) + ' · kullanılan kur 1 ' + d.para + ' = ' + String(d.kur.satis).replace('.', ',') + ' TL (TCMB ' + String(d.kur.tcmb).replace('.', ',') + ' + %' + Math.round((d.kur.pay || 0) * 100) + (d.kur.tarih ? ', ' + d.kur.tarih : '') + ')', 'font-size:13px;color:#555;margin-top:2px'));
+      if (d.kur && d.kur.tlKurus) k.appendChild(el('div', 'Dövizle ödeme: TL karşılığı ' + tl(d.kur.tlKurus) + ' · kullanılan kur 1 ' + d.para + ' = ' + String(d.kur.satis).replace('.', ',') + ' TL (TCMB satış kuru ' + String(d.kur.tcmb).replace('.', ',') + ', müşteri %' + Math.round((d.kur.pay || 0) * 100) + ' fazla döviz öder' + (d.kur.tarih ? '; kur tarihi ' + d.kur.tarih : '') + ')', 'font-size:13px;color:#555;margin-top:2px'));
       k.appendChild(el('div', new Date(d.zaman).toLocaleString('tr-TR') + ' · PayTR no: ' + d.oid, 'font-size:12px;color:#777;margin-top:2px'));
       var mu = d.musteri || {}, f = d.fatura || {};
       k.appendChild(el('div', mu.ad + ' · ' + mu.telefon + ' · ' + mu.eposta, 'font-size:14px;margin-top:8px'));

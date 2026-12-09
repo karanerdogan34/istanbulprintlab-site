@@ -1575,5 +1575,6 @@
  "Dosyanız açılıyor ve PDF'e çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "Открываем файл и переводим в PDF… В первый раз это может занять до 30 секунд, потом быстрее. Пожалуйста, не закрывайте страницу.",
  "Arka plan siliniyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "Удаляем фон… В первый раз это может занять до 30 секунд, потом быстрее. Пожалуйста, не закрывайте страницу.",
  "Ödeme para birimi": "Валюта оплаты",
- "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı günlük döviz kuru esas alınarak hesaplanır ve ödeme anında güncellenir.": "Оплата в валюте производится одним платежом, без рассрочки. Сумма рассчитывается по дневному обменному курсу и обновляется в момент оплаты."
+ "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı, TCMB'nin yayımladığı son döviz kuru ve fiyatlandırma payımız esas alınarak hesaplanır; ödemeden önce kesinleşir.": "Оплата в валюте производится одним платежом, без рассрочки. Сумма рассчитывается по последнему курсу Центрального банка Турции (TCMB) с учётом нашей ценовой надбавки и фиксируется до оплаты.",
+ " Uygulanan kur: 1 ": " Применённый курс: 1 "
 }
