@@ -7,7 +7,8 @@
   "kargo_ucretsiz_esik": 3000,
   "kargo_ucreti": 200,
   "tek_parca_max_boy": 4900,
-  "kargo_max_m2": 50
+  "kargo_max_m2": 50,
+  "doviz_pay": 0.03
  },
  "urunler": {
   "folyo-baski": {

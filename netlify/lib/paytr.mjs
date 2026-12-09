@@ -43,7 +43,7 @@ export async function iframeBelirteci(a, s) {
   const sepet = Buffer.from(JSON.stringify(s.sepet), 'utf8').toString('base64');
   const noTaksit = s.taksitYok ? '1' : '0';
   const maxTaksit = String(s.maxTaksit || 0);
-  const para = 'TL';
+  const para = s.para === 'USD' || s.para === 'EUR' ? s.para : 'TL'; // dövizde PayTR taksit sunmaz (taksitYok gönderilir)
   const hashStr = a.id + s.ip + s.oid + s.eposta + s.kurus + sepet + noTaksit + maxTaksit + para + a.test;
   const form = new URLSearchParams({
     merchant_id: a.id, user_ip: s.ip, merchant_oid: s.oid, email: s.eposta, payment_amount: String(s.kurus),
@@ -51,7 +51,7 @@ export async function iframeBelirteci(a, s) {
     no_installment: noTaksit, max_installment: maxTaksit,
     user_name: s.ad, user_address: s.adres, user_phone: s.telefon,
     merchant_ok_url: SITE + '/odeme/basarili/', merchant_fail_url: SITE + '/odeme/hata/',
-    timeout_limit: '30', currency: para, test_mode: a.test, lang: 'tr',
+    timeout_limit: '30', currency: para, test_mode: a.test, lang: s.lang === 'en' ? 'en' : 'tr',
   });
   const r = await fetch('https://www.paytr.com/odeme/api/get-token', { method: 'POST', body: form });
   const j = await r.json().catch(() => ({}));

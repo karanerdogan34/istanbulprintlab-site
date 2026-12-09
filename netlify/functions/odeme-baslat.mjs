@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { json } from '../lib/ortak.mjs';
 import { ayarlar, linkCoz, iframeBelirteci } from '../lib/paytr.mjs';
 import { linkOku, linkAtomik, denemeYaz } from '../lib/kayit.mjs';
+import { kurOku, dovizKurus, PARALAR } from '../lib/kur.mjs';
 
 const temiz = (s, n) => String(s || '').replace(/[<>\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const SOZLESME_SURUMU = '2026-11-28-1'; // 28 Kas: iade/ayıp metinleri sadeleştirildi (önceki 2026-11-26-2)
@@ -27,7 +28,10 @@ export default async (req) => {
   if (req.method === 'GET') {
     const d = await linkDurumu(a, url.searchParams.get('l'));
     if (d.hata) return d.hata;
-    return json({ siparisNo: d.v.n, aciklama: d.v.a, kurus: d.v.k, kargoKurus: d.v.kg || 0, nakliye: d.v.ny === 1, yurtdisi: d.v.yd === 1, maxTaksit: d.v.t, test: a.test === '1' });
+    // Döviz seçenekleri (USD, EUR): günlük kurla hesaplanır, ödeme anında sunucuda yeniden hesaplanır. Kur alınamazsa yalnız TL.
+    const kur = await kurOku().catch(() => null);
+    const dovizler = kur ? Object.fromEntries(PARALAR.map((p) => [p, { kurus: dovizKurus(d.v.k, kur.satis[p]), kargoKurus: d.v.kg ? dovizKurus(d.v.kg, kur.satis[p]) : 0, kur: kur.satis[p] }])) : null;
+    return json({ siparisNo: d.v.n, aciklama: d.v.a, kurus: d.v.k, kargoKurus: d.v.kg || 0, nakliye: d.v.ny === 1, yurtdisi: d.v.yd === 1, maxTaksit: d.v.t, test: a.test === '1', dovizler, kurTarihi: kur ? kur.tarih : '' });
   }
 
   const kaynak = req.headers.get('origin');
@@ -52,6 +56,17 @@ export default async (req) => {
     if (fatura.tckn && !/^\d{11}$/.test(fatura.tckn)) return json({ message: 'T.C. kimlik numarası 11 haneli olmalı (boş da bırakabilirsiniz).' }, 400);
   }
   if (!g.sozlesme) return json({ message: 'Devam etmek için ön bilgilendirme formunu ve mesafeli satış sözleşmesini onaylayın.' }, 400);
+
+  // Ödeme para birimi: TL (varsayılan) ya da USD / EUR. Döviz tutarı burada, sunucudaki güncel kurla yeniden hesaplanır.
+  const para = PARALAR.includes(g.para) ? g.para : 'TL';
+  let tutar = v.k, kargo = v.kg || 0, kurBilgi = null;
+  if (para !== 'TL') {
+    const kur = await kurOku().catch(() => null);
+    if (!kur) return json({ message: 'Döviz ile ödeme şu an kullanılamıyor. Lütfen TL seçerek ödeyin ya da WhatsApp\'tan bize yazın.', wa: true }, 503);
+    tutar = dovizKurus(v.k, kur.satis[para]);
+    kargo = v.kg ? dovizKurus(v.kg, kur.satis[para]) : 0;
+    kurBilgi = { satis: kur.satis[para], tcmb: kur[para], pay: kur.pay, tarih: kur.tarih, tlKurus: v.k, tlKargoKurus: v.kg || 0 };
+  }
 
   const ip = (req.headers.get('x-nf-client-connection-ip') || '').trim();
   if (!ip) return json({ message: 'Bağlantı bilgisi alınamadı, lütfen tekrar deneyin.' }, 400);
@@ -78,7 +93,7 @@ export default async (req) => {
   // 2) Deneme kaydı (sözleşme onayının kanıtı dahil) yazılır; kayıt yazılamazsa ödeme başlatılmaz.
   try {
     await denemeYaz(oid, {
-      oid, linkId: v.i, siparisNo: v.n, aciklama: v.a, kurus: v.k, kargoKurus: v.kg || 0, durum: 'baslatildi', zaman: simdi, test: a.test === '1',
+      oid, linkId: v.i, siparisNo: v.n, aciklama: v.a, kurus: tutar, kargoKurus: kargo, para, ...(kurBilgi ? { kur: kurBilgi } : {}), durum: 'baslatildi', zaman: simdi, test: a.test === '1',
       musteri: { ad, eposta, telefon, adres }, fatura,
       sozlesme: { onay: true, zaman: simdi, ip, surum: SOZLESME_SURUMU, belgeler: ['/on-bilgilendirme-formu/', '/mesafeli-satis-sozlesmesi/', '/kvkk/'] },
     });
@@ -88,15 +103,15 @@ export default async (req) => {
   }
 
   const sonuc = await iframeBelirteci(a, {
-    ip, oid, eposta, kurus: v.k, ad, adres, telefon,
-    sepet: v.kg > 0
-      ? [[('Sipariş ' + v.n + ' - ' + v.a).slice(0, 120), ((v.k - v.kg) / 100).toFixed(2), 1], ['Kargo / nakliye', (v.kg / 100).toFixed(2), 1]]
-      : [[('Sipariş ' + v.n + ' - ' + v.a).slice(0, 120), (v.k / 100).toFixed(2), 1]],
-    taksitYok: v.t === 1, maxTaksit: v.t > 1 ? v.t : 0,
+    ip, oid, eposta, kurus: tutar, ad, adres, telefon, para, lang: g.dil === 'tr' || !g.dil ? 'tr' : 'en',
+    sepet: kargo > 0
+      ? [[('Sipariş ' + v.n + ' - ' + v.a).slice(0, 120), ((tutar - kargo) / 100).toFixed(2), 1], ['Kargo / nakliye', (kargo / 100).toFixed(2), 1]]
+      : [[('Sipariş ' + v.n + ' - ' + v.a).slice(0, 120), (tutar / 100).toFixed(2), 1]],
+    taksitYok: para !== 'TL' || v.t === 1, maxTaksit: para === 'TL' && v.t > 1 ? v.t : 0,
   });
   if (sonuc.hata) {
     console.error('PayTR get-token hatası:', oid, sonuc.hata);
     return json({ message: 'Ödeme sayfası açılamadı. Lütfen biraz sonra tekrar deneyin ya da WhatsApp\'tan bize yazın.', wa: true }, 502);
   }
-  return json({ token: sonuc.token, oid });
+  return json({ token: sonuc.token, oid, para, kurus: tutar });
 };

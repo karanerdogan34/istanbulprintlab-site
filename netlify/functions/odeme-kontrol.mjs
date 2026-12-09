@@ -54,11 +54,11 @@ async function durumlariSor(a) {
     if (r.durum === 'basarili') {
       // Ek doğrulamalar: test/canlı modu, para birimi ve sipariş tutarı tutmalı; tutmuyorsa otomatik kaydetme, uyar.
       if (r.test !== (a.test === '1')) uyari = 'Durum sorgusu: ödemenin test/canlı modu mağaza ayarıyla uyuşmuyor — PayTR panelinden kontrol edin.';
-      else if (r.paraBirimi && !/^(TL|TRY)$/i.test(r.paraBirimi)) uyari = 'Durum sorgusu: beklenmeyen para birimi (' + r.paraBirimi + ') — PayTR panelinden kontrol edin.';
+      else if (r.paraBirimi && (/^(TL|TRY)$/i.test(r.paraBirimi) ? 'TL' : r.paraBirimi.toUpperCase()) !== (d.para || 'TL')) uyari = 'Durum sorgusu: beklenmeyen para birimi (' + r.paraBirimi + ') — PayTR panelinden kontrol edin.';
       else if (Number.isFinite(r.odemeKurus) && r.odemeKurus !== d.kurus) uyari = 'Durum sorgusu: PayTR\'daki sipariş tutarı farklı — PayTR panelinden kontrol edin.';
     }
     if (r.durum === 'basarili' && !uyari) {
-      const s = await bildirimIsle(a, { merchant_oid: d.oid, status: 'success', total_amount: String(r.toplamKurus), installment_count: r.taksit, test_mode: r.test ? '1' : '0' }, { guvenilir: true, kaynak: 'durum-sorgu' });
+      const s = await bildirimIsle(a, { merchant_oid: d.oid, status: 'success', total_amount: String(r.toplamKurus), currency: r.paraBirimi || '', installment_count: r.taksit, test_mode: r.test ? '1' : '0' }, { guvenilir: true, kaynak: 'durum-sorgu' });
       if (s.kod === 200) { sonuc.bulundu++; continue; }
     }
     if (uyari) sonuc.bildirilmedi++;

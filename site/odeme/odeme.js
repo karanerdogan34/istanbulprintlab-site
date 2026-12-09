@@ -4,7 +4,18 @@
   var l = new URLSearchParams(location.search).get('l') || '';
   var $ = function (id) { return document.getElementById(id); };
   var bilgi = $('odBilgi'), form = $('odForm'), mesaj = $('odMesaj'), dugme = $('odDugme'), cerceve = $('odCerceve');
-  var tl = function (k) { return (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'; };
+  var tl = function (k, p) { return (k / 100).toLocaleString((document.documentElement.lang || 'tr').slice(0, 2) === 'tr' ? 'tr-TR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (p === 'USD' ? 'USD' : p === 'EUR' ? 'EUR' : 'TL'); };
+  // Ödeme para birimi: Türkçe sayfada TL, Almanca/Fransızca/İspanyolca/İtalyanca sayfada EUR, diğer dillerde USD varsayılan; müşteri değiştirebilir.
+  var dil = (document.documentElement.lang || 'tr').slice(0, 2), D = null, para = 'TL';
+  var varsayilan = dil === 'tr' ? 'TL' : /^(de|fr|es|it)$/.test(dil) ? 'EUR' : 'USD';
+  function tutarlariYaz() {
+    var x = para === 'TL' || !D.dovizler ? { kurus: D.kurus, kargoKurus: D.kargoKurus } : D.dovizler[para];
+    $('odTutar').textContent = tl(x.kurus, para);
+    if (x.kargoKurus > 0) { $('odUrun').textContent = tl(x.kurus - x.kargoKurus, para); $('odKargo').textContent = tl(x.kargoKurus, para); $('odKalem').hidden = false; }
+    $('odTaksitNot').textContent = para !== 'TL' ? 'Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı günlük döviz kuru esas alınarak hesaplanır ve ödeme anında güncellenir.'
+      : D.maxTaksit === 1 ? 'Bu sipariş için tek çekim ödeme alınır.'
+      : 'Taksit seçenekleri ödeme ekranında kartınıza göre gösterilir' + (D.maxTaksit > 1 ? ' (en fazla ' + D.maxTaksit + ' taksit)' : '') + '. Taksitli ödemelerde bankanın vade farkı toplam tutara eklenir; tek çekimde yukarıdaki tutar çekilir.';
+  }
   try { sessionStorage.setItem('ipl_odeme_link', location.href); } catch (e) {}
 
   form.querySelectorAll('input[name=faturaTuru]').forEach(function (r) {
@@ -25,12 +36,18 @@
       bilgi.textContent = 'Aşağıdaki siparişin ödemesini kartınızla güvenle yapabilirsiniz. Tek çekim veya taksitli ödeme seçebilirsiniz.' + (d.test ? ' (TEST MODU — gerçek tahsilat yapılmaz)' : '');
       $('odNo').textContent = d.siparisNo;
       $('odAciklama').textContent = d.aciklama;
-      $('odTutar').textContent = tl(d.kurus);
       if (d.nakliye) $('odNakliye').hidden = false;
       if (d.yurtdisi) $('odYurtdisi').hidden = false;
-      if (d.kargoKurus > 0) { $('odUrun').textContent = tl(d.kurus - d.kargoKurus); $('odKargo').textContent = tl(d.kargoKurus); $('odKalem').hidden = false; }
-      $('odTaksitNot').textContent = d.maxTaksit === 1 ? 'Bu sipariş için tek çekim ödeme alınır.'
-        : 'Taksit seçenekleri ödeme ekranında kartınıza göre gösterilir' + (d.maxTaksit > 1 ? ' (en fazla ' + d.maxTaksit + ' taksit)' : '') + '. Taksitli ödemelerde bankanın vade farkı toplam tutara eklenir; tek çekimde yukarıdaki tutar çekilir.';
+      D = d;
+      para = d.dovizler ? varsayilan : 'TL';
+      if (d.dovizler) {
+        $('odPara').hidden = false;
+        form.ownerDocument.querySelectorAll('input[name=odParaSec]').forEach(function (r) {
+          r.checked = r.value === para;
+          r.addEventListener('change', function () { if (r.checked) { para = r.value; tutarlariYaz(); } });
+        });
+      }
+      tutarlariYaz();
       $('odOzet').hidden = false;
       form.hidden = false;
       // Hesaplayıcıda yazılan ad ve telefon tekrar istenmez (müşteri değiştirebilir)
@@ -47,12 +64,13 @@
     dugme.disabled = true; dugme.textContent = 'Ödeme sayfası hazırlanıyor…';
     fetch(API, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ l: l, ad: f.get('ad'), eposta: f.get('eposta'), telefon: f.get('telefon'), adres: f.get('adres'), faturaTuru: f.get('faturaTuru'), tckn: f.get('tckn'), unvan: f.get('unvan'), vergiDairesi: f.get('vergiDairesi'), vkn: f.get('vkn'), sozlesme: !!f.get('sozlesme') })
+      body: JSON.stringify({ l: l, para: para, dil: dil, ad: f.get('ad'), eposta: f.get('eposta'), telefon: f.get('telefon'), adres: f.get('adres'), faturaTuru: f.get('faturaTuru'), tckn: f.get('tckn'), unvan: f.get('unvan'), vergiDairesi: f.get('vergiDairesi'), vkn: f.get('vkn'), sozlesme: !!f.get('sozlesme') })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (s) {
         if (!s.ok || !s.j.token) { throw new Error(s.j.message || 'Ödeme sayfası açılamadı.'); }
         try { sessionStorage.setItem('ipl_odeme_oid', s.j.oid); } catch (e2) {}
         form.hidden = true;
+        try { $('odPara').querySelectorAll('input').forEach(function (r) { r.disabled = true; }); } catch (e3) {}
         cerceve.hidden = false;
         var fr = document.createElement('iframe');
         fr.src = 'https://www.paytr.com/odeme/guvenli/' + encodeURIComponent(s.j.token);

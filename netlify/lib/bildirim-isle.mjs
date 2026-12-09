@@ -8,7 +8,7 @@ import { denemeOku, denemeAtomik, linkOku, linkAtomik } from './kayit.mjs';
 
 const SONLANMIS = new Set(['basarili', 'basarisiz', 'mukerrer', 'inceleme']);
 
-// p: { merchant_oid, status, total_amount, hash?, installment_count?, payment_type?, test_mode?, failed_reason_code?, failed_reason_msg? }
+// p: { merchant_oid, status, total_amount, currency?, hash?, installment_count?, payment_type?, test_mode?, failed_reason_code?, failed_reason_msg? }
 // Dönüş: { kod: 200|400|500, metin }
 export async function bildirimIsle(a, p, { guvenilir = false, kaynak = 'bildirim' } = {}) {
   if (!/^[A-Za-z0-9]{1,64}$/.test(String(p.merchant_oid || ''))) return { kod: 400, metin: 'PAYTR notification failed: bad oid' };
@@ -26,14 +26,17 @@ export async function bildirimIsle(a, p, { guvenilir = false, kaynak = 'bildirim
         const r = await denemeAtomik(oid, async (d) => {
           if (SONLANMIS.has(d.durum) && d.durum !== 'basarisiz') { sonDurum = d.durum; return null; }
           const odenen = parseInt(p.total_amount, 10);
-          const tutarUyumlu = Number.isFinite(odenen) && odenen >= d.kurus;
+          // Para birimi: deneme kaydındaki (TL / USD / EUR) ile PayTR'ın bildirdiği aynı olmalı; bildirmediyse tutar karşılaştırması yeterli.
+          const pb = (x) => (/^(TL|TRY)$/i.test(String(x || '')) ? 'TL' : String(x || '').toUpperCase());
+          const paraUyumlu = !p.currency || pb(p.currency) === pb(d.para || 'TL');
+          const tutarUyumlu = paraUyumlu && Number.isFinite(odenen) && odenen >= d.kurus;
           const k = await linkOku(d.linkId);
           const mukerrer = !!(k && k.durum === 'odendi' && k.odemeOid !== oid);
           const iptalSonrasi = !!(k && k.durum === 'iptal');
           const durum = mukerrer ? 'mukerrer' : (!tutarUyumlu || iptalSonrasi) ? 'inceleme' : 'basarili';
-          const not = mukerrer ? 'Aynı siparişe ikinci ödeme — iade gerekebilir' : !tutarUyumlu ? 'Ödenen tutar sipariş tutarından düşük' : iptalSonrasi ? 'İptal edilmiş linke ödeme — iade gerekebilir' : '';
+          const not = mukerrer ? 'Aynı siparişe ikinci ödeme — iade gerekebilir' : !paraUyumlu ? 'Ödeme para birimi sipariş para biriminden farklı (' + pb(p.currency) + ')' : !tutarUyumlu ? 'Ödenen tutar sipariş tutarından düşük' : iptalSonrasi ? 'İptal edilmiş linke ödeme — iade gerekebilir' : '';
           sonDurum = durum;
-          return { ...d, durum, sonuc: { zaman, toplam: odenen, siparisTutari: d.kurus, taksit: String(p.installment_count || '1'), odemeTuru: p.payment_type || '', tutarUyumlu, test: String(p.test_mode) === '1', not, kaynak } };
+          return { ...d, durum, sonuc: { zaman, toplam: odenen, siparisTutari: d.kurus, para: d.para || 'TL', taksit: String(p.installment_count || '1'), odemeTuru: p.payment_type || '', tutarUyumlu, test: String(p.test_mode) === '1', not, kaynak } };
         });
         if (r.tamam || sonDurum) break;
       }

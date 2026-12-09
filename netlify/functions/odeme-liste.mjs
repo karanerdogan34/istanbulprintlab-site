@@ -12,7 +12,7 @@ export default async (req) => {
   try {
     const [L, kontrol] = await Promise.all([sonDenemeler(), sistemOku('kontrol').catch(() => null)]);
     return json({ kontrol: kontrol || null, odemeler: L.map((d) => ({
-      oid: d.oid, siparisNo: d.siparisNo, aciklama: d.aciklama, kurus: d.kurus, durum: d.durum, zaman: d.zaman, test: !!d.test,
+      oid: d.oid, siparisNo: d.siparisNo, aciklama: d.aciklama, kurus: d.kurus, para: d.para || 'TL', kur: d.kur || null, durum: d.durum, zaman: d.zaman, test: !!d.test,
       musteri: d.musteri, fatura: d.fatura, sonuc: d.sonuc || null, sozlesmeZaman: d.sozlesme && d.sozlesme.zaman,
       sorguUyari: (d.sorgu && d.sorgu.uyari) || '',
     })) });
