@@ -135,6 +135,8 @@ def cevir(s, dil, C):
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', '<meta property="og:locale" content="%s">' % OG[dil], s)
     if yon == 'rtl':
         s = s.replace('</head>', RTL_CSS + '</head>', 1)
+        # alt bilgideki telefon sağdan sola akışta ters görünmesin
+        s = s.replace('>+90 532 523 73 64<br>', '><bdi dir="ltr" style="white-space:nowrap">+90 532 523 73 64</bdi><br>')
     return s
 
 
