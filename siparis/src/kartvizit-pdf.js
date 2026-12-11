@@ -120,7 +120,7 @@
   function aileAdi(s) { var f = (s['font-family'] || '').split(',')[0].replace(/['"]/g, '').trim(); return f; }
   function yuzCiz(svgMetni, fontlar, varsayilan, gor, eksik) {
     var doc = new DOMParser().parseFromString(svgMetni, 'image/svg+xml'), kokEl = doc.documentElement;
-    var parca = ['q', [BIRIM, 0, 0, -BIRIM, TB, PH - TB].map(n).join(' ') + ' cm'], zemin = [0, 0, 0, 0], ilkRect = true, kullanilan = {};
+    var parca = ['q', [BIRIM, 0, 0, -BIRIM, TB, PH - TB].map(n).join(' ') + ' cm'], zemin = [0, 0, 0, 0], ilkRect = !kokEl.hasAttribute('data-zeminsiz'), kullanilan = {}; // zeminsiz (DTF) tasarımda ilk kutu zemin sayılmaz
     Array.prototype.forEach.call(kokEl.querySelectorAll('rect,circle,path,text,image'), function (el) {
       var s = stilOku(el), op = sayi(s.opacity, 1), tag = el.tagName.toLowerCase();
       var dolgu = s.fill && s.fill !== 'none' ? cmyk(s.fill, tag === 'text') : null;

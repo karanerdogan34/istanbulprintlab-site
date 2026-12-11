@@ -63,7 +63,8 @@
   }
   function guvenli(o) { var g = Math.max(3, Math.min(25, Math.min(o.G, o.Y) * 0.05)); return /^(branda|mesh)-/.test(KOD) ? Math.max(g, 30) : g; } // branda/mesh: kuşgözü payı
   function guvenliEk(o) { return KOD === 'roll-up-baski' ? {guvenliAlt: 80, guvenliUst: 30} : {}; } // roll-up: alt 8 cm kasete girer
-  function sec(o, ek) { var x = {G: o.G, Y: o.Y, guvenli: guvenli(o), gorseller: gorseller(true)}, e = guvenliEk(o); for (var k in e) x[k] = e[k]; for (k in (ek || {})) x[k] = ek[k]; return x; }
+  var DTF = /^(soguk|sicak)-dtf-/.test(KOD), koyuDama = false; // DTF: zeminsiz baskı; önizleme zemini açık/koyu seçilir (baskıya gitmez)
+  function sec(o, ek) { var x = {G: o.G, Y: o.Y, guvenli: guvenli(o), gorseller: gorseller(true), koyuDama: koyuDama}, e = guvenliEk(o); for (var k in e) x[k] = e[k]; for (k in (ek || {})) x[k] = ek[k]; return x; }
 
   // ---- durum
   var S = {mod: 'dosya', istek: '', logo: null, foto: null, taslaklar: [], secili: -1, gecmis: [], onayli: null, olcu: null, degisiklik: 0, tur: 0, bekliyor: false};
@@ -276,7 +277,7 @@
       return '<button type="button" class="tsekme' + (Y.aktif === y ? ' on' : '') + '" data-yuz="' + y + '">' + (y === 'on' ? 'Ön yüz' : 'Arka yüz') + (guncel(y) ? ' ✓' : '') + '</button>';
     }).join('') + '</div>');
     // tuval: ölçüsünde beyaz alan ya da güncel tasarım
-    h.push('<div class="ttuval"><div class="ttuval-ic" id="tTuval" title="Büyütmek için dokunun" style="width:min(100%, ' + Math.round(ekranH() * (matchMedia('(max-width:700px)').matches ? 0.5 : 0.58) * o.G / o.Y) + 'px)">' + (d ? r2.svg : bos(o) + '<span class="ttuval-bos">Tasarımınız burada görünecek</span>') + '</div><p class="small" style="margin:6px 0 0;text-align:center"><bdi dir="ltr">' + olcuMetin + '</bdi>' + (ciftMi ? ' · ' + (Y.aktif === 'on' ? 'Ön yüz' : 'Arka yüz') : '') + '</p></div>');
+    h.push('<div class="ttuval"><div class="ttuval-ic" id="tTuval" title="Büyütmek için dokunun" style="width:min(100%, ' + Math.round(ekranH() * (matchMedia('(max-width:700px)').matches ? 0.5 : 0.58) * o.G / o.Y) + 'px)">' + (d ? r2.svg : bos(o) + '<span class="ttuval-bos">Tasarımınız burada görünecek</span>') + '</div><p class="small" style="margin:6px 0 0;text-align:center"><bdi dir="ltr">' + olcuMetin + '</bdi>' + (ciftMi ? ' · ' + (Y.aktif === 'on' ? 'Ön yüz' : 'Arka yüz') : '') + '</p>' + (DTF && d ? '<p class="small" style="margin:6px 0 0;text-align:center">' + 'Zeminsiz basılır; damalı alan baskıda boştur. Beyaz alanlar beyaz mürekkeple basılır.' + ' <button type="button" class="tlink" id="tDama">' + (koyuDama ? 'Açık zeminde göster' : 'Koyu zeminde göster') + '</button></p>' : '') + '</div>');
     if (d && (r2.cakisan || r2.tasan)) h.push('<div class="msg warn">' + (r2.cakisan ? 'Bazı yazılar üst üste biniyor.' : 'Bazı yazılar kenara çok yakın.') + ' <button type="button" class="tlink" id="tOto">Otomatik düzelt</button></div>');
     // sohbet geçmişi (bu yüz için)
     var mesajlar = Y.sohbet.filter(function (m) { return m.yuz === Y.aktif && m.kim === 'siz'; });
@@ -331,6 +332,7 @@
       function kapa(e) { if (!e || e.type === 'click' || e.key === 'Escape') { b.remove(); UD.removeEventListener('keydown', kapa, true); D.removeEventListener('keydown', kapa, true); if (e && e.stopPropagation) e.stopPropagation(); } }
       b.onclick = kapa; UD.addEventListener('keydown', kapa, true); D.addEventListener('keydown', kapa, true); UD.body.appendChild(b);
     };
+    if ($('tDama')) $('tDama').onclick = function () { koyuDama = !koyuDama; aiCiz(); };
     if ($('tOto')) $('tOto').onclick = function () { gonder('Yazılar birbirinin üstüne binmesin ve kenarlardan güvenli uzaklıkta dursun; bunun dışında hiçbir şeyi değiştirme.', true); };
     if ($('tArkaya')) $('tArkaya').onclick = function () { Y.aktif = 'arka'; aiCiz(); var m = $('tMesaj'); if (m) m.focus(); };
     if ($('tArkaBos')) $('tArkaBos').onclick = function () { var on = guncel('on'); Y.arka.push({zemin: on.zemin, ogeler: []}); ySakla(); aiCiz(); };

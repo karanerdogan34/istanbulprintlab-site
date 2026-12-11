@@ -1590,5 +1590,8 @@
  "Yapay zekâ tasarım şu an çok yoğun. Tasarımınızı WhatsApp'tan (+90 532 523 73 64) birlikte hazırlayalım.": "Das KI-Design ist gerade stark ausgelastet. Lassen Sie uns Ihr Design gemeinsam über WhatsApp (+90 532 523 73 64) erstellen.",
  "Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.": "Das Design konnte nicht erstellt werden. Bitte versuchen Sie es gleich noch einmal.",
  "Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.": "Diese Anfrage können wir nicht gestalten. Bitte ändern Sie Ihre Anfrage und versuchen Sie es erneut.",
- "Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.": "Das Design konnte nicht erstellt werden. Bitte beschreiben Sie Ihren Wunsch etwas genauer und versuchen Sie es erneut."
+ "Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.": "Das Design konnte nicht erstellt werden. Bitte beschreiben Sie Ihren Wunsch etwas genauer und versuchen Sie es erneut.",
+ "Zeminsiz basılır; damalı alan baskıda boştur. Beyaz alanlar beyaz mürekkeple basılır.": "Wird ohne Hintergrund gedruckt; die karierte Fläche bleibt leer. Weiße Flächen werden mit weißer Tinte gedruckt.",
+ "Açık zeminde göster": "Auf hellem Hintergrund zeigen",
+ "Koyu zeminde göster": "Auf dunklem Hintergrund zeigen"
 }

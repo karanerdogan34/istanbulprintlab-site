@@ -46,6 +46,7 @@ Düzen biçimi (tüm ölçüler milimetre; (0,0) sol üst köşe, tasarım alan�
   Her yazı öğesi TEK SATIRDIR; çok satırlı metni ayrı yazı öğelerine böl.
 - {"tur":"gorsel","kaynak":"logo|foto","x":..,"y":..,"w":..,"h":..}  (yalnızca müşteri logo ya da fotoğraf yüklediyse; görsel bu kutuya oranı korunarak sığdırılır)
 - {"tur":"sekil","ad":"yildiz|kalp|ok|dalga|yaprak|damla","x":..,"y":..,"w":..,"h":..,"renk":"#RRGGBB","saydamlik":1}
+- {"tur":"desen","hucreG":..,"hucreY":..,"kaydir":0,"ogeler":[ ... ]}  (tekrar eden desen: "ogeler" hucreG × hucreY mm'lik TEK bir hücrenin içinde, hücrenin sol üst köşesine göre çizilir; motor bu hücreyi bütün alana döşer. "kaydir" 0–1: her ikinci satır hücre genişliğinin bu oranı kadar sola kayar (0,5 = tuğla düzeni). Hücrede en fazla 12 öğe; desen içinde görsel ve desen kullanılmaz.)
 
 Kurallar:
 - Fontlar yalnızca: ${FONTLAR.join(', ')}.
@@ -57,16 +58,22 @@ Kurallar:
 - Telefon numaralarını müşterinin rakamlarıyla, okunaklı ve doğru sırada yaz (örn. +971 50 000 0000, 0532 000 00 00); sağdan sola yazılmış ya da ters dönmüş görünen numarayı düzelt ("0500000000 971+" → "+971 50 000 0000").
 - Bilinen markaların logosunu, amblemini, karakterini taklit etme; başka bir markanın adını müşterinin markası gibi kullanma. Yasa dışı, nefret içeren, müstehcen içerik üretme; böyle bir istekte {"hata":"uygun-degil"} döndür.
 - "folyo-yazi-kesim" ürününde zemin "#FFFFFF" olur ve yalnızca TEK RENK yazı/şekil kullanılır (kesim plotteri renk basmaz); görsel ve saydamlık kullanma.
-- Duvar kâğıdında tekrar eden, sakin bir desen kur; yazıyı yalnızca istenirse kullan.`;
+- Duvar kâğıdında MUTLAKA "desen" öğesiyle tekrar eden, dolgun bir desen kur (hücre 150–400 mm; motifler hücrenin yaklaşık %30–60'ını doldursun; zemin ile motif arasında net renk farkı olsun, soluk üstüne soluk kullanma). Yazıyı yalnızca istenirse kullan.
+- Yazı uydurma: müşterinin vermediği hiçbir cümle, slogan, alt başlık, telefon, adres, tarih, fiyat veya unvan ekleme. Müşteri yazı vermediyse yalnızca istediği ana kelimeyi/başlığı kullan ya da yazısız grafik kompozisyon yap.
+- Ölçek ve doluluk (afiş, poster, branda, mesh, folyo, one way vision, foreks, fotoblok, roll-up gibi uzaktan görülen işler): ana başlık güvenli alan genişliğinin %65–85'ini kaplasın; telefon ve önemli bilgi (tarih, saat, yer) ana başlık boyutunun en az %40'ı, diğer ikinci yazılar en az %30'u olsun; yazı ve şekillerden oluşan içerik bloğu güvenli alan yüksekliğinin en az %60'ını kullansın, alanın büyük kısmı boş kalmasın. Uzun başlığı küçültmek yerine iki satıra böl. Dikey ve uzun ölçülerde içeriği yüksekliğe yay. Kartvizit, davetiye ve sticker gibi yakından bakılan küçük işlerde bu oranlar zorunlu değildir ama yazılar okunaklı kalsın.
+- Uzaktan görülen ve delikli malzemelerde (mesh, one way vision, branda) çok ince yazı tipi (Great Vibes, Allura, Parisienne gibi el yazıları ince kalır), 1 mm'den ince çizgi ve küçük dağınık süsler (yıldız, nokta, konfeti) kullanma; güçlü kontrast kullan.
+- "soguk-dtf-baski" (UV DTF) ve "sicak-dtf-baski" (tişört transfer) ürünlerinde zemin YOKTUR, baskı şeffaf zeminlidir: "zemin" alanını "#FFFFFF" yaz ama tasarımı tüm alanı kaplayan dikdörtgen kutu olmadan, kendi içinde kapalı tek bir blok (rozet, etiket şekli, kalın tipografi) olarak kur. Tasarımdan kopuk, havada duran küçük süsler (minik yıldız, nokta, konfeti) koyma; süsler ana bloğa değsin. Çizgiler en az 1 mm olsun.
+- "folyo-yazi-kesim" ürününde ek kurallar: her yazının "boyut" değeri en az 75 mm olsun (harf yüksekliği ≈5 cm, kesilebilir en küçük boy); yalnızca kalın, sade yazı tipleri kullan (Oswald, Montserrat ya da Poppins kalın, Playfair Display kalın); el yazısı ve ince serif kullanma; çizgi kalınlığı en az 3 mm; 15 mm'den küçük şekil ve tek başına küçük süs (yıldız, nokta) kullanma.`;
 
 function kirp(v, a, b) { v = Number(v); return Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : a; }
 const RENK = /^#[0-9A-Fa-f]{6}$/;
 function renk(v, d) { return RENK.test(String(v || '')) ? String(v).toUpperCase() : d; }
 
 // Yapay zekâdan gelen düzeni süzer: bilinmeyen alanlar atılır, sayılar sınırlanır.
-export function duzenSuz(d, G, Y, gorseller) {
+// seffaf: DTF ürünlerinde zemin basılmaz ("seffaf"); desen içindeki öğelerde (ic) desen ve görsel olmaz
+export function duzenSuz(d, G, Y, gorseller, seffaf, ic) {
   if (!d || typeof d !== 'object' || !Array.isArray(d.ogeler)) return null;
-  const B = Math.max(G, Y) * 1.05, cikti = { ad: String(d.ad || '').slice(0, 40), zemin: renk(d.zemin, '#FFFFFF'), ogeler: [] };
+  const B = Math.max(G, Y) * 1.05, cikti = { ad: String(d.ad || '').slice(0, 40), zemin: seffaf ? 'seffaf' : renk(d.zemin, '#FFFFFF'), ogeler: [] };
   for (const o of d.ogeler.slice(0, 40)) {
     if (!o || typeof o !== 'object') continue;
     const s = { tur: o.tur };
@@ -82,16 +89,21 @@ export function duzenSuz(d, G, Y, gorseller) {
       s.font = FONTLAR.includes(o.font) ? o.font : 'Montserrat'; s.kalin = !!o.kalin;
       s.renk = renk(o.renk, '#111111'); s.hiza = ['sol', 'orta', 'sag'].includes(o.hiza) ? o.hiza : 'sol'; s.genislik = kirp(o.genislik || G, 1, G);
     } else if (o.tur === 'gorsel') {
-      if (!['logo', 'foto'].includes(o.kaynak) || !gorseller[o.kaynak]) continue;
+      if (ic || !['logo', 'foto'].includes(o.kaynak) || !gorseller[o.kaynak]) continue;
       s.kaynak = o.kaynak; say('x'); say('y'); say('w', 1, B); say('h', 1, B);
     } else if (o.tur === 'sekil') {
       if (!['yildiz', 'kalp', 'ok', 'dalga', 'yaprak', 'damla'].includes(o.ad)) continue;
       s.ad = o.ad; say('x'); say('y'); say('w', 0.5, B); say('h', 0.5, B); s.renk = renk(o.renk, '#000000'); s.saydamlik = kirp(o.saydamlik == null ? 1 : o.saydamlik, 0.05, 1);
+    } else if (o.tur === 'desen' && !ic) { // tekrar eden desen: bir hücre çizilir, motor bütün alana döşer (duvar kâğıdı)
+      const hw = kirp(o.hucreG, Math.max(20, G / 40), G), hh = kirp(o.hucreY, Math.max(20, Y / 40), Y);
+      const h = duzenSuz({ ogeler: Array.isArray(o.ogeler) ? o.ogeler : [] }, hw, hh, gorseller, false, true);
+      if (!h) continue;
+      s.hucreG = hw; s.hucreY = hh; s.kaydir = kirp(o.kaydir || 0, 0, 1); s.ogeler = h.ogeler.slice(0, 12);
     } else continue;
     cikti.ogeler.push(s);
   }
   if (!cikti.ogeler.length) return null;
-  if (d.arka && typeof d.arka === 'object' && !d.__arka) { const a = duzenSuz({ ...d.arka, __arka: true }, G, Y, gorseller); if (a) cikti.arka = { zemin: a.zemin, ogeler: a.ogeler }; }
+  if (d.arka && typeof d.arka === 'object' && !d.__arka) { const a = duzenSuz({ ...d.arka, __arka: true }, G, Y, gorseller, seffaf); if (a) cikti.arka = { zemin: a.zemin, ogeler: a.ogeler }; }
   return cikti;
 }
 
@@ -116,13 +128,14 @@ export default async (req) => {
   const gorseller = { logo: !!(g.gorseller && g.gorseller.logo), foto: !!(g.gorseller && g.gorseller.foto) };
   // Çift yönlü baskı: ön yüz onaylandıktan sonra arka yüz ayrıca tasarlanır (arkaYuz + onaylı ön yüz düzeni gelir)
   const arkaYuz = !!g.arkaYuz;
-  const onYuz = arkaYuz ? duzenSuz(g.on, G, Y, gorseller) : null;
+  const seffaf = /^(soguk|sicak)-dtf-/.test(urun); // DTF: zeminsiz baskı
+  const onYuz = arkaYuz ? duzenSuz(g.on, G, Y, gorseller, seffaf) : null;
   if (arkaYuz && !onYuz) return json({ kod: 'onyuz', message: 'Önce ön yüzü onaylayın.' }, 400);
   const arkaIstek = String(g.arkaIstek || '').trim().slice(0, 600);
   const tek = !!g.tek; // boş alan + sohbet akışı: tek tasarım
   const oranlar = { logo: kirp(g.gorseller && g.gorseller.logoOran, 0.05, 20), foto: kirp(g.gorseller && g.gorseller.fotoOran, 0.05, 20) };
   if (istek.length < 3) return json({ kod: 'kisa', message: 'Ne tasarlamak istediğinizi birkaç kelimeyle yazın.' }, 400);
-  const onceki = degisiklik ? duzenSuz(g.onceki, G, Y, gorseller) : null;
+  const onceki = degisiklik ? duzenSuz(g.onceki, G, Y, gorseller, seffaf) : null;
   if (degisiklik && !onceki) return json({ kod: 'taslak-yok', message: 'Değiştirilecek taslak bulunamadı. Taslaklardan birini seçip tekrar deneyin.' }, 400);
 
   const ip = (req.headers.get('x-nf-client-connection-ip') || (req.headers.get('x-forwarded-for') || '').split(',')[0] || '').trim();
@@ -156,13 +169,15 @@ export default async (req) => {
   // Bu yüzden cevap akış olarak döner: beklerken 4 sn'de bir boşluk gönderilir, en sonda tek JSON.
   // JSON.parse baştaki boşlukları yok sayar. Bu aşamadaki hatalar da JSON içinde "kod" ile gelir (durum 200).
   // Yapay zekâ isteği 55 sn'de kesilir (akışlı fonksiyon sınırı 60 sn).
+  // Sonnet 5.5'te düşünme (adaptive) varsayılan olarak açıktır ve düşünme jetonları max_tokens'tan düşer; düşük sınırda JSON
+  // yarıda kalıyordu. Düşünme açık, efor "low" (süre/maliyet dengesi; TASARIM_EFOR ile değişir), sınır 8000.
   const uret = async () => {
     let r, j;
     try {
       r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST', signal: AbortSignal.timeout(55000),
         headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 4000 : 8000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
+        body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 8000 : 12000, thinking: { type: 'adaptive' }, output_config: { effort: process.env.TASARIM_EFOR || 'low' }, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
       });
       j = await r.json();
     } catch (_) { return { kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }; }
@@ -176,7 +191,7 @@ export default async (req) => {
     const cevap = jsonCikar(metin);
     if (cevap && cevap.hata) return { kod: 'uygun-degil', message: 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.' };
     const ham = onceki ? [cevap] : (cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : cevap && Array.isArray(cevap.ogeler) ? [cevap] : []); // model sarmalayıcıyı unutup tek düzen dönerse de kabul edilir
-    const taslaklar = ham.map((d) => duzenSuz(d, G, Y, gorseller)).filter(Boolean).slice(0, 3);
+    const taslaklar = ham.map((d) => duzenSuz(d, G, Y, gorseller, seffaf)).filter(Boolean).slice(0, 3);
     if (!taslaklar.length) console.error('tasarim-ai bos', j.stop_reason, metin.length, metin.slice(0, 200));
     if (!taslaklar.length) return { kod: 'acik-yaz', message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' };
     return { taslaklar };
