@@ -229,6 +229,13 @@
         if (yakin || (serit ? f > 0 : S.sira > k.sira ? f > 0 : ((f > 0.005 && f < 1) || gizli))) { sekilCakisan = true; neden.push('"' + k.m + '" yazısına bir ' + ({daire: 'daire', kutu: 'kutu', cizgi: 'çizgi', cerceve: 'çerçeve', sekil: 'şekil (' + o.ad + ')'})[o.tur] + (yakin ? ' çok yakın' : ' değiyor')); }
       });
     });
+    // alanın çoğunu kaplayan zemin kutusu bir kenarda ince bir boşluk bırakıyorsa (yarım kalmış arka plan) sorun say
+    liste.forEach(function (o) {
+      if (o.desen || o.tur !== 'kutu' || (o.saydamlik != null && o.saydamlik < 1) || o.w * o.h < sec.G * sec.Y * 0.5) return;
+      var b = [o.x, o.y, sec.G - o.x - o.w, sec.Y - o.y - o.h], dokunan = b.filter(function (v) { return v <= 1; }).length;
+      var acik = b.map(function (v, i) { return v > 1 && v < (i % 2 ? sec.Y : sec.G) * 0.25; }).indexOf(true);
+      if (dokunan === 3 && acik >= 0) { sekilCakisan = true; neden.push('büyük arka plan kutusu bir kenarda boşluk bırakıyor; kutuyu o kenara kadar uzat ya da boşluğu kaldır'); }
+    });
     var kucukOran = etkin.length ? Math.min.apply(null, etkin) / Math.max.apply(null, etkin) : 1;
     var telefonOran = tel.length ? Math.min.apply(null, tel) / Math.max.apply(null, etkin) : 1;
     var fFil = olculer[anahtar(FILIGRAN)];
