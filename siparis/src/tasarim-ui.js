@@ -359,6 +359,9 @@
     'uygun-degil': 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.',
     'acik-yaz': 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.'
   };
+  // uzaktan okunan işler (afiş, branda, mesh…) için yazı boyu denetimi; küçük basılan işlerde uygulanmaz
+  var KUCUK_IS = /^(kartvizit|davetiye|sticker|soguk-dtf|sicak-dtf|duvar)/.test(KOD);
+  var OTO_BUYUT = 'Uzaktan okunacak yazılar (telefon, slogan, alt başlık) en büyük yazının en az %35 boyutunda olsun; gerekirse uzun yazıyı iki satıra böl. ';
   var OTO_DUZELT = 'Yazılar birbirinin üstüne binmesin; hiçbir şekil yazıların üstüne binmesin ya da yazıyı kesmesin (yazıyı şeklin tamamen içine al ya da şekli yazıdan ayır); her şey kenarlardan güvenli uzaklıkta dursun. Bunun dışında hiçbir şeyi değiştirme.';
   var ZAMAN_SINIRI = 90000; // 90 sn içinde cevap gelmezse istek kesilir, müşteri tekrar deneyebilir
   function istek(veri) {
@@ -387,14 +390,16 @@
     var bas = Date.now(), saat = setInterval(function () { var e = $('tSure'); if (!Y.bekliyor) return clearInterval(saat); if (e) { var sn = Math.round((Date.now() - bas) / 1000); e.textContent = Math.floor(sn / 60) + ':' + ('0' + sn % 60).slice(-2); } }, 1000); // süre dilden bağımsız 0:12 biçiminde
     // Gelen tasarım sitenin kendi ölçüsüyle denetlenir; yazı/şekil çakışması ya da kenara taşma varsa müşteri görmeden
     // bir kez ücretsiz otomatik düzeltme istenir (hak düşmez). Düzeltme başarısız olursa ilk tasarım gösterilir.
-    function denetle(dd) { var r = T.svg(dd, sec(o, {})); return r.cakisan || r.tasan || r.sekilCakisan; }
+    // sorun sayısı: yazı–yazı, kenar taşması, şekil–yazı, uzaktan okunacak işte fazla küçük kalan yazı
+    function denetle(dd) { var r = T.svg(dd, sec(o, {})); return (r.cakisan ? 1 : 0) + (r.tasan ? 1 : 0) + (r.sekilCakisan ? 1 : 0) + (kucukMu(r) ? 1 : 0); }
+    function kucukMu(r) { return !KUCUK_IS && r.kucukOran < 0.3; }
     istek(v).then(function (j) {
       return T.hazirla(j.taslaklar).then(function () {
         var dd = j.taslaklar[0];
         if (oto || !denetle(dd)) return dd;
-        var v2 = temelVeri(o); v2.onceki = dd; v2.degisiklik = OTO_DUZELT;
+        var v2 = temelVeri(o); v2.onceki = dd; v2.degisiklik = (kucukMu(T.svg(dd, sec(o, {}))) ? OTO_BUYUT : '') + OTO_DUZELT;
         if (yuz === 'arka') { v2.arkaYuz = true; v2.on = guncel('on'); }
-        return istek(v2).then(function (j2) { return T.hazirla(j2.taslaklar).then(function () { return denetle(j2.taslaklar[0]) && !denetle(dd) ? dd : j2.taslaklar[0]; }); }, function () { return dd; });
+        return istek(v2).then(function (j2) { return T.hazirla(j2.taslaklar).then(function () { return denetle(j2.taslaklar[0]) > denetle(dd) ? dd : j2.taslaklar[0]; }); }, function () { return dd; });
       }).then(function (dd) {
         Y.bekliyor = false; if (!ucretsiz) { S.degisiklik++; sayacSakla(); }
         Y[yuz].push(dd); ySakla();

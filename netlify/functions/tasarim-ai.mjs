@@ -45,7 +45,7 @@ Düzen biçimi (tüm ölçüler milimetre; (0,0) sol üst köşe, tasarım alan�
   x,y: hizalama noktası ve yazının taban çizgisi; boyut: harf yüksekliği (mm, font size); genislik: yazının sığması gereken en fazla genişlik (mm) — motor sığmazsa küçültür.
   Her yazı öğesi TEK SATIRDIR; çok satırlı metni ayrı yazı öğelerine böl.
 - {"tur":"gorsel","kaynak":"logo|foto","x":..,"y":..,"w":..,"h":..}  (yalnızca müşteri logo ya da fotoğraf yüklediyse; görsel bu kutuya oranı korunarak sığdırılır)
-- {"tur":"sekil","ad":"yildiz|kalp|ok|dalga|yaprak|damla","x":..,"y":..,"w":..,"h":..,"renk":"#RRGGBB","saydamlik":1}
+- {"tur":"sekil","ad":"yildiz|kalp|ok|dalga|yaprak|damla|arti","x":..,"y":..,"w":..,"h":..,"renk":"#RRGGBB","saydamlik":1}
 - {"tur":"desen","hucreG":..,"hucreY":..,"kaydir":0,"ogeler":[ ... ]}  (tekrar eden desen: "ogeler" hucreG × hucreY mm'lik TEK bir hücrenin içinde, hücrenin sol üst köşesine göre çizilir; motor bu hücreyi bütün alana döşer. "kaydir" 0–1: her ikinci satır hücre genişliğinin bu oranı kadar sola kayar (0,5 = tuğla düzeni). Hücrede en fazla 12 öğe; desen içinde görsel ve desen kullanılmaz.)
 
 Kurallar:
@@ -60,6 +60,8 @@ Kurallar:
 - "folyo-yazi-kesim" ürününde zemin "#FFFFFF" olur ve yalnızca TEK RENK yazı/şekil kullanılır (kesim plotteri renk basmaz); görsel ve saydamlık kullanma.
 - Duvar kâğıdında MUTLAKA "desen" öğesiyle tekrar eden, dolgun bir desen kur (hücre 150–400 mm; motifler hücrenin yaklaşık %30–60'ını doldursun; zemin ile motif arasında net renk farkı olsun, soluk üstüne soluk kullanma). Yazıyı yalnızca istenirse kullan.
 - İsteğin tarifi tasarıma yazı olarak konmaz: "kurumsal duyuru afişi", "sade", "renkli", "düğün davetiyesi", "kampanya panosu" gibi müşterinin ne istediğini anlatan sözler yazılmaz; yalnızca tırnak içindeki ya da açıkça yazılması istenen bilgiler (ad, başlık, tarih, saat, yer, telefon) yazılır.
+- Yazı ile şekil arası: hiçbir şekil, çizgi, çerçeve ya da halka bir yazıya değmesin, yazının içinden geçmesin. Yazıyı bir şeklin içine koyacaksan tamamen içine al ve kenarına en az yazı boyunun %10'u kadar pay bırak; şeklin dışındaysa arada en az yazı boyunun %10'u kadar boşluk olsun. Alt çizgi, inen harflerin (ç, ş, ğ, g, j, p, q, y) altına yazı boyunun en az %15'i kadar boşlukla çizilsin.
+- Renk: bir şekli ya da yazıyı hemen arkasındaki renkle aynı veya çok yakın renkte yapma (görünmez olur). Tıp, eczane, sağlık işlerinde artı işareti için "arti" şeklini kullan; kutulardan simge çizmeye çalışma.
 - Yazı uydurma: müşterinin vermediği hiçbir cümle, slogan, alt başlık, telefon, adres, tarih, fiyat veya unvan ekleme. Müşteri yazı vermediyse yalnızca istediği ana kelimeyi/başlığı kullan ya da yazısız grafik kompozisyon yap.
 - Ölçek ve doluluk (afiş, poster, branda, mesh, folyo, one way vision, foreks, fotoblok, roll-up gibi uzaktan görülen işler): ana başlık güvenli alan genişliğinin %65–85'ini kaplasın; telefon ve önemli bilgi (tarih, saat, yer) ana başlık boyutunun en az %40'ı, diğer ikinci yazılar en az %30'u olsun; yazı ve şekillerden oluşan içerik bloğu güvenli alan yüksekliğinin en az %60'ını kullansın, alanın büyük kısmı boş kalmasın. Uzun başlığı küçültmek yerine iki satıra böl. Dikey ve uzun ölçülerde içeriği yüksekliğe yay. Kartvizit, davetiye ve sticker gibi yakından bakılan küçük işlerde bu oranlar zorunlu değildir ama yazılar okunaklı kalsın.
 - Uzaktan görülen ve delikli malzemelerde (mesh, one way vision, branda) çok ince yazı tipi (Great Vibes, Allura, Parisienne gibi el yazıları ince kalır), 1 mm'den ince çizgi ve küçük dağınık süsler (yıldız, nokta, konfeti) kullanma; güçlü kontrast kullan.
@@ -93,7 +95,7 @@ export function duzenSuz(d, G, Y, gorseller, seffaf, ic) {
       if (ic || !['logo', 'foto'].includes(o.kaynak) || !gorseller[o.kaynak]) continue;
       s.kaynak = o.kaynak; say('x'); say('y'); say('w', 1, B); say('h', 1, B);
     } else if (o.tur === 'sekil') {
-      if (!['yildiz', 'kalp', 'ok', 'dalga', 'yaprak', 'damla'].includes(o.ad)) continue;
+      if (!['yildiz', 'kalp', 'ok', 'dalga', 'yaprak', 'damla', 'arti'].includes(o.ad)) continue;
       s.ad = o.ad; say('x'); say('y'); say('w', 0.5, B); say('h', 0.5, B); s.renk = renk(o.renk, '#000000'); s.saydamlik = kirp(o.saydamlik == null ? 1 : o.saydamlik, 0.05, 1);
     } else if (o.tur === 'desen' && !ic) { // tekrar eden desen: bir hücre çizilir, motor bütün alana döşer (duvar kâğıdı)
       const hw = kirp(o.hucreG, Math.max(20, G / 40), G), hh = kirp(o.hucreY, Math.max(20, Y / 40), Y);
@@ -112,52 +114,71 @@ export function duzenSuz(d, G, Y, gorseller, seffaf, ic) {
 const DAR = { 'Oswald': 0.45, 'Josefin Sans': 0.55, 'Great Vibes': 0.45, 'Allura': 0.45, 'Parisienne': 0.5, 'Dancing Script': 0.5, 'Playfair Display': 0.56, 'Cormorant Garamond': 0.5 };
 function yaziKutu(o) {
   const buyuk = o.metin === o.metin.toLocaleUpperCase('tr-TR') ? 1.12 : 1;
-  const w = Math.min(o.genislik || 1e9, o.metin.length * o.boyut * (DAR[o.font] || 0.6) * buyuk * (o.kalin ? 1.06 : 1));
+  const tahmin = o.metin.length * o.boyut * (DAR[o.font] || 0.6) * buyuk * (o.kalin ? 1.06 : 1);
+  const w = Math.min(o.genislik || 1e9, tahmin), b = o.boyut * Math.min(1, w / (tahmin || 1)); // motor sığmayan yazıyı küçültür
   const x1 = o.hiza === 'orta' ? o.x - w / 2 : o.hiza === 'sag' ? o.x - w : o.x;
-  return { x1, x2: x1 + w, y1: o.y - o.boyut * 0.72, y2: o.y + o.boyut * 0.18 };
+  const inen = /[gjpqyçşğ,;]/.test(o.metin) ? 0.22 : 0.04; // inen harf yoksa taban çizgisinin altı sayılmaz
+  return { x1, x2: x1 + w, y1: o.y - b * 0.7, y2: o.y + b * inen, b };
 }
 function sekilKutu(o) {
-  if (o.tur === 'daire') return { x1: o.cx - o.r, x2: o.cx + o.r, y1: o.cy - o.r, y2: o.cy + o.r, daire: o };
-  if (o.tur === 'kutu' || o.tur === 'sekil') return { x1: o.x, x2: o.x + o.w, y1: o.y, y2: o.y + o.h };
+  if (o.tur === 'daire') return { x1: o.cx - o.r, x2: o.cx + o.r, y1: o.cy - o.r, y2: o.cy + o.r };
+  if (o.tur === 'kutu' || o.tur === 'sekil' || o.tur === 'cerceve') return { x1: o.x, x2: o.x + o.w, y1: o.y, y2: o.y + o.h };
+  return null;
+}
+function yuvIc(x, y, X, Y, w, h, r) { // köşesi yuvarlatılmış dörtgenin içinde mi
+  if (w <= 0 || h <= 0 || x < X || x > X + w || y < Y || y > Y + h) return false;
+  r = Math.min(r, w / 2, h / 2); const cx = Math.max(X + r, Math.min(X + w - r, x)), cy = Math.max(Y + r, Math.min(Y + h - r, y));
+  return Math.hypot(x - cx, y - cy) <= r + 1e-6;
+}
+// Nokta şeklin boyalı alanında mı (dairede çember, çerçevede şerit, çizgide kalınlık)
+function sekilIci(o) {
+  if (o.tur === 'daire') return (x, y) => Math.hypot(x - o.cx, y - o.cy) <= o.r;
+  if (o.tur === 'cizgi') return (x, y) => { const dx = o.x2 - o.x1, dy = o.y2 - o.y1, L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - o.x1) * dx + (y - o.y1) * dy) / L)); return Math.hypot(x - o.x1 - t * dx, y - o.y1 - t * dy) <= o.kalinlik / 2 + 0.3; };
+  if (o.tur === 'cerceve') { const k = o.kalinlik + 0.3, r = o.yaricap || 0; return (x, y) => yuvIc(x, y, o.x - 0.3, o.y - 0.3, o.w + 0.6, o.h + 0.6, r) && !yuvIc(x, y, o.x + k, o.y + k, o.w - 2 * k, o.h - 2 * k, Math.max(0, r - k)); }
+  if (o.tur === 'kutu') return (x, y) => yuvIc(x, y, o.x, o.y, o.w, o.h, o.yaricap || 0);
+  if (o.tur === 'sekil') return (x, y) => x >= o.x + o.w * 0.2 && x <= o.x + o.w * 0.8 && y >= o.y + o.h * 0.2 && y <= o.y + o.h * 0.8; // yıldız/kalp: kutunun iç kısmı
   return null;
 }
 const kesisim = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
-function icinde(k, s) { // yazı kutusu şeklin içinde mi (dairede: yazı ortası merkeze yakın ve kutu çemberin karesi içinde)
-  if (s.daire) { const d = s.daire; return Math.hypot((k.x1 + k.x2) / 2 - d.cx, (k.y1 + k.y2) / 2 - d.cy) <= d.r * 0.55 && k.x1 >= s.x1 && k.x2 <= s.x2 && k.y1 >= s.y1 && k.y2 <= s.y2; }
-  return k.x1 >= s.x1 - 1 && k.x2 <= s.x2 + 1 && k.y1 >= s.y1 - 1 && k.y2 <= s.y2 + 1;
-}
 const kucukHarf = (t) => String(t).toLocaleLowerCase('tr-TR');
+const KELIME = /[a-zçğıöşüâîû0-9]+/g;
 export function denetle(d, G, Y, urun, kaynak) {
   const sorun = [], yazilar = d.ogeler.filter((o) => o.tur === 'yazi');
   const kutular = yazilar.map(yaziKutu);
   for (let i = 0; i < kutular.length; i++) for (let k = i + 1; k < kutular.length; k++) {
     const a = kutular[i], b = kutular[k], ka = kesisim(a, b);
+    const dik = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1), bosluk = Math.max(b.x1 - a.x2, a.x1 - b.x2);
     if (ka > 0.08 * Math.min((a.x2 - a.x1) * (a.y2 - a.y1), (b.x2 - b.x1) * (b.y2 - b.y1))) sorun.push(`"${yazilar[i].metin}" ile "${yazilar[k].metin}" yazıları üst üste biniyor`);
+    else if (dik > 0.3 * Math.min(a.y2 - a.y1, b.y2 - b.y1) && bosluk < 0.15 * Math.min(a.b, b.b)) sorun.push(`"${yazilar[i].metin}" ile "${yazilar[k].metin}" yazıları birbirine bitişik; aralarında boşluk bırak`);
   }
   const alan = G * Y;
   const sira = new Map(d.ogeler.map((o, i) => [o, i]));
   d.ogeler.forEach((o) => {
-    const s = sekilKutu(o); if (!s || o.desen) return;
-    if ((s.x2 - s.x1) * (s.y2 - s.y1) > alan * 0.5) return; // zemin gibi büyük kutu
-    const soluk = o.saydamlik != null && o.saydamlik <= 0.35; // hafif arka plan süsü
+    const ic = sekilIci(o); if (!ic || o.desen) return;
+    if (o.saydamlik != null && o.saydamlik <= 0.35) return; // hafif arka plan süsü
+    const serit = o.tur === 'cerceve' || o.tur === 'cizgi', s = sekilKutu(o);
+    if (!serit && (s.x2 - s.x1) * (s.y2 - s.y1) > alan * 0.5) return; // zemin gibi büyük kutu
     kutular.forEach((k, i) => {
-      const ka = kesisim(k, s), ya = (k.x2 - k.x1) * (k.y2 - k.y1), ustte = sira.get(o) > sira.get(yazilar[i]);
-      // yazının üstüne çizilen şekil her zaman sorun; arkadaki şekil soluk değilse ve yazıyı kısmen kesiyorsa sorun
-      const sa = (s.x2 - s.x1) * (s.y2 - s.y1);
-      if ((ustte && ka > ya * 0.03 && !soluk) || (!ustte && !soluk && (ka > ya * 0.04 || ka > sa * 0.12) && !icinde(k, s))) sorun.push(`bir şekil (${o.tur === 'sekil' ? o.ad : o.tur}) "${yazilar[i].metin}" yazısının bir kısmının üstüne ya da altına taşıyor; şekli yazıdan tamamen ayır ya da yazıyı şeklin tamamen içine al`);
+      let say = 0; const w = k.x2 - k.x1, h = k.y2 - k.y1;
+      for (let a = 0; a < 16; a++) for (let c = 0; c < 6; c++) if (ic(k.x1 + w * (a + 0.5) / 16, k.y1 + h * (c + 0.5) / 6)) say++;
+      const f = say / 96, ustte = sira.get(o) > sira.get(yazilar[i]);
+      const gizli = s && f < 0.97 && kesisim(k, s) > 0.12 * (s.x2 - s.x1) * (s.y2 - s.y1);
+      if (serit && yazilar[i].metin.trim().length <= 1) return; // "P" üstündeki yasak çizgisi gibi tek harfli işaretler serbest
+      if (serit ? f > 0 : ustte ? f > 0.03 : ((f > 0.04 && f < 0.97) || gizli)) sorun.push(`bir ${o.tur === 'sekil' ? o.ad : o.tur} "${yazilar[i].metin}" yazısına değiyor ya da yazıyı kesiyor; şekli yazıdan tamamen ayır ya da yazıyı şeklin tamamen içine al`);
     });
   });
   const gorulen = {};
   yazilar.forEach((o) => { const t = kucukHarf(o.metin).trim(); if (gorulen[t]) sorun.push(`"${o.metin}" yazısı iki kez kullanılmış; birini kaldır`); gorulen[t] = 1; });
-  const kay = kucukHarf(kaynak);
+  // müşterinin yazmadığı kelime: kelime müşterinin kelimelerinden biriyle birebir aynı olmalı ("@lavin" ≠ "@lavinatolye")
+  const kay = new Set(kucukHarf(kaynak).match(KELIME) || []);
   yazilar.forEach((o) => {
-    const uyd = (kucukHarf(o.metin).match(/[a-zçğıöşüâîû]{3,}/g) || []).filter((w) => !kay.includes(w));
+    const uyd = (kucukHarf(o.metin).match(KELIME) || []).filter((w) => w.length >= 3 && !/^\d+$/.test(w) && !kay.has(w));
     if (uyd.length) sorun.push(`"${o.metin}" yazısında müşterinin yazmadığı kelime var (${uyd.join(', ')}); müşterinin vermediği yazıyı kaldır`);
   });
   if (!/^(kartvizit|davetiye|sticker|soguk-dtf|sicak-dtf|duvar)/.test(urun) && yazilar.length) {
-    const enb = Math.max(...yazilar.map((o) => o.boyut));
-    yazilar.forEach((o) => { if (/\d{3}[\s\d]{6,}/.test(o.metin) && o.boyut < enb * 0.38) sorun.push(`telefon "${o.metin}" çok küçük; ana başlığın en az %40'ı boyutunda olsun`); });
-    yazilar.forEach((o) => { if (o.boyut < enb * 0.28) sorun.push(`"${o.metin}" yazısı uzaktan okunmayacak kadar küçük; ana başlığın en az %30'u boyutunda olsun`); });
+    const enb = Math.max(...kutular.map((k) => k.b));
+    yazilar.forEach((o, i) => { if (/\d{3}[\s\d]{6,}/.test(o.metin) && kutular[i].b < enb * 0.38) sorun.push(`telefon "${o.metin}" çok küçük; ana başlığın en az %40'ı boyutunda olsun`); });
+    yazilar.forEach((o, i) => { if (kutular[i].b < enb * 0.3) sorun.push(`"${o.metin}" yazısı uzaktan okunmayacak kadar küçük; ana başlığın en az %35'i boyutunda olsun, gerekirse iki satıra böl`); });
   }
   return [...new Set(sorun)].slice(0, 8);
 }
