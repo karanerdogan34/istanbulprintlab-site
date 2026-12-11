@@ -90,6 +90,7 @@
     yaprak: function () { return 'M0.5 0 C0.95 0.25 0.95 0.75 0.5 1 C0.05 0.75 0.05 0.25 0.5 0 Z'; },
     damla: function () { return 'M0.5 0 C0.65 0.3 0.95 0.5 0.95 0.72 C0.95 0.9 0.75 1 0.5 1 C0.25 1 0.05 0.9 0.05 0.72 C0.05 0.5 0.35 0.3 0.5 0 Z'; }
   };
+  var SEKIL_YOL = {};
   function yolOlcekle(d, x, y, w, h) {
     return d.replace(/(-?\d*\.?\d+) (-?\d*\.?\d+)/g, function (_, a, b) { return n(x + (+a) * w) + ' ' + n(y + (+b) * h); });
   }
@@ -135,7 +136,7 @@
         }
       }
     });
-    var yaziK = [], sekilK = [], etkin = []; // şekil–yazı çakışması denetimi için (sıra numarasıyla)
+    var yaziK = [], sekilK = [], etkin = [], tel = []; // şekil–yazı çakışması denetimi için (sıra numarasıyla)
     liste.forEach(function (o, sira) {
       if (!o.desen && /^(daire|sekil|kutu|cerceve|cizgi)$/.test(o.tur)) sekilK.push({o: o, sira: sira});
       if (o.tur === 'kutu' && !(o.yaricap > 0)) {
@@ -177,7 +178,7 @@
             var dik = Math.min(kb.y2, k.y2) - Math.max(kb.y1, k.y1), bosluk = Math.max(k.x1 - kb.x2, kb.x1 - k.x2), min = Math.min(boyut, k.b) * 10;
             if (dik > 0.3 * Math.min(kb.y2 - kb.y1, k.y2 - k.y1) && bosluk < 0.15 * min) cakisan = true;
           });
-          kb.b = boyut; kutular.push(kb); etkin.push(boyut);
+          kb.b = boyut; kutular.push(kb); etkin.push(boyut); if (/\d{3}[\s\d]{6,}/.test(o.metin)) tel.push(boyut);
         }
         var fk = anahtar(o);
         // resme çevirmek için yazılar yola dönüştürülür (tarayıcı SVG resminde font yüklemez); Arapça her zaman yol olarak çizilir
@@ -193,6 +194,9 @@
     // Şekil yazının üstüne biniyor ya da yazıyı kısmen kesiyorsa (yazı şeklin tamamen içinde değilse) "sekilCakisan".
     // Yazı kutusundan örnek noktalar alınıp gerçek şekle (daire, çerçeve şeridi, çizgi) göre ölçülür.
     var sekilCakisan = false, neden = []; // neden: test ve hata ayıklama için
+    function sekilYol(ad) { // şeklin gerçek yolu (tarayıcıda Path2D ile); 0–1000 birimde
+      try { SEKIL_YOL[ad] = SEKIL_YOL[ad] || {p: new Path2D(yolOlcekle(SEKIL[ad](), 0, 0, 1000, 1000)), c: document.createElement('canvas').getContext('2d')}; return SEKIL_YOL[ad]; } catch (e) { return null; }
+    }
     function yuvIc(x, y, X, Y, w, h, r) { // köşesi yuvarlatılmış dörtgenin içinde mi
       if (w <= 0 || h <= 0 || x < X || x > X + w || y < Y || y > Y + h) return false;
       r = Math.min(r, w / 2, h / 2); var cx = Math.max(X + r, Math.min(X + w - r, x)), cy = Math.max(Y + r, Math.min(Y + h - r, y));
@@ -204,7 +208,7 @@
       if (o.tur === 'daire') icMi = function (x, y) { return Math.hypot(x - o.cx, y - o.cy) <= o.r; };
       else if (o.tur === 'cizgi') icMi = function (x, y) { var dx = o.x2 - o.x1, dy = o.y2 - o.y1, L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - o.x1) * dx + (y - o.y1) * dy) / L)); return Math.hypot(x - o.x1 - t * dx, y - o.y1 - t * dy) <= o.kalinlik / 2 + 0.3; };
       else if (o.tur === 'cerceve') icMi = function (x, y) { var k = o.kalinlik + 0.3, r = o.yaricap || 0; return yuvIc(x, y, o.x - 0.3, o.y - 0.3, o.w + 0.6, o.h + 0.6, r) && !yuvIc(x, y, o.x + k, o.y + k, o.w - 2 * k, o.h - 2 * k, Math.max(0, r - k)); };
-      else if (o.tur === 'sekil') { var px = o.w * 0.2, py = o.h * 0.2; icMi = function (x, y) { return x >= o.x + px && x <= o.x + o.w - px && y >= o.y + py && y <= o.y + o.h - py; }; } // yıldız/kalp: kutunun iç kısmı
+      else if (o.tur === 'sekil') { var yol = sekilYol(o.ad), px = o.w * 0.2, py = o.h * 0.2; icMi = yol ? function (x, y) { return yol.c.isPointInPath(yol.p, (x - o.x) / o.w * 1000, (y - o.y) / o.h * 1000); } : function (x, y) { return x >= o.x + px && x <= o.x + o.w - px && y >= o.y + py && y <= o.y + o.h - py; }; } // yıldız/kalp: gerçek çizgisi (yoksa kutunun iç kısmı)
       else { if (o.w * o.h >= sec.G * sec.Y * 0.5) return; icMi = function (x, y) { return yuvIc(x, y, o.x, o.y, o.w, o.h, o.yaricap || 0); }; }
       yaziK.forEach(function (k) {
         var say = 0, top = 0, i, j, w = k.x2 - k.x1, h = k.y2 - k.y1;
@@ -219,10 +223,11 @@
         var sb = o.tur === 'daire' ? {x1: o.cx - o.r, x2: o.cx + o.r, y1: o.cy - o.r, y2: o.cy + o.r} : o.tur === 'cizgi' ? null : {x1: o.x, x2: o.x + o.w, y1: o.y, y2: o.y + o.h};
         var gizli = sb && f < 1 && Math.max(0, Math.min(k.x2, sb.x2) - Math.max(k.x1, sb.x1)) * Math.max(0, Math.min(k.y2, sb.y2) - Math.max(k.y1, sb.y1)) > 0.12 * (sb.x2 - sb.x1) * (sb.y2 - sb.y1);
         if (serit && k.tek) return; // "P" üstündeki yasak çizgisi gibi tek harfli işaretler serbest
-        if (yakin || (serit ? f > 0 : S.sira > k.sira ? f > 0.03 : ((f > 0.005 && f < 1) || gizli))) { sekilCakisan = true; neden.push(o.tur + (o.ad ? ':' + o.ad : '') + ' ~ ' + k.m + (yakin ? ' (yakın)' : ' f=' + f.toFixed(2))); }
+        if (yakin || (serit ? f > 0 : S.sira > k.sira ? f > 0 : ((f > 0.005 && f < 1) || gizli))) { sekilCakisan = true; neden.push(o.tur + (o.ad ? ':' + o.ad : '') + ' ~ ' + k.m + (yakin ? ' (yakın)' : ' f=' + f.toFixed(2))); }
       });
     });
     var kucukOran = etkin.length ? Math.min.apply(null, etkin) / Math.max.apply(null, etkin) : 1;
+    var telefonOran = tel.length ? Math.min.apply(null, tel) / Math.max.apply(null, etkin) : 1;
     var fFil = olculer[anahtar(FILIGRAN)];
     if (sec.filigran && sec.yaziYol && fFil) {
       var adim2 = Math.max(W, H) / 3.2, fb2 = Math.max(W, H) / 40, yollar = [];
@@ -237,7 +242,7 @@
         '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#FFF;opacity:.10"><g transform="translate(2 2)">' + satir.join('') + '</g></g>');
     }
     var vb = sec.tasmaGoster ? (-T) + ' ' + (-T) + ' ' + (W + 2 * T) + ' ' + (H + 2 * T) : '0 0 ' + W + ' ' + H;
-    return {svg: '<svg viewBox="' + vb + '"' + (duzen.zemin === 'seffaf' ? ' data-zeminsiz="1"' : '') + ' xmlns="http://www.w3.org/2000/svg" role="img" direction="ltr" style="direction:ltr;unicode-bidi:isolate">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan, sekilCakisan: sekilCakisan, neden: neden, kucukOran: kucukOran};
+    return {svg: '<svg viewBox="' + vb + '"' + (duzen.zemin === 'seffaf' ? ' data-zeminsiz="1"' : '') + ' xmlns="http://www.w3.org/2000/svg" role="img" direction="ltr" style="direction:ltr;unicode-bidi:isolate">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan, sekilCakisan: sekilCakisan, neden: neden, kucukOran: kucukOran, telefonOran: telefonOran};
   }
 
   // Baskı PDF'i: filigransız SVG → IPLKartvizitPDF (her ölçü)

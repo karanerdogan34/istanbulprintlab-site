@@ -61,9 +61,10 @@ Kurallar:
 - Duvar kâğıdında MUTLAKA "desen" öğesiyle tekrar eden, dolgun bir desen kur (hücre 150–400 mm; motifler hücrenin yaklaşık %30–60'ını doldursun; zemin ile motif arasında net renk farkı olsun, soluk üstüne soluk kullanma). Yazıyı yalnızca istenirse kullan.
 - İsteğin tarifi tasarıma yazı olarak konmaz: "kurumsal duyuru afişi", "sade", "renkli", "düğün davetiyesi", "kampanya panosu" gibi müşterinin ne istediğini anlatan sözler yazılmaz; yalnızca tırnak içindeki ya da açıkça yazılması istenen bilgiler (ad, başlık, tarih, saat, yer, telefon) yazılır.
 - Yazı ile şekil arası: hiçbir şekil, çizgi, çerçeve ya da halka bir yazıya değmesin, yazının içinden geçmesin. Yazıyı bir şeklin içine koyacaksan tamamen içine al ve kenarına en az yazı boyunun %10'u kadar pay bırak; şeklin dışındaysa arada en az yazı boyunun %10'u kadar boşluk olsun. Alt çizgi, inen harflerin (ç, ş, ğ, g, j, p, q, y) altına yazı boyunun en az %15'i kadar boşlukla çizilsin.
+- Simge: hazır şekillerin (damla, yaprak, kalp, yıldız…) üstüne çizgi ya da başka şekil bindirerek yeni simge yapmaya çalışma; şekli tek başına, temiz kullan.
 - Renk: bir şekli ya da yazıyı hemen arkasındaki renkle aynı veya çok yakın renkte yapma (görünmez olur). Tıp, eczane, sağlık işlerinde artı işareti için "arti" şeklini kullan; kutulardan simge çizmeye çalışma.
 - Yazı uydurma: müşterinin vermediği hiçbir cümle, slogan, alt başlık, telefon, adres, tarih, fiyat veya unvan ekleme. Müşteri yazı vermediyse yalnızca istediği ana kelimeyi/başlığı kullan ya da yazısız grafik kompozisyon yap.
-- Ölçek ve doluluk (afiş, poster, branda, mesh, folyo, one way vision, foreks, fotoblok, roll-up gibi uzaktan görülen işler): ana başlık güvenli alan genişliğinin %65–85'ini kaplasın; telefon ve önemli bilgi (tarih, saat, yer) ana başlık boyutunun en az %40'ı, diğer ikinci yazılar en az %30'u olsun; yazı ve şekillerden oluşan içerik bloğu güvenli alan yüksekliğinin en az %60'ını kullansın, alanın büyük kısmı boş kalmasın. Uzun başlığı küçültmek yerine iki satıra böl. Dikey ve uzun ölçülerde içeriği yüksekliğe yay. Kartvizit, davetiye ve sticker gibi yakından bakılan küçük işlerde bu oranlar zorunlu değildir ama yazılar okunaklı kalsın.
+- Ölçek ve doluluk (afiş, poster, branda, mesh, folyo, one way vision, foreks, fotoblok, roll-up gibi uzaktan görülen işler): ana başlık güvenli alan genişliğinin %65–85'ini kaplasın; telefon ana başlık boyutunun en az %50'si, önemli bilgi (tarih, saat, yer) en az %40'ı, diğer ikinci yazılar en az %30'u olsun; yazı ve şekillerden oluşan içerik bloğu güvenli alan yüksekliğinin en az %60'ını kullansın, alanın büyük kısmı boş kalmasın. Uzun başlığı küçültmek yerine iki satıra böl. Dikey ve uzun ölçülerde içeriği yüksekliğe yay. Kartvizit, davetiye ve sticker gibi yakından bakılan küçük işlerde bu oranlar zorunlu değildir ama yazılar okunaklı kalsın.
 - Uzaktan görülen ve delikli malzemelerde (mesh, one way vision, branda) çok ince yazı tipi (Great Vibes, Allura, Parisienne gibi el yazıları ince kalır), 1 mm'den ince çizgi ve küçük dağınık süsler (yıldız, nokta, konfeti) kullanma; güçlü kontrast kullan.
 - "soguk-dtf-baski" (UV DTF) ve "sicak-dtf-baski" (tişört transfer) ürünlerinde zemin YOKTUR, baskı şeffaf zeminlidir: "zemin" alanını "#FFFFFF" yaz ama tasarımı tüm alanı kaplayan dikdörtgen kutu olmadan, kendi içinde kapalı tek bir blok (rozet, etiket şekli, kalın tipografi) olarak kur. Tasarımdan kopuk, havada duran küçük süsler (minik yıldız, nokta, konfeti) koyma; süsler ana bloğa değsin. Çizgiler en az 1 mm olsun.
 - "folyo-yazi-kesim" ürününde ek kurallar: her yazının "boyut" değeri en az 75 mm olsun (harf yüksekliği ≈5 cm, kesilebilir en küçük boy); yalnızca kalın, sade yazı tipleri kullan (Oswald, Montserrat ya da Poppins kalın, Playfair Display kalın); el yazısı ve ince serif kullanma; çizgi kalınlığı en az 3 mm; 15 mm'den küçük şekil ve tek başına küçük süs (yıldız, nokta) kullanma.`;
@@ -141,6 +142,11 @@ function sekilIci(o) {
 }
 const kesisim = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
 const kucukHarf = (t) => String(t).toLocaleLowerCase('tr-TR');
+// İstekte tırnak içinde yazı varsa ilk iki noktadan önceki kısım tarif sayılır ("Mağaza içi kampanya panosu: "2 al 1 öde"" → "kampanya" basılacak yazı değil)
+export function tarifsiz(istek) {
+  const t = String(istek || ''), ilkTirnak = t.search(/["“”«»]/), ikiNokta = t.indexOf(':');
+  return ilkTirnak >= 0 && ikiNokta >= 0 && ikiNokta < ilkTirnak ? t.slice(ikiNokta + 1) : t;
+}
 const KELIME = /[a-zçğıöşüâîû0-9]+/g;
 export function denetle(d, G, Y, urun, kaynak) {
   const sorun = [], yazilar = d.ogeler.filter((o) => o.tur === 'yazi');
@@ -177,7 +183,7 @@ export function denetle(d, G, Y, urun, kaynak) {
   });
   if (!/^(kartvizit|davetiye|sticker|soguk-dtf|sicak-dtf|duvar)/.test(urun) && yazilar.length) {
     const enb = Math.max(...kutular.map((k) => k.b));
-    yazilar.forEach((o, i) => { if (/\d{3}[\s\d]{6,}/.test(o.metin) && kutular[i].b < enb * 0.38) sorun.push(`telefon "${o.metin}" çok küçük; ana başlığın en az %40'ı boyutunda olsun`); });
+    yazilar.forEach((o, i) => { if (/\d{3}[\s\d]{6,}/.test(o.metin) && kutular[i].b < enb * 0.45) sorun.push(`telefon "${o.metin}" çok küçük; ana başlığın en az %50'si boyutunda olsun`); });
     yazilar.forEach((o, i) => { if (kutular[i].b < enb * 0.3) sorun.push(`"${o.metin}" yazısı uzaktan okunmayacak kadar küçük; ana başlığın en az %35'i boyutunda olsun, gerekirse iki satıra böl`); });
   }
   return [...new Set(sorun)].slice(0, 8);
@@ -300,7 +306,7 @@ export default async (req) => {
     if ((ilk.kod === 'acik-yaz' || ilk.kod === 'hazirlanamadi') && Date.now() - t0 < 20000) ilk = await iste(mesaj);
     if (!ilk.taslaklar || !tek) return ilk;
     // Kalite denetimi: üst üste binen yazı/şekil, tekrar eden yazı, uydurma kelime, küçük telefon. Sorun varsa bir kez düzelttirilir.
-    const kaynakMetin = [istek, degisiklik, arkaIstek, onceki ? JSON.stringify(onceki) : '', onYuz ? JSON.stringify(onYuz) : ''].join(' ');
+    const kaynakMetin = [tarifsiz(istek), degisiklik, arkaIstek, onceki ? JSON.stringify(onceki) : '', onYuz ? JSON.stringify(onYuz) : ''].join(' ');
     const sorunlar = denetle(ilk.taslaklar[0], G, Y, urun, kaynakMetin);
     if (!sorunlar.length || Date.now() - t0 > 25000) return ilk;
     const duzelt = await iste(bilgi + `\n\nBu düzende şu sorunlar var:\n- ${sorunlar.join('\n- ')}\n\nDüzen:\n${JSON.stringify(ilk.taslaklar[0])}\n\nYalnızca bu sorunları düzelt (gerekirse yazıları/şekilleri taşı, küçült ya da şekli kaldır); renkleri, yazı tiplerini ve genel tasarımı koru. Tek düzen döndür: {"ad":..,"zemin":..,"ogeler":[..]}`);
