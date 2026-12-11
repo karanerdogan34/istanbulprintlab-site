@@ -59,6 +59,7 @@ Kurallar:
 - Bilinen markaların logosunu, amblemini, karakterini taklit etme; başka bir markanın adını müşterinin markası gibi kullanma. Yasa dışı, nefret içeren, müstehcen içerik üretme; böyle bir istekte {"hata":"uygun-degil"} döndür.
 - "folyo-yazi-kesim" ürününde zemin "#FFFFFF" olur ve yalnızca TEK RENK yazı/şekil kullanılır (kesim plotteri renk basmaz); görsel ve saydamlık kullanma.
 - Duvar kâğıdında MUTLAKA "desen" öğesiyle tekrar eden, dolgun bir desen kur (hücre 150–400 mm; motifler hücrenin yaklaşık %30–60'ını doldursun; zemin ile motif arasında net renk farkı olsun, soluk üstüne soluk kullanma). Yazıyı yalnızca istenirse kullan.
+- İsteğin tarifi tasarıma yazı olarak konmaz: "kurumsal duyuru afişi", "sade", "renkli", "düğün davetiyesi", "kampanya panosu" gibi müşterinin ne istediğini anlatan sözler yazılmaz; yalnızca tırnak içindeki ya da açıkça yazılması istenen bilgiler (ad, başlık, tarih, saat, yer, telefon) yazılır.
 - Yazı uydurma: müşterinin vermediği hiçbir cümle, slogan, alt başlık, telefon, adres, tarih, fiyat veya unvan ekleme. Müşteri yazı vermediyse yalnızca istediği ana kelimeyi/başlığı kullan ya da yazısız grafik kompozisyon yap.
 - Ölçek ve doluluk (afiş, poster, branda, mesh, folyo, one way vision, foreks, fotoblok, roll-up gibi uzaktan görülen işler): ana başlık güvenli alan genişliğinin %65–85'ini kaplasın; telefon ve önemli bilgi (tarih, saat, yer) ana başlık boyutunun en az %40'ı, diğer ikinci yazılar en az %30'u olsun; yazı ve şekillerden oluşan içerik bloğu güvenli alan yüksekliğinin en az %60'ını kullansın, alanın büyük kısmı boş kalmasın. Uzun başlığı küçültmek yerine iki satıra böl. Dikey ve uzun ölçülerde içeriği yüksekliğe yay. Kartvizit, davetiye ve sticker gibi yakından bakılan küçük işlerde bu oranlar zorunlu değildir ama yazılar okunaklı kalsın.
 - Uzaktan görülen ve delikli malzemelerde (mesh, one way vision, branda) çok ince yazı tipi (Great Vibes, Allura, Parisienne gibi el yazıları ince kalır), 1 mm'den ince çizgi ve küçük dağınık süsler (yıldız, nokta, konfeti) kullanma; güçlü kontrast kullan.
@@ -143,7 +144,7 @@ export function denetle(d, G, Y, urun, kaynak) {
       const ka = kesisim(k, s), ya = (k.x2 - k.x1) * (k.y2 - k.y1), ustte = sira.get(o) > sira.get(yazilar[i]);
       // yazının üstüne çizilen şekil her zaman sorun; arkadaki şekil soluk değilse ve yazıyı kısmen kesiyorsa sorun
       const sa = (s.x2 - s.x1) * (s.y2 - s.y1);
-      if ((ustte && ka > ya * 0.03 && !soluk) || (!ustte && !soluk && (ka > ya * 0.15 || ka > sa * 0.3) && !icinde(k, s))) sorun.push(`bir şekil (${o.tur === 'sekil' ? o.ad : o.tur}) "${yazilar[i].metin}" yazısının bir kısmının üstüne ya da altına taşıyor; şekli yazıdan tamamen ayır ya da yazıyı şeklin tamamen içine al`);
+      if ((ustte && ka > ya * 0.03 && !soluk) || (!ustte && !soluk && (ka > ya * 0.04 || ka > sa * 0.12) && !icinde(k, s))) sorun.push(`bir şekil (${o.tur === 'sekil' ? o.ad : o.tur}) "${yazilar[i].metin}" yazısının bir kısmının üstüne ya da altına taşıyor; şekli yazıdan tamamen ayır ya da yazıyı şeklin tamamen içine al`);
     });
   });
   const gorulen = {};
@@ -156,7 +157,7 @@ export function denetle(d, G, Y, urun, kaynak) {
   if (!/^(kartvizit|davetiye|sticker|soguk-dtf|sicak-dtf|duvar)/.test(urun) && yazilar.length) {
     const enb = Math.max(...yazilar.map((o) => o.boyut));
     yazilar.forEach((o) => { if (/\d{3}[\s\d]{6,}/.test(o.metin) && o.boyut < enb * 0.38) sorun.push(`telefon "${o.metin}" çok küçük; ana başlığın en az %40'ı boyutunda olsun`); });
-    yazilar.forEach((o) => { if (o.boyut < enb * 0.22) sorun.push(`"${o.metin}" yazısı uzaktan okunmayacak kadar küçük; ana başlığın en az %30'u boyutunda olsun`); });
+    yazilar.forEach((o) => { if (o.boyut < enb * 0.28) sorun.push(`"${o.metin}" yazısı uzaktan okunmayacak kadar küçük; ana başlığın en az %30'u boyutunda olsun`); });
   }
   return [...new Set(sorun)].slice(0, 8);
 }

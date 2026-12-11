@@ -180,7 +180,7 @@
     var sekilCakisan = false;
     function kes(a, b) { return Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1)); }
     function icinde(k, s) { if (s.d) { var r = s.d.r * 10; return Math.hypot((k.x1 + k.x2) / 2 - s.d.cx * 10, (k.y1 + k.y2) / 2 - s.d.cy * 10) <= r * 0.55 && k.x1 >= s.x1 && k.x2 <= s.x2 && k.y1 >= s.y1 && k.y2 <= s.y2; } return k.x1 >= s.x1 - 5 && k.x2 <= s.x2 + 5 && k.y1 >= s.y1 - 5 && k.y2 <= s.y2 + 5; }
-    sekilK.forEach(function (s) { if (s.soluk) return; var sa = (s.x2 - s.x1) * (s.y2 - s.y1); yaziK.forEach(function (k) { var ka = kes(k, s), ya = (k.x2 - k.x1) * (k.y2 - k.y1); if ((s.sira > k.sira && ka > ya * 0.03) || (s.sira < k.sira && (ka > ya * 0.15 || ka > sa * 0.3) && !icinde(k, s))) sekilCakisan = true; }); });
+    sekilK.forEach(function (s) { if (s.soluk) return; var sa = (s.x2 - s.x1) * (s.y2 - s.y1); yaziK.forEach(function (k) { var ka = kes(k, s), ya = (k.x2 - k.x1) * (k.y2 - k.y1); if ((s.sira > k.sira && ka > ya * 0.03) || (s.sira < k.sira && (ka > ya * 0.04 || ka > sa * 0.12) && !icinde(k, s))) sekilCakisan = true; }); });
     var fFil = olculer[anahtar(FILIGRAN)];
     if (sec.filigran && sec.yaziYol && fFil) {
       var adim2 = Math.max(W, H) / 3.2, fb2 = Math.max(W, H) / 40, yollar = [];
