@@ -107,6 +107,75 @@ export function duzenSuz(d, G, Y, gorseller, seffaf, ic) {
   return cikti;
 }
 
+// ---- Kalite denetimi (sunucuda, yaklaşık ölçülerle). Yazı genişliği fontsuz tahmin edilir; motor sığmayanı zaten küçültür.
+const DAR = { 'Oswald': 0.45, 'Josefin Sans': 0.55, 'Great Vibes': 0.45, 'Allura': 0.45, 'Parisienne': 0.5, 'Dancing Script': 0.5, 'Playfair Display': 0.56, 'Cormorant Garamond': 0.5 };
+function yaziKutu(o) {
+  const buyuk = o.metin === o.metin.toLocaleUpperCase('tr-TR') ? 1.12 : 1;
+  const w = Math.min(o.genislik || 1e9, o.metin.length * o.boyut * (DAR[o.font] || 0.6) * buyuk * (o.kalin ? 1.06 : 1));
+  const x1 = o.hiza === 'orta' ? o.x - w / 2 : o.hiza === 'sag' ? o.x - w : o.x;
+  return { x1, x2: x1 + w, y1: o.y - o.boyut * 0.72, y2: o.y + o.boyut * 0.18 };
+}
+function sekilKutu(o) {
+  if (o.tur === 'daire') return { x1: o.cx - o.r, x2: o.cx + o.r, y1: o.cy - o.r, y2: o.cy + o.r, daire: o };
+  if (o.tur === 'kutu' || o.tur === 'sekil') return { x1: o.x, x2: o.x + o.w, y1: o.y, y2: o.y + o.h };
+  return null;
+}
+const kesisim = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+function icinde(k, s) { // yazı kutusu şeklin içinde mi (dairede: yazı ortası merkeze yakın ve kutu çemberin karesi içinde)
+  if (s.daire) { const d = s.daire; return Math.hypot((k.x1 + k.x2) / 2 - d.cx, (k.y1 + k.y2) / 2 - d.cy) <= d.r * 0.55 && k.x1 >= s.x1 && k.x2 <= s.x2 && k.y1 >= s.y1 && k.y2 <= s.y2; }
+  return k.x1 >= s.x1 - 1 && k.x2 <= s.x2 + 1 && k.y1 >= s.y1 - 1 && k.y2 <= s.y2 + 1;
+}
+const kucukHarf = (t) => String(t).toLocaleLowerCase('tr-TR');
+export function denetle(d, G, Y, urun, kaynak) {
+  const sorun = [], yazilar = d.ogeler.filter((o) => o.tur === 'yazi');
+  const kutular = yazilar.map(yaziKutu);
+  for (let i = 0; i < kutular.length; i++) for (let k = i + 1; k < kutular.length; k++) {
+    const a = kutular[i], b = kutular[k], ka = kesisim(a, b);
+    if (ka > 0.08 * Math.min((a.x2 - a.x1) * (a.y2 - a.y1), (b.x2 - b.x1) * (b.y2 - b.y1))) sorun.push(`"${yazilar[i].metin}" ile "${yazilar[k].metin}" yazıları üst üste biniyor`);
+  }
+  const alan = G * Y;
+  const sira = new Map(d.ogeler.map((o, i) => [o, i]));
+  d.ogeler.forEach((o) => {
+    const s = sekilKutu(o); if (!s || o.desen) return;
+    if ((s.x2 - s.x1) * (s.y2 - s.y1) > alan * 0.5) return; // zemin gibi büyük kutu
+    const soluk = o.saydamlik != null && o.saydamlik <= 0.35; // hafif arka plan süsü
+    kutular.forEach((k, i) => {
+      const ka = kesisim(k, s), ya = (k.x2 - k.x1) * (k.y2 - k.y1), ustte = sira.get(o) > sira.get(yazilar[i]);
+      // yazının üstüne çizilen şekil her zaman sorun; arkadaki şekil soluk değilse ve yazıyı kısmen kesiyorsa sorun
+      if ((ustte && ka > ya * 0.03 && !soluk) || (!ustte && !soluk && ka > ya * 0.15 && !icinde(k, s))) sorun.push(`bir şekil (${o.tur === 'sekil' ? o.ad : o.tur}) "${yazilar[i].metin}" yazısının bir kısmının üstüne ya da altına taşıyor; şekli yazıdan tamamen ayır ya da yazıyı şeklin tamamen içine al`);
+    });
+  });
+  const gorulen = {};
+  yazilar.forEach((o) => { const t = kucukHarf(o.metin).trim(); if (gorulen[t]) sorun.push(`"${o.metin}" yazısı iki kez kullanılmış; birini kaldır`); gorulen[t] = 1; });
+  const kay = kucukHarf(kaynak);
+  yazilar.forEach((o) => {
+    const uyd = (kucukHarf(o.metin).match(/[a-zçğıöşüâîû]{3,}/g) || []).filter((w) => !kay.includes(w));
+    if (uyd.length) sorun.push(`"${o.metin}" yazısında müşterinin yazmadığı kelime var (${uyd.join(', ')}); müşterinin vermediği yazıyı kaldır`);
+  });
+  if (!/^(kartvizit|davetiye|sticker|soguk-dtf|sicak-dtf|duvar)/.test(urun) && yazilar.length) {
+    const enb = Math.max(...yazilar.map((o) => o.boyut));
+    yazilar.forEach((o) => { if (/\d{3}[\s\d]{6,}/.test(o.metin) && o.boyut < enb * 0.38) sorun.push(`telefon "${o.metin}" çok küçük; ana başlığın en az %40'ı boyutunda olsun`); });
+  }
+  return [...new Set(sorun)].slice(0, 8);
+}
+// Ürün kuralları (kesin): folyo yazı kesimde kalın yazı, en az 75 mm yazı, 3 mm çizgi, 15 mm şekil; DTF'de çizgi en az 1 mm
+const KESIM_FONT = ['Oswald', 'Montserrat', 'Poppins', 'Playfair Display', 'Roboto', 'Open Sans', 'Raleway', 'Merriweather', 'Lora'];
+export function kurallaUydur(d, urun) {
+  if (!d) return d;
+  const uygula = (L) => (L || []).forEach((o) => {
+    if (urun === 'folyo-yazi-kesim') {
+      if (o.tur === 'yazi') { o.kalin = true; if (!KESIM_FONT.includes(o.font)) o.font = 'Oswald'; o.boyut = Math.max(o.boyut, 75); }
+      if (o.tur === 'cizgi' || o.tur === 'cerceve') o.kalinlik = Math.max(o.kalinlik, 3);
+    }
+    if (/^(soguk|sicak)-dtf-/.test(urun) && (o.tur === 'cizgi' || o.tur === 'cerceve')) o.kalinlik = Math.max(o.kalinlik, 1);
+    if (o.tur === 'desen') uygula(o.ogeler);
+  });
+  uygula(d.ogeler);
+  if (urun === 'folyo-yazi-kesim') d.ogeler = d.ogeler.filter((o) => !((o.tur === 'sekil' && Math.min(o.w, o.h) < 15) || (o.tur === 'daire' && o.r < 7.5)));
+  if (d.arka) uygula(d.arka.ogeler);
+  return d.ogeler.length ? d : null;
+}
+
 function jsonCikar(metin) {
   const a = metin.indexOf('{'), b = metin.lastIndexOf('}');
   if (a < 0 || b <= a) return null;
@@ -171,30 +240,41 @@ export default async (req) => {
   // Yapay zekâ isteği 55 sn'de kesilir (akışlı fonksiyon sınırı 60 sn).
   // Sonnet 5.5'te düşünme (adaptive) varsayılan olarak açıktır ve düşünme jetonları max_tokens'tan düşer; düşük sınırda JSON
   // yarıda kalıyordu. Düşünme açık, efor "low" (süre/maliyet dengesi; TASARIM_EFOR ile değişir), sınır 8000.
-  const uret = async () => {
+  // Yapay zekâya tek istek: düzen(ler) ya da { kod } döner. Gerçek harcama sayaca yazılır.
+  let ilkPay = pay;
+  const iste = async (icerik) => {
     let r, j;
     try {
       r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST', signal: AbortSignal.timeout(55000),
+        method: 'POST', signal: AbortSignal.timeout(50000),
         headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 8000 : 12000, thinking: { type: 'adaptive' }, output_config: { effort: process.env.TASARIM_EFOR || 'low' }, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
+        body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 8000 : 12000, thinking: { type: 'adaptive' }, output_config: { effort: process.env.TASARIM_EFOR || 'low' }, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: icerik }] }),
       });
       j = await r.json();
     } catch (_) { return { kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }; }
     if (!r.ok) { console.error('tasarim-ai', r.status, j && j.error && j.error.message); return { kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.' }; }
-
     // Gerçek harcamayı kaydet (sent cinsinden, yukarı yuvarlanır); önceden ayrılan payın üstündeyse fark eklenir
     const u = j.usage || {}, sent = Math.ceil(((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * ONBELLEK_YAZ + (u.cache_read_input_tokens || 0) * ONBELLEK_OKU) * FIYAT_GIRDI / 1e4 + (u.output_tokens || 0) * FIYAT_CIKTI / 1e4);
-    if (sent > pay) await sayacArtir('tasarim/butce/' + ay, sent - pay, AYLIK_SENT * 2);
-
+    if (sent > ilkPay) await sayacArtir('tasarim/butce/' + ay, sent - ilkPay, AYLIK_SENT * 2);
+    ilkPay = 0; // ikinci (düzeltme) isteğinin tamamı ayrıca sayılır
     const metin = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
     const cevap = jsonCikar(metin);
     if (cevap && cevap.hata) return { kod: 'uygun-degil', message: 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.' };
-    const ham = onceki ? [cevap] : (cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : cevap && Array.isArray(cevap.ogeler) ? [cevap] : []); // model sarmalayıcıyı unutup tek düzen dönerse de kabul edilir
-    const taslaklar = ham.map((d) => duzenSuz(d, G, Y, gorseller, seffaf)).filter(Boolean).slice(0, 3);
-    if (!taslaklar.length) console.error('tasarim-ai bos', j.stop_reason, metin.length, metin.slice(0, 200));
-    if (!taslaklar.length) return { kod: 'acik-yaz', message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' };
+    const ham = cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : cevap && Array.isArray(cevap.ogeler) ? [cevap] : []; // model sarmalayıcıyı unutup tek düzen dönerse de kabul edilir
+    const taslaklar = ham.map((d) => kurallaUydur(duzenSuz(d, G, Y, gorseller, seffaf), urun)).filter(Boolean).slice(0, 3);
+    if (!taslaklar.length) { console.error('tasarim-ai bos', j.stop_reason, metin.length, metin.slice(0, 200)); return { kod: 'acik-yaz', message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' }; }
     return { taslaklar };
+  };
+  const uret = async () => {
+    const ilk = await iste(mesaj);
+    if (!ilk.taslaklar || !tek) return ilk;
+    // Kalite denetimi: üst üste binen yazı/şekil, tekrar eden yazı, uydurma kelime, küçük telefon. Sorun varsa bir kez düzelttirilir.
+    const kaynakMetin = [istek, degisiklik, arkaIstek, onceki ? JSON.stringify(onceki) : '', onYuz ? JSON.stringify(onYuz) : ''].join(' ');
+    const sorunlar = denetle(ilk.taslaklar[0], G, Y, urun, kaynakMetin);
+    if (!sorunlar.length) return ilk;
+    const duzelt = await iste(bilgi + `\n\nBu düzende şu sorunlar var:\n- ${sorunlar.join('\n- ')}\n\nDüzen:\n${JSON.stringify(ilk.taslaklar[0])}\n\nYalnızca bu sorunları düzelt (gerekirse yazıları/şekilleri taşı, küçült ya da şekli kaldır); renkleri, yazı tiplerini ve genel tasarımı koru. Tek düzen döndür: {"ad":..,"zemin":..,"ogeler":[..]}`);
+    if (!duzelt.taslaklar) return ilk;
+    return denetle(duzelt.taslaklar[0], G, Y, urun, kaynakMetin).length <= sorunlar.length ? duzelt : ilk;
   };
   const enc = new TextEncoder();
   const govde = new ReadableStream({
