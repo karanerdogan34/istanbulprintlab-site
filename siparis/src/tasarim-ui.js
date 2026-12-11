@@ -333,7 +333,7 @@
       b.onclick = kapa; UD.addEventListener('keydown', kapa, true); D.addEventListener('keydown', kapa, true); UD.body.appendChild(b);
     };
     if ($('tDama')) $('tDama').onclick = function () { koyuDama = !koyuDama; aiCiz(); };
-    if ($('tOto')) $('tOto').onclick = function () { gonder('Yazılar birbirinin üstüne binmesin ve kenarlardan güvenli uzaklıkta dursun; bunun dışında hiçbir şeyi değiştirme.', true); };
+    if ($('tOto')) $('tOto').onclick = function () { gonder(OTO_DUZELT, true); };
     if ($('tArkaya')) $('tArkaya').onclick = function () { Y.aktif = 'arka'; aiCiz(); var m = $('tMesaj'); if (m) m.focus(); };
     if ($('tArkaBos')) $('tArkaBos').onclick = function () { var on = guncel('on'); Y.arka.push({zemin: on.zemin, ogeler: []}); ySakla(); aiCiz(); };
     if ($('tOnay')) $('tOnay').onclick = function () {
@@ -359,6 +359,7 @@
     'uygun-degil': 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.',
     'acik-yaz': 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.'
   };
+  var OTO_DUZELT = 'Yazılar birbirinin üstüne binmesin; hiçbir şekil yazıların üstüne binmesin ya da yazıyı kesmesin (yazıyı şeklin tamamen içine al ya da şekli yazıdan ayır); her şey kenarlardan güvenli uzaklıkta dursun. Bunun dışında hiçbir şeyi değiştirme.';
   var ZAMAN_SINIRI = 90000; // 90 sn içinde cevap gelmezse istek kesilir, müşteri tekrar deneyebilir
   function istek(veri) {
     var ac = window.AbortController ? new AbortController() : null, zs = ac ? setTimeout(function () { ac.abort(); }, ZAMAN_SINIRI) : 0;
@@ -384,10 +385,19 @@
     if (!oto) Y.sohbet.push({kim: 'siz', metin: t, yuz: yuz});
     Y.bekliyor = true; Y.hata = ''; Y.silOnay = false; aiCiz();
     var bas = Date.now(), saat = setInterval(function () { var e = $('tSure'); if (!Y.bekliyor) return clearInterval(saat); if (e) { var sn = Math.round((Date.now() - bas) / 1000); e.textContent = Math.floor(sn / 60) + ':' + ('0' + sn % 60).slice(-2); } }, 1000); // süre dilden bağımsız 0:12 biçiminde
+    // Gelen tasarım sitenin kendi ölçüsüyle denetlenir; yazı/şekil çakışması ya da kenara taşma varsa müşteri görmeden
+    // bir kez ücretsiz otomatik düzeltme istenir (hak düşmez). Düzeltme başarısız olursa ilk tasarım gösterilir.
+    function denetle(dd) { var r = T.svg(dd, sec(o, {})); return r.cakisan || r.tasan || r.sekilCakisan; }
     istek(v).then(function (j) {
       return T.hazirla(j.taslaklar).then(function () {
+        var dd = j.taslaklar[0];
+        if (oto || !denetle(dd)) return dd;
+        var v2 = temelVeri(o); v2.onceki = dd; v2.degisiklik = OTO_DUZELT;
+        if (yuz === 'arka') { v2.arkaYuz = true; v2.on = guncel('on'); }
+        return istek(v2).then(function (j2) { return T.hazirla(j2.taslaklar).then(function () { return denetle(j2.taslaklar[0]) && !denetle(dd) ? dd : j2.taslaklar[0]; }); }, function () { return dd; });
+      }).then(function (dd) {
         Y.bekliyor = false; if (!ucretsiz) { S.degisiklik++; sayacSakla(); }
-        Y[yuz].push(j.taslaklar[0]); ySakla();
+        Y[yuz].push(dd); ySakla();
         aiCiz();
       });
     }).catch(function (e) { Y.bekliyor = false; Y.hata = e.message; aiCiz(); });

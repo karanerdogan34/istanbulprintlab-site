@@ -134,7 +134,9 @@
         }
       }
     });
-    liste.forEach(function (o) {
+    var yaziK = [], sekilK = []; // şekil–yazı çakışması denetimi için (sıra numarasıyla)
+    liste.forEach(function (o, sira) {
+      if (!o.desen && (o.tur === 'daire' || o.tur === 'sekil' || o.tur === 'kutu')) { var bb = o.tur === 'daire' ? {x1: (o.cx - o.r) * 10, x2: (o.cx + o.r) * 10, y1: (o.cy - o.r) * 10, y2: (o.cy + o.r) * 10, d: o} : {x1: o.x * 10, x2: (o.x + o.w) * 10, y1: o.y * 10, y2: (o.y + o.h) * 10}; bb.sira = sira; bb.soluk = o.saydamlik != null && o.saydamlik <= 0.35; if ((bb.x2 - bb.x1) * (bb.y2 - bb.y1) < W * H * 0.5) sekilK.push(bb); }
       if (o.tur === 'kutu' && !(o.yaricap > 0)) {
         var t = tasir(o);
         ic.push('<rect x="' + n(t.x) + '" y="' + n(t.y) + '" width="' + n(t.w) + '" height="' + n(t.h) + '" style="' + stil(o) + '"/>');
@@ -161,6 +163,7 @@
         var x = o.x * 10, sol = o.hiza === 'orta' ? x - gen * 5 : o.hiza === 'sag' ? x - gen * 10 : x;
         if (!o.desen && (sol < g - 1 || sol + gen * 10 > W - g + 1 || o.y * 10 - boyut * 7 < gUst - 1 || o.y * 10 > H - gAlt + 1)) tasan = true; // desen kopyaları kenardan taşabilir
         var kb = {x1: sol, x2: sol + gen * 10, y1: o.y * 10 - boyut * 7.2, y2: o.y * 10 + boyut * 1.8};
+        if (!o.desen) yaziK.push({x1: kb.x1, x2: kb.x2, y1: o.y * 10 - boyut * 7.2, y2: o.y * 10 + boyut * 1.5, sira: sira});
         if (!o.desen) { kutular.forEach(function (k) { if (kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2) cakisan = true; }); kutular.push(kb); }
         var fk = anahtar(o);
         // resme çevirmek için yazılar yola dönüştürülür (tarayıcı SVG resminde font yüklemez); Arapça her zaman yol olarak çizilir
@@ -173,6 +176,11 @@
           ';fill:' + o.renk + (o.hiza === 'orta' ? ';text-anchor:middle' : o.hiza === 'sag' ? ';text-anchor:end' : '') + '">' + esc(o.metin) + '</text>');
       }
     });
+    // Şekil yazının üstüne biniyor ya da yazıyı kısmen kesiyorsa (yazı şeklin tamamen içinde değilse) "sekilCakisan"
+    var sekilCakisan = false;
+    function kes(a, b) { return Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1)); }
+    function icinde(k, s) { if (s.d) { var r = s.d.r * 10; return Math.hypot((k.x1 + k.x2) / 2 - s.d.cx * 10, (k.y1 + k.y2) / 2 - s.d.cy * 10) <= r * 0.55 && k.x1 >= s.x1 && k.x2 <= s.x2 && k.y1 >= s.y1 && k.y2 <= s.y2; } return k.x1 >= s.x1 - 5 && k.x2 <= s.x2 + 5 && k.y1 >= s.y1 - 5 && k.y2 <= s.y2 + 5; }
+    sekilK.forEach(function (s) { if (s.soluk) return; var sa = (s.x2 - s.x1) * (s.y2 - s.y1); yaziK.forEach(function (k) { var ka = kes(k, s), ya = (k.x2 - k.x1) * (k.y2 - k.y1); if ((s.sira > k.sira && ka > ya * 0.03) || (s.sira < k.sira && (ka > ya * 0.15 || ka > sa * 0.3) && !icinde(k, s))) sekilCakisan = true; }); });
     var fFil = olculer[anahtar(FILIGRAN)];
     if (sec.filigran && sec.yaziYol && fFil) {
       var adim2 = Math.max(W, H) / 3.2, fb2 = Math.max(W, H) / 40, yollar = [];
@@ -187,7 +195,7 @@
         '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#FFF;opacity:.10"><g transform="translate(2 2)">' + satir.join('') + '</g></g>');
     }
     var vb = sec.tasmaGoster ? (-T) + ' ' + (-T) + ' ' + (W + 2 * T) + ' ' + (H + 2 * T) : '0 0 ' + W + ' ' + H;
-    return {svg: '<svg viewBox="' + vb + '"' + (duzen.zemin === 'seffaf' ? ' data-zeminsiz="1"' : '') + ' xmlns="http://www.w3.org/2000/svg" role="img" direction="ltr" style="direction:ltr;unicode-bidi:isolate">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan};
+    return {svg: '<svg viewBox="' + vb + '"' + (duzen.zemin === 'seffaf' ? ' data-zeminsiz="1"' : '') + ' xmlns="http://www.w3.org/2000/svg" role="img" direction="ltr" style="direction:ltr;unicode-bidi:isolate">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan, sekilCakisan: sekilCakisan};
   }
 
   // Baskı PDF'i: filigransız SVG → IPLKartvizitPDF (her ölçü)

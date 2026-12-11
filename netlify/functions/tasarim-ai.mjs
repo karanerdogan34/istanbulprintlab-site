@@ -142,7 +142,8 @@ export function denetle(d, G, Y, urun, kaynak) {
     kutular.forEach((k, i) => {
       const ka = kesisim(k, s), ya = (k.x2 - k.x1) * (k.y2 - k.y1), ustte = sira.get(o) > sira.get(yazilar[i]);
       // yazının üstüne çizilen şekil her zaman sorun; arkadaki şekil soluk değilse ve yazıyı kısmen kesiyorsa sorun
-      if ((ustte && ka > ya * 0.03 && !soluk) || (!ustte && !soluk && ka > ya * 0.15 && !icinde(k, s))) sorun.push(`bir şekil (${o.tur === 'sekil' ? o.ad : o.tur}) "${yazilar[i].metin}" yazısının bir kısmının üstüne ya da altına taşıyor; şekli yazıdan tamamen ayır ya da yazıyı şeklin tamamen içine al`);
+      const sa = (s.x2 - s.x1) * (s.y2 - s.y1);
+      if ((ustte && ka > ya * 0.03 && !soluk) || (!ustte && !soluk && (ka > ya * 0.15 || ka > sa * 0.3) && !icinde(k, s))) sorun.push(`bir şekil (${o.tur === 'sekil' ? o.ad : o.tur}) "${yazilar[i].metin}" yazısının bir kısmının üstüne ya da altına taşıyor; şekli yazıdan tamamen ayır ya da yazıyı şeklin tamamen içine al`);
     });
   });
   const gorulen = {};
@@ -155,6 +156,7 @@ export function denetle(d, G, Y, urun, kaynak) {
   if (!/^(kartvizit|davetiye|sticker|soguk-dtf|sicak-dtf|duvar)/.test(urun) && yazilar.length) {
     const enb = Math.max(...yazilar.map((o) => o.boyut));
     yazilar.forEach((o) => { if (/\d{3}[\s\d]{6,}/.test(o.metin) && o.boyut < enb * 0.38) sorun.push(`telefon "${o.metin}" çok küçük; ana başlığın en az %40'ı boyutunda olsun`); });
+    yazilar.forEach((o) => { if (o.boyut < enb * 0.22) sorun.push(`"${o.metin}" yazısı uzaktan okunmayacak kadar küçük; ana başlığın en az %30'u boyutunda olsun`); });
   }
   return [...new Set(sorun)].slice(0, 8);
 }
