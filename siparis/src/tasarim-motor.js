@@ -169,13 +169,16 @@
         var inen = /[gjpqyçşğ,;]/.test(o.metin) ? 0.22 : 0.04;
         var yk = {x1: kb.x1 / 10, x2: kb.x2 / 10, y1: o.y - boyut * 0.7, y2: o.y + boyut * inen, sira: sira, b: boyut, tek: o.metin.trim().length <= 1, m: o.metin};
         var fo = olculer[anahtar(o)];
-        if (fo && !ARAP.test(o.metin)) { try { var gb = fo.getPath(o.metin, kb.x1 / 10, o.y, boyut, {kerning: true}).getBoundingBox(); if (gb.x2 > gb.x1) { yk.x1 = gb.x1; yk.x2 = gb.x2; yk.y1 = gb.y1; yk.y2 = gb.y2; } } catch (e) {} } // harflerin gerçek sınırı
+        if (fo && !ARAP.test(o.metin)) { try { var gb = fo.getPath(o.metin, kb.x1 / 10, o.y, boyut, {kerning: true}).getBoundingBox(); if (gb.x2 > gb.x1) { yk.x1 = gb.x1; yk.x2 = gb.x2; yk.y1 = gb.y1; yk.y2 = gb.y2; kb = {x1: gb.x1 * 10, x2: gb.x2 * 10, y1: gb.y1 * 10, y2: gb.y2 * 10}; } } catch (e) {} } // harflerin gerçek sınırı
         if (!o.desen) yaziK.push(yk);
         if (!o.desen) {
           kutular.forEach(function (k) {
             if (kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2) { cakisan = true; neden.push('"' + o.metin + '" ile "' + k.m + '" yazıları üst üste biniyor'); }
             // aynı satırdaki iki yazı arasında boşluk olmalı (bitişik durmasın)
             var dik = Math.min(kb.y2, k.y2) - Math.max(kb.y1, k.y1), bosluk = Math.max(k.x1 - kb.x2, kb.x1 - k.x2), min = Math.min(boyut, k.b) * 10;
+            // üst üste satırlar arasında da (ö, ü, İ noktaları dahil) az da olsa boşluk olmalı
+            var yatay = Math.min(kb.x2, k.x2) - Math.max(kb.x1, k.x1), dikBosluk = Math.max(k.y1 - kb.y2, kb.y1 - k.y2);
+            if (yatay > 0 && dikBosluk > -2 && dikBosluk < 0.06 * min && !(kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2)) { cakisan = true; neden.push('"' + o.metin + '" ile "' + k.m + '" satırları birbirine çok yakın'); }
             if (dik > 0.3 * Math.min(kb.y2 - kb.y1, k.y2 - k.y1) && bosluk > -2 && bosluk < 0.15 * min) { cakisan = true; neden.push('"' + o.metin + '" ile "' + k.m + '" yazıları bitişik'); }
           });
           kb.b = boyut; kb.m = o.metin; kutular.push(kb); etkin.push(boyut); if (/\d{3}[\s\d]{6,}/.test(o.metin)) tel.push(boyut);
