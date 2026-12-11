@@ -170,7 +170,7 @@ export default async (req) => {
   const metin = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
   const cevap = jsonCikar(metin);
   if (cevap && cevap.hata) return json({ kod: 'uygun-degil', message: 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.' }, 422);
-  const ham = onceki ? [cevap] : (cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : []);
+  const ham = onceki ? [cevap] : (cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : cevap && Array.isArray(cevap.ogeler) ? [cevap] : []); // model sarmalayıcıyı unutup tek düzen dönerse de kabul edilir
   const taslaklar = ham.map((d) => duzenSuz(d, G, Y, gorseller)).filter(Boolean).slice(0, 3);
   if (!taslaklar.length) console.error('tasarim-ai bos', j.stop_reason, metin.length, metin.slice(0, 200));
   if (!taslaklar.length) return json({ kod: 'acik-yaz', message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' }, 502);
