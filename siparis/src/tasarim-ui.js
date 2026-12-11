@@ -362,7 +362,7 @@
   // uzaktan okunan işler (afiş, branda, mesh…) için yazı boyu denetimi; küçük basılan işlerde uygulanmaz
   var KUCUK_IS = /^(kartvizit|davetiye|sticker|soguk-dtf|sicak-dtf|duvar)/.test(KOD);
   var OTO_BUYUT = 'Uzaktan okunacak yazılar büyüsün: telefon en büyük yazının en az %50 boyutunda, slogan ve alt başlık en az %35 boyutunda olsun; gerekirse uzun yazıyı iki satıra böl. ';
-  var OTO_DUZELT = 'Yazılar birbirinin üstüne binmesin; hiçbir şekil yazıların üstüne binmesin ya da yazıyı kesmesin (yazıyı şeklin tamamen içine al ya da şekli yazıdan ayır); her şey kenarlardan güvenli uzaklıkta dursun. Bunun dışında hiçbir şeyi değiştirme.';
+  var OTO_DUZELT = 'Yazılar birbirinin üstüne binmesin; hiçbir şekil yazıların üstüne binmesin ya da yazıyı kesmesin (yazıyı şeklin tamamen içine al ya da şekli yazıdan ayır); yazı ile şekil arasında yazı boyunun en az %10 kadar boşluk olsun; her şey kenarlardan güvenli uzaklıkta dursun. Bunun dışında hiçbir şeyi değiştirme.';
   var ZAMAN_SINIRI = 90000; // 90 sn içinde cevap gelmezse istek kesilir, müşteri tekrar deneyebilir
   function istek(veri) {
     var ac = window.AbortController ? new AbortController() : null, zs = ac ? setTimeout(function () { ac.abort(); }, ZAMAN_SINIRI) : 0;
@@ -400,7 +400,7 @@
         // en fazla iki otomatik düzeltme; ikincisi yalnızca ilk düzeltme yetmediyse ve bekleme 35 saniyeyi geçmediyse
         function duzelt(dd, kalan) {
           var p = denetle(dd); if (!p || !kalan || Date.now() - bas > 35000) return dd;
-          var v2 = temelVeri(o); v2.onceki = dd; v2.degisiklik = (kucukMu(T.svg(dd, sec(o, {}))) ? OTO_BUYUT : '') + OTO_DUZELT;
+          var v2 = temelVeri(o); v2.onceki = dd; var rr = T.svg(dd, sec(o, {})); v2.degisiklik = (rr.neden && rr.neden.length ? rr.neden.slice(0, 4).join('; ') + '. ' : '') + (kucukMu(rr) ? OTO_BUYUT : '') + OTO_DUZELT;
           if (yuz === 'arka') { v2.arkaYuz = true; v2.on = guncel('on'); }
           return istek(v2).then(function (j2) {
             return T.hazirla(j2.taslaklar).then(function () { var y = j2.taslaklar[0]; return denetle(y) > p ? dd : duzelt(y, kalan - 1); });

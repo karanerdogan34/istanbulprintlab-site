@@ -136,7 +136,7 @@
         }
       }
     });
-    var yaziK = [], sekilK = [], etkin = [], tel = []; // şekil–yazı çakışması denetimi için (sıra numarasıyla)
+    var yaziK = [], sekilK = [], etkin = [], tel = [], neden = []; // neden: otomatik düzeltme isteğinde yapay zekâya bildirilen sorunlar // şekil–yazı çakışması denetimi için (sıra numarasıyla)
     liste.forEach(function (o, sira) {
       if (!o.desen && /^(daire|sekil|kutu|cerceve|cizgi)$/.test(o.tur)) sekilK.push({o: o, sira: sira});
       if (o.tur === 'kutu' && !(o.yaricap > 0)) {
@@ -173,12 +173,12 @@
         if (!o.desen) yaziK.push(yk);
         if (!o.desen) {
           kutular.forEach(function (k) {
-            if (kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2) cakisan = true;
+            if (kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2) { cakisan = true; neden.push('"' + o.metin + '" ile "' + k.m + '" yazıları üst üste biniyor'); }
             // aynı satırdaki iki yazı arasında boşluk olmalı (bitişik durmasın)
             var dik = Math.min(kb.y2, k.y2) - Math.max(kb.y1, k.y1), bosluk = Math.max(k.x1 - kb.x2, kb.x1 - k.x2), min = Math.min(boyut, k.b) * 10;
-            if (dik > 0.3 * Math.min(kb.y2 - kb.y1, k.y2 - k.y1) && bosluk < 0.15 * min) cakisan = true;
+            if (dik > 0.3 * Math.min(kb.y2 - kb.y1, k.y2 - k.y1) && bosluk > -2 && bosluk < 0.15 * min) { cakisan = true; neden.push('"' + o.metin + '" ile "' + k.m + '" yazıları bitişik'); }
           });
-          kb.b = boyut; kutular.push(kb); etkin.push(boyut); if (/\d{3}[\s\d]{6,}/.test(o.metin)) tel.push(boyut);
+          kb.b = boyut; kb.m = o.metin; kutular.push(kb); etkin.push(boyut); if (/\d{3}[\s\d]{6,}/.test(o.metin)) tel.push(boyut);
         }
         var fk = anahtar(o);
         // resme çevirmek için yazılar yola dönüştürülür (tarayıcı SVG resminde font yüklemez); Arapça her zaman yol olarak çizilir
@@ -193,7 +193,7 @@
     });
     // Şekil yazının üstüne biniyor ya da yazıyı kısmen kesiyorsa (yazı şeklin tamamen içinde değilse) "sekilCakisan".
     // Yazı kutusundan örnek noktalar alınıp gerçek şekle (daire, çerçeve şeridi, çizgi) göre ölçülür.
-    var sekilCakisan = false, neden = []; // neden: test ve hata ayıklama için
+    var sekilCakisan = false;
     function sekilYol(ad) { // şeklin gerçek yolu (tarayıcıda Path2D ile); 0–1000 birimde
       try { SEKIL_YOL[ad] = SEKIL_YOL[ad] || {p: new Path2D(yolOlcekle(SEKIL[ad](), 0, 0, 1000, 1000)), c: document.createElement('canvas').getContext('2d')}; return SEKIL_YOL[ad]; } catch (e) { return null; }
     }
@@ -223,7 +223,7 @@
         var sb = o.tur === 'daire' ? {x1: o.cx - o.r, x2: o.cx + o.r, y1: o.cy - o.r, y2: o.cy + o.r} : o.tur === 'cizgi' ? null : {x1: o.x, x2: o.x + o.w, y1: o.y, y2: o.y + o.h};
         var gizli = sb && f < 1 && Math.max(0, Math.min(k.x2, sb.x2) - Math.max(k.x1, sb.x1)) * Math.max(0, Math.min(k.y2, sb.y2) - Math.max(k.y1, sb.y1)) > 0.12 * (sb.x2 - sb.x1) * (sb.y2 - sb.y1);
         if (serit && k.tek) return; // "P" üstündeki yasak çizgisi gibi tek harfli işaretler serbest
-        if (yakin || (serit ? f > 0 : S.sira > k.sira ? f > 0 : ((f > 0.005 && f < 1) || gizli))) { sekilCakisan = true; neden.push(o.tur + (o.ad ? ':' + o.ad : '') + ' ~ ' + k.m + (yakin ? ' (yakın)' : ' f=' + f.toFixed(2))); }
+        if (yakin || (serit ? f > 0 : S.sira > k.sira ? f > 0 : ((f > 0.005 && f < 1) || gizli))) { sekilCakisan = true; neden.push('"' + k.m + '" yazısına bir ' + ({daire: 'daire', kutu: 'kutu', cizgi: 'çizgi', cerceve: 'çerçeve', sekil: 'şekil (' + o.ad + ')'})[o.tur] + (yakin ? ' çok yakın' : ' değiyor')); }
       });
     });
     var kucukOran = etkin.length ? Math.min.apply(null, etkin) / Math.max.apply(null, etkin) : 1;
