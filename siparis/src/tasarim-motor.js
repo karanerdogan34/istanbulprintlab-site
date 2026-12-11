@@ -136,7 +136,7 @@
         }
       }
     });
-    var yaziK = [], sekilK = [], etkin = [], tel = [], neden = []; // neden: otomatik düzeltme isteğinde yapay zekâya bildirilen sorunlar // şekil–yazı çakışması denetimi için (sıra numarasıyla)
+    var yaziK = [], sekilK = [], etkin = [], tel = [], neden = [], sikisik = false; // sikisik: yazılar çakışmıyor ama aralık çok dar (onayı engellemez, otomatik düzeltilir) // neden: otomatik düzeltme isteğinde yapay zekâya bildirilen sorunlar // şekil–yazı çakışması denetimi için (sıra numarasıyla)
     liste.forEach(function (o, sira) {
       if (!o.desen && /^(daire|sekil|kutu|cerceve|cizgi)$/.test(o.tur)) sekilK.push({o: o, sira: sira});
       if (o.tur === 'kutu' && !(o.yaricap > 0)) {
@@ -178,8 +178,8 @@
             var dik = Math.min(kb.y2, k.y2) - Math.max(kb.y1, k.y1), bosluk = Math.max(k.x1 - kb.x2, kb.x1 - k.x2), min = Math.min(boyut, k.b) * 10;
             // üst üste satırlar arasında da (ö, ü, İ noktaları dahil) az da olsa boşluk olmalı
             var yatay = Math.min(kb.x2, k.x2) - Math.max(kb.x1, k.x1), dikBosluk = Math.max(k.y1 - kb.y2, kb.y1 - k.y2);
-            if (yatay > 0 && dikBosluk > -2 && dikBosluk < 0.06 * min && !(kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2)) { cakisan = true; neden.push('"' + o.metin + '" ile "' + k.m + '" satırları birbirine çok yakın'); }
-            if (dik > 0.3 * Math.min(kb.y2 - kb.y1, k.y2 - k.y1) && bosluk > -2 && bosluk < 0.15 * min) { cakisan = true; neden.push('"' + o.metin + '" ile "' + k.m + '" yazıları bitişik'); }
+            if (yatay > 0 && dikBosluk > -2 && dikBosluk < 0.06 * min && !(kb.x1 < k.x2 - 2 && kb.x2 > k.x1 + 2 && kb.y1 < k.y2 - 2 && kb.y2 > k.y1 + 2)) { sikisik = true; neden.push('"' + o.metin + '" ile "' + k.m + '" satırları birbirine çok yakın'); }
+            if (dik > 0.3 * Math.min(kb.y2 - kb.y1, k.y2 - k.y1) && bosluk > -2 && bosluk < 0.15 * min) { sikisik = true; neden.push('"' + o.metin + '" ile "' + k.m + '" yazıları bitişik'); }
           });
           kb.b = boyut; kb.m = o.metin; kutular.push(kb); etkin.push(boyut); if (/\d{3}[\s\d]{6,}/.test(o.metin)) tel.push(boyut);
         }
@@ -236,6 +236,17 @@
       var acik = b.map(function (v, i) { return v > 1 && v < (i % 2 ? sec.Y : sec.G) * 0.25; }).indexOf(true);
       if (dokunan === 3 && acik >= 0) { sekilCakisan = true; neden.push('büyük arka plan kutusu bir kenarda boşluk bırakıyor; kutuyu o kenara kadar uzat ya da boşluğu kaldır'); }
     });
+    // çerçeve, altındaki aynı renkli kutunun üstünde görünmez oluyorsa (çerçevenin bir kısmı kayboluyor)
+    liste.forEach(function (c) {
+      if (c.desen || c.tur !== 'cerceve') return;
+      liste.forEach(function (k) {
+        if (k.desen || k.tur !== 'kutu' || String(k.renk).toUpperCase() !== String(c.renk).toUpperCase() || (k.saydamlik != null && k.saydamlik < 1)) return;
+        var ic = k.x > c.x + c.kalinlik && k.y > c.y + c.kalinlik && k.x + k.w < c.x + c.w - c.kalinlik && k.y + k.h < c.y + c.h - c.kalinlik;
+        var kesisir = k.x < c.x + c.w && k.x + k.w > c.x && k.y < c.y + c.h && k.y + k.h > c.y;
+        var disari = k.x < c.x - c.kalinlik || k.y < c.y - c.kalinlik || k.x + k.w > c.x + c.w + c.kalinlik || k.y + k.h > c.y + c.h + c.kalinlik;
+        if (kesisir && !ic && disari && k.w * k.h > sec.G * sec.Y * 0.08) { sekilCakisan = true; neden.push('çerçeve, aynı renkteki bir kutunun üstünde kayboluyor; kutuyu kaldır ya da çerçeveyi kutudan ayır'); }
+      });
+    });
     var kucukOran = etkin.length ? Math.min.apply(null, etkin) / Math.max.apply(null, etkin) : 1;
     var telefonOran = tel.length ? Math.min.apply(null, tel) / Math.max.apply(null, etkin) : 1;
     var fFil = olculer[anahtar(FILIGRAN)];
@@ -252,7 +263,7 @@
         '</g><g transform="rotate(-28 ' + n(W / 2) + ' ' + n(H / 2) + ')" style="font-family:\'Montserrat\';font-weight:700;font-size:' + n(fb) + 'px;fill:#FFF;opacity:.10"><g transform="translate(2 2)">' + satir.join('') + '</g></g>');
     }
     var vb = sec.tasmaGoster ? (-T) + ' ' + (-T) + ' ' + (W + 2 * T) + ' ' + (H + 2 * T) : '0 0 ' + W + ' ' + H;
-    return {svg: '<svg viewBox="' + vb + '"' + (duzen.zemin === 'seffaf' ? ' data-zeminsiz="1"' : '') + ' xmlns="http://www.w3.org/2000/svg" role="img" direction="ltr" style="direction:ltr;unicode-bidi:isolate">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan, sekilCakisan: sekilCakisan, neden: neden, kucukOran: kucukOran, telefonOran: telefonOran};
+    return {svg: '<svg viewBox="' + vb + '"' + (duzen.zemin === 'seffaf' ? ' data-zeminsiz="1"' : '') + ' xmlns="http://www.w3.org/2000/svg" role="img" direction="ltr" style="direction:ltr;unicode-bidi:isolate">' + ic.join('') + '</svg>', tasan: tasan, cakisan: cakisan, sekilCakisan: sekilCakisan, sikisik: sikisik, neden: neden, kucukOran: kucukOran, telefonOran: telefonOran};
   }
 
   // Baskı PDF'i: filigransız SVG → IPLKartvizitPDF (her ölçü)

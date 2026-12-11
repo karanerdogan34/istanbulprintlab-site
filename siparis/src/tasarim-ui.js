@@ -391,7 +391,7 @@
     // Gelen tasarım sitenin kendi ölçüsüyle denetlenir; yazı/şekil çakışması ya da kenara taşma varsa müşteri görmeden
     // bir kez ücretsiz otomatik düzeltme istenir (hak düşmez). Düzeltme başarısız olursa ilk tasarım gösterilir.
     // sorun sayısı: yazı–yazı, kenar taşması, şekil–yazı, uzaktan okunacak işte fazla küçük kalan yazı
-    function denetle(dd) { var r = T.svg(dd, sec(o, {})); return (r.cakisan ? 1 : 0) + (r.tasan ? 1 : 0) + (r.sekilCakisan ? 1 : 0) + (kucukMu(r) ? 1 : 0); }
+    function denetle(dd) { var r = T.svg(dd, sec(o, {})); return (r.cakisan ? 1 : 0) + (r.sikisik ? 1 : 0) + (r.tasan ? 1 : 0) + (r.sekilCakisan ? 1 : 0) + (kucukMu(r) ? 1 : 0); }
     function kucukMu(r) { return !KUCUK_IS && (r.kucukOran < 0.3 || r.telefonOran < 0.45); }
     istek(v).then(function (j) {
       return T.hazirla(j.taslaklar).then(function () {
