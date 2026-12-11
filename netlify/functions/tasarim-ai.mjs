@@ -4,7 +4,7 @@
 //
 // Masraf ve kötüye kullanım önlemleri:
 // - Kişi (IP) başına günde en fazla TASARIM_GUNLUK_KISI istek (varsayılan 40: ilk taslaklar + 30 değişiklik + pay)
-// - Sitenin tamamı için aylık harcama tavanı TASARIM_AYLIK_USD (varsayılan 50 $); dolunca özellik nazikçe durur
+// - Sitenin tamamı için aylık harcama tavanı TASARIM_AYLIK_USD (varsayılan 75 $); dolunca özellik nazikçe durur
 // - Model ortam değişkeninden seçilir (TASARIM_MODEL, varsayılan claude-sonnet-5-5; Aralık 2026'da Haiku'dan geçildi)
 // - Gelen düzen sunucuda süzülür: yalnızca izinli öğe türleri, fontlar, renkler; ölçüler tasarım alanına sıkıştırılır
 import { json } from '../lib/ortak.mjs';
@@ -17,7 +17,7 @@ const FIYAT_GIRDI = Number(process.env.TASARIM_FIYAT_GIRDI || 2);
 const FIYAT_CIKTI = Number(process.env.TASARIM_FIYAT_CIKTI || 10);
 const ONBELLEK_YAZ = Number(process.env.TASARIM_ONBELLEK_YAZ || 1.25);
 const ONBELLEK_OKU = Number(process.env.TASARIM_ONBELLEK_OKU || 0.05);
-const AYLIK_SENT = Math.round(Number(process.env.TASARIM_AYLIK_USD || 50) * 100);
+const AYLIK_SENT = Math.round(Number(process.env.TASARIM_AYLIK_USD || 75) * 100);
 const GUNLUK_KISI = Number(process.env.TASARIM_GUNLUK_KISI || 40);
 
 export const FONTLAR = ['Montserrat', 'Poppins', 'Raleway', 'Roboto', 'Open Sans', 'Oswald', 'Josefin Sans', 'Playfair Display', 'Lora', 'Merriweather',
