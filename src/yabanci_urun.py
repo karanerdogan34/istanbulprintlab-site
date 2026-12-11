@@ -13,15 +13,15 @@ TERS = {}
 for _y, _t in SAYFA.items():
     TERS.setdefault(_t, _y)
 ESLE = {'/rehber/baski-dosyasi-hazirlama/': '/%s/guides/print-file-preparation/'}
-KUR = {'en': 'Card payments are charged in Turkish lira (TRY); € and $ amounts are approximate. Import duties or taxes in your country may apply.',
-       'de': 'Kartenzahlungen werden in türkischen Lira (TRY) belastet; €- und $-Beträge sind Richtwerte. Einfuhrabgaben oder Steuern in Ihrem Land können anfallen.',
-       'fr': 'Les paiements par carte sont débités en livres turques (TRY) ; les montants en € et en $ sont indicatifs. Des droits ou taxes d’importation peuvent s’appliquer dans votre pays.',
-       'es': 'Los pagos con tarjeta se cobran en liras turcas (TRY); los importes en € y $ son orientativos. Pueden aplicarse aranceles o impuestos de importación en su país.',
-       'it': 'I pagamenti con carta sono addebitati in lire turche (TRY); gli importi in € e $ sono indicativi. Nel vostro paese possono essere applicati dazi o tasse di importazione.',
-       'ru': 'Оплата картой списывается в турецких лирах (TRY); суммы в € и $ ориентировочные. В вашей стране могут взиматься импортные пошлины или налоги.',
-       'ar': 'يتم الدفع بالبطاقة بالليرة التركية (TRY)، والمبالغ باليورو والدولار تقديرية. قد تُفرض رسوم جمركية أو ضرائب استيراد في بلدك.',
-       'fa': 'پرداخت کارتی به لیر ترکیه (TRY) انجام می‌شود؛ مبالغ یورو و دلار تقریبی است. ممکن است در کشور شما عوارض یا مالیات واردات اعمال شود.',
-       'ur': 'کارڈ کی ادائیگی ترکی لیرا (TRY) میں ہوتی ہے؛ یورو اور ڈالر کی رقوم تخمینی ہیں۔ آپ کے ملک میں درآمدی ڈیوٹی یا ٹیکس لاگو ہو سکتے ہیں۔'}
+KUR = {'en': 'You can pay by card in Turkish lira (TRY), US dollars or euros; € and $ amounts shown here are approximate, and the exact amount is shown on the payment page. Import duties or taxes in your country may apply.',
+       'de': 'Sie können per Karte in türkischen Lira (TRY), US-Dollar oder Euro bezahlen; die hier gezeigten €- und $-Beträge sind Richtwerte, der genaue Betrag steht auf der Zahlungsseite. Einfuhrabgaben oder Steuern in Ihrem Land können anfallen.',
+       'fr': 'Vous pouvez payer par carte en livres turques (TRY), en dollars américains ou en euros ; les montants en € et en $ affichés ici sont indicatifs, le montant exact figure sur la page de paiement. Des droits ou taxes d’importation peuvent s’appliquer dans votre pays.',
+       'es': 'Puede pagar con tarjeta en liras turcas (TRY), dólares estadounidenses o euros; los importes en € y $ que se muestran aquí son orientativos y el importe exacto aparece en la página de pago. Pueden aplicarse aranceles o impuestos de importación en su país.',
+       'it': 'Può pagare con carta in lire turche (TRY), dollari USA o euro; gli importi in € e $ indicati qui sono orientativi e l’importo esatto è indicato nella pagina di pagamento. Nel Suo paese possono essere applicati dazi o tasse di importazione.',
+       'ru': 'Оплатить картой можно в турецких лирах (TRY), долларах США или евро; суммы в € и $ здесь ориентировочные, точная сумма указана на странице оплаты. В вашей стране могут взиматься импортные пошлины или налоги.',
+       'ar': 'يمكنك الدفع بالبطاقة بالليرة التركية (TRY) أو بالدولار الأمريكي أو باليورو؛ المبالغ باليورو والدولار المعروضة هنا تقديرية، ويظهر المبلغ الدقيق في صفحة الدفع. قد تُفرض رسوم جمركية أو ضرائب استيراد في بلدك.',
+       'fa': 'می‌توانید با کارت به لیر ترکیه (TRY)، دلار آمریکا یا یورو پرداخت کنید؛ مبالغ یورو و دلار در اینجا تقریبی است و مبلغ دقیق در صفحه پرداخت نمایش داده می‌شود. ممکن است در کشور شما عوارض یا مالیات واردات اعمال شود.',
+       'ur': 'آپ کارڈ سے ترکی لیرا (TRY)، امریکی ڈالر یا یورو میں ادائیگی کر سکتے ہیں؛ یہاں دکھائی گئی یورو اور ڈالر کی رقوم تخمینی ہیں، درست رقم ادائیگی کے صفحے پر دکھائی جاتی ہے۔ آپ کے ملک میں درآمدی ڈیوٹی یا ٹیکس لاگو ہو سکتے ہیں۔'}
 REHBER = {'folyo-baski': '3m-or-oracal-vinyl-lifespan', 'folyo-yazi-kesim': '3m-or-oracal-vinyl-lifespan',
           'branda-baski': 'how-to-spot-a-good-banner-print', 'afis-baski': 'how-to-spot-a-good-banner-print',
           'one-way-vision-baski': 'what-is-one-way-vision', 'duvar-kagidi-baski': 'greenguard-gold-childrens-room-wallpaper'}
@@ -98,12 +98,12 @@ def _serit(hs, dil, C, ad):
     on = cok_dil.ONEK.get(dil, '') if den else ''
     span = lambda v: '<span class="tlp" dir="ltr" data-tl="%.2f" style="white-space:nowrap">%s\u00a0₺</span>' % (v, cok_dil._sayi(v, dil))
     fiyat = '%s<b>%s</b>%s' % (html.escape(on), span(tl), (' ' + html.escape(bc)) if bc else '')
-    ka = re.search(r'Asgari sipariş tutarı ([\d.,]+) ₺ \+ KDV', m.group(3))
+    ka = re.search(r'Asgari sipariş tutarı KDV dahil ([\d.,]+) ₺', m.group(3))  # KDV dahil tutar = yurt dışı fiyatı (KDV'siz × 1,2)
     parca = []
     if ka:
         if not C.get('Asgari sipariş tutarı'):
             return None
-        parca.append('%s %s' % (html.escape(C['Asgari sipariş tutarı']), span(_tl(ka.group(1)) * cok_dil.YD_CARPAN)))
+        parca.append('%s %s' % (html.escape(C['Asgari sipariş tutarı']), span(_tl(ka.group(1)))))
     for t in html.unescape(m.group(3)).split(' · ')[1 if ka else 0:]:
         if not C.get(t.strip()):
             return None

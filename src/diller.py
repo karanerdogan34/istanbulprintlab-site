@@ -21,6 +21,8 @@ YALNIZ_EN = ['about', 'business-customers', 'shipping-and-payment', 'brass-signs
 
 # Yalnız İngilizce sayfalardan, çevirisi tamamlanıp o dilde de yayınlananlar (Körfez: Arapça)
 DILDE_ACIK = {'ar': ['about', 'business-customers', 'shipping-and-payment', 'brass-signs', 'wayfinding-signs', 'kids-room-wallpaper']}
+for _d in ('ru', 'de', 'fr', 'es', 'it', 'ur', 'fa'):  # Hakkımızda ile kargo ve ödeme sayfası tüm dillerde (Karan Bey, 12 Ara)
+    DILDE_ACIK[_d] = ['about', 'shipping-and-payment']
 
 
 def yalniz_en(yol, dil=None):
@@ -133,6 +135,8 @@ def cevir(s, dil, C):
     s = re.sub(r'<meta property="og:locale" content="[^"]*">', '<meta property="og:locale" content="%s">' % OG[dil], s)
     if yon == 'rtl':
         s = s.replace('</head>', RTL_CSS + '</head>', 1)
+        # alt bilgideki telefon sağdan sola akışta ters görünmesin
+        s = s.replace('>+90 532 523 73 64<br>', '><bdi dir="ltr" style="white-space:nowrap">+90 532 523 73 64</bdi><br>')
     return s
 
 

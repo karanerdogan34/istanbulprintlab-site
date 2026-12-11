@@ -3,7 +3,7 @@
  "genel": {
   "kdv_orani": 0.2,
   "yurtdisi_carpan": 1.2,
-  "asgari_baski": 999,
+  "asgari_baski": 832.5,
   "kargo_ucretsiz_esik": 3000,
   "kargo_ucreti": 200,
   "tek_parca_max_boy": 4900,
@@ -730,7 +730,7 @@
     },
     {
      "b": "Çerçeveli poster",
-     "m": "Çerçeveli posterler 30 × 40, 40 × 50, 50 × 70 ve 61 × 91 cm ölçülerinde; siyah veya beyaz çerçeveyle hazırlanır. Çerçeve pleksi ön yüz, arkalık ve askı aparatıyla, korumalı ambalajda gönderilir. Poster seçtiğiniz çerçeve ölçüsünde basılır; çerçeve kenarı görselin her kenarından birkaç milimetreyi kapatır, önemli öğeleri kenarlara çok yakın koymayın. Çerçeve bedeli baskıya ek olarak hesaplanır; çerçeveli siparişlerde {{genel.asgari_baski}} ₺ asgari tutar baskı ve çerçeve toplamına uygulanır."
+     "m": "Çerçeveli posterler 30 × 40, 40 × 50, 50 × 70 ve 61 × 91 cm ölçülerinde; siyah veya beyaz çerçeveyle hazırlanır. Çerçeve pleksi ön yüz, arkalık ve askı aparatıyla, korumalı ambalajda gönderilir. Poster seçtiğiniz çerçeve ölçüsünde basılır; çerçeve kenarı görselin her kenarından birkaç milimetreyi kapatır, önemli öğeleri kenarlara çok yakın koymayın. Çerçeve bedeli baskıya ek olarak hesaplanır; çerçeveli siparişlerde asgari sipariş tutarı baskı ve çerçeve toplamına uygulanır."
     },
     {
      "b": "Kendi ölçünüz",

@@ -408,7 +408,7 @@ main{counter-reset:sec}
 <h2 data-y="y3">Sticker nedir?</h2><p data-y="y4">Tek tek kullanılan, şeklinde kesilmiş küçük baskılardır: logo, ürün etiketi, kutu ve laptop stickerı gibi. Basıp her birini şeklinde keseriz. Fiyatı {{sticker}} ₺ + KDV / m², kesim dahil.</p>
 <h2 data-y="y5">Folyo baskı nedir?</h2><p data-y="y6">Büyük bir yüzeyi tek parça ya da birkaç parça halinde kaplayan baskıdır: vitrin, duvar, kapı, dolap gibi. Şekilli kesim gerekmez. Fiyatı {{folyo}} ₺ + KDV / m².</p>
 <h2 data-y="y7">Hangisini seçmeliyim?</h2><ul class="uselist"><li data-y="y8">Çok sayıda küçük parça, logo ya da etiket istiyorsanız: <a href="/sticker-baski/">sticker baskı</a>.</li><li data-y="y9">Vitrin, duvar ya da kapı gibi büyük bir yüzeyi kaplayacaksanız: <a href="/folyo-baski/">folyo baskı</a>.</li><li data-y="y10">Camın dışından reklam görünsün, içeriden dışarısı görünsün istiyorsanız: <a href="/one-way-vision/">one way vision</a>. Bu etki dışarısı içeriden aydınlıkken çalışır; akşam içerisi aydınlıksa dışarıdan içerisi görünebilir.</li><li data-y="y11">Zemini görünmeyen, şeffaf etiket istiyorsanız: <a href="/seffaf-sticker-baski/">şeffaf sticker</a>.</li></ul>
-<h2 data-y="y12">Fiyat örneği</h2><p data-y="y13">10 × 10 cm'lik 100 sticker yaklaşık 1 m² eder; en az sipariş tutarı nedeniyle {{asgari}} ₺ + KDV olur. 150 × 200 cm'lik bir vitrin folyosu 3 m² eder: {{folyo*3}} ₺ + KDV. Fiyatınızı ürün sayfasında ölçünüzü yazarak hemen görebilirsiniz.</p>
+<h2 data-y="y12">Fiyat örneği</h2><p data-y="y13">10 × 10 cm'lik 100 sticker yaklaşık 1 m² eder; en az sipariş tutarı nedeniyle KDV dahil {{asgari+kdv}} ₺ olur. 150 × 200 cm'lik bir vitrin folyosu 3 m² eder: {{folyo*3}} ₺ + KDV. Fiyatınızı ürün sayfasında ölçünüzü yazarak hemen görebilirsiniz.</p>
 <h2 data-y="y14">İkisinde de aynı olanlar</h2><p data-y="y15">İkisi de Kadıköy'deki atölyemizde, GREENGUARD Gold sertifikalı orijinal Mimaki mürekkeple basılır; iç ve dış mekanda kullanılabilir. Dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir.</p>
 <div class="row" style="margin-top:32px"><a class="btn" href="/sticker-baski/">Sticker fiyatını hesapla</a><a class="btn ghost" href="/folyo-baski/">Folyo baskı fiyatını hesapla</a></div>
 </div></section>
@@ -573,7 +573,7 @@ function calc(){
   var sn=$('#sNet');if(sn)sn.textContent=fmt(net)+' + KDV';
   animTotal($('#sTotal'),total);
   $('#sShip').textContent=net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir';
-  var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
+  var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺ uygulandı.');
   if(Math.min(w,h)<4||cut==='kontur'||q>500)wn.push('Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).');
   var sw=$('#sWarn');if(sw)sw.textContent=wn.join(' ');
   $('#waLink').href='https://wa.me/905325237364?text='+encodeURIComponent('Merhaba, sticker baskı için teklif almak istiyorum: '+w+'×'+h+' cm, '+q+' adet, '+f.get('mat')+', laminasyon: '+lam+', '+f.get('cut')+' kesim. Ön fiyat: '+fmt(net)+' + KDV');
@@ -772,7 +772,7 @@ $$('.mcalc').forEach(function(f){
     var mn=$('.mNet',f);if(mn)mn.textContent=EN?fmt(net).replace(' ₺',' TRY'):fmt(net)+' + KDV';
     if(EN){animTotal($('.mTotal',f),net);f.__t=net;fxShow(f)}else animTotal($('.mTotal',f),total);
     var ms=$('.mShip',f);if(ms&&!EN)ms.textContent=bulky?'Kargo ile gönderilmez · atölyeden teslim veya nakliye':(net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir');
-    var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari}} TRY + VAT applied.':'Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
+    var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari+kdv}} TRY applied.':'Asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺ uygulandı.');
     if(ROLLM){var cutv=f.elements.cut?String(f.elements.cut.value):'';if(Math.min(w,h)<4||/^Kontur|^Contour/.test(cutv)||q>500)wn.push(EN?'Final price is confirmed by quote after file check (cut details under 4 cm, contour cut or more than 500 pieces).':'Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).')}
     var mw=$('.mWarn',f);if(mw)mw.textContent=wn.join(' ');
     var ex=f.elements.mat?', '+f.elements.mat.value+', '+f.elements.cut.value:'';

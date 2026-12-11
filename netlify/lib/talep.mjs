@@ -89,7 +89,9 @@ export const anahtarDogru = async (no, a) => {
 // Atomik sayaç (koşullu yazma ile): sınır aşıldıysa false döner, aşılmadıysa sayacı artırıp true döner.
 export async function sayacArtir(k, artis, sinir) {
   const d = depo();
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 12; i++) {
+    // aynı anda gelen isteklerde yazma çakışırsa kısa ve rastgele bekleyip yeniden dener (yoksa "hak doldu" diye yanlış red çıkar)
+    if (i) await new Promise((r) => setTimeout(r, 20 + Math.random() * 60 * i));
     const o = await d.getWithMetadata(k, { type: 'json' });
     const n = o && o.data ? o.data.n : 0;
     if (n + artis > sinir) return false;

@@ -458,7 +458,7 @@ main{counter-reset:sec}
 </div>
 <nav aria-label="Products"><b>Products</b><a href="/en/stickers/">Stickers &amp; labels</a><a href="/en/banners/">PVC banners</a><a href="/en/mesh-banners/">Mesh banners</a><a href="/en/office-window-film/">Office window film</a><a href="/en/one-way-vision/">One way vision</a><a href="/en/printed-vinyl/">Printed vinyl</a><a href="/en/foam-boards/">Foam boards</a><a href="/en/standing-cutouts/">Standing cut-outs</a><a href="/en/custom-wallpaper/">Custom wallpaper</a><a href="/en/posters-framed-prints/">Posters &amp; framed prints</a><a href="/en/poster-printing/">Promotional posters</a><a href="/en/roll-up-banners/">Roll-up banners</a><a href="/en/display-boards/">Display boards</a></nav>
 <nav aria-label="Company"><b>Company</b><a href="/en/projects/antre-gourmet/">Project: Antre Gourmet</a><a href="/en/order-status/">Order status</a><a href="/en/#en-quote">International quote</a><a href="/">Türkçe</a></nav>
-<nav aria-label="Legal"><b>Legal</b><a href="/en/privacy/">Privacy, cookies and terms</a></nav>
+<nav aria-label="Legal"><b>Legal</b><a href="/en/privacy/">Privacy, cookies and terms</a><a href="/en/pre-information-form/">Pre-information form</a></nav>
 </div>
 <div class="wrap base"><span>© 2026 IstanbulPrintLab</span><a href="https://www.instagram.com/istanbulprintlab" style="color:var(--mute)">Instagram @istanbulprintlab</a></div>
 </footer>
@@ -577,7 +577,7 @@ function calc(){
   var sn=$('#sNet');if(sn)sn.textContent=fmt(net)+' + KDV';
   animTotal($('#sTotal'),total);
   $('#sShip').textContent=net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir';
-  var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
+  var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺ uygulandı.');
   if(Math.min(w,h)<4||cut==='kontur'||q>500)wn.push('Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).');
   var sw=$('#sWarn');if(sw)sw.textContent=wn.join(' ');
   $('#waLink').href='https://wa.me/905325237364?text='+encodeURIComponent('Merhaba, sticker baskı için teklif almak istiyorum: '+w+'×'+h+' cm, '+q+' adet, '+f.get('mat')+', laminasyon: '+lam+', '+f.get('cut')+' kesim. Ön fiyat: '+fmt(net)+' + KDV');
@@ -777,7 +777,7 @@ $$('.mcalc').forEach(function(f){
     var mn=$('.mNet',f);if(mn)mn.textContent=EN?fmt(total).replace(' ₺',' TRY'):fmt(net)+' + KDV';
     if(EN){animTotal($('.mTotal',f),total);f.__t=total;fxShow(f)}else animTotal($('.mTotal',f),total);
     var ms=$('.mShip',f);if(ms&&!EN)ms.textContent=bulky?'Kargo ile gönderilmez · atölyeden teslim veya nakliye':(net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir');
-    var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari+kdv}} TRY applied.':'Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
+    var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari+kdv}} TRY applied.':'Asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺ uygulandı.');
     if(ROLLM){var cutv=f.elements.cut?String(f.elements.cut.value):'';if(Math.min(w,h)<4||/^Kontur|^Contour/.test(cutv)||q>500)wn.push(EN?'Final price is confirmed by quote after file check (cut details under 4 cm, contour cut or more than 500 pieces).':'Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).')}
     var mw=$('.mWarn',f);if(mw)mw.textContent=wn.join(' ');
     var ex=f.elements.mat?', '+f.elements.mat.value+', '+f.elements.cut.value:'';

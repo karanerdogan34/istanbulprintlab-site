@@ -53,7 +53,7 @@
     },
     {
       "soru": "Fiyat nasıl hesaplanıyor?",
-      "cevap": "Düz (dikdörtgen) kesim {{foreks}} ₺ + KDV / m²'den (3 mm) (KDV dahil {{foreks+kdv}} ₺; laminasyonlu {{foreks_lam}} ₺ + KDV) üzerinden; asgari sipariş tutarı {{asgari}} ₺ + KDV, girdiğiniz ölçü ve adede göre hesaplanır. Özel kesim (dekupe) fiyatı daha yüksektir; teklifle bildiririz.",
+      "cevap": "Düz (dikdörtgen) kesim {{foreks}} ₺ + KDV / m²'den (3 mm) (KDV dahil {{foreks+kdv}} ₺; laminasyonlu {{foreks_lam}} ₺ + KDV) üzerinden; asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺, girdiğiniz ölçü ve adede göre hesaplanır. Özel kesim (dekupe) fiyatı daha yüksektir; teklifle bildiririz.",
       "acik": false
     },
     {

@@ -85,6 +85,9 @@ var DIL = window.IPL_DIL || 'tr', YABANCI = DIL !== 'tr', YD = YABANCI, SAYI_YER
 var tlYal = function(x){var k=Math.abs(x-Math.round(x))>0.004;return x.toLocaleString(SAYI_YEREL,{minimumFractionDigits:k?2:0,maximumFractionDigits:2})+' ₺';};
 var tl0 = function(x){return tlYal(Math.round(x*(YD ? (G.yurtdisi_carpan||1.2) : 1)*100)/100);}; // yapılandırmadaki birim fiyatlar (yurt dışında x1,2)
 window.IPL_TL0 = function(x){return tl0(x);};
+// en az sipariş tutarı: Türkiye için KDV dahil gösterilir (fiyat dosyasında KDV hariç tutulur); yurt dışında yurt dışı fiyatı
+var PA = function(){ return YD ? tl0(G.asgari_baski) : 'KDV dahil ' + tlYal(Math.round(G.asgari_baski * (1 + G.kdv_orani) * 100) / 100); };
+window.IPL_ASGARI = PA;
 var P0 = function(x){return tl0(x)+(YD ? '' : ' + KDV');};
 var DAHIL = function(){return YD ? 'KDV yok' : 'KDV dahil';};
 var FX = null, YEREL = window.IPL_YEREL || 'en-GB';

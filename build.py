@@ -253,7 +253,7 @@ def fiyatlari_dogrula(P):
             continue
         if isinstance(v, float) and v.is_integer():
             P[k] = v = int(v)
-        if not isinstance(v, int) or isinstance(v, bool):
+        if (not isinstance(v, int) or isinstance(v, bool)) and not (k == 'asgari' and isinstance(v, float)):  # asgari kuruşlu olabilir (KDV dahil 999 ₺ = 832,50 ₺ + KDV)
             raise FiyatHatasi('"%s" fiyatı tam sayı olmalı (girilen: %r).' % (k, v))
         lo, hi = ARALIK.get(k, VARSAYILAN_ARALIK)
         if not lo <= v <= hi:
@@ -373,9 +373,9 @@ def fiyat_isle(s, P, dosya=''):
             return t if ingilizce else t.replace(',', 'X').replace('.', ',').replace('X', '.')
         if tur == '+kdv':
             n = n * Decimal('1.2')
+        if tur == ':ham':  # JavaScript'e giden ham sayı: kuruşlu değer (ör. 832.5) yuvarlanmaz
+            return str(int(n)) if n == n.to_integral() else str(n.quantize(Decimal('0.01')).normalize())
         n = int(n.quantize(Decimal('1'), rounding=ROUND_HALF_UP))
-        if tur == ':ham':
-            return str(n)
         return '{:,}'.format(n) if ingilizce else '{:,}'.format(n).replace(',', '.')
     ingilizce = bool(re.search(r'[/\\](en|ar|ur|fa)[/\\]', dosya or ''))  # bu dillerde binlik ayırıcı virgül
     out = TOK.sub(r, s)
@@ -498,7 +498,7 @@ def kisaca_satirlari(yol, kod, F, C, G):
     """Ürün sayfası 'Kısaca' kutusu: fiyat, en az sipariş, ölçü, teslim, malzeme — hepsi fiyat dosyasından."""
     def tl(x):
         return ('{:,.0f}'.format(x)).replace(',', '.') + ' ₺'
-    asgari = '%s + KDV' % tl(G['asgari_baski'])
+    asgari = 'KDV dahil %s' % tl(round(G['asgari_baski'] * 1.2, 2))
     std = 'Dosya ve ödeme onayından sonra 1–2 iş gününde kargoda'
     if not kod:
         if yol == 'roll-up-baski':
@@ -767,12 +767,12 @@ def llms_txt():
         '## Nasıl sipariş verilir',
         '- Ürünü seçin, ölçüyü yazın, baskı dosyasını yükleyin. Fiyat anında ekranda görünür.',
         '- Site dosyanın baskıya uygun olup olmadığını hemen söyler. Uygun değilse yeni dosya yüklenir ya da WhatsApp\'tan yardım istenir.',
-        '- Ödeme kartla (PayTR, 3D Secure, taksit seçenekli) ya da havale/EFT ile yapılır.',
+        '- Ödeme kartla (PayTR, 3D Secure, taksit seçenekli; Türk lirası, ABD doları veya euro) ya da havale/EFT ile yapılır.',
         "- Standart işler dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir. Laminasyonlu işler, davetiye ve büyük işlerde süre ürün sayfasında yazar.",
         '',
         '## Fiyat kuralları',
         '- Ürün fiyatları KDV hariç yazılır; hesaplayıcıda ve ödemede KDV dahil toplam gösterilir.',
-        '- En az sipariş tutarı %s + KDV.' % tl(G['asgari_baski']),
+        '- En az sipariş tutarı KDV dahil %s.' % tl(round(G['asgari_baski'] * 1.2, 2)),
         '- Kargo: KDV dahil %s altındaki siparişlerde %s; %s ve üzerinde ücretsiz (%s m²\'ye kadar). Kartvizitte kargo her zaman ücretsiz. Foreks ve fotoblok kargoyla gönderilmez; atölyeden teslim veya nakliye.' % (tl(G['kargo_ucretsiz_esik']), tl(G['kargo_ucreti']), tl(G['kargo_ucretsiz_esik']), G['kargo_max_m2']),
         "- Tüm Mimaki baskılarda Japonya'dan orijinal Mimaki CS250 mürekkep kullanılır; GREENGUARD Gold sertifikalı (no. 187835-420, 27 Mart 2027'ye kadar geçerli). UV DTF bu sertifikanın kapsamında değildir.",
         '- Makineler: Mimaki CJV200-160B baskı-kesim makinesi ve profesyonel Mimaki UV DTF makinesi. Folyolar: Oracal ve 3M. Laminasyon filmleri: Oracal Oraguard 290 (dökme) ve Oraguard 215.',
@@ -819,7 +819,7 @@ def llms_txt():
         '- The site checks whether the file is good enough to print. If it is not, upload a new file or ask us on WhatsApp.',
         '',
         '## How prices work',
-        '- Turkish prices on the Turkish pages are shown without VAT (KDV); VAT is added at checkout. Minimum order: %s + VAT.' % tl(G['asgari_baski']),
+        '- Turkish prices on the Turkish pages are shown without VAT (KDV); VAT is added at checkout. Minimum order: %s including VAT.' % tl(round(G['asgari_baski'] * 1.2, 2)),
         '- Orders shipped outside Türkiye: prices are 20% above the Turkish price without VAT, shown in euros and US dollars at the daily rate of the Central Bank of the Republic of Türkiye (TCMB). VAT is added only if it applies.',
         '- International shipping is paid by the buyer. We find the cheapest suitable carrier and tell you the shipping cost before you pay.',
         '- We print with original Mimaki ink certified GREENGUARD Gold.',
@@ -850,7 +850,7 @@ def sss_ek_listesi(F, G):
     def tl(x):
         return ('{:,.0f}'.format(x)).replace(',', '.') + ' ₺'
     std = 'Dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir.'
-    asg = 'En az sipariş tutarı %s + KDV.' % tl(G['asgari_baski'])
+    asg = 'En az sipariş tutarı KDV dahil %s.' % tl(round(G['asgari_baski'] * 1.2, 2))
     L = {}
     y = F.get('folyo-yazi-kesim')
     if y:
@@ -1013,7 +1013,7 @@ def main():
     for kok, _, dosyalar in os.walk(DIST):
         if kok.startswith(os.path.join(DIST, 'admin')) or kok.startswith(os.path.join(DIST, 'yonetim')):
             continue
-        siparis = kok.startswith(os.path.join(DIST, 'siparis'))
+        siparis = (kok + os.sep).startswith(os.path.join(DIST, 'siparis') + os.sep)  # yalnızca /siparis/ klasörü ("siparis-durumu" değil)
         for f in dosyalar:
             if not f.endswith('.html'):
                 continue
@@ -1281,7 +1281,7 @@ def hesap_seridi():
         u = F[m.group(1)]
         fy = baslangic_fiyati(u).split(' + ', 1)
         fiyat = ('<b>%s</b> + %s' % (E(fy[0]), E(fy[1]))) if len(fy) > 1 else ''
-        asgari = 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV · Montaj ve kargo hariç · Sitede şablonla ve yapay zekâyla tasarım ücretsiz' % _tl(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
+        asgari = 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı KDV dahil %s · Montaj ve kargo hariç · Sitede şablonla ve yapay zekâyla tasarım ücretsiz' % _tl(round(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'] * 1.2))
         # kalite notu: Mimaki'de basılan ürünlerde mürekkep + malzeme + geçiş; yazı kesimde malzeme
         # her ürüne kendi alıcısının derdine göre kalite farkı (garanti yılı yok: belgeyle doğrulanınca eklenecek)
         MUR = "Japonya'dan orijinal Mimaki mürekkep"

@@ -57,7 +57,7 @@
     },
     {
       "soru": "Fiyat nasıl hesaplanıyor?",
-      "cevap": "Düz (dikdörtgen) fotoblok {{foreks}} ₺ + KDV / m²'den (3 mm) (KDV dahil {{foreks+kdv}} ₺; laminasyonlu {{foreks_lam}} ₺ + KDV) birim fiyattan; asgari sipariş tutarı {{asgari}} ₺ + KDV, girdiğiniz ölçü ve adede göre toplam alan üzerinden hesaplanır. Özel kesim (dekupe) fotoblokun fiyatı daha yüksektir; fiyat için bizimle iletişime geçin.",
+      "cevap": "Düz (dikdörtgen) fotoblok {{foreks}} ₺ + KDV / m²'den (3 mm) (KDV dahil {{foreks+kdv}} ₺; laminasyonlu {{foreks_lam}} ₺ + KDV) birim fiyattan; asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺, girdiğiniz ölçü ve adede göre toplam alan üzerinden hesaplanır. Özel kesim (dekupe) fotoblokun fiyatı daha yüksektir; fiyat için bizimle iletişime geçin.",
       "acik": false
     },
     {

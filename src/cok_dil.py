@@ -15,7 +15,8 @@ KOD_GIBI = re.compile(r'[{}=<>]|^[\w.#\-\[\]:()]+$|^\s*$|https?:|^/(?! )')
 KENAR = re.compile(r'^(\s*)(.*?)(\s*)$', re.S)
 # yapılandırma (fiyat dosyası) içindeki görünen metinler
 CFG_RE = re.compile(r'"(ad|not|uyari|b|m|aciklama|ozel_mesaj|lamNot|malzeme_baslik|kargo_metni|mesaj)":\s*"((?:[^"\\]|\\.)*)"')
-CHIPS_RE = re.compile(r'"chips":\s*\[((?:\s*"(?:[^"\\]|\\.)*",?)*)\]')
+# "chips" ve duvar kağıdı uygulama adımları (tutkalli / tutkalli_agir / yapiskanli) metin dizileridir
+CHIPS_RE = re.compile(r'"(chips|tutkalli|tutkalli_agir|yapiskanli)":\s*\[((?:\s*"(?:[^"\\]|\\.)*",?)*)\]')
 KELIME_IZIN = {'adet', 'laminasyon', 'kuşgözü', 'kesim'}  # HTML parçası içindeki küçük harfli kelimeler
 JS_KELIME_IZIN = {'kuşgözü'}  # tek başına JS metni olarak çevrilebilecekler ('adet', 'laminasyon' kod anahtarıdır, çevrilmez)
 TEK_KELIME = re.compile(r'^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+$')
@@ -61,7 +62,7 @@ def _js_metinler(p):
         if _dogal(v) or TEK_KELIME.match(v):
             out.append(v)
     for m in CHIPS_RE.finditer(p):
-        out += [json.loads(x) for x in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(1))]
+        out += [json.loads(x) for x in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(2))]
     for m in JS_STR.finditer(p):
         v = m.group(1).replace("\\'", "'")
         if '<' in v:
@@ -78,8 +79,8 @@ def _js_cevir(x, C):
         return '"%s":%s' % (m.group(1), json.dumps(v, ensure_ascii=False)) if v else m.group(0)
     x = CFG_RE.sub(cr, x)
     def ch(m):
-        ogeler = [json.loads(y) for y in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(1))]
-        return '"chips":%s' % json.dumps([C.get(o) or o for o in ogeler], ensure_ascii=False)
+        ogeler = [json.loads(y) for y in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(2))]
+        return '"%s":%s' % (m.group(1), json.dumps([C.get(o) or o for o in ogeler], ensure_ascii=False))
     x = CHIPS_RE.sub(ch, x)
     def jsr(m):
         v = m.group(1).replace("\\'", "'")
@@ -175,7 +176,7 @@ FX_JS = ('<script>(function(){var L=document.querySelectorAll("[data-tl]");if(!L
          '.then(function(x){var d=new DOMParser().parseFromString(x,"application/xml"),g=function(c){var e=d.querySelector(\'Currency[CurrencyCode="\'+c+\'"] ForexSelling\');return e?parseFloat(e.textContent):0};'
          'var E=g("EUR"),U=g("USD");if(!(E>0&&U>0))return;document.querySelectorAll(".tlp").forEach(function(el){var t=+el.dataset.tl;if(!t||el.dataset.fxok)return;el.dataset.fxok=1;var b=document.createElement("span");b.className="fxp";b.setAttribute("dir","ltr");b.textContent=" ≈ "+(UO?"$"+fm(t/U)+" · €"+fm(t/E):"€"+fm(t/E)+" · $"+fm(t/U));el.appendChild(b)});L.forEach(function(el){var t=+el.dataset.tl,a=el.querySelector("span");if(!a||el.dataset.fxok)return;el.dataset.fxok=1;'
          'var tl=a.textContent,m=tl.match(/[\\d.,]+\\s*₺/),on=m?tl.replace(m[0],"").trim():"",e="€"+fm(t/E),u="$"+fm(t/U);'
-         'if(on&&UO){el.insertBefore(document.createTextNode(on+" "),a);a.textContent="≈ "+u+" · "+e}else a.textContent=(on?on+" ":"")+"≈ "+(UO?u+" · "+e:e+" · "+u);a.setAttribute("dir","ltr");var s=document.createElement("span");s.className="fx";s.textContent=(m?m[0]:tl);el.appendChild(s)});var NT={en:"EUR and USD prices are indicative. Card payments are charged in Turkish lira (TRY); your bank\'s rate and fees may differ.",de:"Euro- und Dollarpreise sind Richtwerte. Kartenzahlungen werden in türkischen Lira (TRY) belastet; Kurs und Gebühren Ihrer Bank können abweichen.",fr:"Les prix en euros et en dollars sont indicatifs. Les paiements par carte sont débités en livres turques (TRY) ; le taux et les frais de votre banque peuvent varier.",es:"Los precios en euros y dólares son orientativos. Los pagos con tarjeta se cobran en liras turcas (TRY); el tipo de cambio y las comisiones de su banco pueden variar.",it:"I prezzi in euro e dollari sono indicativi. I pagamenti con carta sono addebitati in lire turche (TRY); tasso e commissioni della banca possono variare.",ru:"Цены в евро и долларах ориентировочные. Оплата картой списывается в турецких лирах (TRY); курс и комиссии вашего банка могут отличаться.",ar:"الأسعار بالدولار الأمريكي واليورو تقديرية. يتم الدفع بالبطاقة بالليرة التركية (TRY)، وقد يختلف سعر الصرف والرسوم حسب البنك.",fa:"قیمت‌های دلار و یورو تقریبی است. پرداخت کارتی به لیر ترکیه (TRY) انجام می‌شود؛ نرخ و کارمزد بانک شما ممکن است متفاوت باشد.",ur:"یورو اور ڈالر کی قیمتیں تخمینی ہیں۔ کارڈ کی ادائیگی ترکی لیرا (TRY) میں ہوتی ہے؛ آپ کے بینک کی شرح اور فیس مختلف ہو سکتی ہے۔"};var nt=document.querySelector(".ukart-not");if(nt&&NT[window.IPL_DIL]){var q=document.createElement("span");q.style.display="block";q.style.marginTop="6px";q.textContent=NT[window.IPL_DIL];nt.appendChild(q)}}).catch(function(){})})();</script>'
+         'if(on&&UO){el.insertBefore(document.createTextNode(on+" "),a);a.textContent="≈ "+u+" · "+e}else a.textContent=(on?on+" ":"")+"≈ "+(UO?u+" · "+e:e+" · "+u);a.setAttribute("dir","ltr");var s=document.createElement("span");s.className="fx";s.textContent=(m?m[0]:tl);el.appendChild(s)});var NT={"en": "EUR and USD prices are indicative. You can pay by card in Turkish lira (TRY), US dollars or euros; the exact amount is shown on the payment page.", "de": "Euro- und Dollarpreise sind Richtwerte. Sie können per Karte in türkischen Lira (TRY), US-Dollar oder Euro bezahlen; der genaue Betrag steht auf der Zahlungsseite.", "fr": "Les prix en euros et en dollars sont indicatifs. Vous pouvez payer par carte en livres turques (TRY), en dollars américains ou en euros ; le montant exact figure sur la page de paiement.", "es": "Los precios en euros y dólares son orientativos. Puede pagar con tarjeta en liras turcas (TRY), dólares estadounidenses o euros; el importe exacto aparece en la página de pago.", "it": "I prezzi in euro e dollari sono indicativi. Può pagare con carta in lire turche (TRY), dollari USA o euro; l’importo esatto è indicato nella pagina di pagamento.", "ru": "Цены в евро и долларах ориентировочные. Оплатить картой можно в турецких лирах (TRY), долларах США или евро; точная сумма указана на странице оплаты.", "ar": "الأسعار بالدولار الأمريكي واليورو تقديرية. يمكنك الدفع بالبطاقة بالليرة التركية (TRY) أو بالدولار الأمريكي أو باليورو، ويظهر المبلغ الدقيق في صفحة الدفع.", "fa": "قیمت‌های دلار و یورو تقریبی است. می‌توانید با کارت به لیر ترکیه (TRY)، دلار آمریکا یا یورو پرداخت کنید؛ مبلغ دقیق در صفحه پرداخت نمایش داده می‌شود.", "ur": "یورو اور ڈالر کی قیمتیں تخمینی ہیں۔ آپ کارڈ سے ترکی لیرا (TRY)، امریکی ڈالر یا یورو میں ادائیگی کر سکتے ہیں؛ درست رقم ادائیگی کے صفحے پر دکھائی جاتی ہے۔"};var nt=document.querySelector(".ukart-not");if(nt&&NT[window.IPL_DIL]){var q=document.createElement("span");q.style.display="block";q.style.marginTop="6px";q.textContent=NT[window.IPL_DIL];nt.appendChild(q)}}).catch(function(){})})();</script>'
          '<style>.ukart small .fx{display:block;font-size:12.5px;opacity:.75;margin-top:2px}html[dir=rtl] .ukart small span[dir=ltr]{unicode-bidi:isolate}.ukart small span[dir=ltr]{white-space:normal}.fxp{white-space:nowrap;color:var(--mute);font-weight:500}.tlp{unicode-bidi:isolate}@media (max-width:760px){.ukart small span:first-child{font-size:15px}}</style>')
 
 
@@ -215,9 +216,12 @@ def one_cikan_fiyatlari(s):
 # Yabancı dillerde karşılığı olmayan, Türkiye'ye özel sayfalar (yerel rehberler, İstanbul semt sayfaları, Türk tüketici
 # hukuku belgeleri): bu bağlantılar yabancı dil sayfalarından çıkarılır; birkaçı İngilizce karşılığına yönlenir.
 YALNIZ_TR = ['/hakkimizda/#malzeme-secici', '/hakkimizda/#rehber', '/rehber/cam-filmi-secimi/', '/rehber/', '/istanbul/',
-             '/cerez-politikasi/', '/on-bilgilendirme-formu/', '/mesafeli-satis-sozlesmesi/', '/iade-ve-degisim/', '/galeri/']
+             '/cerez-politikasi/', '/galeri/']
 YABANCI_GORSEL = ()  # Karan Bey kararı (3 Ara): yabancı dillerde de orijinal görseller
-ESLE_YABANCI = {'/rehber/baski-dosyasi-hazirlama/': '/en/shipping-and-payment/#files'}
+ESLE_YABANCI = {'/rehber/baski-dosyasi-hazirlama/': '/en/shipping-and-payment/#files',
+                # yabancı dillerde ön bilgilendirme formu kendi dilinde; sözleşme ve iade bu formun ilgili bölümüne gider
+                '/mesafeli-satis-sozlesmesi/': '/en/pre-information-form/#contract',
+                '/iade-ve-degisim/': '/en/pre-information-form/#returns'}
 
 
 ADET = {'en': 'pcs', 'de': 'Stk.', 'fr': 'pcs', 'es': 'uds.', 'it': 'pz', 'ru': 'шт.', 'ar': 'قطعة', 'fa': 'عدد', 'ur': 'عدد'}

@@ -86,7 +86,7 @@ def ekle(dist):
             sat.append((ETIKET[5], '<span data-asgari></span>'))
         kutu = ('<dl class="bk" id="bilgiKutu" aria-label="%s">' % E(ETIKET[0])
                 + ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(a), b) for a, b in sat) + '</dl>'
-                + '<script>(function(){function y(){var e=document.querySelector("[data-asgari]");if(e&&window.IPL_TL0)e.textContent=window.IPL_TL0(%s);}window.addEventListener("load",y);document.addEventListener("change",function(){setTimeout(y,0);});})();</script>' % G['asgari_baski'])
+                + '<script>(function(){function y(){var e=document.querySelector("[data-asgari]");if(e&&window.IPL_ASGARI)e.textContent=window.IPL_ASGARI();else if(e&&window.IPL_TL0)e.textContent=window.IPL_TL0(%s);}window.addEventListener("load",y);document.addEventListener("change",function(){setTimeout(y,0);});})();</script>' % G['asgari_baski'])
         css = ('<style>.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px;margin:14px 0 4px;'
                'padding:12px 14px;border:1px solid var(--line,#e4e4e0);border-radius:10px;font-size:14px}.bk div{margin:0}'
                '.bk dt{font-size:12px;opacity:.65;margin:0}.bk dd{margin:2px 0 0}</style>')
