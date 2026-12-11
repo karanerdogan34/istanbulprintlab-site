@@ -218,7 +218,7 @@ export default async (req) => {
   // Ekip girişiyle korunan deneme (deploy preview) adreslerinde kişi sayacı ayrı tutulur ve sınırı yüksektir:
   // site testleri canlı sitedeki günlük kişi hakkını tüketmesin. Aylık harcama tavanı her yerde ortaktır.
   const onizleme = /^deploy-preview-\d+--/.test(new URL(req.url).hostname);
-  if (ip && !(await sayacArtir((onizleme ? 'onizleme/' : '') + 'tasarim/kisi/' + (await ipOzet(ip)) + '/' + gun, 1, onizleme ? 500 : GUNLUK_KISI)))
+  if (ip && !(await sayacArtir((onizleme ? 'onizleme/' : '') + 'tasarim/kisi/' + (await ipOzet(ip)) + '/' + gun, 1, onizleme ? 3000 : GUNLUK_KISI)))
     return json({ kod: 'gunluk', message: 'Bugünkü yapay zekâ tasarım hakkınız doldu. Yarın devam edebilir ya da WhatsApp\'tan (+90 532 523 73 64) bize yazabilirsiniz; tasarımı birlikte tamamlayalım.' }, 429);
   // Harcama tavanı: istekten önce tahmini pay ayrılır (Sonnet ile tek tasarım ≈ 2 sent, 3 taslak ≈ 4 sent); cevaptan sonra gerçek tutar payı aşarsa fark eklenir.
   const pay = degisiklik || tek ? 2 : 4;
