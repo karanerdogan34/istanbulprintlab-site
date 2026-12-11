@@ -271,13 +271,15 @@ export default async (req) => {
     return { taslaklar };
   };
   const uret = async () => {
+    const t0 = Date.now();
     let ilk = await iste(mesaj);
-    if (ilk.kod === 'acik-yaz' || ilk.kod === 'hazirlanamadi') ilk = await iste(mesaj); // boş/bozuk cevapta bir kez daha dene
+    // boş/bozuk cevapta bir kez daha dene (yalnız ilk deneme hızlı bittiyse; akışlı fonksiyonun 60 sn sınırı aşılmasın)
+    if ((ilk.kod === 'acik-yaz' || ilk.kod === 'hazirlanamadi') && Date.now() - t0 < 20000) ilk = await iste(mesaj);
     if (!ilk.taslaklar || !tek) return ilk;
     // Kalite denetimi: üst üste binen yazı/şekil, tekrar eden yazı, uydurma kelime, küçük telefon. Sorun varsa bir kez düzelttirilir.
     const kaynakMetin = [istek, degisiklik, arkaIstek, onceki ? JSON.stringify(onceki) : '', onYuz ? JSON.stringify(onYuz) : ''].join(' ');
     const sorunlar = denetle(ilk.taslaklar[0], G, Y, urun, kaynakMetin);
-    if (!sorunlar.length) return ilk;
+    if (!sorunlar.length || Date.now() - t0 > 25000) return ilk;
     const duzelt = await iste(bilgi + `\n\nBu düzende şu sorunlar var:\n- ${sorunlar.join('\n- ')}\n\nDüzen:\n${JSON.stringify(ilk.taslaklar[0])}\n\nYalnızca bu sorunları düzelt (gerekirse yazıları/şekilleri taşı, küçült ya da şekli kaldır); renkleri, yazı tiplerini ve genel tasarımı koru. Tek düzen döndür: {"ad":..,"zemin":..,"ogeler":[..]}`);
     if (!duzelt.taslaklar) return ilk;
     return denetle(duzelt.taslaklar[0], G, Y, urun, kaynakMetin).length <= sorunlar.length ? duzelt : ilk;
