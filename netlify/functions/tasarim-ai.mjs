@@ -247,11 +247,12 @@ export default async (req) => {
   // yarıda kalıyordu. Düşünme açık, efor "low" (süre/maliyet dengesi; TASARIM_EFOR ile değişir), sınır 8000.
   // Yapay zekâya tek istek: düzen(ler) ya da { kod } döner. Gerçek harcama sayaca yazılır.
   let ilkPay = pay;
+  const basla = Date.now(); // tüm denemeler toplam 55 sn içinde kalır
   const iste = async (icerik) => {
     let r, j;
     try {
       r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST', signal: AbortSignal.timeout(50000),
+        method: 'POST', signal: AbortSignal.timeout(Math.max(3000, 55000 - (Date.now() - basla))),
         headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
         body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 8000 : 12000, thinking: { type: 'adaptive' }, output_config: { effort: process.env.TASARIM_EFOR || 'low' }, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: icerik }] }),
       });
