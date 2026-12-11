@@ -152,29 +152,48 @@ export default async (req) => {
     : bilgi + (tek ? '\n\nMüşterinin isteğine en uygun, özenli TEK bir düzen üret. Biçim: {"taslaklar":[düzen]}' : '\n\nBirbirinden belirgin biçimde farklı 3 taslak üret (renk, yerleşim ve font açısından). Biçim: {"taslaklar":[düzen, düzen, düzen]}');
 
   // Cevap sınırı: Sonnet ayrıntılı düzen yazar; düşük sınırda (3000) JSON yarıda kesilip tasarım boş dönüyordu.
-  let r, j;
-  try {
-    r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 8000 : 12000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
-    });
-    j = await r.json();
-  } catch (_) { return json({ kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }, 502); }
-  if (!r.ok) { console.error('tasarim-ai', r.status, j && j.error && j.error.message); return json({ kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.' }, 502); }
+  // Sonnet'in cevabı 30 saniyeyi aşabiliyor; Netlify bağlantı 30 sn sessiz kalınca keser (504 "Inactivity Timeout").
+  // Bu yüzden cevap akış olarak döner: beklerken 4 sn'de bir boşluk gönderilir, en sonda tek JSON.
+  // JSON.parse baştaki boşlukları yok sayar. Bu aşamadaki hatalar da JSON içinde "kod" ile gelir (durum 200).
+  // Yapay zekâ isteği 55 sn'de kesilir (akışlı fonksiyon sınırı 60 sn).
+  const uret = async () => {
+    let r, j;
+    try {
+      r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST', signal: AbortSignal.timeout(55000),
+        headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 4000 : 8000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
+      });
+      j = await r.json();
+    } catch (_) { return { kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }; }
+    if (!r.ok) { console.error('tasarim-ai', r.status, j && j.error && j.error.message); return { kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.' }; }
 
-  // Gerçek harcamayı kaydet (sent cinsinden, yukarı yuvarlanır); önceden ayrılan payın üstündeyse fark eklenir
-  const u = j.usage || {}, sent = Math.ceil(((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * ONBELLEK_YAZ + (u.cache_read_input_tokens || 0) * ONBELLEK_OKU) * FIYAT_GIRDI / 1e4 + (u.output_tokens || 0) * FIYAT_CIKTI / 1e4);
-  if (sent > pay) await sayacArtir('tasarim/butce/' + ay, sent - pay, AYLIK_SENT * 2);
+    // Gerçek harcamayı kaydet (sent cinsinden, yukarı yuvarlanır); önceden ayrılan payın üstündeyse fark eklenir
+    const u = j.usage || {}, sent = Math.ceil(((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * ONBELLEK_YAZ + (u.cache_read_input_tokens || 0) * ONBELLEK_OKU) * FIYAT_GIRDI / 1e4 + (u.output_tokens || 0) * FIYAT_CIKTI / 1e4);
+    if (sent > pay) await sayacArtir('tasarim/butce/' + ay, sent - pay, AYLIK_SENT * 2);
 
-  const metin = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
-  const cevap = jsonCikar(metin);
-  if (cevap && cevap.hata) return json({ kod: 'uygun-degil', message: 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.' }, 422);
-  const ham = onceki ? [cevap] : (cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : cevap && Array.isArray(cevap.ogeler) ? [cevap] : []); // model sarmalayıcıyı unutup tek düzen dönerse de kabul edilir
-  const taslaklar = ham.map((d) => duzenSuz(d, G, Y, gorseller)).filter(Boolean).slice(0, 3);
-  if (!taslaklar.length) console.error('tasarim-ai bos', j.stop_reason, metin.length, metin.slice(0, 200));
-  if (!taslaklar.length) return json({ kod: 'acik-yaz', message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' }, 502);
-  return json({ taslaklar });
+    const metin = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
+    const cevap = jsonCikar(metin);
+    if (cevap && cevap.hata) return { kod: 'uygun-degil', message: 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.' };
+    const ham = onceki ? [cevap] : (cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : cevap && Array.isArray(cevap.ogeler) ? [cevap] : []); // model sarmalayıcıyı unutup tek düzen dönerse de kabul edilir
+    const taslaklar = ham.map((d) => duzenSuz(d, G, Y, gorseller)).filter(Boolean).slice(0, 3);
+    if (!taslaklar.length) console.error('tasarim-ai bos', j.stop_reason, metin.length, metin.slice(0, 200));
+    if (!taslaklar.length) return { kod: 'acik-yaz', message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' };
+    return { taslaklar };
+  };
+  const enc = new TextEncoder();
+  const govde = new ReadableStream({
+    async start(ctl) {
+      ctl.enqueue(enc.encode(' '));
+      const nabiz = setInterval(() => { try { ctl.enqueue(enc.encode(' ')); } catch (_) {} }, 4000);
+      let sonuc;
+      try { sonuc = await uret(); } catch (e) { console.error('tasarim-ai', e && e.message); sonuc = { kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.' }; }
+      clearInterval(nabiz);
+      ctl.enqueue(enc.encode(JSON.stringify(sonuc)));
+      ctl.close();
+    },
+  });
+  return new Response(govde, { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 };
 
 // "kod": tarayıcı bu koda göre müşterinin dilindeki mesajı gösterir (Türkçe "message" yedek)

@@ -362,7 +362,7 @@
     var ac = window.AbortController ? new AbortController() : null, zs = ac ? setTimeout(function () { ac.abort(); }, ZAMAN_SINIRI) : 0;
     return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(veri), signal: ac ? ac.signal : undefined})
       .then(function (r) { clearTimeout(zs); return r; }, function (e) { clearTimeout(zs); throw new Error(e && e.name === 'AbortError' ? 'Tasarım zamanında hazırlanamadı. Lütfen tekrar deneyin ya da WhatsApp\'tan (+90 532 523 73 64) bize yazın.' : 'Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.'); })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(HATA[j.kod] || (window.IPL_DIL && window.IPL_DIL !== 'tr' ? HATA['hazirlanamadi'] : j.message) || 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.'); return j; }); });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !(j.taslaklar && j.taslaklar.length)) throw new Error(HATA[j.kod] || (window.IPL_DIL && window.IPL_DIL !== 'tr' ? HATA['hazirlanamadi'] : j.message) || 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.'); return j; }); });
   }
   function temelVeri(o) {
     return {urun: KOD, tek: true, genislik: o.G, yukseklik: o.Y, istek: S.istek, gorseller: {logo: !!S.logo, foto: !!S.foto, logoOran: S.logo ? S.logo.oran : 1, fotoOran: S.foto ? S.foto.oran : 1}};
