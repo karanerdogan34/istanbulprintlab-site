@@ -151,12 +151,13 @@ export default async (req) => {
     ? bilgi + (arkaYuz ? `\n\nBu, çift yönlü baskının ARKA YÜZÜ. Ön yüz (değiştirme, yalnızca uyum için):\n${JSON.stringify(onYuz)}` : '') + `\n\nMüşterinin seçtiği taslak:\n${JSON.stringify(onceki)}\n\nİstenen değişiklik: """${degisiklik}"""\nBu taslağı yalnızca istenen değişikliği yaparak güncelle; geri kalanını koru. Tek düzen döndür: {"ad":..,"zemin":..,"ogeler":[..]}`
     : bilgi + (tek ? '\n\nMüşterinin isteğine en uygun, özenli TEK bir düzen üret. Biçim: {"taslaklar":[düzen]}' : '\n\nBirbirinden belirgin biçimde farklı 3 taslak üret (renk, yerleşim ve font açısından). Biçim: {"taslaklar":[düzen, düzen, düzen]}');
 
+  // Cevap sınırı: Sonnet ayrıntılı düzen yazar; düşük sınırda (3000) JSON yarıda kesilip tasarım boş dönüyordu.
   let r, j;
   try {
     r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 3000 : 6000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 8000 : 12000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
     });
     j = await r.json();
   } catch (_) { return json({ kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }, 502); }
@@ -171,6 +172,7 @@ export default async (req) => {
   if (cevap && cevap.hata) return json({ kod: 'uygun-degil', message: 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.' }, 422);
   const ham = onceki ? [cevap] : (cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : []);
   const taslaklar = ham.map((d) => duzenSuz(d, G, Y, gorseller)).filter(Boolean).slice(0, 3);
+  if (!taslaklar.length) console.error('tasarim-ai bos', j.stop_reason, metin.length, metin.slice(0, 200));
   if (!taslaklar.length) return json({ kod: 'acik-yaz', message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' }, 502);
   return json({ taslaklar });
 };
