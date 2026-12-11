@@ -1013,7 +1013,7 @@ def main():
     for kok, _, dosyalar in os.walk(DIST):
         if kok.startswith(os.path.join(DIST, 'admin')) or kok.startswith(os.path.join(DIST, 'yonetim')):
             continue
-        siparis = kok.startswith(os.path.join(DIST, 'siparis'))
+        siparis = (kok + os.sep).startswith(os.path.join(DIST, 'siparis') + os.sep)  # yalnızca /siparis/ klasörü ("siparis-durumu" değil)
         for f in dosyalar:
             if not f.endswith('.html'):
                 continue

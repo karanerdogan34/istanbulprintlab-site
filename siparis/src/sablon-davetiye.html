@@ -195,7 +195,8 @@ if (YABANCI) fetch('/api/kur',{cache:'no-store'}).then(function(r){if(!r.ok)thro
 var _girdiTR = girdi; girdi = function(){ var g = _girdiTR.apply(this, arguments); if (YD && g && typeof g === 'object') g.yurtdisi = true; return g; };
 document.addEventListener('DOMContentLoaded', function(){});
 var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-var buyuk = function(s){ return String(s||'').toLocaleUpperCase('tr-TR'); };
+var BUYUK_YEREL = DIL === 'tr' ? 'tr-TR' : (window.IPL_YEREL || 'en-GB'); // yabancı dilde "i" → "I" (Türkçe "İ" değil)
+var buyuk = function(s){ return String(s||'').toLocaleUpperCase(BUYUK_YEREL); };
 
 // ---------- fontlar: önizleme ve baskı PDF'i aynı dosyaları kullanır ----------
 var SCRIPT = ['Great Vibes','Dancing Script','Parisienne','Allura'];
@@ -340,7 +341,7 @@ function ortala(d, c, o, ust, alt){
   for (var i = 0; i < 7; i++) { o2.y = 0; blok(d, c, o2); if (blok.sonY <= alt - ust) break; o2.is = Math.round(o2.is * 0.9); o2.ms = Math.max(32, o2.ms - 2); }
   var hgt = blok.sonY; o2.y = ust + Math.max(0, (alt - ust - hgt) / 2); return blok(d, c, o2);
 }
-function ini(d){ return ((d.isim1||'').charAt(0)+(d.isim2?(d.isim2||'').charAt(0):'')).toLocaleUpperCase('tr-TR'); }
+function ini(d){ return ((d.isim1||'').charAt(0)+(d.isim2?(d.isim2||'').charAt(0):'')).toLocaleUpperCase(BUYUK_YEREL); }
 
 // ---------- 10 şablon: 6 dikey (1300 × 1800), 4 yatay (1800 × 1300) ----------
 var DW = 1300, DH = 1800;

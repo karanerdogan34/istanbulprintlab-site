@@ -15,7 +15,8 @@ KOD_GIBI = re.compile(r'[{}=<>]|^[\w.#\-\[\]:()]+$|^\s*$|https?:|^/(?! )')
 KENAR = re.compile(r'^(\s*)(.*?)(\s*)$', re.S)
 # yapılandırma (fiyat dosyası) içindeki görünen metinler
 CFG_RE = re.compile(r'"(ad|not|uyari|b|m|aciklama|ozel_mesaj|lamNot|malzeme_baslik|kargo_metni|mesaj)":\s*"((?:[^"\\]|\\.)*)"')
-CHIPS_RE = re.compile(r'"chips":\s*\[((?:\s*"(?:[^"\\]|\\.)*",?)*)\]')
+# "chips" ve duvar kağıdı uygulama adımları (tutkalli / tutkalli_agir / yapiskanli) metin dizileridir
+CHIPS_RE = re.compile(r'"(chips|tutkalli|tutkalli_agir|yapiskanli)":\s*\[((?:\s*"(?:[^"\\]|\\.)*",?)*)\]')
 KELIME_IZIN = {'adet', 'laminasyon', 'kuşgözü', 'kesim'}  # HTML parçası içindeki küçük harfli kelimeler
 JS_KELIME_IZIN = {'kuşgözü'}  # tek başına JS metni olarak çevrilebilecekler ('adet', 'laminasyon' kod anahtarıdır, çevrilmez)
 TEK_KELIME = re.compile(r'^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+$')
@@ -61,7 +62,7 @@ def _js_metinler(p):
         if _dogal(v) or TEK_KELIME.match(v):
             out.append(v)
     for m in CHIPS_RE.finditer(p):
-        out += [json.loads(x) for x in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(1))]
+        out += [json.loads(x) for x in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(2))]
     for m in JS_STR.finditer(p):
         v = m.group(1).replace("\\'", "'")
         if '<' in v:
@@ -78,8 +79,8 @@ def _js_cevir(x, C):
         return '"%s":%s' % (m.group(1), json.dumps(v, ensure_ascii=False)) if v else m.group(0)
     x = CFG_RE.sub(cr, x)
     def ch(m):
-        ogeler = [json.loads(y) for y in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(1))]
-        return '"chips":%s' % json.dumps([C.get(o) or o for o in ogeler], ensure_ascii=False)
+        ogeler = [json.loads(y) for y in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(2))]
+        return '"%s":%s' % (m.group(1), json.dumps([C.get(o) or o for o in ogeler], ensure_ascii=False))
     x = CHIPS_RE.sub(ch, x)
     def jsr(m):
         v = m.group(1).replace("\\'", "'")
