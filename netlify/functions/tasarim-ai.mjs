@@ -181,7 +181,10 @@ export function kurallaUydur(d, urun) {
 function jsonCikar(metin) {
   const a = metin.indexOf('{'), b = metin.lastIndexOf('}');
   if (a < 0 || b <= a) return null;
-  try { return JSON.parse(metin.slice(a, b + 1)); } catch (_) { return null; }
+  const parca = metin.slice(a, b + 1);
+  try { return JSON.parse(parca); } catch (_) {}
+  // küçük biçim hataları: sondaki virgüller, akıllı tırnaklar
+  try { return JSON.parse(parca.replace(/,\s*([}\]])/g, '$1').replace(/[“”]/g, '"')); } catch (e) { console.error('tasarim-ai json', e.message); return null; }
 }
 
 export default async (req) => {
@@ -268,7 +271,8 @@ export default async (req) => {
     return { taslaklar };
   };
   const uret = async () => {
-    const ilk = await iste(mesaj);
+    let ilk = await iste(mesaj);
+    if (ilk.kod === 'acik-yaz' || ilk.kod === 'hazirlanamadi') ilk = await iste(mesaj); // boş/bozuk cevapta bir kez daha dene
     if (!ilk.taslaklar || !tek) return ilk;
     // Kalite denetimi: üst üste binen yazı/şekil, tekrar eden yazı, uydurma kelime, küçük telefon. Sorun varsa bir kez düzelttirilir.
     const kaynakMetin = [istek, degisiklik, arkaIstek, onceki ? JSON.stringify(onceki) : '', onYuz ? JSON.stringify(onYuz) : ''].join(' ');
