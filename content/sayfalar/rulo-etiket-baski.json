@@ -33,7 +33,7 @@
   "sss": [
     {
       "soru": "Etiket bastırmak ne kadar tutar?",
-      "cevap": "Tabaka halinde etiket {{sticker}} ₺ + KDV / m²'dir, kesim dahildir; en az sipariş {{asgari}} ₺ + KDV. Rulo etiketin fiyatı adede ve sarım düzenine göre değişir: ölçüyü, adedi ve rulo bilgisini WhatsApp'tan yazın, size özel fiyat verelim.",
+      "cevap": "Tabaka halinde etiket {{sticker}} ₺ + KDV / m²'dir, kesim dahildir; en az sipariş KDV dahil {{asgari+kdv}} ₺. Rulo etiketin fiyatı adede ve sarım düzenine göre değişir: ölçüyü, adedi ve rulo bilgisini WhatsApp'tan yazın, size özel fiyat verelim.",
       "acik": false
     },
     {

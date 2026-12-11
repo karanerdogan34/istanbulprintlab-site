@@ -98,12 +98,12 @@ def _serit(hs, dil, C, ad):
     on = cok_dil.ONEK.get(dil, '') if den else ''
     span = lambda v: '<span class="tlp" dir="ltr" data-tl="%.2f" style="white-space:nowrap">%s\u00a0₺</span>' % (v, cok_dil._sayi(v, dil))
     fiyat = '%s<b>%s</b>%s' % (html.escape(on), span(tl), (' ' + html.escape(bc)) if bc else '')
-    ka = re.search(r'Asgari sipariş tutarı ([\d.,]+) ₺ \+ KDV', m.group(3))
+    ka = re.search(r'Asgari sipariş tutarı KDV dahil ([\d.,]+) ₺', m.group(3))  # KDV dahil tutar = yurt dışı fiyatı (KDV'siz × 1,2)
     parca = []
     if ka:
         if not C.get('Asgari sipariş tutarı'):
             return None
-        parca.append('%s %s' % (html.escape(C['Asgari sipariş tutarı']), span(_tl(ka.group(1)) * cok_dil.YD_CARPAN)))
+        parca.append('%s %s' % (html.escape(C['Asgari sipariş tutarı']), span(_tl(ka.group(1)))))
     for t in html.unescape(m.group(3)).split(' · ')[1 if ka else 0:]:
         if not C.get(t.strip()):
             return None

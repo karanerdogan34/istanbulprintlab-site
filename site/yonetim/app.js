@@ -1380,7 +1380,7 @@ async function kartAlaniDuzenle(kod, k) {
 function fiyatSatiri(al, g, k) {
   const v = yolAl(g.veri, k.yol), e = yolAl(al.veri, k.yol), degisti = v !== e;
   return `<li><button class="fiyat-satir" data-sf="${kacir(JSON.stringify(k.yol))}"><span class="fs-ad"><b>${kacir(k.ad)}</b><small>${kacir(k.birim)}</small></span>
-    <span class="fs-tutar"><b>${sfYaz(k, v)}</b><small>${degisti ? `yayın bekliyor · sitede ${sfYaz(k, e)}` : k.tip === 'tl' && k.urun !== 'Genel' ? 'KDV dahil ' + tl(v * (1 + KDV)) : ''}</small></span></button></li>`;
+    <span class="fs-tutar"><b>${sfYaz(k, v)}</b><small>${degisti ? `yayın bekliyor · sitede ${sfYaz(k, e)}` : k.tip === 'tl' && (k.urun !== 'Genel' || k.yol[1] === 'asgari_baski') ? 'KDV dahil ' + tl(v * (1 + KDV)) : ''}</small></span></button></li>`;
 }
 function kurallarEkrani() {
   const al = sfAlbum(); if (!al) return git({ ad: 'ana' }, true);
@@ -2825,7 +2825,7 @@ const URUN_ADI = { 'foreks-baski': 'Foreks Baskı', 'fotoblok-baski': 'Fotoblok 
 function siparisKalemleri(V) {
   const K = [];
   const ekle = (yol, urun, ad, birim, tip = 'tl') => K.push({ yol, urun, ad, birim, tip });
-  ekle(['genel', 'asgari_baski'], 'Genel', 'Asgari baskı tutarı', 'sipariş başı');
+  ekle(['genel', 'asgari_baski'], 'Genel', 'Asgari sipariş tutarı (KDV hariç girilir; sitede KDV dahil gösterilir)', 'sipariş başı');
   ekle(['genel', 'kargo_ucretsiz_esik'], 'Genel', 'Ücretsiz kargo sınırı (KDV dahil)', 'sipariş tutarı');
   ekle(['genel', 'kargo_ucreti'], 'Genel', 'Kargo ücreti, sınırın altında (KDV dahil)', 'sipariş başı');
   if (typeof V.genel?.kargo_max_m2 === 'number') ekle(['genel', 'kargo_max_m2'], 'Genel', 'Ücretsiz kargo m² sınırı', 'üstünde ürün bedeli hemen ödenir, kargo ayrıca bildirilir', 'm2');
@@ -2855,7 +2855,7 @@ function siparisFiyatEkrani() {
     ${gruplar.map((u) => `<div class="bolum">${kacir(u)}</div><ul class="liste">${K.filter((k) => k.urun === u).map((k) => {
       const v = yolAl(g.veri, k.yol), e = yolAl(al.veri, k.yol), degisti = v !== e;
       return `<li><button class="fiyat-satir" data-sf="${kacir(JSON.stringify(k.yol))}"><span class="fs-ad"><b>${kacir(k.ad)}</b><small>${kacir(k.birim)}</small></span>
-        <span class="fs-tutar"><b>${sfYaz(k, v)}</b><small>${degisti ? `yayın bekliyor · sitede ${sfYaz(k, e)}` : k.tip === 'tl' && k.urun !== 'Genel' ? 'KDV dahil ' + tl(v * (1 + KDV)) : ''}</small></span></button></li>`; }).join('')}</ul>`).join('')}`;
+        <span class="fs-tutar"><b>${sfYaz(k, v)}</b><small>${degisti ? `yayın bekliyor · sitede ${sfYaz(k, e)}` : k.tip === 'tl' && (k.urun !== 'Genel' || k.yol[1] === 'asgari_baski') ? 'KDV dahil ' + tl(v * (1 + KDV)) : ''}</small></span></button></li>`; }).join('')}</ul>`).join('')}`;
   $('#geri').onclick = () => history.back();
   kok.querySelectorAll('[data-sf]').forEach((b) => b.onclick = () => siparisFiyatDuzenle(JSON.parse(b.dataset.sf)));
   yayinCubugu();
@@ -2884,7 +2884,7 @@ function siparisFiyatDuzenle(yol) {
     ${simdi !== e ? '<button class="dugme tam ara-bosluk" id="geri">Sitedeki fiyata dön</button>' : ''}
     <button class="dugme tam ara-bosluk" id="vazgec">Vazgeç</button>`, { tam: true });
   const g1 = $('#fg', p);
-  const oku = () => { const t = g1.value.trim().replace(',', '.'); return k.tip === 'carpan' ? (/^\d+(\.\d{1,2})?$/.test(t) ? parseFloat(t) : NaN) : (/^\d+$/.test(t) ? parseInt(t, 10) : NaN); };
+  const oku = () => { const t = g1.value.trim().replace(',', '.'); return k.tip === 'carpan' || k.yol[1] === 'asgari_baski' ? (/^\d+(\.\d{1,2})?$/.test(t) ? parseFloat(t) : NaN) : (/^\d+$/.test(t) ? parseInt(t, 10) : NaN); }; // asgari tutar kuruşlu olabilir (KDV dahil 999 ₺ = 832,50 ₺ + KDV)
   const goster = () => { const y = oku(); $('#fo', p).innerHTML = isNaN(y) ? `<div class="hata-kutu bosluksuz">${k.tip === 'carpan' ? 'Örn. 1,75 gibi bir sayı girin.' : 'Yalnızca rakam girin (kuruş ve nokta olmadan).'}</div>`
     : `<div class="fo-satir"><span>Sitedeki</span><b>${sfYaz(k, e)}</b></div><div class="fo-satir"><span>Yeni</span><b>${sfYaz(k, y)}</b></div><div class="fo-satir"><span>Değişim</span><b class="${y < e ? 'eksi' : y > e ? 'arti' : ''}">${yuzdeYaz(yuzde(e, y))}</b></div>${k.tip === 'tl' && k.urun !== 'Genel' ? `<div class="fo-satir"><span>Müşterinin gördüğü KDV dahil</span><b>${tl(y * (1 + KDV))}</b></div>` : ''}`; };
   g1.oninput = goster; goster();

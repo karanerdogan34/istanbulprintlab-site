@@ -69,7 +69,7 @@
   "sss": [
     {
       "soru": "İstanbul'da sticker baskı fiyatı ne kadar?",
-      "cevap": "Sticker baskı {{sticker}} ₺ + KDV / m²'dir, kesim dahildir. En az sipariş tutarı {{asgari}} ₺ + KDV. Örnek: 10 × 10 cm'lik 100 sticker yaklaşık 1 m² eder; en az sipariş tutarı nedeniyle {{asgari}} ₺ + KDV olur.",
+      "cevap": "Sticker baskı {{sticker}} ₺ + KDV / m²'dir, kesim dahildir. En az sipariş tutarı KDV dahil {{asgari+kdv}} ₺. Örnek: 10 × 10 cm'lik 100 sticker yaklaşık 1 m² eder; en az sipariş tutarı nedeniyle KDV dahil {{asgari+kdv}} ₺ olur.",
       "acik": false
     },
     {
@@ -84,7 +84,7 @@
     },
     {
       "soru": "En az kaç adet sipariş verebilirim?",
-      "cevap": "Adet sınırı yok; asgari sipariş tutarımız {{asgari}} ₺ + KDV'dir. Küçük işlerinizi adet artırarak bu tutara tamamlayabilirsiniz. Fiyat ölçüye ve adede göre değişir; hesaplayıcıdan görebilir ya da dosyanızı gönderip hesaplatabilirsiniz.",
+      "cevap": "Adet sınırı yok; asgari sipariş tutarımız KDV dahil {{asgari+kdv}} ₺'dir. Küçük işlerinizi adet artırarak bu tutara tamamlayabilirsiniz. Fiyat ölçüye ve adede göre değişir; hesaplayıcıdan görebilir ya da dosyanızı gönderip hesaplatabilirsiniz.",
       "acik": false
     },
     {

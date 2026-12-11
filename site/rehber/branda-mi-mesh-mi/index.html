@@ -405,7 +405,7 @@ main{counter-reset:sec}
 <span class="tag">Rehber · IstanbulPrintLab atölyesinden</span>
 <h1 class="h2" style="margin:12px 0" data-y="y1">Branda mı, mesh mi? Dış mekan afiş seçimi</h1>
 <p class="lead" data-y="y2">Dış mekanda kullanılacak afişte malzeme seçimi, görselin ömrünü ve güvenliği belirler. Branda ile mesh arasındaki farkı ve hangisinin nerede kullanılacağını özetledik.</p>
-<h2 data-y="y3">Branda</h2><p data-y="y4">Kapalı yüzeylidir; renkler dolgun ve canlı görünür. Duvar, cephe parçası, mağaza önü ve şantiye çevresi gibi rüzgârın az olduğu yerlerde idealdir.</p><h2 data-y="y5">Mesh branda</h2><p data-y="y6">Deliklidir, rüzgârı geçirir. Yüksek cepheler, iskeleler ve rüzgâr alan şantiye çevreleri için güvenli seçimdir.</p><h2 data-y="y7">Nasıl karar vermeli?</h2><p data-y="y8">Afiş yüksekte ve rüzgâr alıyorsa mesh; göz hizasında ve korunaklı bir yerdeyse branda seçin. Emin değilseniz konumu ve ölçüyü yazın, birlikte karar verelim.</p><h2 data-y="y9">Asma ve montaj</h2><p data-y="y10">Kenar dikişi ve kuşgözü ile asılır. İstanbul içinde montajı kendi ekibimizle yapıyoruz.</p><h2 data-y="y11">Fiyat</h2><p data-y="y12">Branda {{branda_beyaz}} ₺ + KDV / m² (arkası beyaz) ve {{branda_siyah}} ₺ + KDV / m² (arkası siyah), mesh {{mesh}} ₺ + KDV / m²; asgari sipariş tutarı {{asgari}} ₺ + KDV. Ölçünüzü girerek ön fiyatı anında görebilirsiniz.</p>
+<h2 data-y="y3">Branda</h2><p data-y="y4">Kapalı yüzeylidir; renkler dolgun ve canlı görünür. Duvar, cephe parçası, mağaza önü ve şantiye çevresi gibi rüzgârın az olduğu yerlerde idealdir.</p><h2 data-y="y5">Mesh branda</h2><p data-y="y6">Deliklidir, rüzgârı geçirir. Yüksek cepheler, iskeleler ve rüzgâr alan şantiye çevreleri için güvenli seçimdir.</p><h2 data-y="y7">Nasıl karar vermeli?</h2><p data-y="y8">Afiş yüksekte ve rüzgâr alıyorsa mesh; göz hizasında ve korunaklı bir yerdeyse branda seçin. Emin değilseniz konumu ve ölçüyü yazın, birlikte karar verelim.</p><h2 data-y="y9">Asma ve montaj</h2><p data-y="y10">Kenar dikişi ve kuşgözü ile asılır. İstanbul içinde montajı kendi ekibimizle yapıyoruz.</p><h2 data-y="y11">Fiyat</h2><p data-y="y12">Branda {{branda_beyaz}} ₺ + KDV / m² (arkası beyaz) ve {{branda_siyah}} ₺ + KDV / m² (arkası siyah), mesh {{mesh}} ₺ + KDV / m²; asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺. Ölçünüzü girerek ön fiyatı anında görebilirsiniz.</p>
 <div class="row" style="margin-top:32px"><a class="btn" href="/branda-baski/">Branda fiyatını hesapla</a><a class="btn ghost" href="https://wa.me/905325237364">WhatsApp'tan sor</a></div>
 </div></section>
 </div>
@@ -569,7 +569,7 @@ function calc(){
   var sn=$('#sNet');if(sn)sn.textContent=fmt(net)+' + KDV';
   animTotal($('#sTotal'),total);
   $('#sShip').textContent=net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir';
-  var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
+  var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺ uygulandı.');
   if(Math.min(w,h)<4||cut==='kontur'||q>500)wn.push('Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).');
   var sw=$('#sWarn');if(sw)sw.textContent=wn.join(' ');
   $('#waLink').href='https://wa.me/905325237364?text='+encodeURIComponent('Merhaba, sticker baskı için teklif almak istiyorum: '+w+'×'+h+' cm, '+q+' adet, '+f.get('mat')+', laminasyon: '+lam+', '+f.get('cut')+' kesim. Ön fiyat: '+fmt(net)+' + KDV');
@@ -768,7 +768,7 @@ $$('.mcalc').forEach(function(f){
     var mn=$('.mNet',f);if(mn)mn.textContent=EN?fmt(net).replace(' ₺',' TRY'):fmt(net)+' + KDV';
     if(EN){animTotal($('.mTotal',f),net);f.__t=net;fxShow(f)}else animTotal($('.mTotal',f),total);
     var ms=$('.mShip',f);if(ms&&!EN)ms.textContent=bulky?'Kargo ile gönderilmez · atölyeden teslim veya nakliye':(net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir');
-    var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari}} TRY + VAT applied.':'Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
+    var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari+kdv}} TRY applied.':'Asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺ uygulandı.');
     if(ROLLM){var cutv=f.elements.cut?String(f.elements.cut.value):'';if(Math.min(w,h)<4||/^Kontur|^Contour/.test(cutv)||q>500)wn.push(EN?'Final price is confirmed by quote after file check (cut details under 4 cm, contour cut or more than 500 pieces).':'Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).')}
     var mw=$('.mWarn',f);if(mw)mw.textContent=wn.join(' ');
     var ex=f.elements.mat?', '+f.elements.mat.value+', '+f.elements.cut.value:'';
