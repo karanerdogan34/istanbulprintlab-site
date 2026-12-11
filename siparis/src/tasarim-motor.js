@@ -12,13 +12,13 @@
   var yol = '/siparis/fontlar/', fontlar = {}, hazirSoz = null;
   // Yabancı alfabeler: Arapça/Farsça/Urduca yazılar Cairo ile, Kiril yazılar fontun Kiril sürümüyle çizilir
   // (Latin fontlar küçük tutuldu; bu dosyalar yalnızca gerektiğinde yüklenir).
-  var AH = '\u0600-\u065F\u066A-\u06EF\u06FA-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF', ARAP = new RegExp('[' + AH + ']'), KIRIL = /[\u0400-\u04FF]/;
+  var AH = '\u0600-\u065F\u066B-\u06EF\u06FA-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF', ARAP = new RegExp('[' + AH + ']'), KIRIL = /[\u0400-\u04FF]/;
   var ARAP_PARCA = new RegExp('[' + AH + ']+(?:[\\s\u0640]+[' + AH + ']+)*|[^' + AH + ']+', 'g');
   var KIRIL_VAR = {'Montserrat': 1, 'Raleway': 1, 'Roboto': 1, 'Open Sans': 1, 'Oswald': 1, 'Playfair Display': 1, 'Lora': 1, 'Merriweather': 1, 'Cormorant Garamond': 1, 'Great Vibes': 1};
   var KIRIL_YEDEK = {'Poppins': 'Montserrat', 'Josefin Sans': 'Raleway', 'Allura': 'Great Vibes', 'Parisienne': 'Great Vibes', 'Dancing Script': 'Great Vibes'};
   function aile(o) { // yazının gerçekte çizileceği font ailesi
     var a = FONT_DOSYA[o.font] ? o.font : 'Montserrat', m = String(o.metin || '');
-    if (ARAP.test(m)) return 'Cairo';
+    if (/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(m)) return 'Cairo'; // Arapça harf, Arapça/Farsça rakam ya da ٪ varsa
     if (KIRIL.test(m)) return (KIRIL_VAR[a] ? a : KIRIL_YEDEK[a] || 'Montserrat') + ' Kiril';
     return a;
   }
@@ -26,14 +26,17 @@
   function anahtar(o) { return aile(o).replace(/\s/g, '') + (o.kalin ? '-700' : '-400'); }
   // Arapça yazıyı yola çevirir: Arapça parçalar sağdan sola, numara/Latin parçalar soldan sağa okunur (telefon numarası bozulmaz)
   // sağdan sola satırda Latin/numara parçası: baştaki ve sondaki boşluk/noktalama Arapça tarafa geçer ("هاتف: 050" → "050 :هاتف")
-  function ters(p) {
-    var m = p.match(/^([^0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0660-\u0669\u06F0-\u06F9]*)([\s\S]*?)([^0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0660-\u0669\u06F0-\u06F9]*)$/);
+  // yüzde işareti (% ٪): sayıdan önce Arapça harf yoksa tarayıcıdaki gibi sayının sağında kalır ("۲۰٪ تخفیف"), varsa solunda ("خصم 20٪")
+  function ters(p, yuzdeEkli) {
+    var m = yuzdeEkli
+      ? p.match(/^([^0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0660-\u0669\u06F0-\u06F9%\u066A]*)([\s\S]*?)([^0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0660-\u0669\u06F0-\u06F9%\u066A]*)$/)
+      : p.match(/^([^0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0660-\u0669\u06F0-\u06F9]*)([\s\S]*?)([^0-9A-Za-z\u00C0-\u024F\u0400-\u04FF\u0660-\u0669\u06F0-\u06F9]*)$/);
     return m[3].split('').reverse().join('') + m[2] + m[1].split('').reverse().join('');
   }
   function yaziYolu(f, metin, x, y, px) {
     if (!ARAP.test(metin)) return f.getPath(metin, x, y, px, {kerning: true}).toPathData(1);
     var parcalar = metin.match(ARAP_PARCA) || [], ilkGuclu = (metin.match(new RegExp('[' + AH + 'A-Za-z\u00C0-\u024F\u0400-\u04FF]')) || [''])[0];
-    if (ARAP.test(ilkGuclu)) parcalar = parcalar.reverse().map(function (p) { return ARAP.test(p) ? p : ters(p); });
+    if (ARAP.test(ilkGuclu)) parcalar = parcalar.map(function (p, i) { return ARAP.test(p) ? p : ters(p, !parcalar.slice(0, i).some(function (q) { return ARAP.test(q); })); }).reverse();
     var d = '', cx = x;
     parcalar.forEach(function (p) { d += f.getPath(p, cx, y, px, {kerning: true}).toPathData(1); cx += f.getAdvanceWidth(p, px, {kerning: true}); });
     return d;

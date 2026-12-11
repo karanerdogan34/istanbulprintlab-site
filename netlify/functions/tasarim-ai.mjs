@@ -149,7 +149,9 @@ export function tarifsiz(istek) {
   const t = String(istek || ''), ilkTirnak = t.search(/["“”«»]/), ikiNokta = t.indexOf(':');
   return ilkTirnak >= 0 && ikiNokta >= 0 && ikiNokta < ilkTirnak ? t.slice(ikiNokta + 1) : t;
 }
-const KELIME = /[a-zçğıöşüâîû0-9]+/g;
+const KELIME = /[\p{L}\p{M}\p{N}]+/gu; // tüm alfabeler (Latin, Kiril, Arapça, Farsça, Urduca)
+// karşılaştırma için sadeleştirme: büyük/küçük harf, ı/i, ß/ss, aksan işaretleri, Arapça/Farsça ye ve kef farkları önemsenmez
+const sade = (w) => w.replace(/ı/g, 'i').replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u064B-\u065F\u0670]/g, '');
 export function denetle(d, G, Y, urun, kaynak) {
   const sorun = [], yazilar = d.ogeler.filter((o) => o.tur === 'yazi');
   const kutular = yazilar.map(yaziKutu);
@@ -178,9 +180,9 @@ export function denetle(d, G, Y, urun, kaynak) {
   const gorulen = {};
   yazilar.forEach((o) => { const t = kucukHarf(o.metin).trim(); if (gorulen[t]) sorun.push(`"${o.metin}" yazısı iki kez kullanılmış; birini kaldır`); gorulen[t] = 1; });
   // müşterinin yazmadığı kelime: kelime müşterinin kelimelerinden biriyle birebir aynı olmalı ("@lavin" ≠ "@lavinatolye")
-  const kay = new Set(kucukHarf(kaynak).match(KELIME) || []);
+  const kay = new Set((kucukHarf(kaynak).match(KELIME) || []).map(sade));
   yazilar.forEach((o) => {
-    const uyd = (kucukHarf(o.metin).match(KELIME) || []).filter((w) => w.length >= 3 && !/^\d+$/.test(w) && !kay.has(w));
+    const uyd = (kucukHarf(o.metin).match(KELIME) || []).filter((w) => w.length >= 3 && !/^\p{N}+$/u.test(w) && !kay.has(sade(w)));
     if (uyd.length) sorun.push(`"${o.metin}" yazısında müşterinin yazmadığı kelime var (${uyd.join(', ')}); müşterinin vermediği yazıyı kaldır`);
   });
   if (!/^(kartvizit|davetiye|sticker|soguk-dtf|sicak-dtf|duvar)/.test(urun) && yazilar.length) {
