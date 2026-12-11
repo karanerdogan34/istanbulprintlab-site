@@ -1593,5 +1593,8 @@
  "Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.": "تعذّر إعداد التصميم. يُرجى كتابة طلبك بوضوح أكبر قليلًا والمحاولة مرة أخرى.",
  "Zeminsiz basılır; damalı alan baskıda boştur. Beyaz alanlar beyaz mürekkeple basılır.": "يُطبع بدون خلفية؛ المنطقة المربّعة تبقى فارغة. تُطبع المناطق البيضاء بحبر أبيض.",
  "Açık zeminde göster": "العرض على خلفية فاتحة",
- "Koyu zeminde göster": "العرض على خلفية داكنة"
+ "Koyu zeminde göster": "العرض على خلفية داكنة",
+ "Tasarımınızı tamamlayıp onaylayın.": "أكمل تصميمك ووافق عليه.",
+ "Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "تصميمك جاهز للطباعة. يمكنك الدفع فورًا.",
+ "✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "✓ تصميمك جاهز للطباعة. يمكنك الدفع فورًا."
 }

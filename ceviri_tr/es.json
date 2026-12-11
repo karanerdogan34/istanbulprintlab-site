@@ -1593,5 +1593,8 @@
  "Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.": "No se pudo preparar el diseño. Describa su solicitud con un poco más de claridad e inténtelo de nuevo.",
  "Zeminsiz basılır; damalı alan baskıda boştur. Beyaz alanlar beyaz mürekkeple basılır.": "Se imprime sin fondo; la zona a cuadros queda vacía. Las zonas blancas se imprimen con tinta blanca.",
  "Açık zeminde göster": "Mostrar sobre fondo claro",
- "Koyu zeminde göster": "Mostrar sobre fondo oscuro"
+ "Koyu zeminde göster": "Mostrar sobre fondo oscuro",
+ "Tasarımınızı tamamlayıp onaylayın.": "Complete y apruebe su diseño.",
+ "Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "Su diseño está listo para imprimir. Puede pagar ahora mismo.",
+ "✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "✓ Su diseño está listo para imprimir. Puede pagar ahora mismo."
 }

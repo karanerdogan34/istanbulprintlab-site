@@ -1593,5 +1593,8 @@
  "Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.": "The design could not be prepared. Please describe your request a little more clearly and try again.",
  "Zeminsiz basılır; damalı alan baskıda boştur. Beyaz alanlar beyaz mürekkeple basılır.": "Printed without a background; the checkered area stays empty. White areas are printed with white ink.",
  "Açık zeminde göster": "Show on a light background",
- "Koyu zeminde göster": "Show on a dark background"
+ "Koyu zeminde göster": "Show on a dark background",
+ "Tasarımınızı tamamlayıp onaylayın.": "Complete and approve your design.",
+ "Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "Your design is ready for printing. You can pay right away.",
+ "✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "✓ Your design is ready for printing. You can pay right away."
 }

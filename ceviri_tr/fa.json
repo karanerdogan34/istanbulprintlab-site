@@ -1593,5 +1593,8 @@
  "Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.": "طرح آماده نشد. لطفاً درخواست خود را کمی واضح‌تر بنویسید و دوباره تلاش کنید.",
  "Zeminsiz basılır; damalı alan baskıda boştur. Beyaz alanlar beyaz mürekkeple basılır.": "بدون زمینه چاپ می‌شود؛ بخش شطرنجی خالی می‌ماند. بخش‌های سفید با جوهر سفید چاپ می‌شوند.",
  "Açık zeminde göster": "نمایش روی زمینهٔ روشن",
- "Koyu zeminde göster": "نمایش روی زمینهٔ تیره"
+ "Koyu zeminde göster": "نمایش روی زمینهٔ تیره",
+ "Tasarımınızı tamamlayıp onaylayın.": "طرح خود را کامل و تأیید کنید.",
+ "Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "طرح شما آمادهٔ چاپ است. می‌توانید همین حالا پرداخت کنید.",
+ "✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "✓ طرح شما آمادهٔ چاپ است. می‌توانید همین حالا پرداخت کنید."
 }

@@ -1593,5 +1593,8 @@
  "Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.": "Не удалось подготовить дизайн. Опишите запрос чуть подробнее и попробуйте ещё раз.",
  "Zeminsiz basılır; damalı alan baskıda boştur. Beyaz alanlar beyaz mürekkeple basılır.": "Печатается без фона; клетчатая область остаётся пустой. Белые участки печатаются белыми чернилами.",
  "Açık zeminde göster": "Показать на светлом фоне",
- "Koyu zeminde göster": "Показать на тёмном фоне"
+ "Koyu zeminde göster": "Показать на тёмном фоне",
+ "Tasarımınızı tamamlayıp onaylayın.": "Завершите и утвердите ваш дизайн.",
+ "Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "Ваш дизайн готов к печати. Вы можете оплатить прямо сейчас.",
+ "✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.": "✓ Ваш дизайн готов к печати. Вы можете оплатить прямо сейчас."
 }
