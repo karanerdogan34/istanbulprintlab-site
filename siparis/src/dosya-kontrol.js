@@ -305,7 +305,7 @@
       return {sonuc: 'iki-secenek', metin: 'Folyo kesim için dosyanın çizim (vektörel) olması gerekir; bu dosya resim olarak kaydedilmiş.', yol1: 'Yazınızı ya da logonuzu çizim olarak (PDF, AI, SVG ya da DXF) kaydedip yeniden yükleyin. Sistem hemen kontrol eder, ödemenizi hemen yaparsınız.'};
     }
     if (b.grup === 'resim') {
-      if (b.tasarim) return {sonuc: 'uygun', metin: M_UYGUN};
+      if (b.tasarim) return {sonuc: 'uygun', metin: '✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.'};
       var k = window.IPLMotor.dosyaKontrol({ppi: (C.ppi || {uygun: 250, uyari: 180}), ppi_kucuk: C.ppi_kucuk}, b.px, enCm, boyCm);
       if (k.sonuc === 'uygun-degil') return {sonuc: 'uygun-degil', metin: '✗ Dosyanız baskıya uygun değil: bu ölçüde basılırsa bulanık çıkar.'};
       if (k.sonuc === 'inceleme') { sonuc = 'onay'; notlar.push('Dosyanız bu ölçü için biraz düşük kalitede: baskı olur ama yakından bakınca hafif bulanık görünebilir.'); }

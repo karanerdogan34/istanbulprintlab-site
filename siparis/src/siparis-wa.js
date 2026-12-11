@@ -16,6 +16,10 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   // Not, sipariş hazır olunca doğru akışı söyler: baskıya uygun dosyada gönderir göndermez kartla ödeme; kontrol gereken işte ödeme bağlantısı.
   var NOT_GENEL = 'Dosyanızı yükleyin, sistem hemen kontrol etsin.';
   var NOT_ODE = 'Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.';
+  // sitede tasarım (yapay zekâ / hazır şablon) seçildiyse not dosyadan değil tasarımdan söz eder
+  var NOT_TASARIM = 'Tasarımınızı tamamlayıp onaylayın.', NOT_ODE_T = 'Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.';
+  function tasarimModu() { var m = typeof window.IPLTasarimMod === 'function' ? window.IPLTasarimMod() : 'dosya'; return m === 'ai' || m === 'sablon'; }
+  function notMetni(od) { return tasarimModu() ? (od ? NOT_ODE_T : NOT_TASARIM) : (od ? NOT_ODE : NOT_GENEL); }
   not.textContent = NOT_GENEL;
   btn.parentNode.insertBefore(not, btn);
 
@@ -123,7 +127,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }
     // baskıya hazır işte düğme "öde" adımını haber verir (gönderdikten sonra kartla ödeme açılır)
     if (!gonderiliyor && !document.getElementById('talepSonuc')) { var y = (window.IPLSiparis || {}).odenebilir ? 'Siparişi tamamla ve öde' : 'Sipariş talebini gönder'; if (btn.textContent !== y) btn.textContent = y; }
-    if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, nt = od ? NOT_ODE : NOT_GENEL, nc = od ? 'msg ok' : 'msg';
+    if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, nt = notMetni(od), nc = od ? 'msg ok' : 'msg';
       // dosya yüklendiyse durumu dosya kutusu söyler; genel "dosyanızı yükleyin" notu gizlenir
       var dosyaVar = [].some.call(document.querySelectorAll('input[type=file]'), function (i) { return i.files && i.files.length; });
       if (not.textContent !== nt) not.textContent = nt; if (not.className !== nc) not.className = nc; not.style.display = (btn.style.display === 'none' || (!od && dosyaVar)) ? 'none' : ''; }
@@ -334,8 +338,8 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   function durumYaz() {
     if (gonderiliyor || btn.style.display === 'none') return;
     var o = !!((window.IPLSiparis || {}).odenebilir);
-    if (o === sonDurum) return; sonDurum = o;
-    not.textContent = o ? 'Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.' : notOnay;
+    var d = o + '|' + tasarimModu(); if (d === sonDurum) return; sonDurum = d;
+    not.textContent = o || tasarimModu() ? notMetni(o) : notOnay;
   }
   setInterval(durumYaz, 600); durumYaz();
   // Ana sayfadaki panelde: güncel tutar üst sayfanın alt çubuğunda da görünür
