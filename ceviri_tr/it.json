@@ -1576,5 +1576,19 @@
  "Arka plan siliniyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "Rimozione dello sfondo… La prima volta può richiedere fino a 30 secondi, poi è veloce. Non chiuda la pagina.",
  "Ödeme para birimi": "Valuta di pagamento",
  "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı, TCMB'nin yayımladığı son döviz kuru ve fiyatlandırma payımız esas alınarak hesaplanır; ödemeden önce kesinleşir.": "I pagamenti in valuta estera avvengono in un’unica soluzione; non sono previste rate. L’importo è calcolato in base all’ultimo tasso di cambio pubblicato dalla Banca centrale della Turchia (TCMB) più il nostro margine di prezzo, e viene confermato prima del pagamento.",
- " Uygulanan kur: 1 ": " Tasso applicato: 1 "
+ " Uygulanan kur: 1 ": " Tasso applicato: 1 ",
+ "Tasarım hazırlanıyor…": "Preparazione del design…",
+ "Değişiklik yapılıyor…": "Applicazione della modifica…",
+ "Genellikle 15–40 saniye sürer. Lütfen sayfayı kapatmayın.": "Di solito richiede 15–40 secondi. Non chiuda la pagina.",
+ "Tasarım zamanında hazırlanamadı. Lütfen tekrar deneyin ya da WhatsApp'tan (+90 532 523 73 64) bize yazın.": "Non è stato possibile preparare il design in tempo. Riprovi oppure ci scriva su WhatsApp (+90 532 523 73 64).",
+ "Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.": "Connessione non riuscita. Controlli la connessione a internet e riprovi.",
+ "Yapay zekâ ile tasarım şu an kapalı. Tasarımınızı WhatsApp'tan (+90 532 523 73 64) birlikte hazırlayalım.": "Il design con IA al momento non è disponibile. Prepariamo insieme il suo design su WhatsApp (+90 532 523 73 64).",
+ "Önce ön yüzü onaylayın.": "Approvi prima il fronte.",
+ "Ne tasarlamak istediğinizi birkaç kelimeyle yazın.": "Descriva in poche parole cosa desidera.",
+ "Değiştirilecek tasarım bulunamadı. Lütfen tekrar deneyin.": "Il design da modificare non è stato trovato. Riprovi.",
+ "Bugünkü yapay zekâ tasarım hakkınız doldu. Yarın devam edebilir ya da WhatsApp'tan (+90 532 523 73 64) bize yazabilirsiniz; tasarımı birlikte tamamlayalım.": "Ha raggiunto il limite giornaliero di design con IA. Può continuare domani oppure scriverci su WhatsApp (+90 532 523 73 64): completeremo il design insieme.",
+ "Yapay zekâ tasarım şu an çok yoğun. Tasarımınızı WhatsApp'tan (+90 532 523 73 64) birlikte hazırlayalım.": "Il design con IA è molto richiesto in questo momento. Prepariamo insieme il suo design su WhatsApp (+90 532 523 73 64).",
+ "Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.": "Non è stato possibile preparare il design. Riprovi tra poco.",
+ "Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.": "Non possiamo realizzare questa richiesta. La modifichi e riprovi.",
+ "Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.": "Non è stato possibile preparare il design. Descriva la richiesta in modo un po’ più chiaro e riprovi."
 }

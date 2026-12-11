@@ -248,8 +248,9 @@
   var Y = {aktif: 'on', on: [], arka: [], sohbet: [], bekliyor: false, hata: ''};  // on/arka: tasarım geçmişi (son eleman güncel)
   // Sayfa yanlışlıkla yenilenirse tasarım kaybolmasın (yalnızca bu sekmede, ölçüyle birlikte)
   function yAnahtar() { return 'ipl-tasarim-y-' + KOD + '-' + JSON.stringify(olcu()); }
-  function ySakla() { try { sessionStorage.setItem(yAnahtar(), JSON.stringify({aktif: Y.aktif, on: Y.on.slice(-10), arka: Y.arka.slice(-10), sohbet: Y.sohbet.slice(-40), istek: S.istek})); } catch (e) {} }
-  function yYukle() { try { var k = JSON.parse(sessionStorage.getItem(yAnahtar()) || 'null'); if (k && !Y.on.length && !Y.arka.length) { Y.aktif = k.aktif || 'on'; Y.on = k.on || []; Y.arka = k.arka || []; Y.sohbet = k.sohbet || []; S.istek = k.istek || ''; return true; } } catch (e) {} return false; }
+  // Tasarım kalmadıysa ("Baştan başla") kayıt tamamen silinir; boş kayıt yüklenmez (yoksa aiCiz ↔ yYukle sonsuz döngüye girip sayfayı donduruyordu)
+  function ySakla() { try { if (!Y.on.length && !Y.arka.length) { sessionStorage.removeItem(yAnahtar()); return; } sessionStorage.setItem(yAnahtar(), JSON.stringify({aktif: Y.aktif, on: Y.on.slice(-10), arka: Y.arka.slice(-10), sohbet: Y.sohbet.slice(-40), istek: S.istek})); } catch (e) {} }
+  function yYukle() { try { var k = JSON.parse(sessionStorage.getItem(yAnahtar()) || 'null'); if (k && ((k.on || []).length || (k.arka || []).length) && !Y.on.length && !Y.arka.length) { Y.aktif = k.aktif || 'on'; Y.on = k.on || []; Y.arka = k.arka || []; Y.sohbet = k.sohbet || []; S.istek = k.istek || ''; return true; } } catch (e) {} return false; }
   function guncel(y) { var g = Y[y || Y.aktif]; return g.length ? g[g.length - 1] : null; }
   function bos(o) { // boş beyaz alan
     var W = o.G * 10, H = o.Y * 10;
@@ -281,7 +282,7 @@
     var mesajlar = Y.sohbet.filter(function (m) { return m.yuz === Y.aktif && m.kim === 'siz'; });
     if (mesajlar.length) h.push('<p class="thak">İstekleriniz:</p><div class="tsohbet" id="tSohbet">' + mesajlar.map(function (m) { return '<p class="' + m.kim + '">' + esc(m.metin) + '</p>'; }).join('') + '</div>');
     if (Y.hata) h.push('<div class="msg bad">' + esc(Y.hata) + '</div>');
-    if (Y.bekliyor) h.push(yukleniyor(d ? 'Değiştiriliyor…' : 'Tasarlanıyor… Bu 10–30 saniye sürebilir.'));
+    if (Y.bekliyor) h.push(yukleniyor((d ? 'Değişiklik yapılıyor…' : 'Tasarım hazırlanıyor…') + ' <span id="tSure" dir="ltr"></span>') + '<p class="thak">' + 'Genellikle 15–40 saniye sürer. Lütfen sayfayı kapatmayın.' + '</p>');
     else {
       var ipucu = d ? 'Ne değişsin? Örnek: Başlığı büyüt, zemini lacivert yap, telefonu en alta al' :
         (Y.aktif === 'arka' ? 'Arka yüzde ne olsun? Örnek: Ortada büyük logo, altında web adresi' : 'Ne yazılsın, nasıl görünsün? Firma adı, telefon, renk…');
@@ -343,9 +344,25 @@
     var v = S[tur];
     return '<label class="tyukle"><input type="file" accept=".png,.jpg,.jpeg" data-tg="' + tur + '" hidden>' + (v ? '✓ ' + esc(v.ad.length > 18 ? v.ad.slice(0, 16) + '…' : v.ad) : '+ ' + ad) + '</label>';
   }
+  // Sunucu hata kodlarının müşteriye görünen metni (sayfanın diline çevrilir)
+  var HATA = {
+    'kapali': 'Yapay zekâ ile tasarım şu an kapalı. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.',
+    'gecersiz': 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.',
+    'onyuz': 'Önce ön yüzü onaylayın.',
+    'kisa': 'Ne tasarlamak istediğinizi birkaç kelimeyle yazın.',
+    'taslak-yok': 'Değiştirilecek tasarım bulunamadı. Lütfen tekrar deneyin.',
+    'gunluk': 'Bugünkü yapay zekâ tasarım hakkınız doldu. Yarın devam edebilir ya da WhatsApp\'tan (+90 532 523 73 64) bize yazabilirsiniz; tasarımı birlikte tamamlayalım.',
+    'yogun': 'Yapay zekâ tasarım şu an çok yoğun. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.',
+    'hazirlanamadi': 'Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.',
+    'uygun-degil': 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.',
+    'acik-yaz': 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.'
+  };
+  var ZAMAN_SINIRI = 90000; // 90 sn içinde cevap gelmezse istek kesilir, müşteri tekrar deneyebilir
   function istek(veri) {
-    return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(veri)})
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.message || 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.'); return j; }); });
+    var ac = window.AbortController ? new AbortController() : null, zs = ac ? setTimeout(function () { ac.abort(); }, ZAMAN_SINIRI) : 0;
+    return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(veri), signal: ac ? ac.signal : undefined})
+      .then(function (r) { clearTimeout(zs); return r; }, function (e) { clearTimeout(zs); throw new Error(e && e.name === 'AbortError' ? 'Tasarım zamanında hazırlanamadı. Lütfen tekrar deneyin ya da WhatsApp\'tan (+90 532 523 73 64) bize yazın.' : 'Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.'); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(HATA[j.kod] || (window.IPL_DIL && window.IPL_DIL !== 'tr' ? HATA['hazirlanamadi'] : j.message) || 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.'); return j; }); });
   }
   function temelVeri(o) {
     return {urun: KOD, tek: true, genislik: o.G, yukseklik: o.Y, istek: S.istek, gorseller: {logo: !!S.logo, foto: !!S.foto, logoOran: S.logo ? S.logo.oran : 1, fotoOran: S.foto ? S.foto.oran : 1}};
@@ -364,6 +381,7 @@
     if (yuz === 'arka') { v.arkaYuz = true; v.on = guncel('on'); if (!d) v.arkaIstek = t; }
     if (!oto) Y.sohbet.push({kim: 'siz', metin: t, yuz: yuz});
     Y.bekliyor = true; Y.hata = ''; Y.silOnay = false; aiCiz();
+    var bas = Date.now(), saat = setInterval(function () { var e = $('tSure'); if (!Y.bekliyor) return clearInterval(saat); if (e) { var sn = Math.round((Date.now() - bas) / 1000); e.textContent = Math.floor(sn / 60) + ':' + ('0' + sn % 60).slice(-2); } }, 1000); // süre dilden bağımsız 0:12 biçiminde
     istek(v).then(function (j) {
       return T.hazirla(j.taslaklar).then(function () {
         Y.bekliyor = false; if (!ucretsiz) { S.degisiklik++; sayacSakla(); }

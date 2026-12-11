@@ -5,15 +5,18 @@
 // Masraf ve kötüye kullanım önlemleri:
 // - Kişi (IP) başına günde en fazla TASARIM_GUNLUK_KISI istek (varsayılan 40: ilk taslaklar + 30 değişiklik + pay)
 // - Sitenin tamamı için aylık harcama tavanı TASARIM_AYLIK_USD (varsayılan 50 $); dolunca özellik nazikçe durur
-// - Model ortam değişkeninden seçilir (TASARIM_MODEL, varsayılan claude-haiku-5-5)
+// - Model ortam değişkeninden seçilir (TASARIM_MODEL, varsayılan claude-sonnet-5-5; Aralık 2026'da Haiku'dan geçildi)
 // - Gelen düzen sunucuda süzülür: yalnızca izinli öğe türleri, fontlar, renkler; ölçüler tasarım alanına sıkıştırılır
 import { json } from '../lib/ortak.mjs';
 import { sayacArtir, ipOzet } from '../lib/talep.mjs';
 
-const MODEL = process.env.TASARIM_MODEL || 'claude-haiku-5-5';
-// 1 milyon token başına dolar (girdi, çıktı) — model değişirse ortam değişkeniyle güncellenir
-const FIYAT_GIRDI = Number(process.env.TASARIM_FIYAT_GIRDI || 1);
-const FIYAT_CIKTI = Number(process.env.TASARIM_FIYAT_CIKTI || 5);
+const MODEL = process.env.TASARIM_MODEL || 'claude-sonnet-5-5';
+// 1 milyon token başına dolar (girdi, çıktı) — Claude Sonnet 5.5 liste fiyatı: girdi 2 $, çıktı 10 $;
+// önbellek yazma girdinin 1,25 katı, önbellekten okuma Sonnet 5.5'te 0,05 katı. Model değişirse ortam değişkenleriyle güncellenir.
+const FIYAT_GIRDI = Number(process.env.TASARIM_FIYAT_GIRDI || 2);
+const FIYAT_CIKTI = Number(process.env.TASARIM_FIYAT_CIKTI || 10);
+const ONBELLEK_YAZ = Number(process.env.TASARIM_ONBELLEK_YAZ || 1.25);
+const ONBELLEK_OKU = Number(process.env.TASARIM_ONBELLEK_OKU || 0.05);
 const AYLIK_SENT = Math.round(Number(process.env.TASARIM_AYLIK_USD || 50) * 100);
 const GUNLUK_KISI = Number(process.env.TASARIM_GUNLUK_KISI || 40);
 
@@ -75,7 +78,8 @@ export function duzenSuz(d, G, Y, gorseller) {
     else if (o.tur === 'cizgi') { ['x1', 'y1', 'x2', 'y2'].forEach((k) => say(k)); s.renk = renk(o.renk, '#000000'); s.kalinlik = kirp(o.kalinlik || 0.5, 0.1, B / 20); }
     else if (o.tur === 'yazi') {
       const m = String(o.metin || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 120); if (!m) continue;
-      s.metin = m; say('x'); say('y'); s.boyut = kirp(o.boyut, Math.min(G, Y) <= 200 ? 2.8 : 1, B / 2); // kartvizit/davetiye gibi küçük işlerde en küçük yazı 2,8 mm ≈ 8 punto (baskıda okunur kalsın) s.font = FONTLAR.includes(o.font) ? o.font : 'Montserrat'; s.kalin = !!o.kalin;
+      s.metin = m; say('x'); say('y'); s.boyut = kirp(o.boyut, Math.min(G, Y) <= 200 ? 2.8 : 1, B / 2); // kartvizit/davetiye gibi küçük işlerde en küçük yazı 2,8 mm ≈ 8 punto (baskıda okunur kalsın)
+      s.font = FONTLAR.includes(o.font) ? o.font : 'Montserrat'; s.kalin = !!o.kalin;
       s.renk = renk(o.renk, '#111111'); s.hiza = ['sol', 'orta', 'sag'].includes(o.hiza) ? o.hiza : 'sol'; s.genislik = kirp(o.genislik || G, 1, G);
     } else if (o.tur === 'gorsel') {
       if (!['logo', 'foto'].includes(o.kaynak) || !gorseller[o.kaynak]) continue;
@@ -101,11 +105,11 @@ export default async (req) => {
   if (req.method !== 'POST') return json({ message: 'İzin yok' }, 405);
   const kaynak = req.headers.get('origin');
   if (!kaynak || kaynak !== new URL(req.url).origin) return json({ message: 'İzin yok' }, 403);
-  if (!process.env.ANTHROPIC_API_KEY) return json({ message: 'Yapay zekâ ile tasarım şu an kapalı. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.' }, 503);
+  if (!process.env.ANTHROPIC_API_KEY) return json({ kod: 'kapali', message: 'Yapay zekâ ile tasarım şu an kapalı. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.' }, 503);
 
   let g; try { g = await req.json(); } catch (_) { return json({ message: 'Geçersiz istek' }, 400); }
   const urun = String(g.urun || '');
-  if (!URUNLER[urun]) return json({ message: 'Geçersiz ürün' }, 400);
+  if (!URUNLER[urun]) return json({ kod: 'gecersiz', message: 'Geçersiz ürün' }, 400);
   const G = kirp(g.genislik, 10, 20000), Y = kirp(g.yukseklik, 10, 20000);
   const istek = String(g.istek || '').trim().slice(0, 1500);
   const degisiklik = String(g.degisiklik || '').trim().slice(0, 600);
@@ -113,22 +117,22 @@ export default async (req) => {
   // Çift yönlü baskı: ön yüz onaylandıktan sonra arka yüz ayrıca tasarlanır (arkaYuz + onaylı ön yüz düzeni gelir)
   const arkaYuz = !!g.arkaYuz;
   const onYuz = arkaYuz ? duzenSuz(g.on, G, Y, gorseller) : null;
-  if (arkaYuz && !onYuz) return json({ message: 'Önce ön yüzü onaylayın.' }, 400);
+  if (arkaYuz && !onYuz) return json({ kod: 'onyuz', message: 'Önce ön yüzü onaylayın.' }, 400);
   const arkaIstek = String(g.arkaIstek || '').trim().slice(0, 600);
   const tek = !!g.tek; // boş alan + sohbet akışı: tek tasarım
   const oranlar = { logo: kirp(g.gorseller && g.gorseller.logoOran, 0.05, 20), foto: kirp(g.gorseller && g.gorseller.fotoOran, 0.05, 20) };
-  if (istek.length < 3) return json({ message: 'Ne tasarlamak istediğinizi birkaç kelimeyle yazın.' }, 400);
+  if (istek.length < 3) return json({ kod: 'kisa', message: 'Ne tasarlamak istediğinizi birkaç kelimeyle yazın.' }, 400);
   const onceki = degisiklik ? duzenSuz(g.onceki, G, Y, gorseller) : null;
-  if (degisiklik && !onceki) return json({ message: 'Değiştirilecek taslak bulunamadı. Taslaklardan birini seçip tekrar deneyin.' }, 400);
+  if (degisiklik && !onceki) return json({ kod: 'taslak-yok', message: 'Değiştirilecek taslak bulunamadı. Taslaklardan birini seçip tekrar deneyin.' }, 400);
 
   const ip = (req.headers.get('x-nf-client-connection-ip') || (req.headers.get('x-forwarded-for') || '').split(',')[0] || '').trim();
   const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), ay = gun.slice(0, 7);
   if (ip && !(await sayacArtir('tasarim/kisi/' + (await ipOzet(ip)) + '/' + gun, 1, GUNLUK_KISI)))
-    return json({ message: 'Bugünkü yapay zekâ tasarım hakkınız doldu. Yarın devam edebilir ya da WhatsApp\'tan (+90 532 523 73 64) bize yazabilirsiniz; tasarımı birlikte tamamlayalım.' }, 429);
-  // Harcama tavanı: istekten önce en kötü durum payı ayrılır (3 taslak ≈ 2 sent), sonra gerçek tutar kadar düzeltilmez; temkinli tahmin.
-  const pay = degisiklik || tek ? 1 : 2;
+    return json({ kod: 'gunluk', message: 'Bugünkü yapay zekâ tasarım hakkınız doldu. Yarın devam edebilir ya da WhatsApp\'tan (+90 532 523 73 64) bize yazabilirsiniz; tasarımı birlikte tamamlayalım.' }, 429);
+  // Harcama tavanı: istekten önce tahmini pay ayrılır (Sonnet ile tek tasarım ≈ 2 sent, 3 taslak ≈ 4 sent); cevaptan sonra gerçek tutar payı aşarsa fark eklenir.
+  const pay = degisiklik || tek ? 2 : 4;
   if (!(await sayacArtir('tasarim/butce/' + ay, pay, AYLIK_SENT)))
-    return json({ message: 'Yapay zekâ tasarım şu an çok yoğun. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.' }, 503);
+    return json({ kod: 'yogun', message: 'Yapay zekâ tasarım şu an çok yoğun. Tasarımınızı WhatsApp\'tan (+90 532 523 73 64) birlikte hazırlayalım.' }, 503);
 
   let guvenli = Math.max(3, Math.min(25, Math.min(G, Y) * 0.05));
   if (/^(branda|mesh)-/.test(urun)) guvenli = Math.max(guvenli, 30);
@@ -152,20 +156,21 @@ export default async (req) => {
       body: JSON.stringify({ model: MODEL, max_tokens: onceki || tek ? 3000 : 6000, system: [{ type: 'text', text: SISTEM, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: mesaj }] }),
     });
     j = await r.json();
-  } catch (_) { return json({ message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }, 502); }
-  if (!r.ok) { console.error('tasarim-ai', r.status, j && j.error && j.error.message); return json({ message: 'Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.' }, 502); }
+  } catch (_) { return json({ kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen tekrar deneyin.' }, 502); }
+  if (!r.ok) { console.error('tasarim-ai', r.status, j && j.error && j.error.message); return json({ kod: 'hazirlanamadi', message: 'Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.' }, 502); }
 
   // Gerçek harcamayı kaydet (sent cinsinden, yukarı yuvarlanır); önceden ayrılan payın üstündeyse fark eklenir
-  const u = j.usage || {}, sent = Math.ceil(((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1) * FIYAT_GIRDI / 1e4 + (u.output_tokens || 0) * FIYAT_CIKTI / 1e4);
+  const u = j.usage || {}, sent = Math.ceil(((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * ONBELLEK_YAZ + (u.cache_read_input_tokens || 0) * ONBELLEK_OKU) * FIYAT_GIRDI / 1e4 + (u.output_tokens || 0) * FIYAT_CIKTI / 1e4);
   if (sent > pay) await sayacArtir('tasarim/butce/' + ay, sent - pay, AYLIK_SENT * 2);
 
   const metin = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
   const cevap = jsonCikar(metin);
-  if (cevap && cevap.hata) return json({ message: 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.' }, 422);
+  if (cevap && cevap.hata) return json({ kod: 'uygun-degil', message: 'Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.' }, 422);
   const ham = onceki ? [cevap] : (cevap && Array.isArray(cevap.taslaklar) ? cevap.taslaklar : []);
   const taslaklar = ham.map((d) => duzenSuz(d, G, Y, gorseller)).filter(Boolean).slice(0, 3);
-  if (!taslaklar.length) return json({ message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' }, 502);
+  if (!taslaklar.length) return json({ kod: 'acik-yaz', message: 'Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.' }, 502);
   return json({ taslaklar });
 };
 
+// "kod": tarayıcı bu koda göre müşterinin dilindeki mesajı gösterir (Türkçe "message" yedek)
 // Adres: /.netlify/functions/tasarim-ai (diğer fonksiyonlarla aynı düzen)

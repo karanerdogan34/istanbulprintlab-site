@@ -1576,5 +1576,19 @@
  "Arka plan siliniyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.": "Удаляем фон… В первый раз это может занять до 30 секунд, потом быстрее. Пожалуйста, не закрывайте страницу.",
  "Ödeme para birimi": "Валюта оплаты",
  "Dövizle ödemelerde tek çekim yapılır; taksit yoktur. Döviz tutarı, TCMB'nin yayımladığı son döviz kuru ve fiyatlandırma payımız esas alınarak hesaplanır; ödemeden önce kesinleşir.": "Оплата в валюте производится одним платежом, без рассрочки. Сумма рассчитывается по последнему курсу Центрального банка Турции (TCMB) с учётом нашей ценовой надбавки и фиксируется до оплаты.",
- " Uygulanan kur: 1 ": " Применённый курс: 1 "
+ " Uygulanan kur: 1 ": " Применённый курс: 1 ",
+ "Tasarım hazırlanıyor…": "Готовим ваш дизайн…",
+ "Değişiklik yapılıyor…": "Вносим изменение…",
+ "Genellikle 15–40 saniye sürer. Lütfen sayfayı kapatmayın.": "Обычно это занимает 15–40 секунд. Пожалуйста, не закрывайте страницу.",
+ "Tasarım zamanında hazırlanamadı. Lütfen tekrar deneyin ya da WhatsApp'tan (+90 532 523 73 64) bize yazın.": "Не удалось вовремя подготовить дизайн. Попробуйте ещё раз или напишите нам в WhatsApp (+90 532 523 73 64).",
+ "Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.": "Не удалось подключиться. Проверьте интернет-соединение и попробуйте ещё раз.",
+ "Yapay zekâ ile tasarım şu an kapalı. Tasarımınızı WhatsApp'tan (+90 532 523 73 64) birlikte hazırlayalım.": "Дизайн с ИИ сейчас недоступен. Давайте подготовим ваш дизайн вместе в WhatsApp (+90 532 523 73 64).",
+ "Önce ön yüzü onaylayın.": "Сначала подтвердите лицевую сторону.",
+ "Ne tasarlamak istediğinizi birkaç kelimeyle yazın.": "Опишите в нескольких словах, что вы хотите.",
+ "Değiştirilecek tasarım bulunamadı. Lütfen tekrar deneyin.": "Не удалось найти дизайн для изменения. Попробуйте ещё раз.",
+ "Bugünkü yapay zekâ tasarım hakkınız doldu. Yarın devam edebilir ya da WhatsApp'tan (+90 532 523 73 64) bize yazabilirsiniz; tasarımı birlikte tamamlayalım.": "Дневной лимит дизайна с ИИ исчерпан. Продолжите завтра или напишите нам в WhatsApp (+90 532 523 73 64) — завершим дизайн вместе.",
+ "Yapay zekâ tasarım şu an çok yoğun. Tasarımınızı WhatsApp'tan (+90 532 523 73 64) birlikte hazırlayalım.": "Сервис дизайна с ИИ сейчас перегружен. Давайте подготовим ваш дизайн вместе в WhatsApp (+90 532 523 73 64).",
+ "Tasarım hazırlanamadı. Lütfen biraz sonra tekrar deneyin.": "Не удалось подготовить дизайн. Попробуйте ещё раз чуть позже.",
+ "Bu isteği tasarlayamıyoruz. Lütfen isteğinizi değiştirip tekrar deneyin.": "Мы не можем выполнить этот запрос. Измените запрос и попробуйте ещё раз.",
+ "Tasarım hazırlanamadı. İsteğinizi biraz daha açık yazıp tekrar deneyin.": "Не удалось подготовить дизайн. Опишите запрос чуть подробнее и попробуйте ещё раз."
 }
