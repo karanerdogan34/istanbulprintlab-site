@@ -136,7 +136,7 @@ function yerlesimCiz(r){
     for (var c=0; c<k.sutun && n<adet; c++, n++) { var x = solPay + c*(k.pw+a);
       var cx=(x+k.pw/2)*sc, cy=(y+k.ph/2)*sc, iw=(k.dondu?k.ph:k.pw)*sc, ih=(k.dondu?k.pw:k.ph)*sc; // döndürülmüş hücrede görsel 90° çevrilir
       if (dosya && dosya.url) g += '<image href="'+dosya.url+'" x="'+(cx-iw/2)+'" y="'+(cy-ih/2)+'" width="'+iw+'" height="'+ih+'" preserveAspectRatio="none"'+(k.dondu?' transform="rotate(90 '+cx+' '+cy+')"':'')+'/>';
-      g += '<rect x="'+(x*sc)+'" y="'+(y*sc)+'" width="'+(k.pw*sc)+'" height="'+(k.ph*sc)+'" fill="'+(dosya&&dosya.url?'none':'#0B0B0B')+'" fill-opacity=".14" stroke="#0B0B0B" stroke-width="1"/>'; } }
+      g += '<rect x="'+(x*sc)+'" y="'+(y*sc)+'" width="'+(k.pw*sc)+'" height="'+(k.ph*sc)+'" fill="'+(dosya&&dosya.url?'none':'#3E5843')+'" fill-opacity=".14" stroke="#3E5843" stroke-width="1"/>'; } }
   var kes = k.uzunluk > gosterL ? '<line x1="0" y1="'+(H-1)+'" x2="'+W+'" y2="'+(H-1)+'" stroke="#8A5A00" stroke-dasharray="5 4"/>' : '';
   if (TAB) { $('yer').innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Tabaka yerleşimi">'+g+'</svg>'
      + '<div><p class="small"><b style="font-weight:500;color:var(--ink)">Yerleşim:</b> bir tabakaya '+k.kapasite+' adet sığar ('+k.sutun+' × '+k.sira+')'+(k.dondu?'; tasarım tabakaya yan çevrilerek yerleştirildi, uygulamayı etkilemez':'')+'.</p>'

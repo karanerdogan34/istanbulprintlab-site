@@ -140,7 +140,7 @@ def cevir(s, dil, C):
     return s
 
 
-RTL_CSS = ('<style>html[dir=rtl] a[href^="tel:"],html[dir=rtl] .tel{direction:ltr;unicode-bidi:isolate;display:inline-block}html[dir=rtl] .hfast{border-left:0!important;border-right:3px solid var(--ink,#0B0B0B);padding:4px 12px 4px 0!important}html[dir=rtl] .tag,html[dir=rtl] .eyebrow,html[dir=rtl] .hsmall{letter-spacing:0!important;font-family:inherit!important;text-transform:none!important}html[dir=rtl] body{font-family:"Noto Naskh Arabic","Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif}'
+RTL_CSS = ('<style>html[dir=rtl] a[href^="tel:"],html[dir=rtl] .tel{direction:ltr;unicode-bidi:isolate;display:inline-block}html[dir=rtl] .hfast{border-left:0!important;border-right:3px solid var(--ink,#3E5843);padding:4px 12px 4px 0!important}html[dir=rtl] .tag,html[dir=rtl] .eyebrow,html[dir=rtl] .hsmall{letter-spacing:0!important;font-family:inherit!important;text-transform:none!important}html[dir=rtl] body{font-family:"Noto Naskh Arabic","Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif}'
            'html[dir=rtl] input[type=number],html[dir=rtl] input[type=tel],html[dir=rtl] input[type=email],html[dir=rtl] [dir=ltr]{direction:ltr;text-align:right}'
            'html[dir=rtl] body>a[href="#icerik"]:not(:focus){left:auto!important;right:-9999px}'
            'html[dir=rtl] :not(a)[style*="left:-9999px"]{left:auto!important;right:-9999px!important}'
@@ -190,9 +190,9 @@ SECICI_CSS = ('<style>.dilsec{position:relative;display:inline-block;overflow:vi
               '.dilsec .kod{display:none}@media (max-width:760px){.dilsec .ad{display:none}.dilsec .kod{display:inline}}'
               '.dilsec>summary svg{flex:none}.dilsec>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}'
               '.dilsec>summary::-webkit-details-marker{display:none}.dilsec>summary::after{content:"▾";font-size:11px}'
-              '.dilsec>div{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid #E4E4E0;border-radius:8px;padding:6px;z-index:120;'
-              'display:grid;min-width:150px;box-shadow:0 8px 24px rgba(0,0,0,.08)}.dilsec>div a{padding:8px 10px;border-radius:6px;text-decoration:none;color:#0B0B0B;white-space:nowrap}'
-              '.dilsec>div a:hover,.dilsec>div a[aria-current]{background:#F4F4F1}</style>')
+              '.dilsec>div{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid #CED2C8;border-radius:8px;padding:6px;z-index:120;'
+              'display:grid;min-width:150px;box-shadow:0 8px 24px rgba(0,0,0,.08)}.dilsec>div a{padding:8px 10px;border-radius:6px;text-decoration:none;color:#3E5843;white-space:nowrap}'
+              '.dilsec>div a:hover,.dilsec>div a[aria-current]{background:#FAF2E6}</style>')
 ADLAR = dict({'tr': 'Türkçe', 'en': 'English'}, **{k: v[0] for k, v in DILLER.items()})
 
 
@@ -289,8 +289,8 @@ GUVEN = {
     'ur': ('قاضی کوئے، استنبول میں ہماری پرنٹنگ ورکشاپ', 'GREENGUARD Gold سرٹیفائیڈ اصل Mimaki سیاہی', 'ہمیں واٹس ایپ پر لکھیں'),
     'fa': ('کارگاه چاپ ما در قاضی‌کوی، استانبول', 'جوهر اصل Mimaki با گواهی GREENGUARD Gold', 'در واتس‌اپ به ما پیام دهید'),
 }
-GUVEN_CSS = ('<style>.guven{background:#F4F4F1;border-bottom:1px solid #E4E4E0;font-size:13.5px;line-height:1.5;color:#3d3b38}'
-             '.guven .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:8px;padding-bottom:8px}.guven a{color:#0B0B0B;font-weight:600}'
+GUVEN_CSS = ('<style>.guven{background:#FAF2E6;border-bottom:1px solid #CED2C8;font-size:13.5px;line-height:1.5;color:#3d3b38}'
+             '.guven .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:8px;padding-bottom:8px}.guven a{color:#3E5843;font-weight:600}'
              '@media (min-width:761px){.guven bdi{white-space:nowrap}}@media (max-width:760px){.guven .adr,.guven .mur{display:none}}</style>')
 
 

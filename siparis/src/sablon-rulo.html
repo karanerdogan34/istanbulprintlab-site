@@ -201,7 +201,7 @@ if (C.sekiller && !C.kesim) {
 }
 if (C.cerceve) {
   $('s-cer').style.display = '';
-  $('cerRenk').innerHTML = C.cerceve.renkler.map(function(r,i){ return '<label class="opt"><input type="radio" name="cerRenk" value="'+r.kod+'"'+(i===0?' checked':'')+'><b><span style="display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #CFCCC7;background:'+r.hex+';vertical-align:-2px;margin-right:8px"></span>'+r.ad.charAt(0).toUpperCase()+r.ad.slice(1)+'</b></label>'; }).join('');
+  $('cerRenk').innerHTML = C.cerceve.renkler.map(function(r,i){ return '<label class="opt"><input type="radio" name="cerRenk" value="'+r.kod+'"'+(i===0?' checked':'')+'><b><span style="display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #D7DED5;background:'+r.hex+';vertical-align:-2px;margin-right:8px"></span>'+r.ad.charAt(0).toUpperCase()+r.ad.slice(1)+'</b></label>'; }).join('');
   function cerOlcuCiz(){
     var cr = document.querySelector('input[name=cerRenk]:checked'), grp = C.cerceve.renkler.filter(function(x){return x.kod===cr.value;})[0].grup;
     var sec = document.querySelector('input[name=cerOlcu]:checked'), sv = sec ? sec.value : ((C.cerceve.olculer.filter(function(o){return o.kod==='50x70';})[0]||C.cerceve.olculer[0]).kod);
@@ -244,8 +244,8 @@ function kgCiz(){
   if (!(n>=4)) { $('kgOnizleme').innerHTML=''; return; }
   var W=320, sc=W/Math.max(en,boy), w=en*sc, hh=boy*sc, pad=10, pts=kgNoktalar(en,boy,n);
   var gp=Math.max(C.kusgozu.guvenli_cm*sc,6);
-  var svg='<svg viewBox="0 0 '+(w+2*pad)+' '+(hh+2*pad)+'" width="'+(w+2*pad)+'" style="max-width:100%;height:auto" role="img" aria-label="Kuşgözü yerleşimi"><rect x="'+pad+'" y="'+pad+'" width="'+w+'" height="'+hh+'" fill="#F4F3F1" stroke="#0B0B0B" stroke-width="1"/><rect x="'+(pad+gp)+'" y="'+(pad+gp)+'" width="'+Math.max(w-2*gp,0)+'" height="'+Math.max(hh-2*gp,0)+'" fill="none" stroke="#8A5A00" stroke-width="0.8" stroke-dasharray="3 3"/>';
-  pts.forEach(function(p){ var cx=pad+Math.min(Math.max(p[0]*sc,4),w-4), cy=pad+Math.min(Math.max(p[1]*sc,4),hh-4); svg+='<circle cx="'+cx+'" cy="'+cy+'" r="3.2" fill="#fff" stroke="#0B0B0B" stroke-width="1.4"/>'; });
+  var svg='<svg viewBox="0 0 '+(w+2*pad)+' '+(hh+2*pad)+'" width="'+(w+2*pad)+'" style="max-width:100%;height:auto" role="img" aria-label="Kuşgözü yerleşimi"><rect x="'+pad+'" y="'+pad+'" width="'+w+'" height="'+hh+'" fill="#FAF2E6" stroke="#3E5843" stroke-width="1"/><rect x="'+(pad+gp)+'" y="'+(pad+gp)+'" width="'+Math.max(w-2*gp,0)+'" height="'+Math.max(hh-2*gp,0)+'" fill="none" stroke="#8A5A00" stroke-width="0.8" stroke-dasharray="3 3"/>';
+  pts.forEach(function(p){ var cx=pad+Math.min(Math.max(p[0]*sc,4),w-4), cy=pad+Math.min(Math.max(p[1]*sc,4),hh-4); svg+='<circle cx="'+cx+'" cy="'+cy+'" r="3.2" fill="#fff" stroke="#3E5843" stroke-width="1.4"/>'; });
   $('kgOnizleme').innerHTML=svg+'</svg><p class="hint" style="margin-top:6px">Kesikli çizgi güvenli alanı gösterir: yazı ve önemli öğeleri kenarlardan en az '+C.kusgozu.guvenli_cm+' cm içeride tutun.</p>';
 }
 if (C.kusgozu) { $('s-kg').style.display=''; $('kgOner').addEventListener('click', function(){ var en=IPLMotor.sayi($('en').value), boy=IPLMotor.sayi($('boy').value); if (en>0&&boy>0){ $('kusgozu').value=kgOneri(en,boy); ciz(); } }); }

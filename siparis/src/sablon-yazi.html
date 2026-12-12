@@ -203,8 +203,8 @@ function onizle(o){
   var H = Math.round(yuk*sc + 2*pad);
   cvs.height = H;
   var acik = rk.kod==='beyaz' || rk.kod==='sari' || rk.kod==='gold' || rk.kod==='gumus';
-  x.fillStyle = acik ? '#2A2826' : '#F4F3F1'; x.fillRect(0,0,W,H);
-  x.fillStyle = rk.hex==='conic' ? '#0B0B0B' : rk.hex;
+  x.fillStyle = acik ? '#951709' : '#FAF2E6'; x.fillRect(0,0,W,H);
+  x.fillStyle = rk.hex==='conic' ? '#3E5843' : rk.hex;
   x.font = (fs*sc)+'px "'+o.font+'"'; x.textBaseline = 'alphabetic';
   o.satirlar.forEach(function(s,i){ x.fillText(s, pad, pad + o.cap*sc + i*o.lh*sc); });
 }

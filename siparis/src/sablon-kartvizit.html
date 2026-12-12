@@ -201,19 +201,19 @@ function chipsYaz(){ $('chips').innerHTML = [{t:(YABANCI ? 'Başlangıç fiyatı
 chipsYaz();
 $('bilgi').innerHTML = C.bilgi.map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');
 
-var ZEMIN = [['#FFFFFF','Beyaz'],['#F4F1EA','Krem'],['#ECECEC','Açık gri'],['#2E2E2E','Antrasit'],['#1B2A57','Lacivert'],['#0B0B0B','Siyah']];
-var RENK = [['#0B0B0B','Siyah'],['#1B2A57','Lacivert'],['#7A1F2B','Bordo'],['#1E5B45','Yeşil'],['#B08A3E','Hardal'],['#2F6FB0','Mavi']];
+var ZEMIN = [['#FFFFFF','Beyaz'],['#FAF2E6','Krem'],['#ECECEC','Açık gri'],['#2E2E2E','Antrasit'],['#1B2A57','Lacivert'],['#3E5843','Siyah']];
+var RENK = [['#3E5843','Siyah'],['#1B2A57','Lacivert'],['#7A1F2B','Bordo'],['#1E5B45','Yeşil'],['#B08A3E','Hardal'],['#2F6FB0','Mavi']];
 $('zeminler').innerHTML = ZEMIN.map(function(r,i){return '<label class="sw" title="'+r[1]+'"><input type="radio" name="zemin" value="'+r[0]+'"'+(i===0?' checked':'')+' aria-label="'+r[1]+'"><i style="background:'+r[0]+'"></i></label>';}).join('');
 $('renkler').innerHTML = RENK.map(function(r,i){return '<label class="sw" title="'+r[1]+'"><input type="radio" name="renk" value="'+r[0]+'"'+(i===0?' checked':'')+' aria-label="'+r[1]+'"><i style="background:'+r[0]+'"></i></label>';}).join('');
 
-var Z='#FFFFFF', M='#0B0B0B', MU='#3A3835', CR='#0B0B0B';
+var Z='#FFFFFF', M='#3E5843', MU='#4C6551', CR='#3E5843';
 function lum(h){ var c=h.replace('#',''); var r=parseInt(c.substr(0,2),16)/255,g=parseInt(c.substr(2,2),16)/255,b=parseInt(c.substr(4,2),16)/255; var f=function(x){return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);}; return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b); }
 function kontrast(a,b){ var x=lum(a), y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); }
 // zemin ve vurgu rengine göre okunur metin renklerini ayarla; vurgu zeminde kaybolursa metin rengine döner
 function renkAyarla(){
   Z = document.querySelector('input[name=zemin]:checked').value;
   var koyu = lum(Z) < 0.3;
-  M = koyu ? '#FFFFFF' : '#0B0B0B'; MU = koyu ? '#D8D6D2' : '#3A3835';
+  M = koyu ? '#FFFFFF' : '#3E5843'; MU = koyu ? '#D8D6D2' : '#4C6551';
   var c = document.querySelector('input[name=renk]:checked').value; CR = c; // Renkli şablonda zemin vurgu rengidir, olduğu gibi kullanılır
   var dusuk = kontrast(c, Z) < 2.2;
   var tsec = document.querySelector('input[name=tpl]:checked'); if (tsec && tsec.value==='2') dusuk = false;

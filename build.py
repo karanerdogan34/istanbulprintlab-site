@@ -488,10 +488,10 @@ def urun_fiyat_sayi(u):
     return None
 
 
-KISACA_STIL = ('<style>.kisaca{margin:18px 0 4px;border:1px solid var(--line,#DCD3C2);border-radius:12px;background:#fff}'
+KISACA_STIL = ('<style>.kisaca{margin:18px 0 4px;border:1px solid var(--line,#CED2C8);border-radius:12px;background:#fff}'
                '.kisaca caption{caption-side:top;text-align:left;font-weight:600;padding:10px 0 6px;font-size:15px}'
-               '.kisaca{width:100%;border-collapse:separate;font-size:15px}.kisaca th,.kisaca td{padding:8px 0;border-bottom:1px solid var(--line,#E7DFD2);vertical-align:top;text-align:left}'
-               '.conf>.kisaca{order:1}.kisaca tr:last-child th,.kisaca tr:last-child td{border-bottom:0}.kisaca th{width:38%;font-weight:500;color:var(--mute,#6B6258);padding-left:14px;padding-right:12px}.kisaca td{padding-right:14px}</style>')
+               '.kisaca{width:100%;border-collapse:separate;font-size:15px}.kisaca th,.kisaca td{padding:8px 0;border-bottom:1px solid var(--line,#CED2C8);vertical-align:top;text-align:left}'
+               '.conf>.kisaca{order:1}.kisaca tr:last-child th,.kisaca tr:last-child td{border-bottom:0}.kisaca th{width:38%;font-weight:500;color:var(--mute,#5A6E5D);padding-left:14px;padding-right:12px}.kisaca td{padding-right:14px}</style>')
 
 
 def kisaca_satirlari(yol, kod, F, C, G):
@@ -1255,9 +1255,9 @@ def site_haritasi_temizle():
 # ---------- Ürün sayfası üst şeridi: başlangıç fiyatı + "Fiyatı hesapla" / WhatsApp (reklamdan gelen mobil ziyaretçi ilk ekranda görsün) ----------
 SERIT_CSS = ('<style>.hs{margin-top:16px;display:grid;gap:12px}.hs-fiyat{margin:0;font-size:17px}.hs-fiyat b{font-size:22px;font-weight:600}'
              '.hs-fiyat small{display:block;font-size:14px;color:#5f5f5b;margin-top:2px}'
-             '.hs-kalite{margin:0;font-size:14px;line-height:1.45;padding:8px 12px;border-left:3px solid #0B0B0B;background:#F4F4F1}.hs-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}.hs-btn a{min-height:50px;display:flex;align-items:center;justify-content:center;'
-             'border-radius:999px;border:1px solid #0B0B0B;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;padding:0 12px;text-align:center}'
-             '.hs-btn a.ana{background:#0B0B0B;color:#fff}.hs-btn a.ikinci{background:#fff;color:#0B0B0B}#hesapla{scroll-margin-top:84px}'
+             '.hs-kalite{margin:0;font-size:14px;line-height:1.45;padding:8px 12px;border-left:3px solid #3E5843;background:#FAF2E6}.hs-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}.hs-btn a{min-height:50px;display:flex;align-items:center;justify-content:center;'
+             'border-radius:999px;border:1px solid #3E5843;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;padding:0 12px;text-align:center}'
+             '.hs-btn a.ana{background:#3E5843;color:#fff}.hs-btn a.ikinci{background:#fff;color:#3E5843}#hesapla{scroll-margin-top:84px}'
              '@media (max-width:900px){.pdp[data-siparisli]{display:flex!important;flex-direction:column}.pdp[data-siparisli]>.conf{display:contents}'
              '.pdp[data-siparisli]>.conf>div:first-child{order:-1;margin-bottom:6px}.pdp[data-siparisli]>.conf>.sp-cerceve{order:1}}</style>')
 
@@ -1330,7 +1330,7 @@ def kalite_hizmet_ve_ri():
         s = oku(f)
         if 'class="hs-kalite"' in s:
             continue
-        s2 = re.sub(r'(<p class="lead"[^>]*>.*?</p>)', lambda mm: mm.group(1) + '<p class="hs-kalite" style="margin:12px 0 0;font-size:14px;line-height:1.45;padding:8px 12px;border-left:3px solid #0B0B0B;background:#F4F4F1;max-width:720px">%s · <a href="%s">Neden önemli?</a></p>' % (E(t), l), s, count=1, flags=re.S)
+        s2 = re.sub(r'(<p class="lead"[^>]*>.*?</p>)', lambda mm: mm.group(1) + '<p class="hs-kalite" style="margin:12px 0 0;font-size:14px;line-height:1.45;padding:8px 12px;border-left:3px solid #3E5843;background:#FAF2E6;max-width:720px">%s · <a href="%s">Neden önemli?</a></p>' % (E(t), l), s, count=1, flags=re.S)
         yaz(f, s2)
     ri = '<a href="https://www.reklamistanbul.com.tr/" target="_blank" rel="noopener" style="color:var(--mute)">Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul</a>'
     for f in glob.glob('%s/**/index.html' % DIST, recursive=True):
@@ -1367,7 +1367,7 @@ CEREZ = dict(
     bant=False,  # True yapılırsa sağ alttaki çerez onay bandı geri gelir
     anahtar='ipl_cerez', posthog='phc_sXf3DbVV3R6LBHcQTHi7T4boryXwiLoVidPvEoB3XPY7',  # herkese açık proje anahtarı
     diller=['tr', 'en'], yedek='tr', politika={'tr': '/cerez-politikasi/', 'en': '/en/privacy/', 'ar': '/ar/privacy/', 'ru': '/ru/privacy/', 'fr': '/fr/privacy/', 'de': '/de/privacy/', 'ur': '/ur/privacy/', 'es': '/es/privacy/', 'it': '/it/privacy/', 'fa': '/fa/privacy/'},
-    renk=dict(zemin='#FFFFFF', yazi='#0B0B0B', cizgi='#E4E4E0', vurgu='#0B0B0B', vurgu_yazi='#FFFFFF'))
+    renk=dict(zemin='#FFFFFF', yazi='#3E5843', cizgi='#CED2C8', vurgu='#3E5843', vurgu_yazi='#FFFFFF'))
 ESKI_IZIN = "gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});"
 
 

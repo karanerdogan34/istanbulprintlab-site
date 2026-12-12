@@ -20,9 +20,9 @@ TARIH = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 BETIK = ('<script>(function(){var t=new Date(Date.now()+108e5).toISOString().slice(0,10);'
          'document.querySelectorAll("[data-kb]").forEach(function(e){var a=t>=e.getAttribute("data-kb")&&t<=e.getAttribute("data-ke");'
          'e.hidden=e.classList.contains("kmp-on")?!a:a;});})();</script>')
-STIL = ('<style>.kmp-rozet{margin:6px 0 0;font-size:14px;font-weight:600;color:#B5482E}'
+STIL = ('<style>.kmp-rozet{margin:6px 0 0;font-size:14px;font-weight:600;color:#B61D0F}'
         '.hs-fiyat s,.ukart s{color:#8a8172;font-weight:400;margin-right:4px}'
-        '.ukart{position:relative}.ukart-kmp{position:absolute;top:10px;left:10px;z-index:2;background:#B5482E;color:#fff;'
+        '.ukart{position:relative}.ukart-kmp{position:absolute;top:10px;left:10px;z-index:2;background:#B61D0F;color:#fff;'
         'font-style:normal;font-weight:700;font-size:13px;line-height:1;padding:6px 8px;border-radius:999px}</style>')
 YUZDE_SONDA = {'en', 'de', 'fr', 'es', 'it', 'ru'}
 

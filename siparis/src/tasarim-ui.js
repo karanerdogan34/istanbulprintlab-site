@@ -92,7 +92,7 @@
     '.tkart svg,.tbuyuk svg{width:100%;height:auto;display:block;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:2px;max-height:520px}.tkart.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.tkart small{color:var(--mute);font-size:13px}' +
     '.tbuyuk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.tbuyuk .tsag{display:grid;gap:10px}.tbuyuk textarea{min-height:70px}' +
     '.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;font:inherit;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}' +
-    '.tbtn.ghost{background:#fff;color:var(--ink)}.tbtn:disabled{background:#CFCCC7;border-color:#CFCCC7;cursor:not-allowed}.tsatir{display:flex;gap:10px;flex-wrap:wrap;align-items:center}' +
+    '.tbtn.ghost{background:#fff;color:var(--ink)}.tbtn:disabled{background:#D7DED5;border-color:#D7DED5;cursor:not-allowed}.tsatir{display:flex;gap:10px;flex-wrap:wrap;align-items:center}' +
     '.tyuk{display:flex;gap:10px;align-items:center;color:var(--soft);font-size:15px}.tyuk i{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:tdon 1s linear infinite}@keyframes tdon{to{transform:rotate(360deg)}}' +
     '.tform{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}.tform input{font:inherit;font-size:17px;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 12px}' +
     '.tform .gen{grid-column:1/-1}.tpal{display:flex;gap:8px;flex-wrap:wrap}.tpal label{cursor:pointer}.tpal input{position:absolute;opacity:0}.tpal span{display:flex;width:56px;height:30px;border-radius:6px;overflow:hidden;border:2px solid transparent}' +
@@ -416,7 +416,7 @@
   }
 
   // ---- B) Hazır şablon: kısa form + 6 farklı karakterde şablon × renk paleti, aynı motorla
-  var PALET = [['#0F2A44', '#E8B04B', '#FFFFFF'], ['#1E5B45', '#F4F1EA', '#C9A24A'], ['#111111', '#FFFFFF', '#D9772B'], ['#7A1F2B', '#F4F1EA', '#111111'], ['#2F6FB0', '#FFFFFF', '#0F2A44'], ['#3A3835', '#F4F1EA', '#B08A3E']];
+  var PALET = [['#0F2A44', '#E8B04B', '#FFFFFF'], ['#1E5B45', '#FAF2E6', '#C9A24A'], ['#111111', '#FFFFFF', '#D9772B'], ['#7A1F2B', '#FAF2E6', '#111111'], ['#2F6FB0', '#FFFFFF', '#0F2A44'], ['#4C6551', '#FAF2E6', '#B08A3E']];
   var SFONT = [['Montserrat', 'Modern'], ['Playfair Display', 'Zarif'], ['Oswald', 'Güçlü'], ['Poppins', 'Yumuşak']];
   var SF = {baslik: '', alt: '', bilgi: '', palet: 0, secili: 0, font: 'Montserrat', boy: 1};
   function parlak(h) { var r = parseInt(h.substr(1, 2), 16), g = parseInt(h.substr(3, 2), 16), b = parseInt(h.substr(5, 2), 16); return (r * 299 + g * 587 + b * 114) / 1000; }
@@ -431,17 +431,17 @@
     var Yi = Y - gUst - gAlt, ust = gUst + Yi * (dik ? 0.25 : 0.38), alt = Y - gAlt - ib * 0.4;
     function y(t, yy, boy, renk, font, kalin, zemin, gw) { return t ? {tur: 'yazi', metin: t, x: G / 2, y: yy, boyut: boy, font: font || f.font, kalin: kalin !== false, renk: zemin ? zit(zemin, renk) : renk, hiza: 'orta', genislik: gw || W} : null; }
     function dz(ad, zemin, og) { return {ad: ad, zemin: tek ? '#FFFFFF' : zemin, ogeler: og.filter(Boolean).map(function (x) { if (tek && x.renk) x.renk = '#111111'; return x; })}; }
-    var acik = p[1] === '#FFFFFF' ? '#F4F1EA' : p[1];
+    var acik = p[1] === '#FFFFFF' ? '#FAF2E6' : p[1];
     var L = [
-      dz('Sade ve kurumsal', '#FFFFFF', [y(b, ust, bb, p[0], null, true, '#FFFFFF'), y(a, ust + bb * 0.95, ab, '#3A3835', null, false), {tur: 'cizgi', x1: G * 0.35, y1: ust + bb * 1.45, x2: G * 0.65, y2: ust + bb * 1.45, renk: p[0], kalinlik: Math.max(0.3, m * 0.006)}, y(bi, alt, ib, p[0], null, false, '#FFFFFF')]),
-      dz('Üst bant', '#FFFFFF', [tek ? null : {tur: 'kutu', x: 0, y: 0, w: G, h: gUst + Yi * (dik ? 0.34 : 0.5), renk: p[0]}, y(b, gUst + Yi * (dik ? 0.2 : 0.3), bb, '#FFFFFF', null, true, p[0]), y(a, gUst + Yi * (dik ? 0.5 : 0.7), ab, p[0], null, false, '#FFFFFF'), y(bi, alt, ib, '#3A3835', null, false)]),
+      dz('Sade ve kurumsal', '#FFFFFF', [y(b, ust, bb, p[0], null, true, '#FFFFFF'), y(a, ust + bb * 0.95, ab, '#4C6551', null, false), {tur: 'cizgi', x1: G * 0.35, y1: ust + bb * 1.45, x2: G * 0.65, y2: ust + bb * 1.45, renk: p[0], kalinlik: Math.max(0.3, m * 0.006)}, y(bi, alt, ib, p[0], null, false, '#FFFFFF')]),
+      dz('Üst bant', '#FFFFFF', [tek ? null : {tur: 'kutu', x: 0, y: 0, w: G, h: gUst + Yi * (dik ? 0.34 : 0.5), renk: p[0]}, y(b, gUst + Yi * (dik ? 0.2 : 0.3), bb, '#FFFFFF', null, true, p[0]), y(a, gUst + Yi * (dik ? 0.5 : 0.7), ab, p[0], null, false, '#FFFFFF'), y(bi, alt, ib, '#4C6551', null, false)]),
       dz('Koyu ve iddialı', p[0], [y(b, ust, bb * 1.08, p[1], null, true, p[0]), y(a, ust + bb * 1.05, ab, p[2], null, false, p[0]), y(bi, alt, ib, '#FFFFFF', null, false, p[0])]),
       dz('Zarif çerçeve', acik, [{tur: 'cerceve', x: gv, y: gUst, w: G - 2 * gv, h: Y - gUst - gAlt, renk: p[0], kalinlik: Math.max(0.5, m * 0.01), yaricap: 0}, {tur: 'cerceve', x: gv + m * 0.02, y: gUst + m * 0.02, w: G - 2 * gv - m * 0.04, h: Y - gUst - gAlt - m * 0.04, renk: p[0], kalinlik: Math.max(0.2, m * 0.003), yaricap: 0},
-        y(b, gUst + Yi / 2 - bb * 0.1, bb * 0.9, p[0], f.font === 'Montserrat' ? 'Playfair Display' : null, true, acik, W - m * 0.12), y(a, gUst + Yi / 2 + bb * 0.75, ab, '#3A3835', null, false, null, W - m * 0.12), y(bi, Y - gAlt - m * 0.06, ib, p[0], null, false, acik, W - m * 0.12)]),
+        y(b, gUst + Yi / 2 - bb * 0.1, bb * 0.9, p[0], f.font === 'Montserrat' ? 'Playfair Display' : null, true, acik, W - m * 0.12), y(a, gUst + Yi / 2 + bb * 0.75, ab, '#4C6551', null, false, null, W - m * 0.12), y(bi, Y - gAlt - m * 0.06, ib, p[0], null, false, acik, W - m * 0.12)]),
       dz('Renkli şerit', '#FFFFFF', [tek ? null : (dik ? {tur: 'kutu', x: 0, y: Y - gAlt - Yi * 0.2, w: G, h: gAlt + Yi * 0.2, renk: p[0]} : {tur: 'kutu', x: 0, y: 0, w: G * 0.1, h: Y, renk: p[0]}),
-        y(b, ust, bb, '#111111'), y(a, ust + bb * 0.95, ab, p[0], null, false, '#FFFFFF'), y(bi, dik ? Y - gAlt - Yi * 0.08 : alt, ib, dik && !tek ? '#FFFFFF' : '#3A3835', null, false, dik && !tek ? p[0] : '#FFFFFF')]),
+        y(b, ust, bb, '#111111'), y(a, ust + bb * 0.95, ab, p[0], null, false, '#FFFFFF'), y(bi, dik ? Y - gAlt - Yi * 0.08 : alt, ib, dik && !tek ? '#FFFFFF' : '#4C6551', null, false, dik && !tek ? p[0] : '#FFFFFF')]),
       dz('Kampanya', acik, [tek ? null : {tur: 'daire', cx: G / 2, cy: gUst + Yi * (dik ? 0.3 : 0.36), r: Math.min(G * 0.4, Yi * (dik ? 0.24 : 0.3)), renk: p[0]}, y(b, gUst + Yi * (dik ? 0.3 : 0.36) + bb * 0.3, bb * 0.8, '#FFFFFF', null, true, p[0], Math.min(W, 2 * Math.min(G * 0.4, Yi * (dik ? 0.24 : 0.3)) * 0.85)),
-        y(a, gUst + Yi * (dik ? 0.66 : 0.88), ab, p[0], null, true, acik), y(bi, alt, ib, '#3A3835', null, false)])
+        y(a, gUst + Yi * (dik ? 0.66 : 0.88), ab, p[0], null, true, acik), y(bi, alt, ib, '#4C6551', null, false)])
     ];
     if (S.logo) L.forEach(function (d) { var lh = m * 0.12, lw = Math.min(G * 0.3, lh * S.logo.oran); d.ogeler.push({tur: 'gorsel', kaynak: 'logo', x: G / 2 - lw / 2, y: gUst + m * 0.02, w: lw, h: lh}); });
     return L;
