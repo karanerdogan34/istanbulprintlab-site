@@ -1,4 +1,4 @@
-:root{--ink:#0B0B0B;--paper:#fff;--stone:#F4F3F1;--line:#E4E2DE;--mute:#5E5B57;--soft:#3A3835;--ok:#1E6B3A;--okbg:#EAF4EC;--warn:#8A5A00;--warnbg:#FFF6E0;--bad:#A3271B;--badbg:#FBECEA}
+:root{--ink:#3E5843;--paper:#FEFBF4;--kirmizi:#B61D0F;--kirmizi2:#951709;--stone:#FAF2E6;--line:#CED2C8;--mute:#5A6E5D;--soft:#4C6551;--ok:#1E6B3A;--okbg:#EAF4EC;--warn:#8A5A00;--warnbg:#FFF6E0;--bad:#A3271B;--badbg:#FBECEA}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--ink)}
@@ -30,7 +30,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 .fields{display:grid;grid-template-columns:1fr 1fr 120px;gap:12px}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
-label.f input{font:inherit;font-size:18px;height:52px;border:1px solid var(--line);border-radius:8px;padding:0 14px;background:#fff;color:var(--ink);width:100%}
+label.f input{font:inherit;font-size:18px;height:52px;border:1px solid #858D80;border-radius:8px;padding:0 14px;background:#fff;color:var(--ink);width:100%}
 label.f input:focus{outline:none;border-color:var(--ink)}
 label.f input[aria-invalid=true]{border-color:var(--bad)}
 .err{color:var(--bad);font-size:14px;min-height:0}
@@ -39,7 +39,7 @@ label.f input[aria-invalid=true]{border-color:var(--bad)}
 .msg.ok{background:var(--okbg);color:var(--ok)}
 .msg.warn{background:var(--warnbg);color:var(--warn)}
 .msg.bad{background:var(--badbg);color:var(--bad)}
-.drop{display:block;border:1.5px dashed #BDB9B3;border-radius:10px;padding:26px;text-align:center;background:var(--stone);cursor:pointer}
+.drop{display:block;border:1.5px dashed #AEB9AC;border-radius:10px;padding:26px;text-align:center;background:var(--stone);cursor:pointer}
 .drop:hover,.drop.on{border-color:var(--ink)}
 .drop b{display:block;font-weight:500}
 .drop .small{display:block;margin-top:4px}
@@ -55,7 +55,7 @@ aside.sum h3{font-size:18px;margin-bottom:12px}
 .line.big{font-size:24px;font-weight:500;color:var(--ink);padding-top:4px}
 .line span:last-child{font-family:'IBM Plex Mono',monospace;white-space:nowrap}
 .btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:54px;border-radius:999px;font:inherit;font-weight:500;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;margin-top:14px;text-decoration:none}
-.btn:disabled{background:#CFCCC7;border-color:#CFCCC7;cursor:not-allowed}
+.btn:disabled{background:#D7DED5;border-color:#D7DED5;cursor:not-allowed}
 .btn.ghost{background:#fff;color:var(--ink)}
 .small{font-size:13px;color:var(--mute);margin-top:10px}
 .info{background:var(--stone);padding:56px 0}
@@ -96,7 +96,7 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .ornek .btn{min-height:46px}
 
 /* Ana sayfadaki hesaplama paneli (?gomulu=1&panel=1): sade, hızlı, tek sütun; renkler ana sayfayla aynı */
-.panel{--ink:#2B2622;--line:#DCD3C2;--mute:#6B6258;--soft:#4A433C;--stone:#EDE5D7}
+.panel{--ink:#3E5843;--line:#CED2C8;--mute:#5A6E5D;--soft:#4C6551;--stone:#FAF2E6}
 .panel body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;font-variant-numeric:tabular-nums;padding-bottom:0}
 .panel #chips,.panel section.info,.panel .hero{display:none!important}
 .panel .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:8px}
@@ -110,13 +110,13 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .panel label.f input{height:50px;border-radius:12px;font-size:17px}
 .panel .fields{grid-template-columns:1fr 1fr}
 .panel .fields label:last-child{grid-column:1/-1}
-.panel .drop{padding:18px;border-radius:12px;background:#F4EEE3}
+.panel .drop{padding:18px;border-radius:12px;background:#FEFBF4}
 .panel aside.sum{position:static;margin-top:4px;border-radius:16px;padding:18px;background:#fff}
 .panel .line span:last-child{font-family:inherit}
-.panel .line.big{font-size:26px;font-weight:700;color:#B5482E}
+.panel .line.big{font-size:26px;font-weight:700;color:#B61D0F}
 .panel .btn{min-height:52px;font-weight:600;background:var(--ink);border-color:var(--ink)}
 .panel .btn.ghost{background:#fff;color:var(--ink)}
-.panel .btn:disabled{background:#D8D0C3;border-color:#D8D0C3;color:#fff}
+.panel .btn:disabled{background:#CED2C8;border-color:#CED2C8;color:#fff}
 /* Geniş pencerede (bilgisayar): solda adımlar, sağda özet */
 @media (min-width:900px){.panel .layout{grid-template-columns:minmax(0,1fr) 340px;gap:36px}.panel aside.sum{margin-top:6px}.panel .hizli{display:none!important}} /* örnek ölçü düğmesi sağdaki özette zaten var */
 
@@ -132,4 +132,10 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .fields>*{min-width:0}
 .fields .btn{white-space:normal;text-align:center;line-height:1.25;padding:6px 10px}
 @media (max-width:420px){#s-kg .fields{grid-template-columns:minmax(0,1fr)!important}}
-.line.kmp{color:#B5482E;font-size:14px}.line.kmp small{display:block;color:var(--soft);font-size:12px}.line.kmp s{color:var(--soft)}
+.line.kmp{color:#B61D0F;font-size:14px}.line.kmp small{display:block;color:var(--soft);font-size:12px}.line.kmp s{color:var(--soft)}
+
+/* George & Willy renkleri: butonlar kırmızı (12 Ara 2026) */
+.btn,.panel .btn{background:var(--kirmizi);border-color:var(--kirmizi);color:#FEFBF4}
+.btn:hover,.panel .btn:hover{background:var(--kirmizi2);border-color:var(--kirmizi2)}
+.btn.ghost,.panel .btn.ghost{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn[disabled],.btn:disabled{background:#CED2C8;border-color:#CED2C8;color:#5A6E5D}

@@ -142,7 +142,7 @@ function planCiz(r, g){
   var k = r.kalemler, W = 300, sc = W/Math.max(k.uretimEn, k.uretimBoy*1.4), w = k.uretimEn*sc, h = k.uretimBoy*sc, p = C.emniyet_cm*sc;
   var svg = '<svg viewBox="0 0 '+(w+2)+' '+(h+2)+'" width="'+(w+2)+'" height="'+(h+2)+'" role="img" aria-label="Şerit planı"><g transform="translate(1 1)">';
   if (dosya && dosya.url) svg += '<image href="'+dosya.url+'" x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" preserveAspectRatio="xMidYMid slice"/>';
-  svg += '<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none" stroke="#0B0B0B" stroke-width="1"/>';
+  svg += '<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none" stroke="#3E5843" stroke-width="1"/>';
   svg += '<rect x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" fill="none" stroke="#8A5A00" stroke-width="1" stroke-dasharray="4 3"/>';
   for (var i=1;i<k.serit;i++){ var x = i*w/k.serit; svg += '<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+h+'" stroke="#A3271B" stroke-width="1.2"/>'; }
   svg += '</g></svg>';

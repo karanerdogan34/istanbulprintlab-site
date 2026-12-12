@@ -126,7 +126,7 @@ P = {
             ofis='پرنٹ شدہ فلموں میں جاپان کی اصلی Mimaki سیاہی: GREENGUARD Gold سرٹیفائیڈ، کم کیمیائی اخراج'),
 }
 
-STIL = 'margin:12px 0 0;font-size:14px;line-height:1.45;padding:8px 12px;border-left:3px solid #0B0B0B;background:#F4F4F1;max-width:720px'
+STIL = 'margin:12px 0 0;font-size:14px;line-height:1.45;padding:8px 12px;border-left:3px solid #3E5843;background:#FAF2E6;max-width:720px'
 
 
 def satir(dil, anahtar):
@@ -145,7 +145,7 @@ def ekle(dist):
             s = open(f, encoding='utf-8').read()
             if 'class="hs-kalite"' in s:
                 continue
-            k = '<p class="hs-kalite" style="%s%s">%s</p>' % (STIL, ';border-left:0;border-right:3px solid #0B0B0B' if dil in ('ar', 'fa', 'ur') else '', html.escape(satir(dil, anahtar)))
+            k = '<p class="hs-kalite" style="%s%s">%s</p>' % (STIL, ';border-left:0;border-right:3px solid #3E5843' if dil in ('ar', 'fa', 'ur') else '', html.escape(satir(dil, anahtar)))
             s2, m = re.subn(r'(<p class="lead"[^>]*>.*?</p>)', lambda mm: mm.group(1) + k, s, count=1, flags=re.S)
             if m:
                 open(f, 'w', encoding='utf-8').write(s2)
