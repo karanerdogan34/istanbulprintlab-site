@@ -1254,7 +1254,7 @@ def site_haritasi_temizle():
 
 # ---------- Ürün sayfası üst şeridi: başlangıç fiyatı + "Fiyatı hesapla" / WhatsApp (reklamdan gelen mobil ziyaretçi ilk ekranda görsün) ----------
 SERIT_CSS = ('<style>.hs{margin-top:16px;display:grid;gap:12px}.hs-fiyat{margin:0;font-size:17px}.hs-fiyat b{font-size:22px;font-weight:600}'
-             '.hs-fiyat small{display:block;font-size:14px;color:#5f5f5b;margin-top:2px}'
+             '.hs-fiyat small{display:block;font-size:14px;color:#5A6E5D;margin-top:2px}'
              '.hs-kalite{margin:0;font-size:14px;line-height:1.45;padding:8px 12px;border-left:3px solid #3E5843;background:#FAF2E6}.hs-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}.hs-btn a{min-height:50px;display:flex;align-items:center;justify-content:center;'
              'border-radius:999px;border:1px solid #3E5843;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;padding:0 12px;text-align:center}'
              '.hs-btn a.ana{background:#3E5843;color:#fff}.hs-btn a.ikinci{background:#fff;color:#3E5843}#hesapla{scroll-margin-top:84px}'

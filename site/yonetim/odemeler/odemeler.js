@@ -20,24 +20,24 @@
       if (ak.karantina) uy.push(ak.karantina + ' bildirim karantinada (site reddetti). PayTR panelinden kontrol edin; geçici bir hataysa aşağıdaki "Karantinadakileri yeniden dene" düğmesini kullanın.');
       if (K.sorgu && K.sorgu.bildirilmedi) uy.push('PayTR\'ın başarılı gördüğü ama siteye ulaşmayan ' + K.sorgu.bildirilmedi + ' ödeme var — aşağıdaki kayıtlara bakın.');
     }
-    uy.forEach(function (t) { liste.appendChild(el('div', 'UYARI: ' + t, 'border:1px solid #c62828;color:#c62828;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13px;font-weight:600;background:#fff5f5')); });
+    uy.forEach(function (t) { liste.appendChild(el('div', 'UYARI: ' + t, 'border:1px solid #B61D0F;color:#B61D0F;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13px;font-weight:600;background:#FBE9E7')); });
     L.forEach(function (d) {
-      var k = el('div', null, 'border:1px solid #e4e4e0;border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fff');
+      var k = el('div', null, 'border:1px solid #CED2C8;border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fff');
       var ok = d.durum === 'basarili', uyari = d.durum === 'mukerrer' || d.durum === 'inceleme';
-      k.appendChild(el('div', (DURUM[d.durum] || d.durum) + (d.test ? ' · TEST' : ''), 'font-weight:700;font-size:13px;color:' + (uyari ? '#c62828' : ok ? '#1b7f3b' : '#777')));
+      k.appendChild(el('div', (DURUM[d.durum] || d.durum) + (d.test ? ' · TEST' : ''), 'font-weight:700;font-size:13px;color:' + (uyari ? '#B61D0F' : ok ? '#3E5843' : '#6F8572')));
       k.appendChild(el('div', d.siparisNo + ' — ' + d.aciklama, 'font-weight:600;margin-top:4px'));
       k.appendChild(el('div', 'Sipariş tutarı: ' + tl(d.kurus, d.para) + (d.sonuc && d.sonuc.toplam ? ' · Müşterinin ödediği: ' + tl(d.sonuc.toplam, d.para) + ' · ' + (d.sonuc.taksit || '1') + ' taksit' : ''), 'font-size:14px;margin-top:2px'));
-      if (d.kur && d.kur.tlKurus) k.appendChild(el('div', 'Dövizle ödeme: TL karşılığı ' + tl(d.kur.tlKurus) + ' · kullanılan kur 1 ' + d.para + ' = ' + String(d.kur.satis).replace('.', ',') + ' TL (TCMB satış kuru ' + String(d.kur.tcmb).replace('.', ',') + ', müşteri %' + Math.round((d.kur.pay || 0) * 100) + ' fazla döviz öder' + (d.kur.tarih ? '; kur tarihi ' + d.kur.tarih : '') + ')', 'font-size:13px;color:#555;margin-top:2px'));
-      k.appendChild(el('div', new Date(d.zaman).toLocaleString('tr-TR') + ' · PayTR no: ' + d.oid, 'font-size:12px;color:#777;margin-top:2px'));
+      if (d.kur && d.kur.tlKurus) k.appendChild(el('div', 'Dövizle ödeme: TL karşılığı ' + tl(d.kur.tlKurus) + ' · kullanılan kur 1 ' + d.para + ' = ' + String(d.kur.satis).replace('.', ',') + ' TL (TCMB satış kuru ' + String(d.kur.tcmb).replace('.', ',') + ', müşteri %' + Math.round((d.kur.pay || 0) * 100) + ' fazla döviz öder' + (d.kur.tarih ? '; kur tarihi ' + d.kur.tarih : '') + ')', 'font-size:13px;color:#5A6E5D;margin-top:2px'));
+      k.appendChild(el('div', new Date(d.zaman).toLocaleString('tr-TR') + ' · PayTR no: ' + d.oid, 'font-size:12px;color:#6F8572;margin-top:2px'));
       var mu = d.musteri || {}, f = d.fatura || {};
       k.appendChild(el('div', mu.ad + ' · ' + mu.telefon + ' · ' + mu.eposta, 'font-size:14px;margin-top:8px'));
       k.appendChild(el('div', 'Adres: ' + mu.adres, 'font-size:14px'));
       k.appendChild(el('div', f.tur === 'kurumsal' ? 'Kurumsal fatura: ' + f.unvan + ' · ' + f.vergiDairesi + ' VD · VKN ' + f.vkn : 'Bireysel fatura' + (f.tckn ? ' · TCKN ' + f.tckn : ''), 'font-size:14px;font-weight:600'));
-      if (d.sonuc && d.sonuc.not) k.appendChild(el('div', 'DİKKAT: ' + d.sonuc.not + ' — PayTR panelinden kontrol edin.', 'font-size:13px;color:#c62828'));
-      else if (d.sonuc && d.sonuc.tutarUyumlu === false) k.appendChild(el('div', 'DİKKAT: Ödenen tutar sipariş tutarından düşük görünüyor — PayTR panelinden kontrol edin.', 'font-size:13px;color:#c62828'));
-      if (d.sorguUyari) k.appendChild(el('div', 'DİKKAT: ' + d.sorguUyari, 'font-size:13px;color:#c62828'));
-      if (d.sonuc && d.sonuc.kaynak === 'durum-sorgu') k.appendChild(el('div', 'Not: Bu sonuç PayTR bildirimi yerine durum sorgusuyla alındı.', 'font-size:12px;color:#777'));
-      if (d.durum === 'basarisiz' && d.sonuc) k.appendChild(el('div', 'Sebep: ' + (d.sonuc.mesaj || d.sonuc.kod || '-'), 'font-size:13px;color:#777'));
+      if (d.sonuc && d.sonuc.not) k.appendChild(el('div', 'DİKKAT: ' + d.sonuc.not + ' — PayTR panelinden kontrol edin.', 'font-size:13px;color:#B61D0F'));
+      else if (d.sonuc && d.sonuc.tutarUyumlu === false) k.appendChild(el('div', 'DİKKAT: Ödenen tutar sipariş tutarından düşük görünüyor — PayTR panelinden kontrol edin.', 'font-size:13px;color:#B61D0F'));
+      if (d.sorguUyari) k.appendChild(el('div', 'DİKKAT: ' + d.sorguUyari, 'font-size:13px;color:#B61D0F'));
+      if (d.sonuc && d.sonuc.kaynak === 'durum-sorgu') k.appendChild(el('div', 'Not: Bu sonuç PayTR bildirimi yerine durum sorgusuyla alındı.', 'font-size:12px;color:#6F8572'));
+      if (d.durum === 'basarisiz' && d.sonuc) k.appendChild(el('div', 'Sebep: ' + (d.sonuc.mesaj || d.sonuc.kod || '-'), 'font-size:13px;color:#6F8572'));
       liste.appendChild(k);
     });
   }

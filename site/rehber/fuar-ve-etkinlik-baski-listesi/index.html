@@ -35,7 +35,7 @@ iplLoadGTM();
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://www.istanbulprintlab.com/"}, {"@type": "ListItem", "position": 2, "name": "Rehber", "item": "https://www.istanbulprintlab.com/rehber/"}, {"@type": "ListItem", "position": 3, "name": "Fuar ve etkinlik için baskı kontrol listesi", "item": "https://www.istanbulprintlab.com/rehber/fuar-ve-etkinlik-baski-listesi/"}]}</script>
 <style>
-:root{--ink:#3E5843;--paper:#FEFBF4;--stone:#FAF2E6;--line:#CED2C8;--mute:#5A6E5D;--soft:#4C6551;--dline:#4C6551;--dmute:#D7DED5;--ok:#1E6B3A;--warn:#8A5A00;--bad:#A3271B}
+:root{--ink:#3E5843;--paper:#FEFBF4;--stone:#FAF2E6;--line:#CED2C8;--mute:#5A6E5D;--soft:#4C6551;--dline:#4C6551;--dmute:#D7DED5;--ok:#3E5843;--warn:#8A5A00;--bad:#B61D0F}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -72,7 +72,7 @@ p{margin:0}
 .card .in{padding:20px;display:flex;flex-direction:column;gap:8px;flex-grow:1}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--soft);background:#fff}
 .note{font-size:14px;color:var(--mute)}
-.badge-demo{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#FFF4D6;color:#6B4A00;border:1px solid #F0D58A;border-radius:4px;padding:3px 8px}
+.badge-demo{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#FAF2E6;color:#951709;border:1px solid #CED2C8;border-radius:4px;padding:3px 8px}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .dark a:focus-visible,.dark button:focus-visible,.dark input:focus-visible,.dark select:focus-visible,.dark textarea:focus-visible{outline-color:#fff}
 /* header */
@@ -88,7 +88,7 @@ header.site .wrap{height:80px;display:flex;align-items:center;justify-content:sp
 .iconbtn{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 #mobileNav{border-top:1px solid var(--line);padding:8px 20px 20px;font-size:20px;font-weight:500;background:#fff}
 #mobileNav a{display:block;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--line)}
-#mobileNav a:last-child{border-bottom:0}#mobileNav a.sub{font-size:16px;font-weight:400;color:#555;padding:10px 0}#mobileNav a.sub1{margin-top:14px}
+#mobileNav a:last-child{border-bottom:0}#mobileNav a.sub{font-size:16px;font-weight:400;color:#5A6E5D;padding:10px 0}#mobileNav a.sub1{margin-top:14px}
 .show-sm{display:none !important}
 /* hero */
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:56px;align-items:end;padding-top:72px;padding-bottom:56px}
@@ -298,7 +298,7 @@ main{counter-reset:sec}
 .scrolly .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink);transition:width .25s}
 .scrolly .head{height:28px;position:relative}
 .scrolly .head span{position:absolute;top:0;left:0;width:44px;height:22px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;transition:left .35s cubic-bezier(.2,.7,.2,1)}
-.scrolly .head span:after{content:"";position:absolute;left:8px;right:8px;bottom:-6px;height:4px;background:repeating-linear-gradient(90deg,#00A3E0 0 6px,#E5007E 6px 12px,#FFE500 12px 18px,#3E5843 18px 24px)}
+.scrolly .head span:after{content:"";position:absolute;left:8px;right:8px;bottom:-6px;height:4px;background:repeating-linear-gradient(90deg,#B61D0F 0 12px,#3E5843 12px 24px)}
 .sstep{min-height:58vh;display:flex;flex-direction:column;justify-content:center;gap:12px;border-top:1px solid var(--line);opacity:.35;transition:opacity .4s}
 .sstep.on{opacity:1}
 .sstep h3{font-size:34px}
@@ -307,16 +307,16 @@ main{counter-reset:sec}
 .prev{border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:14px;background:#fff}
 .prev canvas{width:100%;height:auto;display:block;background:var(--stone);border-radius:4px}
 .prev .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute)}
-.prev .legend i{display:inline-block;width:14px;height:0;border-top:1.5px dashed #E5007E;vertical-align:middle;margin-right:6px}
+.prev .legend i{display:inline-block;width:14px;height:0;border-top:1.5px dashed #B61D0F;vertical-align:middle;margin-right:6px}
 .prev .legend b{display:inline-block;width:12px;height:12px;background:#D8DCD2;vertical-align:-1px;margin-right:6px;border-radius:2px}
 .total.flash{animation:fl .5s ease}
 @keyframes fl{0%{opacity:.3;transform:translateY(4px)}100%{opacity:1;transform:none}}
 /* dosya kontrol kartı */
 .pf{border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .pf .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;font-weight:600;font-size:15px}
-.pf .top.s-ok{background:#E6F2EA;color:var(--ok)}
-.pf .top.s-warn{background:#FFF4D6;color:#6B4A00}
-.pf .top.s-bad{background:#FBE7E4;color:var(--bad)}
+.pf .top.s-ok{background:#EEF0E8;color:var(--ok)}
+.pf .top.s-warn{background:#FAF2E6;color:#8A5A00}
+.pf .top.s-bad{background:#FBE9E7;color:var(--bad)}
 .pf .top small{font-weight:400;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--mute)}
 .pf ul{list-style:none;margin:0;padding:8px 18px 4px}
 .pf li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -591,7 +591,7 @@ function draw(b){
   else{x.fillStyle=String(mat).indexOf('seffaf')===0?'rgba(255,255,255,.55)':'#fff';x.fillRect(X,Y,W,H);x.strokeStyle='#CED2C8';x.lineWidth=1;for(var t=-H;t<W;t+=14){x.beginPath();x.moveTo(X+t,Y+H);x.lineTo(X+t+H,Y);x.stroke()}
     x.fillStyle='#5A6E5D';x.font='500 15px Jost,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Tasarımınız',X+W/2,Y+H/2)}
   x.restore();
-  x.save();x.setLineDash([7,5]);x.strokeStyle='#E5007E';x.lineWidth=1.6;shape(x,cut,X-5,Y-5,W+10,H+10);x.stroke();x.restore();
+  x.save();x.setLineDash([7,5]);x.strokeStyle='#B61D0F';x.lineWidth=1.6;shape(x,cut,X-5,Y-5,W+10,H+10);x.stroke();x.restore();
   x.strokeStyle='#5A6E5D';x.fillStyle='#5A6E5D';x.lineWidth=1;x.font='500 12px "IBM Plex Mono",monospace';x.textAlign='center';x.textBaseline='alphabetic';
   x.beginPath();x.moveTo(X-5,Y-20);x.lineTo(X+W+5,Y-20);x.moveTo(X-5,Y-25);x.lineTo(X-5,Y-15);x.moveTo(X+W+5,Y-25);x.lineTo(X+W+5,Y-15);x.stroke();
   x.fillText(String(b.w).replace('.',',')+' cm',X+W/2,Y-27);

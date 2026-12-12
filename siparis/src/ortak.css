@@ -1,4 +1,4 @@
-:root{--ink:#3E5843;--paper:#FEFBF4;--kirmizi:#B61D0F;--kirmizi2:#951709;--stone:#FAF2E6;--line:#CED2C8;--mute:#5A6E5D;--soft:#4C6551;--ok:#1E6B3A;--okbg:#EAF4EC;--warn:#8A5A00;--warnbg:#FFF6E0;--bad:#A3271B;--badbg:#FBECEA}
+:root{--ink:#3E5843;--paper:#FEFBF4;--kirmizi:#B61D0F;--kirmizi2:#951709;--stone:#FAF2E6;--line:#CED2C8;--mute:#5A6E5D;--soft:#4C6551;--ok:#3E5843;--okbg:#EEF0E8;--warn:#8A5A00;--warnbg:#FAF2E6;--bad:#B61D0F;--badbg:#FBE9E7}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--ink)}

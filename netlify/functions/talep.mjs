@@ -6,6 +6,7 @@ import { json } from '../lib/ortak.mjs';
 import { talepYeniYaz, istemciNoDegistir, talepOku, talepGuncelle, istemciSahiplen, yeniNo, talepAnahtari, sinirAsildi, kotaAyir, telefonDuzelt } from '../lib/talep.mjs';
 import { yuklemeOturumu } from '../lib/google.mjs';
 import { ilkMail } from '../lib/talep-islem.mjs';
+import { saglikBildir } from '../lib/saglik.mjs';
 
 const temiz = (s, n) => String(s || '').replace(/[<>\u0000-\u0008\u000B-\u001F]/g, ' ').trim().slice(0, n);
 const tekSatir = (s, n) => temiz(s, n).replace(/\s+/g, ' ');
@@ -99,6 +100,7 @@ export default async (req, context) => {
           yukleme = k.dosya.oturum;
         } catch (e) {
           console.error('Drive yükleme oturumu açılamadı:', k.no, e && e.message);
+          await saglikBildir(false, 'Drive yükleme oturumu açılamadı: ' + (e && e.message)).catch(() => {});
           k = await talepGuncelle(k.no, (x) => (x.dosya.oturum ? null : { ...x, dosya: { ...x.dosya, durum: 'baglanti', kilit: null } }));
           yukleme = k.dosya.oturum || null;
         }

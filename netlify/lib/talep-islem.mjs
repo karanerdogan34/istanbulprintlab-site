@@ -1,12 +1,22 @@
 // Talep işlemleri (fonksiyonlar ve zamanlanmış kontrol ortak kullanır): bildirim mailleri ve dosya sonucunun kaydı.
 import { talepOku, talepGuncelle, mailMetni } from './talep.mjs';
 import { dosyaBilgisi, mailGonder } from './google.mjs';
+import { yedekMail, saglikBildir } from './saglik.mjs';
 
 // İlk bildirim maili (talep düşer düşmez); gönderildiyse tekrar gönderilmez
 export async function ilkMail(no) {
   const k = await talepOku(no);
   if (!k || k.mail.ilk) return;
-  await mailGonder({ konu: 'Yeni sipariş talebi ' + k.no + ' — ' + k.urunAd + ' — ' + k.telefon, metin: mailMetni(k) });
+  const konu = 'Yeni sipariş talebi ' + k.no + ' — ' + k.urunAd + ' — ' + k.telefon;
+  try {
+    await mailGonder({ konu, metin: mailMetni(k) });
+  } catch (e) {
+    // Google maili gidemedi: talep kaybolmasın diye aynı bildirim Google'dan bağımsız yedek kanaldan bir kez gönderilir.
+    // Talep "gönderilmedi" kalır; bağlantı düzelince zamanlanmış kontrol asıl maili de gönderir.
+    await saglikBildir(false, 'Mail gönderilemedi: ' + (e && e.message));
+    if (!k.mail.yedek && await yedekMail(konu + ' (YEDEK KANAL)', mailMetni(k))) await talepGuncelle(no, (x) => ({ ...x, mail: { ...x.mail, yedek: true } }));
+    throw e;
+  }
   await talepGuncelle(no, (e) => ({ ...e, mail: { ...e.mail, ilk: true } }));
 }
 
@@ -23,7 +33,12 @@ export async function dosyaSonucla(no, sonuc) {
   // Kayıt hatası yukarı iletilir (çağıran 503 döner); mail hatası kaydı bozmaz, talep-kontrol tekrar dener.
   const d = k.dosya;
   const konu = (d.durum === 'tamam' ? 'Dosya geldi ' : 'DOSYA YÜKLENEMEDİ ') + no + ' — ' + k.urunAd + ' — ' + k.telefon;
-  try { await mailGonder({ konu, metin: mailMetni(k) }); } catch (e) { console.error('Dosya maili gönderilemedi:', no, e && e.message); return k; }
+  try { await mailGonder({ konu, metin: mailMetni(k) }); } catch (e) {
+    console.error('Dosya maili gönderilemedi:', no, e && e.message);
+    await saglikBildir(false, 'Mail gönderilemedi: ' + (e && e.message));
+    if (!k.mail.dosyaYedek && await yedekMail(konu + ' (YEDEK KANAL)', mailMetni(k))) await talepGuncelle(no, (x) => ({ ...x, mail: { ...x.mail, dosyaYedek: true } }));
+    return k;
+  }
   return talepGuncelle(no, (e) => ({ ...e, mail: { ...e.mail, ilk: true, dosya: true } }));
 }
 

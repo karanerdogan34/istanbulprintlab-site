@@ -1409,7 +1409,7 @@ function ceviriDuzenle(tr, odak) {
     <div class="aciklama-not perde-not2">Sayıları, ₺ işaretini, **kalın** işaretlerini ve [bağlantı](adres) biçimini ${enK ? 'İngilizcesindeki' : 'Türkçesindeki'} gibi bırakın.</div>
     <div id="cuy"></div><button class="dugme ana tam ara-bosluk" id="kaydet">Taslağa kaydet</button><button class="dugme tam ara-bosluk" id="vazgec">Vazgeç</button>`, { tam: true });
   $('#vazgec', p).onclick = () => p.remove();
-  if (odak) { const t = p.querySelector(`[data-dil="${odak}"]`); if (t) { t.closest('label').style.outline = '2px solid #2563eb'; setTimeout(() => t.focus(), 50); } }
+  if (odak) { const t = p.querySelector(`[data-dil="${odak}"]`); if (t) { t.closest('label').style.outline = '2px solid #B61D0F'; setTimeout(() => t.focus(), 50); } }
   $('#kaydet', p).onclick = async () => {
     const yeni = { ...e }; const elle = new Set(e._elle || []);
     for (const t of p.querySelectorAll('[data-dil]')) { const v = t.value.replace(/\r/g, '').trim(); if (v !== (e[t.dataset.dil] || '')) { if (!v) { $('#cuy', p).innerHTML = '<div class="hata-kutu bosluksuz">Çeviri boş bırakılamaz.</div>'; return; } yeni[t.dataset.dil] = v; elle.add(t.dataset.dil); } }
@@ -3675,10 +3675,10 @@ function gvSayfaAc(y) {
 }
 
 const GV_STIL = `
-html.ipl-duzenle [data-ipl],html.ipl-duzenle [data-y],html.ipl-duzenle img[data-g],html.ipl-duzenle .ipl-fiyat{outline:1px dashed rgba(37,99,235,.55)!important;outline-offset:2px;cursor:pointer}
+html.ipl-duzenle [data-ipl],html.ipl-duzenle [data-y],html.ipl-duzenle img[data-g],html.ipl-duzenle .ipl-fiyat{outline:1px dashed rgba(182,29,15,.55)!important;outline-offset:2px;cursor:pointer}
 html.ipl-duzenle a,html.ipl-duzenle button,html.ipl-duzenle summary{cursor:pointer}
 html.ipl-duzenle [data-ipl]:has([data-ipl]){outline:none!important}
-html.ipl-duzenle .ipl-secili{outline:2px solid #2563eb!important;background:rgba(37,99,235,.08)!important}
+html.ipl-duzenle .ipl-secili{outline:2px solid #B61D0F!important;background:rgba(182,29,15,.08)!important}
 .ipl-degisti{outline:2px solid #f59e0b!important;outline-offset:2px;background:rgba(245,158,11,.14)!important}
 html.ipl-duzenle .ipl-bagsiz{outline:1px dotted rgba(220,38,38,.5)!important}
 #cmpx,.cmpx,.wa-float,.whatsapp-float{display:none!important}`;
