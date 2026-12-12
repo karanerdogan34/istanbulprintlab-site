@@ -1,17 +1,23 @@
 // Zamanlanmış kontrol (15 dakikada bir): hiçbir talep sessizce kaybolmasın diye
+//  • Google bağlantısını gerçekten dener; koptuysa info@ adresine Google'dan bağımsız kanaldan (Netlify) uyarı gönderir,
 //  • gönderilemeyen ilk bildirim maillerini tekrar dener,
 //  • sonucu tarayıcıdan bildirilmeyen yüklemeleri (sayfa kapandı, bağlantı koptu) Drive'a sorup tamamlar ya da "YÜKLENEMEDİ" olarak bildirir,
 //  • dosya sonucu kaydedilmiş ama maili gidememiş talepler için maili tekrar dener.
-// Yalnızca son 3 günün talepleri okunur.
+// Yalnızca son 14 günün talepleri okunur.
 import { yakinTalepler } from '../lib/talep.mjs';
-import { baglantiDurumu, oturumDurumu } from '../lib/google.mjs';
+import { baglantiDurumu, oturumDurumu, canliKontrol } from '../lib/google.mjs';
+import { saglikBildir } from '../lib/saglik.mjs';
 import { ilkMail, dosyaSonucla, dosyaDogrula } from '../lib/talep-islem.mjs';
 
 const DK = 60e3;
 
 export default async () => {
-  if (!(await baglantiDurumu()).bagli) return new Response('Google bağlı değil');
-  const L = await yakinTalepler(3), simdi = Date.now();
+  // Her turda bağlantı gerçekten denenir (yeni anahtar + Drive klasörü); kopmuşsa yedek kanaldan hemen uyarılır.
+  const bd = await baglantiDurumu();
+  if (!bd.bagli) { await saglikBildir(false, bd.neden || 'Google bağlı değil'); return new Response('Google bağlı değil'); }
+  try { await canliKontrol(); await saglikBildir(true); }
+  catch (e) { await saglikBildir(false, e && e.message); return new Response('Google bağlantısı çalışmıyor: ' + (e && e.message)); }
+  const L = await yakinTalepler(14), simdi = Date.now(); // uzun kopukluklarda da gönderilmemiş mailler kurtarılsın diye 14 gün
   let islenen = 0;
   for (const k of L) {
     const yas = simdi - Date.parse(k.zaman);

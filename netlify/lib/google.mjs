@@ -45,8 +45,8 @@ export async function baglantiDurumu() {
 }
 
 let onbellek = null; // { t, bitis } — aynı fonksiyon örneğinde tekrar tekrar anahtar istememek için
-export async function erisim() {
-  if (onbellek && onbellek.bitis > Date.now() + 60e3) return onbellek.t;
+export async function erisim(taze = false) {
+  if (!taze && onbellek && onbellek.bitis > Date.now() + 60e3) return onbellek.t;
   const i = istemci();
   if (!i) throw new Error('Google bağlantı ayarları eksik');
   const k = await ayarDepo().get('google', { type: 'json' });
@@ -89,6 +89,14 @@ async function klasor() {
   await d.setJSON('drive-klasor', { id: j.id });
   klasorOnbellek = { id: j.id, zaman: Date.now() };
   return j.id;
+}
+
+// Canlı kontrol: önbelleğe bakmadan yeni erişim anahtarı alır (iptal edilmiş bağlantıyı yakalar) ve Drive klasörüne ulaşır.
+export async function canliKontrol() {
+  await erisim(true);
+  klasorOnbellek = null;
+  await klasor();
+  return true;
 }
 
 // Tarayıcının dosyayı doğrudan Google Drive'a yükleyeceği, kesintiden devam edebilen yükleme oturumu açar.

@@ -2,6 +2,7 @@
 import { OTURUM, cerezOku, coz, json } from '../lib/ortak.mjs';
 import { sonTalepler, telefonDuzelt } from '../lib/talep.mjs';
 import { baglantiDurumu } from '../lib/google.mjs';
+import { saglikOku } from '../lib/saglik.mjs';
 
 export default async (req) => {
   const kaynak = req.headers.get('origin');
@@ -10,7 +11,9 @@ export default async (req) => {
   const cerez = cerezOku(req, OTURUM);
   if (!cerez || !coz(cerez)) return json({ message: 'Önce yönetim uygulamasına giriş yapın.' }, 401);
   try {
-    const [L, google] = await Promise.all([sonTalepler(), baglantiDurumu()]);
+    const [L, google, saglik] = await Promise.all([sonTalepler(), baglantiDurumu(), saglikOku()]);
+    if (google.bagli && saglik && saglik.ok === false) { google.calismiyor = true; google.hata = saglik.hata; google.ilkHata = saglik.ilkHata; }
+    if (saglik) google.sonKontrol = saglik.zaman;
     return json({ google, talepler: L.map((k) => ({
       no: k.no, zaman: k.zaman, urunAd: k.urunAd, sayfa: k.sayfa, telefon: k.telefon, tel: telefonDuzelt(k.telefon), ad: k.ad, not: k.not,
       ozet: k.ozet, toplam: k.toplam, dosya: k.dosya ? { ad: k.dosya.ad, boyut: k.dosya.boyut, durum: k.dosya.durum, link: k.dosya.link } : null, mail: k.mail,
