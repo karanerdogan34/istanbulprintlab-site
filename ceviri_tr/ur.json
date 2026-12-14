@@ -1640,5 +1640,11 @@
  "Tek siparişte en fazla 6 parça olabilir.": "ایک آرڈر میں زیادہ سے زیادہ 6 حصے ہو سکتے ہیں۔",
  "Genişliği ve yüksekliği santimetre olarak girin.": "چوڑائی اور اونچائی سینٹی میٹر میں درج کریں۔",
  "✓ Bu parçanın dosyası baskıya uygun.": "✓ اس حصے کی فائل پرنٹ کے لیے تیار ہے۔",
- "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "اگر آپ کی دیوار دروازے یا کھڑکی کی وجہ سے کئی حصوں میں بٹی ہوئی ہے (مثلاً دروازے کے بائیں، اوپر اور دائیں)، تو ہر حصہ یہاں شامل کریں۔ اوپر درج کیا گیا سائز اور فائل حصہ 1 بن جاتے ہیں۔ تمام حصے ایک ہی بار میں چھاپے جاتے ہیں، اس لیے رنگ بالکل ایک جیسے آتے ہیں۔"
+ "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "اگر آپ کی دیوار دروازے یا کھڑکی کی وجہ سے کئی حصوں میں بٹی ہوئی ہے (مثلاً دروازے کے بائیں، اوپر اور دائیں)، تو ہر حصہ یہاں شامل کریں۔ اوپر درج کیا گیا سائز اور فائل حصہ 1 بن جاتے ہیں۔ تمام حصے ایک ہی بار میں چھاپے جاتے ہیں، اس لیے رنگ بالکل ایک جیسے آتے ہیں۔",
+ "Farklı ölçü veya tasarım ekle (isteğe bağlı)": "دوسرا سائز یا ڈیزائن شامل کریں (اختیاری)",
+ "Farklı ölçülerde ya da farklı tasarımlarda birden fazla baskıyı tek siparişte verebilirsiniz (ör. mağazanın farklı ölçüdeki camları ya da farklı tasarımlarda brandalar). Yukarıda girdiğiniz ölçü, adet ve dosya 1. parça olur.": "آپ ایک ہی آرڈر میں مختلف سائز یا ڈیزائن کے کئی پرنٹس منگوا سکتے ہیں (مثلاً دکان کی مختلف سائز کی کھڑکیاں یا مختلف ڈیزائن کے بینرز)۔ اوپر درج کیا گیا سائز، تعداد اور فائل حصہ 1 بن جاتے ہیں۔",
+ "Malzeme ve diğer seçenekler tüm parçalar için aynıdır. Her parçanın ölçüsünü, adedini ve dosyasını ayrı girin; her dosya kendi ölçüsüne göre kontrol edilir.": "میٹریل اور دیگر آپشنز تمام حصوں کے لیے ایک جیسے ہیں۔ ہر حصے کا سائز، تعداد اور فائل الگ الگ درج کریں؛ ہر فائل اپنے سائز کے مطابق چیک کی جاتی ہے۔",
+ "Genişliği, yüksekliği ve adedi girin.": "چوڑائی، اونچائی اور تعداد درج کریں۔",
+ "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "آئی لیٹس کی تعداد ہر حصے کے ہر پیس پر یکساں لاگو ہوتی ہے۔",
+ "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "تجویز صرف حصہ 1 کے سائز پر مبنی ہے؛ آپ کی درج کردہ آئی لیٹس کی تعداد ہر حصے کے ہر پیس پر لاگو ہوتی ہے۔"
 }
