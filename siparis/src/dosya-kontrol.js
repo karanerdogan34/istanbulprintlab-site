@@ -307,9 +307,11 @@
     if (b.grup === 'resim') {
       if (b.tasarim) return {sonuc: 'uygun', metin: '✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.'};
       var k = window.IPLMotor.dosyaKontrol({ppi: (C.ppi || {uygun: 250, uyari: 180}), ppi_kucuk: C.ppi_kucuk}, b.px, enCm, boyCm);
-      if (o.payCm > 0 && k.oranSapma > 2) { // dosyaya kesim/birleşme payı eklenmişse şekli üretim ölçüsüne uyar
+      if (o.payCm > 0 && (o.ek || k.oranSapma > 2)) { // duvar kağıdı: dosyaya kesim/birleşme payı eklenmiş olabilir
         var kp = window.IPLMotor.dosyaKontrol({ppi: (C.ppi || {uygun: 250, uyari: 180}), ppi_kucuk: C.ppi_kucuk}, b.px, enCm + 2 * o.payCm, boyCm + 2 * o.payCm);
-        if (kp.oranSapma < k.oranSapma) k = kp; // çözünürlük de dosyanın gerçekten basılacağı (paylı) ölçüye göre
+        // parçalı siparişte çözünürlük her zaman gerçekten basılan (paylı) ölçüye göre; şekil, duvar ya da paylı ölçüden hangisine uyuyorsa ona göre
+        if (o.ek) { if (k.oranSapma < kp.oranSapma) { kp.oranSapma = k.oranSapma; kp.dondur = k.dondur; } k = kp; }
+        else if (kp.oranSapma < k.oranSapma) k = kp;
       }
       if (k.sonuc === 'uygun-degil') return {sonuc: 'uygun-degil', metin: '✗ Dosyanız baskıya uygun değil: bu ölçüde basılırsa bulanık çıkar.'};
       if (k.sonuc === 'inceleme') { sonuc = 'onay'; notlar.push('Dosyanız bu ölçü için biraz düşük kalitede: baskı olur ama yakından bakınca hafif bulanık görünebilir.'); }
@@ -327,7 +329,7 @@
         if (r.sapma > 2) { sonuc = 'onay'; notlar.push(o.sabitMm ? 'Dosyanızın şekli baskı ölçüsünden farklı: baskıda kenarlar kesilebilir ya da boş kalabilir.' : 'Dosyanızın şekli girdiğiniz ölçüden farklı: baskıda kenarlar kesilebilir ya da boş kalabilir.'); }
       }
       if (b.gorseller && b.gorseller.length && b.mm) {
-        var olcek = Math.max(enCm, boyCm) * 10 / Math.max(b.mm.w, b.mm.h), en = 1e9;
+        var olcek = (Math.max(enCm, boyCm) + (o.payCm > 0 && o.ek ? 2 * o.payCm : 0)) * 10 / Math.max(b.mm.w, b.mm.h), en = 1e9;
         b.gorseller.forEach(function (g) { var ppi = Math.min(g.w / (g.dw / 72 * olcek), g.h / (g.dh / 72 * olcek)); if (ppi < en) en = ppi; });
         var e = ppiEsik(C, enCm, boyCm);
         if (en < e.uyari) return {sonuc: 'uygun-degil', metin: '✗ Dosyanızdaki fotoğraf bu ölçüde basılırsa bulanık çıkar.'};

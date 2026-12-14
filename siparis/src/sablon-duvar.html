@@ -163,6 +163,8 @@ function parcaEkle(){
   try { p.en.focus(); } catch(x) {}
 }
 $('parcaEkle').addEventListener('click', parcaEkle);
+// parçalı siparişte ölçü ya da dosya değişince onay kutusu kalkar; müşteri son hâli yeniden onaylar
+$('f').addEventListener('change', function(e){ var t = e.target; if (!aktifParcalar().length || !t || t.id === 'onay' || t.closest('[data-sonuc],#dosyaSonuc')) return; if (t.type === 'file' || /^(en|boy|pEn\d+|pBoy\d+)$/.test(t.id)) $('onay').checked = false; }, true);
 // gönderilecek dosya: birden fazla parça varsa her parçanın dosyası tek sıkıştırmasız ZIP'te (sunucu, Drive ve ödeme tek dosya mantığıyla çalışır)
 window.IPLParcaDosyasi = function(){
   var L = aktifParcalar(); if (!L.length) return null;
