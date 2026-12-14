@@ -1645,5 +1645,6 @@
  "Farklı ölçülerde ya da farklı tasarımlarda birden fazla baskıyı tek siparişte verebilirsiniz (ör. mağazanın farklı ölçüdeki camları ya da farklı tasarımlarda brandalar). Yukarıda girdiğiniz ölçü, adet ve dosya 1. parça olur.": "В одном заказе можно оформить несколько печатей разных размеров или дизайнов (например, витрины магазина разного размера или баннеры с разными дизайнами). Размер, количество и файл, указанные выше, станут частью 1.",
  "Malzeme ve diğer seçenekler tüm parçalar için aynıdır. Her parçanın ölçüsünü, adedini ve dosyasını ayrı girin; her dosya kendi ölçüsüne göre kontrol edilir.": "Материал и остальные параметры одинаковы для всех частей. Укажите размер, количество и файл каждой части отдельно; каждый файл проверяется по своему размеру.",
  "Genişliği, yüksekliği ve adedi girin.": "Укажите ширину, высоту и количество.",
- "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "Количество люверсов одинаково для каждого экземпляра каждой части."
+ "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "Количество люверсов одинаково для каждого экземпляра каждой части.",
+ "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "Рекомендация рассчитана только по размеру части 1; указанное количество люверсов применяется к каждому экземпляру каждой части."
 }

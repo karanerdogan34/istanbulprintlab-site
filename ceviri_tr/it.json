@@ -1645,5 +1645,6 @@
  "Farklı ölçülerde ya da farklı tasarımlarda birden fazla baskıyı tek siparişte verebilirsiniz (ör. mağazanın farklı ölçüdeki camları ya da farklı tasarımlarda brandalar). Yukarıda girdiğiniz ölçü, adet ve dosya 1. parça olur.": "Puoi ordinare più stampe di misure o design diversi in un unico ordine (ad es. vetrine di misure diverse di un negozio o striscioni con design diversi). La misura, la quantità e il file inseriti sopra diventano la parte 1.",
  "Malzeme ve diğer seçenekler tüm parçalar için aynıdır. Her parçanın ölçüsünü, adedini ve dosyasını ayrı girin; her dosya kendi ölçüsüne göre kontrol edilir.": "Il materiale e le altre opzioni sono uguali per tutte le parti. Inserisci separatamente misura, quantità e file di ogni parte; ogni file viene controllato in base alla propria misura.",
  "Genişliği, yüksekliği ve adedi girin.": "Inserisci larghezza, altezza e quantità.",
- "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "Il numero di occhielli si applica allo stesso modo a ogni pezzo di ogni parte."
+ "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "Il numero di occhielli si applica allo stesso modo a ogni pezzo di ogni parte.",
+ "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "Il suggerimento si basa solo sulla misura della parte 1; il numero di occhielli inserito vale per ogni pezzo di ogni parte."
 }

@@ -1645,5 +1645,6 @@
  "Farklı ölçülerde ya da farklı tasarımlarda birden fazla baskıyı tek siparişte verebilirsiniz (ör. mağazanın farklı ölçüdeki camları ya da farklı tasarımlarda brandalar). Yukarıda girdiğiniz ölçü, adet ve dosya 1. parça olur.": "می‌توانید چند چاپ با اندازه‌ها یا طرح‌های مختلف را در یک سفارش ثبت کنید (مثلاً ویترین‌های فروشگاه با اندازه‌های مختلف یا بنرهایی با طرح‌های مختلف). اندازه، تعداد و فایلی که بالا وارد کردید تکهٔ ۱ می‌شود.",
  "Malzeme ve diğer seçenekler tüm parçalar için aynıdır. Her parçanın ölçüsünü, adedini ve dosyasını ayrı girin; her dosya kendi ölçüsüne göre kontrol edilir.": "جنس و سایر گزینه‌ها برای همهٔ تکه‌ها یکسان است. اندازه، تعداد و فایل هر تکه را جداگانه وارد کنید؛ هر فایل بر اساس اندازهٔ خودش بررسی می‌شود.",
  "Genişliği, yüksekliği ve adedi girin.": "عرض، ارتفاع و تعداد را وارد کنید.",
- "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "تعداد پرچ‌ها برای هر عدد از هر تکه به‌طور یکسان اعمال می‌شود."
+ "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "تعداد پرچ‌ها برای هر عدد از هر تکه به‌طور یکسان اعمال می‌شود.",
+ "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "پیشنهاد فقط بر اساس اندازهٔ تکهٔ ۱ است؛ تعداد پرچی که وارد می‌کنید برای هر عدد از هر تکه اعمال می‌شود."
 }

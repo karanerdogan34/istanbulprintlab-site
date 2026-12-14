@@ -253,7 +253,7 @@ function kgCiz(){
   var en=IPLMotor.sayi($('en').value), boy=IPLMotor.sayi($('boy').value), n=IPLMotor.sayi($('kusgozu').value);
   if (!(en>0&&boy>0)) { $('kgOnizleme').innerHTML=''; $('kgNot').textContent='Ölçüyü girdiğinizde önerilen kuşgözü adedi ve yerleşim burada görünür.'; return; }
   var on=kgOneri(en,boy);
-  $('kgNot').textContent='Bu ölçü için önerilen: '+on+' adet (yaklaşık her '+C.kusgozu.oneri_aralik+' cm\'de bir). Her kuşgözü '+P0(C.kusgozu.fiyat)+', arkasına branda takviyesi dahil.';
+  $('kgNot').textContent='Bu ölçü için önerilen: '+on+' adet (yaklaşık her '+C.kusgozu.oneri_aralik+' cm\'de bir). Her kuşgözü '+P0(C.kusgozu.fiyat)+', arkasına branda takviyesi dahil.'+((typeof parcalar!=='undefined' && parcalar && aktifParcalar().length) ? ' '+'Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.' : '');
   if (!(n>=4)) { $('kgOnizleme').innerHTML=''; return; }
   var W=320, sc=W/Math.max(en,boy), w=en*sc, hh=boy*sc, pad=10, pts=kgNoktalar(en,boy,n);
   var gp=Math.max(C.kusgozu.guvenli_cm*sc,6);
@@ -297,7 +297,8 @@ function parcaEkle(){
 $('parcaEkle').addEventListener('click', parcaEkle);
 if (C.kusgozu) { var kgH = document.createElement('p'); kgH.className = 'hint'; kgH.textContent = 'Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.'; $('parcalar').parentNode.insertBefore(kgH, $('parcalar')); }
 // parçalı siparişte ölçü, adet ya da dosya değişince onay kutusu kalkar; müşteri son hâli yeniden onaylar
-$('f').addEventListener('change', function(e){ var t = e.target; if (!aktifParcalar().length || !t || t.id === 'onay' || t.closest('[data-sonuc],#dosyaSonuc')) return; if (t.type === 'file' || /^(en|boy|adet|pEn\d+|pBoy\d+|pAdet\d+)$/.test(t.id)) $('onay').checked = false; }, true);
+// (malzeme, laminasyon, kuşgözü, tasarım yolu ya da çerçeve seçimi dahil: parçalar varken her değişiklik)
+$('f').addEventListener('change', function(e){ var t = e.target; if (!parcalar.length || !t || t.id === 'onay' || t.closest('[data-sonuc],#dosyaSonuc')) return; $('onay').checked = false; }, true);
 // gönderilecek dosya: birden fazla parça varsa her parçanın dosyası tek sıkıştırmasız ZIP'te (sunucu, Drive ve ödeme tek dosya mantığıyla çalışır)
 window.IPLParcaDosyasi = function(){
   var L = aktifParcalar(); if (!L.length) return null;
@@ -432,7 +433,7 @@ function ciz(){
   // devam butonu
   var ozelTes = C.teslimat && document.querySelector('input[name=teslim]:checked').value==='ozel';
   if (ozelTes && r.durum==='tamam') {
-    var wtxt = encodeURIComponent('Merhaba, '+C.ad+' için özel teslimat fiyatı almak istiyorum: '+(mz?mz.ad+', ':'')+g.en+' × '+g.boy+' cm, '+g.adet+' adet. Teslimat adresi: ');
+    var wtxt = encodeURIComponent('Merhaba, '+C.ad+' için özel teslimat fiyatı almak istiyorum: '+(mz?mz.ad+', ':'')+((r.kalemler && r.kalemler.parcalar && r.kalemler.parcalar.length>1) ? r.kalemler.parcalar.map(function(pp,i){ return 'Parça '+(i+1)+': '+pp.en+' × '+pp.boy+' cm, '+pp.adet+' adet'; }).join('; ') : g.en+' × '+g.boy+' cm, '+g.adet+' adet')+'. Teslimat adresi: ');
     $('ozetIc').innerHTML += '<div class="msg warn">Özel teslimat bedeli siparişten önce size bildirilir. Teslimat teklifi almak için WhatsApp\'tan yazın; teklifi onayladığınızda ödeme bilgileri iletilir.</div><a class="btn ghost" href="'+WA+wtxt+'" target="_blank" rel="noopener">Özel teslimat teklifi iste</a>';
   }
   // ek parçalar: her parçanın dosyası kendi ölçüsüne göre kontrol edilir; ödeme ancak TÜM parçalar uygunsa açılır
