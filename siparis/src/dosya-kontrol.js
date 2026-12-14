@@ -307,6 +307,12 @@
     if (b.grup === 'resim') {
       if (b.tasarim) return {sonuc: 'uygun', metin: '✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.'};
       var k = window.IPLMotor.dosyaKontrol({ppi: (C.ppi || {uygun: 250, uyari: 180}), ppi_kucuk: C.ppi_kucuk}, b.px, enCm, boyCm);
+      if (o.payCm > 0 && (o.ek || k.oranSapma > 2)) { // duvar kağıdı: dosyaya kesim/birleşme payı eklenmiş olabilir
+        var kp = window.IPLMotor.dosyaKontrol({ppi: (C.ppi || {uygun: 250, uyari: 180}), ppi_kucuk: C.ppi_kucuk}, b.px, enCm + 2 * o.payCm, boyCm + 2 * o.payCm);
+        // parçalı siparişte çözünürlük her zaman gerçekten basılan (paylı) ölçüye göre; şekil, duvar ya da paylı ölçüden hangisine uyuyorsa ona göre
+        if (o.ek) { if (k.oranSapma < kp.oranSapma) { kp.oranSapma = k.oranSapma; kp.dondur = k.dondur; } k = kp; }
+        else if (kp.oranSapma < k.oranSapma) k = kp;
+      }
       if (k.sonuc === 'uygun-degil') return {sonuc: 'uygun-degil', metin: '✗ Dosyanız baskıya uygun değil: bu ölçüde basılırsa bulanık çıkar.'};
       if (k.sonuc === 'inceleme') { sonuc = 'onay'; notlar.push('Dosyanız bu ölçü için biraz düşük kalitede: baskı olur ama yakından bakınca hafif bulanık görünebilir.'); }
       if (k.dondur) { sonuc = 'onay'; notlar.push(o.sabitMm ? 'Dosyanız baskı ölçüsüne göre ters: biri yatay, diğeri dikey.' : 'Dosyanız ile girdiğiniz ölçü ters: biri yatay, diğeri dikey.'); }
@@ -318,11 +324,12 @@
       // pdf ya da vektör: ölçü/oran, içindeki fotoğraflar, yazılar
       if (b.mm) {
         var r = oranKontrol(b.mm.w, b.mm.h, enCm, boyCm);
+        if (o.payCm > 0 && r.sapma > 2) { var rp = oranKontrol(b.mm.w, b.mm.h, enCm + 2 * o.payCm, boyCm + 2 * o.payCm); if (rp.sapma < r.sapma) r = rp; }
         if (r.dondur) { sonuc = 'onay'; notlar.push(o.sabitMm ? 'Dosyanız baskı ölçüsüne göre ters: biri yatay, diğeri dikey.' : 'Dosyanız ile girdiğiniz ölçü ters: biri yatay, diğeri dikey.'); }
         if (r.sapma > 2) { sonuc = 'onay'; notlar.push(o.sabitMm ? 'Dosyanızın şekli baskı ölçüsünden farklı: baskıda kenarlar kesilebilir ya da boş kalabilir.' : 'Dosyanızın şekli girdiğiniz ölçüden farklı: baskıda kenarlar kesilebilir ya da boş kalabilir.'); }
       }
       if (b.gorseller && b.gorseller.length && b.mm) {
-        var olcek = Math.max(enCm, boyCm) * 10 / Math.max(b.mm.w, b.mm.h), en = 1e9;
+        var olcek = (Math.max(enCm, boyCm) + (o.payCm > 0 && o.ek ? 2 * o.payCm : 0)) * 10 / Math.max(b.mm.w, b.mm.h), en = 1e9;
         b.gorseller.forEach(function (g) { var ppi = Math.min(g.w / (g.dw / 72 * olcek), g.h / (g.dh / 72 * olcek)); if (ppi < en) en = ppi; });
         var e = ppiEsik(C, enCm, boyCm);
         if (en < e.uyari) return {sonuc: 'uygun-degil', metin: '✗ Dosyanızdaki fotoğraf bu ölçüde basılırsa bulanık çıkar.'};
@@ -340,7 +347,7 @@
       }
       if (b.sayfa > 1 && !o.ciftSayfa) notlar.push('Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.');
     }
-    if (sonuc === 'uygun') return {sonuc: 'uygun', metin: M_UYGUN + (notlar.length ? ' ' + notlar.join(' ') : '')};
+    if (sonuc === 'uygun') return {sonuc: 'uygun', metin: (o.ek ? '✓ Bu parçanın dosyası baskıya uygun.' : M_UYGUN) + (notlar.length ? ' ' + notlar.join(' ') : '')};
     return {sonuc: 'onay', metin: notlar.join(' ')};
   }
 
@@ -495,7 +502,7 @@
       var x = o.olcu ? o.olcu() : {};
       var anahtar = (x.en || '') + 'x' + (x.boy || '');
       if (ctl.onayOlcu !== anahtar) { ctl.ozelOnay = false; if (ctl.bilgi.arkaOnay && !ctl.baski) ctl.bilgi.arkaOnay = false; ctl.onayOlcu = anahtar; } // ölçü değişince onay yenilenir
-      var d = durum(o.C, ctl.bilgi, x.en, x.boy, {dtf: o.dtf, kesim: o.kesim, sabitMm: o.sabitMm, ciftSayfa: o.ciftSayfa});
+      var d = durum(o.C, ctl.bilgi, x.en, x.boy, {dtf: o.dtf, kesim: o.kesim, sabitMm: o.sabitMm, ciftSayfa: o.ciftSayfa, payCm: o.payCm, ek: o.ek || (o.parcali ? o.parcali() : false)});
       // yazılar sistemde çevrildiyse müşteri yazıların aynı göründüğünü onaylamadan ödeme açılmaz (yazı tipi değişmiş olabilir)
       if (d && ctl.baski && ctl.baski.egri && (d.sonuc === 'uygun' || d.sonuc === 'onay')) { d.metin = 'Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.' + (d.sonuc === 'onay' ? ' ' + d.metin : ''); d.sonuc = 'onay'; d.egri = true; }
       return d;
@@ -519,7 +526,7 @@
       if (d.sonuc === 'uygun-degil') {
         h += '<p class="small" style="margin:8px 0 6px">Ne yapabilirsiniz?</p><div class="ipl-dugmeler">' +
           '<button type="button" class="btn ghost" data-ipl-dosya="yeni">Yeni dosya yükle</button>' +
-          (aiSecici() ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile sıfırdan yeni tasarım oluştur</button>' : '') +
+          (aiSecici() && !o.ek ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile sıfırdan yeni tasarım oluştur</button>' : '') +
           '<a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">WhatsApp\'tan yardım al</a>' +
           '<a class="btn ghost" href="mailto:info@istanbulprintlab.com?subject=' + encodeURIComponent('Dosyam hakkında yardım') + '&body=' + encodeURIComponent('Merhaba, yüklediğim dosya hakkında yardım istiyorum.' + ' (' + (o.urunAd || '') + ', ' + b.ad + ')') + '">' + esc('E-postayla yardım al') + '</a></div>';
       } else if (d.sonuc === 'onay') {
@@ -609,6 +616,7 @@
         return {blob: z, ad: adsiz + '-baski-ve-asil.zip', tur: 'application/zip', not: ctl.baski.neden};
       });
     };
+    if (o.ek) return ctl; // ek parça (duvar kağıdı): sayfanın ortak işlevleri ana dosyaya aittir
     window.IPLDosyaHazir = function () { return ctl.gonderilecek(); };
     // atölye için sipariş notu: müşterinin dosya kontrolünde onayladığı ya da bizim bakmamız gereken durum
     window.IPLDosyaNot = function () {
@@ -639,5 +647,37 @@
   // sonuç kutusu yalnızca içerik değiştiğinde yeniden yazılır: müşteri bir alandan çıkıp düğmeye/kutuya basarken
   // (alanın "change" olayıyla sayfa yeniden çizilince) tıklanan öğe silinmesin
   function yaz(el, h) { if (!el || el.__iplSon === h) return; el.__iplSon = h; el.innerHTML = h; }
-  window.IPLDosya = {kur: kur, yaz: yaz, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
+  // ---- ZIP (sıkıştırmasız, akışlı): büyük dosyalar belleğe kopyalanmaz; CRC 4 MB'lık dilimlerle hesaplanır,
+  // ZIP, asıl dosyalara başvuran bir Blob olarak kurulur (telefonda 3 × 50 MB dosyada da bellek taşmaz)
+  function crcBlob(blob) {
+    var DILIM = 4 * 1048576, c = 0xFFFFFFFF, ofs = 0;
+    function adim() {
+      if (ofs >= blob.size) return Promise.resolve((c ^ 0xFFFFFFFF) >>> 0);
+      var parca = blob.slice(ofs, ofs + DILIM); ofs += DILIM;
+      return parca.arrayBuffer().then(function (b) { var u = new Uint8Array(b); for (var i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 0xFF] ^ (c >>> 8); return adim(); });
+    }
+    return adim();
+  }
+  function zipAkis(dosyalar) { // [{ad, blob}]
+    var L = [];
+    return dosyalar.reduce(function (p, d) { return p.then(function () { return crcBlob(d.blob).then(function (crc) { L.push({ad: new TextEncoder().encode(d.ad), blob: d.blob, crc: crc}); }); }); }, Promise.resolve()).then(function () {
+      var parcalar = [], merkez = [], ofs = 0, z = new Date();
+      var dosZaman = (z.getHours() << 11) | (z.getMinutes() << 5) | (z.getSeconds() >> 1), dosTarih = ((z.getFullYear() - 1980) << 9) | ((z.getMonth() + 1) << 5) | z.getDate();
+      L.forEach(function (f) {
+        var n = f.blob.size, y = new DataView(new ArrayBuffer(30));
+        y.setUint32(0, 0x04034b50, true); y.setUint16(4, 20, true); y.setUint16(6, 0x0800, true); y.setUint16(8, 0, true); y.setUint16(10, dosZaman, true); y.setUint16(12, dosTarih, true);
+        y.setUint32(14, f.crc, true); y.setUint32(18, n, true); y.setUint32(22, n, true); y.setUint16(26, f.ad.length, true);
+        parcalar.push(y.buffer, f.ad, f.blob);
+        var m = new DataView(new ArrayBuffer(46));
+        m.setUint32(0, 0x02014b50, true); m.setUint16(4, 20, true); m.setUint16(6, 20, true); m.setUint16(8, 0x0800, true);
+        m.setUint16(12, dosZaman, true); m.setUint16(14, dosTarih, true); m.setUint32(16, f.crc, true); m.setUint32(20, n, true); m.setUint32(24, n, true); m.setUint16(28, f.ad.length, true); m.setUint32(42, ofs, true);
+        merkez.push(m.buffer, f.ad);
+        ofs += 30 + f.ad.length + n;
+      });
+      var mb = merkez.reduce(function (s, x) { return s + (x.byteLength || x.length); }, 0), e = new DataView(new ArrayBuffer(22));
+      e.setUint32(0, 0x06054b50, true); e.setUint16(8, L.length, true); e.setUint16(10, L.length, true); e.setUint32(12, mb, true); e.setUint32(16, ofs, true);
+      return new Blob(parcalar.concat(merkez, [e.buffer]), {type: 'application/zip'});
+    });
+  }
+  window.IPLDosya = {kur: kur, yaz: yaz, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, zipAkis: zipAkis, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
 })();

@@ -149,6 +149,9 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   function seciliDosya() {
     var td = typeof window.IPLTasarimDosya === 'function' ? window.IPLTasarimDosya() : null; // yapay zekâ / hazır şablon tasarımı: filigransız baskı PDF'i
     if (td) return td;
+    // parçalı duvar kağıdı: her parçanın dosyası tek sıkıştırmasız ZIP'te
+    var pz = typeof window.IPLParcaDosyasi === 'function' ? window.IPLParcaDosyasi() : null;
+    if (pz) return pz.then(function (d) { if (!d) throw new Error('parca dosyasi yok'); return d; }); // bir parçanın dosyası yoksa talep ve ödeme açılmaz
     // dosya sitede dönüştürüldüyse (yazılar eğriye, EPS/AI → PDF, arka plan silindi): baskı dosyası + müşterinin asıl dosyası tek ZIP
     var dz = typeof window.IPLDosyaHazir === 'function' ? window.IPLDosyaHazir() : null;
     if (dz) return dz;
@@ -279,7 +282,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
       var buyuk = d && d.blob.size > AZAMI;
       var veri = { istemci: istemci, telefon: tel, ad: tAd.value.trim(), web: document.getElementById('tWeb').value, urunAd: temiz((document.querySelector('h1') || {}).textContent),
         ozet: mesaj({ sunucu: true }), toplam: mTop ? temiz(mTop.textContent) : '', sayfa: location.href,
-        not: buyuk ? 'Dosya 300 MB\'tan büyük (' + d.ad + ', ' + Math.round(d.blob.size / 1048576) + ' MB); WhatsApp/WeTransfer ile gönderecek.' : [d && d.not ? d.not + ' — ZIP içinde baskı dosyası ve müşterinin asıl dosyası var.' : '', typeof window.IPLDosyaNot === 'function' ? window.IPLDosyaNot() : ''].filter(Boolean).join(' · '),
+        not: buyuk ? 'Dosya 300 MB\'tan büyük (' + d.ad + ', ' + Math.round(d.blob.size / 1048576) + ' MB); WhatsApp/WeTransfer ile gönderecek.' : [d && d.not ? d.not + (d.parcali ? '' : ' — ZIP içinde baskı dosyası ve müşterinin asıl dosyası var.') : '', typeof window.IPLDosyaNot === 'function' ? window.IPLDosyaNot() : ''].filter(Boolean).join(' · '),
         dosya: d && !buyuk ? { ad: d.ad, boyut: d.blob.size, tur: d.tur } : null,
         urunKod: sip.kod, girdi: sip.girdi, odenebilir: odenebilir };
       return postJSON('talep', veri).then(function (j) {

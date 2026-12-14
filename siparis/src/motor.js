@@ -227,25 +227,41 @@
   }
 
 
-  // Duvar kağıdı: duvar ölçüsü + her kenarda emniyet payı; üretim alanı m² ile fiyatlanır, rulo enine göre eşit şeritlere bölünür
+  // Duvar kağıdı: duvar ölçüsü + her kenarda emniyet payı; üretim alanı m² ile fiyatlanır, rulo enine göre eşit şeritlere bölünür.
+  // Parçalı duvar (kapı/pencere çevresi): g.ekParcalar = "90x40;150x250" — her parça kendi payı ve şeritleriyle ayrı hesaplanır,
+  // m² ve baskı tutarı toplanır; asgari tutar ve kargo TOPLAM üzerinden bir kez uygulanır. Ek parça yoksa sonuç eskisiyle aynıdır.
+  var DUVAR_MAX_PARCA = 6;
+  function ekParcalarCoz(x) {
+    var L = [];
+    String(x || '').split(';').forEach(function (t) { t = t.trim(); if (!t) return; var m = t.split(/x/i); L.push({en: sayi(m[0]), boy: sayi(m[1])}); });
+    return L;
+  }
   function duvarHesapla(cfg, genel, g) {
     var en = sayi(g.en), boy = sayi(g.boy), hatalar = [];
     if (!(en > 0)) hatalar.push({alan: 'en', mesaj: 'Duvarın genişliğini santimetre olarak girin (ör. 320).'});
     if (!(boy > 0)) hatalar.push({alan: 'boy', mesaj: 'Duvarın yüksekliğini santimetre olarak girin (ör. 260).'});
+    var ek = ekParcalarCoz(g.ekParcalar);
+    if (ek.length + 1 > DUVAR_MAX_PARCA) hatalar.push({alan: 'parca', mesaj: 'Tek siparişte en fazla 6 parça olabilir.'});
+    ek.forEach(function (p, i) { if (!(p.en > 0 && p.boy > 0)) hatalar.push({alan: 'parca' + (i + 2), mesaj: 'Parça ' + (i + 2) + ': ' + 'Genişliği ve yüksekliği santimetre olarak girin.'}); });
     var malz = null;
     for (var i = 0; i < cfg.malzemeler.length; i++) if (cfg.malzemeler[i].kod === g.malzeme) malz = cfg.malzemeler[i];
     if (!malz) hatalar.push({alan: 'malzeme', mesaj: 'Malzeme seçin.'});
     if (hatalar.length) return {durum: 'hata', hatalar: hatalar};
     if (malz.teklif) return {durum: 'teklif', mesaj: malz.ad + ' standart fiyatlandırmanın dışındadır. Duvar ölçünüzü ve görselinizi WhatsApp\'tan gönderin, fiyatı size iletelim.', uyarilar: []};
-    var p = cfg.emniyet_cm || 0, uEn = en + 2 * p, uBoy = boy + 2 * p;
-    if (uBoy > genel.tek_parca_max_boy || uEn > genel.tek_parca_max_boy) return {durum: 'teklif', mesaj: 'Duvarın kenarları en fazla ' + (genel.tek_parca_max_boy / 100) + ' metre olabilir. Daha büyük işler için bize yazın, size özel fiyat verelim.', uyarilar: []};
-    var serit = Math.ceil(uEn / malz.serit_en - 1e-9), seritEn = uEn / serit;
-    var m2 = uEn * uBoy / 10000;
+    var p = cfg.emniyet_cm || 0, parcalar = [], m2 = 0, serit = 0;
+    var liste = [{en: en, boy: boy}].concat(ek);
+    for (var j = 0; j < liste.length; j++) {
+      var uEn = liste[j].en + 2 * p, uBoy = liste[j].boy + 2 * p;
+      if (uBoy > genel.tek_parca_max_boy || uEn > genel.tek_parca_max_boy) return {durum: 'teklif', mesaj: (liste.length > 1 ? 'Parça ' + (j + 1) + ': ' : '') + 'Duvarın kenarları en fazla ' + (genel.tek_parca_max_boy / 100) + ' metre olabilir. Daha büyük işler için bize yazın, size özel fiyat verelim.', uyarilar: []};
+      var s = Math.ceil(uEn / malz.serit_en - 1e-9), pm2 = uEn * uBoy / 10000;
+      parcalar.push({en: liste[j].en, boy: liste[j].boy, uretimEn: uEn, uretimBoy: uBoy, serit: s, seritEn: Math.round(uEn / s * 10) / 10, m2: yuvarla(pm2)});
+      m2 += pm2; serit += s;
+    }
     var baski = yuvarla(m2 * malz.m2);
     var tamamlama = baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0;
-    var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani);
+    var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani), ilk = parcalar[0];
     return {durum: 'tamam', uyarilar: [],
-      kalemler: {m2: yuvarla(m2), birimM2: malz.m2, uretimEn: uEn, uretimBoy: uBoy, serit: serit, seritEn: Math.round(seritEn * 10) / 10, baski: baski, asgariFarki: tamamlama},
+      kalemler: {m2: yuvarla(m2), birimM2: malz.m2, uretimEn: ilk.uretimEn, uretimBoy: ilk.uretimBoy, serit: serit, seritEn: ilk.seritEn, baski: baski, asgariFarki: tamamlama, parcalar: parcalar},
       araToplam: araToplam, kdv: kdv, toplam: yuvarla(araToplam + kdv),
       kargoUcretsiz: !cfg.kargo_hep_alici && araToplam >= genel.kargo_ucretsiz_esik && !(m2 > genel.kargo_max_m2), kargoAyrica: !cfg.kargo_hep_alici && m2 > genel.kargo_max_m2, kargoMaxM2: genel.kargo_max_m2};
   }

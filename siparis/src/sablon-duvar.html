@@ -17,6 +17,11 @@ __CSS__
 .uyg li{margin:6px 0}
 .yer .small{margin:0}
 @media (max-width:900px){ .yer{grid-template-columns:1fr} }
+.parca{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.parca-bas{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.parca-bas b{font-weight:600}
+.parca .drop{margin-top:10px}
+#parcaEkle{margin-top:12px}
 </style>
 </head>
 <body>
@@ -55,6 +60,14 @@ __CSS__
     <h2><span class="n">03</span>Baskı dosyası</h2>
     <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff"><b>Dosyanızı seçin veya buraya sürükleyin</b><span class="small">PDF, AI, EPS, JPG, PNG, TIFF ve diğer türler; dosyanız yüklenir yüklenmez kontrol edilir. Görseli duvarın tamamı için tek parça yükleyin; şeritlere bölme işini biz yaparız.</span></label>
     <div id="dosyaSonuc"></div>
+   </section>
+
+   <section class="step" id="s-parca">
+    <h2><span class="n">+</span>Parçalı duvar (isteğe bağlı)</h2>
+    <p class="hint">Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.</p>
+    <p class="hint">Parçalar yan yana gelecekse, her dosyaya birleşme kenarında komşu parçadan 5 cm taşma ekleyin. Uygulamada bu fazlalık kesilir ve desen kaymadan devam eder.</p>
+    <div id="parcalar"></div>
+    <button type="button" class="btn ghost" id="parcaEkle">+ Parça ekle</button>
    </section>
 
    <section class="step">
@@ -128,26 +141,78 @@ $('bilgi').innerHTML = C.bilgi.map(function(b){return '<div><h3>'+esc(b.b)+'</h3
 $('olcuNot').textContent = 'Duvarın genişliğini ve yüksekliğini santimetre olarak girin. Her kenara '+C.emniyet_cm+' cm kesim payı eklenir; fiyat bu üretim ölçüsü üzerinden hesaplanır. Kenarlar en fazla '+(G.tek_parca_max_boy/100)+' metre olabilir.';
 
 var dosya = null;
-var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, dtf: C.tur==='dtf', olcu: function(){ var g = girdi(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
+var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, dtf: C.tur==='dtf', payCm: C.emniyet_cm, parcali: function(){ return typeof aktifParcalar === 'function' && aktifParcalar().length > 0; }, olcu: function(){ var g = _girdiTR(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
+
+// ---- Parçalı duvar: 2. parçadan itibaren her parçanın kendi ölçüsü, dosyası ve dosya kontrolü olur (en fazla 6 parça)
+var MAX_PARCA = 6, parcalar = [], parcaSayac = 0;
+function dosyaModu(){ return !(window.IPLTasarimMod && window.IPLTasarimMod() !== 'dosya'); }
+function aktifParcalar(){ return dosyaModu() ? parcalar : []; }
+function parcaNo(){ parcalar.forEach(function(p,i){ p.no = i+2; p.kart.querySelector('.parca-bas b').textContent = 'Parça '+p.no; p.kart.querySelector('[data-a=en]').textContent = 'Parça '+p.no+' · '+'genişlik (cm)'; p.kart.querySelector('[data-a=boy]').textContent = 'Parça '+p.no+' · '+'yükseklik (cm)'; }); $('parcaEkle').style.display = parcalar.length+1 >= MAX_PARCA ? 'none' : ''; }
+function parcaEkle(){
+  if (parcalar.length+1 >= MAX_PARCA) return;
+  var id = ++parcaSayac, kart = document.createElement('div'); kart.className = 'parca';
+  kart.innerHTML = '<div class="parca-bas"><b></b><button type="button" class="linkbtn" data-sil>Parçayı sil</button></div>'
+    + '<div class="fields" style="grid-template-columns:1fr 1fr"><label class="f"><span data-a="en"></span><input id="pEn'+id+'" inputmode="decimal" autocomplete="off" placeholder="ör. 90"></label><label class="f"><span data-a="boy"></span><input id="pBoy'+id+'" inputmode="decimal" autocomplete="off" placeholder="ör. 40"></label></div>'
+    + '<label class="drop"><input type="file" id="pDosya'+id+'" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff"><b>Bu parçanın dosyasını seçin</b><span class="small">Dosyanız bu parçanın ölçüsüne göre hemen kontrol edilir.</span></label>'
+    + '<div data-sonuc></div><div class="yer" data-yer></div>';
+  $('parcalar').appendChild(kart);
+  var p = {id: id, kart: kart, en: kart.querySelector('#pEn'+id), boy: kart.querySelector('#pBoy'+id)};
+  p.ctl = IPLDosya.kur({input: kart.querySelector('#pDosya'+id), drop: kart.querySelector('.drop'), sonuc: kart.querySelector('[data-sonuc]'), C: C, urunAd: C.ad, ciz: ciz, payCm: C.emniyet_cm, ek: true, olcu: function(){ return {en: IPLMotor.sayi(p.en.value), boy: IPLMotor.sayi(p.boy.value)}; }});
+  kart.querySelector('[data-sil]').addEventListener('click', function(){ parcalar.splice(parcalar.indexOf(p),1); kart.remove(); $('onay').checked = false; parcaNo(); ciz(); });
+  parcalar.push(p); $('onay').checked = false; parcaNo(); ciz();
+  try { p.en.focus(); } catch(x) {}
+}
+$('parcaEkle').addEventListener('click', parcaEkle);
+// parçalı siparişte ölçü ya da dosya değişince onay kutusu kalkar; müşteri son hâli yeniden onaylar
+$('f').addEventListener('change', function(e){ var t = e.target; if (!aktifParcalar().length || !t || t.id === 'onay' || t.closest('[data-sonuc],#dosyaSonuc')) return; if (t.type === 'file' || /^(en|boy|pEn\d+|pBoy\d+)$/.test(t.id)) $('onay').checked = false; }, true);
+// gönderilecek dosya: birden fazla parça varsa her parçanın dosyası tek sıkıştırmasız ZIP'te (sunucu, Drive ve ödeme tek dosya mantığıyla çalışır)
+window.IPLParcaDosyasi = function(){
+  var L = aktifParcalar(); if (!L.length) return null;
+  var g = _girdiTR(), tum = [{no:1, en:g.en, boy:g.boy, ctl:ctl}].concat(L.map(function(p){ return {no:p.no, en:p.en.value, boy:p.boy.value, ctl:p.ctl}; }));
+  var guvenli = function(a){ return String(a||'dosya').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'_').slice(-80); };
+  return Promise.all(tum.map(function(t){
+    var on = 'PARCA-'+t.no+'_'+String(t.en).trim()+'x'+String(t.boy).trim()+'cm_', dz = t.ctl.gonderilecek();
+    if (dz) return dz.then(function(z){ return {ad: on+guvenli(z.ad), blob: z.blob}; });
+    return Promise.resolve(t.ctl.asil ? {ad: on+guvenli(t.ctl.asil.name), blob: t.ctl.asil} : null);
+  })).then(function(D){
+    if (D.some(function(x){ return !x; })) return null;
+    return IPLDosya.zipAkis(D).then(function(z){
+      return {blob: z, ad: 'parcali-duvar-'+tum.length+'-parca.zip', tur: 'application/zip', parcali: true,
+        not: 'Parçalı duvar: '+tum.length+' parça, dosyalar ZIP içinde ('+tum.map(function(t){ return t.no+') '+String(t.en).trim()+'×'+String(t.boy).trim()+' cm'; }).join(', ')+').'};
+    });
+  });
+};
 // Örnek ölçü: alanlar boşken örneğin tutarı gösterilir, tek dokunuşla uygulanır
 var ORNEK = {en:'300',boy:'250'};
 function ornekMetni(){ return ORNEK.en+' × '+ORNEK.boy+' cm'+(ORNEK.adet?', '+ORNEK.adet+' adet':''); }
 function ornekFiyat(g){ var gg={}; for (var k in g) gg[k]=g[k]; for (var k2 in ORNEK) gg[k2]=ORNEK[k2]; try { var r = IPLMotor.hesapla(F, KOD, gg); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; } }
 document.addEventListener('click', function(e){ if (e.target && e.target.closest && e.target.closest('[data-ornek]')) { e.preventDefault(); for (var k in ORNEK) $(k).value = ORNEK[k]; ciz(); try { $('en').scrollIntoView({block:'center'}); } catch(x){} } });
-function girdi(){ var mz = document.querySelector('input[name=malzeme]:checked'); return {malzeme: mz && mz.value, en: $('en').value, boy: $('boy').value}; }
+function girdi(){ var mz = document.querySelector('input[name=malzeme]:checked'), g = {malzeme: mz && mz.value, en: $('en').value, boy: $('boy').value};
+  var L = (typeof aktifParcalar === 'function') ? aktifParcalar() : [];
+  if (L.length) g.ekParcalar = L.map(function(p){ return (p.en.value.trim()||'0').replace(/x|;/gi,'')+'x'+(p.boy.value.trim()||'0').replace(/x|;/gi,''); }).join(';');
+  return g; }
 
 // şerit planı: duvar + kesim payı, eşit şeritler
-function planCiz(r, g){
-  if (!r || r.durum!=='tamam') { $('yer').innerHTML=''; return; }
-  var k = r.kalemler, W = 300, sc = W/Math.max(k.uretimEn, k.uretimBoy*1.4), w = k.uretimEn*sc, h = k.uretimBoy*sc, p = C.emniyet_cm*sc;
+function planSvg(k, url, W, px){
+  var sc = W/Math.max(k.uretimEn, k.uretimBoy*1.4), w = k.uretimEn*sc, h = k.uretimBoy*sc, p = C.emniyet_cm*sc;
   var svg = '<svg viewBox="0 0 '+(w+2)+' '+(h+2)+'" width="'+(w+2)+'" height="'+(h+2)+'" role="img" aria-label="Şerit planı"><g transform="translate(1 1)">';
-  if (dosya && dosya.url) svg += '<image href="'+dosya.url+'" x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" preserveAspectRatio="xMidYMid slice"/>';
+  // dosyaya kesim/birleşme payı eklenmişse (oranı üretim ölçüsüne daha yakınsa) görsel üretim alanının tamamına yerleşir
+  // parçalı siparişte dosya her zaman basılan (paylı) ölçünün tamamına yerleşir; önizleme de bunu gösterir
+  var tam = aktifParcalar().length > 0; if (!tam && px && px.w > 0 && px.h > 0) { var o = px.w/px.h, oD = (w-2*p)/(h-2*p), oU = w/h; tam = Math.abs(o-oU)/oU < Math.abs(o-oD)/oD; }
+  if (url) svg += tam ? '<image href="'+url+'" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid slice"/>' : '<image href="'+url+'" x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" preserveAspectRatio="xMidYMid slice"/>';
   svg += '<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none" stroke="#3E5843" stroke-width="1"/>';
   svg += '<rect x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" fill="none" stroke="#8A5A00" stroke-width="1" stroke-dasharray="4 3"/>';
   for (var i=1;i<k.serit;i++){ var x = i*w/k.serit; svg += '<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+h+'" stroke="#A3271B" stroke-width="1.2"/>'; }
-  svg += '</g></svg>';
-  $('yer').innerHTML = svg + '<div><p class="small"><b style="font-weight:500;color:var(--ink)">Şerit planı:</b> '+k.serit+' şerit, her biri yaklaşık '+cm(k.seritEn)+' cm × '+cm(k.uretimBoy)+' cm.</p>'
-   + '<p class="small" style="margin-top:6px">Üretim ölçüsü: '+cm(k.uretimEn)+' × '+cm(k.uretimBoy)+' cm (duvar '+esc(g.en)+' × '+esc(g.boy)+' cm + her kenarda '+C.emniyet_cm+' cm kesim payı).</p>'
+  return svg + '</g></svg>';
+}
+function planCiz(r, g){
+  aktifParcalar().forEach(function(pp, i){ var y = pp.kart.querySelector('[data-yer]'), kk = r && r.durum==='tamam' && r.kalemler.parcalar && r.kalemler.parcalar[i+1], oz = pp.ctl.ozet();
+    var h2 = kk ? planSvg(kk, oz && oz.url, 200, oz && oz.px) + '<div><p class="small"><b style="font-weight:500;color:var(--ink)">Şerit planı:</b> '+kk.serit+' şerit, her biri yaklaşık '+cm(kk.seritEn)+' cm × '+cm(kk.uretimBoy)+' cm.</p><p class="small" style="margin-top:6px">Üretim ölçüsü: '+cm(kk.uretimEn)+' × '+cm(kk.uretimBoy)+' cm.</p></div>' : '';
+    if (y.__son !== h2) { y.__son = h2; y.innerHTML = h2; } });
+  if (!r || r.durum!=='tamam') { $('yer').innerHTML=''; return; }
+  var k = r.kalemler, ilk = (k.parcalar && k.parcalar[0]) || k, svg = planSvg(ilk, dosya && dosya.url, 300, dosya && dosya.px);
+  $('yer').innerHTML = svg + '<div><p class="small"><b style="font-weight:500;color:var(--ink)">Şerit planı'+(k.parcalar && k.parcalar.length>1 ? ' (Parça 1)' : '')+':</b> '+ilk.serit+' şerit, her biri yaklaşık '+cm(ilk.seritEn)+' cm × '+cm(ilk.uretimBoy)+' cm.</p>'
+   + '<p class="small" style="margin-top:6px">Üretim ölçüsü: '+cm(ilk.uretimEn)+' × '+cm(ilk.uretimBoy)+' cm (duvar '+esc(g.en)+' × '+esc(g.boy)+' cm + her kenarda '+C.emniyet_cm+' cm kesim payı).</p>'
    + '<p class="small" style="margin-top:6px">Kesikli çizgi duvarın sınırını, kırmızı çizgiler şerit birleşim yerlerini gösterir. Yazı ve yüz gibi önemli öğeleri birleşim yerlerine denk getirmeyin.</p></div>';
 }
 
@@ -160,10 +225,13 @@ function ciz(){
   $('malzNot').innerHTML = (mz && mz.not ? '<p class="hint">'+esc(mz.not)+'</p>' : '')
     + (uyg ? '<details class="uyg" open><summary>Nasıl uygulanır?</summary><ol>'+uyg.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></details>' : (mz && mz.teklif ? '<p class="hint">Uygulama bilgisi teklifle birlikte iletilir.</p>' : ''));
   ['en','boy'].forEach(function(a){$(a).removeAttribute('aria-invalid');});
+  parcalar.forEach(function(pp){ pp.en.removeAttribute('aria-invalid'); pp.boy.removeAttribute('aria-invalid'); });
+  $('s-parca').style.display = dosyaModu() ? '' : 'none';
+  var PL = aktifParcalar();
   $('olcuErr').textContent = '';
   var dolu = g.en.trim()!=='' || g.boy.trim()!=='', h = '';
   if (r.durum==='hata') {
-    if (dolu) { r.hatalar.forEach(function(e){ if ($(e.alan)) $(e.alan).setAttribute('aria-invalid','true'); }); $('olcuErr').textContent = r.hatalar.map(function(e){return e.mesaj;}).join(' '); }
+    if (dolu) { r.hatalar.forEach(function(e){ if ($(e.alan)) $(e.alan).setAttribute('aria-invalid','true'); var pm = /^parca(\d+)$/.exec(e.alan), pp = pm && PL[+pm[1]-2]; if (pp) { if (!(IPLMotor.sayi(pp.en.value)>0)) pp.en.setAttribute('aria-invalid','true'); if (!(IPLMotor.sayi(pp.boy.value)>0)) pp.boy.setAttribute('aria-invalid','true'); } }); $('olcuErr').textContent = r.hatalar.map(function(e){return e.mesaj;}).join(' '); }
     h = '<p class="small" style="margin:0">Duvar ölçünüzü girdiğinizde fiyat burada görünür.</p>'; var oy = !dolu && ornekFiyat(g); if (oy) h += '<div class="ornek"><span>Örnek: '+esc(ornekMetni())+'</span><b>'+tl(oy)+' <small>'+DAHIL()+'</small></b><button type="button" class="btn ghost" data-ornek>Bu ölçüyle hesapla</button></div>'; $('mTop').textContent = '—';
   } else if (r.durum==='teklif') {
     var txt = encodeURIComponent('Merhaba, '+C.ad+' için teklif almak istiyorum: '+(mz?mz.ad+', ':'')+'duvar '+g.en+' × '+g.boy+' cm.');
@@ -172,8 +240,12 @@ function ciz(){
   } else {
     var k = r.kalemler;
     h += '<div class="line"><span>Malzeme</span><span style="font-family:inherit;text-align:right">'+esc(mz.ad)+'</span></div>';
-    h += '<div class="line"><span>Duvar</span><span>'+esc(g.en)+' × '+esc(g.boy)+' cm</span></div>';
-    h += '<div class="line"><span>Üretim (kesim payı dahil)</span><span>'+cm(k.uretimEn)+' × '+cm(k.uretimBoy)+' cm</span></div>';
+    if (k.parcalar && k.parcalar.length > 1) {
+      k.parcalar.forEach(function(pp, i){ h += '<div class="line"><span>Parça '+(i+1)+'</span><span>'+cm(pp.en)+' × '+cm(pp.boy)+' cm · '+pp.serit+' şerit</span></div>'; });
+    } else {
+      h += '<div class="line"><span>Duvar</span><span>'+esc(g.en)+' × '+esc(g.boy)+' cm</span></div>';
+      h += '<div class="line"><span>Üretim (kesim payı dahil)</span><span>'+cm(k.uretimEn)+' × '+cm(k.uretimBoy)+' cm</span></div>';
+    }
     h += '<div class="line"><span>Alan</span><span>'+k.m2.toLocaleString(SAYI_YEREL)+' m²</span></div>';
     h += '<div class="line"><span>Şerit</span><span>'+k.serit+' adet</span></div>';
     h += '<div class="line"><span>Baskı ('+tl0(k.birimM2)+' / m²)</span><span>'+tl(k.baski)+'</span></div>';
@@ -192,13 +264,22 @@ function ciz(){
 
   var d = ctl.durum(), dh = ctl.html(d);
   IPLDosya.yaz($('dosyaSonuc'), dh);
-  var hazir = r.durum==='tamam' && ctl.gonderilebilir(d) && $('onay').checked;
-  window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && ctl.odenebilir(d))}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
+  // ek parçalar: her parçanın dosyası kendi ölçüsüne göre kontrol edilir; ödeme ancak TÜM parçalar uygunsa açılır
+  var pNeden = '', pGonder = true, pOde = true;
+  PL.forEach(function(pp){ var pd = pp.ctl.durum(); IPLDosya.yaz(pp.kart.querySelector('[data-sonuc]'), pp.ctl.html(pd));
+    if (!pp.ctl.var()) { pGonder = pOde = false; if (!pNeden) pNeden = 'Parça '+pp.no+': '+'Baskı dosyanızı yükleyin.'; return; }
+    if (!pp.ctl.gonderilebilir(pd)) { pGonder = pOde = false; if (!pNeden) pNeden = 'Parça '+pp.no+': '+(pp.ctl.neden(pd) || 'Dosyayı kontrol edin.'); return; }
+    if (!pp.ctl.odenebilir(pd)) pOde = false; });
+  var hazir = r.durum==='tamam' && ctl.gonderilebilir(d) && pGonder && $('onay').checked;
+  window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && ctl.odenebilir(d) && pOde)}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
   $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
-  var neden = r.durum!=='tamam' ? 'Duvar ölçüsünü girin.' : !ctl.var() ? (window.IPLTasarimMod && window.IPLTasarimMod() === 'ai' ? 'Tasarımınızı bitirip onaylayın.' : window.IPLTasarimMod && window.IPLTasarimMod() === 'sablon' ? 'Bir şablon seçip tasarımı onaylayın.' : 'Baskı dosyanızı yükleyin.') : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : ''));
+  var pHata = r.durum==='hata' && !r.hatalar.some(function(e){ return e.alan==='en' || e.alan==='boy'; }) && r.hatalar.filter(function(e){ return /^parca/.test(e.alan); })[0];
+  var neden = r.durum!=='tamam' ? (pHata ? pHata.mesaj : 'Duvar ölçüsünü girin.') : !ctl.var() ? (window.IPLTasarimMod && window.IPLTasarimMod() === 'ai' ? 'Tasarımınızı bitirip onaylayın.' : window.IPLTasarimMod && window.IPLTasarimMod() === 'sablon' ? 'Bir şablon seçip tasarımı onaylayın.' : 'Baskı dosyanızı yükleyin.') : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : ''));
   if (r.durum==='tamam' && ctl.var() && !ctl.gonderilebilir(d)) neden = ctl.neden(d) || neden;
+  else if (r.durum==='tamam' && ctl.var() && pNeden) neden = pNeden;
+  if (PL.length && ctl.var() && ctl.gonderilebilir(d) && !$('onay').checked && !pNeden) neden = 'Onay kutusunu işaretleyin.';
   $('devamNot').textContent = hazir ? ((window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' + (r.kargoAyrica ? ' ' + 'Şimdi yalnızca ürün bedelini ödersiniz, kargo ücretini ayrıca bildiririz.' : '') : 'Telefon numaranızı yazıp gönderin. Siparişinizi kontrol edip size ödeme bağlantısı göndeririz.') : neden;
 }
 
