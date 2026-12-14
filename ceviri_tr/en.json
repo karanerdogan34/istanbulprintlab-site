@@ -1640,5 +1640,10 @@
  "Tek siparişte en fazla 6 parça olabilir.": "An order can have at most 6 parts.",
  "Genişliği ve yüksekliği santimetre olarak girin.": "Enter the width and height in centimetres.",
  "✓ Bu parçanın dosyası baskıya uygun.": "✓ This part’s file is ready to print.",
- "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "If your wall is split into several parts by a door or window (e.g. left of, above and right of the door), add each part here. The size and file you entered above become part 1. All parts are printed in the same run, so the colours match exactly."
+ "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "If your wall is split into several parts by a door or window (e.g. left of, above and right of the door), add each part here. The size and file you entered above become part 1. All parts are printed in the same run, so the colours match exactly.",
+ "Farklı ölçü veya tasarım ekle (isteğe bağlı)": "Add a different size or design (optional)",
+ "Farklı ölçülerde ya da farklı tasarımlarda birden fazla baskıyı tek siparişte verebilirsiniz (ör. mağazanın farklı ölçüdeki camları ya da farklı tasarımlarda brandalar). Yukarıda girdiğiniz ölçü, adet ve dosya 1. parça olur.": "You can order several prints in different sizes or designs in one order (e.g. a shop's windows of different sizes, or banners with different designs). The size, quantity and file you entered above become part 1.",
+ "Malzeme ve diğer seçenekler tüm parçalar için aynıdır. Her parçanın ölçüsünü, adedini ve dosyasını ayrı girin; her dosya kendi ölçüsüne göre kontrol edilir.": "Material and other options are the same for all parts. Enter each part's size, quantity and file separately; each file is checked against its own size.",
+ "Genişliği, yüksekliği ve adedi girin.": "Enter the width, height and quantity.",
+ "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "The number of eyelets applies equally to every piece of every part."
 }

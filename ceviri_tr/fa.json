@@ -1640,5 +1640,10 @@
  "Tek siparişte en fazla 6 parça olabilir.": "هر سفارش حداکثر ۶ تکه می‌تواند داشته باشد.",
  "Genişliği ve yüksekliği santimetre olarak girin.": "عرض و ارتفاع را به سانتی‌متر وارد کنید.",
  "✓ Bu parçanın dosyası baskıya uygun.": "✓ فایل این تکه آمادهٔ چاپ است.",
- "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "اگر دیوار شما به‌خاطر در یا پنجره به چند تکه تقسیم شده است (مثلاً سمت چپ، بالا و سمت راست در)، هر تکه را اینجا اضافه کنید. اندازه و فایلی که بالا وارد کردید تکهٔ ۱ می‌شود. همهٔ تکه‌ها در یک نوبت چاپ می‌شوند، پس رنگ‌ها دقیقاً یکسان است."
+ "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "اگر دیوار شما به‌خاطر در یا پنجره به چند تکه تقسیم شده است (مثلاً سمت چپ، بالا و سمت راست در)، هر تکه را اینجا اضافه کنید. اندازه و فایلی که بالا وارد کردید تکهٔ ۱ می‌شود. همهٔ تکه‌ها در یک نوبت چاپ می‌شوند، پس رنگ‌ها دقیقاً یکسان است.",
+ "Farklı ölçü veya tasarım ekle (isteğe bağlı)": "افزودن اندازه یا طرح دیگر (اختیاری)",
+ "Farklı ölçülerde ya da farklı tasarımlarda birden fazla baskıyı tek siparişte verebilirsiniz (ör. mağazanın farklı ölçüdeki camları ya da farklı tasarımlarda brandalar). Yukarıda girdiğiniz ölçü, adet ve dosya 1. parça olur.": "می‌توانید چند چاپ با اندازه‌ها یا طرح‌های مختلف را در یک سفارش ثبت کنید (مثلاً ویترین‌های فروشگاه با اندازه‌های مختلف یا بنرهایی با طرح‌های مختلف). اندازه، تعداد و فایلی که بالا وارد کردید تکهٔ ۱ می‌شود.",
+ "Malzeme ve diğer seçenekler tüm parçalar için aynıdır. Her parçanın ölçüsünü, adedini ve dosyasını ayrı girin; her dosya kendi ölçüsüne göre kontrol edilir.": "جنس و سایر گزینه‌ها برای همهٔ تکه‌ها یکسان است. اندازه، تعداد و فایل هر تکه را جداگانه وارد کنید؛ هر فایل بر اساس اندازهٔ خودش بررسی می‌شود.",
+ "Genişliği, yüksekliği ve adedi girin.": "عرض، ارتفاع و تعداد را وارد کنید.",
+ "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "تعداد پرچ‌ها برای هر عدد از هر تکه به‌طور یکسان اعمال می‌شود."
 }

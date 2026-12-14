@@ -35,23 +35,32 @@
     if (!malz) hatalar.push({alan: 'malzeme', mesaj: 'Malzeme seçin.'});
     var lam = cfg.laminasyon ? (g.laminasyon || 'yok') : 'yok';
     if (cfg.laminasyon && cfg.laminasyon.secenekler.indexOf(lam) < 0) hatalar.push({alan: 'laminasyon', mesaj: 'Laminasyon seçin.'});
+    // ek parçalar (farklı ölçü/tasarım): "en x boy x adet;..." — çerçeveli posterde kullanılmaz
+    var ekP = [];
+    if (!cer && g.ekParcalar) String(g.ekParcalar).split(';').forEach(function (t) { t = t.trim(); if (!t) return; var m = t.split(/x/i); ekP.push({en: sayi(m[0]), boy: sayi(m[1]), adet: sayi(m[2])}); });
+    if (ekP.length + 1 > 6) hatalar.push({alan: 'parca', mesaj: 'Tek siparişte en fazla 6 parça olabilir.'});
+    ekP.forEach(function (p, i) { if (!(p.en > 0 && p.boy > 0) || !(p.adet >= 1) || Math.floor(p.adet) !== p.adet) hatalar.push({alan: 'parca' + (i + 2), mesaj: 'Parça ' + (i + 2) + ': ' + 'Genişliği, yüksekliği ve adedi girin.'}); });
     if (hatalar.length) return {durum: 'hata', hatalar: hatalar};
 
     if (cfg.sekiller && g.sekil === 'ozel') return {durum: 'teklif', mesaj: cfg.ozel_mesaj, uyarilar: []};
-    var kisa = Math.min(en, boy), uzun = Math.max(en, boy);
     var netEn = (malz && malz.net_en) || cfg.net_en;
+    var tumP = [{en: en, boy: boy, adet: adet}].concat(ekP);
+    for (var pi = 0; pi < tumP.length && !teklif; pi++) {
+    var kisa = Math.min(tumP[pi].en, tumP[pi].boy), uzun = Math.max(tumP[pi].en, tumP[pi].boy), on = tumP.length > 1 ? 'Parça ' + (pi + 1) + ': ' : '';
     if (cfg.max_boy && (kisa > cfg.net_en || uzun > cfg.max_boy)) {
-      teklif = 'Tek parça en fazla ' + cfg.net_en + ' × ' + cfg.max_boy + ' cm basılabilir. Daha büyük işleri parça parça üretiriz; bize yazın, size özel fiyat verelim.';
+      teklif = on + 'Tek parça en fazla ' + cfg.net_en + ' × ' + cfg.max_boy + ' cm basılabilir. Daha büyük işleri parça parça üretiriz; bize yazın, size özel fiyat verelim.';
     } else if (kisa > netEn) {
-      teklif = 'Bu ölçü tek parça basılamaz: iki kenar da ' + netEn + ' cm\'den büyük. Kenarlardan biri en fazla ' + netEn + ' cm olmalı. Daha büyük işleri parça parça üretiriz; bize yazın, size özel fiyat verelim.';
+      teklif = on + 'Bu ölçü tek parça basılamaz: iki kenar da ' + netEn + ' cm\'den büyük. Kenarlardan biri en fazla ' + netEn + ' cm olmalı. Daha büyük işleri parça parça üretiriz; bize yazın, size özel fiyat verelim.';
     } else if (uzun > genel.tek_parca_max_boy) {
-      teklif = 'Tek parça en fazla ' + (genel.tek_parca_max_boy / 100) + ' metre basılabilir. Daha uzun işleri parça parça üretiriz; bize yazın, size özel fiyat verelim.';
+      teklif = on + 'Tek parça en fazla ' + (genel.tek_parca_max_boy / 100) + ' metre basılabilir. Daha uzun işleri parça parça üretiriz; bize yazın, size özel fiyat verelim.';
+    }
     }
     if (malz && malz.uyari) uyarilar.push(malz.uyari);
     if (teklif) return {durum: 'teklif', mesaj: teklif, uyarilar: uyarilar};
 
     var m2Parca = en * boy / 10000;
-    var m2 = m2Parca * adet;
+    var m2 = 0, topAdet = 0;
+    tumP.forEach(function (p) { m2 += p.en * p.boy / 10000 * p.adet; topAdet += p.adet; });
     var baski = yuvarla(m2 * malz.m2);
     var cerOn = cer ? yuvarla(cer.fiyat * adet) : 0; // çerçeveli posterde asgari tutar, baskı + çerçeve toplamına bakar
     var tamamlama = (baski + cerOn) < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski - cerOn) : 0;
@@ -61,7 +70,7 @@
       kgAdet = sayi(g.kusgozu || 0);
       if (!(kgAdet >= 0) || Math.floor(kgAdet) !== kgAdet) return {durum: 'hata', hatalar: [{alan: 'kusgozu', mesaj: 'Kuşgözü adedi 0 veya daha büyük bir tam sayı olmalı.'}]};
       if (kgAdet > 0 && kgAdet < 4) return {durum: 'hata', hatalar: [{alan: 'kusgozu', mesaj: 'Kuşgözü en az 4 adet olmalı (her köşeye bir tane), ya da 0 yazın.'}]};
-      kgBedel = kgAdet * adet * cfg.kusgozu.fiyat;
+      kgBedel = kgAdet * topAdet * cfg.kusgozu.fiyat; // her parçanın her adedine aynı sayıda kuşgözü
     }
     var cerBedel = cerOn;
     var araToplam = yuvarla(baski + tamamlama + lamBedel + kgBedel + cerBedel);
@@ -73,7 +82,8 @@
       kalemler: {
         m2: yuvarla(m2), m2Parca: yuvarla(m2Parca), birimM2: malz.m2,
         baski: yuvarla(baski), asgariFarki: yuvarla(tamamlama), laminasyon: yuvarla(lamBedel),
-        kusgozuAdet: kgAdet * adet, kusgozu: yuvarla(kgBedel),
+        kusgozuAdet: kgAdet * topAdet, kusgozu: yuvarla(kgBedel),
+        parcalar: tumP.map(function (p) { return {en: p.en, boy: p.boy, adet: p.adet, m2: yuvarla(p.en * p.boy / 10000 * p.adet)}; }),
         cerceve: cerBedel, cerceveAd: cer ? cer.ad : null, cerceveBirim: cer ? cer.fiyat : 0
       },
       araToplam: yuvarla(araToplam), kdv: yuvarla(kdv), toplam: yuvarla(araToplam + kdv),
@@ -231,6 +241,7 @@
   // Parçalı duvar (kapı/pencere çevresi): g.ekParcalar = "90x40;150x250" — her parça kendi payı ve şeritleriyle ayrı hesaplanır,
   // m² ve baskı tutarı toplanır; asgari tutar ve kargo TOPLAM üzerinden bir kez uygulanır. Ek parça yoksa sonuç eskisiyle aynıdır.
   var DUVAR_MAX_PARCA = 6;
+  var PARCALI_RULO = {'folyo-baski': 1, 'one-way-vision-baski': 1, 'branda-baski': 1, 'mesh-baski': 1, 'afis-baski': 1, 'poster-baski': 1};
   function ekParcalarCoz(x) {
     var L = [];
     String(x || '').split(';').forEach(function (t) { t = t.trim(); if (!t) return; var m = t.split(/x/i); L.push({en: sayi(m[0]), boy: sayi(m[1])}); });
@@ -331,6 +342,8 @@
     var G = fiyatlar.genel;
     if (!cfg) return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Ürün bulunamadı.'}]};
     var r;
+    // parçalı sipariş (farklı ölçü/tasarım): yalnızca izinli rulo ürünlerinde ve duvar kağıdında; diğerlerinde yok sayılır
+    if (girdi && girdi.ekParcalar && cfg.tur === 'rulo' && !PARCALI_RULO[urunKod]) { var gk = {}; for (var a in girdi) if (a !== 'ekParcalar') gk[a] = girdi[a]; girdi = gk; }
     if (cfg.tur === 'rulo' && cfg.kesim) r = kesimHesapla(cfg, G, girdi);
     else if (cfg.tur === 'rulo') r = ruloHesapla(cfg, G, girdi);
     else if (cfg.tur === 'yazi') r = yaziHesapla(cfg, G, girdi);

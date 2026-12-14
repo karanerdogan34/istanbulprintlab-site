@@ -1640,5 +1640,10 @@
  "Tek siparişte en fazla 6 parça olabilir.": "يمكن أن يضم الطلب الواحد 6 أجزاء كحد أقصى.",
  "Genişliği ve yüksekliği santimetre olarak girin.": "أدخل العرض والارتفاع بالسنتيمتر.",
  "✓ Bu parçanın dosyası baskıya uygun.": "✓ ملف هذا الجزء جاهز للطباعة.",
- "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "إذا كان جدارك مقسّمًا إلى عدة أجزاء بسبب باب أو نافذة (مثلًا يسار الباب وأعلاه ويمينه)، فأضف كل جزء هنا. المقاس والملف اللذان أدخلتهما أعلاه يصبحان الجزء 1. تُطبع جميع الأجزاء في دفعة واحدة، فتتطابق الألوان تمامًا."
+ "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "إذا كان جدارك مقسّمًا إلى عدة أجزاء بسبب باب أو نافذة (مثلًا يسار الباب وأعلاه ويمينه)، فأضف كل جزء هنا. المقاس والملف اللذان أدخلتهما أعلاه يصبحان الجزء 1. تُطبع جميع الأجزاء في دفعة واحدة، فتتطابق الألوان تمامًا.",
+ "Farklı ölçü veya tasarım ekle (isteğe bağlı)": "إضافة مقاس أو تصميم مختلف (اختياري)",
+ "Farklı ölçülerde ya da farklı tasarımlarda birden fazla baskıyı tek siparişte verebilirsiniz (ör. mağazanın farklı ölçüdeki camları ya da farklı tasarımlarda brandalar). Yukarıda girdiğiniz ölçü, adet ve dosya 1. parça olur.": "يمكنك طلب عدة مطبوعات بمقاسات أو تصاميم مختلفة في طلب واحد (مثلًا واجهات زجاجية لمتجر بمقاسات مختلفة أو لافتات بتصاميم مختلفة). المقاس والكمية والملف التي أدخلتها أعلاه تصبح الجزء 1.",
+ "Malzeme ve diğer seçenekler tüm parçalar için aynıdır. Her parçanın ölçüsünü, adedini ve dosyasını ayrı girin; her dosya kendi ölçüsüne göre kontrol edilir.": "المادة والخيارات الأخرى واحدة لجميع الأجزاء. أدخل مقاس كل جزء وكميته وملفه بشكل منفصل؛ يُفحص كل ملف وفق مقاسه.",
+ "Genişliği, yüksekliği ve adedi girin.": "أدخل العرض والارتفاع والكمية.",
+ "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "يُطبَّق عدد الحلقات المعدنية بالتساوي على كل قطعة من كل جزء."
 }
