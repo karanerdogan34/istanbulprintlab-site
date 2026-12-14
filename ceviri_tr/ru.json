@@ -1639,6 +1639,6 @@
  "Dosyayı kontrol edin.": "Проверьте файл.",
  "Tek siparişte en fazla 6 parça olabilir.": "В одном заказе может быть не более 6 частей.",
  "Genişliği ve yüksekliği santimetre olarak girin.": "Укажите ширину и высоту в сантиметрах.",
- "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, böylece renk farkı en aza iner.": "Если стена разделена дверью или окном на несколько частей (например, слева, над и справа от двери), добавьте здесь каждую часть. Размер и файл, указанные выше, станут частью 1. Все части печатаются за один раз, поэтому разница в цвете сводится к минимуму.",
- "✓ Bu parçanın dosyası baskıya uygun.": "✓ Файл этой части готов к печати."
+ "✓ Bu parçanın dosyası baskıya uygun.": "✓ Файл этой части готов к печати.",
+ "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "Если стена разделена дверью или окном на несколько частей (например, слева, над и справа от двери), добавьте здесь каждую часть. Размер и файл, указанные выше, станут частью 1. Все части печатаются за один раз, поэтому цвета полностью совпадают."
 }
