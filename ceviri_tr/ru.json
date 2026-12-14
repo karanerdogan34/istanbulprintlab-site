@@ -1646,5 +1646,6 @@
  "Malzeme ve diğer seçenekler tüm parçalar için aynıdır. Her parçanın ölçüsünü, adedini ve dosyasını ayrı girin; her dosya kendi ölçüsüne göre kontrol edilir.": "Материал и остальные параметры одинаковы для всех частей. Укажите размер, количество и файл каждой части отдельно; каждый файл проверяется по своему размеру.",
  "Genişliği, yüksekliği ve adedi girin.": "Укажите ширину, высоту и количество.",
  "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "Количество люверсов одинаково для каждого экземпляра каждой части.",
- "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "Рекомендация рассчитана только по размеру части 1; указанное количество люверсов применяется к каждому экземпляру каждой части."
+ "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "Рекомендация рассчитана только по размеру части 1; указанное количество люверсов применяется к каждому экземпляру каждой части.",
+ "Japonya'dan orijinal Mimaki mürekkep · GREENGUARD Gold sertifikalı · Baskı öncesi dosya kontrolü": "Оригинальные чернила Mimaki из Японии · сертификат GREENGUARD Gold · Проверка файла перед печатью"
 }

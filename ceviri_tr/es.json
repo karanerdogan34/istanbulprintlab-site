@@ -1646,5 +1646,6 @@
  "Malzeme ve diğer seçenekler tüm parçalar için aynıdır. Her parçanın ölçüsünü, adedini ve dosyasını ayrı girin; her dosya kendi ölçüsüne göre kontrol edilir.": "El material y las demás opciones son iguales para todas las partes. Introduzca por separado el tamaño, la cantidad y el archivo de cada parte; cada archivo se comprueba según su propio tamaño.",
  "Genişliği, yüksekliği ve adedi girin.": "Introduzca el ancho, el alto y la cantidad.",
  "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "El número de ojales se aplica por igual a cada unidad de cada parte.",
- "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "La sugerencia se basa solo en el tamaño de la parte 1; el número de ojales que indique se aplica a cada unidad de cada parte."
+ "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "La sugerencia se basa solo en el tamaño de la parte 1; el número de ojales que indique se aplica a cada unidad de cada parte.",
+ "Japonya'dan orijinal Mimaki mürekkep · GREENGUARD Gold sertifikalı · Baskı öncesi dosya kontrolü": "Tinta Mimaki original de Japón · certificada GREENGUARD Gold · Revisión del archivo antes de imprimir"
 }
