@@ -1623,7 +1623,6 @@
  "KDV dahil ": "с НДС ",
  "). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.": "). Оплатить можно в турецких лирах, долларах США или евро.",
  "Parçalı duvar (isteğe bağlı)": "Стена из нескольких частей (необязательно)",
- "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "Если стена разделена дверью или окном на несколько частей (например, слева, над и справа от двери), добавьте здесь каждую часть. Размер и файл, указанные выше, станут частью 1. Все части печатаются за один раз, поэтому цвета полностью совпадают.",
  "Parçalar yan yana gelecekse, her dosyaya birleşme kenarında komşu parçadan 5 cm taşma ekleyin. Uygulamada bu fazlalık kesilir ve desen kaymadan devam eder.": "Если части будут стыковаться, добавьте к каждому файлу 5 см соседней части по краю стыка. При поклейке этот запас обрезается, и рисунок продолжается без сдвига.",
  "+ Parça ekle": "+ Добавить часть",
  "Parça": "Часть",
@@ -1639,5 +1638,7 @@
  "şerit": "полос",
  "Dosyayı kontrol edin.": "Проверьте файл.",
  "Tek siparişte en fazla 6 parça olabilir.": "В одном заказе может быть не более 6 частей.",
- "Genişliği ve yüksekliği santimetre olarak girin.": "Укажите ширину и высоту в сантиметрах."
+ "Genişliği ve yüksekliği santimetre olarak girin.": "Укажите ширину и высоту в сантиметрах.",
+ "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, böylece renk farkı en aza iner.": "Если стена разделена дверью или окном на несколько частей (например, слева, над и справа от двери), добавьте здесь каждую часть. Размер и файл, указанные выше, станут частью 1. Все части печатаются за один раз, поэтому разница в цвете сводится к минимуму.",
+ "✓ Bu parçanın dosyası baskıya uygun.": "✓ Файл этой части готов к печати."
 }

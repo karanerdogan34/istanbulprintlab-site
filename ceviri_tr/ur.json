@@ -1623,7 +1623,6 @@
  "KDV dahil ": "ٹیکس سمیت ",
  "). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.": ")۔ آپ ترک لیرا، امریکی ڈالر یا یورو میں ادائیگی کر سکتے ہیں۔",
  "Parçalı duvar (isteğe bağlı)": "کئی حصوں والی دیوار (اختیاری)",
- "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.": "اگر آپ کی دیوار دروازے یا کھڑکی کی وجہ سے کئی حصوں میں بٹی ہوئی ہے (مثلاً دروازے کے بائیں، اوپر اور دائیں)، تو ہر حصہ یہاں شامل کریں۔ اوپر درج کیا گیا سائز اور فائل حصہ 1 بن جاتے ہیں۔ تمام حصے ایک ہی بار میں چھاپے جاتے ہیں، اس لیے رنگ بالکل ایک جیسے آتے ہیں۔",
  "Parçalar yan yana gelecekse, her dosyaya birleşme kenarında komşu parçadan 5 cm taşma ekleyin. Uygulamada bu fazlalık kesilir ve desen kaymadan devam eder.": "اگر حصے ساتھ ساتھ لگیں گے تو ہر فائل میں جوڑ والے کنارے پر ساتھ والے حصے کا 5 سینٹی میٹر شامل کریں۔ لگاتے وقت یہ اضافی حصہ کاٹ دیا جاتا ہے اور ڈیزائن بغیر کھسکے جاری رہتا ہے۔",
  "+ Parça ekle": "+ حصہ شامل کریں",
  "Parça": "حصہ",
@@ -1639,5 +1638,7 @@
  "şerit": "پٹیاں",
  "Dosyayı kontrol edin.": "فائل چیک کریں۔",
  "Tek siparişte en fazla 6 parça olabilir.": "ایک آرڈر میں زیادہ سے زیادہ 6 حصے ہو سکتے ہیں۔",
- "Genişliği ve yüksekliği santimetre olarak girin.": "چوڑائی اور اونچائی سینٹی میٹر میں درج کریں۔"
+ "Genişliği ve yüksekliği santimetre olarak girin.": "چوڑائی اور اونچائی سینٹی میٹر میں درج کریں۔",
+ "Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, böylece renk farkı en aza iner.": "اگر آپ کی دیوار دروازے یا کھڑکی کی وجہ سے کئی حصوں میں بٹی ہوئی ہے (مثلاً دروازے کے بائیں، اوپر اور دائیں)، تو ہر حصہ یہاں شامل کریں۔ اوپر درج کیا گیا سائز اور فائل حصہ 1 بن جاتے ہیں۔ تمام حصے ایک ہی بار میں چھاپے جاتے ہیں، اس لیے رنگوں کا فرق کم سے کم رہتا ہے۔",
+ "✓ Bu parçanın dosyası baskıya uygun.": "✓ اس حصے کی فائل پرنٹ کے لیے تیار ہے۔"
 }

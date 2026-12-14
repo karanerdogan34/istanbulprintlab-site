@@ -345,7 +345,7 @@
       }
       if (b.sayfa > 1 && !o.ciftSayfa) notlar.push('Dosyanızda birden fazla sayfa var; yalnızca ilk sayfa basılır.');
     }
-    if (sonuc === 'uygun') return {sonuc: 'uygun', metin: M_UYGUN + (notlar.length ? ' ' + notlar.join(' ') : '')};
+    if (sonuc === 'uygun') return {sonuc: 'uygun', metin: (o.ek ? '✓ Bu parçanın dosyası baskıya uygun.' : M_UYGUN) + (notlar.length ? ' ' + notlar.join(' ') : '')};
     return {sonuc: 'onay', metin: notlar.join(' ')};
   }
 
@@ -500,7 +500,7 @@
       var x = o.olcu ? o.olcu() : {};
       var anahtar = (x.en || '') + 'x' + (x.boy || '');
       if (ctl.onayOlcu !== anahtar) { ctl.ozelOnay = false; if (ctl.bilgi.arkaOnay && !ctl.baski) ctl.bilgi.arkaOnay = false; ctl.onayOlcu = anahtar; } // ölçü değişince onay yenilenir
-      var d = durum(o.C, ctl.bilgi, x.en, x.boy, {dtf: o.dtf, kesim: o.kesim, sabitMm: o.sabitMm, ciftSayfa: o.ciftSayfa, payCm: o.payCm});
+      var d = durum(o.C, ctl.bilgi, x.en, x.boy, {dtf: o.dtf, kesim: o.kesim, sabitMm: o.sabitMm, ciftSayfa: o.ciftSayfa, payCm: o.payCm, ek: o.ek || (o.parcali ? o.parcali() : false)});
       // yazılar sistemde çevrildiyse müşteri yazıların aynı göründüğünü onaylamadan ödeme açılmaz (yazı tipi değişmiş olabilir)
       if (d && ctl.baski && ctl.baski.egri && (d.sonuc === 'uygun' || d.sonuc === 'onay')) { d.metin = 'Yazılarınız eğriye çevrildi. Küçük resme bakın: yazılarınız aynı görünüyorsa onay kutusunu işaretleyin.' + (d.sonuc === 'onay' ? ' ' + d.metin : ''); d.sonuc = 'onay'; d.egri = true; }
       return d;
@@ -524,7 +524,7 @@
       if (d.sonuc === 'uygun-degil') {
         h += '<p class="small" style="margin:8px 0 6px">Ne yapabilirsiniz?</p><div class="ipl-dugmeler">' +
           '<button type="button" class="btn ghost" data-ipl-dosya="yeni">Yeni dosya yükle</button>' +
-          (aiSecici() ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile sıfırdan yeni tasarım oluştur</button>' : '') +
+          (aiSecici() && !o.ek ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile sıfırdan yeni tasarım oluştur</button>' : '') +
           '<a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">WhatsApp\'tan yardım al</a>' +
           '<a class="btn ghost" href="mailto:info@istanbulprintlab.com?subject=' + encodeURIComponent('Dosyam hakkında yardım') + '&body=' + encodeURIComponent('Merhaba, yüklediğim dosya hakkında yardım istiyorum.' + ' (' + (o.urunAd || '') + ', ' + b.ad + ')') + '">' + esc('E-postayla yardım al') + '</a></div>';
       } else if (d.sonuc === 'onay') {

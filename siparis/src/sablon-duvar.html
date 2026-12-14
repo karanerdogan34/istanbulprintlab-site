@@ -64,7 +64,7 @@ __CSS__
 
    <section class="step" id="s-parca">
     <h2><span class="n">+</span>Parçalı duvar (isteğe bağlı)</h2>
-    <p class="hint">Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, renkler birebir aynı çıkar.</p>
+    <p class="hint">Duvarınız kapı veya pencere yüzünden birden fazla parçadan oluşuyorsa (ör. kapının solu, üstü ve sağı), her parçayı buradan ekleyin. Yukarıda girdiğiniz ölçü ve dosya 1. parça olur. Tüm parçalar aynı baskıda basılır, böylece renk farkı en aza iner.</p>
     <p class="hint">Parçalar yan yana gelecekse, her dosyaya birleşme kenarında komşu parçadan 5 cm taşma ekleyin. Uygulamada bu fazlalık kesilir ve desen kaymadan devam eder.</p>
     <div id="parcalar"></div>
     <button type="button" class="btn ghost" id="parcaEkle">+ Parça ekle</button>
@@ -141,7 +141,7 @@ $('bilgi').innerHTML = C.bilgi.map(function(b){return '<div><h3>'+esc(b.b)+'</h3
 $('olcuNot').textContent = 'Duvarın genişliğini ve yüksekliğini santimetre olarak girin. Her kenara '+C.emniyet_cm+' cm kesim payı eklenir; fiyat bu üretim ölçüsü üzerinden hesaplanır. Kenarlar en fazla '+(G.tek_parca_max_boy/100)+' metre olabilir.';
 
 var dosya = null;
-var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, dtf: C.tur==='dtf', payCm: C.emniyet_cm, olcu: function(){ var g = _girdiTR(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
+var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, dtf: C.tur==='dtf', payCm: C.emniyet_cm, parcali: function(){ return typeof aktifParcalar === 'function' && aktifParcalar().length > 0; }, olcu: function(){ var g = _girdiTR(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
 
 // ---- Parçalı duvar: 2. parçadan itibaren her parçanın kendi ölçüsü, dosyası ve dosya kontrolü olur (en fazla 6 parça)
 var MAX_PARCA = 6, parcalar = [], parcaSayac = 0;
