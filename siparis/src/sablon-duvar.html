@@ -197,7 +197,8 @@ function planSvg(k, url, W, px){
   var sc = W/Math.max(k.uretimEn, k.uretimBoy*1.4), w = k.uretimEn*sc, h = k.uretimBoy*sc, p = C.emniyet_cm*sc;
   var svg = '<svg viewBox="0 0 '+(w+2)+' '+(h+2)+'" width="'+(w+2)+'" height="'+(h+2)+'" role="img" aria-label="Şerit planı"><g transform="translate(1 1)">';
   // dosyaya kesim/birleşme payı eklenmişse (oranı üretim ölçüsüne daha yakınsa) görsel üretim alanının tamamına yerleşir
-  var tam = false; if (px && px.w > 0 && px.h > 0) { var o = px.w/px.h, oD = (w-2*p)/(h-2*p), oU = w/h; tam = Math.abs(o-oU)/oU < Math.abs(o-oD)/oD; }
+  // parçalı siparişte dosya her zaman basılan (paylı) ölçünün tamamına yerleşir; önizleme de bunu gösterir
+  var tam = aktifParcalar().length > 0; if (!tam && px && px.w > 0 && px.h > 0) { var o = px.w/px.h, oD = (w-2*p)/(h-2*p), oU = w/h; tam = Math.abs(o-oU)/oU < Math.abs(o-oD)/oD; }
   if (url) svg += tam ? '<image href="'+url+'" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid slice"/>' : '<image href="'+url+'" x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" preserveAspectRatio="xMidYMid slice"/>';
   svg += '<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none" stroke="#3E5843" stroke-width="1"/>';
   svg += '<rect x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" fill="none" stroke="#8A5A00" stroke-width="1" stroke-dasharray="4 3"/>';
