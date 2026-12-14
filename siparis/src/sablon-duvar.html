@@ -158,8 +158,8 @@ function parcaEkle(){
   $('parcalar').appendChild(kart);
   var p = {id: id, kart: kart, en: kart.querySelector('#pEn'+id), boy: kart.querySelector('#pBoy'+id)};
   p.ctl = IPLDosya.kur({input: kart.querySelector('#pDosya'+id), drop: kart.querySelector('.drop'), sonuc: kart.querySelector('[data-sonuc]'), C: C, urunAd: C.ad, ciz: ciz, payCm: C.emniyet_cm, ek: true, olcu: function(){ return {en: IPLMotor.sayi(p.en.value), boy: IPLMotor.sayi(p.boy.value)}; }});
-  kart.querySelector('[data-sil]').addEventListener('click', function(){ parcalar.splice(parcalar.indexOf(p),1); kart.remove(); parcaNo(); ciz(); });
-  parcalar.push(p); parcaNo(); ciz();
+  kart.querySelector('[data-sil]').addEventListener('click', function(){ parcalar.splice(parcalar.indexOf(p),1); kart.remove(); $('onay').checked = false; parcaNo(); ciz(); });
+  parcalar.push(p); $('onay').checked = false; parcaNo(); ciz();
   try { p.en.focus(); } catch(x) {}
 }
 $('parcaEkle').addEventListener('click', parcaEkle);
@@ -191,10 +191,12 @@ function girdi(){ var mz = document.querySelector('input[name=malzeme]:checked')
   return g; }
 
 // şerit planı: duvar + kesim payı, eşit şeritler
-function planSvg(k, url, W){
+function planSvg(k, url, W, px){
   var sc = W/Math.max(k.uretimEn, k.uretimBoy*1.4), w = k.uretimEn*sc, h = k.uretimBoy*sc, p = C.emniyet_cm*sc;
   var svg = '<svg viewBox="0 0 '+(w+2)+' '+(h+2)+'" width="'+(w+2)+'" height="'+(h+2)+'" role="img" aria-label="Şerit planı"><g transform="translate(1 1)">';
-  if (url) svg += '<image href="'+url+'" x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" preserveAspectRatio="xMidYMid slice"/>';
+  // dosyaya kesim/birleşme payı eklenmişse (oranı üretim ölçüsüne daha yakınsa) görsel üretim alanının tamamına yerleşir
+  var tam = false; if (px && px.w > 0 && px.h > 0) { var o = px.w/px.h, oD = (w-2*p)/(h-2*p), oU = w/h; tam = Math.abs(o-oU)/oU < Math.abs(o-oD)/oD; }
+  if (url) svg += tam ? '<image href="'+url+'" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid slice"/>' : '<image href="'+url+'" x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" preserveAspectRatio="xMidYMid slice"/>';
   svg += '<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none" stroke="#3E5843" stroke-width="1"/>';
   svg += '<rect x="'+p+'" y="'+p+'" width="'+(w-2*p)+'" height="'+(h-2*p)+'" fill="none" stroke="#8A5A00" stroke-width="1" stroke-dasharray="4 3"/>';
   for (var i=1;i<k.serit;i++){ var x = i*w/k.serit; svg += '<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+h+'" stroke="#A3271B" stroke-width="1.2"/>'; }
@@ -202,10 +204,10 @@ function planSvg(k, url, W){
 }
 function planCiz(r, g){
   aktifParcalar().forEach(function(pp, i){ var y = pp.kart.querySelector('[data-yer]'), kk = r && r.durum==='tamam' && r.kalemler.parcalar && r.kalemler.parcalar[i+1], oz = pp.ctl.ozet();
-    var h2 = kk ? planSvg(kk, oz && oz.url, 200) + '<div><p class="small"><b style="font-weight:500;color:var(--ink)">Şerit planı:</b> '+kk.serit+' şerit, her biri yaklaşık '+cm(kk.seritEn)+' cm × '+cm(kk.uretimBoy)+' cm.</p><p class="small" style="margin-top:6px">Üretim ölçüsü: '+cm(kk.uretimEn)+' × '+cm(kk.uretimBoy)+' cm.</p></div>' : '';
+    var h2 = kk ? planSvg(kk, oz && oz.url, 200, oz && oz.px) + '<div><p class="small"><b style="font-weight:500;color:var(--ink)">Şerit planı:</b> '+kk.serit+' şerit, her biri yaklaşık '+cm(kk.seritEn)+' cm × '+cm(kk.uretimBoy)+' cm.</p><p class="small" style="margin-top:6px">Üretim ölçüsü: '+cm(kk.uretimEn)+' × '+cm(kk.uretimBoy)+' cm.</p></div>' : '';
     if (y.__son !== h2) { y.__son = h2; y.innerHTML = h2; } });
   if (!r || r.durum!=='tamam') { $('yer').innerHTML=''; return; }
-  var k = r.kalemler, ilk = (k.parcalar && k.parcalar[0]) || k, svg = planSvg(ilk, dosya && dosya.url, 300);
+  var k = r.kalemler, ilk = (k.parcalar && k.parcalar[0]) || k, svg = planSvg(ilk, dosya && dosya.url, 300, dosya && dosya.px);
   $('yer').innerHTML = svg + '<div><p class="small"><b style="font-weight:500;color:var(--ink)">Şerit planı'+(k.parcalar && k.parcalar.length>1 ? ' (Parça 1)' : '')+':</b> '+ilk.serit+' şerit, her biri yaklaşık '+cm(ilk.seritEn)+' cm × '+cm(ilk.uretimBoy)+' cm.</p>'
    + '<p class="small" style="margin-top:6px">Üretim ölçüsü: '+cm(ilk.uretimEn)+' × '+cm(ilk.uretimBoy)+' cm (duvar '+esc(g.en)+' × '+esc(g.boy)+' cm + her kenarda '+C.emniyet_cm+' cm kesim payı).</p>'
    + '<p class="small" style="margin-top:6px">Kesikli çizgi duvarın sınırını, kırmızı çizgiler şerit birleşim yerlerini gösterir. Yazı ve yüz gibi önemli öğeleri birleşim yerlerine denk getirmeyin.</p></div>';
@@ -270,7 +272,8 @@ function ciz(){
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
   $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
-  var neden = r.durum!=='tamam' ? 'Duvar ölçüsünü girin.' : !ctl.var() ? (window.IPLTasarimMod && window.IPLTasarimMod() === 'ai' ? 'Tasarımınızı bitirip onaylayın.' : window.IPLTasarimMod && window.IPLTasarimMod() === 'sablon' ? 'Bir şablon seçip tasarımı onaylayın.' : 'Baskı dosyanızı yükleyin.') : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : ''));
+  var pHata = r.durum==='hata' && !r.hatalar.some(function(e){ return e.alan==='en' || e.alan==='boy'; }) && r.hatalar.filter(function(e){ return /^parca/.test(e.alan); })[0];
+  var neden = r.durum!=='tamam' ? (pHata ? pHata.mesaj : 'Duvar ölçüsünü girin.') : !ctl.var() ? (window.IPLTasarimMod && window.IPLTasarimMod() === 'ai' ? 'Tasarımınızı bitirip onaylayın.' : window.IPLTasarimMod && window.IPLTasarimMod() === 'sablon' ? 'Bir şablon seçip tasarımı onaylayın.' : 'Baskı dosyanızı yükleyin.') : ((!$('onay').checked ? 'Onay kutusunu işaretleyin.' : ''));
   if (r.durum==='tamam' && ctl.var() && !ctl.gonderilebilir(d)) neden = ctl.neden(d) || neden;
   else if (r.durum==='tamam' && ctl.var() && pNeden) neden = pNeden;
   if (PL.length && ctl.var() && ctl.gonderilebilir(d) && !$('onay').checked && !pNeden) neden = 'Onay kutusunu işaretleyin.';

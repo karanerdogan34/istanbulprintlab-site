@@ -309,7 +309,7 @@
       var k = window.IPLMotor.dosyaKontrol({ppi: (C.ppi || {uygun: 250, uyari: 180}), ppi_kucuk: C.ppi_kucuk}, b.px, enCm, boyCm);
       if (o.payCm > 0 && k.oranSapma > 2) { // dosyaya kesim/birleşme payı eklenmişse şekli üretim ölçüsüne uyar
         var kp = window.IPLMotor.dosyaKontrol({ppi: (C.ppi || {uygun: 250, uyari: 180}), ppi_kucuk: C.ppi_kucuk}, b.px, enCm + 2 * o.payCm, boyCm + 2 * o.payCm);
-        if (kp.oranSapma < k.oranSapma) { k.oranSapma = kp.oranSapma; k.dondur = kp.dondur; }
+        if (kp.oranSapma < k.oranSapma) k = kp; // çözünürlük de dosyanın gerçekten basılacağı (paylı) ölçüye göre
       }
       if (k.sonuc === 'uygun-degil') return {sonuc: 'uygun-degil', metin: '✗ Dosyanız baskıya uygun değil: bu ölçüde basılırsa bulanık çıkar.'};
       if (k.sonuc === 'inceleme') { sonuc = 'onay'; notlar.push('Dosyanız bu ölçü için biraz düşük kalitede: baskı olur ama yakından bakınca hafif bulanık görünebilir.'); }

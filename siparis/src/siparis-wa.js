@@ -151,7 +151,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (td) return td;
     // parçalı duvar kağıdı: her parçanın dosyası tek sıkıştırmasız ZIP'te
     var pz = typeof window.IPLParcaDosyasi === 'function' ? window.IPLParcaDosyasi() : null;
-    if (pz) return pz;
+    if (pz) return pz.then(function (d) { if (!d) throw new Error('parca dosyasi yok'); return d; }); // bir parçanın dosyası yoksa talep ve ödeme açılmaz
     // dosya sitede dönüştürüldüyse (yazılar eğriye, EPS/AI → PDF, arka plan silindi): baskı dosyası + müşterinin asıl dosyası tek ZIP
     var dz = typeof window.IPLDosyaHazir === 'function' ? window.IPLDosyaHazir() : null;
     if (dz) return dz;
