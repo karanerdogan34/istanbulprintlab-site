@@ -1225,6 +1225,27 @@ def _dizinlenir(url):
     return not re.search(r'<meta name="robots" content="[^"]*noindex', s)
 
 
+def site_haritasi_tarih(degisen):
+    """Değişen sayfaların <lastmod> tarihi derleme günü olur; değişmeyenler canlı haritadaki tarihini korur
+    (böylece bir sonraki yayında eski tarihe geri dönmez). Canlı harita okunamazsa hiçbir tarihe dokunulmaz."""
+    import datetime
+    try:
+        with urllib.request.urlopen(SITE_ADRES + '/sitemap.xml', timeout=15) as r:
+            canli = dict(re.findall(r'<loc>([^<]*)</loc><lastmod>([^<]*)</lastmod>', r.read().decode('utf-8')))
+    except Exception:
+        return
+    bugun = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).strftime('%Y-%m-%d')
+    p = '%s/sitemap.xml' % DIST
+    def blok(m):
+        loc, tarih = m.group(1), m.group(2)
+        if loc in degisen:
+            tarih = bugun
+        elif canli.get(loc, '') > tarih:
+            tarih = canli[loc]
+        return '<loc>%s</loc><lastmod>%s</lastmod>' % (loc, tarih)
+    yaz(p, re.sub(r'<loc>([^<]*)</loc><lastmod>([^<]*)</lastmod>', blok, oku(p)))
+
+
 def indexnow_listesi():
     """Site haritasındaki her sayfanın özeti; canlı sitedeki özetle karşılaştırılır, değişen ve yeni adresler
     /indexnow/degisen.json'a yazılır (yayından sonra netlify/functions/deploy-succeeded.mjs bildirir)."""
@@ -1244,6 +1265,8 @@ def indexnow_listesi():
     except Exception:
         pass
     degisen = [u for u, h in ozet.items() if eski.get(u) != h]
+    if eski:  # canlı özet okunabildiyse: değişen sayfaların harita tarihi bugün olur
+        site_haritasi_tarih(set(degisen))
     os.makedirs('%s/indexnow' % DIST, exist_ok=True)
     yaz('%s/indexnow/ozet.json' % DIST, json.dumps(ozet))
     yaz('%s/indexnow/degisen.json' % DIST, json.dumps(degisen))
