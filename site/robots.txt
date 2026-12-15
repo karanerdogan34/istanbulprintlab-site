@@ -4,7 +4,6 @@ Disallow: /yonetim/
 Disallow: /admin/
 Disallow: /.netlify/
 Disallow: /ipl-v/
-Disallow: /siparis/kutuphane/
 Allow: /
 Disallow: /404.html
 

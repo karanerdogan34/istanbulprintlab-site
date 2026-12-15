@@ -1103,6 +1103,7 @@ def main():
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     import sade_gorunum
     print('Sade görünüm (noktalı diziler, etiketler, çizgili kutular) uygulanan sayfa:', sade_gorunum.uygula(DIST))
+    print('Tabela sayfalarında teklif formu ürünü:', tabela_formu())
     diller.isletme_sema(DIST)
     print('Yabancı dil ürün yapısal verisi:', yabanci_urun_semalari())
     print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())
@@ -1223,6 +1224,33 @@ def _dizinlenir(url):
         return False
     s = oku(f)
     return not re.search(r'<meta name="robots" content="[^"]*noindex', s)
+
+
+TABELA_FORM = {'otel-tabelalari': ('Otel ve ofis yönlendirme tabelaları', 'ör. 40 oda tabelası, 12 yönlendirme'),
+               'yonlendirme-tabelalari': ('Otel ve ofis yönlendirme tabelaları', 'ör. 12 kat tabelası, 30 kapı tabelası'),
+               'pirinc-tabela': ('Pirinç tabela / kapı isimliği', 'ör. 40×20 cm, 3 adet')}
+
+
+def tabela_formu():
+    """Tabela sayfalarının teklif formunda ürün listesine tabela seçenekleri eklenir ve sayfanın ürünü seçili gelir
+    (önceden varsayılan "Sticker / etiket" geliyordu)."""
+    n = 0
+    for yol, (urun, ornek) in TABELA_FORM.items():
+        f = '%s/%s/index.html' % (DIST, yol)
+        if not os.path.exists(f):
+            continue
+        s = oku(f)
+        m = re.search(r'(<select name="urun" class="inp" id="qP">)(.*?)(</select>)', s, re.S)
+        if not m or urun in m.group(2):
+            continue
+        sec = ''.join('<option%s>%s</option>' % (' selected' if x == urun else '', x)
+                      for x in ('Pirinç tabela / kapı isimliği', 'Otel ve ofis yönlendirme tabelaları'))
+        ic = m.group(2).replace('<option>2027 ajanda takvim</option>', sec + '<option>2027 ajanda takvim</option>', 1)
+        s = s[:m.start()] + m.group(1) + ic + m.group(3) + s[m.end():]
+        s = s.replace('id="qS" placeholder="ör. 5×5 cm, 500 adet"', 'id="qS" placeholder="%s"' % ornek, 1)
+        yaz(f, s)
+        n += 1
+    return n
 
 
 def site_haritasi_tarih(degisen):
