@@ -92,11 +92,13 @@ header.site{position:sticky}
 .mm-list{list-style:none;margin:0;padding:0;font-size:15px;font-weight:400;line-height:1.3}
 .mm-list.iki{columns:2;column-gap:24px}
 .mm-list li{break-inside:avoid;margin:0 0 10px}
+.nav .mm-list a.mm-hepsi{font-weight:600}
+.mm-list li.mm-bas{column-span:all;margin-bottom:14px}
 .nav .mm-panel a{color:var(--ink,#3E5843);text-decoration:none}
 .nav .mm-list a:hover{text-decoration:underline;text-underline-offset:3px}
 .mm-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .mm-card{display:block}
-.mm-card .mm-ph{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--stone,#FAF2E6)}
+.mm-card .mm-ph{display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--stone,#FAF2E6)}
 .mm-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
 .mm-card:hover img{transform:scale(1.03)}
 .mm-card span.mm-ad{display:block;text-align:center;margin-top:10px;font-size:15px;font-weight:500}
@@ -136,8 +138,8 @@ def _panel(x, P, sayfa, kaynak, i):
     """Masaüstü: başlık + fareyle açılan panel (solda liste, sağda 4 fotoğraflı kart)."""
     liste = [y for y in P.get('liste', []) if not y.get('_atla')]
     kart = [y for y in P.get('kartlar', []) if not y.get('_atla')][:4]
-    li = ''.join('<li>%s</li>' % _a(y, sayfa, '', kaynak) for y in liste)
-    kr = ''.join('<a class="mm-card" href="%s"><span class="mm-ph"><img src="%s" alt="%s" loading="lazy" width="400" height="500"></span><span class="mm-ad">%s</span></a>' % (
+    li = '<li class="mm-bas"><a class="mm-hepsi" href="%s">Tümünü gör</a></li>' % _e(_adres(x['adres'], sayfa, kaynak)) + ''.join('<li>%s</li>' % _a(y, sayfa, '', kaynak) for y in liste)
+    kr = ''.join('<a class="mm-card" href="%s"><span class="mm-ph"><img src="%s" alt="%s" loading="lazy" width="400" height="400"></span><span class="mm-ad">%s</span></a>' % (
         _e(_adres(y['adres'], sayfa, kaynak)), _e(y.get('gorsel', '')), _e(y['ad']), _e(y['ad'])) for y in kart)
     return ('<div class="mm-item"><a class="mm-top" href="%s" aria-haspopup="true" aria-expanded="false" aria-controls="mm-p%d">%s%s</a>'
             '<div class="mm-panel" id="mm-p%d"><div class="mm-in"><ul class="mm-list%s">%s</ul><div class="mm-cards">%s</div></div></div></div>') % (
