@@ -234,6 +234,40 @@ def galeri():
     return kartlar, refs
 
 
+
+# ---------- koleksiyon sayfaları (G&W mantığı, Aralık 2026) ----------
+def baski_koleksiyon():
+    import koleksiyon as K
+    F = js('siparis/src/fiyatlar.json')['urunler']
+    A = js('content/anasayfa.json')
+    liste = [(d['kod'], d['yol'], d['ad']) for d in (A.get('urun_dugmeleri') or [dict(kod=k, yol=y, ad=a) for k, y, a in DUGMELER]) if d.get('goster') is not False and d.get('kod') in F and d.get('tur') != 'sayfa']
+    if 'roll-up-baski' in F and sayfa_var('/roll-up-baski/'):
+        liste.append(('roll-up-baski', '/roll-up-baski/', 'Roll-up'))
+    kartlar = []
+    for i, (kod, yol, ad) in enumerate(liste):
+        if not sayfa_var(yol):
+            continue
+        ilk = '/img/urun/%s-720.jpg' % kod if os.path.exists('site/img/urun/%s-720.jpg' % kod) else ''
+        gorseller = K.sayfa_gorselleri('site', yol, ilk)
+        if not gorseller:
+            continue
+        fy = baslangic_fiyati(F[kod])
+        r = urun_fiyat_sayi(F[kod])
+        sayi = r[0] if r else (js('content/fiyatlar.json').get(F[kod].get('fiyat_anahtar'), 0) if F[kod].get('tur') == 'sabit' else 0)
+        fiyat_html = E(fy).replace(' + KDV', ' <small>+ KDV</small>', 1) if fy else 'Fiyat için dokunun'
+        not_ = 'Kargo yok · atölyeden teslim veya nakliye' if F[kod].get('kargo_yok') else ''
+        kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_))
+    ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Baskı</div>\n' + K.sayfa(
+        'Baskı', 'Ürününüzü seçin, ölçünüzü yazın, fiyatınızı anında görün. Kadıköy\'deki atölyemizde basılır, 1–2 iş gününde kargoda.',
+        kartlar, K.BASKI_REHBER, K.BASKI_SSS)
+    yaz('%s/baski/index.html' % DIST, kabuk(oku('site/afis-baski/index.html'), '/baski/', 'Baskı Ürünleri: Folyo, Sticker, Branda, Poster | IstanbulPrintLab',
+        'Folyo, sticker, branda, poster, foreks ve daha fazlası. Ölçünüzü yazın, fiyatı anında görün; Kadıköy atölyemizde basılır, 1–2 iş gününde kargoda.', 'Baskı', ana))
+    sm = oku('%s/sitemap.xml' % DIST)
+    if '/baski/<' not in sm:
+        yaz('%s/sitemap.xml' % DIST, sm.replace('</urlset>', '  <url><loc>https://www.istanbulprintlab.com/baski/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n</urlset>'))
+    return len(kartlar)
+
+
 # ---------- fiyatlar ----------
 TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|-kdv|:ham)?\}\}')
 HER_TOK = re.compile(r'\{\{[^{}]{0,40}\}\}')
@@ -1003,6 +1037,7 @@ def main():
     s = S.uygula_ana(oku(p), js('content/anasayfa.json'))
     s = re.sub(r'<!--PROJELER-->.*?<!--/PROJELER-->', lambda m: '<!--PROJELER-->' + projeler_html() + '<!--/PROJELER-->', s, flags=re.S)
     gk, grefs = galeri()
+    print('Baskı koleksiyonu kartı:', baski_koleksiyon())
     s = re.sub(r'<!--GALERI_KARTLARI-->.*?<!--/GALERI_KARTLARI-->', lambda m: '<!--GALERI_KARTLARI-->\n' + gk + '<!--/GALERI_KARTLARI-->', s, flags=re.S)
     s = re.sub(r'<!--REFERANSLAR-->.*?<!--/REFERANSLAR-->', lambda m: '<!--REFERANSLAR-->' + grefs + '<!--/REFERANSLAR-->', s, flags=re.S)
     A = js('content/anasayfa.json')
