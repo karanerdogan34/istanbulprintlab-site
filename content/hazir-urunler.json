@@ -5,11 +5,11 @@
     "tarih": "2026-12-13",
     "kaynak": "serbest piyasa satış"
   },
-  "bolum_adi": "Yönlendirme ve Çıkma Tabelalar",
+  "bolum_adi": "Yönlendirme ve Bayrak Tabelalar",
   "gruplar": {
     "yonlendirme": "Yönlendirme levhaları",
-    "cikma": "Çıkma tabelalar",
-    "isikli": "Işıklı çıkma tabelalar"
+    "bayrak": "Bayrak tabelalar",
+    "isikli": "Işıklı bayrak tabelalar"
   },
   "ortak": {
     "malzeme": "Toz boyalı alüminyum; ışıklılarda alüminyum ve akrilik",
@@ -99,9 +99,9 @@
       "gw": "circle-blade-sign"
     },
     {
-      "grup": "cikma",
-      "slug": "kucuk-yuvarlak-cikma-tabela",
-      "ad": "Küçük yuvarlak çıkma tabela",
+      "grup": "bayrak",
+      "slug": "kucuk-yuvarlak-bayrak-tabela",
+      "ad": "Küçük yuvarlak bayrak tabela",
       "olcu": "Ø25 cm, duvardan 34 cm, 1,8 kg, masa ayağı dahil",
       "renkler": [
         "Beyaz",
@@ -112,9 +112,9 @@
       "gw": "circle-sign"
     },
     {
-      "grup": "cikma",
-      "slug": "kare-cikma-tabela",
-      "ad": "Kare çıkma tabela",
+      "grup": "bayrak",
+      "slug": "kare-bayrak-tabela",
+      "ad": "Kare bayrak tabela",
       "olcu": "39,3×39,3 cm, duvardan 55 cm, 5 kg",
       "renkler": [
         "Siyah",
@@ -125,9 +125,9 @@
       "gw": "square-panel-sign"
     },
     {
-      "grup": "cikma",
-      "slug": "yuvarlak-cikma-tabela-40",
-      "ad": "Yuvarlak çıkma tabela 40 cm",
+      "grup": "bayrak",
+      "slug": "yuvarlak-bayrak-tabela-40",
+      "ad": "Yuvarlak bayrak tabela 40 cm",
       "olcu": "Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil",
       "renkler": [
         "Beyaz",
@@ -138,9 +138,9 @@
       "gw": "round-outdoor-shop-sign"
     },
     {
-      "grup": "cikma",
-      "slug": "yuvarlak-cikma-tabela-60",
-      "ad": "Yuvarlak çıkma tabela 60 cm",
+      "grup": "bayrak",
+      "slug": "yuvarlak-bayrak-tabela-60",
+      "ad": "Yuvarlak bayrak tabela 60 cm",
       "olcu": "Ø60 cm, duvardan 76 cm, 8,7 kg, ahşap vidaları dahil",
       "renkler": [
         "Beyaz",
@@ -151,7 +151,7 @@
       "gw": "round-outdoor-shop-sign"
     },
     {
-      "grup": "cikma",
+      "grup": "bayrak",
       "slug": "asma-magaza-tabelasi",
       "ad": "Asma mağaza tabelası",
       "olcu": "46×46 cm, duvardan 62 cm, 3,7 kg",
@@ -164,7 +164,7 @@
       "gw": "store-sign"
     },
     {
-      "grup": "cikma",
+      "grup": "bayrak",
       "slug": "buyuk-asma-magaza-tabelasi",
       "ad": "Büyük asma mağaza tabelası",
       "olcu": "80×55 cm, toplam genişlik 95,5 cm, 7,2 kg; askı siyah, bronz veya beyaz",
@@ -178,8 +178,8 @@
     },
     {
       "grup": "isikli",
-      "slug": "kup-isikli-tabela",
-      "ad": "Küp ışıklı tabela",
+      "slug": "kup-isikli-bayrak-tabela",
+      "ad": "Küp ışıklı bayrak tabela",
       "olcu": "20×20 cm, duvardan 42 cm, 5 yüzü baskılı, 12 V, dimmer dahil",
       "renkler": [
         "Beyaz"
@@ -190,8 +190,8 @@
     },
     {
       "grup": "isikli",
-      "slug": "yuvarlak-isikli-tabela-kucuk",
-      "ad": "Yuvarlak ışıklı tabela – küçük",
+      "slug": "yuvarlak-isikli-bayrak-tabela-kucuk",
+      "ad": "Yuvarlak ışıklı bayrak tabela – küçük",
       "olcu": "Ø40 cm, 5,8 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
       "renkler": [
         "Beyaz",
@@ -203,8 +203,8 @@
     },
     {
       "grup": "isikli",
-      "slug": "yuvarlak-isikli-tabela-orta",
-      "ad": "Yuvarlak ışıklı tabela – orta",
+      "slug": "yuvarlak-isikli-bayrak-tabela-orta",
+      "ad": "Yuvarlak ışıklı bayrak tabela – orta",
       "olcu": "Ø60 cm, 10 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
       "renkler": [
         "Beyaz",
@@ -216,8 +216,8 @@
     },
     {
       "grup": "isikli",
-      "slug": "kavisli-isikli-tabela",
-      "ad": "Kavisli ışıklı tabela",
+      "slug": "kavisli-isikli-bayrak-tabela",
+      "ad": "Kavisli ışıklı bayrak tabela",
       "olcu": "25×75 cm, 8,65 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
       "renkler": [
         "Siyah",
@@ -229,8 +229,8 @@
     },
     {
       "grup": "isikli",
-      "slug": "dikdortgen-isikli-tabela",
-      "ad": "Dikdörtgen ışıklı tabela",
+      "slug": "dikdortgen-isikli-bayrak-tabela",
+      "ad": "Dikdörtgen ışıklı bayrak tabela",
       "olcu": "50×70 cm, 8,65 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
       "renkler": [
         "Beyaz",
