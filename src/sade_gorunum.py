@@ -39,6 +39,11 @@ CSS = ISARET + ('<style id="sade-gorunum">'
        # 1) nokta yerine ince ayraç
        '.ayr{display:inline-block;width:1px;height:.95em;background:currentColor;opacity:.35;margin:0;margin-inline-start:.65em;margin-inline-end:.4em;vertical-align:-.12em}'
        '.ayrk{white-space:nowrap;unicode-bidi:isolate}.hfast,.hs-kalite,.hs-fiyat small,.topbar span{text-wrap:pretty}'
+       # Koyu teklif formundaki ürün seçimi: iPhone/Safari kendi açık zeminini çizip beyaz yazıyı okunmaz yapıyordu
+       '.dark select.inp{-webkit-appearance:none;appearance:none;background-color:#2E4737!important;color:#fff;padding-right:40px;'
+       'background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27/%3E%3C/svg%3E")!important;'
+       'background-repeat:no-repeat!important;background-position:right 16px center!important}.dark select.inp option{color:#1F2A22;background:#fff}'
+       '[dir=rtl] .dark select.inp{padding-right:14px;padding-left:40px;background-position:left 16px center!important}'
        '</style>')
 
 ATLA_ETIKET = ('script', 'style', 'title', 'option', 'textarea', 'head')
