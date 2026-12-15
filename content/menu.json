@@ -2,31 +2,27 @@
   "_aciklama": "Türkçe sayfaların üst menüsü ve alt kısımdaki bağlantı listeleri. Yönetim panelinden düzenlenir. Yabancı dil sayfaları kendi çevrilmiş menülerini kullanır.",
   "ust_menu": [
     {
-      "ad": "Baskı Hizmetleri",
+      "ad": "Tüm Ürünler",
       "adres": "/#hizmetler"
     },
     {
-      "ad": "Fiyat Hesapla",
+      "ad": "Baskı",
       "adres": "/#hizli-siparis"
     },
     {
-      "ad": "Yılbaşı Fotoblok",
-      "adres": "/yilbasi-ayakli-fotoblok/"
+      "ad": "Hazır Ürünler",
+      "adres": "/yonlendirme-tabelalari/"
     },
     {
-      "ad": "Ofis Cam Filmi",
-      "adres": "/ofis-cam-filmi/"
-    },
-    {
-      "ad": "Projeler",
-      "adres": "/#projeler"
-    },
-    {
-      "ad": "Hakkımızda",
-      "adres": "/hakkimizda/"
+      "ad": "Uygulama ve Projeler",
+      "adres": "/galeri/"
     }
   ],
   "mobil_ek": [
+    {
+      "ad": "Hakkımızda",
+      "adres": "/hakkimizda/"
+    },
     {
       "ad": "Dosya Rehberi",
       "adres": "/rehber/baski-dosyasi-hazirlama/"
@@ -211,5 +207,198 @@
         }
       ]
     }
-  ]
+  ],
+  "paneller": {
+    "_aciklama": "Üst menüde fareyle açılan paneller. Anahtar, üst menüdeki bağlantının adıdır. Solda liste, sağda 4 fotoğraflı kart.",
+    "Baskı": {
+      "liste": [
+        {
+          "ad": "Folyo baskı",
+          "adres": "/folyo-baski/"
+        },
+        {
+          "ad": "Sticker ve etiket",
+          "adres": "/sticker-baski/"
+        },
+        {
+          "ad": "Branda baskı",
+          "adres": "/branda-baski/"
+        },
+        {
+          "ad": "Mesh branda",
+          "adres": "/mesh-branda/"
+        },
+        {
+          "ad": "Afiş baskı",
+          "adres": "/afis-baski/"
+        },
+        {
+          "ad": "Poster baskı",
+          "adres": "/poster-baski/"
+        },
+        {
+          "ad": "Foreks baskı",
+          "adres": "/foreks-baski/"
+        },
+        {
+          "ad": "Fotoblok baskı",
+          "adres": "/fotoblok-baski/"
+        },
+        {
+          "ad": "Roll-up",
+          "adres": "/roll-up-baski/"
+        },
+        {
+          "ad": "Kartvizit",
+          "adres": "/kartvizit-baski/"
+        },
+        {
+          "ad": "Davetiye",
+          "adres": "/davetiye-baski/"
+        },
+        {
+          "ad": "UV DTF",
+          "adres": "/soguk-dtf-baski/"
+        },
+        {
+          "ad": "Sıcak DTF",
+          "adres": "/sicak-dtf-baski/"
+        },
+        {
+          "ad": "Duvar kağıdı",
+          "adres": "/duvar-kagidi-baski/"
+        },
+        {
+          "ad": "One way vision",
+          "adres": "/one-way-vision/"
+        }
+      ],
+      "kartlar": [
+        {
+          "ad": "Folyo baskı",
+          "adres": "/folyo-baski/",
+          "gorsel": "/img/folyo-baski.webp"
+        },
+        {
+          "ad": "Sticker ve etiket",
+          "adres": "/sticker-baski/",
+          "gorsel": "/img/sticker-el.webp"
+        },
+        {
+          "ad": "Branda baskı",
+          "adres": "/branda-baski/",
+          "gorsel": "/img/gercek-branda-birgen.webp"
+        },
+        {
+          "ad": "Poster baskı",
+          "adres": "/poster-baski/",
+          "gorsel": "/img/poster-salon.webp"
+        }
+      ]
+    },
+    "Hazır Ürünler": {
+      "liste": [
+        {
+          "ad": "Yönlendirme tabelaları",
+          "adres": "/yonlendirme-tabelalari/"
+        },
+        {
+          "ad": "Pirinç tabela",
+          "adres": "/pirinc-tabela/"
+        },
+        {
+          "ad": "Ayaklı hazır panolar",
+          "adres": "/ayakli-panolar/"
+        },
+        {
+          "ad": "2027 ajanda takvim",
+          "adres": "/2027-ajanda-takvim/"
+        }
+      ],
+      "kartlar": [
+        {
+          "ad": "Yönlendirme tabelaları",
+          "adres": "/yonlendirme-tabelalari/",
+          "gorsel": "/img/yon-boyden.webp"
+        },
+        {
+          "ad": "WC ve kapı levhaları",
+          "adres": "/yonlendirme-tabelalari/",
+          "gorsel": "/img/yon-wc-harfler.webp"
+        },
+        {
+          "ad": "Pirinç tabela",
+          "adres": "/pirinc-tabela/",
+          "gorsel": "/img/pirinc-yonlendirme.webp"
+        },
+        {
+          "ad": "2027 ajanda takvim",
+          "adres": "/2027-ajanda-takvim/",
+          "gorsel": "/img/takvim-ahsap.webp"
+        }
+      ]
+    },
+    "Uygulama ve Projeler": {
+      "liste": [
+        {
+          "ad": "Ofis cam filmi ve kumlama",
+          "adres": "/ofis-cam-filmi/"
+        },
+        {
+          "ad": "Cam yazısı",
+          "adres": "/cam-yazisi-uygulama/"
+        },
+        {
+          "ad": "Vitrin giydirme",
+          "adres": "/vitrin-giydirme/"
+        },
+        {
+          "ad": "Folyo kaplama",
+          "adres": "/folyo-kaplama/"
+        },
+        {
+          "ad": "Fuar projeleri",
+          "adres": "/fuar-projeleri/"
+        },
+        {
+          "ad": "Şantiye paravanı",
+          "adres": "/santiye-paravani-giydirme/"
+        },
+        {
+          "ad": "Yılbaşı fotoblok",
+          "adres": "/yilbasi-ayakli-fotoblok/"
+        },
+        {
+          "ad": "Dekupe figür",
+          "adres": "/dekupe-figur/"
+        },
+        {
+          "ad": "Tüm projeler",
+          "adres": "/galeri/"
+        }
+      ],
+      "kartlar": [
+        {
+          "ad": "Ofis cam filmi",
+          "adres": "/ofis-cam-filmi/",
+          "gorsel": "/img/gercek-cam-magaza.webp"
+        },
+        {
+          "ad": "Vitrin giydirme",
+          "adres": "/vitrin-giydirme/",
+          "gorsel": "/img/folyo-vitrin.webp"
+        },
+        {
+          "ad": "Fuar projeleri",
+          "adres": "/fuar-projeleri/",
+          "gorsel": "/img/fuar-milka-stand.webp"
+        },
+        {
+          "ad": "Yılbaşı fotoblok",
+          "adres": "/yilbasi-ayakli-fotoblok/",
+          "gorsel": "/img/noel-baba-ayakli-fotoblok-avm-girisi.webp"
+        }
+      ]
+    }
+  }
 }
