@@ -641,11 +641,10 @@ def urun_semalari():
 
 
 def tr_kargo_iade(urun, G):
-    """Türkiye ürün teklifine kargo ve iade bilgisi (teslimat-ve-kargo ve iade-ve-degisim sayfalarıyla aynı kurallar).
+    """Türkiye ürün teklifine kargo bilgisi (teslimat-ve-kargo ve iade-ve-degisim sayfalarıyla aynı kurallar).
     Kargoyla gönderilmeyen ürünlerde (foreks, fotoblok) kargo satırı yazılmaz."""
-    ek = {'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'TR',
-                                      'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted',
-                                      'url': 'https://www.istanbulprintlab.com/iade-ve-degisim/'}}
+    # İade politikası bilerek eklenmedi: Google'da "iade yok" etiketi güveni düşürür (ChatGPT ve Gemini danışması, 15 Ara 2026)
+    ek = {}
     if urun is not None and urun.get('kargo_yok'):
         return ek
     gun = lambda a, b: {'@type': 'QuantitativeValue', 'minValue': a, 'maxValue': b, 'unitCode': 'DAY'}
