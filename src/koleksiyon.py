@@ -17,14 +17,17 @@ STIL = """<style id="kol-css">
 @media (max-width:980px){.kol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.kol-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
 .kol-kart{display:block;color:var(--ink);text-decoration:none;min-width:0}
-.kol-ph{position:relative;display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:var(--stone,#FAF2E6)}
+.kol-ph{position:relative;display:block;aspect-ratio:1/1;border-radius:0;overflow:hidden;background:var(--stone,#FAF2E6)}
 .kol-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
 .kol-ph img.on{opacity:1}
-.kol-ok{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:6px;border:0;background:rgba(254,251,244,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .15s ease;padding:0}
-.kol-ok.sol{left:8px}.kol-ok.sag{right:8px}
+.kol-ok{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:30px;height:30px;padding:3px;border:0;background:transparent;color:var(--ink);cursor:pointer;opacity:0;transition:opacity .1s;overflow:hidden}
+.kol-ok::after{content:"";position:absolute;inset:0;background:#FEFBF4;opacity:.7}
+.kol-ok:hover::after{opacity:.9}
+.kol-ok svg{display:block;position:relative;z-index:1}
+.kol-ok.sol{left:0;border-radius:0 3px 3px 0}.kol-ok.sag{right:0;border-radius:3px 0 0 3px}
 .kol-kart:hover .kol-ok,.kol-kart:focus-within .kol-ok{opacity:1}
-@media (hover:none){.kol-ok{opacity:1;width:36px;height:36px;background:transparent}.kol-ok::before{content:"";position:absolute;inset:6px;border-radius:5px;background:rgba(254,251,244,.9)}.kol-ok svg{position:relative;width:12px;height:12px}}
-.kol-ok:focus-visible{outline:2px solid var(--ink);outline-offset:2px;opacity:1}
+@media (hover:none){.kol-ok{opacity:1}}
+.kol-ok:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;opacity:1}
 .kol-nokta{position:absolute;left:10px;bottom:10px;display:flex;gap:5px}
 .kol-nokta i{width:6px;height:6px;border-radius:50%;background:rgba(254,251,244,.6)}
 .kol-nokta i.on{background:#FEFBF4}
@@ -60,8 +63,8 @@ var s=document.getElementById('kol-sirala');if(s)s.addEventListener('change',fun
 });
 })();</script>"""
 
-SOL = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5L4.5 7 9 11.5"/></svg>'
-SAG = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5L9.5 7 5 11.5"/></svg>'
+SOL = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>'
+SAG = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>'
 
 
 def sayfa_gorselleri(site, yol, ilk, en_fazla=6):
