@@ -322,6 +322,7 @@
     if (tur === 'svg') return svgHazirla(f).then(function (s) { return resimAc(s.blob, 'svg', f, enBuyuk, s); }).catch(function () { throw new Error(GORSEL_HATA); });
     return resimAc(f, tur, f, enBuyuk);
   }
+  window.IPLGorselOku = gorselOku; window.IPLGorselKabul = GORSEL_KABUL; // kartvizit sayfasının kendi logo alanı da aynı okuyucuyu kullanır
   function yukleKutusu(tur, baslik, alt) {
     var v = S[tur];
     return '<label class="drop' + (v ? ' var' : '') + '"><input type="file" accept="' + GORSEL_KABUL + '" data-tg="' + tur + '"><b>' + (v ? esc(v.ad) + ' eklendi' : baslik) + '</b><span class="small">' + (v ? 'Değiştirmek için tıklayın' : alt) + '</span></label>';
