@@ -9,6 +9,9 @@
   var D = document, $ = function (id) { return D.getElementById(id); };
   var API = '/.netlify/functions/tasarim-ai';
   var DEGISIKLIK_HAKKI = 30, TASLAK_TUR_HAKKI = 6;
+  // 15 Ara 2026 (Karan Bey): "Hazır şablon seç" ve "Yapay zekâ ile tasarla" kaldırıldı; müşteri dosyasını yükler ya da WhatsApp'tan tasarım desteği ister.
+  // Logo okuyucu (IPLGorselOku) kartvizit ve davetiye sayfalarında kullanılmaya devam eder. Araçları geri açmak için false yapın.
+  var KAPALI = true;
 
   // Ürüne göre örnek istekler (tıklanınca kutuya yazılır)
   var ORNEK = {
@@ -84,7 +87,7 @@
 
   // ---- arayüz
   var css = D.createElement('style');
-  css.textContent = '.tsec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}' +
+  css.textContent = '.tyok{margin:12px 0 0;font-size:15px;color:var(--soft)}.tyok a{color:var(--ink);font-weight:500}.tsec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}' +
     '.tsec .opt b{font-size:17px}.tai{display:grid;gap:14px}.tai textarea{font:inherit;font-size:17px;width:100%;min-height:96px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;resize:vertical}' +
     '.tai textarea:focus{outline:none;border-color:var(--ink)}.torn{display:flex;flex-wrap:wrap;gap:8px}.torn button{font:inherit;font-size:14px;text-align:left;border:1px solid var(--line);background:var(--stone);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--soft)}' +
     '.torn button:hover{border-color:var(--ink)}.tek{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tek .drop{padding:14px}.tek .drop.var{border-style:solid;border-color:var(--ok);background:var(--okbg)}' +
@@ -123,7 +126,7 @@
       '<label class="opt"><input type="radio" name="tmod" value="sablon"><b>Hazır şablon seç</b><small>Bir şablon seçin, yazınızı girin.</small></label>' +
       '<label class="opt"><input type="radio" name="tmod" value="ai"><b>Yapay zekâ ile tasarla</b><small>Ne istediğinizi yazın, yapay zekâ tasarlasın.</small></label></div>') +
     '<div id="tSablon" hidden></div><div id="tAi" hidden></div>';
-  if (kartvizitTuru) {
+  if (kartvizitTuru && !KAPALI) {
     // Kartvizit ve davetiyede seçim zaten "01 Tasarım" adımında: üçüncü seçenek oraya eklenir, panel PDF adımında açılır
     var opts = D.querySelector('input[name=mod]').closest('.opts');
     var ls = opts.querySelectorAll('label.opt');
@@ -135,7 +138,12 @@
     opts.appendChild(l3);
     opts.style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))';
   }
-  drop.parentNode.insertBefore(kap, drop);
+  if (!KAPALI) drop.parentNode.insertBefore(kap, drop);
+  else if (!kartvizitTuru) {
+    var wa = D.createElement('p'); wa.className = 'tyok';
+    wa.innerHTML = 'Dosyanız yok mu? <a href="https://wa.me/905325237364?text=' + encodeURIComponent('Merhaba, baskı için tasarım desteği istiyorum.') + '" target="_blank" rel="noopener">WhatsApp\'tan yazın</a>, tasarımı birlikte hazırlayalım.';
+    drop.parentNode.insertBefore(wa, drop.nextSibling);
+  }
   var sonuc = $('dosyaSonuc') || $('pdfSonuc');
   if (sonuc) new MutationObserver(function () { // tasarlanan dosyada piksel bilgisi gösterilmez (vektör tasarım)
     if (!S.onayli || S.mod === 'dosya') return;
@@ -154,7 +162,8 @@
     if (m === 'dosya' && S.onayli) { S.onayli = null; dosyaTemizle(); }
     if (typeof window.ciz === 'function') { try { window.ciz(); } catch (e) {} } // alt ipucu seçilen yola göre güncellensin
   }
-  if (kartvizitTuru) {
+  if (KAPALI) { /* seçim yok: her zaman dosya yükleme */ }
+  else if (kartvizitTuru) {
     D.querySelectorAll('input[name=mod]').forEach(function (r) { r.addEventListener('change', function () {
       if (!r.checked) return;
       var ai = r.hasAttribute('data-ai');
