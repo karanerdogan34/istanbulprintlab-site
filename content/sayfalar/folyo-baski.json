@@ -1,12 +1,12 @@
 {
   "yol": "folyo-baski",
   "seo_baslik": "Baskılı Folyo ve Folyo Kesim — Fiyat Hesapla | IstanbulPrintLab",
-  "seo_aciklama": "Baskılı yapışkanlı folyo: duvar, vitrin, kapı ve düz yüzeyler için. Ölçünüzü girin, fiyatı anında hesaplayın. {{folyo}} ₺ + KDV / m²'den (KDV dahil {{folyo+kdv}} ₺); asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺.",
+  "seo_aciklama": "Baskılı yapışkanlı folyo: duvar, vitrin, kapı ve düz yüzeyler için. {{folyo}} ₺ + KDV / m²'den (KDV dahil {{folyo+kdv}} ₺), fiyatı anında hesaplayın.",
   "etiket": "Folyo ve cam",
   "baslik": "Baskılı folyo",
   "giris": "Duvar, vitrin, kapı ve düz yüzeyler için baskılı yapışkanlı folyo.",
   "neden": [
-    "Kadıköy'deki atölyemizde, makine parkurumuzla eksiksiz üretim",
+    "Kadıköy'deki atölyemizde Mimaki CJV200-160B ile üretim",
     "Numaralı teklif ve dijital prova; onayınız olmadan üretim başlamaz",
     "Türkiye'ye ve dünyaya gönderim"
   ],

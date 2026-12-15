@@ -620,6 +620,7 @@ def urun_semalari():
                   'availability': 'https://schema.org/InStock', 'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps}
         if kmp_bitis:
             teklif['priceValidUntil'] = kmp_bitis
+        teklif.update(tr_kargo_iade(F.get(kod) if kod else ({'kargo_yok': True} if 'dekupe' in yol else F.get('roll-up-baski') if yol == 'roll-up-baski' else None), F_genel))
         if kod and birim in ('MTK', 'MTR', 'tabaka'):
             teklif['eligibleTransactionVolume'] = {'@type': 'PriceSpecification', 'minPrice': '%.2f' % round(F_genel['asgari_baski'] * kdv, 2),
                                                    'priceCurrency': 'TRY', 'valueAddedTaxIncluded': True}
@@ -637,6 +638,27 @@ def urun_semalari():
         s = s.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(sema, ensure_ascii=False), 1)
         s = kisaca_ekle(s, kisaca_satirlari(yol, kod, F, C, F_genel))
         open(f, 'w', encoding='utf-8').write(s)
+
+
+def tr_kargo_iade(urun, G):
+    """Türkiye ürün teklifine kargo bilgisi (teslimat-ve-kargo ve iade-ve-degisim sayfalarıyla aynı kurallar).
+    Kargoyla gönderilmeyen ürünlerde (foreks, fotoblok) kargo satırı yazılmaz."""
+    # İade politikası bilerek eklenmedi: Google'da "iade yok" etiketi güveni düşürür (ChatGPT ve Gemini danışması, 15 Ara 2026)
+    ek = {}
+    if urun is not None and urun.get('kargo_yok'):
+        return ek
+    gun = lambda a, b: {'@type': 'QuantitativeValue', 'minValue': a, 'maxValue': b, 'unitCode': 'DAY'}
+    if urun is not None and urun.get('kargo_hep_ucretsiz'):  # kartvizit ve roll-up: hesaplayıcıda kargo her tutarda ücretsiz (motor.js ile aynı kural)
+        return dict(ek, shippingDetails={'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00', 'currency': 'TRY'},
+                                         'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
+                                         'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': gun(1, 2), 'transitTime': gun(1, 3)}})
+    ek['shippingDetails'] = {'@type': 'OfferShippingDetails',
+                             'shippingRate': {'@type': 'MonetaryAmount', 'value': '%.2f' % G.get('kargo_ucreti', 200), 'currency': 'TRY'},
+                             'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
+                             'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': gun(1, 2), 'transitTime': gun(1, 3)},
+                             'description': 'Türkiye içi: KDV dahil %s ₺ ve üzeri siparişlerde kargo ücretsiz, altında %s ₺.' % (
+                                 format(int(G.get('kargo_ucretsiz_esik', 3000)), ',').replace(',', '.'), int(G.get('kargo_ucreti', 200)))}
+    return ek
 
 
 def urun_gorseli(s, kod):
@@ -1079,6 +1101,9 @@ def main():
     print('Panelden sayfa düzeni işlemi (uygulanan, uygulanamayan):', panel_duzen.uygula(DIST))
     # yönetim paneli "Diller" ekranı: her dilde çevirisi eksik kalan metin sayısı
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
+    import sade_gorunum
+    print('Sade görünüm (noktalı diziler, etiketler, çizgili kutular) uygulanan sayfa:', sade_gorunum.uygula(DIST))
+    print('Tabela sayfalarında teklif formu ürünü:', tabela_formu())
     diller.isletme_sema(DIST)
     print('Yabancı dil ürün yapısal verisi:', yabanci_urun_semalari())
     print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())
@@ -1201,6 +1226,54 @@ def _dizinlenir(url):
     return not re.search(r'<meta name="robots" content="[^"]*noindex', s)
 
 
+TABELA_FORM = {'otel-tabelalari': ('Otel ve ofis yönlendirme tabelaları', 'ör. 40 oda tabelası, 12 yönlendirme'),
+               'yonlendirme-tabelalari': ('Otel ve ofis yönlendirme tabelaları', 'ör. 12 kat tabelası, 30 kapı tabelası'),
+               'pirinc-tabela': ('Pirinç tabela / kapı isimliği', 'ör. 40×20 cm, 3 adet')}
+
+
+def tabela_formu():
+    """Tabela sayfalarının teklif formunda ürün listesine tabela seçenekleri eklenir ve sayfanın ürünü seçili gelir
+    (önceden varsayılan "Sticker / etiket" geliyordu)."""
+    n = 0
+    for yol, (urun, ornek) in TABELA_FORM.items():
+        f = '%s/%s/index.html' % (DIST, yol)
+        if not os.path.exists(f):
+            continue
+        s = oku(f)
+        m = re.search(r'(<select name="urun" class="inp" id="qP">)(.*?)(</select>)', s, re.S)
+        if not m or urun in m.group(2):
+            continue
+        sec = ''.join('<option%s>%s</option>' % (' selected' if x == urun else '', x)
+                      for x in ('Pirinç tabela / kapı isimliği', 'Otel ve ofis yönlendirme tabelaları'))
+        ic = m.group(2).replace('<option>2027 ajanda takvim</option>', sec + '<option>2027 ajanda takvim</option>', 1)
+        s = s[:m.start()] + m.group(1) + ic + m.group(3) + s[m.end():]
+        s = s.replace('id="qS" placeholder="ör. 5×5 cm, 500 adet"', 'id="qS" placeholder="%s"' % ornek, 1)
+        yaz(f, s)
+        n += 1
+    return n
+
+
+def site_haritasi_tarih(degisen):
+    """Değişen sayfaların <lastmod> tarihi derleme günü olur; değişmeyenler canlı haritadaki tarihini korur
+    (böylece bir sonraki yayında eski tarihe geri dönmez). Canlı harita okunamazsa hiçbir tarihe dokunulmaz."""
+    import datetime
+    try:
+        with urllib.request.urlopen(SITE_ADRES + '/sitemap.xml', timeout=15) as r:
+            canli = dict(re.findall(r'<loc>([^<]*)</loc><lastmod>([^<]*)</lastmod>', r.read().decode('utf-8')))
+    except Exception:
+        return
+    bugun = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).strftime('%Y-%m-%d')
+    p = '%s/sitemap.xml' % DIST
+    def blok(m):
+        loc, tarih = m.group(1), m.group(2)
+        if loc in degisen:
+            tarih = bugun
+        elif canli.get(loc, '') > tarih:
+            tarih = canli[loc]
+        return '<loc>%s</loc><lastmod>%s</lastmod>' % (loc, tarih)
+    yaz(p, re.sub(r'<loc>([^<]*)</loc><lastmod>([^<]*)</lastmod>', blok, oku(p)))
+
+
 def indexnow_listesi():
     """Site haritasındaki her sayfanın özeti; canlı sitedeki özetle karşılaştırılır, değişen ve yeni adresler
     /indexnow/degisen.json'a yazılır (yayından sonra netlify/functions/deploy-succeeded.mjs bildirir)."""
@@ -1220,6 +1293,8 @@ def indexnow_listesi():
     except Exception:
         pass
     degisen = [u for u, h in ozet.items() if eski.get(u) != h]
+    if eski:  # canlı özet okunabildiyse: değişen sayfaların harita tarihi bugün olur
+        site_haritasi_tarih(set(degisen))
     os.makedirs('%s/indexnow' % DIST, exist_ok=True)
     yaz('%s/indexnow/ozet.json' % DIST, json.dumps(ozet))
     yaz('%s/indexnow/degisen.json' % DIST, json.dumps(degisen))

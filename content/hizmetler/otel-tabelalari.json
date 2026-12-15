@@ -1,0 +1,72 @@
+{
+  "yol": "otel-tabelalari",
+  "seo_baslik": "Otel Tabelaları İstanbul — Oda ve Yönlendirme | IstanbulPrintLab",
+  "seo_aciklama": "Otel oda numarası, suit kapı tabelası, kat ve yönlendirme tabelaları: pirinç, paslanmaz ve akrilik. Kadıköy'deki atölyemizde üretim, İstanbul'da montaj.",
+  "etiket": "Oteller için",
+  "baslik": "Otel tabelaları",
+  "giris": "Oda numaralarından suit kapı tabelalarına, kat ve asansör yönlendirmesinden toplantı salonu tabelasına kadar otelinizin bütün tabelalarını tek seferde, aynı düzende üretiyoruz.",
+  "neden": [
+    "Kadıköy'deki atölyemizde pirinç, paslanmaz, akrilik ve kompozit üretim",
+    "Bütün tabelalar kurumsal renginiz ve yazı tipinizle aynı düzende",
+    "Numaralı teklif ve dijital prova; onayınız olmadan üretim başlamaz",
+    "İstanbul içinde montaj kendi ekibimizle"
+  ],
+  "ozellikler": [
+    {
+      "ad": "Ürünler",
+      "deger": "Oda numarası, suit ve kapı tabelası, kat ve asansör yönlendirmesi, toplantı salonu, spa, WC, otopark ve acil çıkış tabelaları"
+    },
+    {
+      "ad": "Malzeme",
+      "deger": "Pirinç, paslanmaz, akrilik, kompozit, foreks"
+    },
+    {
+      "ad": "Montaj",
+      "deger": "İstanbul içinde kendi ekibimizle; montaj ücreti teklifte ayrı yazılır"
+    },
+    {
+      "ad": "Fiyat",
+      "deger": "Ölçü, adet, malzeme ve montaja göre teklifle; teklifler 7 gün geçerlidir"
+    }
+  ],
+  "fotolar": [
+    {
+      "gorsel": "/img/yon-kapi-numaralari.webp",
+      "aciklama": "Siyah zemin üzerine altın kabartma rakamlı oda tabelaları"
+    },
+    {
+      "gorsel": "/img/pirinc-yonlendirme.webp",
+      "aciklama": "Pirinç çerçeveli, duvardan çıkma Meeting Room yönlendirme tabelası"
+    },
+    {
+      "gorsel": "/img/yon-boyden.webp",
+      "aciklama": "Boyden suit kapı tabelası, pirinç askılı"
+    },
+    {
+      "gorsel": "/img/yon-suit-panosu.webp",
+      "aciklama": "Opal akrilik üzerine oklu suit yönlendirme panosu"
+    },
+    {
+      "gorsel": "/img/yon-ferko.webp",
+      "aciklama": "Mermer duvarda paslanmaz harflerle kat ve giriş yönlendirme tabelası"
+    }
+  ],
+  "sss": [
+    {
+      "soru": "Otelin bütün tabelalarını birlikte mi hazırlıyorsunuz?",
+      "cevap": "Evet. Oda, kat, asansör, toplantı salonu, WC, otopark ve acil çıkış tabelalarını kat planınıza göre bir liste hâlinde çıkarıyor, hepsini aynı düzende üretiyoruz."
+    },
+    {
+      "soru": "Hangi malzemeleri öneriyorsunuz?",
+      "cevap": "Lobi ve suit katlarında pirinç veya paslanmaz, koridor ve servis alanlarında akrilik ya da kompozit sık tercih edilir. Seçimi otelinizin tarzına ve bütçesine göre birlikte yaparız."
+    },
+    {
+      "soru": "Renovasyonda yalnızca birkaç tabelayı değiştirebilir misiniz?",
+      "cevap": "Evet. Mevcut tabelanızın fotoğrafını ve ölçüsünü gönderin, aynı görünümde yenisini üretelim."
+    },
+    {
+      "soru": "Fiyat nasıl belirleniyor?",
+      "cevap": "Ölçü, adet, malzeme ve montaja göre teklifle belirlenir. Tabela listesini veya kat planını WhatsApp'tan gönderin, numaralı teklifinizi hazırlayalım. Teklifler 7 gün geçerlidir."
+    }
+  ]
+}

@@ -15,7 +15,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .hero h1{font-family:Archivo,sans-serif;font-stretch:110%;font-weight:700;font-size:44px;line-height:1.02;letter-spacing:-.025em}
 .hero p.lead{color:var(--soft);max-width:640px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--soft);background:#fff}
+.chip{font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:8px;color:var(--soft);background:#fff}
 .chip.ink{background:var(--ink);color:#fff;border-color:var(--ink)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start;padding-bottom:64px}
 .step{border-top:1px solid var(--line);padding:26px 0}
