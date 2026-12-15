@@ -134,8 +134,10 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 @media (max-width:420px){#s-kg .fields{grid-template-columns:minmax(0,1fr)!important}}
 .line.kmp{color:#B61D0F;font-size:14px}.line.kmp small{display:block;color:var(--soft);font-size:12px}.line.kmp s{color:var(--soft)}
 
-/* George & Willy renkleri: butonlar kırmızı (12 Ara 2026) */
-.btn,.panel .btn{background:var(--kirmizi);border-color:var(--kirmizi);color:#FEFBF4}
-.btn:hover,.panel .btn:hover{background:var(--kirmizi2);border-color:var(--kirmizi2)}
-.btn.ghost,.panel .btn.ghost{background:#fff;color:var(--ink);border-color:var(--ink)}
+/* George & Willy renkleri (15 Ara 2026): ana butonlar koyu yeşil, kutuların içi krem; kırmızı yalnızca üst şeritte ve hata mesajlarında */
+.btn,.panel .btn{background:var(--ink);border-color:var(--ink);color:#FEFBF4}
+.btn:hover,.panel .btn:hover{background:#2E4737;border-color:#2E4737}
+.btn.ghost,.panel .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--ink)}
 .btn[disabled],.btn:disabled{background:#CED2C8;border-color:#CED2C8;color:#5A6E5D}
+.opt,.panel .opt,.panel .opt:has(input:checked),.chip,.chip-btn,aside.sum,.panel aside.sum,.mbar,label.f input{background:var(--paper)}
+.panel .line.big,.line.kmp{color:var(--ink)}
