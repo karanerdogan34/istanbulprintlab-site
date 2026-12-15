@@ -141,7 +141,7 @@
   if (!KAPALI) drop.parentNode.insertBefore(kap, drop);
   else if (!kartvizitTuru) {
     var wa = D.createElement('p'); wa.className = 'tyok';
-    wa.innerHTML = 'Dosyanız yok mu? <a href="https://wa.me/905325237364?text=' + encodeURIComponent('Merhaba, baskı için tasarım desteği istiyorum.') + '" target="_blank" rel="noopener">WhatsApp\'tan yazın</a>, tasarımı birlikte hazırlayalım.';
+    wa.innerHTML = 'Dosyanız yok mu? <a href="https://wa.me/905325237364?text=' + encodeURIComponent('Merhaba, ' + ((D.querySelector('h1') || {}).textContent || 'baskı').trim() + ' için tasarım desteği istiyorum.') + '" target="_blank" rel="noopener">WhatsApp\'tan yazın</a>, tasarımı birlikte hazırlayalım.';
     drop.parentNode.insertBefore(wa, drop.nextSibling);
   }
   var sonuc = $('dosyaSonuc') || $('pdfSonuc');
