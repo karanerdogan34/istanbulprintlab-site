@@ -339,7 +339,7 @@ DIL_ADLARI_EN = {'tr': 'Turkish', 'en': 'English', 'ru': 'Russian', 'ar': 'Arabi
 
 def isletme_sema(dist):
     diller_ = [DIL_ADLARI_EN[d] for d in TUM]
-    ek = ('"areaServed":{"@type":"Place","name":"Worldwide"},"knowsLanguage":%s,'
+    ek = ('"areaServed":[{"@type":"City","name":"Kadıköy"},{"@type":"City","name":"İstanbul"},{"@type":"Country","name":"Türkiye"},{"@type":"Place","name":"Worldwide"}],"knowsLanguage":%s,'
           '"contactPoint":{"@type":"ContactPoint","telephone":"+90 532 523 73 64","contactType":"customer service",'
           '"areaServed":"Worldwide","availableLanguage":%s},') % (json.dumps(TUM), json.dumps(diller_))
     for f in glob.glob('%s/**/*.html' % dist, recursive=True):

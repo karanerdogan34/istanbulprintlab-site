@@ -620,6 +620,7 @@ def urun_semalari():
                   'availability': 'https://schema.org/InStock', 'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps}
         if kmp_bitis:
             teklif['priceValidUntil'] = kmp_bitis
+        teklif.update(tr_kargo_iade(F.get(kod) if kod else ({'kargo_yok': True} if 'dekupe' in yol else None), F_genel))
         if kod and birim in ('MTK', 'MTR', 'tabaka'):
             teklif['eligibleTransactionVolume'] = {'@type': 'PriceSpecification', 'minPrice': '%.2f' % round(F_genel['asgari_baski'] * kdv, 2),
                                                    'priceCurrency': 'TRY', 'valueAddedTaxIncluded': True}
@@ -637,6 +638,28 @@ def urun_semalari():
         s = s.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(sema, ensure_ascii=False), 1)
         s = kisaca_ekle(s, kisaca_satirlari(yol, kod, F, C, F_genel))
         open(f, 'w', encoding='utf-8').write(s)
+
+
+def tr_kargo_iade(urun, G):
+    """Türkiye ürün teklifine kargo ve iade bilgisi (teslimat-ve-kargo ve iade-ve-degisim sayfalarıyla aynı kurallar).
+    Kargoyla gönderilmeyen ürünlerde (foreks, fotoblok) kargo satırı yazılmaz."""
+    ek = {'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'TR',
+                                      'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted',
+                                      'url': 'https://www.istanbulprintlab.com/iade-ve-degisim/'}}
+    if urun is not None and urun.get('kargo_yok'):
+        return ek
+    gun = lambda a, b: {'@type': 'QuantitativeValue', 'minValue': a, 'maxValue': b, 'unitCode': 'DAY'}
+    if urun is not None and urun.get('tur') == 'kartvizit':  # yalnızca kartvizitten oluşan siparişte kargo her tutarda ücretsiz
+        return dict(ek, shippingDetails={'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00', 'currency': 'TRY'},
+                                         'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
+                                         'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': gun(1, 2), 'transitTime': gun(1, 3)}})
+    ek['shippingDetails'] = {'@type': 'OfferShippingDetails',
+                             'shippingRate': {'@type': 'MonetaryAmount', 'value': '%.2f' % G.get('kargo_ucreti', 200), 'currency': 'TRY'},
+                             'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
+                             'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': gun(1, 2), 'transitTime': gun(1, 3)},
+                             'description': 'Türkiye içi: KDV dahil %s ₺ ve üzeri siparişlerde kargo ücretsiz, altında %s ₺.' % (
+                                 format(int(G.get('kargo_ucretsiz_esik', 3000)), ',').replace(',', '.'), int(G.get('kargo_ucreti', 200)))}
+    return ek
 
 
 def urun_gorseli(s, kod):
