@@ -620,7 +620,7 @@ def urun_semalari():
                   'availability': 'https://schema.org/InStock', 'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps}
         if kmp_bitis:
             teklif['priceValidUntil'] = kmp_bitis
-        teklif.update(tr_kargo_iade(F.get(kod) if kod else ({'kargo_yok': True} if 'dekupe' in yol else None), F_genel))
+        teklif.update(tr_kargo_iade(F.get(kod) if kod else ({'kargo_yok': True} if 'dekupe' in yol else F.get('roll-up-baski') if yol == 'roll-up-baski' else None), F_genel))
         if kod and birim in ('MTK', 'MTR', 'tabaka'):
             teklif['eligibleTransactionVolume'] = {'@type': 'PriceSpecification', 'minPrice': '%.2f' % round(F_genel['asgari_baski'] * kdv, 2),
                                                    'priceCurrency': 'TRY', 'valueAddedTaxIncluded': True}
@@ -648,7 +648,7 @@ def tr_kargo_iade(urun, G):
     if urun is not None and urun.get('kargo_yok'):
         return ek
     gun = lambda a, b: {'@type': 'QuantitativeValue', 'minValue': a, 'maxValue': b, 'unitCode': 'DAY'}
-    if urun is not None and urun.get('tur') == 'kartvizit':  # yalnızca kartvizitten oluşan siparişte kargo her tutarda ücretsiz
+    if urun is not None and urun.get('kargo_hep_ucretsiz'):  # kartvizit ve roll-up: hesaplayıcıda kargo her tutarda ücretsiz (motor.js ile aynı kural)
         return dict(ek, shippingDetails={'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00', 'currency': 'TRY'},
                                          'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
                                          'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': gun(1, 2), 'transitTime': gun(1, 3)}})
