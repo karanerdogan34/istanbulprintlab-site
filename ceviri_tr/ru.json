@@ -1650,5 +1650,6 @@
  "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "Рекомендация рассчитана только по размеру части 1; указанное количество люверсов применяется к каждому экземпляру каждой части.",
  "Japonya'dan orijinal Mimaki mürekkep · GREENGUARD Gold sertifikalı · Baskı öncesi dosya kontrolü": "Оригинальные чернила Mimaki из Японии · сертификат GREENGUARD Gold · Проверка файла перед печатью",
  "Bu dosya burada açılamadı. Logonuzu PNG, JPG, SVG veya PDF olarak kaydedip yeniden yükleyin. CDR veya EPS dosyanız varsa \"Dosyam hazır\" seçeneğiyle gönderebilirsiniz.": "Этот файл не удалось открыть здесь. Сохраните логотип в формате PNG, JPG, SVG или PDF и загрузите снова. Файл CDR или EPS можно отправить через вариант «Мой файл готов».",
- "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Необязательно · PNG, JPG, SVG или PDF"
+ "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Необязательно · PNG, JPG, SVG или PDF",
+ "Dosya çok büyük (en fazla 60 MB). Logonuzu daha küçük bir dosya olarak kaydedip yeniden yükleyin.": "Файл слишком большой (не более 60 МБ). Сохраните логотип в файл меньшего размера и загрузите снова."
 }

@@ -1650,5 +1650,6 @@
  "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "The suggestion is based on part 1's size only; the number of eyelets you enter applies to every piece of every part.",
  "Japonya'dan orijinal Mimaki mürekkep · GREENGUARD Gold sertifikalı · Baskı öncesi dosya kontrolü": "Original Mimaki ink from Japan · GREENGUARD Gold certified · File check before printing",
  "Bu dosya burada açılamadı. Logonuzu PNG, JPG, SVG veya PDF olarak kaydedip yeniden yükleyin. CDR veya EPS dosyanız varsa \"Dosyam hazır\" seçeneğiyle gönderebilirsiniz.": "This file could not be opened here. Save your logo as PNG, JPG, SVG or PDF and upload it again. If you have a CDR or EPS file, you can send it with the \"My file is ready\" option.",
- "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Optional · PNG, JPG, SVG or PDF"
+ "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Optional · PNG, JPG, SVG or PDF",
+ "Dosya çok büyük (en fazla 60 MB). Logonuzu daha küçük bir dosya olarak kaydedip yeniden yükleyin.": "The file is too large (60 MB max). Save your logo as a smaller file and upload it again."
 }

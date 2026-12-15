@@ -220,21 +220,36 @@
   // PNG/JPG dışındakiler baskıya uygun çözünürlükte PNG'ye çevrilir (en uzun kenar 3000 px).
   var GORSEL_KABUL = '.png,.jpg,.jpeg,.jfif,.webp,.gif,.heic,.heif,.svg,.pdf,.ai,image/png,image/jpeg,image/webp,image/svg+xml,application/pdf';
   var GORSEL_HATA = 'Bu dosya burada açılamadı. Logonuzu PNG, JPG, SVG veya PDF olarak kaydedip yeniden yükleyin. CDR veya EPS dosyanız varsa "Dosyam hazır" seçeneğiyle gönderebilirsiniz.';
+  var GORSEL_UZUN = 3000, GORSEL_ALAN = 12e6, GORSEL_MB = 60; // baskı PDF'i logoyu en fazla 3000 px kullanır; iPhone tuval sınırı için alan sınırı
+  var GORSEL_BUYUK = 'Dosya çok büyük (en fazla 60 MB). Logonuzu daha küçük bir dosya olarak kaydedip yeniden yükleyin.';
   function gorselTuru(f) {
     var ad = (f.name || '').toLowerCase(), uz = ad.slice(ad.lastIndexOf('.') + 1), t = (f.type || '').toLowerCase();
     if (t === 'application/pdf' || uz === 'pdf' || uz === 'ai') return 'pdf';
     if (t === 'image/svg+xml' || uz === 'svg') return 'svg';
-    if (/^image\//.test(t) || /^(png|jpe?g|jfif|webp|gif|heic|heif|bmp|avif)$/.test(uz)) return 'resim';
+    if (/^(png|jpe?g|jfif)$/.test(uz) || /^image\/(png|jpe?g|pjpeg)$/.test(t)) return 'dogrudan'; // PNG/JPG: tür boş ya da "image/jpg" gelse de
+    if (/^image\//.test(t) || /^(webp|gif|heic|heif|bmp|avif)$/.test(uz)) return 'resim';
     return '';
   }
-  function tuvaldenGorsel(cv, ad, oran, px) {
+  function olcuSinirla(w, h, buyut) { // uzun kenar en fazla GORSEL_UZUN, alan en fazla GORSEL_ALAN
+    var sc = GORSEL_UZUN / Math.max(w, h);
+    if (!buyut) sc = Math.min(1, sc);
+    sc = Math.min(sc, Math.sqrt(GORSEL_ALAN / (w * h)));
+    return {w: Math.max(1, Math.round(w * sc)), h: Math.max(1, Math.round(h * sc))};
+  }
+  function tuvaldenGorsel(cv, ad, oran) {
     return new Promise(function (ok, red) {
-      cv.toBlob(function (b) {
-        if (!b) return red(new Error(GORSEL_HATA));
-        var sc = Math.min(1, 1400 / Math.max(cv.width, cv.height)), k = D.createElement('canvas');
-        k.width = Math.max(1, Math.round(cv.width * sc)); k.height = Math.max(1, Math.round(cv.height * sc)); k.getContext('2d').drawImage(cv, 0, 0, k.width, k.height);
-        ok({url: URL.createObjectURL(b), kucuk: k.toDataURL('image/png'), oran: oran, ad: ad, px: px});
-      }, 'image/png');
+      try {
+        cv.toBlob(function (b) {
+          try {
+            if (!b) throw new Error('blob');
+            var sc = Math.min(1, 1400 / Math.max(cv.width, cv.height)), k = D.createElement('canvas');
+            k.width = Math.max(1, Math.round(cv.width * sc)); k.height = Math.max(1, Math.round(cv.height * sc)); k.getContext('2d').drawImage(cv, 0, 0, k.width, k.height);
+            var px = {w: cv.width, h: cv.height}, kucuk = k.toDataURL('image/png');
+            k.width = k.height = 0; cv.width = cv.height = 0; // iPhone'da belleği hemen bırak
+            ok({url: URL.createObjectURL(b), kucuk: kucuk, oran: oran, ad: ad, px: px});
+          } catch (e) { red(new Error(GORSEL_HATA)); }
+        }, 'image/png');
+      } catch (e) { red(new Error(GORSEL_HATA)); }
     });
   }
   function pdfjsAl() {
@@ -243,51 +258,69 @@
     if (!pdfjsAl.p) { pdfjsAl.p = dene(0); pdfjsAl.p.catch(function () { pdfjsAl.p = null; }); }
     return pdfjsAl.p;
   }
-  function pdfGorsel(f) { // PDF/AI'nin ilk sayfası, saydam zeminle
+  function pdfGorsel(f) { // PDF/AI'nin ilk sayfası, saydam zeminle; küçük sayfalar da büyütülerek 3000 px'e çizilir
     return f.arrayBuffer().then(function (veri) {
       return pdfjsAl().then(function (pdfjs) {
         return pdfjs.getDocument({data: veri, isEvalSupported: false}).promise.then(function (doc) {
           return doc.getPage(1).then(function (s) {
-            var v1 = s.getViewport({scale: 1}), sc = Math.min(8, 3000 / Math.max(v1.width, v1.height)), v = s.getViewport({scale: sc});
-            var cv = D.createElement('canvas'); cv.width = Math.round(v.width); cv.height = Math.round(v.height);
+            var v1 = s.getViewport({scale: 1}), o = olcuSinirla(v1.width, v1.height, true), v = s.getViewport({scale: o.w / v1.width});
+            var cv = D.createElement('canvas'); cv.width = o.w; cv.height = o.h;
             return s.render({canvasContext: cv.getContext('2d'), viewport: v, background: 'rgba(0,0,0,0)'}).promise.then(function () {
-              return tuvaldenGorsel(cv, f.name, v1.width / v1.height, {w: cv.width, h: cv.height});
+              return tuvaldenGorsel(cv, f.name, v1.width / v1.height);
             });
-          });
+          }).then(function (g) { try { doc.destroy(); } catch (e) {} return g; }, function (e) { try { doc.destroy(); } catch (x) {} throw e; });
         });
       });
     });
   }
-  function resimGorsel(f, tur, enBuyuk) {
+  function svgHazirla(f) { // ölçüsü yazılmamış SVG'ye viewBox'tan ölçü eklenir; yoksa tarayıcılar 0 ya da 300x150 sayar
+    return f.text().then(function (m) {
+      var d = new DOMParser().parseFromString(m, 'image/svg+xml'), k = d.documentElement;
+      if (!k || k.nodeName.toLowerCase() !== 'svg') throw new Error('svg');
+      var vb = (k.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number), w = parseFloat(k.getAttribute('width')), h = parseFloat(k.getAttribute('height'));
+      var vw = vb.length === 4 && vb[2] > 0 ? vb[2] : 0, vh = vb.length === 4 && vb[3] > 0 ? vb[3] : 0;
+      if (!(w > 0 && h > 0) || /%/.test((k.getAttribute('width') || '') + (k.getAttribute('height') || ''))) {
+        if (vw && vh) { w = vw; h = vh; } else { w = w > 0 ? w : 1000; h = h > 0 ? h : 1000; }
+      }
+      if (!vw || !vh) k.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      k.setAttribute('width', w); k.setAttribute('height', h);
+      if (!k.getAttribute('preserveAspectRatio')) k.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      return {blob: new Blob([new XMLSerializer().serializeToString(d)], {type: 'image/svg+xml'}), w: w, h: h};
+    });
+  }
+  function resimAc(kaynak, tur, f, enBuyuk, svgOlcu) {
     return new Promise(function (ok, red) {
-      var url = URL.createObjectURL(f), im = new Image();
+      var url = URL.createObjectURL(kaynak), im = new Image(), bitti = false;
+      function hata() { if (bitti) return; bitti = true; URL.revokeObjectURL(url); red(new Error(GORSEL_HATA)); }
       im.onload = function () {
-        var w = im.naturalWidth, h = im.naturalHeight;
-        if (tur === 'svg' && (!w || !h)) { w = 1000; h = 1000; } // ölçüsüz SVG
-        if (!w || !h) { URL.revokeObjectURL(url); return red(new Error(GORSEL_HATA)); }
-        var t = (f.type || '').toLowerCase();
-        if (tur === 'resim' && (t === 'image/png' || t === 'image/jpeg')) { // olduğu gibi kullanılır
-          var sc = Math.min(1, enBuyuk / Math.max(w, h)), cv = D.createElement('canvas');
-          cv.width = Math.round(w * sc); cv.height = Math.round(h * sc); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
-          return ok({url: url, kucuk: cv.toDataURL(t, 0.85), oran: w / h, ad: f.name, px: {w: w, h: h}});
-        }
-        // diğerleri PNG'ye çevrilir; SVG büyütülerek keskin kalır
-        var s2 = tur === 'svg' ? 3000 / Math.max(w, h) : Math.min(1, 3000 / Math.max(w, h)), c2 = D.createElement('canvas');
-        c2.width = Math.max(1, Math.round(w * s2)); c2.height = Math.max(1, Math.round(h * s2));
-        try { c2.getContext('2d').drawImage(im, 0, 0, c2.width, c2.height); } catch (e) { URL.revokeObjectURL(url); return red(new Error(GORSEL_HATA)); }
-        URL.revokeObjectURL(url);
-        tuvaldenGorsel(c2, f.name, w / h, {w: c2.width, h: c2.height}).then(ok, red);
+        try {
+          var w = svgOlcu ? svgOlcu.w : im.naturalWidth, h = svgOlcu ? svgOlcu.h : im.naturalHeight;
+          if (!w || !h) return hata();
+          if (tur === 'dogrudan') { // asıl dosya olduğu gibi kullanılır (baskı kalitesi korunur), yalnızca önizleme küçültülür
+            var sc = Math.min(1, enBuyuk / Math.max(w, h)), cv = D.createElement('canvas');
+            cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc)); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+            var png = /\.png$/i.test(f.name || '') || /png/i.test(f.type || ''), kucuk = cv.toDataURL(png ? 'image/png' : 'image/jpeg', 0.85);
+            cv.width = cv.height = 0; bitti = true;
+            return ok({url: url, kucuk: kucuk, oran: w / h, ad: f.name, px: {w: w, h: h}});
+          }
+          var o = olcuSinirla(w, h, tur === 'svg'), c2 = D.createElement('canvas');
+          c2.width = o.w; c2.height = o.h; c2.getContext('2d').drawImage(im, 0, 0, o.w, o.h);
+          bitti = true; URL.revokeObjectURL(url);
+          tuvaldenGorsel(c2, f.name, w / h).then(ok, red);
+        } catch (e) { hata(); }
       };
-      im.onerror = function () { URL.revokeObjectURL(url); red(new Error(GORSEL_HATA)); };
+      im.onerror = hata;
       im.src = url;
     });
   }
   function gorselOku(f, enBuyuk) {
     if (!f) return Promise.reject(new Error(GORSEL_HATA));
+    if (f.size > GORSEL_MB * 1048576) return Promise.reject(new Error(GORSEL_BUYUK));
     var tur = gorselTuru(f);
     if (!tur) return Promise.reject(new Error(GORSEL_HATA));
     if (tur === 'pdf') return pdfGorsel(f).catch(function () { throw new Error(GORSEL_HATA); });
-    return resimGorsel(f, tur, enBuyuk);
+    if (tur === 'svg') return svgHazirla(f).then(function (s) { return resimAc(s.blob, 'svg', f, enBuyuk, s); }).catch(function () { throw new Error(GORSEL_HATA); });
+    return resimAc(f, tur, f, enBuyuk);
   }
   function yukleKutusu(tur, baslik, alt) {
     var v = S[tur];
@@ -297,7 +330,8 @@
     kok.querySelectorAll('input[data-tg]').forEach(function (inp) {
       inp.addEventListener('change', function () {
         var tur = inp.getAttribute('data-tg');
-        gorselOku(inp.files[0], 1400).then(function (g) { S[tur] = g; sonra(); }, function (e) { alert(e.message); });
+        var dosya = inp.files[0]; inp.value = ''; // aynı dosya yeniden seçilebilsin
+        gorselOku(dosya, 1400).then(function (g) { S[tur] = g; sonra(); }, function (e) { alert(e.message); });
       });
     });
   }
