@@ -1648,5 +1648,7 @@
  "Genişliği, yüksekliği ve adedi girin.": "أدخل العرض والارتفاع والكمية.",
  "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "يُطبَّق عدد الحلقات المعدنية بالتساوي على كل قطعة من كل جزء.",
  "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "يعتمد الاقتراح على مقاس الجزء 1 فقط؛ يُطبَّق عدد الحلقات المعدنية الذي تدخله على كل قطعة من كل جزء.",
- "Japonya'dan orijinal Mimaki mürekkep · GREENGUARD Gold sertifikalı · Baskı öncesi dosya kontrolü": "حبر Mimaki أصلي من اليابان · معتمد GREENGUARD Gold · فحص الملف قبل الطباعة"
+ "Japonya'dan orijinal Mimaki mürekkep · GREENGUARD Gold sertifikalı · Baskı öncesi dosya kontrolü": "حبر Mimaki أصلي من اليابان · معتمد GREENGUARD Gold · فحص الملف قبل الطباعة",
+ "Bu dosya burada açılamadı. Logonuzu PNG, JPG, SVG veya PDF olarak kaydedip yeniden yükleyin. CDR veya EPS dosyanız varsa \"Dosyam hazır\" seçeneğiyle gönderebilirsiniz.": "تعذّر فتح هذا الملف هنا. احفظ شعارك بصيغة PNG أو JPG أو SVG أو PDF ثم ارفعه مرة أخرى. إذا كان لديك ملف CDR أو EPS يمكنك إرساله عبر خيار «ملفي جاهز».",
+ "İsteğe bağlı · PNG, JPG, SVG veya PDF": "اختياري · PNG أو JPG أو SVG أو PDF"
 }

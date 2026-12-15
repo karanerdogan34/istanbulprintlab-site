@@ -215,22 +215,83 @@
   };
 
   // ---- görsel yükleme (logo / fotoğraf)
-  function gorselOku(f, enBuyuk) {
+  // Logo/fotoğraf: PNG, JPG, WEBP, GIF, HEIC (tarayıcı açabiliyorsa), SVG, PDF ve PDF uyumlu AI kabul edilir.
+  // Dosya türü bazı bilgisayarlarda boş ya da "image/jpg" geldiği için uzantıya da bakılır.
+  // PNG/JPG dışındakiler baskıya uygun çözünürlükte PNG'ye çevrilir (en uzun kenar 3000 px).
+  var GORSEL_KABUL = '.png,.jpg,.jpeg,.jfif,.webp,.gif,.heic,.heif,.svg,.pdf,.ai,image/png,image/jpeg,image/webp,image/svg+xml,application/pdf';
+  var GORSEL_HATA = 'Bu dosya burada açılamadı. Logonuzu PNG, JPG, SVG veya PDF olarak kaydedip yeniden yükleyin. CDR veya EPS dosyanız varsa "Dosyam hazır" seçeneğiyle gönderebilirsiniz.';
+  function gorselTuru(f) {
+    var ad = (f.name || '').toLowerCase(), uz = ad.slice(ad.lastIndexOf('.') + 1), t = (f.type || '').toLowerCase();
+    if (t === 'application/pdf' || uz === 'pdf' || uz === 'ai') return 'pdf';
+    if (t === 'image/svg+xml' || uz === 'svg') return 'svg';
+    if (/^image\//.test(t) || /^(png|jpe?g|jfif|webp|gif|heic|heif|bmp|avif)$/.test(uz)) return 'resim';
+    return '';
+  }
+  function tuvaldenGorsel(cv, ad, oran, px) {
     return new Promise(function (ok, red) {
-      if (!f || !/^image\/(png|jpeg)$/.test(f.type)) return red(new Error('Yalnızca PNG veya JPG yükleyin.'));
+      cv.toBlob(function (b) {
+        if (!b) return red(new Error(GORSEL_HATA));
+        var sc = Math.min(1, 1400 / Math.max(cv.width, cv.height)), k = D.createElement('canvas');
+        k.width = Math.max(1, Math.round(cv.width * sc)); k.height = Math.max(1, Math.round(cv.height * sc)); k.getContext('2d').drawImage(cv, 0, 0, k.width, k.height);
+        ok({url: URL.createObjectURL(b), kucuk: k.toDataURL('image/png'), oran: oran, ad: ad, px: px});
+      }, 'image/png');
+    });
+  }
+  function pdfjsAl() {
+    var kaynak = ['/siparis/kutuphane/pdfjs-4.10.38/', 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/'];
+    function dene(i) { return import(kaynak[i] + 'pdf.min.mjs').then(function (m) { m.GlobalWorkerOptions.workerSrc = kaynak[i] + 'pdf.worker.min.mjs'; return m; }, function (e) { if (i + 1 < kaynak.length) return dene(i + 1); throw e; }); }
+    if (!pdfjsAl.p) { pdfjsAl.p = dene(0); pdfjsAl.p.catch(function () { pdfjsAl.p = null; }); }
+    return pdfjsAl.p;
+  }
+  function pdfGorsel(f) { // PDF/AI'nin ilk sayfası, saydam zeminle
+    return f.arrayBuffer().then(function (veri) {
+      return pdfjsAl().then(function (pdfjs) {
+        return pdfjs.getDocument({data: veri, isEvalSupported: false}).promise.then(function (doc) {
+          return doc.getPage(1).then(function (s) {
+            var v1 = s.getViewport({scale: 1}), sc = Math.min(8, 3000 / Math.max(v1.width, v1.height)), v = s.getViewport({scale: sc});
+            var cv = D.createElement('canvas'); cv.width = Math.round(v.width); cv.height = Math.round(v.height);
+            return s.render({canvasContext: cv.getContext('2d'), viewport: v, background: 'rgba(0,0,0,0)'}).promise.then(function () {
+              return tuvaldenGorsel(cv, f.name, v1.width / v1.height, {w: cv.width, h: cv.height});
+            });
+          });
+        });
+      });
+    });
+  }
+  function resimGorsel(f, tur, enBuyuk) {
+    return new Promise(function (ok, red) {
       var url = URL.createObjectURL(f), im = new Image();
       im.onload = function () {
-        var sc = Math.min(1, enBuyuk / Math.max(im.naturalWidth, im.naturalHeight)), cv = D.createElement('canvas');
-        cv.width = Math.round(im.naturalWidth * sc); cv.height = Math.round(im.naturalHeight * sc); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
-        ok({url: url, kucuk: cv.toDataURL(f.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.85), oran: im.naturalWidth / im.naturalHeight, ad: f.name, px: {w: im.naturalWidth, h: im.naturalHeight}});
+        var w = im.naturalWidth, h = im.naturalHeight;
+        if (tur === 'svg' && (!w || !h)) { w = 1000; h = 1000; } // ölçüsüz SVG
+        if (!w || !h) { URL.revokeObjectURL(url); return red(new Error(GORSEL_HATA)); }
+        var t = (f.type || '').toLowerCase();
+        if (tur === 'resim' && (t === 'image/png' || t === 'image/jpeg')) { // olduğu gibi kullanılır
+          var sc = Math.min(1, enBuyuk / Math.max(w, h)), cv = D.createElement('canvas');
+          cv.width = Math.round(w * sc); cv.height = Math.round(h * sc); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+          return ok({url: url, kucuk: cv.toDataURL(t, 0.85), oran: w / h, ad: f.name, px: {w: w, h: h}});
+        }
+        // diğerleri PNG'ye çevrilir; SVG büyütülerek keskin kalır
+        var s2 = tur === 'svg' ? 3000 / Math.max(w, h) : Math.min(1, 3000 / Math.max(w, h)), c2 = D.createElement('canvas');
+        c2.width = Math.max(1, Math.round(w * s2)); c2.height = Math.max(1, Math.round(h * s2));
+        try { c2.getContext('2d').drawImage(im, 0, 0, c2.width, c2.height); } catch (e) { URL.revokeObjectURL(url); return red(new Error(GORSEL_HATA)); }
+        URL.revokeObjectURL(url);
+        tuvaldenGorsel(c2, f.name, w / h, {w: c2.width, h: c2.height}).then(ok, red);
       };
-      im.onerror = function () { red(new Error('Görsel okunamadı.')); };
+      im.onerror = function () { URL.revokeObjectURL(url); red(new Error(GORSEL_HATA)); };
       im.src = url;
     });
   }
+  function gorselOku(f, enBuyuk) {
+    if (!f) return Promise.reject(new Error(GORSEL_HATA));
+    var tur = gorselTuru(f);
+    if (!tur) return Promise.reject(new Error(GORSEL_HATA));
+    if (tur === 'pdf') return pdfGorsel(f).catch(function () { throw new Error(GORSEL_HATA); });
+    return resimGorsel(f, tur, enBuyuk);
+  }
   function yukleKutusu(tur, baslik, alt) {
     var v = S[tur];
-    return '<label class="drop' + (v ? ' var' : '') + '"><input type="file" accept=".png,.jpg,.jpeg" data-tg="' + tur + '"><b>' + (v ? esc(v.ad) + ' eklendi' : baslik) + '</b><span class="small">' + (v ? 'Değiştirmek için tıklayın' : alt) + '</span></label>';
+    return '<label class="drop' + (v ? ' var' : '') + '"><input type="file" accept="' + GORSEL_KABUL + '" data-tg="' + tur + '"><b>' + (v ? esc(v.ad) + ' eklendi' : baslik) + '</b><span class="small">' + (v ? 'Değiştirmek için tıklayın' : alt) + '</span></label>';
   }
   function yukleBagla(kok, sonra) {
     kok.querySelectorAll('input[data-tg]').forEach(function (inp) {
@@ -344,7 +405,7 @@
   }
   function yukleDugme(tur, ad) {
     var v = S[tur];
-    return '<label class="tyukle"><input type="file" accept=".png,.jpg,.jpeg" data-tg="' + tur + '" hidden>' + (v ? '✓ ' + esc(v.ad.length > 18 ? v.ad.slice(0, 16) + '…' : v.ad) : '+ ' + ad) + '</label>';
+    return '<label class="tyukle"><input type="file" accept="' + GORSEL_KABUL + '" data-tg="' + tur + '" hidden>' + (v ? '✓ ' + esc(v.ad.length > 18 ? v.ad.slice(0, 16) + '…' : v.ad) : '+ ' + ad) + '</label>';
   }
   // Sunucu hata kodlarının müşteriye görünen metni (sayfanın diline çevrilir)
   var HATA = {
@@ -463,7 +524,7 @@
       (KOD === 'folyo-yazi-kesim' ? '' : '<div><p class="small" style="margin:0 0 6px">Renk</p><div class="tpal">' + PALET.map(function (pl, i) { return '<label><input type="radio" name="sfP" value="' + i + '"' + (i === SF.palet ? ' checked' : '') + '><span>' + pl.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span></label>'; }).join('') + '</div></div>') +
       '<div><p class="small" style="margin:0 0 6px">Yazı tipi</p><div class="tpal">' + SFONT.map(function (fn) { return '<label><input type="radio" name="sfF" value="' + fn[0] + '"' + (fn[0] === SF.font ? ' checked' : '') + '><span style="width:auto;padding:4px 10px;align-items:center;border-color:var(--line);font-family:\'' + fn[0] + '\'">' + fn[1] + '</span></label>'; }).join('') + '</div></div>' +
       '<div><p class="small" style="margin:0 0 6px">Yazı boyu</p><div class="tpal">' + ['Küçük', 'Normal', 'Büyük'].map(function (t, i) { return '<label><input type="radio" name="sfY" value="' + i + '"' + (i === SF.boy ? ' checked' : '') + '><span style="width:auto;padding:4px 10px;align-items:center;border-color:var(--line)">' + t + '</span></label>'; }).join('') + '</div></div></div>' +
-      '<div class="tek">' + yukleKutusu('logo', 'Logonuz varsa ekleyin', 'İsteğe bağlı · PNG veya JPG') + '</div>' +
+      '<div class="tek">' + yukleKutusu('logo', 'Logonuz varsa ekleyin', 'İsteğe bağlı · PNG, JPG, SVG veya PDF') + '</div>' +
       '<div class="tgrid" id="sfGrid"></div><div class="tsablonbuyuk" id="sfBuyuk"></div><button type="button" class="tbtn" id="sfOnay">Bu şablonla devam et</button>' +
       '<p class="small" style="margin:0">Önizlemede filigran vardır; ödemeden sonra tasarımınız filigransız basılır.</p></div>';
     function grid() {
