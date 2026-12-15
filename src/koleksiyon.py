@@ -23,7 +23,7 @@ STIL = """<style id="kol-css">
 .kol-ok{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:6px;border:0;background:rgba(254,251,244,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .15s ease;padding:0}
 .kol-ok.sol{left:8px}.kol-ok.sag{right:8px}
 .kol-kart:hover .kol-ok,.kol-kart:focus-within .kol-ok{opacity:1}
-@media (hover:none){.kol-ok{opacity:1;width:30px;height:30px}}
+@media (hover:none){.kol-ok{opacity:1;width:36px;height:36px;background:transparent}.kol-ok::before{content:"";position:absolute;inset:6px;border-radius:5px;background:rgba(254,251,244,.9)}.kol-ok svg{position:relative;width:12px;height:12px}}
 .kol-ok:focus-visible{outline:2px solid var(--ink);outline-offset:2px;opacity:1}
 .kol-nokta{position:absolute;left:10px;bottom:10px;display:flex;gap:5px}
 .kol-nokta i{width:6px;height:6px;border-radius:50%;background:rgba(254,251,244,.6)}
@@ -35,6 +35,7 @@ STIL = """<style id="kol-css">
 .kol-rehber h2{font-size:28px;margin:0 0 12px}
 .kol-rehber h3{font-size:19px;margin:28px 0 6px}
 .kol-rehber p{margin:0 0 10px;line-height:1.6}
+.kol-rehber a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .kol-sss{margin-top:56px;max-width:820px}
 .kol-sss h2{font-size:28px;margin:0 0 8px}
 @media (prefers-reduced-motion:reduce){.kol-ph img,.kol-ok{transition:none}}
@@ -54,7 +55,7 @@ document.querySelectorAll('.kol-kart').forEach(function(k){
 });
 var s=document.getElementById('kol-sirala');if(s)s.addEventListener('change',function(){
  var g=document.querySelector('.kol-grid'),ks=[].slice.call(g.children);
- ks.sort(function(a,b){if(s.value==='artan')return a.dataset.fiyat-b.dataset.fiyat;if(s.value==='azalan')return b.dataset.fiyat-a.dataset.fiyat;return a.dataset.sira-b.dataset.sira});
+ ks.sort(function(a,b){if(s.value==='ad')return a.querySelector('.kol-ad').textContent.localeCompare(b.querySelector('.kol-ad').textContent,'tr');return a.dataset.sira-b.dataset.sira});
  ks.forEach(function(k){g.appendChild(k)});
 });
 })();</script>"""
@@ -99,7 +100,7 @@ def sayfa(baslik, giris, kartlar, rehber_html, sss):
     sss_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(s), E(c)) for s, c in sss)
     return ('%s\n<section class="wrap" style="padding-top:20px;padding-bottom:88px">\n'
             '<div class="kol-bas"><div><h1>%s</h1><p class="lead" style="margin-top:8px;max-width:680px">%s</p></div>'
-            '<label class="kol-sirala">Sırala <select id="kol-sirala"><option value="onerilen">Önerilen</option><option value="artan">Fiyat: düşükten yükseğe</option><option value="azalan">Fiyat: yüksekten düşüğe</option></select></label></div>\n'
+            '<label class="kol-sirala">Sırala <select id="kol-sirala"><option value="onerilen">Önerilen</option><option value="ad">Ada göre (A–Z)</option></select></label></div>\n'
             '<div class="kol-grid">\n%s\n</div>\n<div class="kol-rehber">%s</div>\n'
             '<div class="kol-sss faq"><h2>Sık sorulanlar</h2>%s</div>\n</section>\n%s') % (
         STIL, E(baslik), E(giris), '\n'.join(kartlar), rehber_html, sss_html, JS)
@@ -108,15 +109,15 @@ def sayfa(baslik, giris, kartlar, rehber_html, sss):
 BASKI_REHBER = """<h2>Hangi baskı ne için?</h2>
 <p>Ne yapacağınızı seçin, size uygun baskıyı bulun.</p>
 <h3>Cama, duvara, araca yapışacaksa</h3>
-<p><b>Folyo baskı</b> vitrin, duvar ve araç için. İçeriden dışarıyı görmek istiyorsanız <b>one way vision</b>; sadece yazı veya logo kesilecekse <b>folyo yazı kesim</b>.</p>
+<p><a href="/folyo-baski/"><b>Folyo baskı</b></a> vitrin, duvar ve araç için. İçeriden dışarıyı görmek istiyorsanız <a href="/one-way-vision/"><b>one way vision</b></a>; sadece yazı veya logo kesilecekse <a href="/folyo-yazi-kesim/"><b>folyo yazı kesim</b></a>.</p>
 <h3>Ürüne, kutuya, şişeye yapışacaksa</h3>
-<p><b>Sticker ve etiket</b> kesimli tek tek çıkartmalar için. Bardak, kutu, kalem gibi sert yüzeylere <b>UV DTF</b>; tişört ve kumaşa <b>sıcak DTF</b>.</p>
+<p><a href="/sticker-baski/"><b>Sticker ve etiket</b></a> kesimli tek tek çıkartmalar için. Bardak, kutu, kalem gibi sert yüzeylere <a href="/soguk-dtf-baski/"><b>UV DTF</b></a>; tişört ve kumaşa <a href="/sicak-dtf-baski/"><b>sıcak DTF</b></a>.</p>
 <h3>Dışarıda asılacaksa</h3>
-<p>Cephe, iskele ve bina önü için <b>branda</b>; rüzgârın çok olduğu yüksek yerlerde delikli <b>mesh</b>. Kısa süreli duyurular için ucuz <b>afiş</b>.</p>
+<p>Cephe, iskele ve bina önü için <a href="/branda-baski/"><b>branda</b></a>; rüzgârın çok olduğu yüksek yerlerde delikli <a href="/mesh-branda/"><b>mesh</b></a>. Kısa süreli duyurular için ekonomik <a href="/afis-baski/"><b>afiş</b></a>.</p>
 <h3>İçeride duracaksa</h3>
-<p>Duvar süsü için <b>poster</b>; sert, dik duran levha için <b>foreks</b>; şekilli kesilmiş ayaklı figür için <b>fotoblok</b>. Odanın tüm duvarı için <b>duvar kağıdı</b>.</p>
+<p>Duvar süsü için <a href="/poster-baski/"><b>poster</b></a>; sert, dik duran levha için <a href="/foreks-baski/"><b>foreks</b></a>; şekilli kesilmiş ayaklı figür için <a href="/fotoblok-baski/"><b>fotoblok</b></a>. Odanın tüm duvarı için <a href="/duvar-kagidi-baski/"><b>duvar kağıdı</b></a>.</p>
 <h3>Elden ele verilecekse</h3>
-<p><b>Kartvizit</b> ve <b>davetiye</b>.</p>"""
+<p><a href="/kartvizit-baski/"><b>Kartvizit</b></a> ve <a href="/davetiye-baski/"><b>davetiye</b></a>.</p>"""
 
 BASKI_SSS = [
     ('Fiyat nasıl hesaplanıyor?', 'Ürüne dokunun, ölçünüzü ve adedinizi yazın; fiyat anında ekranda çıkar. Gördüğünüz fiyatlar KDV hariçtir.'),

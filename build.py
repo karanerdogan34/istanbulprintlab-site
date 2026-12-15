@@ -258,10 +258,10 @@ def baski_koleksiyon():
         not_ = 'Kargo yok · atölyeden teslim veya nakliye' if F[kod].get('kargo_yok') else ''
         kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_))
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Baskı</div>\n' + K.sayfa(
-        'Baskı', 'Ürününüzü seçin, ölçünüzü yazın, fiyatınızı anında görün. Kadıköy\'deki atölyemizde basılır, 1–2 iş gününde kargoda.',
+        'Baskı', 'Ürününüzü seçin, ölçünüzü yazın, fiyatınızı anında görün. Kadıköy\'deki atölyemizde basılır; kargoyla gönderilen standart işler 1–2 iş gününde kargoda.',
         kartlar, K.BASKI_REHBER, K.BASKI_SSS)
     yaz('%s/baski/index.html' % DIST, kabuk(oku('site/afis-baski/index.html'), '/baski/', 'Baskı Ürünleri: Folyo, Sticker, Branda, Poster | IstanbulPrintLab',
-        'Folyo, sticker, branda, poster, foreks ve daha fazlası. Ölçünüzü yazın, fiyatı anında görün; Kadıköy atölyemizde basılır, 1–2 iş gününde kargoda.', 'Baskı', ana))
+        'Folyo, sticker, branda, poster, foreks ve daha fazlası. Ölçünüzü yazın, fiyatı anında görün; Kadıköy atölyemizde basılır; standart işler 1–2 iş gününde kargoda.', 'Baskı', ana))
     sm = oku('%s/sitemap.xml' % DIST)
     if '/baski/<' not in sm:
         yaz('%s/sitemap.xml' % DIST, sm.replace('</urlset>', '  <url><loc>https://www.istanbulprintlab.com/baski/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n</urlset>'))
