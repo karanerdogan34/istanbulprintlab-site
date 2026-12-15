@@ -1648,5 +1648,9 @@
  "Genişliği, yüksekliği ve adedi girin.": "Introduzca el ancho, el alto y la cantidad.",
  "Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.": "El número de ojales se aplica por igual a cada unidad de cada parte.",
  "Öneri yalnızca 1. parçanın ölçüsüne göredir; yazdığınız kuşgözü sayısı tüm parçaların her adedine uygulanır.": "La sugerencia se basa solo en el tamaño de la parte 1; el número de ojales que indique se aplica a cada unidad de cada parte.",
- "Japonya'dan orijinal Mimaki mürekkep · GREENGUARD Gold sertifikalı · Baskı öncesi dosya kontrolü": "Tinta Mimaki original de Japón · certificada GREENGUARD Gold · Revisión del archivo antes de imprimir"
+ "Japonya'dan orijinal Mimaki mürekkep · GREENGUARD Gold sertifikalı · Baskı öncesi dosya kontrolü": "Tinta Mimaki original de Japón · certificada GREENGUARD Gold · Revisión del archivo antes de imprimir",
+ "Bu dosya burada açılamadı. Logonuzu PNG, JPG, SVG veya PDF olarak kaydedip yeniden yükleyin. CDR veya EPS dosyanız varsa \"Dosyam hazır\" seçeneğiyle gönderebilirsiniz.": "No se pudo abrir este archivo aquí. Guarde su logotipo como PNG, JPG, SVG o PDF y vuelva a subirlo. Si tiene un archivo CDR o EPS, puede enviarlo con la opción «Mi archivo está listo».",
+ "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Opcional · PNG, JPG, SVG o PDF",
+ "Dosya çok büyük (en fazla 60 MB). Logonuzu daha küçük bir dosya olarak kaydedip yeniden yükleyin.": "El archivo es demasiado grande (máx. 60 MB). Guarde su logotipo en un archivo más pequeño y vuelva a subirlo.",
+ "PNG (şeffaf zeminli), JPG, SVG veya PDF": "PNG (fondo transparente), JPG, SVG o PDF"
 }

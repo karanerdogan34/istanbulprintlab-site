@@ -105,7 +105,7 @@ __CSS__
      <label class="f">Web sitesi<input id="k_web" maxlength="40" placeholder="ör. www.firma.com"></label>
      <label class="f" style="grid-column:1/-1">Adres<input id="k_adres" maxlength="80" placeholder="ör. Caferağa Mah. Moda Cad. No:1 Kadıköy / İstanbul"></label>
     </div>
-    <label class="drop" style="margin-top:14px;padding:16px"><input type="file" id="logo" accept=".png,.jpg,.jpeg"><b>Logo ekleyin (isteğe bağlı)</b><span class="small">PNG (şeffaf zeminli) veya JPG</span></label>
+    <label class="drop" style="margin-top:14px;padding:16px"><input type="file" id="logo" accept=".png,.jpg,.jpeg,.jfif,.webp,.gif,.heic,.heif,.svg,.pdf,.ai,image/png,image/jpeg,image/webp,image/svg+xml,application/pdf"><b>Logo ekleyin (isteğe bağlı)</b><span class="small">PNG (şeffaf zeminli), JPG, SVG veya PDF</span></label>
     <div id="logoNot"></div>
     <div class="err" id="sErr"></div>
     <p class="hint" style="margin:18px 0 8px">Önizleme (85 × 55 mm)</p>
@@ -321,7 +321,9 @@ function ciz(){
 }
 $('f').addEventListener('input', function(e){ if (e.target.id && e.target.id.indexOf('k_')===0) tplCiz(); ciz(); });
 $('f').addEventListener('change', function(e){ if (e.target.name==='renk' || e.target.name==='zemin' || e.target.name==='font') tplCiz(); ciz(); });
-$('logo').addEventListener('change', function(e){ var f=e.target.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){ var im=new Image(); im.onload=function(){ logoPx=Math.max(im.naturalWidth, im.naturalHeight); logoURL=rd.result; tplCiz(); ciz(); }; im.src=rd.result; }; rd.readAsDataURL(f); });
+$('logo').addEventListener('change', function(e){ var f=e.target.files[0]; if(!f) return; e.target.value='';
+  if (window.IPLGorselOku) { window.IPLGorselOku(f, 1400).then(function(g){ logoPx=Math.max(g.px.w, g.px.h); logoURL=g.url; tplCiz(); ciz(); }, function(er){ alert(er.message); }); return; }
+  var rd=new FileReader(); rd.onload=function(){ var im=new Image(); im.onload=function(){ logoPx=Math.max(im.naturalWidth, im.naturalHeight); logoURL=rd.result; tplCiz(); ciz(); }; im.src=rd.result; }; rd.readAsDataURL(f); });
 // Baskı PDF'i: önizlemedeki kartvizit, yazılar konturlu, 91 × 61 mm (3 mm taşma) olarak üretilir
 var baskiPDF = null;
 function pdfUret(){
