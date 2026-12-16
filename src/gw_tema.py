@@ -95,6 +95,34 @@ body.uf .gw-404{text-align:center;padding:90px 0 110px}
 body.uf .gw-404 h1{margin:0 0 14px}
 body.uf .gw-404 p{margin:0 0 18px}
 body.uf .gw-404 a{color:#3E5843;text-decoration:underline;text-underline-offset:3px}
+body.uf .gw-ara-btn{position:relative}
+@media (max-width:999.98px){body.uf .gw-ara-btn{position:absolute;left:64px;top:50%;transform:translateY(-50%)}}
+body.uf .gw-ara{position:fixed;inset:0;z-index:120;display:none}
+body.uf .gw-ara.acik{display:block}
+body.uf .gw-ara-kar{position:absolute;inset:0;background:rgba(0,0,0,.3)}
+body.uf .gw-ara-pan{position:relative;background:#FEFBF4;padding:28px 0 32px;max-height:88vh;overflow-y:auto;animation:gwAraIn .25s ease}
+@keyframes gwAraIn{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+body.uf .gw-ara-ic{max-width:1200px;margin:0 auto;padding:0 30px}
+body.uf .gw-ara-sat{display:flex;gap:12px;align-items:center}
+body.uf .gw-ara-sat input{flex:1;min-width:0;font:inherit;font-size:16px;padding:14px 18px;border:0;border-radius:3px;background:#EFEDE6;color:#3E5843}
+body.uf .gw-ara-sat input:focus-visible{outline:2px solid #3E5843;outline-offset:0}
+body.uf .gw-ara-kapat{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#3E5843;cursor:pointer}
+body.uf .gw-ara-bas{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 14px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+body.uf .gw-ara-bas a{color:#3E5843;text-decoration:underline;text-underline-offset:3px;letter-spacing:0;text-transform:none;font-size:15px}
+body.uf .gw-ara-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+@media (max-width:767.98px){body.uf .gw-ara-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}body.uf .gw-ara-ic{padding:0 16px}}
+body.uf .gw-ara-grid a{display:block;color:#3E5843;text-decoration:none;min-width:0}
+body.uf .gw-ara-grid .ph{display:block;aspect-ratio:1/1;background:#FAF2E6;overflow:hidden}
+body.uf .gw-ara-grid img{width:100%;height:100%;object-fit:cover;display:block}
+body.uf .gw-ara-grid .ad{display:block;margin-top:8px;font-size:15px}
+body.uf .gw-ara-grid .ac{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#5A6E5D;margin-top:2px}
+body.uf .gw-ara-grid .fy{display:block;font-weight:700;font-size:14px;margin-top:4px}
+body.uf .gw-ara-yok{margin:20px 0 0;font-size:15px}
+body.uf .gw-ara-nok{display:flex;gap:6px;justify-content:center;margin:26px 0}
+body.uf .gw-ara-nok i{width:7px;height:7px;border-radius:50%;background:#3E5843;animation:gwNok 1s infinite ease-in-out}
+body.uf .gw-ara-nok i:nth-child(2){animation-delay:.15s}body.uf .gw-ara-nok i:nth-child(3){animation-delay:.3s}
+@keyframes gwNok{0%,80%,100%{opacity:.2}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){body.uf .gw-ara-pan,body.uf .gw-ara-nok i{animation:none}}
 </style>"""
 
 JS = """<script id="gw-js">(function(){
@@ -125,6 +153,29 @@ function sepetSay(){var n=0;try{var v=JSON.parse(localStorage.getItem('ipl_sepet
  document.querySelectorAll('.gw-sepet').forEach(function(a){var b=a.querySelector('.gw-sepet-n');if(b){b.textContent=n;b.hidden=!n}a.setAttribute('aria-label',n?'Sepet, '+n+' ürün':'Sepet')})}
 sepetSay();window.addEventListener('storage',sepetSay);window.addEventListener('ipl-sepet',sepetSay);
 window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.ipl==='sepet')sepetSay()});
+var DZ=null;function norm(x){return String(x||'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u')}
+function dizin(){if(!DZ)DZ=fetch('/arama-dizini.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){return d.map(function(x){x._a=norm(x.ad);x._m=norm(x.ad+' '+x.aciklama+' '+(x.k||''));return x})},function(e){DZ=null;throw e});return DZ}
+window.IPLAra=function(q){var t=norm(q).split(/[^a-z0-9]+/).filter(function(w){return w.length>1});
+ return dizin().then(function(d){if(!t.length)return[];var tr={urun:0,uygulama:1,rehber:2};
+  return d.map(function(x){var p=0;for(var i=0;i<t.length;i++){var w=t[i],k=w.length>5?w.slice(0,w.length-2):w;
+   if(x._a.indexOf(w)>=0)p+=3;else if(x._a.indexOf(k)>=0)p+=2;else if(x._m.indexOf(w)>=0||x._m.indexOf(k)>=0)p+=1;else return null}return {x:x,p:p}})
+  .filter(Boolean).sort(function(a,b){return (tr[a.x.t]-tr[b.x.t])||(b.p-a.p)}).map(function(o){return o.x})})};
+function escA(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var ara=null,araInp=null,araSon=null,araZ=null,araOnce=null;
+function araKur(){if(ara)return;ara=document.createElement('div');ara.className='gw-ara';ara.setAttribute('role','dialog');ara.setAttribute('aria-modal','true');ara.setAttribute('aria-label','Arama');
+ ara.innerHTML='<div class="gw-ara-kar"></div><div class="gw-ara-pan"><div class="gw-ara-ic"><form class="gw-ara-sat" action="/arama/" role="search"><input type="search" name="q" placeholder="Ne arıyorsunuz?" aria-label="Ara" autocomplete="off"><button type="button" class="gw-ara-kapat" aria-label="Aramayı kapat"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></form><div class="gw-ara-son" aria-live="polite"></div></div></div>';
+ document.body.appendChild(ara);araInp=ara.querySelector('input');araSon=ara.querySelector('.gw-ara-son');
+ ara.querySelector('.gw-ara-kar').addEventListener('click',araKapat);ara.querySelector('.gw-ara-kapat').addEventListener('click',araKapat);
+ ara.addEventListener('keydown',function(e){if(e.key==='Escape')araKapat()});
+ araInp.addEventListener('input',function(){clearTimeout(araZ);var q=araInp.value.trim();if(q.length<2){araSon.innerHTML='';return}
+  araSon.innerHTML='<div class="gw-ara-nok" aria-label="Aranıyor"><i></i><i></i><i></i></div>';
+  araZ=setTimeout(function(){window.IPLAra(q).then(function(r){if(araInp.value.trim()!==q)return;var u=r.filter(function(x){return x.t!=='rehber'}).slice(0,5);
+   if(!r.length){araSon.innerHTML='<p class="gw-ara-yok">Sonuç bulunamadı. Başka bir kelime deneyin.</p>';return}
+   araSon.innerHTML='<div class="gw-ara-bas"><span>Ürünler</span><a href="/arama/?q='+encodeURIComponent(q)+'">Tümünü gör ('+r.length+')</a></div><div class="gw-ara-grid">'+u.map(function(x){return '<a href="'+escA(x.adres)+'"><span class="ph">'+(x.gorsel?'<img src="'+escA(x.gorsel)+'" alt="" loading="lazy">':'')+'</span><span class="ad">'+escA(x.ad)+'</span><span class="ac">'+escA(x.aciklama)+'</span>'+(x.fiyat?'<span class="fy">'+escA(x.fiyat)+'</span>':'')+'</a>'}).join('')+'</div>'+(u.length?'':'<p class="gw-ara-yok">Bu kelimeyle rehber bulundu; tümünü görmek için Enter tuşuna basın.</p>')
+  },function(){araSon.innerHTML='<p class="gw-ara-yok">Arama şu an yapılamadı.</p>'})},250)})}
+function araAc(){araKur();araOnce=document.activeElement;ara.classList.add('acik');document.body.style.overflow='hidden';dizin().catch(function(){});setTimeout(function(){araInp.focus()},30)}
+function araKapat(){if(!ara)return;ara.classList.remove('acik');document.body.style.overflow='';if(araOnce&&araOnce.focus)araOnce.focus()}
+document.querySelectorAll('.gw-ara-btn').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();araAc()})});
 })();</script>"""
 
 MESAJLAR = [
@@ -133,6 +184,7 @@ MESAJLAR = [
 ]
 
 
+ARA_LINK = ('<a href="/arama/" class="iconbtn gw-ara-btn" aria-label="Ara"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></a>')
 SEPET_LINK = ('<a href="/sepet/" class="iconbtn gw-sepet" aria-label="Sepet"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" '
               'stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg>'
               '<span class="gw-sepet-n" hidden></span></a>')
@@ -169,7 +221,7 @@ def uygula(dist):
             if os.path.relpath(yol, dist) == '404.html' and 'class="wrap gw-404"' not in s2:
                 s2 = re.sub(r'<main id="icerik"><section class="wrap sec" style="min-height:50vh">.*?</section>', YENI_404.replace('\\', '\\\\'), s2, count=1, flags=re.S)
             if 'class="iconbtn gw-sepet"' not in s2:
-                s2 = s2.replace('<a href="#teklif" class="btn sm hide-sm"', SEPET_LINK + '\n<a href="#teklif" class="btn sm hide-sm"', 1)
+                s2 = s2.replace('<a href="#teklif" class="btn sm hide-sm"', ARA_LINK + '\n' + SEPET_LINK + '\n<a href="#teklif" class="btn sm hide-sm"', 1)
             if s2 != s:
                 open(yol, 'w', encoding='utf-8').write(s2)
                 n += 1

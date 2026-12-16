@@ -236,6 +236,9 @@ def galeri():
 
 
 # ---------- koleksiyon sayfaları (G&W mantığı, Aralık 2026) ----------
+ARAMA_URUNLER = []
+
+
 def baski_koleksiyon():
     import koleksiyon as K
     F = js('siparis/src/fiyatlar.json')['urunler']
@@ -261,6 +264,7 @@ def baski_koleksiyon():
         et['kargo'] = ['yok' if F[kod].get('kargo_yok') else 'var']
         etiketler.append(et)
         kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et))
+        ARAMA_URUNLER.append({'ad': ad, 'adres': yol, 'gorsel': gorseller[0], 'fiyat': re.sub(r"'den$", "'den başlayan", fy) if fy else ''})
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Baskı</div>\n' + K.sayfa(
         'Baskı', 'Ürününüzü seçin, ölçünüzü yazın, fiyatınızı anında görün. Kadıköy\'deki atölyemizde basılır; kargoyla gönderilen standart işler 1–2 iş gününde kargoda.',
         kartlar, K.BASKI_REHBER, K.BASKI_SSS, K.filtre_paneli(K.BASKI_FILTRE, etiketler))
@@ -270,6 +274,15 @@ def baski_koleksiyon():
     if '/baski/<' not in sm:
         yaz('%s/sitemap.xml' % DIST, sm.replace('</urlset>', '  <url><loc>https://www.istanbulprintlab.com/baski/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n</urlset>'))
     return len(kartlar)
+
+
+def arama_sayfasi():
+    import arama as AR
+    ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Arama</div>\n' + AR.sonuc_html()
+    s = kabuk(oku('site/afis-baski/index.html'), '/arama/', 'Arama | IstanbulPrintLab', 'IstanbulPrintLab ürünlerinde arama.', 'Arama', ana)
+    s = s.replace('<meta name="viewport"', '<meta name="robots" content="noindex, follow">\n<meta name="viewport"', 1)
+    yaz('%s/arama/index.html' % DIST, s)
+    return True
 
 
 def sepet_sayfasi():
@@ -1052,6 +1065,7 @@ def main():
     gk, grefs = galeri()
     print('Baskı koleksiyonu kartı:', baski_koleksiyon())
     print('Sepet sayfası (noindex):', sepet_sayfasi())
+    print('Arama sayfası (noindex):', arama_sayfasi())
     s = re.sub(r'<!--GALERI_KARTLARI-->.*?<!--/GALERI_KARTLARI-->', lambda m: '<!--GALERI_KARTLARI-->\n' + gk + '<!--/GALERI_KARTLARI-->', s, flags=re.S)
     s = re.sub(r'<!--REFERANSLAR-->.*?<!--/REFERANSLAR-->', lambda m: '<!--REFERANSLAR-->' + grefs + '<!--/REFERANSLAR-->', s, flags=re.S)
     A = js('content/anasayfa.json')
@@ -1142,6 +1156,8 @@ def main():
     print('Google listesi (panel):', gorunum.google_listesi(DIST))
     print('Yeni görünüm uygulanan sayfa:', yeni_gorunum.uygula(DIST))
     print('Kampanya gösterilen sayfa:', kampanya.uygula(DIST, URUN_SEMA))
+    import arama
+    print('Arama dizini kaydı:', arama.dizin_yaz(DIST, ARAMA_URUNLER, js('content/menu.json')))
     import gw_tema
     print('G&W teması uygulanan sayfa:', gw_tema.uygula(DIST))
     import gw_urun
