@@ -50,8 +50,8 @@ function kargoHesapla(kalemler) {
   const gonderilen = kalemler.filter((x) => !x.t.nakliye && !x.t.yurtdisi);
   const ucretli = gonderilen.some((x) => (x.t.kargoKurus || 0) > 0);
   const malToplam = gonderilen.reduce((s, x) => s + x.mal, 0);
-  if (!ucretli) return 0;
-  return esik && malToplam >= esik ? 0 : ucret;
+  if (!ucretli) return { kargo: 0, kalan: 0 };
+  return esik && malToplam >= esik ? { kargo: 0, kalan: 0 } : { kargo: ucret, kalan: esik ? esik - malToplam : 0 };
 }
 
 export default async (req) => {
@@ -68,12 +68,12 @@ export default async (req) => {
   const okunan = await Promise.all(ham.map(kalemOku));
   const hatali = okunan.filter((x) => x.hata);
   const iyi = okunan.filter((x) => !x.hata);
-  const kargo = iyi.length ? kargoHesapla(iyi) : 0;
+  const kh = iyi.length ? kargoHesapla(iyi) : { kargo: 0, kalan: 0 }, kargo = kh.kargo;
   const mal = iyi.reduce((s, x) => s + x.mal, 0);
   const yd = iyi.some((x) => x.t.yurtdisi), yi = iyi.some((x) => !x.t.yurtdisi);
   const ozet = {
     kalemler: okunan.map((x) => (x.hata ? { no: x.no, hata: x.hata, odendi: !!x.odendi } : { no: x.no, kurus: x.mal, ad: x.k.urunAd, nakliye: !!x.t.nakliye })),
-    kargoKurus: kargo, toplamKurus: mal + kargo,
+    kargoKurus: kargo, toplamKurus: mal + kargo, ucretsizKargoyaKalanKurus: kh.kalan,
     nakliye: iyi.some((x) => x.t.nakliye), yurtdisi: yd, kargoAyrica: iyi.some((x) => x.t.kargoAyrica),
   };
   if (g.onizleme) return json(ozet);

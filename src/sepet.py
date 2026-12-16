@@ -29,6 +29,7 @@ SSS = [
 
 STIL = """<style id="sepet-css">
 .sp-sayfa{padding-top:28px;padding-bottom:80px}
+.quickbar{display:none!important}
 .sp-sayfa h1{text-align:center;margin:0 0 32px}
 .sp-tablo{width:100%;border-collapse:collapse}
 .sp-tablo th{font-weight:400;font-size:14px;color:var(--mute,#5A6E5D);text-align:left;padding:0 0 12px;border-bottom:1px solid #ACB8AA}
@@ -42,7 +43,7 @@ STIL = """<style id="sepet-css">
 .sp-adet-m{display:none}
 .sp-urun .no{font-size:13px;color:var(--mute,#5A6E5D);margin-top:6px}
 .sp-kaldir{font:inherit;font-size:14px;background:none;border:0;padding:0;margin-top:10px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.sp-hata{font-size:14px;color:#B61D0F;margin-top:8px}
+.sp-hata{font-size:14px;color:#B61D0F;margin-top:8px}.sp-hata a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .sp-tutar{font-size:16px;white-space:nowrap}
 .sp-alt{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:28px;text-align:right}
 .sp-satir{font-size:15px}
@@ -78,7 +79,7 @@ STIL = """<style id="sepet-css">
 
 JS = r"""<script id="sepet-js">(function(){
 var K='ipl_sepet',kok=document.getElementById('sepet'),API='/.netlify/functions/sepet-odeme',son=null;
-function oku(){try{var v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v.filter(function(x){return x&&x.no&&x.anahtar}):[]}catch(e){return[]}}
+function oku(){try{var v=JSON.parse(localStorage.getItem(K)||'[]'),s=Date.now()-7*864e5;return Array.isArray(v)?v.filter(function(x){return x&&x.no&&x.anahtar&&(!x.zaman||x.zaman>s)}):[]}catch(e){return[]}}
 function yaz(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}try{window.dispatchEvent(new Event('ipl-sepet'))}catch(e){}}
 function tl(k){return (k/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -90,14 +91,14 @@ function ciz(){var s=oku();if(!s.length){bos();return}
  var satir=s.map(function(x){var o=d[x.no],tut=o&&o.kurus!=null?tl(o.kurus):(x.toplam||'…');
   return '<tr data-no="'+esc(x.no)+'"><td><div class="sp-urun">'+(x.gorsel?'<img src="'+esc(x.gorsel)+'" alt="" width="100" height="100" loading="lazy">':'')
   +'<div><a class="ad" href="'+esc(x.sayfa||'/baski/')+'">'+esc(x.ad||'Ürün')+'</a><ul>'+(x.secim||[]).filter(function(t){return !/^Adet\b/i.test(t)}).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'<li class="sp-adet-m">Adet: '+esc(adet(x))+'</li></ul>'
-  +'<div class="no">Sipariş no: '+esc(x.no)+'</div>'+(o&&o.hata?'<div class="sp-hata">'+esc(o.hata)+'</div>':'')
+  +'<div class="no">Sipariş no: '+esc(x.no)+'</div>'+(o&&o.hata?'<div class="sp-hata">'+esc(o.hata)+(o.odendi?'':' <a href="'+esc(x.sayfa||'/baski/')+'">Ürün sayfasına git</a>')+'</div>':'')
   +'<button type="button" class="sp-kaldir">Kaldır</button></div></div></td><td class="adet">'+esc(adet(x))+'</td><td class="sag sp-tutar">'+tut+'</td></tr>'}).join('');
- var notlar=[];if(son){if(son.nakliye)notlar.push('Foreks ve fotoblok kargoyla gönderilmez: Kadıköy atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz (bedeli önceden bildirilir).');
+ var notlar=[];if(son){if(son.kargoKurus&&son.ucretsizKargoyaKalanKurus>0)notlar.push('Ücretsiz kargoya '+tl(son.ucretsizKargoyaKalanKurus)+' kaldı (kargoyla gönderilen ürünlerde KDV dahil 3.000 ₺ ve üzeri).');if(son.nakliye)notlar.push('Foreks ve fotoblok kargoyla gönderilmez: Kadıköy atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz (bedeli önceden bildirilir).');
   if(son.kargoAyrica)notlar.push('Büyük ölçülü ürünün kargo ücreti ayrıca bildirilir.');if(son.yurtdisi)notlar.push('Yurt dışı kargo ücreti ayrıca bildirilir.')}
  var hata=son&&son.kalemler.some(function(k){return k.hata});
  kok.innerHTML='<table class="sp-tablo"><thead><tr><th>Ürün</th><th class="adet">Adet</th><th class="sag">Tutar</th></tr></thead><tbody>'+satir+'</tbody></table>'
   +'<div class="sp-alt">'+(son?'<div class="sp-satir">Kargo: '+(son.kargoKurus?tl(son.kargoKurus):(son.kalemler.filter(function(k){return !k.hata}).every(function(k){return k.nakliye})?'Atölyeden teslim veya nakliye':'Ücretsiz'))+'</div><div class="sp-toplam">Toplam: '+tl(son.toplamKurus)+'</div><div class="sp-satir">KDV dahil</div>':'<div class="sp-satir">Tutarlar hesaplanıyor…</div>')
-  +notlar.map(function(n){return '<p class="sp-not">'+esc(n)+'</p>'}).join('')
+  +notlar.map(function(n){return '<p class="sp-not">'+esc(n)+'</p>'}).join('')+'<p class="sp-not">Her ürün ayrı üretildiği için asgari tutar (KDV dahil 999 ₺) her ürüne ayrı uygulanır.</p>'
   +'<p class="sp-mesaj" id="spMesaj" role="alert"></p><button type="button" class="btn sp-ode" id="spOde"'+(!son||hata?' disabled':'')+'>Ödemeye geç</button><a class="sp-devam" href="/baski/">Alışverişe devam et</a></div>';
  kok.querySelectorAll('.sp-kaldir').forEach(function(b){b.addEventListener('click',function(){var no=b.closest('tr').dataset.no;yaz(oku().filter(function(x){return x.no!==no}));son=null;ciz();hesapla()})});
  var od=document.getElementById('spOde');if(od)od.addEventListener('click',ode);
