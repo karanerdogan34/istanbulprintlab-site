@@ -32,10 +32,10 @@ body.uf .gwu-ok.sol{left:0;border-radius:0 3px 3px 0}body.uf .gwu-ok.sag{right:0
 body.uf .gwu-ok:hover{background:#fff}
 body.uf .gwu-ok:focus-visible{outline:2px solid #3E5843;outline-offset:-2px}
 body.uf section.pdp .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-body.uf section.pdp .thumbs button{width:65px;flex:0 0 65px;padding:0 0 6px;border:0;border-radius:0;background:none;position:relative;cursor:pointer;opacity:1}
+body.uf section.pdp .thumbs button{width:65px;flex:0 0 65px;padding:0 0 8px;border:0;border-radius:0;background:none;position:relative;cursor:pointer;opacity:1;aspect-ratio:auto;overflow:visible;height:auto}
 body.uf section.pdp .thumbs button img{display:block;width:65px;height:65px;object-fit:cover;border-radius:0}
 body.uf section.pdp .thumbs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}
-body.uf section.pdp .thumbs button[aria-pressed=true]::after{background:#000}
+body.uf section.pdp .thumbs button[aria-pressed=true]::after{background:#3E5843}
 body.uf section.pdp .thumbs button[aria-pressed=true]{outline:0;box-shadow:none}
 body.uf section.pdp .tag{display:none}
 body.uf section.pdp .conf h1{margin-top:0!important}
@@ -167,6 +167,7 @@ def uygula(dist, F=None, adlar=None):
         if '<body class="uf"' not in s or 'class="wrap pdp' not in s or 'id="gwu-css"' in s:
             continue
         s, _ = _donustur(s, F)
+        s = re.sub(r'href="/#hizmetler"( data-ipl="[^"]*")?>Baskı hizmetleri</a>', lambda m: 'href="/baski/"' + (m.group(1) or '') + '>Baskı hizmetleri</a>', s)
         adres = '/' + '/'.join(rel[:-1]) + '/'
         if adlar and adres in adlar:
             s = s.replace('<section class="wrap pdp', '<section data-urun-ad="%s" class="wrap pdp' % _E(adlar[adres]), 1)

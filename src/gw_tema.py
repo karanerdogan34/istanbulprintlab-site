@@ -123,6 +123,29 @@ body.uf .gw-ara-nok i{width:7px;height:7px;border-radius:50%;background:#3E5843;
 body.uf .gw-ara-nok i:nth-child(2){animation-delay:.15s}body.uf .gw-ara-nok i:nth-child(3){animation-delay:.3s}
 @keyframes gwNok{0%,80%,100%{opacity:.2}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){body.uf .gw-ara-pan,body.uf .gw-ara-nok i{animation:none}}
+body.uf .gw-msj i{font-style:normal}
+@media (max-width:767.98px){body.uf .gw-msj .gw-d{display:none}}
+@media (min-width:1000px) and (max-width:1060px){body.uf header.site nav.nav.hide-sm{display:flex!important}body.uf header.site .row .hide-sm{display:inline-flex!important}body.uf header.site .show-sm{display:none!important}body.uf .nav .mm-top,body.uf .nav>a{padding-left:10px;padding-right:10px}}
+@media (min-width:1000px){body.uf .wrap{max-width:1600px;padding-left:50px;padding-right:50px}}
+@media (min-width:1400px){body.uf .wrap{padding-left:60px;padding-right:60px}}
+body.uf .gw-odeme{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+body.uf .gw-odeme b{display:inline-block;padding:3px 8px;border:1px solid rgba(254,251,244,.45);border-radius:3px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#FEFBF4}
+body.uf .gw-odeme span{font-size:13px;color:rgba(254,251,244,.75)}
+body.uf section.pdp .hs-btn{display:flex;justify-content:flex-start}
+@media (max-width:999.98px){body.uf #mobileNav{overflow-x:hidden}
+ body.uf .gw-altac{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;font-family:Petrona,Georgia,serif;font-weight:600;font-size:20px;color:var(--ink);background:none;border:0;border-bottom:1px solid #ACB8AA;padding:14px 0;cursor:pointer;text-align:left}
+ body.uf .gw-alt{position:fixed;top:0;bottom:0;left:0;width:88vw;max-width:420px;z-index:91;background:#FEFBF4;overflow-y:auto;padding:20px 24px 32px;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
+ body.uf .gw-alt.acik{transform:none;visibility:visible;transition:transform .3s ease}
+ body.uf .gw-alt .gw-geri{display:flex;align-items:center;gap:8px;font:inherit;font-size:15px;background:none;border:0;padding:8px 0;color:var(--ink);cursor:pointer}
+ body.uf .gw-alt b{display:block;font-family:Petrona,Georgia,serif;font-size:24px;margin:10px 0 8px}
+ body.uf .gw-alt a{display:block;padding:12px 0;border-bottom:1px solid #ACB8AA;color:var(--ink);text-decoration:none;font-size:17px}
+ body.uf .gw-oc{margin-top:26px}
+ body.uf .gw-oc b{display:block;font-family:Petrona,Georgia,serif;font-size:19px;margin-bottom:12px}
+ body.uf .gw-oc-ray{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ body.uf .gw-oc-ray a{scroll-snap-align:start;color:var(--ink);text-decoration:none;font-size:14px}
+ body.uf .gw-oc-ray img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#FAF2E6;margin-bottom:6px}
+ body.uf .gw-oc-ray small{display:block;font-weight:700;font-size:13px}}
+@media (prefers-reduced-motion:reduce){body.uf .gw-alt,body.uf .gw-alt.acik{transition:none}}
 </style>"""
 
 JS = """<script id="gw-js">(function(){
@@ -169,17 +192,34 @@ function araKur(){if(ara)return;ara=document.createElement('div');ara.className=
  ara.addEventListener('keydown',function(e){if(e.key==='Escape')araKapat()});
  araInp.addEventListener('input',function(){clearTimeout(araZ);var q=araInp.value.trim();if(q.length<2){araSon.innerHTML='';return}
   araSon.innerHTML='<div class="gw-ara-nok" aria-label="Aranıyor"><i></i><i></i><i></i></div>';
-  araZ=setTimeout(function(){window.IPLAra(q).then(function(r){if(araInp.value.trim()!==q)return;var u=r.filter(function(x){return x.t!=='rehber'}).slice(0,5);
+  araZ=setTimeout(function(){window.IPLAra(q).then(function(r){if(araInp.value.trim()!==q)return;var u=r.filter(function(x){return x.t==='urun'}).slice(0,5);
    if(!r.length){araSon.innerHTML='<p class="gw-ara-yok">Sonuç bulunamadı. Başka bir kelime deneyin.</p>';return}
    araSon.innerHTML='<div class="gw-ara-bas"><span>Ürünler</span><a href="/arama/?q='+encodeURIComponent(q)+'">Tümünü gör ('+r.length+')</a></div><div class="gw-ara-grid">'+u.map(function(x){return '<a href="'+escA(x.adres)+'"><span class="ph">'+(x.gorsel?'<img src="'+escA(x.gorsel)+'" alt="" loading="lazy">':'')+'</span><span class="ad">'+escA(x.ad)+'</span><span class="ac">'+escA(x.aciklama)+'</span>'+(x.fiyat?'<span class="fy">'+escA(x.fiyat)+'</span>':'')+'</a>'}).join('')+'</div>'+(u.length?'':'<p class="gw-ara-yok">Bu kelimeyle rehber bulundu; tümünü görmek için Enter tuşuna basın.</p>')
   },function(){araSon.innerHTML='<p class="gw-ara-yok">Arama şu an yapılamadı.</p>'})},250)})}
 function araAc(){araKur();araOnce=document.activeElement;ara.classList.add('acik');document.body.style.overflow='hidden';dizin().catch(function(){});setTimeout(function(){araInp.focus()},30)}
 function araKapat(){if(!ara)return;ara.classList.remove('acik');document.body.style.overflow='';if(araOnce&&araOnce.focus)araOnce.focus()}
 document.querySelectorAll('.gw-ara-btn').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();araAc()})});
+if(mn&&!mn.querySelector('.gw-altac')){
+ var OKS='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>',OKG='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>';
+ var altlar=[];
+ mn.querySelectorAll('details.mm-acc').forEach(function(d){var bas=d.querySelector('summary').textContent.trim(),ic=d.querySelector('div');
+  var b=document.createElement('button');b.type='button';b.className='gw-altac';b.setAttribute('aria-expanded','false');b.innerHTML='<span>'+bas+'</span>'+OKS;
+  var p=document.createElement('div');p.className='gw-alt';p.setAttribute('role','group');p.setAttribute('aria-label',bas);
+  p.innerHTML='<button type="button" class="gw-geri">'+OKG+' Geri</button><b>'+bas+'</b>';if(ic)[].slice.call(ic.children).forEach(function(a){p.appendChild(a)});
+  document.body.appendChild(p);altlar.push(p);
+  b.addEventListener('click',function(){p.classList.add('acik');b.setAttribute('aria-expanded','true');var g=p.querySelector('.gw-geri');setTimeout(function(){g.focus()},50)});
+  p.querySelector('.gw-geri').addEventListener('click',function(){p.classList.remove('acik');b.setAttribute('aria-expanded','false');b.focus()});
+  d.parentNode.replaceChild(b,d)});
+ new MutationObserver(function(){if(mn.hidden)altlar.forEach(function(p){p.classList.remove('acik')})}).observe(mn,{attributes:true,attributeFilter:['hidden']});
+ var oc=null;new MutationObserver(function(){if(mn.hidden||oc)return;oc=document.createElement('div');oc.className='gw-oc';mn.appendChild(oc);
+  dizin().then(function(d){var u=d.filter(function(x){return x.t==='urun'&&x.fiyat&&x.gorsel}).slice(0,8);if(!u.length){oc.remove();return}
+   oc.innerHTML='<b>Öne çıkan baskılar</b><div class="gw-oc-ray">'+u.map(function(x){return '<a href="'+escA(x.adres)+'"><img src="'+escA(x.gorsel)+'" alt="" loading="lazy">'+escA(x.ad)+'<small>'+escA(x.fiyat)+'</small></a>'}).join('')+'</div>'},function(){oc.remove()})}).observe(mn,{attributes:true,attributeFilter:['hidden']});
+}
 })();</script>"""
 
 MESAJLAR = [
-    "Kadıköy'deki atölyemizde üretim · Standart işler 1–2 iş gününde kargoda",
+    "Kadıköy'deki atölyemizde üretim<i class=\"gw-d\"> · Standart işler 1–2 iş gününde kargoda</i>",
+    "<i class=\"gw-d\">Kargoyla gönderilen siparişlerde KDV dahil </i>3.000 ₺ ve üzeri kargo ücretsiz · <a href=\"/baski/\">Alışverişe başla</a>",
     "Türkiye'ye ve dünyaya kargo · <a href=\"https://wa.me/905325237364\">WhatsApp'tan yazın</a>",
 ]
 
@@ -216,12 +256,14 @@ def uygula(dist):
                 continue
             s2 = re.sub(r'<link id="gw-font"[^>]*>|<style id="gw-tema">.*?</style>|<script id="gw-js">.*?</script>', '', s, flags=re.S)
             s2 = s2.replace('</head>', FONT + CSS + '\n</head>', 1).replace('</body>', js + '\n</body>', 1)
+            if 'class="gw-odeme"' not in s2:
+                s2 = s2.replace('<div class="wrap base">', '<div class="wrap base"><span class="gw-odeme"><b>VISA</b><b>Mastercard</b><b>TROY</b><span>PayTR ile güvenli ödeme</span></span>', 1)
             if 'class="gw-sosyal"' not in s2:
                 s2 = re.sub(r'(<footer>.*?<p class="muted">\+90 532 523 73 64<br>info@istanbulprintlab\.com</p>)', lambda m: m.group(1) + SOSYAL, s2, count=1, flags=re.S)
             if os.path.relpath(yol, dist) == '404.html' and 'class="wrap gw-404"' not in s2:
                 s2 = re.sub(r'<main id="icerik"><section class="wrap sec" style="min-height:50vh">.*?</section>', YENI_404.replace('\\', '\\\\'), s2, count=1, flags=re.S)
             if 'class="iconbtn gw-sepet"' not in s2:
-                s2 = s2.replace('<a href="#teklif" class="btn sm hide-sm"', ARA_LINK + '\n' + SEPET_LINK + '\n<a href="#teklif" class="btn sm hide-sm"', 1)
+                s2 = re.sub(r'<a href="(/?#teklif)" class="btn sm hide-sm"', lambda m: ARA_LINK + '\n' + SEPET_LINK + '\n<a href="' + m.group(1) + '" class="btn sm hide-sm"', s2, count=1)
             if s2 != s:
                 open(yol, 'w', encoding='utf-8').write(s2)
                 n += 1

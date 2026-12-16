@@ -61,6 +61,7 @@ STIL = """<style id="sepet-css">
 .sp-sss nav a:hover{color:#B0272A}
 .sp-sss h2{font-size:22px;margin:28px 0 8px}
 .sp-sss h2:first-child{margin-top:0}
+.sp-sss-ara{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #ACB8AA;border-radius:3px;background:#fff;color:var(--ink);margin-bottom:18px}
 .sp-sss details{border-bottom:1px solid #ACB8AA}
 .sp-sss summary{cursor:pointer;padding:14px 0;font-size:16px}
 .sp-sss details p{margin:0 0 14px;font-size:15px;line-height:1.6}
@@ -116,6 +117,10 @@ function ode(){var b=document.getElementById('spOde'),m=document.getElementById(
   if(j.kalemler){son=j;ciz();var mm=document.getElementById('spMesaj');if(mm)mm.textContent=j.message||''}
  },function(){b.disabled=false;b.textContent='Ödemeye geç';m.textContent='Bağlantı hatası, lütfen tekrar deneyin.'})}
 ciz();hesapla();
+var sa=document.querySelector('.sp-sss-ara');if(sa)sa.addEventListener('input',function(){var q=sa.value.toLocaleLowerCase('tr-TR').trim(),n=0;
+ document.querySelectorAll('.sp-sss details').forEach(function(d){var ok=!q||d.textContent.toLocaleLowerCase('tr-TR').indexOf(q)>=0;d.hidden=!ok;if(ok)n++;if(q&&ok)d.open=true});
+ document.querySelectorAll('.sp-sss h2').forEach(function(h){var e=h.nextElementSibling,var_=false;while(e&&e.tagName==='DETAILS'){if(!e.hidden)var_=true;e=e.nextElementSibling}h.hidden=!var_});
+ document.querySelector('.sp-sss-yok').hidden=!!n})
 })();</script>"""
 
 
@@ -124,4 +129,4 @@ def ana_html():
     sss_ic = ''.join('<h2 id="sss-%d">%s</h2>%s' % (i, E(b), ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(s), E(c)) for s, c in q))
                      for i, (b, q) in enumerate(SSS))
     return ('%s<section class="wrap sp-sayfa"><h1>Sepetiniz</h1><div id="sepet"><noscript><p>Sepet için tarayıcınızda JavaScript açık olmalı.</p></noscript></div>'
-            '<div class="sp-sss"><nav aria-label="Sık sorulan konular">%s</nav><div>%s</div></div></section>%s') % (STIL, sss_nav, sss_ic, JS)
+            '<div class="sp-sss"><nav aria-label="Sık sorulan konular">%s</nav><div><input type="search" class="sp-sss-ara" placeholder="Sorularda ara" aria-label="Sık sorulanlarda ara">%s<p class="sp-sss-yok" hidden>Bu kelimeyle soru bulunamadı. <a href="https://wa.me/905325237364">WhatsApp\'tan sorun</a>.</p></div></div></section>%s') % (STIL, sss_nav, sss_ic, JS)

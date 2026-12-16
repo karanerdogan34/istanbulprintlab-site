@@ -237,6 +237,39 @@ def galeri():
 
 # ---------- koleksiyon sayfaları (G&W mantığı, Aralık 2026) ----------
 ARAMA_URUNLER = []
+TUM_KARTLAR = []
+
+
+def tum_urunler():
+    """G&W 'Shop All' karşılığı: baskı ürünleri + hazır ürünler tek koleksiyonda (/tum-urunler/)."""
+    import koleksiyon as K
+    kartlar = [K.kart(*x) for x in TUM_KARTLAR]
+    etiketler = [x[8] for x in TUM_KARTLAR]
+    sira = len(kartlar)
+    for l in (js('content/menu.json').get('paneller', {}).get('Hazır Ürünler', {}) or {}).get('liste', []):
+        adres = l.get('adres', '')
+        if not adres.startswith('/') or not sayfa_var(adres):
+            continue
+        g = K.sayfa_gorselleri('site', adres, '')
+        if not g:
+            m = re.search(r'<img[^>]+src="(/img/[^"]+\.(?:webp|jpg|png))"', oku('site%sindex.html' % adres))
+            g = [m.group(1)] if m else []
+        if not g:
+            continue
+        et = {'tur': ['hazir']}
+        etiketler.append(et)
+        kartlar.append(K.kart(sira, l.get('ad', ''), adres, g[:4], 'Ürünleri inceleyin', 0, l.get('ad', ''), '', et))
+        sira += 1
+    filtre = [('tur', 'Ürün türü', [('baski', 'Baskı'), ('hazir', 'Hazır ürün')])] + K.BASKI_FILTRE
+    ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Tüm ürünler</div>\n' + K.sayfa(
+        'Tüm ürünler', 'Baskı ürünlerimiz ve hazır ürünlerimiz bir arada. Baskıda ölçünüzü yazın, fiyatı anında görün; Kadıköy\'deki atölyemizde üretilir.',
+        kartlar, '', K.BASKI_SSS, K.filtre_paneli(filtre, etiketler))
+    yaz('%s/tum-urunler/index.html' % DIST, kabuk(oku('site/afis-baski/index.html'), '/tum-urunler/', 'Tüm Ürünler: Baskı ve Hazır Ürünler | IstanbulPrintLab',
+        'IstanbulPrintLab baskı ürünleri ve hazır ürünler: folyo, sticker, branda, poster, yönlendirme levhaları ve daha fazlası.', 'Tüm ürünler', ana))
+    sm = oku('%s/sitemap.xml' % DIST)
+    if '/tum-urunler/<' not in sm:
+        yaz('%s/sitemap.xml' % DIST, sm.replace('</urlset>', '  <url><loc>https://www.istanbulprintlab.com/tum-urunler/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>\n</urlset>'))
+    return len(kartlar)
 
 
 def baski_koleksiyon():
@@ -262,9 +295,11 @@ def baski_koleksiyon():
         not_ = 'Kargo yok · atölyeden teslim veya nakliye' if F[kod].get('kargo_yok') else ''
         et = dict(K.BASKI_ETIKET.get(kod, {}))
         et['kargo'] = ['yok' if F[kod].get('kargo_yok') else 'var']
+        et['tur'] = ['baski']
         etiketler.append(et)
         kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et))
-        ARAMA_URUNLER.append({'ad': ad, 'adres': yol, 'gorsel': gorseller[0], 'fiyat': re.sub(r"'den$", "'den başlayan", fy) if fy else ''})
+        TUM_KARTLAR.append((i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et))
+        ARAMA_URUNLER.append({'ad': ad, 'adres': yol, 'gorsel': gorseller[0], 'fiyat': re.sub(r'^([\d.,]+ ₺)', r"\1'den başlayan", re.sub(r"'den$", '', fy)) if fy else ''})
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Baskı</div>\n' + K.sayfa(
         'Baskı', 'Ürününüzü seçin, ölçünüzü yazın, fiyatınızı anında görün. Kadıköy\'deki atölyemizde basılır; kargoyla gönderilen standart işler 1–2 iş gününde kargoda.',
         kartlar, K.BASKI_REHBER, K.BASKI_SSS, K.filtre_paneli(K.BASKI_FILTRE, etiketler))
@@ -1064,6 +1099,7 @@ def main():
     s = re.sub(r'<!--PROJELER-->.*?<!--/PROJELER-->', lambda m: '<!--PROJELER-->' + projeler_html() + '<!--/PROJELER-->', s, flags=re.S)
     gk, grefs = galeri()
     print('Baskı koleksiyonu kartı:', baski_koleksiyon())
+    print('Tüm ürünler kartı:', tum_urunler())
     print('Sepet sayfası (noindex):', sepet_sayfasi())
     print('Arama sayfası (noindex):', arama_sayfasi())
     s = re.sub(r'<!--GALERI_KARTLARI-->.*?<!--/GALERI_KARTLARI-->', lambda m: '<!--GALERI_KARTLARI-->\n' + gk + '<!--/GALERI_KARTLARI-->', s, flags=re.S)

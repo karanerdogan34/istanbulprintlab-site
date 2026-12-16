@@ -151,7 +151,8 @@ def sayfa_gorselleri(site, yol, ilk, en_fazla=6):
 
 def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etiket=None):
     etiket = etiket or {}
-    fiyat_html = re.sub(r"(&#x27;|')den$", r"\1den başlayan", fiyat_html)
+    fiyat_html = re.sub(r"(&#x27;|')den( başlayan)?$", '', fiyat_html)
+    fiyat_html = re.sub(r'^([\d.,]+ ₺)', r'\1&#x27;den başlayan', fiyat_html)
     imgs = []
     for j, g in enumerate(gorseller):
         if j == 0:

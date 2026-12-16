@@ -86,7 +86,19 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .gomulu #chips .chip.ink{display:none} /* başlangıç fiyatı ürün sayfasının üst şeridinde zaten yazıyor */
 /* G&W düzenli ürün sayfasında (?gw=1) kısa bilgi kutusu gizli: aynı bilgiler sayfadaki 'Özellikler' bölümünde */
 .gw .bk,.gw section.info{display:none!important}
-.gw main.wrap{padding-bottom:0!important}.gw .layout{padding-bottom:0!important}.gw body{padding-bottom:0!important}
+.gw main.wrap{padding-bottom:0!important}
+/* G&W görünümü (Duet dökümü 3.1–3.4): Archivo gövde, Petrona başlık, 3 px köşe, büyük harf düğme */
+.gw body{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;font-stretch:100%}
+.gw .step h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size:20px}
+.gw .chip{border-radius:3px;white-space:normal;line-height:1.4}
+.gw .opt,.gw label.f input,.gw .drop,.gw aside.sum,.gw .filecard,.gw .msg{border-radius:3px}
+.gw .opt{min-height:48px}
+.gw .opt:has(input:checked){border-color:#3E5843;box-shadow:inset 0 0 0 1px #3E5843}
+.gw .btn{border-radius:3px;min-height:52px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:#3E5843;border-color:#3E5843}
+.gw .btn:hover{background:#2E4737;border-color:#2E4737}
+.gw .btn.ghost{background:#FEFBF4;color:#3E5843}
+.gw .btn.ghost:hover{background:#3E5843;color:#FEFBF4}
+.gw .step h2 .n,.gw .line span:last-child{font-family:Archivo,'Helvetica Neue',Arial,sans-serif}.gw .layout{padding-bottom:0!important}.gw body{padding-bottom:0!important}
 .gomulu .info{background:transparent;border-top:0;padding-top:8px}
 
 /* Örnek ölçü (alanlar boşken) */

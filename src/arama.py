@@ -97,6 +97,10 @@ SONUC_STIL = """<style id="arama-css">
 .ar-rehber a:hover b{text-decoration:underline;text-underline-offset:3px}
 .ar-rehber small{display:block;color:var(--mute,#5A6E5D);margin-top:2px}
 .ar-bos{text-align:center;padding:30px 0}
+.ar-arac{display:flex;justify-content:flex-end;margin:0 0 20px;padding:10px 0;border-top:1px solid #ACB8AA;border-bottom:1px solid #ACB8AA}
+.ar-arac select{font:inherit;font-size:16px;background:transparent;border:0;color:var(--ink)}
+.ar-h{font-size:22px;margin:0 0 16px}
+.ar-uyg h2{font-size:22px;margin:48px 0 16px}
 </style>"""
 
 SONUC_JS = r"""<script id="arama-js">document.addEventListener('DOMContentLoaded',function(){
@@ -106,10 +110,16 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 if(!q){say.textContent='Aramak istediğiniz ürünü yazın.';return}
 document.title='"'+q+'" araması | IstanbulPrintLab';
 window.IPLAra(q).then(function(r){
- var u=r.filter(function(x){return x.t!=='rehber'}),g=r.filter(function(x){return x.t==='rehber'});
- say.textContent='"'+q+'" için '+u.length+' ürün'+(g.length?' ve '+g.length+' rehber':'')+' bulundu.';
- grid.innerHTML=u.map(function(x){return '<a class="ar-kart" href="'+esc(x.adres)+'"><span class="ph">'+(x.gorsel?'<img src="'+esc(x.gorsel)+'" alt="" loading="lazy" width="600" height="600">':'')+'</span><span class="ad">'+esc(x.ad)+'</span><span class="ac">'+esc(x.aciklama)+'</span>'+(x.fiyat?'<span class="fy">'+esc(x.fiyat)+'</span>':'')+'</a>'}).join('');
- if(!u.length&&!g.length)grid.outerHTML='<div class="ar-bos"><p>Sonuç bulunamadı. Başka bir kelimeyle deneyin ya da <a href="https://wa.me/905325237364">WhatsApp\'tan yazın</a>.</p><a class="btn" href="/baski/">Tüm baskı ürünleri</a></div>';
+ var u=r.filter(function(x){return x.t==='urun'}),y=r.filter(function(x){return x.t==='uygulama'}),g=r.filter(function(x){return x.t==='rehber'});
+ var parca=[u.length+' ürün'];if(y.length)parca.push(y.length+' uygulama');if(g.length)parca.push(g.length+' rehber');
+ say.textContent='"'+q+'" için '+parca.join(', ')+' bulundu.';
+ function kart(x){return '<a class="ar-kart" href="'+esc(x.adres)+'"><span class="ph">'+(x.gorsel?'<img src="'+esc(x.gorsel)+'" alt="" loading="lazy" width="600" height="600">':'')+'</span><span class="ad">'+esc(x.ad)+'</span><span class="ac">'+esc(x.aciklama)+'</span>'+(x.fiyat?'<span class="fy">'+esc(x.fiyat)+'</span>':'')+'</a>'}
+ var sec=document.getElementById('arSirala');
+ function ciz(){var v=sec.value,l=u.slice();if(v==='az')l.sort(function(a,b){return a.ad.localeCompare(b.ad,'tr')});if(v==='za')l.sort(function(a,b){return b.ad.localeCompare(a.ad,'tr')});grid.innerHTML=l.map(kart).join('')}
+ sec.addEventListener('change',ciz);ciz();
+ document.getElementById('arArac').hidden=!u.length;document.querySelector('.ar-h').hidden=!u.length;
+ if(!u.length&&!y.length&&!g.length)grid.outerHTML='<div class="ar-bos"><p>Sonuç bulunamadı. Başka bir kelimeyle deneyin ya da <a href="https://wa.me/905325237364">WhatsApp\'tan yazın</a>.</p><a class="btn" href="/baski/">Tüm baskı ürünleri</a></div>';
+ if(y.length)document.getElementById('arUyg').innerHTML='<h2>Uygulamalar</h2><div class="ar-grid">'+y.map(kart).join('')+'</div>';
  if(g.length)reh.innerHTML='<h2>Rehberler</h2>'+g.map(function(x){return '<a href="'+esc(x.adres)+'"><b>'+esc(x.ad)+'</b><small>'+esc(x.aciklama)+'</small></a>'}).join('');
 },function(){say.textContent='Arama şu an yapılamadı. Sayfayı yenileyin.'});
 });</script>"""
@@ -119,4 +129,5 @@ def sonuc_html():
     return ('%s<section class="wrap ar-sayfa"><h1>Arama</h1><form class="ar-form" action="/arama/" role="search">'
             '<input id="arQ" name="q" type="search" placeholder="Ürün ara, ör. sticker, branda, cam" aria-label="Ara" autocomplete="off">'
             '<button class="btn" type="submit">Ara</button></form><p class="ar-say" id="arSay" aria-live="polite"></p>'
-            '<div class="ar-grid" id="arGrid"></div><div class="ar-rehber" id="arRehber"></div></section>%s') % (SONUC_STIL, SONUC_JS)
+            '<div class="kol-arac ar-arac" id="arArac" hidden><span></span><span class="kol-say"></span><label class="kol-sirala"><span>Sırala</span> <select id="arSirala"><option value="ilgi">En alakalı</option><option value="az">Ada göre, A–Z</option><option value="za">Ada göre, Z–A</option></select></label></div>'
+            '<h2 class="ar-h">Ürünler</h2><div class="ar-grid" id="arGrid"></div><div class="ar-uyg" id="arUyg"></div><div class="ar-rehber" id="arRehber"></div></section>%s') % (SONUC_STIL, SONUC_JS)

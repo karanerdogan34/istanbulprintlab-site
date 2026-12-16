@@ -134,7 +134,7 @@ def _govde(d, wa):
     hs = _hesaplayici(d)
     if hs:  # hesaplayıcılı ürün: teklif yerine fiyat hesaplama
         sag = re.sub(r'<div class="row">.*?</div></div>$', '</div>', sag, flags=re.S)  # düğmeleri fiyat şeridi verir
-    return ('<div class="view" data-view="%s">\n<div class="wrap crumbs"><a href="/">Ana sayfa</a> / <a href="/#hizmetler">Baskı hizmetleri</a> / %s</div>\n%s\n'
+    return ('<div class="view" data-view="%s">\n<div class="wrap crumbs"><a href="/">Ana sayfa</a> / <a href="/baski/">Baskı hizmetleri</a> / %s</div>\n%s\n'
             '<section class="wrap hz">\n%s\n%s\n</section>\n%s%s%s</div>') % (
         E(d['yol']), S.m2h(d['baslik']), STIL, sol, sag,
         ('<section class="wrap" style="padding-bottom:40px">%s</section>\n' % hs) if hs else '',
