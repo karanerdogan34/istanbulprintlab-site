@@ -157,7 +157,7 @@ def _donustur(s, F=None):
     return s[:a] + on + conf + s[b:], True
 
 
-def uygula(dist, F=None):
+def uygula(dist, F=None, adlar=None):
     n = 0
     for p in glob.glob(os.path.join(dist, '**', 'index.html'), recursive=True):
         rel = os.path.relpath(p, dist).split(os.sep)
@@ -167,6 +167,9 @@ def uygula(dist, F=None):
         if '<body class="uf"' not in s or 'class="wrap pdp' not in s or 'id="gwu-css"' in s:
             continue
         s, _ = _donustur(s, F)
+        adres = '/' + '/'.join(rel[:-1]) + '/'
+        if adlar and adres in adlar:
+            s = s.replace('<section class="wrap pdp', '<section data-urun-ad="%s" class="wrap pdp' % _E(adlar[adres]), 1)
         s = s.replace('</head>', CSS + '\n</head>', 1).replace('</body>', JS + '\n</body>', 1)
         open(p, 'w', encoding='utf-8').write(s)
         n += 1

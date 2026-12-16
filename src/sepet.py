@@ -83,7 +83,7 @@ function oku(){try{var v=JSON.parse(localStorage.getItem(K)||'[]'),s=Date.now()-
 function yaz(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}try{window.dispatchEvent(new Event('ipl-sepet'))}catch(e){}}
 function tl(k){return (k/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function adet(x){var a=(x.secim||[]).filter(function(s){return /^Adet\b/i.test(s)})[0];return a?a.replace(/^Adet\s*:?\s*/i,''):'1'}
+function adet(x){var a=(x.secim||[]).filter(function(s){return /^Adet\b/i.test(s)})[0];return a?a.slice(a.lastIndexOf(':')+1).trim():'1'}
 function post(b){return fetch(API,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j.__d=r.status;return j})})}
 function bos(){kok.innerHTML='<div class="sp-bos"><p>Sepetiniz boş.</p><a class="btn" href="/baski/">Alışverişe başla</a></div>'}
 function ciz(){var s=oku();if(!s.length){bos();return}

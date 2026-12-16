@@ -31,7 +31,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var ust = null; try { ust = window.parent.document; } catch (x) {}
     var gorsel = ''; try { var g = ust && ust.querySelector('.gal-main'); gorsel = g ? g.getAttribute('src') : ''; } catch (x) {}
     var sayfa = ''; try { sayfa = window.parent.location.pathname; } catch (x) {}
-    var ustBaslik = ''; try { var h = ust && ust.querySelector('section.pdp h1'); ustBaslik = h ? temiz(h.textContent) : ''; } catch (x) {}
+    var ustBaslik = ''; try { var sp = ust && ust.querySelector('section.pdp'), h = sp && sp.querySelector('h1'); ustBaslik = (sp && sp.getAttribute('data-urun-ad')) || (h ? temiz(h.textContent) : ''); } catch (x) {}
     s.push({ no: t.no, anahtar: t.anahtar, ad: ustBaslik || temiz((document.querySelector('h1') || {}).textContent), kod: (window.IPLSiparis || {}).kod || '',
       secim: secimler().satir.slice(0, 8), toplam: mTop ? temiz(mTop.textContent) : '', sayfa: sayfa, gorsel: gorsel, zaman: Date.now() });
     try { localStorage.setItem(SEPET_ANAHTAR, JSON.stringify(s)); } catch (x) { return false; }
