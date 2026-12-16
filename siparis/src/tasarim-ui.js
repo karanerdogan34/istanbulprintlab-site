@@ -141,7 +141,19 @@
   if (!KAPALI) drop.parentNode.insertBefore(kap, drop);
   else if (!kartvizitTuru) {
     var wa = D.createElement('p'); wa.className = 'tyok';
-    wa.innerHTML = 'Dosyanız yok mu? <a href="https://wa.me/905325237364?text=' + encodeURIComponent('Merhaba, ' + ((D.querySelector('h1') || {}).textContent || 'baskı').trim() + ' için tasarım desteği istiyorum.') + '" target="_blank" rel="noopener">WhatsApp\'tan yazın</a>, tasarımı birlikte hazırlayalım.';
+    // yabancı dil sayfalarında satır o dilde (sözlük çalışma anında üretilen metne ulaşmadığı için burada)
+    var WD = { tr: ['Dosyanız yok mu? ', 'WhatsApp\'tan yazın', ', tasarımı birlikte hazırlayalım.', 'Merhaba, {u} için tasarım desteği istiyorum.'],
+      en: ['No file? ', 'Message us on WhatsApp', ' and we will prepare the design together.', 'Hello, I would like design help for {u}.'],
+      de: ['Keine Datei? ', 'Schreiben Sie uns auf WhatsApp', ', wir gestalten das Design gemeinsam.', 'Hallo, ich möchte Hilfe beim Design für {u}.'],
+      fr: ['Pas de fichier ? ', 'Écrivez-nous sur WhatsApp', ', nous préparerons le design ensemble.', 'Bonjour, je souhaite de l\'aide pour le design : {u}.'],
+      es: ['¿No tiene archivo? ', 'Escríbanos por WhatsApp', ' y preparamos el diseño juntos.', 'Hola, quiero ayuda con el diseño para {u}.'],
+      it: ['Non hai un file? ', 'Scrivici su WhatsApp', ' e prepariamo il design insieme.', 'Buongiorno, vorrei aiuto con il design per {u}.'],
+      ru: ['Нет файла? ', 'Напишите нам в WhatsApp', ', и мы вместе подготовим дизайн.', 'Здравствуйте, мне нужна помощь с дизайном: {u}.'],
+      ar: ['ليس لديك ملف؟ ', 'راسلنا عبر واتساب', ' وسنُعدّ التصميم معًا.', 'مرحبًا، أريد مساعدة في تصميم {u}.'],
+      fa: ['فایل ندارید؟ ', 'در واتساپ به ما پیام دهید', ' تا طرح را با هم آماده کنیم.', 'سلام، برای طراحی {u} کمک می‌خواهم.'],
+      ur: ['فائل نہیں ہے؟ ', 'واٹس ایپ پر لکھیں', '، ہم مل کر ڈیزائن تیار کریں گے۔', 'السلام علیکم، مجھے {u} کے ڈیزائن میں مدد چاہیے۔'] };
+    var wd = WD[window.IPL_DIL] || WD.tr, urunAdi = ((D.querySelector('h1') || {}).textContent || 'baskı').trim();
+    wa.innerHTML = wd[0] + '<a href="https://wa.me/905325237364?text=' + encodeURIComponent(wd[3].replace('{u}', urunAdi)) + '" target="_blank" rel="noopener">' + wd[1] + '</a>' + wd[2];
     drop.parentNode.insertBefore(wa, drop.nextSibling);
   }
   var sonuc = $('dosyaSonuc') || $('pdfSonuc');

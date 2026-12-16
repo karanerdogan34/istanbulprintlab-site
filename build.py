@@ -1212,6 +1212,8 @@ def main():
     print('G&W ürün sayfası düzeni:', gw_urun.uygula(DIST, js('siparis/src/fiyatlar.json')['urunler'], {u['adres']: u['ad'] for u in ARAMA_URUNLER}))
     import gw_ana
     print('G&W ana sayfa:', gw_ana.uygula(DIST))
+    import gw_dil
+    print('G&W yabancı dil (tema, ürün sayfası):', gw_dil.tema(DIST), gw_dil.urun(DIST))
     panel_isaret.uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
     import ceviriler_en
     print('Panelden düzeltilen yabancı dil yazısı (İngilizce kaynaklı) uygulanan sayfa:', ceviriler_en.uygula(DIST))

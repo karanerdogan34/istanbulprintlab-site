@@ -288,7 +288,7 @@
     var p = C.ppi || {uygun: 250, uyari: 180};
     return (C.ppi_kucuk && Math.max(enCm, boyCm) < C.ppi_kucuk.sinir_cm) ? C.ppi_kucuk : p;
   }
-  var GW_SEPET = document.documentElement.classList.contains('gw'); // G&W düzeninde ödeme sepette yapılır
+  var GW_SEPET = document.documentElement.classList.contains('gw') && !(window.IPL_DIL && window.IPL_DIL !== 'tr'); // G&W düzeninde ödeme sepette yapılır (yalnız Türkçe; yabancı dilde sepet yok)
   var M_UYGUN = GW_SEPET ? '✓ Dosyanız baskıya uygun. Sepete ekleyebilirsiniz.' : '✓ Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.';
   function durum(C, b, enCm, boyCm, o) {
     o = o || {};
