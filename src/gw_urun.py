@@ -11,12 +11,14 @@ Yıldız / yorum sayısı yok: sitede doğrulanmış yorum verisi yok, uydurulma
 import glob
 import os
 import re
+from html import escape as _E
 
 DILLER = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur')
 
 ARTI = '<span class="gwu-arti" aria-hidden="true"></span>'
 CETVEL = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>'
 ATOLYE = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>'
+KALITE = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>'
 KAMYON = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8" fill="#FEFBF4"/><circle cx="17.5" cy="17.5" r="1.8" fill="#FEFBF4"/></svg>'
 
 CSS = """<style id="gwu-css">
@@ -55,6 +57,7 @@ body.uf .gwu-acik .icerik{padding:0 0 18px}
 body.uf .gwu-acik table.spec{margin:0 0 12px;width:100%}
 body.uf .gwu-acik table.spec caption{text-align:left;font-weight:600;padding:4px 0 6px}
 body.uf .gwu-acik .checks{margin:0;padding:0}
+body.uf .gwu-bilgi h3{font-size:16px;font-family:Archivo,sans-serif;font-weight:600;margin:14px 0 4px}body.uf .gwu-bilgi h3:first-child{margin-top:0}body.uf .gwu-bilgi p{margin:0;font-size:15px;line-height:1.6}body.uf .gwu-bilgi a{color:#3E5843;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:999.98px){body.uf .crumbs{display:none}
  body.uf section.pdp[data-siparisli]>div:first-child{order:-2;margin-bottom:18px}
  body.uf section.pdp[data-siparisli] .gwu-sonra{order:2}
@@ -99,7 +102,7 @@ def _kes(s, bas, son, bas_idx=0):
     return s[:a] + s[b:], s[a:b]
 
 
-def _donustur(s):
+def _donustur(s, F=None):
     a = s.find('<section class="wrap pdp')
     b = s.find('</section>', a)
     if a < 0 or b < 0:
@@ -128,25 +131,33 @@ def _donustur(s):
         tablolar += t
     teslim = ''
     if re.search(r'1[–-]2 iş gün', tablolar):
+        lam = ' (laminasyonsuz işlerde)' if 'Laminasyonlu' in tablolar else ''
         ne = 'atölyemizde tahmini hazır olma' if re.search(r'gönderilmez|teslim ya da nakliye', tablolar) else 'tahmini kargoya veriliş'
         teslim = ('<p class="gwu-teslim" hidden>%s<span>Bugün sipariş verirseniz, dosya ve ödeme onayıyla %s '
-                  '<b data-tarih></b>.</span></p>' % (KAMYON, ne))
+                  '<b data-tarih></b>%s.</span></p>' % (KAMYON, ne, lam))
     acik = '<div class="gwu-acik">'
     if tablolar:
         acik += '<details><summary>%s Özellikler%s</summary><div class="icerik">%s</div></details>' % (CETVEL, ARTI, tablolar)
     if ul:
         acik += '<details><summary>%s %s%s</summary><div class="icerik">%s</div></details>' % (ATOLYE, kutu_bas, ARTI, ul)
+    km = re.search(r'<iframe data-sp src="/siparis/([a-z0-9-]+)/\?gomulu=1', conf)
+    bilgi = ((F or {}).get(km.group(1)) or {}).get('bilgi') if km else None
+    if bilgi:
+        ic = ''.join('<h3>%s</h3><p>%s</p>' % (_E(b['b']), b['m']) for b in bilgi)
+        acik += '<details><summary>%s Baskı kalitesi ve dosya%s</summary><div class="icerik gwu-bilgi">%s</div></details>' % (KALITE, ARTI, ic)
     acik += '</div>'
     ek = '<div class="gwu-sonra">' + teslim + aciklama + kalite + acik + '</div>'
     # Fiyat bloğundan sonra çizgi, sipariş çerçevesinden sonra kalan bilgiler
     conf = conf.replace('<div class="sp-cerceve"', '<hr class="gwu-cizgi"><div class="sp-cerceve"', 1)
+    if bilgi:
+        conf = re.sub(r'(<iframe data-sp src="[^"?]+\?gomulu=1)(")', r'\1&amp;gw=1\2', conf, 1)
     k = conf.find('<div class="sp-cerceve"')
     k2 = conf.find('</div>', conf.find('</noscript>', k)) + len('</div>') if '</noscript>' in conf[k:] else conf.find('</iframe>', k)
     conf = conf[:k2] + ek + conf[k2:]
     return s[:a] + on + conf + s[b:], True
 
 
-def uygula(dist):
+def uygula(dist, F=None):
     n = 0
     for p in glob.glob(os.path.join(dist, '**', 'index.html'), recursive=True):
         rel = os.path.relpath(p, dist).split(os.sep)
@@ -155,7 +166,7 @@ def uygula(dist):
         s = open(p, encoding='utf-8').read()
         if '<body class="uf"' not in s or 'class="wrap pdp' not in s or 'id="gwu-css"' in s:
             continue
-        s, _ = _donustur(s)
+        s, _ = _donustur(s, F)
         s = s.replace('</head>', CSS + '\n</head>', 1).replace('</body>', JS + '\n</body>', 1)
         open(p, 'w', encoding='utf-8').write(s)
         n += 1

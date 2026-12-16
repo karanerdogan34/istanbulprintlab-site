@@ -84,6 +84,9 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .gomulu main.wrap,.gomulu .info .wrap{padding-left:0;padding-right:0}
 .gomulu .hero{padding:0 0 18px}
 .gomulu #chips .chip.ink{display:none} /* başlangıç fiyatı ürün sayfasının üst şeridinde zaten yazıyor */
+/* G&W düzenli ürün sayfasında (?gw=1) kısa bilgi kutusu gizli: aynı bilgiler sayfadaki 'Özellikler' bölümünde */
+.gw .bk,.gw section.info{display:none!important}
+.gw main.wrap{padding-bottom:0!important}.gw .layout{padding-bottom:0!important}.gw body{padding-bottom:0!important}
 .gomulu .info{background:transparent;border-top:0;padding-top:8px}
 
 /* Örnek ölçü (alanlar boşken) */
