@@ -78,6 +78,23 @@ body.uf a{transition:color .1s}
 body.uf .gw-sepet{position:relative}
 body.uf .gw-sepet-n{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#3E5843;color:#FEFBF4;font-size:11px;line-height:18px;text-align:center;font-weight:600}
 @media (max-width:999.98px){body.uf header.site>.wrap{position:relative}body.uf .gw-sepet{position:absolute;right:16px;top:50%;transform:translateY(-50%)}}
+body.uf footer{background:#2E4737;color:#FEFBF4;border-top:0;margin-top:0}
+body.uf footer .wrap{padding-top:60px;padding-bottom:40px;gap:40px}
+body.uf footer nav b,body.uf footer .gw-ft-bas{font-family:Petrona,Georgia,serif;font-weight:700;font-size:19px;color:#FEFBF4}
+body.uf footer nav a,body.uf footer p,body.uf footer .muted{color:rgba(254,251,244,.85)!important}
+body.uf footer nav a:hover,body.uf footer .base a:hover{color:#FEFBF4!important;text-decoration:underline;text-underline-offset:3px}
+body.uf footer img[src*="logo-ipl-black"]{filter:invert(1)}
+body.uf footer .base{border-top:1px solid rgba(254,251,244,.25);color:rgba(254,251,244,.75)}
+body.uf footer .base a{color:rgba(254,251,244,.75)!important}
+body.uf .gw-sosyal{display:flex;gap:10px;margin-top:4px}
+body.uf .gw-sosyal a{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(254,251,244,.4);border-radius:3px;color:#FEFBF4}
+body.uf .gw-sosyal a:hover{background:rgba(254,251,244,.1)}
+body.uf .gw-sosyal a:focus-visible,body.uf footer a:focus-visible{outline:2px solid #FEFBF4;outline-offset:2px}
+body.uf .dark h1,body.uf .dark h2,body.uf .dark h3,body.uf .dark h4{color:#FEFBF4}
+body.uf .gw-404{text-align:center;padding:90px 0 110px}
+body.uf .gw-404 h1{margin:0 0 14px}
+body.uf .gw-404 p{margin:0 0 18px}
+body.uf .gw-404 a{color:#3E5843;text-decoration:underline;text-underline-offset:3px}
 </style>"""
 
 JS = """<script id="gw-js">(function(){
@@ -121,6 +138,15 @@ SEPET_LINK = ('<a href="/sepet/" class="iconbtn gw-sepet" aria-label="Sepet"><sv
               '<span class="gw-sepet-n" hidden></span></a>')
 
 
+SOSYAL = ('<div class="gw-sosyal">'
+          '<a href="https://www.instagram.com/istanbulprintlab" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>'
+          '<a href="https://wa.me/905325237364" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c.3 1.7 1.8 3.4 3.6 4.2l1.2-1 1.7.8c-.2 1-1 1.6-2 1.5-2.6-.3-5-2.7-5.3-5.3-.1-1 .5-1.8 1.5-2l.8 1.7z" stroke-width="1.2"/></svg></a>'
+          '<a href="mailto:info@istanbulprintlab.com" aria-label="E-posta"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></a>'
+          '</div>')
+YENI_404 = ('<main id="icerik"><section class="wrap gw-404"><h1>Sayfa bulunamadı</h1>'
+            '<p>Aradığınız sayfa taşınmış ya da kaldırılmış olabilir.</p><a href="/">Ana sayfaya dön</a></section>')
+
+
 def uygula(dist):
     import json
     js = JS.replace('MESAJLAR', json.dumps(MESAJLAR, ensure_ascii=False))
@@ -138,6 +164,10 @@ def uygula(dist):
                 continue
             s2 = re.sub(r'<link id="gw-font"[^>]*>|<style id="gw-tema">.*?</style>|<script id="gw-js">.*?</script>', '', s, flags=re.S)
             s2 = s2.replace('</head>', FONT + CSS + '\n</head>', 1).replace('</body>', js + '\n</body>', 1)
+            if 'class="gw-sosyal"' not in s2:
+                s2 = re.sub(r'(<footer>.*?<p class="muted">\+90 532 523 73 64<br>info@istanbulprintlab\.com</p>)', lambda m: m.group(1) + SOSYAL, s2, count=1, flags=re.S)
+            if os.path.relpath(yol, dist) == '404.html' and 'class="wrap gw-404"' not in s2:
+                s2 = re.sub(r'<main id="icerik"><section class="wrap sec" style="min-height:50vh">.*?</section>', YENI_404.replace('\\', '\\\\'), s2, count=1, flags=re.S)
             if 'class="iconbtn gw-sepet"' not in s2:
                 s2 = s2.replace('<a href="#teklif" class="btn sm hide-sm"', SEPET_LINK + '\n<a href="#teklif" class="btn sm hide-sm"', 1)
             if s2 != s:
