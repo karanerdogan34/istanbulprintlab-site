@@ -136,6 +136,8 @@ body.uf section.pdp .hs-btn{display:flex;justify-content:flex-start}
  body.uf .gw-altac{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;font-family:Petrona,Georgia,serif;font-weight:600;font-size:20px;color:var(--ink);background:none;border:0;border-bottom:1px solid #ACB8AA;padding:14px 0;cursor:pointer;text-align:left}
  body.uf .gw-alt{position:fixed;top:0;bottom:0;left:0;width:88vw;max-width:420px;z-index:91;background:#FEFBF4;overflow-y:auto;padding:20px 24px 32px;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
  body.uf .gw-alt.acik{transform:none;visibility:visible;transition:transform .3s ease}
+ body.uf .gw-alt-ust{display:flex;justify-content:space-between;align-items:center}
+ body.uf .gw-alt-kapat{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--ink);cursor:pointer}
  body.uf .gw-alt .gw-geri{display:flex;align-items:center;gap:8px;font:inherit;font-size:15px;background:none;border:0;padding:8px 0;color:var(--ink);cursor:pointer}
  body.uf .gw-alt b{display:block;font-family:Petrona,Georgia,serif;font-size:24px;margin:10px 0 8px}
  body.uf .gw-alt a{display:block;padding:12px 0;border-bottom:1px solid #ACB8AA;color:var(--ink);text-decoration:none;font-size:17px}
@@ -205,10 +207,11 @@ if(mn&&!mn.querySelector('.gw-altac')){
  mn.querySelectorAll('details.mm-acc').forEach(function(d){var bas=d.querySelector('summary').textContent.trim(),ic=d.querySelector('div');
   var b=document.createElement('button');b.type='button';b.className='gw-altac';b.setAttribute('aria-expanded','false');b.innerHTML='<span>'+bas+'</span>'+OKS;
   var p=document.createElement('div');p.className='gw-alt';p.setAttribute('role','group');p.setAttribute('aria-label',bas);
-  p.innerHTML='<button type="button" class="gw-geri">'+OKG+' Geri</button><b>'+bas+'</b>';if(ic)[].slice.call(ic.children).forEach(function(a){p.appendChild(a)});
+  p.innerHTML='<div class="gw-alt-ust"><button type="button" class="gw-geri">'+OKG+' Geri</button><button type="button" class="gw-alt-kapat" aria-label="Menüyü kapat"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><b>'+bas+'</b>';if(ic)[].slice.call(ic.children).forEach(function(a){p.appendChild(a)});
   document.body.appendChild(p);altlar.push(p);
   b.addEventListener('click',function(){p.classList.add('acik');b.setAttribute('aria-expanded','true');var g=p.querySelector('.gw-geri');setTimeout(function(){g.focus()},50)});
   p.querySelector('.gw-geri').addEventListener('click',function(){p.classList.remove('acik');b.setAttribute('aria-expanded','false');b.focus()});
+  p.querySelector('.gw-alt-kapat').addEventListener('click',function(){p.classList.remove('acik');b.setAttribute('aria-expanded','false');if(!mn.hidden)mb.click()});
   d.parentNode.replaceChild(b,d)});
  new MutationObserver(function(){if(mn.hidden)altlar.forEach(function(p){p.classList.remove('acik')})}).observe(mn,{attributes:true,attributeFilter:['hidden']});
  var oc=null;new MutationObserver(function(){if(mn.hidden||oc)return;oc=document.createElement('div');oc.className='gw-oc';mn.appendChild(oc);

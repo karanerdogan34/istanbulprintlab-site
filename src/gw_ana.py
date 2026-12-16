@@ -36,7 +36,7 @@ CSS = """<style id="gwa-css">
 @keyframes gwaSol{from{opacity:.25}to{opacity:1}}
 .gwa-cift{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:2.4/1}
 .gwa-cift img{width:100%;height:100%;object-fit:cover;display:block}
-.gwa-yazi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,.18));color:#FEFBF4}
+.gwa-yazi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.32));color:#FEFBF4}
 body.uf .gwa-yazi h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size:48px;line-height:1.15;margin:0 0 10px;color:#FEFBF4;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .gwa-yazi p{margin:0 0 22px;font-size:17px;max-width:560px}
 .gwa-yazi .btn{background:#FEFBF4;color:#3E5843;border-color:#FEFBF4}
@@ -92,7 +92,7 @@ body.uf .gwa-yazi h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size
 .gwa-seo .ac{max-height:0;overflow:hidden;transition:max-height .4s ease}
 .gwa-seo.acik .ac{max-height:2400px}
 .gwa-seo button{font:inherit;background:none;border:0;padding:0;margin-top:10px;color:#3E5843;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (max-width:767.98px){.gwa-cift{aspect-ratio:.8/1;grid-template-columns:1fr}.gwa-cift img+img{display:none}body.uf .gwa-yazi h2{font-size:32px}.gwa-yorum{padding:0 0 56px}.gwa-yorum .gwa-ok{top:auto;bottom:0;transform:none}.gwa-yorum .gwa-ok.sol{left:calc(50% - 46px)}.gwa-yorum .gwa-ok.sag{right:calc(50% - 46px)}.gwa-yr blockquote{font-size:21px}}
+@media (max-width:767.98px){.gwa-yazi{background:rgba(0,0,0,.5)}.gwa-slayt .gwa-ok{top:auto;bottom:6px;transform:none;width:38px;height:38px}.gwa-cift{aspect-ratio:.8/1;grid-template-columns:1fr}.gwa-cift img+img{display:none}body.uf .gwa-yazi h2{font-size:32px}.gwa-yorum{padding:0 0 56px}.gwa-yorum .gwa-ok{top:auto;bottom:0;transform:none}.gwa-yorum .gwa-ok.sol{left:calc(50% - 46px)}.gwa-yorum .gwa-ok.sag{right:calc(50% - 46px)}.gwa-yr blockquote{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.gwa-sl.on,.gwa-yr.on{animation:none}.gwa-iki img{transition:none}.gwa-seo .ac{transition:none}}
 </style>"""
 
@@ -185,7 +185,7 @@ def uygula(dist):
         '<div class="metin"><h2>GREENGUARD Gold sertifikalı mürekkep</h2><p>Japonya\'dan orijinal Mimaki mürekkebi kullanıyoruz. GREENGUARD Gold sertifikası, düşük kimyasal salınımı belgeler; '
         'baskılarımız ofis, okul ve çocuk odası gibi iç mekânlarda güvenle kullanılır.</p><p><a href="/hakkimizda/">Atölyemizi tanıyın</a></p></div></div></section>',
         '<div class="gwa-video"><img src="/img/atolye-video-poster.webp" alt="" loading="lazy" width="1280" height="720"><video data-src="/img/atolye.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>',
-        '<section class="wrap gwa-bolum"><div class="gwa-gm ters"><div class="resim"><img src="/img/gercek-fotoblok-atolye.webp" alt="Atölyede hazırlanan fotoblok figürler" loading="lazy" width="900" height="1200"></div>'
+        '<section class="wrap gwa-bolum"><div class="gwa-gm ters"><div class="resim"><img src="/img/pirinc-uretim-2.webp" alt="Kadıköy atölyemizde üretilen pirinç tabela parçaları" loading="lazy" width="1000" height="1000"></div>'
         '<div class="metin"><h2>Atölyemizden</h2><p>Baskı, kesim ve paketleme aynı çatı altında, Kadıköy\'de yapılır. Dosyanızı baskıdan önce kontrol eder, bir sorun görürsek size haber veririz.</p>'
         '<p>Sorunuz olursa <a href="https://wa.me/905325237364">WhatsApp\'tan yazın</a> ya da +90 532 523 73 64\'ü arayın.</p></div></div></section>',
         _bolum_seo(h1, sss.group(0) if sss else ''),
