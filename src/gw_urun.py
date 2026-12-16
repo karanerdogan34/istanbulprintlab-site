@@ -26,7 +26,7 @@ CSS = """<style id="gwu-css">
  body.uf section.pdp{display:grid;grid-template-columns:57fr 43fr;gap:0 50px;align-items:start}
  body.uf section.pdp>div:first-child{position:sticky;top:20px}}
 body.uf section.pdp .crop,body.uf section.pdp .crop img,body.uf section.pdp .gal-main{border-radius:0}
-body.uf section.pdp .crop{position:relative}
+body.uf section.pdp .crop,body.uf section.pdp .gwu-gal{position:relative}
 body.uf .gwu-ok{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;display:grid;place-items:center;border:0;background:#FEFBF4;color:#3E5843;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 body.uf .gwu-ok.sol{left:0;border-radius:0 3px 3px 0}body.uf .gwu-ok.sag{right:0;border-radius:3px 0 0 3px}
 body.uf .gwu-ok:hover{background:#fff}
@@ -72,8 +72,8 @@ body.uf section.pdp .hs-btn{margin-top:10px}
 
 JS = r"""<script id="gwu-js">(function(){
 var sec=document.querySelector('section.pdp');if(!sec)return;
-var crop=sec.querySelector('.crop'),ana=sec.querySelector('.gal-main'),tb=[].slice.call(sec.querySelectorAll('.thumbs button'));
-if(crop&&ana&&tb.length>1){
+var ana=sec.querySelector('.gal-main'),crop=sec.querySelector('.crop')||(ana&&ana.parentElement),tb=[].slice.call(sec.querySelectorAll('.thumbs button'));
+if(crop&&ana&&tb.length>1){crop.classList.add('gwu-gal');
  function git(d){var i=tb.findIndex(function(b){return b.getAttribute('aria-pressed')==='true'});if(i<0)i=0;tb[(i+d+tb.length)%tb.length].click()}
  ['sol','sag'].forEach(function(y){var b=document.createElement('button');b.type='button';b.className='gwu-ok '+y;b.setAttribute('aria-label',y==='sol'?'Önceki fotoğraf':'Sonraki fotoğraf');
   b.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="'+(y==='sol'?'M14.5 6l-6 6 6 6':'M9.5 6l6 6-6 6')+'"/></svg>';

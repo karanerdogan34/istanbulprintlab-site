@@ -77,14 +77,14 @@ body.uf .gwa-yazi h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size
 .gwa-yorum .gwa-ok.sol{left:0}.gwa-yorum .gwa-ok.sag{right:0}
 .gwa-yorum-alt{margin-top:18px;font-size:15px}
 .gwa-yorum-alt a{color:#3E5843;text-decoration:underline;text-underline-offset:3px}
-.gwa-gm{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;background:#FAF2E6}
+.gwa-gm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;background:#FAF2E6}
 .gwa-gm .resim{height:480px;overflow:hidden}.gwa-gm img{width:100%;height:100%;object-fit:cover;display:block}
 .gwa-gm .metin{padding:56px;display:flex;flex-direction:column;justify-content:center}
 .gwa-gm .metin h2{margin:0 0 14px}
 .gwa-gm .metin p{margin:0 0 14px}
 .gwa-gm .metin a{color:#3E5843;text-decoration:underline;text-underline-offset:3px}
 .gwa-gm.ters .resim{order:2}
-@media (max-width:767.98px){.gwa-gm{grid-template-columns:1fr}.gwa-gm.ters .resim{order:0}.gwa-gm .metin{padding:28px 20px}.gwa-gm .resim{height:auto;aspect-ratio:4/3}}
+@media (max-width:767.98px){.gwa-gm{grid-template-columns:minmax(0,1fr)}.gwa-gm.ters .resim{order:0}.gwa-gm .metin{padding:28px 20px}.gwa-gm .resim{height:auto;aspect-ratio:4/3;width:100%;align-self:start}}
 .gwa-video{position:relative;margin-top:72px;aspect-ratio:2.4/1;overflow:hidden;background:#2E4737}
 .gwa-video video,.gwa-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:767.98px){.gwa-video{aspect-ratio:4/3}}
