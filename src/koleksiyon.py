@@ -89,7 +89,7 @@ STIL = """<style id="kol-css">
 @media (prefers-reduced-motion:reduce){.kol-ph img,.kol-ok{transition:none}}
 </style>"""
 
-JS = """<script id="kol-js">(function(){
+JS = """<script id="kol-js">window.IPLKol=function(){
 document.querySelectorAll('.kol-kart').forEach(function(k){
  var ph=k.querySelector('.kol-ph'),imgs=[].slice.call(ph.querySelectorAll('img')),dots=[].slice.call(ph.querySelectorAll('.kol-nokta i')),i=0,elle=false;
  if(imgs.length<2)return;
@@ -112,7 +112,7 @@ function suz(){var gr={},sec=0;document.querySelectorAll('.kol-filtre input:chec
  document.querySelectorAll('.kol-filtre input').forEach(function(c){var m=0;ks.forEach(function(k){if(uyar(k,gr,c.name)&&(k.dataset[c.name]||'').split(' ').indexOf(c.value)>=0)m++});
   var l=c.closest('label');l.querySelector('.adet').textContent=m;var z=!m&&!c.checked;c.disabled=z;l.classList.toggle('sifir',z)});
  var fbs=document.querySelector('.kol-fbtn .kol-fsay');if(fbs)fbs.textContent=sec?' ('+sec+')':'';
- if(say)say.textContent=n+' ürün';var fs=document.querySelector('.kol-fsonuc');if(fs)fs.textContent=n+' ürünü göster';
+ var bi=(gov&&gov.dataset.birim)||'ürün';if(say)say.textContent=n+' '+bi;var fs=document.querySelector('.kol-fsonuc');if(fs)fs.textContent=n+' '+(bi==='ürün'?'ürünü':'sonucu')+' göster';
  if(bos)bos.style.display=n?'none':'block';
  var t=document.querySelector('.kol-ftemiz');if(t)t.hidden=!Object.keys(gr).length}
 document.getElementById('kol-sirala').addEventListener('change',sirala);
@@ -128,7 +128,7 @@ if(fb){fb.addEventListener('click',function(){fac(!gov.classList.contains('f-aci
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&kar)fac(false)})}
 document.querySelectorAll('.kol-gor button').forEach(function(b){b.addEventListener('click',function(){var l=b.dataset.gor==='liste';g.classList.toggle('liste',l);document.querySelectorAll('.kol-gor button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
 suz();
-})();</script>"""
+};if(!document.querySelector('.kol-grid[data-gec]'))IPLKol();</script>"""
 
 SOL = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>'
 SAG = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>'

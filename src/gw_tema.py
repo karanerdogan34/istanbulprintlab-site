@@ -216,7 +216,7 @@ if(mn&&!mn.querySelector('.gw-altac')){
  new MutationObserver(function(){if(mn.hidden)altlar.forEach(function(p){p.classList.remove('acik')})}).observe(mn,{attributes:true,attributeFilter:['hidden']});
  var oc=null;new MutationObserver(function(){if(mn.hidden||oc)return;oc=document.createElement('div');oc.className='gw-oc';mn.appendChild(oc);
   dizin().then(function(d){var u=d.filter(function(x){return x.t==='urun'&&x.fiyat&&x.gorsel}).slice(0,8);if(!u.length){oc.remove();return}
-   oc.innerHTML='<b>Öne çıkan baskılar</b><div class="gw-oc-ray">'+u.map(function(x){return '<a href="'+escA(x.adres)+'"><img src="'+escA(x.gorsel)+'" alt="" loading="lazy">'+escA(x.ad)+'<small>'+escA(x.fiyat)+'</small></a>'}).join('')+'</div>'},function(){oc.remove()})}).observe(mn,{attributes:true,attributeFilter:['hidden']});
+   oc.innerHTML='<b>Çok satanlar</b><div class="gw-oc-ray">'+u.map(function(x){return '<a href="'+escA(x.adres)+'"><img src="'+escA(x.gorsel)+'" alt="" loading="lazy">'+escA(x.ad)+'<small>'+escA(x.fiyat)+'</small></a>'}).join('')+'</div>'},function(){oc.remove()})}).observe(mn,{attributes:true,attributeFilter:['hidden']});
 }
 })();</script>"""
 

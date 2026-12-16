@@ -64,6 +64,13 @@ def _tl(n):
     return '{:,}'.format(int(n)).replace(',', '.') + ' ₺'
 
 
+def _tl_k(n):
+    # kuruşlu tutar: 832.5 → "832,50 ₺" (tam sayıysa kuruşsuz)
+    if float(n) == int(n): return _tl(n)
+    t = '{:,.2f}'.format(float(n)).replace(',', 'X').replace('.', ',').replace('X', '.')
+    return t + ' ₺'
+
+
 def baslangic_fiyati(u):
     t = u['tur']
     if t in ('rulo', 'duvar'):
@@ -299,7 +306,7 @@ def baski_koleksiyon():
         etiketler.append(et)
         kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et))
         TUM_KARTLAR.append((i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et))
-        ARAMA_URUNLER.append({'ad': ad, 'adres': yol, 'gorsel': gorseller[0], 'fiyat': re.sub(r'^([\d.,]+ ₺)', r"\1'den başlayan", re.sub(r"'den$", '', fy)) if fy else ''})
+        ARAMA_URUNLER.append({'ad': ad, 'adres': yol, 'gorsel': gorseller[0], 'fiyat': re.sub(r'^([\d.,]+ ₺)', r"\1'den başlayan", re.sub(r"'den$", '', fy)) if fy else '', 'f': {k: v for k, v in et.items()}})
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Baskı</div>\n' + K.sayfa(
         'Baskı', 'Ürününüzü seçin, ölçünüzü yazın, fiyatınızı anında görün. Kadıköy\'deki atölyemizde basılır; kargoyla gönderilen standart işler 1–2 iş gününde kargoda.',
         kartlar, K.BASKI_REHBER, K.BASKI_SSS, K.filtre_paneli(K.BASKI_FILTRE, etiketler))
@@ -313,7 +320,12 @@ def baski_koleksiyon():
 
 def arama_sayfasi():
     import arama as AR
-    ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Arama</div>\n' + AR.sonuc_html()
+    import koleksiyon as K
+    menu = js('content/menu.json')
+    etiket = [u.get('f', {}) for u in ARAMA_URUNLER]
+    for bolum, tur in (('Hazır Ürünler', 'hazir'), ('Uygulama ve Projeler', 'uygulama')):
+        etiket += [{'tur': [tur]} for l in (menu.get('paneller', {}).get(bolum, {}) or {}).get('liste', []) if str(l.get('adres', '')).startswith('/')]
+    ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Arama</div>\n' + AR.sonuc_html(K, etiket)
     s = kabuk(oku('site/afis-baski/index.html'), '/arama/', 'Arama | IstanbulPrintLab', 'IstanbulPrintLab ürünlerinde arama.', 'Arama', ana)
     s = s.replace('<meta name="viewport"', '<meta name="robots" content="noindex, follow">\n<meta name="viewport"', 1)
     yaz('%s/arama/index.html' % DIST, s)
@@ -1463,7 +1475,7 @@ def hesap_seridi():
         u = F[m.group(1)]
         fy = baslangic_fiyati(u).split(' + ', 1)
         fiyat = ('<b>%s</b> + %s' % (E(fy[0]), E(fy[1]))) if len(fy) > 1 else ''
-        asgari = 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı KDV dahil %s · Montaj ve kargo hariç · Dosyanız yoksa tasarım desteği WhatsApp\'ta' % _tl(round(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'] * 1.2))
+        asgari = 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV (KDV dahil %s) · Montaj ve kargo hariç · Dosyanız yoksa tasarım desteği WhatsApp\'ta' % (_tl_k(js('siparis/src/fiyatlar.json')['genel']['asgari_baski']), _tl(round(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'] * 1.2)))
         # kalite notu: Mimaki'de basılan ürünlerde mürekkep + malzeme + geçiş; yazı kesimde malzeme
         # her ürüne kendi alıcısının derdine göre kalite farkı (garanti yılı yok: belgeyle doğrulanınca eklenecek)
         MUR = "Japonya'dan orijinal Mimaki mürekkep"

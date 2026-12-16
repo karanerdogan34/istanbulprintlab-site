@@ -50,7 +50,7 @@ def dizin_yaz(dist, urunler, menu):
     kayit, goruldu = [], set()
     for u in urunler:
         b = _sayfa_bilgi(dist, u['adres']) or {}
-        kayit.append({'t': 'urun', 'ad': u['ad'], 'adres': u['adres'], 'gorsel': u['gorsel'], 'fiyat': u['fiyat'], 'aciklama': b.get('aciklama', ''), 'k': ESANLAM.get(u['adres'], '')})
+        kayit.append({'t': 'urun', 'ad': u['ad'], 'adres': u['adres'], 'gorsel': u['gorsel'], 'fiyat': u['fiyat'], 'aciklama': b.get('aciklama', ''), 'k': ESANLAM.get(u['adres'], ''), 'f': u.get('f', {})})
         goruldu.add(u['adres'])
     for bolum, tur in (('Hazır Ürünler', 'urun'), ('Uygulama ve Projeler', 'uygulama')):
         for l in (menu.get('paneller', {}).get(bolum, {}) or {}).get('liste', []):
@@ -60,7 +60,7 @@ def dizin_yaz(dist, urunler, menu):
             b = _sayfa_bilgi(dist, a)
             if not b:
                 continue
-            kayit.append({'t': tur, 'ad': l.get('ad') or b['ad'], 'adres': a, 'gorsel': b['gorsel'], 'fiyat': '', 'aciklama': b['aciklama']})
+            kayit.append({'t': tur, 'ad': l.get('ad') or b['ad'], 'adres': a, 'gorsel': b['gorsel'], 'fiyat': '', 'aciklama': b['aciklama'], 'f': {'tur': ['hazir' if bolum == 'Hazır Ürünler' else 'uygulama']}})
             goruldu.add(a)
     rk = os.path.join(dist, 'rehber')
     if os.path.isdir(rk):
@@ -101,33 +101,45 @@ SONUC_STIL = """<style id="arama-css">
 .ar-arac select{font:inherit;font-size:16px;background:transparent;border:0;color:var(--ink)}
 .ar-h{font-size:22px;margin:0 0 16px}
 .ar-uyg h2{font-size:22px;margin:48px 0 16px}
+.ar-sayfa .kol-filtre label.sifir{display:none}
+.ar-sayfa .kol-fgrup:not(:has(label:not(.sifir))){display:none}
 </style>"""
 
 SONUC_JS = r"""<script id="arama-js">document.addEventListener('DOMContentLoaded',function(){
 var q=(new URLSearchParams(location.search).get('q')||'').trim(),inp=document.getElementById('arQ');inp.value=q;
-var say=document.getElementById('arSay'),grid=document.getElementById('arGrid'),reh=document.getElementById('arRehber');
+var say=document.getElementById('arSay'),grid=document.getElementById('arGrid'),reh=document.getElementById('arRehber'),kab=document.getElementById('arKab');
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 if(!q){say.textContent='Aramak istediğiniz ürünü yazın.';return}
 document.title='"'+q+'" araması | IstanbulPrintLab';
 window.IPLAra(q).then(function(r){
- var u=r.filter(function(x){return x.t==='urun'}),y=r.filter(function(x){return x.t==='uygulama'}),g=r.filter(function(x){return x.t==='rehber'});
- var parca=[u.length+' ürün'];if(y.length)parca.push(y.length+' uygulama');if(g.length)parca.push(g.length+' rehber');
+ var u=r.filter(function(x){return x.t==='urun'||x.t==='uygulama'}),g=r.filter(function(x){return x.t==='rehber'});
+ var nu=r.filter(function(x){return x.t==='urun'}).length,ny=u.length-nu,parca=[nu+' ürün'];if(ny)parca.push(ny+' uygulama');if(g.length)parca.push(g.length+' rehber');
  say.textContent='"'+q+'" için '+parca.join(', ')+' bulundu.';
- function kart(x){return '<a class="ar-kart" href="'+esc(x.adres)+'"><span class="ph">'+(x.gorsel?'<img src="'+esc(x.gorsel)+'" alt="" loading="lazy" width="600" height="600">':'')+'</span><span class="ad">'+esc(x.ad)+'</span><span class="ac">'+esc(x.aciklama)+'</span>'+(x.fiyat?'<span class="fy">'+esc(x.fiyat)+'</span>':'')+'</a>'}
- var sec=document.getElementById('arSirala');
- function ciz(){var v=sec.value,l=u.slice();if(v==='az')l.sort(function(a,b){return a.ad.localeCompare(b.ad,'tr')});if(v==='za')l.sort(function(a,b){return b.ad.localeCompare(a.ad,'tr')});grid.innerHTML=l.map(kart).join('')}
- sec.addEventListener('change',ciz);ciz();
- document.getElementById('arArac').hidden=!u.length;document.querySelector('.ar-h').hidden=!u.length;
- if(!u.length&&!y.length&&!g.length)grid.outerHTML='<div class="ar-bos"><p>Sonuç bulunamadı. Başka bir kelimeyle deneyin ya da <a href="https://wa.me/905325237364">WhatsApp\'tan yazın</a>.</p><a class="btn" href="/baski/">Tüm baskı ürünleri</a></div>';
- if(y.length)document.getElementById('arUyg').innerHTML='<h2>Uygulamalar</h2><div class="ar-grid">'+y.map(kart).join('')+'</div>';
+ function veri(f){f=f||{};return Object.keys(f).map(function(k){var v=f[k];return ' data-'+esc(k)+'="'+esc(Array.isArray(v)?v.join(' '):v)+'"'}).join('')}
+ function fiyat(x){if(x.fiyat)return esc(x.fiyat).replace(' + KDV',' <small>+ KDV</small>');return x.t==='uygulama'?'Ölçü gönderin, teklif alın':'Fiyat için dokunun'}
+ function kart(x,i){return '<a class="kol-kart" href="'+esc(x.adres)+'" data-sira="'+i+'" data-fiyat="0"'+veri(x.f)+'><span class="kol-ph">'+(x.gorsel?'<img class="on" src="'+esc(x.gorsel)+'" alt="" loading="'+(i<4?'eager':'lazy')+'" decoding="async" width="600" height="600">':'')+'</span><span class="kol-ad">'+esc(x.ad)+'</span><span class="kol-fiyat">'+fiyat(x)+'</span></a>'}
+ if(u.length){grid.innerHTML=u.map(kart).join('');kab.hidden=false;window.IPLKol&&window.IPLKol()}
+ if(!u.length&&!g.length)kab.outerHTML='<div class="ar-bos"><p>Sonuç bulunamadı. Başka bir kelimeyle deneyin ya da <a href="https://wa.me/905325237364">WhatsApp\'tan yazın</a>.</p><a class="btn" href="/baski/">Tüm baskı ürünleri</a></div>';
  if(g.length)reh.innerHTML='<h2>Rehberler</h2>'+g.map(function(x){return '<a href="'+esc(x.adres)+'"><b>'+esc(x.ad)+'</b><small>'+esc(x.aciklama)+'</small></a>'}).join('');
 },function(){say.textContent='Arama şu an yapılamadı. Sayfayı yenileyin.'});
 });</script>"""
 
 
-def sonuc_html():
-    return ('%s<section class="wrap ar-sayfa"><h1>Arama</h1><form class="ar-form" action="/arama/" role="search">'
+ARAMA_FILTRE_TUR = ('tur', 'Tür', [('baski', 'Baskı'), ('hazir', 'Hazır ürünler'), ('uygulama', 'Uygulama ve projeler')])
+
+
+def sonuc_html(K, etiketler):
+    """Arama sonuçları, koleksiyon sayfasıyla aynı düzende: soldan açılan filtre, sonuç sayısı, sıralama, kart ızgarası."""
+    filtre = K.filtre_paneli([ARAMA_FILTRE_TUR] + list(K.BASKI_FILTRE), etiketler)
+    sec = ''.join('<option value="%s">%s</option>' % (v, t) for v, t in [('onerilen', 'En alakalı'), ('az', 'Ada göre, A–Z'), ('za', 'Ada göre, Z–A')])
+    arac = ('<div class="kol-arac"><button type="button" class="kol-fbtn" aria-expanded="false" aria-controls="kol-filtre">%s Filtre<span class="kol-fsay"></span></button>'
+            '<span class="kol-say" id="kol-say" aria-live="polite"></span>'
+            '<div class="kol-sag"><label class="kol-sirala"><span>Sırala</span> <select id="kol-sirala">%s</select></label>'
+            '<div class="kol-gor" role="group" aria-label="Görünüm"><button type="button" data-gor="izgara" aria-pressed="true" aria-label="Izgara görünümü">%s</button>'
+            '<button type="button" data-gor="liste" aria-pressed="false" aria-label="Liste görünümü">%s</button></div></div></div>') % (K.FILTRE_IKON, sec, K.IZGARA_IKON, K.LISTE_IKON)
+    return ('%s%s<section class="wrap ar-sayfa"><h1>Arama</h1><form class="ar-form" action="/arama/" role="search">'
             '<input id="arQ" name="q" type="search" placeholder="Ürün ara, ör. sticker, branda, cam" aria-label="Ara" autocomplete="off">'
             '<button class="btn" type="submit">Ara</button></form><p class="ar-say" id="arSay" aria-live="polite"></p>'
-            '<div class="kol-arac ar-arac" id="arArac" hidden><span></span><span class="kol-say"></span><label class="kol-sirala"><span>Sırala</span> <select id="arSirala"><option value="ilgi">En alakalı</option><option value="az">Ada göre, A–Z</option><option value="za">Ada göre, Z–A</option></select></label></div>'
-            '<h2 class="ar-h">Ürünler</h2><div class="ar-grid" id="arGrid"></div><div class="ar-uyg" id="arUyg"></div><div class="ar-rehber" id="arRehber"></div></section>%s') % (SONUC_STIL, SONUC_JS)
+            '<div id="arKab" hidden>%s<div class="kol-govde" data-birim="sonuç">%s<div><div class="kol-grid" id="arGrid" data-gec></div>'
+            '<p class="kol-bos">Bu seçimlere uyan sonuç yok. <button type="button" class="kol-ftemiz" style="display:inline">Filtreleri temizleyin</button>.</p></div></div></div>'
+            '<div class="ar-rehber" id="arRehber"></div></section>%s%s') % (K.STIL, SONUC_STIL, arac, filtre, K.JS, SONUC_JS)
