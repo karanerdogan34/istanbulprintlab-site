@@ -3,10 +3,18 @@ import { talepOku, talepGuncelle, mailMetni } from './talep.mjs';
 import { dosyaBilgisi, mailGonder } from './google.mjs';
 import { yedekMail, saglikBildir } from './saglik.mjs';
 
-// İlk bildirim maili (talep düşer düşmez); gönderildiyse tekrar gönderilmez
-export async function ilkMail(no) {
+// Sipariş akışı (Aralık 2026): kartla ödenebilir standart siparişte talep anında mail gitmez; info@ adresine tek mail,
+// ödeme alınınca "ÖDENDİ – baskıya hazırla" olarak gelir (odendi-mail.mjs). Ödenmeyen deneme panelde "yarım kalan" olarak durur.
+// Müşteri ödeyemezse (dosya yüklenemedi, online ödeme kapalı, fiyat teklife düştü) talep kaybolmasın diye normal mail gider.
+export function sessiz(k) {
+  return !!(k && k.hesap && k.hesap.odenebilir && !k.odemeYok && ['yok', 'yukleniyor', 'tamam'].includes((k.dosya || {}).durum || 'yok'));
+}
+
+// İlk bildirim maili (talep düşer düşmez); gönderildiyse tekrar gönderilmez. zorla: ödenebilir siparişte de gönder.
+export async function ilkMail(no, { zorla = false } = {}) {
   const k = await talepOku(no);
   if (!k || k.mail.ilk) return;
+  if (!zorla && sessiz(k)) return;
   const konu = 'Yeni sipariş talebi ' + k.no + ' — ' + k.urunAd + ' — ' + k.telefon;
   try {
     await mailGonder({ konu, metin: mailMetni(k) });
@@ -32,6 +40,8 @@ export async function dosyaSonucla(no, sonuc) {
   if (!k || k.mail.dosya || !['tamam', 'hata'].includes(k.dosya.durum)) return k;
   // Kayıt hatası yukarı iletilir (çağıran 503 döner); mail hatası kaydı bozmaz, talep-kontrol tekrar dener.
   const d = k.dosya;
+  // Ödenebilir siparişte dosyanın gelmesi mail sebebi değildir (mail ödeme alınınca gelir); yüklenemediyse mail gider.
+  if (d.durum === 'tamam' && sessiz(k)) return talepGuncelle(no, (e) => ({ ...e, mail: { ...e.mail, dosya: 'sessiz' } }));
   const konu = (d.durum === 'tamam' ? 'Dosya geldi ' : 'DOSYA YÜKLENEMEDİ ') + no + ' — ' + k.urunAd + ' — ' + k.telefon;
   try { await mailGonder({ konu, metin: mailMetni(k) }); } catch (e) {
     console.error('Dosya maili gönderilemedi:', no, e && e.message);

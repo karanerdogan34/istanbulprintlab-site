@@ -1652,5 +1652,7 @@
  "Bu dosya burada açılamadı. Logonuzu PNG, JPG, SVG veya PDF olarak kaydedip yeniden yükleyin. CDR veya EPS dosyanız varsa \"Dosyam hazır\" seçeneğiyle gönderebilirsiniz.": "این فایل اینجا باز نشد. لوگوی خود را با فرمت PNG، JPG، SVG یا PDF ذخیره و دوباره بارگذاری کنید. اگر فایل CDR یا EPS دارید، می‌توانید آن را با گزینهٔ «فایلم آماده است» بفرستید.",
  "İsteğe bağlı · PNG, JPG, SVG veya PDF": "اختیاری · PNG، JPG، SVG یا PDF",
  "Dosya çok büyük (en fazla 60 MB). Logonuzu daha küçük bir dosya olarak kaydedip yeniden yükleyin.": "فایل خیلی بزرگ است (حداکثر ۶۰ مگابایت). لوگوی خود را در فایلی کوچک‌تر ذخیره و دوباره بارگذاری کنید.",
- "PNG (şeffaf zeminli), JPG, SVG veya PDF": "PNG (پس‌زمینهٔ شفاف)، JPG، SVG یا PDF"
+ "PNG (şeffaf zeminli), JPG, SVG veya PDF": "PNG (پس‌زمینهٔ شفاف)، JPG، SVG یا PDF",
+ "Siparişimi yarıda bırakırsam hatırlatmak için telefonla aranmayı kabul ediyorum (isteğe bağlı).": "اگر سفارشم را نیمه‌کاره رها کنم، با تماس تلفنی برای یادآوری موافقم (اختیاری).",
+ "Dosyanızı ödemeden sonra bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi ararız ve düzeltilmiş dosyayı isteriz. Düzeltilmiş dosyayı göndermezseniz ya da siparişten vazgeçerseniz ödemenizin tamamını iade ederiz.": "پس از پرداخت، فایل شما را یک بار دیگر خودمان بررسی می‌کنیم. اگر مشکلی ببینیم که چاپ را خراب کند (تصویر تار، اندازه نادرست)، پیش از چاپ با شما تماس می‌گیریم و فایل اصلاح‌شده می‌خواهیم. اگر فایل اصلاح‌شده نفرستید یا سفارش را لغو کنید، کل مبلغ را بازمی‌گردانیم."
 }

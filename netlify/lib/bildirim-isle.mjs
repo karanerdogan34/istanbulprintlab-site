@@ -5,6 +5,7 @@
 // Aynı ödeme birden çok kaynaktan, eş zamanlı gelse bile bir kez işlenir (atomik güncelleme).
 import { bildirimGecerli } from './paytr.mjs';
 import { denemeOku, denemeAtomik, linkOku, linkAtomik } from './kayit.mjs';
+import { odendiMaili } from './odendi-mail.mjs';
 
 const SONLANMIS = new Set(['basarili', 'basarisiz', 'mukerrer', 'inceleme']);
 
@@ -51,6 +52,9 @@ export async function bildirimIsle(a, p, { guvenilir = false, kaynak = 'bildirim
         linkTamam = r.tamam || !r.kayit || r.kayit.durum === 'odendi';
       }
       if (!linkTamam) throw new Error('bağlantı ödendi olarak işaretlenemedi');
+      // 3) "ÖDENDİ – baskıya hazırla" maili (bir kez; gidemezse ödeme kontrolü tekrar dener). Hatası sonucu bozmaz.
+      const d = await denemeOku(oid).catch(() => null);
+      if (d && d.durum === 'basarili') await odendiMaili(linkId, d);
     } else {
       await denemeAtomik(oid, async (d) => (SONLANMIS.has(d.durum) ? null
         : { ...d, durum: 'basarisiz', sonuc: { zaman, kod: p.failed_reason_code || '', mesaj: String(p.failed_reason_msg || '').slice(0, 200), kaynak } }));

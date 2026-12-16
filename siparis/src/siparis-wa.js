@@ -56,9 +56,11 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     + '<label class="f" style="margin-top:10px">Adınız <span class="small" style="margin:0">(isteğe bağlı)</span><input type="text" id="tAd" name="name" autocomplete="name" maxlength="80"></label>'
     + '<label aria-hidden="true" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0">Boş bırakın<input type="text" id="tWeb" tabindex="-1" autocomplete="off" style="width:1px;height:1px;padding:0;border:0"></label>'
     + '<p class="small" style="margin-top:8px">Numaranız yalnızca siparişinizle ilgili size dönmek için kullanılır (<a href="/kvkk/" target="_blank" rel="noopener">KVKK</a>).</p>'
+    + '<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;cursor:pointer"><input type="checkbox" id="tIzin" style="margin-top:3px;flex:none">Siparişimi yarıda bırakırsam hatırlatmak için telefonla aranmayı kabul ediyorum (isteğe bağlı).</label>'
+    + '<p class="small" id="tDosyaPolitika" style="margin-top:8px;display:none">Dosyanızı ödemeden sonra bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi ararız ve düzeltilmiş dosyayı isteriz. Düzeltilmiş dosyayı göndermezseniz ya da siparişten vazgeçerseniz ödemenizin tamamını iade ederiz.</p>'
     + '<div id="tHata" class="msg bad" style="display:none" role="alert"></div>';
   btn.parentNode.insertBefore(alan, btn);
-  var tTel = document.getElementById('tTel'), tAd = document.getElementById('tAd'), tHata = document.getElementById('tHata');
+  var tTel = document.getElementById('tTel'), tAd = document.getElementById('tAd'), tHata = document.getElementById('tHata'), tIzin = document.getElementById('tIzin'), tPol = document.getElementById('tDosyaPolitika');
   if (hafiza.tel) tTel.value = hafiza.tel;
   if (hafiza.ad) tAd.value = hafiza.ad;
   function hata(m) { tHata.textContent = m; tHata.style.display = m ? '' : 'none'; }
@@ -152,6 +154,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }
     // baskıya hazır işte düğme "öde" adımını haber verir (gönderdikten sonra kartla ödeme açılır)
     if (!gonderiliyor && !document.getElementById('talepSonuc')) { var y = (window.IPLSiparis || {}).odenebilir ? (SEPET ? 'Sepete ekle' : 'Siparişi tamamla ve öde') : 'Sipariş talebini gönder'; if (btn.textContent !== y) btn.textContent = y; }
+    if (tPol) { var pg = (window.IPLSiparis || {}).odenebilir && !document.getElementById('talepSonuc') ? '' : 'none'; if (tPol.style.display !== pg) tPol.style.display = pg; }
     if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, nt = notMetni(od), nc = od ? 'msg ok' : 'msg';
       // dosya yüklendiyse durumu dosya kutusu söyler; genel "dosyanızı yükleyin" notu gizlenir
       var dosyaVar = [].some.call(document.querySelectorAll('input[type=file]'), function (i) { return i.files && i.files.length; });
@@ -319,7 +322,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
         ozet: mesaj({ sunucu: true }), toplam: mTop ? temiz(mTop.textContent) : '', sayfa: location.href,
         not: buyuk ? 'Dosya 300 MB\'tan büyük (' + d.ad + ', ' + Math.round(d.blob.size / 1048576) + ' MB); WhatsApp/WeTransfer ile gönderecek.' : [d && d.not ? d.not + (d.parcali ? '' : ' — ZIP içinde baskı dosyası ve müşterinin asıl dosyası var.') : '', typeof window.IPLDosyaNot === 'function' ? window.IPLDosyaNot() : ''].filter(Boolean).join(' · '),
         dosya: d && !buyuk ? { ad: d.ad, boyut: d.blob.size, tur: d.tur } : null,
-        urunKod: sip.kod, girdi: sip.girdi, odenebilir: odenebilir };
+        urunKod: sip.kod, girdi: sip.girdi, odenebilir: odenebilir, hatirlatmaIzni: !!(tIzin && tIzin.checked) };
       return postJSON('talep', veri).then(function (j) {
         if (!j.no) {
           gonderiliyor = false; btn.disabled = false; btn.textContent = 'Sipariş talebini gönder'; sonDurum = null;

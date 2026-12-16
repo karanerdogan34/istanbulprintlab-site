@@ -7,6 +7,7 @@ import { json } from '../lib/ortak.mjs';
 import { ayarlar, linkImzala, SITE } from '../lib/paytr.mjs';
 import { linkOku, linkYaz } from '../lib/kayit.mjs';
 import { talepOku, talepGuncelle, anahtarDogru, NO_DESENI } from '../lib/talep.mjs';
+import { ilkMail } from '../lib/talep-islem.mjs';
 import { motor, fiyatlar } from '../lib/uretilen/siparis-motor.mjs';
 
 const GUN = 86400e3;
@@ -25,6 +26,14 @@ export function tutarHesapla(k) {
   return { kurus: Math.round(toplam * 100), kargoKurus: Math.round(kargo * 100), nakliye: !!r.kargoYok, yurtdisi: !!r.kargoYurtdisi, kargoAyrica: !!r.kargoAyrica, aciklama: String(k.urunAd || 'Baskı siparişi').slice(0, 100) };
 }
 
+// Müşteri "size dönüş yapacağız" mesajını gördüyse talep sessiz kalmamalı: işaretle ve ilk maili gönder
+export async function odemeAcilamadi(no, neden) {
+  try {
+    await talepGuncelle(no, (e) => (e.odemeYok ? null : { ...e, odemeYok: { neden: String(neden || ''), zaman: new Date().toISOString() } }));
+    await ilkMail(no, { zorla: true });
+  } catch (e) { console.error('Ödeme açılamayan talebin maili:', no, e && e.message); }
+}
+
 export default async (req) => {
   const url = new URL(req.url), kaynak = req.headers.get('origin');
   if (req.method !== 'POST' || !kaynak || kaynak !== url.origin || !(req.headers.get('content-type') || '').startsWith('application/json')) return json({ message: 'İzin yok' }, 403);
@@ -32,10 +41,10 @@ export default async (req) => {
   try { g = await req.json(); } catch (_) { return json({ message: 'Geçersiz istek' }, 400); }
   const no = String(g.no || '');
   if (!NO_DESENI.test(no) || !(await anahtarDogru(no, g.anahtar))) return json({ message: 'İzin yok' }, 403);
-  const a = ayarlar();
-  if (!a) return json({ message: 'Online ödeme şu an kullanılamıyor. Talebiniz bize ulaştı; size dönüş yapacağız.' }, 503);
   const k = await talepOku(no);
   if (!k) return json({ message: 'Talep bulunamadı.' }, 404);
+  const a = ayarlar();
+  if (!a) { await odemeAcilamadi(no, 'online ödeme kapalı'); return json({ message: 'Online ödeme şu an kullanılamıyor. Talebiniz bize ulaştı; size dönüş yapacağız.' }, 503); }
 
   // Daha önce bu talep için bağlantı üretildiyse aynısı kullanılır (çift tıklama, sayfa yenileme)
   if (k.odeme && k.odeme.linkId && k.odeme.link) {
@@ -49,6 +58,7 @@ export default async (req) => {
 
   const t = tutarHesapla(k);
   if (!t.kurus) {
+    await odemeAcilamadi(no, t.neden);
     const neden = { teklif: 'Bu iş teklifle fiyatlandırılıyor.', kargo: 'Bu siparişin kargo ücreti ayrıca belirleniyor.' }[t.neden] || 'Bu sipariş için online ödeme açılamadı.';
     return json({ message: neden + ' Talebiniz bize ulaştı; size dönüş yapacağız.' }, 409);
   }

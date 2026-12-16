@@ -4,6 +4,7 @@
 // Son çalışma bilgisi 'sistem/kontrol' kaydına yazılır; yönetim panelindeki Ödemeler ekranı buna göre uyarı gösterir.
 import { ayarlar, durumSorgu, AKTARICI, aktariciBasliklari } from '../lib/paytr.mjs';
 import { bildirimIsle } from '../lib/bildirim-isle.mjs';
+import { eksikOdendiMailleri } from '../lib/odendi-mail.mjs';
 import { sonDenemeler, denemeAtomik, sistemOku, sistemYaz } from '../lib/kayit.mjs';
 
 export const config = { schedule: '*/10 * * * *' };
@@ -82,5 +83,8 @@ export default async () => {
     sonBasarili: aktarici.hata ? once.sonBasarili || null : zaman,
   }).catch((e) => console.error('Kontrol durumu yazılamadı:', e && e.message));
   if (aktarici.hata) console.error('Ödeme kontrolü:', aktarici.hata);
+  // Ödenmiş ama "ÖDENDİ – baskıya hazırla" maili gidememiş siparişler (Google bağlantısı koptuysa vb.)
+  const mail = await eksikOdendiMailleri().catch((e) => { console.error('Ödendi mailleri kontrolü:', e && e.message); return 0; });
+  if (mail) console.log('Ödeme kontrolü: ödendi maili tekrar denendi:', mail);
   if (aktarici.kabul || (sorguZamani && sorgu && sorgu.bulundu)) console.log('Ödeme kontrolü: aktarıcıdan', aktarici.kabul, 'bildirim, durum sorgusundan', sorgu.bulundu, 'ödeme kaydedildi');
 };

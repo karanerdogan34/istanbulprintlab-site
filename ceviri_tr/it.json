@@ -1652,5 +1652,7 @@
  "Bu dosya burada açılamadı. Logonuzu PNG, JPG, SVG veya PDF olarak kaydedip yeniden yükleyin. CDR veya EPS dosyanız varsa \"Dosyam hazır\" seçeneğiyle gönderebilirsiniz.": "Impossibile aprire questo file qui. Salvi il logo in PNG, JPG, SVG o PDF e lo carichi di nuovo. Se ha un file CDR o EPS, può inviarlo con l'opzione «Il mio file è pronto».",
  "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Facoltativo · PNG, JPG, SVG o PDF",
  "Dosya çok büyük (en fazla 60 MB). Logonuzu daha küçük bir dosya olarak kaydedip yeniden yükleyin.": "Il file è troppo grande (max 60 MB). Salvi il logo in un file più piccolo e lo carichi di nuovo.",
- "PNG (şeffaf zeminli), JPG, SVG veya PDF": "PNG (sfondo trasparente), JPG, SVG o PDF"
+ "PNG (şeffaf zeminli), JPG, SVG veya PDF": "PNG (sfondo trasparente), JPG, SVG o PDF",
+ "Siparişimi yarıda bırakırsam hatırlatmak için telefonla aranmayı kabul ediyorum (isteğe bağlı).": "Se lascio l'ordine incompleto, accetto di essere chiamato al telefono come promemoria (facoltativo).",
+ "Dosyanızı ödemeden sonra bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi ararız ve düzeltilmiş dosyayı isteriz. Düzeltilmiş dosyayı göndermezseniz ya da siparişten vazgeçerseniz ödemenizin tamamını iade ederiz.": "Dopo il pagamento controlliamo noi stessi ancora una volta il tuo file. Se vediamo un problema che rovinerebbe la stampa (immagine sfocata, misura sbagliata), ti chiamiamo prima di stampare e ti chiediamo un file corretto. Se non invii un file corretto o annulli l'ordine, ti rimborsiamo l'intero pagamento."
 }

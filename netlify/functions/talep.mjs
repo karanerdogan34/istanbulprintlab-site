@@ -67,6 +67,8 @@ export default async (req, context) => {
       ozet: temiz(g.ozet, 5000), toplam: tekSatir(g.toplam, 40),
       dosya, mail: { ilk: false, dosya: false }, istemci,
       hesap: hesapBilgisi(g),
+      // KVKK: yarım kalan siparişte hatırlatma araması yalnızca müşteri bu kutuyu işaretlediyse yapılır
+      izin: { hatirlatma: g.hatirlatmaIzni === true, zaman: new Date().toISOString() },
     };
     let no = sahip.no;
     for (let i = 0; i < 4 && !k; i++) {

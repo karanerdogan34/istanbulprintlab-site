@@ -11,7 +11,7 @@ import { ayarlar, linkImzala, SITE } from '../lib/paytr.mjs';
 import { linkOku, linkYaz, linkAtomik } from '../lib/kayit.mjs';
 import { talepOku, talepGuncelle, anahtarDogru, NO_DESENI, yeniNo } from '../lib/talep.mjs';
 import { fiyatlar } from '../lib/uretilen/siparis-motor.mjs';
-import { tutarHesapla } from './talep-odeme.mjs';
+import { tutarHesapla, odemeAcilamadi } from './talep-odeme.mjs';
 
 const GUN = 86400e3;
 const EN_FAZLA = 8;
@@ -81,7 +81,7 @@ export default async (req) => {
   if (hatali.length) return json({ ...ozet, message: 'Sepetteki bazı ürünler ödenemiyor; işaretli ürünleri çıkarın.' }, 409);
   if (yd && yi) return json({ ...ozet, message: 'Yurt içi ve yurt dışı siparişler aynı ödemede birleştirilemez.' }, 409);
   const a = ayarlar();
-  if (!a) return json({ message: 'Online ödeme şu an kullanılamıyor. Talepleriniz bize ulaştı; size dönüş yapacağız.' }, 503);
+  if (!a) { await Promise.all(iyi.map((x) => odemeAcilamadi(x.no, 'online ödeme kapalı'))); return json({ message: 'Online ödeme şu an kullanılamıyor. Talepleriniz bize ulaştı; size dönüş yapacağız.' }, 503); }
 
   const kume = [...nolar].sort().join(',');
   // 1) Aynı sepet için daha önce açılmış, hâlâ geçerli bağlantı varsa aynısı kullanılır (çift tıklama, sayfa yenileme)
