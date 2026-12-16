@@ -75,6 +75,9 @@ body.uf .btn{border-radius:3px;border-width:1.5px;font-family:Archivo,sans-serif
 body.uf .btn.sm{padding:.9em 18px}
 body.uf a{transition:color .1s}
 @media (prefers-reduced-motion:reduce){body.uf *{transition:none!important}}
+body.uf .gw-sepet{position:relative}
+body.uf .gw-sepet-n{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#3E5843;color:#FEFBF4;font-size:11px;line-height:18px;text-align:center;font-weight:600}
+@media (max-width:999.98px){body.uf header.site>.wrap{position:relative}body.uf .gw-sepet{position:absolute;right:16px;top:50%;transform:translateY(-50%)}}
 </style>"""
 
 JS = """<script id="gw-js">(function(){
@@ -101,12 +104,21 @@ if(mn&&mb&&!document.querySelector('.gw-karart')){
  function kapat(){if(!mn.hidden)mb.click()}
  k.onclick=kapat;x.onclick=kapat;
 }
+function sepetSay(){var n=0;try{var v=JSON.parse(localStorage.getItem('ipl_sepet')||'[]');n=Array.isArray(v)?v.length:0}catch(e){}
+ document.querySelectorAll('.gw-sepet').forEach(function(a){var b=a.querySelector('.gw-sepet-n');if(b){b.textContent=n;b.hidden=!n}a.setAttribute('aria-label',n?'Sepet, '+n+' ürün':'Sepet')})}
+sepetSay();window.addEventListener('storage',sepetSay);window.addEventListener('ipl-sepet',sepetSay);
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.ipl==='sepet')sepetSay()});
 })();</script>"""
 
 MESAJLAR = [
     "Kadıköy'deki atölyemizde üretim · Standart işler 1–2 iş gününde kargoda",
     "Türkiye'ye ve dünyaya kargo · <a href=\"https://wa.me/905325237364\">WhatsApp'tan yazın</a>",
 ]
+
+
+SEPET_LINK = ('<a href="/sepet/" class="iconbtn gw-sepet" aria-label="Sepet"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" '
+              'stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg>'
+              '<span class="gw-sepet-n" hidden></span></a>')
 
 
 def uygula(dist):
@@ -126,6 +138,8 @@ def uygula(dist):
                 continue
             s2 = re.sub(r'<link id="gw-font"[^>]*>|<style id="gw-tema">.*?</style>|<script id="gw-js">.*?</script>', '', s, flags=re.S)
             s2 = s2.replace('</head>', FONT + CSS + '\n</head>', 1).replace('</body>', js + '\n</body>', 1)
+            if 'class="iconbtn gw-sepet"' not in s2:
+                s2 = s2.replace('<a href="#teklif" class="btn sm hide-sm"', SEPET_LINK + '\n<a href="#teklif" class="btn sm hide-sm"', 1)
             if s2 != s:
                 open(yol, 'w', encoding='utf-8').write(s2)
                 n += 1

@@ -288,7 +288,8 @@
     var p = C.ppi || {uygun: 250, uyari: 180};
     return (C.ppi_kucuk && Math.max(enCm, boyCm) < C.ppi_kucuk.sinir_cm) ? C.ppi_kucuk : p;
   }
-  var M_UYGUN = '✓ Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.';
+  var GW_SEPET = document.documentElement.classList.contains('gw'); // G&W düzeninde ödeme sepette yapılır
+  var M_UYGUN = GW_SEPET ? '✓ Dosyanız baskıya uygun. Sepete ekleyebilirsiniz.' : '✓ Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.';
   function durum(C, b, enCm, boyCm, o) {
     o = o || {};
     if (!b) return null;
@@ -305,7 +306,7 @@
       return {sonuc: 'iki-secenek', metin: 'Folyo kesim için dosyanın çizim (vektörel) olması gerekir; bu dosya resim olarak kaydedilmiş.', yol1: 'Yazınızı ya da logonuzu çizim olarak (PDF, AI, SVG ya da DXF) kaydedip yeniden yükleyin. Sistem hemen kontrol eder, ödemenizi hemen yaparsınız.'};
     }
     if (b.grup === 'resim') {
-      if (b.tasarim) return {sonuc: 'uygun', metin: '✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.'};
+      if (b.tasarim) return {sonuc: 'uygun', metin: GW_SEPET ? '✓ Tasarımınız baskıya hazır. Sepete ekleyebilirsiniz.' : '✓ Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.'};
       var k = window.IPLMotor.dosyaKontrol({ppi: (C.ppi || {uygun: 250, uyari: 180}), ppi_kucuk: C.ppi_kucuk}, b.px, enCm, boyCm);
       if (o.payCm > 0 && (o.ek || k.oranSapma > 2)) { // duvar kağıdı: dosyaya kesim/birleşme payı eklenmiş olabilir
         var kp = window.IPLMotor.dosyaKontrol({ppi: (C.ppi || {uygun: 250, uyari: 180}), ppi_kucuk: C.ppi_kucuk}, b.px, enCm + 2 * o.payCm, boyCm + 2 * o.payCm);

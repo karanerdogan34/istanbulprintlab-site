@@ -272,6 +272,15 @@ def baski_koleksiyon():
     return len(kartlar)
 
 
+def sepet_sayfasi():
+    import sepet as SP
+    ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Sepet</div>\n' + SP.ana_html()
+    s = kabuk(oku('site/afis-baski/index.html'), '/sepet/', 'Sepetiniz | IstanbulPrintLab', 'IstanbulPrintLab sepetiniz.', 'Sepet', ana)
+    s = s.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
+    yaz('%s/sepet/index.html' % DIST, s)
+    return 'noindex' in s
+
+
 # ---------- fiyatlar ----------
 TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|-kdv|:ham)?\}\}')
 HER_TOK = re.compile(r'\{\{[^{}]{0,40}\}\}')
@@ -1042,6 +1051,7 @@ def main():
     s = re.sub(r'<!--PROJELER-->.*?<!--/PROJELER-->', lambda m: '<!--PROJELER-->' + projeler_html() + '<!--/PROJELER-->', s, flags=re.S)
     gk, grefs = galeri()
     print('Baskı koleksiyonu kartı:', baski_koleksiyon())
+    print('Sepet sayfası (noindex):', sepet_sayfasi())
     s = re.sub(r'<!--GALERI_KARTLARI-->.*?<!--/GALERI_KARTLARI-->', lambda m: '<!--GALERI_KARTLARI-->\n' + gk + '<!--/GALERI_KARTLARI-->', s, flags=re.S)
     s = re.sub(r'<!--REFERANSLAR-->.*?<!--/REFERANSLAR-->', lambda m: '<!--REFERANSLAR-->' + grefs + '<!--/REFERANSLAR-->', s, flags=re.S)
     A = js('content/anasayfa.json')

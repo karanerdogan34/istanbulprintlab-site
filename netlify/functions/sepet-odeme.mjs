@@ -1,0 +1,136 @@
+// Sepet: birden çok sipariş talebini tek ödemeyle öder (G&W düzeni, Aralık 2026).
+// Her kalem, ürün sayfasında kaydedilmiş (ve dosyası yüklenmiş) bir taleptir; tarayıcı yalnız talep no + anahtar gönderir.
+// Tutarlar sunucuda, tek ürün ödemesindeki fiyat motoruyla yeniden hesaplanır; tarayıcının yazdığı tutara bakılmaz.
+// Kargo sepet başına bir kez: kargolanan kalemlerin KDV dahil toplamı eşiğin altındaysa tek kargo ücreti, üstündeyse ücretsiz
+// (hiçbir durumda kalemlerin tek tek ödenmesinden fazla tutmaz).
+//   POST { kalemler: [{no, anahtar}], onizleme: true }  → kalem tutarları, kargo, toplam (hiçbir şey yazılmaz)
+//   POST { kalemler: [{no, anahtar}] }                  → imzalı ödeme bağlantısı (/odeme/?l=…)
+import crypto from 'node:crypto';
+import { json } from '../lib/ortak.mjs';
+import { ayarlar, linkImzala, SITE } from '../lib/paytr.mjs';
+import { linkOku, linkYaz, linkAtomik } from '../lib/kayit.mjs';
+import { talepOku, talepGuncelle, anahtarDogru, NO_DESENI, yeniNo } from '../lib/talep.mjs';
+import { fiyatlar } from '../lib/uretilen/siparis-motor.mjs';
+import { tutarHesapla } from './talep-odeme.mjs';
+
+const GUN = 86400e3;
+const EN_FAZLA = 8;
+const KILIT_MS = 2 * 60e3; // odeme-baslat ile aynı: açık bir ödeme penceresi olan bağlantı iptal edilmez
+const DOSYASIZ = new Set(['folyo-yazi-kesim']);
+const NEDEN = {
+  'uygun-degil': 'Bu ürün teklifle fiyatlandırılıyor; sepetten çıkarın, talebiniz bize ulaştı.',
+  teklif: 'Bu ürün teklifle fiyatlandırılıyor; sepetten çıkarın, talebiniz bize ulaştı.',
+  urun: 'Bu ürün artık satışta değil; sepetten çıkarın.',
+  hesap: 'Bu ürünün fiyatı hesaplanamadı; sepetten çıkarıp yeniden ekleyin.',
+};
+
+async function kalemOku(x) {
+  const no = String((x && x.no) || '');
+  if (!NO_DESENI.test(no) || !(await anahtarDogru(no, x.anahtar))) return { no, hata: 'Bu ürün doğrulanamadı; sepetten çıkarın.' };
+  const k = await talepOku(no);
+  if (!k) return { no, hata: 'Bu ürün bulunamadı; sepetten çıkarın.' };
+  const dosyaGerekli = !(DOSYASIZ.has(k.hesap && k.hesap.kod) && k.hesap.girdi && !k.dosya.ad);
+  if (dosyaGerekli && (!k.dosya || k.dosya.durum !== 'tamam')) return { no, hata: 'Bu ürünün dosyası henüz yüklenmedi.' };
+  const t = tutarHesapla(k);
+  if (!t.kurus) return { no, hata: NEDEN[t.neden] || 'Bu ürün için online ödeme açılamadı.' };
+  let odendi = false, bekleyen = null;
+  if (k.odeme && k.odeme.linkId) {
+    const l = await linkOku(k.odeme.linkId);
+    if (l && l.durum === 'odendi') odendi = true;
+    else if (l && l.durum === 'bekliyor') bekleyen = { id: k.odeme.linkId, link: k.odeme.link, kayit: l };
+  }
+  if (odendi) return { no, hata: 'Bu ürünün ödemesi alınmış; sepetten çıkarın.', odendi: true };
+  return { no, k, t, bekleyen, mal: t.kurus - (t.kargoKurus || 0) };
+}
+
+// Sepet kargosu: kalemlerin tek tek kargo ücretlerinden hiçbir zaman fazla değil
+function kargoHesapla(kalemler) {
+  const G = fiyatlar.genel || {};
+  const esik = Math.round(Number(G.kargo_ucretsiz_esik || 0) * 100), ucret = Math.round(Number(G.kargo_ucreti || 0) * 100);
+  const gonderilen = kalemler.filter((x) => !x.t.nakliye && !x.t.yurtdisi);
+  const ucretli = gonderilen.some((x) => (x.t.kargoKurus || 0) > 0);
+  const malToplam = gonderilen.reduce((s, x) => s + x.mal, 0);
+  if (!ucretli) return 0;
+  return esik && malToplam >= esik ? 0 : ucret;
+}
+
+export default async (req) => {
+  const url = new URL(req.url), kaynak = req.headers.get('origin');
+  if (req.method !== 'POST' || !kaynak || kaynak !== url.origin || !(req.headers.get('content-type') || '').startsWith('application/json')) return json({ message: 'İzin yok' }, 403);
+  let g;
+  try { g = await req.json(); } catch (_) { return json({ message: 'Geçersiz istek' }, 400); }
+  const ham = Array.isArray(g.kalemler) ? g.kalemler : [];
+  if (!ham.length) return json({ message: 'Sepetiniz boş.' }, 400);
+  if (ham.length > EN_FAZLA) return json({ message: 'Bir ödemede en fazla ' + EN_FAZLA + ' ürün olabilir.' }, 400);
+  const nolar = [...new Set(ham.map((x) => String((x && x.no) || '')))];
+  if (nolar.length !== ham.length) return json({ message: 'Sepette aynı ürün iki kez var; birini çıkarın.' }, 400);
+
+  const okunan = await Promise.all(ham.map(kalemOku));
+  const hatali = okunan.filter((x) => x.hata);
+  const iyi = okunan.filter((x) => !x.hata);
+  const kargo = iyi.length ? kargoHesapla(iyi) : 0;
+  const mal = iyi.reduce((s, x) => s + x.mal, 0);
+  const yd = iyi.some((x) => x.t.yurtdisi), yi = iyi.some((x) => !x.t.yurtdisi);
+  const ozet = {
+    kalemler: okunan.map((x) => (x.hata ? { no: x.no, hata: x.hata, odendi: !!x.odendi } : { no: x.no, kurus: x.mal, ad: x.k.urunAd, nakliye: !!x.t.nakliye })),
+    kargoKurus: kargo, toplamKurus: mal + kargo,
+    nakliye: iyi.some((x) => x.t.nakliye), yurtdisi: yd, kargoAyrica: iyi.some((x) => x.t.kargoAyrica),
+  };
+  if (g.onizleme) return json(ozet);
+
+  if (hatali.length) return json({ ...ozet, message: 'Sepetteki bazı ürünler ödenemiyor; işaretli ürünleri çıkarın.' }, 409);
+  if (yd && yi) return json({ ...ozet, message: 'Yurt içi ve yurt dışı siparişler aynı ödemede birleştirilemez.' }, 409);
+  const a = ayarlar();
+  if (!a) return json({ message: 'Online ödeme şu an kullanılamıyor. Talepleriniz bize ulaştı; size dönüş yapacağız.' }, 503);
+
+  const kume = [...nolar].sort().join(',');
+  // 1) Aynı sepet için daha önce açılmış, hâlâ geçerli bağlantı varsa aynısı kullanılır (çift tıklama, sayfa yenileme)
+  const ortak = iyi[0].bekleyen;
+  if (ortak && iyi.every((x) => x.bekleyen && x.bekleyen.id === ortak.id) && ortak.kayit.siparis && ortak.kayit.siparis.kume === kume
+      && ortak.kayit.k === mal + kargo && ortak.kayit.b > Date.now() + 3600e3 && ortak.link) return json({ link: ortak.link, kurus: mal + kargo });
+
+  // 2) Eş zamanlı iki istek iki bağlantı açmasın: sepetin ilk talebine kısa süreli kilit
+  const ilk = [...nolar].sort()[0], id = crypto.randomBytes(12).toString('hex'), simdi = Date.now();
+  let kilit;
+  try {
+    kilit = await talepGuncelle(ilk, (e) => ((e.sepetKilit && simdi - e.sepetKilit.t < 30000) ? null : { ...e, sepetKilit: { t: simdi, id } }));
+  } catch (_) { return json({ message: 'Ödeme sayfası şu an açılamadı. Lütfen tekrar deneyin.' }, 503); }
+  if (!kilit || !kilit.sepetKilit || kilit.sepetKilit.id !== id) return json({ message: 'Ödeme sayfası hazırlanıyor, lütfen birkaç saniye sonra tekrar deneyin.' }, 409);
+
+  try {
+    // 3) Kalemlerin eski, ödenmemiş bağlantıları iptal edilir: aynı ürün iki ayrı bağlantıyla ödenemesin
+    for (const x of iyi) {
+      if (!x.bekleyen) continue;
+      const r = await linkAtomik(x.bekleyen.id, (l) => {
+        if (l.durum !== 'bekliyor') return null;
+        if (l.sonDenemeZaman && Date.now() - Date.parse(l.sonDenemeZaman) < KILIT_MS) return null;
+        return { ...l, durum: 'iptal', iptal: { zaman: new Date().toISOString(), neden: 'sepet' } };
+      });
+      if (!r.tamam && r.kayit) {
+        if (r.kayit.durum === 'odendi') return json({ message: 'Sepetteki bir ürünün ödemesi az önce alındı; sayfayı yenileyin.' }, 409);
+        if (r.kayit.durum === 'bekliyor') return json({ message: 'Bu ürünler için az önce bir ödeme sayfası açıldı. Lütfen o pencereden devam edin ya da 2 dakika sonra tekrar deneyin.' }, 409);
+      }
+    }
+
+    // 4) Tek ödeme bağlantısı
+    const sepetNo = 'S' + yeniNo().slice(1);
+    const nolarYazi = iyi.map((x) => x.no).join(', ');
+    let aciklama = ('Sepet (' + iyi.length + '): ' + nolarYazi).slice(0, 100);
+    const veri = { i: id, n: sepetNo, a: aciklama, k: mal + kargo, t: 12, b: Date.now() + 3 * GUN };
+    if (kargo > 0) veri.kg = kargo;
+    if (yd) { veri.yd = 1; veri.a = ('Yurt dışı · ' + veri.a).slice(0, 100); }
+    if (ozet.kargoAyrica) veri.a = ('Kargo hariç · ' + veri.a).slice(0, 100);
+    if (ozet.nakliye) veri.ny = 1;
+    const telefon = (iyi.find((x) => x.k.telefon) || {}).k.telefon || '';
+    await linkYaz(id, { ...veri, durum: 'bekliyor', olusturma: new Date().toISOString(), test: a.test === '1', kaynak: 'sepet',
+      siparis: { sepet: sepetNo, kume, telefon, kalemler: iyi.map((x) => ({
+        talep: x.no, urun: x.k.hesap.kod, urunAd: x.k.urunAd, girdi: x.k.hesap.girdi, kurus: x.mal, tekKargoKurus: x.t.kargoKurus || 0,
+        dosyaId: (x.k.dosya && x.k.dosya.id) || null, dosyaAd: (x.k.dosya && x.k.dosya.ad) || null })) } });
+    const link = SITE + '/odeme/?l=' + linkImzala(a, veri);
+    await Promise.all(iyi.map((x) => talepGuncelle(x.no, (e) => ({ ...e, odeme: { linkId: id, link, kurus: x.mal, sepet: sepetNo, zaman: new Date().toISOString() } }))
+      .catch((e) => console.error('Talebe sepet bağlantısı yazılamadı:', x.no, e && e.message))));
+    return json({ link, kurus: mal + kargo, sepetNo });
+  } finally {
+    await talepGuncelle(ilk, (e) => (e.sepetKilit && e.sepetKilit.id === id ? { ...e, sepetKilit: null } : null)).catch(() => {});
+  }
+};

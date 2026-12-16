@@ -19,7 +19,25 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   // sitede tasarım (yapay zekâ / hazır şablon) seçildiyse not dosyadan değil tasarımdan söz eder
   var NOT_TASARIM = 'Tasarımınızı tamamlayıp onaylayın.', NOT_ODE_T = 'Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.';
   function tasarimModu() { var m = typeof window.IPLTasarimMod === 'function' ? window.IPLTasarimMod() : 'dosya'; return m === 'ai' || m === 'sablon'; }
-  function notMetni(od) { return tasarimModu() ? (od ? NOT_ODE_T : NOT_TASARIM) : (od ? NOT_ODE : NOT_GENEL); }
+  function notMetni(od) { return tasarimModu() ? (od ? NOT_ODE_T : NOT_TASARIM) : (od ? (SEPET ? NOT_SEPET : NOT_ODE) : NOT_GENEL); }
+  // G&W düzenli Türkçe ürün sayfasında (?gw=1) baskıya hazır ürün sepete eklenir; ödeme /sepet/ sayfasında, tek seferde yapılır.
+  var SEPET = document.documentElement.classList.contains('gw') && window.parent !== window && !(window.IPL_DIL && window.IPL_DIL !== 'tr');
+  var NOT_SEPET = 'Dosyanız baskıya uygun. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.';
+  var SEPET_ANAHTAR = 'ipl_sepet', SEPET_EN_FAZLA = 8;
+  function sepetOku() { try { var v = JSON.parse(localStorage.getItem(SEPET_ANAHTAR) || '[]'); return Array.isArray(v) ? v : []; } catch (x) { return []; } }
+  function sepeteEkle(t) {
+    var s = sepetOku().filter(function (x) { return x && x.no !== t.no; });
+    if (s.length >= SEPET_EN_FAZLA) return false;
+    var ust = null; try { ust = window.parent.document; } catch (x) {}
+    var gorsel = ''; try { var g = ust && ust.querySelector('.gal-main'); gorsel = g ? g.getAttribute('src') : ''; } catch (x) {}
+    var sayfa = ''; try { sayfa = window.parent.location.pathname; } catch (x) {}
+    var ustBaslik = ''; try { var h = ust && ust.querySelector('section.pdp h1'); ustBaslik = h ? temiz(h.textContent) : ''; } catch (x) {}
+    s.push({ no: t.no, anahtar: t.anahtar, ad: ustBaslik || temiz((document.querySelector('h1') || {}).textContent), kod: (window.IPLSiparis || {}).kod || '',
+      secim: secimler().satir.slice(0, 8), toplam: mTop ? temiz(mTop.textContent) : '', sayfa: sayfa, gorsel: gorsel, zaman: Date.now() });
+    try { localStorage.setItem(SEPET_ANAHTAR, JSON.stringify(s)); } catch (x) { return false; }
+    try { window.parent.postMessage({ ipl: 'sepet' }, location.origin); } catch (x) {}
+    return true;
+  }
   not.textContent = NOT_GENEL;
   btn.parentNode.insertBefore(not, btn);
 
@@ -126,7 +144,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     // fiyat "teklif" durumuna düşüp sipariş düğmesi gizlenince telefon alanı da gizlensin
     if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }
     // baskıya hazır işte düğme "öde" adımını haber verir (gönderdikten sonra kartla ödeme açılır)
-    if (!gonderiliyor && !document.getElementById('talepSonuc')) { var y = (window.IPLSiparis || {}).odenebilir ? 'Siparişi tamamla ve öde' : 'Sipariş talebini gönder'; if (btn.textContent !== y) btn.textContent = y; }
+    if (!gonderiliyor && !document.getElementById('talepSonuc')) { var y = (window.IPLSiparis || {}).odenebilir ? (SEPET ? 'Sepete ekle' : 'Siparişi tamamla ve öde') : 'Sipariş talebini gönder'; if (btn.textContent !== y) btn.textContent = y; }
     if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, nt = notMetni(od), nc = od ? 'msg ok' : 'msg';
       // dosya yüklendiyse durumu dosya kutusu söyler; genel "dosyanızı yükleyin" notu gizlenir
       var dosyaVar = [].some.call(document.querySelectorAll('input[type=file]'), function (i) { return i.files && i.files.length; });
@@ -195,6 +213,16 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   // Baskıya hazır siparişte müşteri beklemeden öder: sunucu tutarı yeniden hesaplar, ödeme sayfasına yönlendirir.
   function odemeDugmesi(t, otomatik) {
     var kutu = document.getElementById('talepSonuc'); if (!kutu || document.getElementById('tOde')) return;
+    if (SEPET) {
+      var mm = kutu.querySelector('.msg.ok');
+      if (!sepeteEkle(t)) { if (mm) mm.innerHTML = '<b style="font-weight:600">Sepetiniz dolu.</b><br>Bir ödemede en fazla ' + SEPET_EN_FAZLA + ' ürün olabilir. Sipariş numaranız: <b style="font-weight:600">' + t.no + '</b>. Sepetinizdekileri ödedikten sonra bu ürünü yeniden ekleyin ya da WhatsApp\'tan yazın.'; return; }
+      if (mm) mm.innerHTML = '<b style="font-weight:600">Ürün sepetinize eklendi.</b><br>Sepetinize geçiliyor…';
+      olay('sepete_eklendi', { talep: t.no });
+      var git = document.createElement('a'); git.className = 'btn'; git.id = 'tOde'; git.href = '/sepet/'; git.target = '_top'; git.style.marginTop = '12px'; git.style.width = '100%'; git.textContent = 'Sepete git';
+      kutu.insertBefore(git, document.getElementById('tWa'));
+      try { window.top.location.href = '/sepet/'; } catch (x) {}
+      return;
+    }
     var m = kutu.querySelector('.msg.ok');
     if (m) m.innerHTML = '<b style="font-weight:600">Siparişiniz hazır, ödeme sayfasına geçiliyor.</b><br>Sipariş numaranız: <b style="font-weight:600">' + t.no + '</b><br>Kartla, dilerseniz taksitle ödeyebilirsiniz. Dosyanız üretimden önce son teknik kontrolden geçer; baskıya engel bir durum olursa sizinle iletişime geçeriz.';
     var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.id = 'tOde'; b.style.marginTop = '12px'; b.style.width = '100%';
@@ -296,7 +324,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
         olay('talep_kaydedildi', { talep: j.no, dosya: d ? (buyuk ? 'buyuk' : 'var') : 'yok' });
         try { if (window.parent !== window) window.parent.postMessage({ ipl: 'olay', ad: 'talep_gonderildi', urun: location.pathname }, location.origin); } catch (x) {}
         sonucKutusu(j.no, !!(d && !buyuk));
-        if (odenebilir && !buyuk) { var ok = document.querySelector('#talepSonuc .msg.ok'); if (ok) ok.innerHTML = '<b style="font-weight:600">Siparişiniz alındı.</b><br>Sipariş numaranız: <b style="font-weight:600">' + j.no + '</b><br>' + (d ? 'Dosyanız yüklendikten sonra ödeme sayfasına geçeceksiniz.' : 'Ödeme sayfasına geçiliyor…'); }
+        if (odenebilir && !buyuk) { var ok = document.querySelector('#talepSonuc .msg.ok'); if (ok) ok.innerHTML = '<b style="font-weight:600">Siparişiniz alındı.</b><br>Sipariş numaranız: <b style="font-weight:600">' + j.no + '</b><br>' + (d ? (SEPET ? 'Dosyanız yüklendikten sonra ürün sepetinize eklenecek.' : 'Dosyanız yüklendikten sonra ödeme sayfasına geçeceksiniz.') : (SEPET ? 'Ürün sepetinize ekleniyor…' : 'Ödeme sayfasına geçiliyor…')); }
         if (buyuk) { var m = document.createElement('div'); m.className = 'msg warn'; m.textContent = 'Dosyanız 300 MB\'tan büyük olduğu için siteden yüklenemedi. Lütfen dosyanızı WhatsApp\'tan ya da WeTransfer ile gönderin; talebiniz bize ulaştı.'; document.getElementById('talepSonuc').insertBefore(m, document.getElementById('tWa')); return; }
         if (!d) { if (odenebilir) odemeDugmesi(j, true); return; }
         // Drive o an yanıt vermediyse aynı talep için iki kez daha yükleme adresi istenir (yeni talep açılmaz)
