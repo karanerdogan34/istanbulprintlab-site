@@ -25,7 +25,7 @@ body.uf .topbar{background:var(--gw-kirmizi);color:#FEFBF4;font-size:15px;font-f
 body.uf .topbar>.wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px;padding-top:6px;padding-bottom:6px}
 body.uf .topbar .gw-duyuru{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;min-width:0}
 body.uf .topbar .gw-msj{position:relative;display:grid;min-width:0;flex:1 1 auto;max-width:900px}
-body.uf .topbar .gw-msj>span{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .7s ease;pointer-events:none}
+body.uf .topbar .gw-msj>span{display:block!important;grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .7s ease;pointer-events:none}
 body.uf .topbar .gw-msj>span.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.5s}
 body.uf .topbar .gw-msj a{text-decoration:underline;text-underline-offset:3px}
 body.uf .topbar .gw-ok{background:none;border:0;color:#FEFBF4;cursor:pointer;padding:4px;display:flex;opacity:.85}
@@ -48,6 +48,7 @@ body.uf .nav>a,body.uf .nav .mm-top{position:relative;font-family:Petrona,Georgi
 body.uf .nav>a::after,body.uf .nav .mm-top::after{content:"";position:absolute;left:18px;right:18px;bottom:4px;height:2px;background:currentColor;transform:scaleX(0);transition:transform .3s}
 @media (hover:hover){body.uf .nav>a:hover,body.uf .nav .mm-item:hover .mm-top{color:var(--gw-hover)}
   body.uf .nav>a:hover::after,body.uf .nav .mm-item:hover .mm-top::after{transform:scaleX(1)}}
+body.uf .nav .mm-item.acik .mm-top{color:var(--gw-hover)}body.uf .nav .mm-item.acik .mm-top::after{transform:scaleX(1)}
 body.uf .nav .mm-top svg{display:none}
 /* mega menü: başlığın altında tam genişlik, 175 ms solarak */
 body.uf .mm-panel{display:block;visibility:hidden;opacity:0;left:0;right:0;top:100%;max-width:none;border-radius:0;border:0;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi);box-shadow:0 5px 10px rgba(0,0,0,.15);transition:opacity .175s ease-in,visibility 0s linear .175s}
