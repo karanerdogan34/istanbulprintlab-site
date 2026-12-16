@@ -24,6 +24,13 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   var SEPET = document.documentElement.classList.contains('gw') && window.parent !== window && !(window.IPL_DIL && window.IPL_DIL !== 'tr');
   var NOT_SEPET = 'Dosyanız baskıya uygun. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.';
   var SEPET_ANAHTAR = 'ipl_sepet', SEPET_EN_FAZLA = 8;
+  // Sepet modunda düğmenin altındaki not ödeme sayfasından değil sepetten söz eder.
+  if (SEPET) (function () {
+    var ESKI = 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.', YENI = 'Telefon numaranızı yazıp "Sepete ekle"ye basın; ürün sepetinize eklenir, ödemeyi sepetten yaparsınız.';
+    function duzelt() { var n = document.getElementById('devamNot'); if (n && n.textContent.indexOf(ESKI) === 0) n.textContent = YENI + n.textContent.slice(ESKI.length); }
+    function kur() { var n = document.getElementById('devamNot'); if (!n) return; duzelt(); try { new MutationObserver(duzelt).observe(n, { childList: true, characterData: true, subtree: true }); } catch (x) {} }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
+  })();
   function sepetOku() { try { var v = JSON.parse(localStorage.getItem(SEPET_ANAHTAR) || '[]'); return Array.isArray(v) ? v : []; } catch (x) { return []; } }
   function sepeteEkle(t) {
     var s = sepetOku().filter(function (x) { return x && x.no !== t.no; });

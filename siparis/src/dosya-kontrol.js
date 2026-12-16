@@ -682,3 +682,10 @@
   }
   window.IPLDosya = {kur: kur, yaz: yaz, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, zipAkis: zipAkis, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
 })();
+
+// G&W görünümü: uzun bilgi cümleleri (ör. GREENGUARD) küçük etiket kutusu yerine düz not olarak gösterilir.
+(function () {
+  function isaretle() { var c = document.getElementById('chips'); if (!c) return; [].forEach.call(c.querySelectorAll('.chip'), function (e) { e.classList.toggle('uzun', (e.textContent || '').length > 45); }); }
+  function kur() { var c = document.getElementById('chips'); if (!c) return; isaretle(); try { new MutationObserver(isaretle).observe(c, { childList: true, subtree: true, characterData: true }); } catch (x) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
+})();

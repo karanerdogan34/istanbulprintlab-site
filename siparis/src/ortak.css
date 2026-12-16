@@ -91,6 +91,7 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .gw body{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;font-stretch:100%}
 .gw .step h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size:20px}
 .gw .chip{border-radius:3px;white-space:normal;line-height:1.4}
+.gw .chip.uzun{flex-basis:100%;order:9;border:0;background:none;padding:2px 0 0;font-size:13px;line-height:1.5;color:var(--soft)}
 .gw .opt,.gw label.f input,.gw .drop,.gw aside.sum,.gw .filecard,.gw .msg{border-radius:3px}
 .gw .opt{min-height:48px}
 .gw .opt:has(input:checked){border-color:#3E5843;box-shadow:inset 0 0 0 1px #3E5843}
