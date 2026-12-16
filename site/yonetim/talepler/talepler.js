@@ -23,7 +23,7 @@
   var DURUM = { odendi: ['ÖDENDİ', '#3E5843'], yarim: ['YARIM KALAN — ödenmedi (mail gitmedi)', '#B5651D'], sorunlu: ['Ödeme açılamadı — bize düştü, dönüş yapın', '#B61D0F'], talep: ['Teklif / sipariş talebi', '#6F8572'] };
   var FILTRE = [['hepsi', 'Hepsi'], ['odendi', 'Ödenen'], ['yarim', 'Yarım kalan'], ['talep', 'Teklif / talep']], secili = 'hepsi', TUM = [], fk = null;
   function filtreCiz() {
-    if (!fk) { fk = el('div', null, 'margin:10px 0 12px;display:flex;flex-wrap:wrap;gap:6px'); liste.parentNode.insertBefore(fk, liste); }
+    if (!fk) { fk = el('div', null, 'margin:10px 0 12px;padding:0 16px;display:flex;flex-wrap:wrap;gap:6px'); liste.parentNode.insertBefore(fk, liste); }
     fk.textContent = '';
     FILTRE.forEach(function (f) {
       var n = f[0] === 'hepsi' ? TUM.length : TUM.filter(function (k) { return f[0] === 'talep' ? (k.durum === 'talep' || k.durum === 'sorunlu') : k.durum === f[0]; }).length;
