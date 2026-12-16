@@ -22,7 +22,7 @@ export default async (req) => {
     if (saglik) google.sonKontrol = saglik.zaman;
     return json({ google, talepler: L.map((k) => ({
       no: k.no, zaman: k.zaman, urunAd: k.urunAd, sayfa: k.sayfa, telefon: k.telefon, tel: telefonDuzelt(k.telefon), ad: k.ad, not: k.not,
-      ozet: k.ozet, toplam: k.toplam, durum: durum(k), odemeAcildi: !!(k.odeme && k.odeme.link), odemeYok: k.odemeYok || null, hatirlatma: !!(k.izin && k.izin.hatirlatma), dosya: k.dosya ? { ad: k.dosya.ad, boyut: k.dosya.boyut, durum: k.dosya.durum, link: k.dosya.link } : null, mail: k.mail,
+      ozet: k.ozet, toplam: k.toplam, durum: durum(k), odemeAcildi: !!(k.odeme && k.odeme.link), odemeYok: k.odemeYok || null, hatirlatma: !!(k.izin && k.izin.hatirlatma), test: !!(k.odendi && k.odendi.test), dosya: k.dosya ? { ad: k.dosya.ad, boyut: k.dosya.boyut, durum: k.dosya.durum, link: k.dosya.link } : null, mail: k.mail,
     })) });
   } catch (e) {
     console.error('Talep listesi okunamadı:', e && e.message);

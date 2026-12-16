@@ -39,7 +39,8 @@
       var d = k.dosya || { durum: 'yok' }, kart = el('div', null, 'border:1px solid #CED2C8;border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fff');
       kart.appendChild(el('div', k.no + ' · ' + new Date(k.zaman).toLocaleString('tr-TR'), 'font-size:12px;color:#6F8572'));
       var du = DURUM[k.durum] || DURUM.talep;
-      kart.appendChild(el('div', du[0] + (k.durum === 'yarim' ? (k.odemeAcildi ? ' · ödeme sayfası açıldı' : ' · ödemeye geçmedi') + (k.hatirlatma ? ' · hatırlatma araması için izin VAR' : ' · arama izni YOK') : ''), 'font-size:12px;font-weight:700;margin-top:4px;color:' + du[1]));
+      if (k.durum === 'odendi' && k.test) du = ['ÖDENDİ (TEST ÖDEMESİ — ÜRETİME ALMAYIN)', '#B61D0F'];
+      kart.appendChild(el('div', du[0] + (k.durum === 'yarim' ? (k.odemeAcildi ? ' · ödeme sayfası açıldı' : ' · ödemeye geçmedi') + (k.hatirlatma ? ' · bir kez telefonla bilgi araması için izin VAR' : ' · arama izni YOK') : ''), 'font-size:12px;font-weight:700;margin-top:4px;color:' + du[1]));
       kart.appendChild(el('div', k.urunAd + (k.toplam ? ' — ' + k.toplam : ''), 'font-weight:600;margin-top:2px'));
       kart.appendChild(el('div', k.telefon + (k.ad ? ' · ' + k.ad : ''), 'font-size:15px;margin-top:4px'));
       kart.appendChild(el('div', DOSYA[d.durum] + (d.ad ? ': ' + d.ad + ' (' + (d.boyut < 1048576 ? Math.max(1, Math.round(d.boyut / 1024)) + ' KB' : (d.boyut / 1048576).toFixed(1) + ' MB') + ')' : ''), 'font-size:13px;margin-top:4px;color:' + (d.durum === 'tamam' ? '#3E5843' : d.durum === 'yok' ? '#6F8572' : '#B61D0F')));
@@ -47,9 +48,9 @@
       if (k.not) kart.appendChild(el('div', 'Not: ' + k.not, 'font-size:14px;margin-top:4px'));
       var det = el('details', null, 'margin-top:6px'); det.appendChild(el('summary', 'Seçimler', 'font-size:14px;cursor:pointer'));
       det.appendChild(el('pre', k.ozet, 'white-space:pre-wrap;font:13px/1.45 system-ui;margin:6px 0 0')); kart.appendChild(det);
-      // KVKK: yarım kalan siparişte müşteri izin vermediyse hatırlatma için aranmaz/yazılmaz
+      // KVKK: yarım kalan siparişte yalnız izin veren müşteri bir kez telefonla aranır (WhatsApp'tan yazılmaz)
       if (k.durum !== 'yarim' || k.hatirlatma) kart.appendChild(bag('Ara', 'tel:+' + k.tel));
-      if (k.durum !== 'yarim' || k.hatirlatma) kart.appendChild(bag('WhatsApp', 'https://wa.me/' + k.tel + '?text=' + encodeURIComponent('Merhaba, istanbulprintlab.com üzerinden gönderdiğiniz ' + k.no + ' numaralı sipariş talebiniz hakkında yazıyoruz.')));
+      if (k.durum !== 'yarim') kart.appendChild(bag('WhatsApp', 'https://wa.me/' + k.tel + '?text=' + encodeURIComponent('Merhaba, istanbulprintlab.com üzerinden gönderdiğiniz ' + k.no + ' numaralı sipariş talebiniz hakkında yazıyoruz.')));
       if (d.link) kart.appendChild(bag('Dosyayı aç', d.link));
       liste.appendChild(kart);
     });

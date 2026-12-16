@@ -16,7 +16,7 @@ async function talepleriIsaretle(l, oid, zaman) {
   const talepler = [];
   for (const no of nolar) {
     try {
-      const k = await talepGuncelle(no, (e) => (e.odendi ? null : { ...e, odendi: { zaman, oid, linkId: l.i } }));
+      const k = await talepGuncelle(no, (e) => (e.odendi ? null : { ...e, odendi: { zaman, oid, linkId: l.i, test: !!l.test } }));
       talepler.push(k || (await talepOku(no)));
     } catch (e) { console.error('Talep ödendi olarak işaretlenemedi:', no, e && e.message); const k = await talepOku(no).catch(() => null); if (k) talepler.push(k); }
   }
@@ -28,6 +28,7 @@ function metinKur(l, d, talepler) {
   const tel = telefonDuzelt(s.telefon || (talepler[0] && talepler[0].telefon) || '');
   const ust = [
     'ÖDEME ALINDI — BASKIYA HAZIRLAYIN',
+    'Baskıdan önce dosyayı kontrol edin; sorun varsa baskıya başlamadan müşteriyi arayın. Aynı sipariş no ile ikinci mail gelirse ikinci kez üretmeyin (panelden kontrol edin).',
     r.test ? '*** BU BİR TEST ÖDEMESİDİR — PARA ÇEKİLMEDİ, ÜRETİME ALMAYIN ***' : null,
     '',
     'Sipariş: ' + (s.sepet || d.siparisNo || l.n) + (s.kalemler ? '  (' + s.kalemler.length + ' ürün)' : ''),
