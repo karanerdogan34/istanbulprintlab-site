@@ -1,0 +1,162 @@
+"""Ürün sayfası, George & Willy düzeni (Duet dökümü 4.4, Aralık 2026).
+
+Yalnız Türkçe sayfalar (body.uf + section.pdp). Sunucu tarafında:
+  - Sıra: başlık → fiyat → çizgi → seçenekler/adet/sepet (sipariş çerçevesi) →
+    teslim tahmini → açıklama → açılır bölümler (Özellikler, Nasıl çalışıyoruz).
+  - "Fiyatı hesapla" atlama düğmesi kalkar (seçenekler hemen altta).
+Tarayıcı tarafında: ana görselde önceki/sonraki okları, küçük görseller 65 px + 3 px çizgi,
+teslim tahmini tarihleri (yalnız "1–2 iş günü" yazan ürünlerde).
+Yıldız / yorum sayısı yok: sitede doğrulanmış yorum verisi yok, uydurulmaz.
+"""
+import glob
+import os
+import re
+
+DILLER = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur')
+
+ARTI = '<span class="gwu-arti" aria-hidden="true"></span>'
+CETVEL = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></svg>'
+ATOLYE = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>'
+KAMYON = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8" fill="#FEFBF4"/><circle cx="17.5" cy="17.5" r="1.8" fill="#FEFBF4"/></svg>'
+
+CSS = """<style id="gwu-css">
+@media (min-width:1000px){
+ body.uf section.pdp{display:grid;grid-template-columns:57fr 43fr;gap:0 50px;align-items:start}
+ body.uf section.pdp>div:first-child{position:sticky;top:20px}}
+body.uf section.pdp .crop,body.uf section.pdp .crop img,body.uf section.pdp .gal-main{border-radius:0}
+body.uf section.pdp .crop{position:relative}
+body.uf .gwu-ok{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;display:grid;place-items:center;border:0;background:#FEFBF4;color:#3E5843;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+body.uf .gwu-ok.sol{left:0;border-radius:0 3px 3px 0}body.uf .gwu-ok.sag{right:0;border-radius:3px 0 0 3px}
+body.uf .gwu-ok:hover{background:#fff}
+body.uf .gwu-ok:focus-visible{outline:2px solid #3E5843;outline-offset:-2px}
+body.uf section.pdp .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+body.uf section.pdp .thumbs button{width:65px;flex:0 0 65px;padding:0 0 6px;border:0;border-radius:0;background:none;position:relative;cursor:pointer;opacity:1}
+body.uf section.pdp .thumbs button img{display:block;width:65px;height:65px;object-fit:cover;border-radius:0}
+body.uf section.pdp .thumbs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent}
+body.uf section.pdp .thumbs button[aria-pressed=true]::after{background:#000}
+body.uf section.pdp .thumbs button[aria-pressed=true]{outline:0;box-shadow:none}
+body.uf section.pdp .tag{display:none}
+body.uf section.pdp .conf h1{margin-top:0!important}
+body.uf section.pdp .hs-fiyat b{font-size:22.72px}
+body.uf section.pdp .hs-btn .ana{display:none}
+body.uf section.pdp .hs-btn .ikinci{background:none!important;border:0!important;padding:0!important;margin:0!important;display:inline!important;min-height:0;color:#3E5843;text-decoration:underline;text-underline-offset:3px;font-size:15px;box-shadow:none}
+body.uf .gwu-cizgi{border:0;border-top:1px solid #ACB8AA;margin:18px 0}
+body.uf .gwu-teslim{display:flex;gap:12px;align-items:flex-start;margin:18px 0 6px;font-size:15px;line-height:1.5}
+body.uf .gwu-teslim svg{flex:0 0 auto;margin-top:1px}
+body.uf .gwu-acik{margin-top:22px;border-top:1px solid #ACB8AA}
+body.uf .gwu-acik details{border-bottom:1px solid #ACB8AA}
+body.uf .gwu-acik summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 0;cursor:pointer;font-family:Petrona,Georgia,serif;font-weight:700;font-size:17px}
+body.uf .gwu-acik summary::-webkit-details-marker{display:none}
+body.uf .gwu-arti{margin-left:auto;position:relative;width:14px;height:14px}
+body.uf .gwu-arti::before,body.uf .gwu-arti::after{content:"";position:absolute;left:0;right:0;top:6.25px;height:1.5px;background:currentColor;transition:transform .3s}
+body.uf .gwu-arti::after{transform:rotate(90deg)}
+body.uf .gwu-acik details[open] .gwu-arti::after{transform:rotate(0)}
+body.uf .gwu-acik .icerik{padding:0 0 18px}
+body.uf .gwu-acik table.spec{margin:0 0 12px;width:100%}
+body.uf .gwu-acik table.spec caption{text-align:left;font-weight:600;padding:4px 0 6px}
+body.uf .gwu-acik .checks{margin:0;padding:0}
+@media (max-width:999.98px){body.uf .crumbs{display:none}
+ body.uf section.pdp[data-siparisli]>div:first-child{order:-2;margin-bottom:18px}
+ body.uf section.pdp[data-siparisli] .gwu-sonra{order:2}
+ body.uf section.pdp[data-siparisli] .gwu-cizgi{order:0}}
+@media (max-width:767.98px){body.uf section.pdp[data-siparisli]{padding-top:0;gap:20px}
+ body.uf section.pdp[data-siparisli]>div:first-child{margin-left:-20px;margin-right:-20px}
+ body.uf section.pdp .thumbs{padding:0 20px}
+ body.uf section.pdp[data-siparisli]>div:first-child{margin-bottom:8px}}
+body.uf section.pdp .hs-btn{margin-top:10px}
+@media (prefers-reduced-motion:reduce){body.uf .gwu-arti::before,body.uf .gwu-arti::after{transition:none}}
+</style>"""
+
+JS = r"""<script id="gwu-js">(function(){
+var sec=document.querySelector('section.pdp');if(!sec)return;
+var crop=sec.querySelector('.crop'),ana=sec.querySelector('.gal-main'),tb=[].slice.call(sec.querySelectorAll('.thumbs button'));
+if(crop&&ana&&tb.length>1){
+ function git(d){var i=tb.findIndex(function(b){return b.getAttribute('aria-pressed')==='true'});if(i<0)i=0;tb[(i+d+tb.length)%tb.length].click()}
+ ['sol','sag'].forEach(function(y){var b=document.createElement('button');b.type='button';b.className='gwu-ok '+y;b.setAttribute('aria-label',y==='sol'?'Önceki fotoğraf':'Sonraki fotoğraf');
+  b.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="'+(y==='sol'?'M14.5 6l-6 6 6 6':'M9.5 6l6 6-6 6')+'"/></svg>';
+  b.addEventListener('click',function(e){e.preventDefault();git(y==='sol'?-1:1)});crop.appendChild(b)});
+ var x0=null;crop.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+ crop.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)git(d<0?1:-1)});
+}
+var t=document.querySelector('.gwu-teslim [data-tarih]');if(t){
+ var tatil=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'];
+ function isg(d){var g=d.getDay(),k=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);return g!==0&&g!==6&&tatil.indexOf(k)<0}
+ function ekle(n){var d=new Date();d.setHours(12,0,0,0);var s=0;while(s<n){d.setDate(d.getDate()+1);if(isg(d))s++}return d}
+ var a=ekle(1),b=ekle(2),f=function(d,ay){return d.toLocaleDateString('tr-TR',ay?{day:'numeric',month:'long'}:{day:'numeric'})};
+ t.textContent=(a.getMonth()===b.getMonth()?f(a)+'–'+f(b,1):f(a,1)+' – '+f(b,1));
+ t.closest('.gwu-teslim').hidden=false}
+})();</script>"""
+
+
+def _kes(s, bas, son, bas_idx=0):
+    a = s.find(bas, bas_idx)
+    if a < 0:
+        return s, ''
+    b = s.find(son, a)
+    if b < 0:
+        return s, ''
+    b += len(son)
+    return s[:a] + s[b:], s[a:b]
+
+
+def _donustur(s):
+    a = s.find('<section class="wrap pdp')
+    b = s.find('</section>', a)
+    if a < 0 or b < 0:
+        return s, False
+    pdp = s[a:b]
+    if 'gwu-acik' in pdp or 'sp-cerceve' not in pdp:
+        return s, False
+    # Sol sütundaki "Nasıl çalışıyoruz" kutusu
+    pdp, kutu = _kes(pdp, '<div class="sum uretim"', '</ul>\n</div>')
+    ul = ''
+    m = re.search(r'<ul class="checks">.*?</ul>', kutu, re.S)
+    if m:
+        ul = m.group(0)
+    kutu_bas = re.search(r'<b[^>]*>(.*?)</b>', kutu)
+    kutu_bas = kutu_bas.group(1) if kutu_bas else 'Nasıl çalışıyoruz'
+    # Sağ sütun: açıklama, kalite satırı, tablolar
+    c = pdp.find('<div class="conf">')
+    on, conf = pdp[:c], pdp[c:]
+    conf, aciklama = _kes(conf, '<p class="lead"', '</p>')
+    conf, kalite = _kes(conf, '<p class="hs-kalite">', '</p>')
+    tablolar = ''
+    while True:
+        conf, t = _kes(conf, '<table class="spec', '</table>')
+        if not t:
+            break
+        tablolar += t
+    teslim = ''
+    if re.search(r'1[–-]2 iş gün', tablolar):
+        ne = 'atölyemizde tahmini hazır olma' if re.search(r'gönderilmez|teslim ya da nakliye', tablolar) else 'tahmini kargoya veriliş'
+        teslim = ('<p class="gwu-teslim" hidden>%s<span>Bugün sipariş verirseniz, dosya ve ödeme onayıyla %s '
+                  '<b data-tarih></b>.</span></p>' % (KAMYON, ne))
+    acik = '<div class="gwu-acik">'
+    if tablolar:
+        acik += '<details><summary>%s Özellikler%s</summary><div class="icerik">%s</div></details>' % (CETVEL, ARTI, tablolar)
+    if ul:
+        acik += '<details><summary>%s %s%s</summary><div class="icerik">%s</div></details>' % (ATOLYE, kutu_bas, ARTI, ul)
+    acik += '</div>'
+    ek = '<div class="gwu-sonra">' + teslim + aciklama + kalite + acik + '</div>'
+    # Fiyat bloğundan sonra çizgi, sipariş çerçevesinden sonra kalan bilgiler
+    conf = conf.replace('<div class="sp-cerceve"', '<hr class="gwu-cizgi"><div class="sp-cerceve"', 1)
+    k = conf.find('<div class="sp-cerceve"')
+    k2 = conf.find('</div>', conf.find('</noscript>', k)) + len('</div>') if '</noscript>' in conf[k:] else conf.find('</iframe>', k)
+    conf = conf[:k2] + ek + conf[k2:]
+    return s[:a] + on + conf + s[b:], True
+
+
+def uygula(dist):
+    n = 0
+    for p in glob.glob(os.path.join(dist, '**', 'index.html'), recursive=True):
+        rel = os.path.relpath(p, dist).split(os.sep)
+        if rel[0] in DILLER:
+            continue
+        s = open(p, encoding='utf-8').read()
+        if '<body class="uf"' not in s or 'class="wrap pdp' not in s or 'id="gwu-css"' in s:
+            continue
+        s, _ = _donustur(s)
+        s = s.replace('</head>', CSS + '\n</head>', 1).replace('</body>', JS + '\n</body>', 1)
+        open(p, 'w', encoding='utf-8').write(s)
+        n += 1
+    return n
