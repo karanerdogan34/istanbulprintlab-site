@@ -179,7 +179,7 @@ def uygula(dist):
         'Ölçünüzü yazın, fiyatı hemen görün, dosyanızı yükleyin; gerisini biz hallederiz. Standart işler 1–2 iş gününde kargoda.</p></div></section>',
         '<section class="wrap gwa-bolum"><div class="gwa-iki"><a href="/baski/"><img src="/img/gercek-branda-birgen.webp" alt="" loading="lazy" width="1200" height="900"><span>Baskılara git</span></a>'
         '<a href="/yonlendirme-tabelalari/"><img src="/img/yon-wc-harfler.webp" alt="" loading="lazy" width="1000" height="750"><span>Hazır ürünlere git</span></a></div></section>',
-        ('<div class="gwa-bolum">%s</div>' % yilbasi.group(0)) if yilbasi else '',
+        # Yılbaşı bölümü Karan Bey'in kararıyla kaldırıldı (16 Ara 2026)
         yorum_html,
         '<section class="wrap gwa-bolum"><div class="gwa-gm"><div class="resim"><img src="/img/baski-yakin.webp" alt="Mimaki makinede baskı yakın çekim" loading="lazy" width="1400" height="729"></div>'
         '<div class="metin"><h2>GREENGUARD Gold sertifikalı mürekkep</h2><p>Japonya\'dan orijinal Mimaki mürekkebi kullanıyoruz. GREENGUARD Gold sertifikası, düşük kimyasal salınımı belgeler; '
