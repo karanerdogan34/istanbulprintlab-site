@@ -9,13 +9,55 @@ import re
 from html import escape as E
 
 STIL = """<style id="kol-css">
-.kol-bas{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px}
-.kol-bas h1{margin:0}
-.kol-sirala{display:flex;align-items:center;gap:8px;font-size:15px}
-.kol-sirala select{font:inherit;color:var(--ink);background:var(--paper,#FEFBF4);border:1px solid var(--line,#CED2C8);border-radius:8px;padding:8px 10px}
-.kol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;margin-top:28px}
-@media (max-width:980px){.kol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.kol-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+.kol-bas{text-align:center;margin:8px auto 0;max-width:760px}
+.kol-bas h1{margin:0 0 20px}
+.kol-bas .lead{margin:0 auto;max-width:680px}
+.kol-arac{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:32px;padding:12px 0;border-top:1px solid #ACB8AA;border-bottom:1px solid #ACB8AA;font-size:15px}
+.kol-fbtn{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:inherit;color:var(--ink);background:none;border:0;padding:6px 0;cursor:pointer}
+.kol-fbtn:hover{color:#B0272A}
+.kol-say{justify-self:center;color:var(--mute,#5A6E5D)}
+.kol-sag{justify-self:end;display:flex;align-items:center;gap:14px}
+.kol-sirala{display:flex;align-items:center;gap:8px}
+.kol-sirala select{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;padding:6px 2px;cursor:pointer}
+.kol-gor{display:flex;gap:2px}
+.kol-gor button{width:34px;height:34px;display:grid;place-items:center;border:0;background:none;color:#ACB8AA;cursor:pointer;border-radius:3px}
+.kol-gor button[aria-pressed=true]{color:var(--ink)}
+.kol-gor button:hover{color:var(--ink)}
+.kol-govde{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;margin-top:28px}
+.kol-govde.f-acik{grid-template-columns:240px minmax(0,1fr)}
+.kol-filtre{display:none}
+.kol-govde.f-acik .kol-filtre{display:block}
+.kol-fgrup{border-bottom:1px solid #ACB8AA;padding:4px 0 14px;margin-bottom:10px}
+.kol-fgrup summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:Petrona,Georgia,serif;font-weight:700;font-size:17px;padding:10px 0}
+.kol-fgrup summary::-webkit-details-marker{display:none}
+.kol-fgrup summary::after{content:"";width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s}
+.kol-fgrup:not([open]) summary::after{transform:rotate(-45deg)}
+.kol-fgrup label{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:15px;cursor:pointer}
+.kol-fgrup input{width:18px;height:18px;accent-color:#3E5843;margin:0}
+.kol-fgrup .adet{margin-left:auto;color:var(--mute,#5A6E5D);font-size:13px}
+.kol-ftemiz{font:inherit;font-size:15px;color:var(--ink);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kol-fkapat,.kol-fbas{display:none}
+.kol-bos{display:none;padding:40px 0;text-align:center}
+.kol-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.kol-govde.f-acik .kol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kol-kart[hidden]{display:none}
+@media (max-width:999.98px){.kol-grid,.kol-govde.f-acik .kol-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kol-govde.f-acik{grid-template-columns:minmax(0,1fr)}
+ .kol-filtre{display:block;position:fixed;top:0;left:0;bottom:0;z-index:95;width:88vw;max-width:380px;background:#FEFBF4;padding:16px 20px 28px;overflow-y:auto;transform:translateX(-100%);visibility:hidden;transition:transform .34s ease,visibility 0s linear .34s}
+ .kol-govde.f-acik .kol-filtre{transform:none;visibility:visible;transition:transform .34s ease}
+ .kol-fbas{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+ .kol-fbas b{font-family:Petrona,Georgia,serif;font-size:22px}
+ .kol-fkapat{display:grid;place-items:center;width:40px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer}
+ .kol-fkarart{position:fixed;inset:0;z-index:94;background:rgba(0,0,0,.3)}
+ .kol-fsonuc{display:block;width:100%;margin-top:16px}}
+@media (min-width:1000px){.kol-fsonuc,.kol-fkarart{display:none!important}}
+@media (max-width:767.98px){.kol-grid,.kol-govde.f-acik .kol-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .kol-arac{grid-template-columns:auto 1fr;font-size:14px}.kol-say{display:none}.kol-gor{display:none}}
+.kol-grid.liste{grid-template-columns:minmax(0,1fr)!important;gap:20px}
+.kol-grid.liste .kol-kart{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 24px;align-items:center;padding-bottom:20px;border-bottom:1px solid #ACB8AA}
+.kol-grid.liste .kol-kart[hidden]{display:none}
+.kol-grid.liste .kol-ph{grid-row:1/4}
+.kol-grid.liste .kol-ad{margin-top:0;font-size:19px}
 .kol-kart{display:block;color:var(--ink);text-decoration:none;min-width:0}
 .kol-ph{position:relative;display:block;aspect-ratio:1/1;border-radius:0;overflow:hidden;background:var(--stone,#FAF2E6)}
 .kol-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
@@ -56,11 +98,29 @@ document.querySelectorAll('.kol-kart').forEach(function(k){
  var x0=null;ph.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
  ph.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40){elle=true;yukle();goster(i+(d<0?1:-1))}});
 });
-var s=document.getElementById('kol-sirala');if(s)s.addEventListener('change',function(){
- var g=document.querySelector('.kol-grid'),ks=[].slice.call(g.children);
- ks.sort(function(a,b){if(s.value==='ad')return a.querySelector('.kol-ad').textContent.localeCompare(b.querySelector('.kol-ad').textContent,'tr');return a.dataset.sira-b.dataset.sira});
- ks.forEach(function(k){g.appendChild(k)});
-});
+var g=document.querySelector('.kol-grid');if(!g)return;
+var ks=[].slice.call(g.querySelectorAll('.kol-kart')),say=document.getElementById('kol-say'),bos=document.querySelector('.kol-bos'),gov=document.querySelector('.kol-govde');
+function ad(k){return k.querySelector('.kol-ad').textContent}
+function sirala(){var v=document.getElementById('kol-sirala').value;
+ ks.slice().sort(function(a,b){if(v==='az')return ad(a).localeCompare(ad(b),'tr');if(v==='za')return ad(b).localeCompare(ad(a),'tr');if(v==='fa')return a.dataset.fiyat-b.dataset.fiyat;if(v==='fz')return b.dataset.fiyat-a.dataset.fiyat;return a.dataset.sira-b.dataset.sira}).forEach(function(k){g.appendChild(k)})}
+function suz(){var gr={};document.querySelectorAll('.kol-filtre input:checked').forEach(function(c){(gr[c.name]=gr[c.name]||[]).push(c.value)});
+ var n=0;ks.forEach(function(k){var ok=Object.keys(gr).every(function(a){var d=(k.dataset[a]||'').split(' ');return gr[a].some(function(v){return d.indexOf(v)>=0})});k.hidden=!ok;if(ok)n++});
+ if(say)say.textContent=n+' ürün';var fs=document.querySelector('.kol-fsonuc');if(fs)fs.textContent=n+' ürünü göster';
+ if(bos)bos.style.display=n?'none':'block';
+ var t=document.querySelector('.kol-ftemiz');if(t)t.hidden=!Object.keys(gr).length}
+document.getElementById('kol-sirala').addEventListener('change',sirala);
+document.querySelectorAll('.kol-filtre input').forEach(function(c){c.addEventListener('change',suz)});
+var tm=document.querySelector('.kol-ftemiz');if(tm)tm.addEventListener('click',function(){document.querySelectorAll('.kol-filtre input:checked').forEach(function(c){c.checked=false});suz()});
+var fb=document.querySelector('.kol-fbtn'),kar=null;
+function fac(a){gov.classList.toggle('f-acik',a);fb.setAttribute('aria-expanded',a?'true':'false');
+ var mob=matchMedia('(max-width:999.98px)').matches;
+ if(a&&mob){kar=document.createElement('div');kar.className='kol-fkarart';kar.addEventListener('click',function(){fac(false)});document.body.appendChild(kar);document.body.style.overflow='hidden';var x=document.querySelector('.kol-fkapat');if(x)x.focus()}
+ else{if(kar){kar.remove();kar=null}document.body.style.overflow=''}}
+if(fb){fb.addEventListener('click',function(){fac(!gov.classList.contains('f-acik'))});
+ document.querySelectorAll('.kol-fkapat,.kol-fsonuc').forEach(function(b){b.addEventListener('click',function(){fac(false);fb.focus()})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&kar)fac(false)})}
+document.querySelectorAll('.kol-gor button').forEach(function(b){b.addEventListener('click',function(){var l=b.dataset.gor==='liste';g.classList.toggle('liste',l);document.querySelectorAll('.kol-gor button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+suz();
 })();</script>"""
 
 SOL = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>'
@@ -82,7 +142,9 @@ def sayfa_gorselleri(site, yol, ilk, en_fazla=6):
     return out[:en_fazla]
 
 
-def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_=''):
+def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etiket=None):
+    etiket = etiket or {}
+    fiyat_html = re.sub(r"(&#x27;|')den$", r"\1den başlayan", fiyat_html)
     imgs = []
     for j, g in enumerate(gorseller):
         if j == 0:
@@ -94,19 +156,82 @@ def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_=''):
         oklar = ('<button type="button" class="kol-ok sol" aria-label="%s: önceki fotoğraf">%s</button>'
                  '<button type="button" class="kol-ok sag" aria-label="%s: sonraki fotoğraf">%s</button>'
                  '<span class="kol-nokta" aria-hidden="true">%s</span>') % (E(ad), SOL, E(ad), SAG, ''.join('<i%s></i>' % (' class="on"' if j == 0 else '') for j in range(len(gorseller))))
-    return ('<a class="kol-kart" href="%s" data-sira="%d" data-fiyat="%s"><span class="kol-ph">%s%s</span>'
+    veri = ''.join(' data-%s="%s"' % (k, E(' '.join(v) if isinstance(v, (list, tuple)) else v)) for k, v in etiket.items())
+    return ('<a class="kol-kart" href="%s" data-sira="%d" data-fiyat="%s"%s><span class="kol-ph">%s%s</span>'
             '<span class="kol-ad">%s</span><span class="kol-fiyat">%s</span>%s</a>') % (
-        E(adres), sira, fiyat_sayi, ''.join(imgs), oklar, E(ad), fiyat_html, ('<span class="kol-not">%s</span>' % E(not_)) if not_ else '')
+        E(adres), sira, fiyat_sayi, veri, ''.join(imgs), oklar, E(ad), fiyat_html, ('<span class="kol-not">%s</span>' % E(not_)) if not_ else '')
 
 
-def sayfa(baslik, giris, kartlar, rehber_html, sss):
+FILTRE_IKON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>'
+IZGARA_IKON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><rect x="1" y="1" width="7" height="7"/><rect x="10" y="1" width="7" height="7"/><rect x="1" y="10" width="7" height="7"/><rect x="10" y="10" width="7" height="7"/></svg>'
+LISTE_IKON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><rect x="1" y="2" width="16" height="3"/><rect x="1" y="7.5" width="16" height="3"/><rect x="1" y="13" width="16" height="3"/></svg>'
+KAPAT_IKON = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg>'
+
+
+def filtre_paneli(gruplar, kartlar_etiket):
+    """gruplar: [(alan, başlık, [(değer, etiket), ...])]; kartlar_etiket: her kartın etiket sözlüğü (sayım için)."""
+    out = ['<aside class="kol-filtre" id="kol-filtre" aria-label="Filtreler"><div class="kol-fbas"><b>Filtre</b>'
+           '<button type="button" class="kol-fkapat" aria-label="Filtreyi kapat">%s</button></div>' % KAPAT_IKON]
+    for alan, bas, secenekler in gruplar:
+        satir = []
+        for deger, etiket in secenekler:
+            n = sum(1 for e in kartlar_etiket if deger in (e.get(alan) or []))
+            if n:
+                satir.append('<label><input type="checkbox" name="%s" value="%s"> %s<span class="adet">%d</span></label>' % (E(alan), E(deger), E(etiket), n))
+        if satir:
+            out.append('<details class="kol-fgrup" open><summary>%s</summary>%s</details>' % (E(bas), ''.join(satir)))
+    out.append('<button type="button" class="kol-ftemiz" hidden>Filtreleri temizle</button>'
+               '<button type="button" class="btn kol-fsonuc"></button></aside>')
+    return ''.join(out)
+
+
+SIRALAMA_BASKI = [('onerilen', 'Öne çıkanlar'), ('az', 'Ada göre, A–Z'), ('za', 'Ada göre, Z–A')]
+SIRALAMA_HAZIR = SIRALAMA_BASKI + [('fa', 'Fiyat, düşükten yükseğe'), ('fz', 'Fiyat, yüksekten düşüğe')]
+
+
+def sayfa(baslik, giris, kartlar, rehber_html, sss, filtre_html='', siralama=None):
+    siralama = siralama or SIRALAMA_BASKI
     sss_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(s), E(c)) for s, c in sss)
+    sec = ''.join('<option value="%s">%s</option>' % (v, E(t)) for v, t in siralama)
+    fbtn = ('<button type="button" class="kol-fbtn" aria-expanded="false" aria-controls="kol-filtre">%s Filtre</button>' % FILTRE_IKON) if filtre_html else '<span></span>'
+    arac = ('<div class="kol-arac">%s<span class="kol-say" id="kol-say" aria-live="polite">%d ürün</span>'
+            '<div class="kol-sag"><label class="kol-sirala"><span>Sırala</span> <select id="kol-sirala">%s</select></label>'
+            '<div class="kol-gor" role="group" aria-label="Görünüm"><button type="button" data-gor="izgara" aria-pressed="true" aria-label="Izgara görünümü">%s</button>'
+            '<button type="button" data-gor="liste" aria-pressed="false" aria-label="Liste görünümü">%s</button></div></div></div>') % (fbtn, len(kartlar), sec, IZGARA_IKON, LISTE_IKON)
     return ('%s\n<section class="wrap" style="padding-top:20px;padding-bottom:88px">\n'
-            '<div class="kol-bas"><div><h1>%s</h1><p class="lead" style="margin-top:8px;max-width:680px">%s</p></div>'
-            '<label class="kol-sirala">Sırala <select id="kol-sirala"><option value="onerilen">Önerilen</option><option value="ad">Ada göre (A–Z)</option></select></label></div>\n'
-            '<div class="kol-grid">\n%s\n</div>\n<div class="kol-rehber">%s</div>\n'
+            '<div class="kol-bas"><h1>%s</h1><p class="lead">%s</p></div>\n%s\n'
+            '<div class="kol-govde">%s<div><div class="kol-grid">\n%s\n</div>'
+            '<p class="kol-bos">Bu seçimlere uyan ürün yok. <button type="button" class="kol-ftemiz" style="display:inline">Filtreleri temizleyin</button>.</p></div></div>\n'
+            '<div class="kol-rehber">%s</div>\n'
             '<div class="kol-sss faq"><h2>Sık sorulanlar</h2>%s</div>\n</section>\n%s') % (
-        STIL, E(baslik), E(giris), '\n'.join(kartlar), rehber_html, sss_html, JS)
+        STIL, E(baslik), E(giris), arac, filtre_html, '\n'.join(kartlar), rehber_html, sss_html, JS)
+
+
+BASKI_ETIKET = {
+    'folyo-baski': dict(kul=['cam', 'duvar'], mal=['folyo']),
+    'branda-baski': dict(kul=['dis'], mal=['branda']),
+    'sticker-etiket-baski': dict(kul=['urun'], mal=['folyo']),
+    'one-way-vision-baski': dict(kul=['cam'], mal=['folyo']),
+    'folyo-yazi-kesim': dict(kul=['cam', 'duvar'], mal=['folyo']),
+    'foreks-baski': dict(kul=['duvar', 'dis'], mal=['levha']),
+    'fotoblok-baski': dict(kul=['duvar'], mal=['levha']),
+    'afis-baski': dict(kul=['duvar', 'dis'], mal=['kagit']),
+    'mesh-baski': dict(kul=['dis'], mal=['branda']),
+    'poster-baski': dict(kul=['duvar'], mal=['kagit']),
+    'kartvizit-baski': dict(kul=['elden'], mal=['kagit']),
+    'soguk-dtf-baski': dict(kul=['urun'], mal=['dtf']),
+    'sicak-dtf-baski': dict(kul=['kumas'], mal=['dtf']),
+    'duvar-kagidi-baski': dict(kul=['duvar'], mal=['duvarkagidi']),
+    'davetiye-baski': dict(kul=['elden'], mal=['kagit']),
+    'roll-up-baski': dict(kul=['duvar'], mal=['branda']),
+}
+BASKI_FILTRE = [
+    ('kargo', 'Teslimat', [('var', 'Kargoyla gönderilir'), ('yok', 'Atölyeden teslim veya nakliye')]),
+    ('kul', 'Nerede kullanılacak?', [('cam', 'Cam ve vitrin'), ('duvar', 'Duvar ve iç mekân'), ('dis', 'Dış mekân'),
+                                     ('urun', 'Ürün ve ambalaj'), ('kumas', 'Tişört ve kumaş'), ('elden', 'Elden ele (kartvizit, davetiye)')]),
+    ('mal', 'Malzeme', [('folyo', 'Folyo'), ('branda', 'Branda'), ('kagit', 'Kağıt'), ('levha', 'Sert levha'),
+                        ('dtf', 'DTF transfer'), ('duvarkagidi', 'Duvar kağıdı')]),
+]
 
 
 BASKI_REHBER = """<h2>Hangi baskı ne için?</h2>

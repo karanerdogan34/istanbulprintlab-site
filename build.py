@@ -244,6 +244,7 @@ def baski_koleksiyon():
     if 'roll-up-baski' in F and sayfa_var('/roll-up-baski/'):
         liste.append(('roll-up-baski', '/roll-up-baski/', 'Roll-up'))
     kartlar = []
+    etiketler = []
     for i, (kod, yol, ad) in enumerate(liste):
         if not sayfa_var(yol):
             continue
@@ -256,10 +257,13 @@ def baski_koleksiyon():
         sayi = r[0] if r else (js('content/fiyatlar.json').get(F[kod].get('fiyat_anahtar'), 0) if F[kod].get('tur') == 'sabit' else 0)
         fiyat_html = E(fy).replace(' + KDV', ' <small>+ KDV</small>', 1) if fy else 'Fiyat için dokunun'
         not_ = 'Kargo yok · atölyeden teslim veya nakliye' if F[kod].get('kargo_yok') else ''
-        kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_))
+        et = dict(K.BASKI_ETIKET.get(kod, {}))
+        et['kargo'] = ['yok' if F[kod].get('kargo_yok') else 'var']
+        etiketler.append(et)
+        kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et))
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Baskı</div>\n' + K.sayfa(
         'Baskı', 'Ürününüzü seçin, ölçünüzü yazın, fiyatınızı anında görün. Kadıköy\'deki atölyemizde basılır; kargoyla gönderilen standart işler 1–2 iş gününde kargoda.',
-        kartlar, K.BASKI_REHBER, K.BASKI_SSS)
+        kartlar, K.BASKI_REHBER, K.BASKI_SSS, K.filtre_paneli(K.BASKI_FILTRE, etiketler))
     yaz('%s/baski/index.html' % DIST, kabuk(oku('site/afis-baski/index.html'), '/baski/', 'Baskı Ürünleri: Folyo, Sticker, Branda, Poster | IstanbulPrintLab',
         'Folyo, sticker, branda, poster, foreks ve daha fazlası. Ölçünüzü yazın, fiyatı anında görün; Kadıköy atölyemizde basılır; standart işler 1–2 iş gününde kargoda.', 'Baskı', ana))
     sm = oku('%s/sitemap.xml' % DIST)
