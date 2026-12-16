@@ -32,6 +32,7 @@ STIL = """<style id="kol-css">
 .kol-fgrup summary::-webkit-details-marker{display:none}
 .kol-fgrup summary::after{content:"";width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s}
 .kol-fgrup:not([open]) summary::after{transform:rotate(-45deg)}
+.kol-fgrup label.sifir{opacity:.4;cursor:default}
 .kol-fgrup label{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:15px;cursor:pointer}
 .kol-fgrup input{width:18px;height:18px;accent-color:#3E5843;margin:0}
 .kol-fgrup .adet{margin-left:auto;color:var(--mute,#5A6E5D);font-size:13px}
@@ -49,7 +50,9 @@ STIL = """<style id="kol-css">
  .kol-fbas b{font-family:Petrona,Georgia,serif;font-size:22px}
  .kol-fkapat{display:grid;place-items:center;width:40px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer}
  .kol-fkarart{position:fixed;inset:0;z-index:94;background:rgba(0,0,0,.3)}
- .kol-fsonuc{display:block;width:100%;margin-top:16px}}
+ .kol-filtre{padding-bottom:0}
+ .kol-falt{position:sticky;bottom:0;background:#FEFBF4;padding:12px 0 20px;margin-top:8px;border-top:1px solid #ACB8AA}
+ .kol-fsonuc{display:block;width:100%}}
 @media (min-width:1000px){.kol-fsonuc,.kol-fkarart{display:none!important}}
 @media (max-width:767.98px){.kol-grid,.kol-govde.f-acik .kol-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
  .kol-arac{grid-template-columns:auto 1fr;font-size:14px}.kol-say{display:none}.kol-gor{display:none}}
@@ -103,8 +106,12 @@ var ks=[].slice.call(g.querySelectorAll('.kol-kart')),say=document.getElementByI
 function ad(k){return k.querySelector('.kol-ad').textContent}
 function sirala(){var v=document.getElementById('kol-sirala').value;
  ks.slice().sort(function(a,b){if(v==='az')return ad(a).localeCompare(ad(b),'tr');if(v==='za')return ad(b).localeCompare(ad(a),'tr');if(v==='fa')return a.dataset.fiyat-b.dataset.fiyat;if(v==='fz')return b.dataset.fiyat-a.dataset.fiyat;return a.dataset.sira-b.dataset.sira}).forEach(function(k){g.appendChild(k)})}
-function suz(){var gr={};document.querySelectorAll('.kol-filtre input:checked').forEach(function(c){(gr[c.name]=gr[c.name]||[]).push(c.value)});
- var n=0;ks.forEach(function(k){var ok=Object.keys(gr).every(function(a){var d=(k.dataset[a]||'').split(' ');return gr[a].some(function(v){return d.indexOf(v)>=0})});k.hidden=!ok;if(ok)n++});
+function uyar(k,gr,haric){return Object.keys(gr).every(function(a){if(a===haric)return true;var d=(k.dataset[a]||'').split(' ');return gr[a].some(function(v){return d.indexOf(v)>=0})})}
+function suz(){var gr={},sec=0;document.querySelectorAll('.kol-filtre input:checked').forEach(function(c){(gr[c.name]=gr[c.name]||[]).push(c.value);sec++});
+ var n=0;ks.forEach(function(k){var ok=uyar(k,gr);k.hidden=!ok;if(ok)n++});
+ document.querySelectorAll('.kol-filtre input').forEach(function(c){var m=0;ks.forEach(function(k){if(uyar(k,gr,c.name)&&(k.dataset[c.name]||'').split(' ').indexOf(c.value)>=0)m++});
+  var l=c.closest('label');l.querySelector('.adet').textContent=m;var z=!m&&!c.checked;c.disabled=z;l.classList.toggle('sifir',z)});
+ var fbs=document.querySelector('.kol-fbtn .kol-fsay');if(fbs)fbs.textContent=sec?' ('+sec+')':'';
  if(say)say.textContent=n+' ürün';var fs=document.querySelector('.kol-fsonuc');if(fs)fs.textContent=n+' ürünü göster';
  if(bos)bos.style.display=n?'none':'block';
  var t=document.querySelector('.kol-ftemiz');if(t)t.hidden=!Object.keys(gr).length}
@@ -181,7 +188,7 @@ def filtre_paneli(gruplar, kartlar_etiket):
         if satir:
             out.append('<details class="kol-fgrup" open><summary>%s</summary>%s</details>' % (E(bas), ''.join(satir)))
     out.append('<button type="button" class="kol-ftemiz" hidden>Filtreleri temizle</button>'
-               '<button type="button" class="btn kol-fsonuc"></button></aside>')
+               '<div class="kol-falt"><button type="button" class="btn kol-fsonuc"></button></div></aside>')
     return ''.join(out)
 
 
@@ -193,7 +200,7 @@ def sayfa(baslik, giris, kartlar, rehber_html, sss, filtre_html='', siralama=Non
     siralama = siralama or SIRALAMA_BASKI
     sss_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(s), E(c)) for s, c in sss)
     sec = ''.join('<option value="%s">%s</option>' % (v, E(t)) for v, t in siralama)
-    fbtn = ('<button type="button" class="kol-fbtn" aria-expanded="false" aria-controls="kol-filtre">%s Filtre</button>' % FILTRE_IKON) if filtre_html else '<span></span>'
+    fbtn = ('<button type="button" class="kol-fbtn" aria-expanded="false" aria-controls="kol-filtre">%s Filtre<span class="kol-fsay"></span></button>' % FILTRE_IKON) if filtre_html else '<span></span>'
     arac = ('<div class="kol-arac">%s<span class="kol-say" id="kol-say" aria-live="polite">%d ürün</span>'
             '<div class="kol-sag"><label class="kol-sirala"><span>Sırala</span> <select id="kol-sirala">%s</select></label>'
             '<div class="kol-gor" role="group" aria-label="Görünüm"><button type="button" data-gor="izgara" aria-pressed="true" aria-label="Izgara görünümü">%s</button>'
@@ -208,11 +215,11 @@ def sayfa(baslik, giris, kartlar, rehber_html, sss, filtre_html='', siralama=Non
 
 
 BASKI_ETIKET = {
-    'folyo-baski': dict(kul=['cam', 'duvar'], mal=['folyo']),
+    'folyo-baski': dict(kul=['cam', 'duvar', 'arac'], mal=['folyo']),
     'branda-baski': dict(kul=['dis'], mal=['branda']),
     'sticker-etiket-baski': dict(kul=['urun'], mal=['folyo']),
-    'one-way-vision-baski': dict(kul=['cam'], mal=['folyo']),
-    'folyo-yazi-kesim': dict(kul=['cam', 'duvar'], mal=['folyo']),
+    'one-way-vision-baski': dict(kul=['cam', 'arac'], mal=['folyo']),
+    'folyo-yazi-kesim': dict(kul=['cam', 'duvar', 'arac'], mal=['folyo']),
     'foreks-baski': dict(kul=['duvar', 'dis'], mal=['levha']),
     'fotoblok-baski': dict(kul=['duvar'], mal=['levha']),
     'afis-baski': dict(kul=['duvar', 'dis'], mal=['kagit']),
@@ -226,10 +233,10 @@ BASKI_ETIKET = {
     'roll-up-baski': dict(kul=['duvar'], mal=['branda']),
 }
 BASKI_FILTRE = [
-    ('kargo', 'Teslimat', [('var', 'Kargoyla gönderilir'), ('yok', 'Atölyeden teslim veya nakliye')]),
-    ('kul', 'Nerede kullanılacak?', [('cam', 'Cam ve vitrin'), ('duvar', 'Duvar ve iç mekân'), ('dis', 'Dış mekân'),
-                                     ('urun', 'Ürün ve ambalaj'), ('kumas', 'Tişört ve kumaş'), ('elden', 'Elden ele (kartvizit, davetiye)')]),
-    ('mal', 'Malzeme', [('folyo', 'Folyo'), ('branda', 'Branda'), ('kagit', 'Kağıt'), ('levha', 'Sert levha'),
+    ('kargo', 'Teslimat', [('var', 'Kargoyla gönderilir'), ('yok', 'Atölyeden teslim / özel nakliye')]),
+    ('kul', 'Nerede kullanılacak?', [('cam', 'Cam ve vitrin'), ('arac', 'Araç'), ('duvar', 'Duvar ve iç mekân'), ('dis', 'Dış mekân'),
+                                     ('urun', 'Ürün ve ambalaj'), ('kumas', 'Tişört ve kumaş'), ('elden', 'Kartvizit ve davetiye')]),
+    ('mal', 'Malzeme ve baskı türü', [('folyo', 'Folyo'), ('branda', 'Branda'), ('kagit', 'Kağıt'), ('levha', 'Sert levha'),
                         ('dtf', 'DTF transfer'), ('duvarkagidi', 'Duvar kağıdı')]),
 ]
 
