@@ -158,6 +158,9 @@ def uygula_urun(s, d):
         s = sub1(r'<img class="gal-main ph"(?: id="[^"]*")? src="([^"]*)"', gorsel(fot[0]['gorsel']), s)
         s = sub1(r'<img class="gal-main ph"(?: id="[^"]*")? src="[^"]*" alt="([^"]*)"', attr(fot[0].get('aciklama')), s)
         th = _bul(r'<div class="thumbs"[^>]*>\n(.*?)\n</div>', s, p)
+        if not th and len(fot) > 1:  # tek fotoğraflı sayfaya ikinci fotoğraf eklenince küçük görsel şeridi açılır (G&W galerisi)
+            s = re.sub(r'(<img class="gal-main ph"[^>]*></div>)', lambda m: m.group(1) + '\n<div class="thumbs" role="group" aria-label="Gerçek işlerimizden">\n<button></button>\n</div>', s, count=1)
+            th = _bul(r'<div class="thumbs"[^>]*>\n(.*?)\n</div>', s, p)
         if th:
             ilk_lazy = 'loading="lazy"></button>' in th.group(1).split('\n')[0]
             s = sub1(r'<div class="thumbs"[^>]*>\n(.*?)\n</div>', '\n'.join(

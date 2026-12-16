@@ -14,6 +14,10 @@
     {
       "gorsel": "/img/one-way.webp",
       "aciklama": "Delikli one way vision cam folyosu"
+    },
+    {
+      "gorsel": "/img/urun/one-way-vision-baski-720.jpg",
+      "aciklama": "Kafe camında one way vision baskı"
     }
   ],
   "ozellikler": [

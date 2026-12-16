@@ -14,6 +14,14 @@
     {
       "gorsel": "/img/poster-salon.webp",
       "aciklama": "Salon duvarında çerçeveli poster baskılar"
+    },
+    {
+      "gorsel": "/img/urun/poster-baski-720.jpg",
+      "aciklama": "Atölyede basılan poster baskılar"
+    },
+    {
+      "gorsel": "/img/takvim-cerceve.webp",
+      "aciklama": "Çerçeveli 2027 ajanda takvim poster"
     }
   ],
   "ozellikler": [],

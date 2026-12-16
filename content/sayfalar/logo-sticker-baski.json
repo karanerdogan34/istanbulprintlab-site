@@ -14,6 +14,14 @@
     {
       "gorsel": "/img/sticker-el.webp",
       "aciklama": "Elde tutulan logo sticker"
+    },
+    {
+      "gorsel": "/img/urun/sticker-etiket-baski-720.jpg",
+      "aciklama": "Logo sticker ve etiket örnekleri"
+    },
+    {
+      "gorsel": "/img/etiket-rulo2.webp",
+      "aciklama": "Rulo etiket baskı örnekleri"
     }
   ],
   "ozellikler": [],

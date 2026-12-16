@@ -12,11 +12,6 @@
   ],
   "fotolar": [
     {
-      "gorsel": "/img/gercek-folyo-olivium.webp",
-      "aciklama": "Olivium AVM: kartonet üzerine vinil baskı ve montaj",
-      "kucuk_aciklama": "Olivium AVM cephesine karkaslı vinil baskı ve montaj"
-    },
-    {
       "gorsel": "/img/gercek-folyo-baydoner.webp",
       "aciklama": "AVM mağaza önü vinil giydirme",
       "kucuk_aciklama": "Baydöner için AVM içi baskılı folyo kaplama"
@@ -30,6 +25,11 @@
       "gorsel": "/img/folyo-baski.webp",
       "aciklama": "Baskılı yapışkanlı folyo örneği",
       "kucuk_aciklama": "Mağaza vitrinine baskılı yapışkanlı folyo uygulaması"
+    },
+    {
+      "gorsel": "/img/gercek-folyo-olivium.webp",
+      "aciklama": "Olivium AVM: kartonet üzerine vinil baskı ve montaj",
+      "kucuk_aciklama": "Olivium AVM cephesine karkaslı vinil baskı ve montaj"
     }
   ],
   "ozellikler": [
