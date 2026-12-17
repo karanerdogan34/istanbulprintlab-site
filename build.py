@@ -1318,6 +1318,16 @@ def main():
     print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())
     import kdv_dahil
     print('Türkçe sayfalarda fiyatlar KDV dahile çevrildi:', kdv_dahil.uygula(DIST))
+    # hazır ürün sayfalarında telefondaki alt düğme: fiyat zaten sayfada, işlem sipariş vermek
+    for kod, u in js('siparis/src/fiyatlar.json')['urunler'].items():
+        if u.get('tur') != 'hazir':
+            continue
+        yol = '%s/%s/index.html' % (DIST, kod)
+        if os.path.exists(yol):
+            h = open(yol, encoding='utf-8').read()
+            h2 = h.replace('class="main" data-ipl="yazi|[&quot;Fiyatı hesapla&quot;]">Fiyatı hesapla</a>', 'class="main" data-ipl="yazi|[&quot;Sipariş ver&quot;]">Sipariş ver</a>')
+            if h2 != h:
+                open(yol, 'w', encoding='utf-8').write(h2)
     print('Paylaşım görseli (logo):', paylasim_gorseli())
     print('Site haritasından çıkarılan dizine kapalı/olmayan adres:', site_haritasi_temizle())
     print('IndexNow için değişen sayfa:', indexnow_listesi())
