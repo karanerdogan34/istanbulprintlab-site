@@ -131,6 +131,7 @@ function suz(){var gr={},sec=0;document.querySelectorAll('.kol-filtre input[type
 function tlf(v){return (+v).toLocaleString('tr-TR')+' ₺'}
 function fyaz(e){if(!fa)return;if(+fa.value>+fz.value){if(e&&e.target===fa)fa.value=fz.value;else fz.value=fa.value}document.getElementById('kol-fmin-y').textContent=tlf(fa.value);document.getElementById('kol-fmax-y').textContent=tlf(fz.value)}
 if(fa){[fa,fz].forEach(function(r){r.addEventListener('input',function(e){fyaz(e);suz()})});fyaz()}
+try{new URLSearchParams(location.search).forEach(function(v,k){var c=document.querySelector('.kol-filtre input[name="'+k+'"][value="'+v+'"]');if(c)c.checked=true})}catch(e){}
 document.getElementById('kol-sirala').addEventListener('change',sirala);
 document.querySelectorAll('.kol-filtre input[type=checkbox]').forEach(function(c){c.addEventListener('change',suz)});
 var tm=document.querySelector('.kol-ftemiz');if(tm)tm.addEventListener('click',function(){document.querySelectorAll('.kol-filtre input:checked').forEach(function(c){c.checked=false});if(fa){fa.value=fa.min;fz.value=fz.max;fyaz()}suz()});
@@ -165,11 +166,12 @@ def sayfa_gorselleri(site, yol, ilk, en_fazla=6):
     return out[:en_fazla]
 
 
-def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etiket=None, ipl=''):
+def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etiket=None, ipl='', baslayan=True):
     # ipl: kapak fotoğrafının panel alanı (ör. anasayfa|["urun_dugmeleri", 3, "gorsel"]); panelde fotoğrafa tıklayınca bu alan açılır
     etiket = etiket or {}
     fiyat_html = re.sub(r"(&#x27;|')den( başlayan)?$", '', fiyat_html)
-    fiyat_html = re.sub(r'^([\d.,]+ ₺)', r'\1&#x27;den başlayan', fiyat_html)
+    if baslayan:
+        fiyat_html = re.sub(r'^([\d.,]+ ₺)', r'\1&#x27;den başlayan', fiyat_html)
     imgs = []
     for j, g in enumerate(gorseller):
         if j == 0:

@@ -29,7 +29,7 @@ async function kalemOku(x) {
   if (!NO_DESENI.test(no) || !(await anahtarDogru(no, x.anahtar))) return { no, hata: 'Bu ürün doğrulanamadı; sepetten çıkarın.' };
   const k = await talepOku(no);
   if (!k) return { no, hata: 'Bu ürün bulunamadı; sepetten çıkarın.' };
-  const dosyaGerekli = !(DOSYASIZ.has(k.hesap && k.hesap.kod) && k.hesap.girdi && !k.dosya.ad);
+  const dosyaGerekli = !((DOSYASIZ.has(k.hesap && k.hesap.kod) || ((fiyatlar.urunler[k.hesap && k.hesap.kod] || {}).tur === 'hazir')) && k.hesap.girdi && !k.dosya.ad); // hazır üründe logo isteğe bağlı
   if (dosyaGerekli && (!k.dosya || k.dosya.durum !== 'tamam')) return { no, hata: 'Bu ürünün dosyası henüz yüklenmedi.' };
   const t = tutarHesapla(k);
   if (!t.kurus) return { no, hata: NEDEN[t.neden] || 'Bu ürün için online ödeme açılamadı.' };

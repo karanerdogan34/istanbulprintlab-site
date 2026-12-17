@@ -86,6 +86,8 @@ def baslangic_fiyati(u):
     if t in ('kartvizit', 'davetiye'):
         p = u['paketler'][0]
         return '%s + KDV\'den' % _tl(min(v for k, v in p.items() if k in ('tek', 'cift')))
+    if t == 'hazir':  # hazır ürün (yönlendirme levhası, bayrak tabela): adet fiyatı
+        return '%s + KDV / adet' % _tl(u.get('birim') or 0)
     if t == 'sabit':  # roll-up: birim fiyat content/fiyatlar.json'dan (telefondan değişir)
         return '%s + KDV / adet' % _tl(js('content/fiyatlar.json').get(u.get('fiyat_anahtar'), u.get('birim') or 0))
     return ''
@@ -245,6 +247,7 @@ def galeri():
 # ---------- koleksiyon sayfaları (G&W mantığı, Aralık 2026) ----------
 ARAMA_URUNLER = []
 TUM_KARTLAR = []
+HAZIR_KARTLAR = []
 
 
 def tum_urunler():
@@ -253,13 +256,17 @@ def tum_urunler():
     kartlar = [K.kart(*x) for x in TUM_KARTLAR]
     etiketler = [x[8] for x in TUM_KARTLAR]
     sira = len(kartlar)
+    # hazır ürünler (yönlendirme levhaları, bayrak tabelalar) tek tek, fiyatıyla
+    kartlar += [K.kart(sira + j, *x[1:], baslayan=False) for j, x in enumerate(HAZIR_KARTLAR)]
+    etiketler += [x[8] for x in HAZIR_KARTLAR]
+    sira += len(HAZIR_KARTLAR)
     for l in (js('content/menu.json').get('paneller', {}).get('Hazır Ürünler', {}) or {}).get('liste', []):
         adres = l.get('adres', '')
-        if not adres.startswith('/') or not sayfa_var(adres):
+        if not adres.startswith('/') or '?' in adres or adres == '/hazir-urunler/' or not sayfa_var(adres):
             continue
         g = K.sayfa_gorselleri(DIST, adres, '')
         if not g:
-            m = re.search(r'<img[^>]+src="(/img/[^"]+\.(?:webp|jpg|png))"', oku('site%sindex.html' % adres))
+            m = re.search(r'<img[^>]+src="(/img/[^"]+\.(?:webp|jpg|png))"', oku('%s%sindex.html' % (DIST, adres)))
             g = [m.group(1)] if m else []
         if not g:
             continue
@@ -276,6 +283,70 @@ def tum_urunler():
     sm = oku('%s/sitemap.xml' % DIST)
     if '/tum-urunler/<' not in sm:
         yaz('%s/sitemap.xml' % DIST, sm.replace('</urlset>', '  <url><loc>https://www.istanbulprintlab.com/tum-urunler/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>\n</urlset>'))
+    return len(kartlar)
+
+
+HAZIR_GRUP = {'yonlendirme': 'Yönlendirme levhaları', 'bayrak': 'Bayrak tabelalar', 'isikli': 'Işıklı bayrak tabelalar'}
+HAZIR_GRUP_TEKIL = {'yonlendirme': 'Yönlendirme levhası', 'bayrak': 'Bayrak tabela', 'isikli': 'Işıklı bayrak tabela'}
+HAZIR_CSS = ('<style>.pdp[data-siparisli]{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}@media (max-width:900px){.pdp[data-siparisli]{grid-template-columns:1fr}}'
+             '.sp-cerceve{margin-top:22px}.sp-cerceve iframe{width:100%;border:0;display:block;height:900px;background:transparent}</style>')
+
+
+def hazir_urunler():
+    """Hazır ürün sayfaları (yönlendirme levhaları, bayrak tabelalar): sipariş modülü /siparis/<kod>/, yazı ve fotoğraflar
+    content/sayfalar/<kod>.json'dan panelden değişir. Fotoğraf yoksa ürünün çizimi (site/img/urun/hazir/) görünür."""
+    F = js('siparis/src/fiyatlar.json')['urunler']
+    sablon = oku('site/afis-baski/index.html')
+    n = 0
+    for kod, u in F.items():
+        if u.get('tur') != 'hazir':
+            continue
+        cizim = '/img/urun/hazir/%s-1200.webp' % kod
+        ana = ('<div class="wrap crumbs"><a href="/">Ana sayfa</a> / <a href="/hazir-urunler/">Hazır ürünler</a> / %s</div>\n'
+               '<section class="wrap pdp" data-siparisli>\n<div>\n<div class="crop"><i class="cm" aria-hidden="true"></i><img class="gal-main ph" src="%s" alt="%s" loading="lazy"></div>\n</div>\n'
+               '<div class="conf">\n<div><span class="tag">%s</span>\n<h1 style="margin-top:8px">%s</h1>\n<p class="lead" style="margin-top:10px;max-width:760px">%s</p></div>\n%s\n'
+               '<div class="sp-cerceve"><iframe data-sp src="/siparis/%s/?gomulu=1" title="Seçin ve sipariş verin"></iframe><noscript><p><a class="btn" href="/siparis/%s/">Sipariş ver</a></p></noscript></div>\n'
+               '</div>\n</section>') % (E(u['ad']), cizim, E(u['ad']), E(HAZIR_GRUP_TEKIL.get(u.get('grup'), 'Hazır ürün')), E(u['ad']), E(u.get('aciklama', '')), HAZIR_CSS, kod, kod)
+        yaz('%s/%s/index.html' % (DIST, kod), kabuk(sablon, '/%s/' % kod, '%s | IstanbulPrintLab' % u['ad'],
+            '%s: %s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % (u['ad'], u.get('olcu', '')), u['ad'], ana))
+        n += 1
+    return n
+
+
+def hazir_koleksiyon():
+    import koleksiyon as K
+    F = js('siparis/src/fiyatlar.json')['urunler']
+    kartlar, etiketler = [], []
+    renk_k = lambda r: re.sub(r'[^a-z]', '', r.lower().replace('ı', 'i').replace('ç', 'c').replace('ş', 's').replace('ğ', 'g').replace('ü', 'u').replace('ö', 'o'))
+    renkler = {}
+    for i, (kod, u) in enumerate((k, v) for k, v in F.items() if v.get('tur') == 'hazir'):
+        yol = '/%s/' % kod
+        g = K.sayfa_gorselleri(DIST, yol, '')
+        if g and g[0] == '/img/urun/hazir/%s-1200.webp' % kod:
+            g[0] = '/img/urun/hazir/%s-720.jpg' % kod  # çizimin küçük kopyaları (kart hızlı açılsın)
+        for r in u.get('renkler') or []:
+            renkler[renk_k(r)] = r
+        et = {'grup': [u.get('grup', '')], 'renk': [renk_k(r) for r in u.get('renkler') or []], 'tur': ['hazir']}
+        etiketler.append(et)
+        fiyat_html = '%s <small>+ KDV</small>' % E(_tl(u['birim']))
+        x = (i, u['ad'], yol, g or ['/img/urun/hazir/%s-720.jpg' % kod], fiyat_html, u['birim'], u['ad'], u.get('olcu', '').split(', ')[0], {'tur': ['hazir']})
+        HAZIR_KARTLAR.append(x)
+        ARAMA_URUNLER.append({'ad': u['ad'], 'adres': yol, 'gorsel': x[3][0], 'fiyat': '%s + KDV' % _tl(u['birim']), 'f': {'tur': ['hazir']}})
+        kartlar.append(K.kart(*x[:8], et, baslayan=False))
+    filtre = [('grup', 'Ürün', [(k, v) for k, v in HAZIR_GRUP.items()]), ('renk', 'Renk', sorted(renkler.items(), key=lambda x: x[1]))]
+    ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Hazır ürünler</div>\n' + K.sayfa(
+        'Hazır ürünler', 'Yönlendirme levhaları ve bayrak tabelalar. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; Kadıköy\'deki atölyemizde hazırlanır, 3 iş günü içinde kargoda.',
+        kartlar, '', [('Hazır ürünlerde fiyatlara KDV dahil mi?', 'Fiyatlar KDV hariçtir; KDV sepette eklenir.'),
+                      ('Üzerine kendi logomuzu bastırabilir miyiz?', 'Evet. Sipariş sırasında “Kendi logonuz / tasarımınız” seçeneğini seçip logonuzu yükleyin. Baskıdan önce kontrol ederiz.'),
+                      ('Ne zaman kargoya verilir?', 'Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir.')],
+        K.filtre_paneli(filtre, etiketler))
+    yaz('%s/hazir-urunler/index.html' % DIST, kabuk(oku('site/afis-baski/index.html'), '/hazir-urunler/', 'Hazır Ürünler: Yönlendirme Levhaları ve Bayrak Tabelalar | IstanbulPrintLab',
+        'Yönlendirme levhaları, bayrak tabelalar ve ışıklı bayrak tabelalar. Rengi ve yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.', 'Hazır ürünler', ana))
+    sm = oku('%s/sitemap.xml' % DIST)
+    ek = ''.join('  <url><loc>https://www.istanbulprintlab.com/%s/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n' % k
+                 for k in ['hazir-urunler'] + [k for k, v in F.items() if v.get('tur') == 'hazir'] if '/%s/<' % k not in sm)
+    if ek:
+        yaz('%s/sitemap.xml' % DIST, sm.replace('</urlset>', ek + '</urlset>'))
     return len(kartlar)
 
 
@@ -584,6 +655,7 @@ URUN_SEMA = {  # sayfa yolu -> hesaplayıcı kodu (None: sabit fiyat content/fiy
     'foreks-baski': 'foreks-baski', 'fotoblok-baski': 'fotoblok-baski', 'afis-baski': 'afis-baski', 'kartvizit-baski': 'kartvizit-baski',
     'poster-baski': 'poster-baski', 'mesh-branda': 'mesh-baski', 'soguk-dtf-baski': 'soguk-dtf-baski', 'sicak-dtf-baski': 'sicak-dtf-baski',
     'duvar-kagidi-baski': 'duvar-kagidi-baski', 'davetiye-baski': 'davetiye-baski', 'roll-up-baski': None, 'dekupe-figur': None}
+URUN_SEMA.update({k: k for k, u in json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler'].items() if u.get('tur') == 'hazir'})
 
 
 def urun_fiyat_sayi(u):
@@ -599,6 +671,8 @@ def urun_fiyat_sayi(u):
     if t in ('kartvizit', 'davetiye'):
         p = u['paketler'][0]
         return (min(v for k, v in p.items() if k in ('tek', 'cift')), 'paket', True)
+    if t == 'hazir':
+        return (u['birim'], 'adet', False)
     return None
 
 
@@ -620,6 +694,10 @@ def kisaca_satirlari(yol, kod, F, C, G):
         return [('Fiyat', "%s + KDV'den başlar; ölçüye ve kesime göre değişir" % tl(C['dekupe'])), ('Teslim', 'Ölçüye göre; sipariş onayında bildirilir')]
     u = F[kod]
     t = u['tur']
+    if t == 'hazir':
+        return [('Fiyat', baslangic_fiyati(u)), ('Ölçü', u.get('olcu', '')), ('Renk', ', '.join(u.get('renkler') or [])),
+                ('Malzeme', 'Alüminyum gövde, akrilik yüzey, LED aydınlatma' if u.get('grup') == 'isikli' else 'Toz boyalı alüminyum'),
+                ('Baskı', 'Yazı, sembol veya logo UV DTF ile basılır'), ('Teslim', 'Onaydan sonra 3 iş günü içinde kargoda; Türkiye içi kargo ücretsiz')]
     bf = baslangic_fiyati(u).replace("'den", "'den başlar")
     satir = [('Birim fiyat' if t in ('rulo', 'yazi', 'dtf', 'duvar') else 'Fiyat', bf)]
     if t in ('kartvizit', 'davetiye'):
@@ -1102,6 +1180,7 @@ def main():
     r = subprocess.run([sys.executable, os.path.join('siparis', 'build.py')], env=dict(os.environ, YAYIN='1', CIKTI=os.path.abspath(os.path.join(DIST, 'siparis'))), capture_output=True, text=True)
     if r.returncode != 0:
         raise S.IcerikHatasi('Sipariş sayfaları derlenemedi: %s' % (r.stderr.strip().splitlines() or ['bilinmeyen hata'])[-1])
+    print('Hazır ürün sayfası:', hazir_urunler())
     # ürün sayfaları
     for f in glob.glob('content/sayfalar/*.json'):
         d = js(f)
@@ -1118,6 +1197,7 @@ def main():
     s = re.sub(r'<!--PROJELER-->.*?<!--/PROJELER-->', lambda m: '<!--PROJELER-->' + projeler_html() + '<!--/PROJELER-->', s, flags=re.S)
     gk, grefs = galeri()
     print('Baskı koleksiyonu kartı:', baski_koleksiyon())
+    print('Hazır ürünler kartı:', hazir_koleksiyon())
     print('Tüm ürünler kartı:', tum_urunler())
     print('Sepet sayfası (noindex):', sepet_sayfasi())
     print('Arama sayfası (noindex):', arama_sayfasi())
@@ -1484,7 +1564,7 @@ def hesap_seridi():
         u = F[m.group(1)]
         fy = baslangic_fiyati(u).split(' + ', 1)
         fiyat = ('<b>%s</b> + %s' % (E(fy[0]), E(fy[1]))) if len(fy) > 1 else ''
-        asgari = 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV · Montaj ve kargo hariç · Dosyanız yoksa tasarım desteği WhatsApp\'ta' % _tl_k(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
+        asgari = '3 iş günü içinde kargoda · Türkiye içi kargo ücretsiz' if u['tur'] == 'hazir' else 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV · Montaj ve kargo hariç · Dosyanız yoksa tasarım desteği WhatsApp\'ta' % _tl_k(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
         # kalite notu: Mimaki'de basılan ürünlerde mürekkep + malzeme + geçiş; yazı kesimde malzeme
         # her ürüne kendi alıcısının derdine göre kalite farkı (garanti yılı yok: belgeyle doğrulanınca eklenecek)
         MUR = "Japonya'dan orijinal Mimaki mürekkep"
@@ -1506,7 +1586,7 @@ def hesap_seridi():
         wa = 'https://wa.me/905325237364?text=' + urllib.parse.quote('Merhaba, %s için fiyat bilgisi almak istiyorum.' % u['ad'])
         serit = ('<div class="hs">' + ('<p class="hs-fiyat">%s%s</p>' % (fiyat, '<small>%s</small>' % asgari if asgari else '') if fiyat else '')
                  + ('<p class="hs-kalite">%s%s</p>' % (E(kalite), (' · <a href="%s">Neden önemli?</a>' % REHBER_LINK[m.group(1)]) if m.group(1) in REHBER_LINK else '') if kalite else '')
-                 + '<div class="hs-btn"><a class="ana" href="#hesapla">%s</a>' % ('Sipariş ver' if u['tur'] == 'sabit' else 'Fiyatı hesapla') + '<a class="ikinci" href="%s" target="_blank" rel="noopener">WhatsApp\'tan sor</a></div></div>' % E(wa))
+                 + '<div class="hs-btn"><a class="ana" href="#hesapla">%s</a>' % ('Sipariş ver' if u['tur'] in ('sabit', 'hazir') else 'Fiyatı hesapla') + '<a class="ikinci" href="%s" target="_blank" rel="noopener">WhatsApp\'tan sor</a></div></div>' % E(wa))
         # başlık açıklamasının hemen altına
         s2, n = re.subn(r'(<p class="lead"[^>]*>.*?</p>)', lambda mm: mm.group(1) + serit, s, count=1, flags=re.S)
         if not n:

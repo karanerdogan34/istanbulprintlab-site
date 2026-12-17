@@ -19,7 +19,13 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   // sitede tasarım (yapay zekâ / hazır şablon) seçildiyse not dosyadan değil tasarımdan söz eder
   var NOT_TASARIM = 'Tasarımınızı tamamlayıp onaylayın.', NOT_ODE_T = 'Tasarımınız baskıya hazır. Ödemenizi hemen yapabilirsiniz.';
   function tasarimModu() { var m = typeof window.IPLTasarimMod === 'function' ? window.IPLTasarimMod() : 'dosya'; return m === 'ai' || m === 'sablon'; }
-  function notMetni(od) { return tasarimModu() ? (od ? NOT_ODE_T : NOT_TASARIM) : (od ? (SEPET ? NOT_SEPET : NOT_ODE) : NOT_GENEL); }
+  // hazır ürün (yönlendirme levhası, bayrak tabela): dosya yok; not seçimlerden söz eder
+  var HAZIR = !!document.getElementById('icerikler');
+  function hazirLogo() { var e = document.querySelector('input[name=icerik]:checked'); return !!(e && e.value === 'logo'); }
+  function notMetni(od) {
+    if (HAZIR) return od ? (SEPET ? 'Seçimleriniz tamam. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.' : 'Seçimleriniz tamam. Ödemenizi hemen yapabilirsiniz.') : 'Rengi ve üzerinde ne yazacağını seçin.';
+    return tasarimModu() ? (od ? NOT_ODE_T : NOT_TASARIM) : (od ? (SEPET ? NOT_SEPET : NOT_ODE) : NOT_GENEL);
+  }
   // G&W düzenli Türkçe ürün sayfasında (?gw=1) baskıya hazır ürün sepete eklenir; ödeme /sepet/ sayfasında, tek seferde yapılır.
   var SEPET = document.documentElement.classList.contains('gw') && window.parent !== window && !(window.IPL_DIL && window.IPL_DIL !== 'tr');
   var NOT_SEPET = 'Dosyanız baskıya uygun. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.';
@@ -45,7 +51,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     try { window.parent.postMessage({ ipl: 'sepet' }, location.origin); } catch (x) {}
     return true;
   }
-  not.textContent = NOT_GENEL;
+  not.textContent = HAZIR ? notMetni(false) : NOT_GENEL;
   btn.parentNode.insertBefore(not, btn);
 
   // Talep alanı: tek zorunlu bilgi telefon. Daha önce bu tarayıcıdan talep gönderildiyse numara ve ad hazır gelir.
@@ -154,7 +160,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }
     // baskıya hazır işte düğme "öde" adımını haber verir (gönderdikten sonra kartla ödeme açılır)
     if (!gonderiliyor && !document.getElementById('talepSonuc')) { var y = (window.IPLSiparis || {}).odenebilir ? (SEPET ? 'Sepete ekle' : 'Siparişi tamamla ve öde') : 'Sipariş talebini gönder'; if (btn.textContent !== y) btn.textContent = y; }
-    if (tPol) { var pg = (window.IPLSiparis || {}).odenebilir && !document.getElementById('talepSonuc') ? '' : 'none'; if (tPol.style.display !== pg) tPol.style.display = pg; }
+    if (tPol) { var pg = (window.IPLSiparis || {}).odenebilir && !document.getElementById('talepSonuc') && (!HAZIR || hazirLogo()) ? '' : 'none'; if (tPol.style.display !== pg) tPol.style.display = pg; }
     if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, nt = notMetni(od), nc = od ? 'msg ok' : 'msg';
       // dosya yüklendiyse durumu dosya kutusu söyler; genel "dosyanızı yükleyin" notu gizlenir
       var dosyaVar = [].some.call(document.querySelectorAll('input[type=file]'), function (i) { return i.files && i.files.length; });
@@ -380,7 +386,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (gonderiliyor || btn.style.display === 'none') return;
     var o = !!((window.IPLSiparis || {}).odenebilir);
     var d = o + '|' + tasarimModu(); if (d === sonDurum) return; sonDurum = d;
-    not.textContent = o || tasarimModu() ? notMetni(o) : notOnay;
+    not.textContent = o || tasarimModu() || HAZIR ? notMetni(o) : notOnay;
   }
   setInterval(durumYaz, 600); durumYaz();
   // Ana sayfadaki panelde: güncel tutar üst sayfanın alt çubuğunda da görünür

@@ -11,7 +11,7 @@
     },
     {
       "ad": "Hazır Ürünler",
-      "adres": "/yonlendirme-tabelalari/"
+      "adres": "/hazir-urunler/"
     },
     {
       "ad": "Uygulama ve Projeler",
@@ -298,6 +298,22 @@
     },
     "Hazır Ürünler": {
       "liste": [
+        {
+          "ad": "Tüm hazır ürünler",
+          "adres": "/hazir-urunler/"
+        },
+        {
+          "ad": "Yönlendirme levhaları",
+          "adres": "/hazir-urunler/?grup=yonlendirme"
+        },
+        {
+          "ad": "Bayrak tabelalar",
+          "adres": "/hazir-urunler/?grup=bayrak"
+        },
+        {
+          "ad": "Işıklı bayrak tabelalar",
+          "adres": "/hazir-urunler/?grup=isikli"
+        },
         {
           "ad": "Yönlendirme tabelaları",
           "adres": "/yonlendirme-tabelalari/"

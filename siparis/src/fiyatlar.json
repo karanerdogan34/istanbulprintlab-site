@@ -1112,6 +1112,619 @@
      "m": "Düşük kimyasal salınımlı, GREENGUARD Gold sertifikalı orijinal mürekkep kullanıyoruz; çocuk odaları için bile güvenle kullanılabilir."
     }
    ]
+  },
+  "kare-yonlendirme-levhasi-kucuk": {
+   "ad": "Kare yönlendirme levhası – küçük",
+   "tur": "hazir",
+   "grup": "yonlendirme",
+   "birim": 4100,
+   "olcu": "15×15 cm, 2,5 cm delikli bağlantı kulağı",
+   "renkler": [
+    "Beyaz",
+    "Siyah"
+   ],
+   "max_adet": 20,
+   "aciklama": "15×15 cm, 2,5 cm delikli bağlantı kulağı. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "15×15 cm",
+    "Yönlendirme levhası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kare-yonlendirme-levhasi-buyuk": {
+   "ad": "Kare yönlendirme levhası – büyük",
+   "tur": "hazir",
+   "grup": "yonlendirme",
+   "birim": 7200,
+   "olcu": "30×30 cm, 5 cm delikli bağlantı kulağı",
+   "renkler": [
+    "Beyaz",
+    "Siyah",
+    "Adaçayı yeşili"
+   ],
+   "max_adet": 20,
+   "aciklama": "30×30 cm, 5 cm delikli bağlantı kulağı. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "30×30 cm",
+    "Yönlendirme levhası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "dikdortgen-yonlendirme-levhasi": {
+   "ad": "Dikdörtgen yönlendirme levhası",
+   "tur": "hazir",
+   "grup": "yonlendirme",
+   "birim": 7200,
+   "olcu": "44×14,5 cm, 5 cm delikli bağlantı kulağı, 1 kg",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "44×14,5 cm, 5 cm delikli bağlantı kulağı, 1 kg. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "44×14,5 cm",
+    "Yönlendirme levhası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "dikey-yonlendirme-levhasi": {
+   "ad": "Dikey yönlendirme levhası",
+   "tur": "hazir",
+   "grup": "yonlendirme",
+   "birim": 7200,
+   "olcu": "14,5×44 cm, 5 cm delikli bağlantı kulağı, 1 kg",
+   "renkler": [
+    "Siyah",
+    "Beyaz",
+    "Pembe"
+   ],
+   "max_adet": 20,
+   "aciklama": "14,5×44 cm, 5 cm delikli bağlantı kulağı, 1 kg. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "14,5×44 cm",
+    "Yönlendirme levhası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "yarim-yuvarlak-yonlendirme-levhasi": {
+   "ad": "Yarım yuvarlak yönlendirme levhası",
+   "tur": "hazir",
+   "grup": "yonlendirme",
+   "birim": 7200,
+   "olcu": "20×30 cm, 5 cm delikli bağlantı kulağı, 1 kg",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "20×30 cm, 5 cm delikli bağlantı kulağı, 1 kg. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "20×30 cm",
+    "Yönlendirme levhası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "yuvarlak-yonlendirme-levhasi": {
+   "ad": "Yuvarlak yönlendirme levhası",
+   "tur": "hazir",
+   "grup": "yonlendirme",
+   "birim": 7200,
+   "olcu": "Ø28 cm, 5 cm delikli bağlantı kulağı",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "Ø28 cm, 5 cm delikli bağlantı kulağı. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "Ø28 cm",
+    "Yönlendirme levhası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kucuk-yuvarlak-bayrak-tabela": {
+   "ad": "Küçük yuvarlak bayrak tabela",
+   "tur": "hazir",
+   "grup": "bayrak",
+   "birim": 11300,
+   "olcu": "Ø25 cm, duvardan 34 cm, 1,8 kg, masa ayağı dahil",
+   "renkler": [
+    "Beyaz",
+    "Siyah"
+   ],
+   "max_adet": 20,
+   "aciklama": "Ø25 cm, duvardan 34 cm, 1,8 kg, masa ayağı dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "Ø25 cm",
+    "Bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kare-bayrak-tabela": {
+   "ad": "Kare bayrak tabela",
+   "tur": "hazir",
+   "grup": "bayrak",
+   "birim": 18450,
+   "olcu": "39,3×39,3 cm, duvardan 55 cm, 5 kg",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "39,3×39,3 cm, duvardan 55 cm, 5 kg. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "39,3×39,3 cm",
+    "Bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "yuvarlak-bayrak-tabela-40": {
+   "ad": "Yuvarlak bayrak tabela 40 cm",
+   "tur": "hazir",
+   "grup": "bayrak",
+   "birim": 24600,
+   "olcu": "Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil",
+   "renkler": [
+    "Beyaz",
+    "Siyah"
+   ],
+   "max_adet": 20,
+   "aciklama": "Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "Ø40 cm",
+    "Bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "yuvarlak-bayrak-tabela-60": {
+   "ad": "Yuvarlak bayrak tabela 60 cm",
+   "tur": "hazir",
+   "grup": "bayrak",
+   "birim": 29750,
+   "olcu": "Ø60 cm, duvardan 76 cm, 8,7 kg, ahşap vidaları dahil",
+   "renkler": [
+    "Beyaz",
+    "Siyah"
+   ],
+   "max_adet": 20,
+   "aciklama": "Ø60 cm, duvardan 76 cm, 8,7 kg, ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "Ø60 cm",
+    "Bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "asma-magaza-tabelasi": {
+   "ad": "Asma mağaza tabelası",
+   "tur": "hazir",
+   "grup": "bayrak",
+   "birim": 18450,
+   "olcu": "46×46 cm, duvardan 62 cm, 3,7 kg",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "46×46 cm, duvardan 62 cm, 3,7 kg. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "46×46 cm",
+    "Bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "buyuk-asma-magaza-tabelasi": {
+   "ad": "Büyük asma mağaza tabelası",
+   "tur": "hazir",
+   "grup": "bayrak",
+   "birim": 29750,
+   "olcu": "80×55 cm, toplam genişlik 95,5 cm, 7,2 kg; askı siyah, bronz veya beyaz",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "80×55 cm, toplam genişlik 95,5 cm, 7,2 kg; askı siyah, bronz veya beyaz. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "80×55 cm",
+    "Bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kup-isikli-bayrak-tabela": {
+   "ad": "Küp ışıklı bayrak tabela",
+   "tur": "hazir",
+   "grup": "isikli",
+   "birim": 19500,
+   "olcu": "20×20 cm, duvardan 42 cm, 5 yüzü baskılı, 12 V, dimmer dahil",
+   "renkler": [
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "20×20 cm, duvardan 42 cm, 5 yüzü baskılı, 12 V, dimmer dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "20×20 cm",
+    "Işıklı bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum gövde ve akrilik yüzey; içten LED aydınlatmalı. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "yuvarlak-isikli-bayrak-tabela-kucuk": {
+   "ad": "Yuvarlak ışıklı bayrak tabela – küçük",
+   "tur": "hazir",
+   "grup": "isikli",
+   "birim": 34850,
+   "olcu": "Ø40 cm, 5,8 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
+   "renkler": [
+    "Beyaz",
+    "Siyah"
+   ],
+   "max_adet": 20,
+   "aciklama": "Ø40 cm, 5,8 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "Ø40 cm",
+    "Işıklı bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum gövde ve akrilik yüzey; içten LED aydınlatmalı. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "yuvarlak-isikli-bayrak-tabela-orta": {
+   "ad": "Yuvarlak ışıklı bayrak tabela – orta",
+   "tur": "hazir",
+   "grup": "isikli",
+   "birim": 45100,
+   "olcu": "Ø60 cm, 10 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
+   "renkler": [
+    "Beyaz",
+    "Siyah"
+   ],
+   "max_adet": 20,
+   "aciklama": "Ø60 cm, 10 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "Ø60 cm",
+    "Işıklı bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum gövde ve akrilik yüzey; içten LED aydınlatmalı. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kavisli-isikli-bayrak-tabela": {
+   "ad": "Kavisli ışıklı bayrak tabela",
+   "tur": "hazir",
+   "grup": "isikli",
+   "birim": 45100,
+   "olcu": "25×75 cm, 8,65 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "25×75 cm, 8,65 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "25×75 cm",
+    "Işıklı bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum gövde ve akrilik yüzey; içten LED aydınlatmalı. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "dikdortgen-isikli-bayrak-tabela": {
+   "ad": "Dikdörtgen ışıklı bayrak tabela",
+   "tur": "hazir",
+   "grup": "isikli",
+   "birim": 45100,
+   "olcu": "50×70 cm, 8,65 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
+   "renkler": [
+    "Beyaz",
+    "Siyah"
+   ],
+   "max_adet": 20,
+   "aciklama": "50×70 cm, 8,65 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "chips": [
+    "50×70 cm",
+    "Işıklı bayrak tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum gövde ve akrilik yüzey; içten LED aydınlatmalı. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
   }
  }
 }

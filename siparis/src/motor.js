@@ -351,6 +351,7 @@
     else if (cfg.tur === 'dtf') r = dtfHesapla(cfg, G, girdi);
     else if (cfg.tur === 'duvar') r = duvarHesapla(cfg, G, girdi);
     else if (cfg.tur === 'sabit') r = sabitHesapla(cfg, G, girdi);
+    else if (cfg.tur === 'hazir') r = sabitHesapla(cfg, G, girdi); // hazır ürünler (yönlendirme levhası, bayrak tabela): adet × birim fiyat
     else return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Bu ürün türü henüz tanımlı değil.'}]};
     if (girdi && girdi.yurtdisi && r && r.durum === 'tamam') return yurtdisiUygula(G, r);
     return kargoUygula(cfg, G, r);

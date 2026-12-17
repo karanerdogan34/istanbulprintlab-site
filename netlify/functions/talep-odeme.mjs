@@ -54,7 +54,7 @@ export default async (req) => {
     if (l && l.durum === 'bekliyor' && l.b > Date.now() + 3600e3 && k.odeme.link) return json({ link: k.odeme.link });
   }
 
-  const dosyaGerekli = !(DOSYASIZ.has(k.hesap && k.hesap.kod) && k.hesap.girdi && !k.dosya.ad);
+  const dosyaGerekli = !((DOSYASIZ.has(k.hesap && k.hesap.kod) || ((fiyatlar.urunler[k.hesap && k.hesap.kod] || {}).tur === 'hazir')) && k.hesap.girdi && !k.dosya.ad); // hazır üründe logo isteğe bağlı
   if (dosyaGerekli && (!k.dosya || k.dosya.durum !== 'tamam')) return json({ message: 'Dosyanız henüz tam yüklenmedi. Yükleme bitince ödeme düğmesi açılır.', bekle: true }, 409);
 
   const t = tutarHesapla(k);
