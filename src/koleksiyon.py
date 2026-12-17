@@ -160,7 +160,7 @@ def sayfa_gorselleri(site, yol, ilk, en_fazla=6):
         b = s.find('</div>', s.find('class="thumbs"', a)) if a >= 0 else -1
         bolum = s[a:b if b > a else a + 6000] if a >= 0 else ''
         for m in re.findall(r'src="(/img/[^"]+\.(?:webp|jpg|jpeg|png))"', bolum):
-            if 'logo' not in m and m not in out:
+            if 'logo' not in m and os.path.splitext(m)[0] not in [os.path.splitext(x)[0] for x in out]:
                 out.append(m)
     return out[:en_fazla]
 

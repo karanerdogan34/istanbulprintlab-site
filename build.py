@@ -257,7 +257,7 @@ def tum_urunler():
         adres = l.get('adres', '')
         if not adres.startswith('/') or not sayfa_var(adres):
             continue
-        g = K.sayfa_gorselleri('site', adres, '')
+        g = K.sayfa_gorselleri(DIST, adres, '')
         if not g:
             m = re.search(r'<img[^>]+src="(/img/[^"]+\.(?:webp|jpg|png))"', oku('site%sindex.html' % adres))
             g = [m.group(1)] if m else []
@@ -295,7 +295,7 @@ def baski_koleksiyon():
             continue
         ozel = (UD[UD_SIRA[kod]].get('gorsel') or '').strip() if kod in UD_SIRA else ''
         ilk = ozel if ozel.startswith('/img/') and os.path.exists('site' + ozel) else ('/img/urun/%s-720.jpg' % kod if os.path.exists('site/img/urun/%s-720.jpg' % kod) else '')
-        gorseller = K.sayfa_gorselleri('site', yol, ilk)
+        gorseller = K.sayfa_gorselleri(DIST, yol, ilk)
         if not gorseller:
             continue
         fy = baslangic_fiyati(F[kod])
