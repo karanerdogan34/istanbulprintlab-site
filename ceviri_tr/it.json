@@ -1658,5 +1658,7 @@
  "+ KDV": "+ IVA",
  "Toplam (KDV hariç)": "Totale (IVA esclusa)",
  "KDV (%20) sepette eklenir.": "L'IVA (20%) viene aggiunta nel carrello.",
- "832,50 ₺ + KDV": "999 ₺ (prezzo per spedizione all’estero)"
+ "832,50 ₺ + KDV": "999 ₺ (prezzo per spedizione all’estero)",
+ "Asgari sipariş tutarı 832,50 ₺ + KDV uygulandı.": "Applicato l’ordine minimo di 999 ₺.",
+ "Fiyatlar KDV hariç · En az sipariş 832,50 ₺ + KDV · Bir ürüne dokunun, ölçünüzü yazın, fiyatı anında görün.": "Prezzi per spedizione all’estero, IVA esclusa · Ordine minimo 999 ₺ · Tocca un prodotto, inserisci la misura e vedi subito il prezzo."
 }

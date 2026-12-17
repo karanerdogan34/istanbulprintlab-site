@@ -482,6 +482,9 @@ def fiyat_isle(s, P, dosya=''):
             n = n * Decimal('1.2')
         if tur == ':ham':  # JavaScript'e giden ham sayı: kuruşlu değer (ör. 832.5) yuvarlanmaz
             return str(int(n)) if n == n.to_integral() else str(n.quantize(Decimal('0.01')).normalize())
+        if not tur and k == 'asgari' and not carpan and n != n.to_integral():  # kuruşlu tutar (ör. asgari 832,50 ₺ + KDV) yuvarlanmaz
+            t = '{:,.2f}'.format(n.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+            return t if ingilizce else t.replace(',', 'X').replace('.', ',').replace('X', '.')
         n = int(n.quantize(Decimal('1'), rounding=ROUND_HALF_UP))
         return '{:,}'.format(n) if ingilizce else '{:,}'.format(n).replace(',', '.')
     ingilizce = bool(re.search(r'[/\\](en|ar|ur|fa)[/\\]', dosya or ''))  # bu dillerde binlik ayırıcı virgül
@@ -979,7 +982,7 @@ def sss_ek_listesi(F, G):
     def tl(x):
         return ('{:,.0f}'.format(x)).replace(',', '.') + ' ₺'
     std = 'Dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir.'
-    asg = 'En az sipariş tutarı KDV dahil %s.' % tl(round(G['asgari_baski'] * 1.2, 2))
+    asg = 'En az sipariş tutarı %s ₺ + KDV.' % '{:,.2f}'.format(G['asgari_baski']).replace(',', 'X').replace('.', ',').replace('X', '.')
     L = {}
     y = F.get('folyo-yazi-kesim')
     if y:

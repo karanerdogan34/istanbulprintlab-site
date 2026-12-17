@@ -43,7 +43,7 @@
     },
     {
       "soru": "Fiyat nasıl hesaplanıyor?",
-      "cevap": "Beyaz folyo ile aynı birim fiyattan: {{sticker}} ₺ + KDV / m² (KDV dahil {{sticker+kdv}} ₺), basılan alana göre; asgari sipariş KDV dahil {{asgari+kdv}} ₺.",
+      "cevap": "Beyaz folyo ile aynı birim fiyattan: {{sticker}} ₺ + KDV / m², basılan alana göre; asgari sipariş {{asgari}} ₺ + KDV.",
       "acik": false
     }
   ]

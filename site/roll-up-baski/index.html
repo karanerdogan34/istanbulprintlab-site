@@ -423,7 +423,7 @@ main{counter-reset:sec}
 <div><span class="tag">Fuar · Mağaza · Etkinlik</span>
 <h1 style="margin-top:8px">Roll-up baskı</h1>
 <p class="lead" style="margin-top:10px">Fuar, mağaza, lansman ve etkinlikler için roll-up baskı. Kolay taşınır, dakikalar içinde kurulur; markanızı her ortama götürür.</p></div>
-<table class="spec"><tbody><tr><th scope="row">Standart ölçü</th><td>85×200 cm; farklı ölçüler teklifte</td></tr><tr><th scope="row">Fiyat</th><td>85×200 cm, baskı dahil: {{rollup}} ₺ + KDV (KDV dahil {{rollup+kdv}} ₺). Mekanizma ve taşıma çantası dahil, Türkiye içi kargo ücretsiz.</td></tr><tr><th scope="row">Kullanım</th><td>Fuar standı, mağaza girişi, lansman, kongre ve seminer</td></tr><tr><th scope="row">Baskı</th><td>Atölyemizde dijital baskı</td></tr><tr><th scope="row">Gönderim</th><td>Türkiye'nin her yerine ücretsiz kargo; dilerseniz Kadıköy'deki atölyemizden teslim alın</td></tr></tbody></table>
+<table class="spec"><tbody><tr><th scope="row">Standart ölçü</th><td>85×200 cm; farklı ölçüler teklifte</td></tr><tr><th scope="row">Fiyat</th><td>85×200 cm, baskı dahil: {{rollup}} ₺ + KDV. Mekanizma ve taşıma çantası dahil, Türkiye içi kargo ücretsiz.</td></tr><tr><th scope="row">Kullanım</th><td>Fuar standı, mağaza girişi, lansman, kongre ve seminer</td></tr><tr><th scope="row">Baskı</th><td>Atölyemizde dijital baskı</td></tr><tr><th scope="row">Gönderim</th><td>Türkiye'nin her yerine ücretsiz kargo; dilerseniz Kadıköy'deki atölyemizden teslim alın</td></tr></tbody></table>
 <style>.pdp[data-siparisli]{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}@media (max-width:900px){.pdp[data-siparisli]{grid-template-columns:1fr}}.sp-cerceve{margin-top:22px}.sp-cerceve iframe{width:100%;border:0;display:block;height:900px;background:transparent}</style>
 <div class="sp-cerceve"><iframe data-sp src="/siparis/roll-up-baski/?gomulu=1" title="Fiyat hesapla ve sipariş ver"></iframe><noscript><p><a class="btn" href="/siparis/roll-up-baski/">Fiyat hesapla ve sipariş ver</a></p></noscript></div>
 </div>
@@ -590,7 +590,7 @@ function calc(){
   var sn=$('#sNet');if(sn)sn.textContent=fmt(net)+' + KDV';
   animTotal($('#sTotal'),total);
   $('#sShip').textContent=net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir';
-  var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺ uygulandı.');
+  var wn=[];if(minUsed)wn.push('Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
   if(Math.min(w,h)<4||cut==='kontur'||q>500)wn.push('Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).');
   var sw=$('#sWarn');if(sw)sw.textContent=wn.join(' ');
   $('#waLink').href='https://wa.me/905325237364?text='+encodeURIComponent('Merhaba, sticker baskı için teklif almak istiyorum: '+w+'×'+h+' cm, '+q+' adet, '+f.get('mat')+', laminasyon: '+lam+', '+f.get('cut')+' kesim. Ön fiyat: '+fmt(net)+' + KDV');
@@ -789,7 +789,7 @@ $$('.mcalc').forEach(function(f){
     var mn=$('.mNet',f);if(mn)mn.textContent=EN?fmt(net).replace(' ₺',' TRY'):fmt(net)+' + KDV';
     if(EN){animTotal($('.mTotal',f),net);f.__t=net;fxShow(f)}else animTotal($('.mTotal',f),total);
     var ms=$('.mShip',f);if(ms&&!EN)ms.textContent=bulky?'Kargo ile gönderilmez · atölyeden teslim veya nakliye':(net*(1+KDV)>=FREESHIP?'Ücretsiz (KDV dahil {{kargo_esik}} ₺ ve üzeri)':'{{kargo_ucreti}} ₺ (KDV dahil) · atölyeden teslim alınabilir');
-    var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari+kdv}} TRY applied.':'Asgari sipariş tutarı KDV dahil {{asgari+kdv}} ₺ uygulandı.');
+    var wn=[];if(minNu)wn.push(EN?'Minimum order {{asgari+kdv}} TRY applied.':'Asgari sipariş tutarı {{asgari}} ₺ + KDV uygulandı.');
     if(ROLLM){var cutv=f.elements.cut?String(f.elements.cut.value):'';if(Math.min(w,h)<4||/^Kontur|^Contour/.test(cutv)||q>500)wn.push(EN?'Final price is confirmed by quote after file check (cut details under 4 cm, contour cut or more than 500 pieces).':'Bu iş için kesin fiyat dosya kontrolünden sonra teklifle belirlenir (4 cm altı kesim detayı, kontur kesim veya 500 adetten fazla parça).')}
     var mw=$('.mWarn',f);if(mw)mw.textContent=wn.join(' ');
     var ex=f.elements.mat?', '+f.elements.mat.value+', '+f.elements.cut.value:'';
