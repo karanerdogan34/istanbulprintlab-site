@@ -143,7 +143,13 @@ def _donustur(s, F=None):
     km = re.search(r'<iframe data-sp src="/siparis/([a-z0-9-]+)/\?gomulu=1', conf)
     bilgi = ((F or {}).get(km.group(1)) or {}).get('bilgi') if km else None
     if bilgi:
-        ic = ''.join('<h3>%s</h3><p>%s</p>' % (_E(b['b']), b['m']) for b in bilgi)
+        U = (F or {}).get(km.group(1)) or {}
+        def tok(m):  # bilgi metnindeki {{metre_fiyat}}, {{tabaka.fiyat}} gibi kısaltmalar ürünün fiyatıyla yazılır
+            v = U
+            for p in m.group(1).split('.'):
+                v = v.get(p) if isinstance(v, dict) else None
+            return ('{:,}'.format(v).replace(',', '.') if isinstance(v, int) else str(v).replace('.', ',')) if isinstance(v, (int, float)) else m.group(0)
+        ic = ''.join('<h3>%s</h3><p>%s</p>' % (_E(b['b']), re.sub(r'\{\{([a-z_.]+)\}\}', tok, b['m'])) for b in bilgi)
         acik += '<details><summary>%s Baskı kalitesi ve dosya%s</summary><div class="icerik gwu-bilgi">%s</div></details>' % (KALITE, ARTI, ic)
     acik += '</div>'
     ek = '<div class="gwu-sonra">' + teslim + aciklama + kalite + acik + '</div>'

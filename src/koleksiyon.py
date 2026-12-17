@@ -189,6 +189,15 @@ def galeri_ipl(adres):
     return out
 
 
+def _dahil_sayi(x):
+    # sıralama ve fiyat aralığı kaydırıcısı KDV dahil tutarla çalışır (sayfada fiyatlar KDV dahil, 17 Ara 2026)
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return x
+    return int(round(v * 1.2)) if v > 0 else x
+
+
 def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etiket=None, ipl='', baslayan=True):
     harita = galeri_ipl(adres)  # kartın diğer fotoğrafları: ürün sayfasının panel fotoğraf alanına bağlı
     if not ipl and gorseller and gorseller[0] in harita:
@@ -221,7 +230,7 @@ def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etike
     veri = ''.join(' data-%s="%s"' % (k, E(' '.join(v) if isinstance(v, (list, tuple)) else v)) for k, v in etiket.items())
     return ('<a class="kol-kart" href="%s" data-sira="%d" data-fiyat="%s"%s><span class="kol-ph">%s%s</span>'
             '<span class="kol-ad">%s</span><span class="kol-fiyat">%s</span>%s</a>') % (
-        E(adres), sira, fiyat_sayi, veri, ''.join(imgs), oklar, E(ad), fiyat_html, ('<span class="kol-not">%s</span>' % E(not_)) if not_ else '')
+        E(adres), sira, _dahil_sayi(fiyat_sayi), veri, ''.join(imgs), oklar, E(ad), fiyat_html, ('<span class="kol-not">%s</span>' % E(not_)) if not_ else '')
 
 
 FILTRE_IKON = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6h18M6 12h12M10 18h4"/></svg>'
@@ -252,7 +261,7 @@ SIRALAMA_HAZIR = SIRALAMA_BASKI
 
 
 def fiyat_araligi(kartlar, filtre_html):
-    """Filtre paneline iki uçlu fiyat aralığı kaydırıcısı ekler (kart fiyatları KDV hariç, 'den başlayan fiyat)."""
+    """Filtre paneline iki uçlu fiyat aralığı kaydırıcısı ekler (kart fiyatları KDV dahil, 'den başlayan fiyat)."""
     if not filtre_html:
         return filtre_html
     f = sorted({int(x) for k in kartlar for x in re.findall(r'data-fiyat="(\d+)"', k) if int(x) > 0})
@@ -265,7 +274,7 @@ def fiyat_araligi(kartlar, filtre_html):
             '<div class="kol-fiyat-deg"><span id="kol-fmin-y">%s</span><span id="kol-fmax-y">%s</span></div>'
             '<div class="kol-iki"><input type="range" id="kol-fmin" min="%d" max="%d" step="%d" value="%d" aria-label="En düşük fiyat">'
             '<input type="range" id="kol-fmax" min="%d" max="%d" step="%d" value="%d" aria-label="En yüksek fiyat"></div>'
-            '<p class="kol-fiyat-not">KDV hariç, başlangıç fiyatı</p></div></details>') % (tl(lo), tl(hi), lo, hi, adim, lo, lo, hi, adim, hi)
+            '<p class="kol-fiyat-not">Fiyatlarımıza KDV dahildir. Başlangıç fiyatı.</p></div></details>') % (tl(lo), tl(hi), lo, hi, adim, lo, lo, hi, adim, hi)
     return filtre_html.replace('<button type="button" class="kol-ftemiz"', grup + '<button type="button" class="kol-ftemiz"', 1)
 
 
@@ -329,7 +338,7 @@ BASKI_REHBER = """<h2>Hangi baskı ne için?</h2>
 <p><a href="/kartvizit-baski/"><b>Kartvizit</b></a> ve <a href="/davetiye-baski/"><b>davetiye</b></a>.</p>"""
 
 BASKI_SSS = [
-    ('Fiyat nasıl hesaplanıyor?', 'Ürüne dokunun, ölçünüzü ve adedinizi yazın; fiyat anında ekranda çıkar. Gördüğünüz fiyatlar KDV hariçtir.'),
+    ('Fiyat nasıl hesaplanıyor?', 'Ürüne dokunun, ölçünüzü ve adedinizi yazın; fiyat anında ekranda çıkar. Fiyatlarımıza KDV dahildir.'),
     ('Dosyam yoksa ne yapacağım?', 'WhatsApp\'tan yazın, tasarımı birlikte hazırlayalım. Dosyanız varsa sipariş sırasında yüklersiniz, biz baskıdan önce kontrol ederiz.'),
     ('Ne zaman elime geçer?', 'Standart baskı işleri dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir. Kadıköy\'deki atölyemizden de teslim alabilirsiniz.'),
     ('Yurt dışına gönderiyor musunuz?', 'Evet. Bütün baskıları sağlam paketle dünyanın her yerine gönderiyoruz.'),

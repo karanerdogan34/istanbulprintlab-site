@@ -1660,5 +1660,6 @@
  "KDV (%20) sepette eklenir.": "Die MwSt. (20 %) wird im Warenkorb hinzugefügt.",
  "832,50 ₺ + KDV": "999 ₺ (Preis für Lieferung ins Ausland)",
  "Asgari sipariş tutarı 832,50 ₺ + KDV uygulandı.": "Mindestbestellwert von 999 ₺ angewendet.",
- "Fiyatlar KDV hariç · En az sipariş 832,50 ₺ + KDV · Bir ürüne dokunun, ölçünüzü yazın, fiyatı anında görün.": "Preise für Lieferung ins Ausland, ohne MwSt. · Mindestbestellwert 999 ₺ · Produkt antippen, Größe eingeben, Preis sofort sehen."
+ "Fiyatlar KDV hariç · En az sipariş 832,50 ₺ + KDV · Bir ürüne dokunun, ölçünüzü yazın, fiyatı anında görün.": "Preise für Lieferung ins Ausland, ohne MwSt. · Mindestbestellwert 999 ₺ · Produkt antippen, Größe eingeben, Preis sofort sehen.",
+ "Toplam (KDV dahil)": "Gesamt (inkl. MwSt.)"
 }

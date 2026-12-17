@@ -953,7 +953,7 @@ def llms_txt():
             continue
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S)
         ad = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip()) if h1 else yol
-        urunler.append('- [%s](%s/%s/): %s + KDV / %s%s' % (ad, taban, yol, tl(r[0]), birimler.get(r[1], r[1]), ' (en düşük fiyat; seçeneğe göre değişir)' if r[2] else ''))
+        urunler.append('- [%s](%s/%s/): %s / %s%s' % (ad, taban, yol, tl(round(r[0] * 1.2, 2)), birimler.get(r[1], r[1]), ' (en düşük fiyat; seçeneğe göre değişir)' if r[2] else ''))
     # İngilizce ürün sayfaları (Türkçe karşılığı olan, dizine açık her /en/ ürün sayfası)
     en_urunler = []
     for f in sorted(glob.glob('%s/en/*/index.html' % DIST)):
@@ -986,7 +986,7 @@ def llms_txt():
         "- Standart işler dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir. Laminasyonlu işler, davetiye ve büyük işlerde süre ürün sayfasında yazar.",
         '',
         '## Fiyat kuralları',
-        '- Ürün fiyatları KDV hariç yazılır; hesaplayıcıda ve ödemede KDV dahil toplam gösterilir.',
+        '- Tüm fiyatlar KDV dahildir (ürün sayfaları, hesaplayıcı, sepet ve ödeme).',
         '- En az sipariş tutarı KDV dahil %s.' % tl(round(G['asgari_baski'] * 1.2, 2)),
         '- Kargo: KDV dahil %s altındaki siparişlerde %s; %s ve üzerinde ücretsiz (%s m²\'ye kadar). Kartvizitte kargo her zaman ücretsiz. Foreks ve fotoblok kargoyla gönderilmez; atölyeden teslim veya nakliye.' % (tl(G['kargo_ucretsiz_esik']), tl(G['kargo_ucreti']), tl(G['kargo_ucretsiz_esik']), G['kargo_max_m2']),
         "- Tüm Mimaki baskılarda Japonya'dan orijinal Mimaki CS250 mürekkep kullanılır; GREENGUARD Gold sertifikalı (no. 187835-420, 27 Mart 2027'ye kadar geçerli). UV DTF bu sertifikanın kapsamında değildir.",
@@ -1002,7 +1002,7 @@ def llms_txt():
         '- [Branda mı, mesh mi?](%s/rehber/branda-mi-mesh-mi/)' % taban,
         '- [Sticker mı folyo baskı mı?](%s/rehber/sticker-mi-folyo-baski-mi/)' % taban,
         '',
-        '## Ürünler ve başlangıç fiyatları (KDV hariç)',
+        '## Ürünler ve başlangıç fiyatları (KDV dahil)',
     ] + urunler + [
         '',
         '## Ölçüye göre teklifle yapılan işler',
@@ -1034,7 +1034,7 @@ def llms_txt():
         '- The site checks whether the file is good enough to print. If it is not, upload a new file or ask us on WhatsApp.',
         '',
         '## How prices work',
-        '- Turkish prices on the Turkish pages are shown without VAT (KDV); VAT is added at checkout. Minimum order: %s including VAT.' % tl(round(G['asgari_baski'] * 1.2, 2)),
+        '- Turkish prices on the Turkish pages are shown including VAT (KDV). Minimum order: %s including VAT.' % tl(round(G['asgari_baski'] * 1.2, 2)),
         '- Orders shipped outside Türkiye: prices are 20% above the Turkish price without VAT, shown in euros and US dollars at the daily rate of the Central Bank of the Republic of Türkiye (TCMB). VAT is added only if it applies.',
         '- International shipping is paid by the buyer. We find the cheapest suitable carrier and tell you the shipping cost before you pay.',
         '- We print with original Mimaki ink certified GREENGUARD Gold.',
@@ -1316,6 +1316,8 @@ def main():
     diller.isletme_sema(DIST)
     print('Yabancı dil ürün yapısal verisi:', yabanci_urun_semalari())
     print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())
+    import kdv_dahil
+    print('Türkçe sayfalarda fiyatlar KDV dahile çevrildi:', kdv_dahil.uygula(DIST))
     print('Paylaşım görseli (logo):', paylasim_gorseli())
     print('Site haritasından çıkarılan dizine kapalı/olmayan adres:', site_haritasi_temizle())
     print('IndexNow için değişen sayfa:', indexnow_listesi())

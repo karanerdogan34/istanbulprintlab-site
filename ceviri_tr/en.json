@@ -1660,5 +1660,6 @@
  "KDV (%20) sepette eklenir.": "VAT (20%) is added in the basket.",
  "832,50 ₺ + KDV": "999 ₺ (price for delivery abroad)",
  "Asgari sipariş tutarı 832,50 ₺ + KDV uygulandı.": "Minimum order amount of 999 ₺ applied.",
- "Fiyatlar KDV hariç · En az sipariş 832,50 ₺ + KDV · Bir ürüne dokunun, ölçünüzü yazın, fiyatı anında görün.": "Prices for delivery abroad, excluding Turkish VAT · Minimum order 999 ₺ · Tap a product, type your size and see the price right away."
+ "Fiyatlar KDV hariç · En az sipariş 832,50 ₺ + KDV · Bir ürüne dokunun, ölçünüzü yazın, fiyatı anında görün.": "Prices for delivery abroad, excluding Turkish VAT · Minimum order 999 ₺ · Tap a product, type your size and see the price right away.",
+ "Toplam (KDV dahil)": "Total (incl. VAT)"
 }

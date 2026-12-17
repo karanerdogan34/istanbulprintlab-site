@@ -1660,5 +1660,6 @@
  "KDV (%20) sepette eklenir.": "La TVA (20 %) est ajoutée dans le panier.",
  "832,50 ₺ + KDV": "999 ₺ (prix pour une livraison à l’étranger)",
  "Asgari sipariş tutarı 832,50 ₺ + KDV uygulandı.": "Commande minimum de 999 ₺ appliquée.",
- "Fiyatlar KDV hariç · En az sipariş 832,50 ₺ + KDV · Bir ürüne dokunun, ölçünüzü yazın, fiyatı anında görün.": "Prix pour livraison à l’étranger, hors TVA · Commande minimum 999 ₺ · Touchez un produit, saisissez la taille et voyez le prix tout de suite."
+ "Fiyatlar KDV hariç · En az sipariş 832,50 ₺ + KDV · Bir ürüne dokunun, ölçünüzü yazın, fiyatı anında görün.": "Prix pour livraison à l’étranger, hors TVA · Commande minimum 999 ₺ · Touchez un produit, saisissez la taille et voyez le prix tout de suite.",
+ "Toplam (KDV dahil)": "Total (TVA incluse)"
 }
