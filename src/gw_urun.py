@@ -24,7 +24,7 @@ KAMYON = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fil
 CSS = """<style id="gwu-css">
 @media (min-width:1000px){
  body.uf section.pdp{display:grid;grid-template-columns:57fr 43fr;gap:0 50px;align-items:start}
- body.uf section.pdp>div:first-child{position:sticky;top:20px}}
+ body.uf section.pdp>div{position:sticky;top:20px}}  /* iki sütun da yapışkan: kısa olan sütun ekranda kalır (G&W) */
 body.uf section.pdp .crop,body.uf section.pdp .crop img,body.uf section.pdp .gal-main{border-radius:0}
 body.uf section.pdp .crop,body.uf section.pdp .gwu-gal{position:relative}
 body.uf .gwu-ok{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;display:grid;place-items:center;border:0;background:#FEFBF4;color:#3E5843;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
