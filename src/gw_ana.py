@@ -132,7 +132,7 @@ def _slayt():
             out.append('<div class="gwa-sl gwa-sl-vid" role="group" aria-label="%d / %d"><div class="gwa-cift gwa-vid">'
                        '<picture><source media="(max-width:767.98px)" srcset="/img/hero/poster-acma-dikey-kapak.webp" width="576" height="720">'
                        '<img src="/img/hero/poster-acma-kapak.webp" alt="" %s width="1280" height="720"></picture>'
-                       '<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/img/hero/poster-acma.mp4" data-src-tel="/img/hero/poster-acma-dikey.mp4"></video></div>'
+                       '<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/img/hero/poster-acma-web.mp4" data-src-tel="/img/hero/poster-acma-dikey.mp4"></video></div>'
                        '<div class="gwa-yazi"><h2>%s</h2><p>%s</p><a class="btn" href="%s">%s</a></div></div>' % (i + 1, len(SLAYTLAR), yukle, E(bas), E(alt), adres, E(dug)))
             continue
         out.append('<div class="gwa-sl" role="group" aria-label="%d / %d"><div class="gwa-cift"><img src="/img/%s" alt="" %s width="1200" height="1000">'

@@ -118,7 +118,10 @@ var items=[].slice.call(document.querySelectorAll('.nav .mm-item'));if(!items.le
 var t=null,tur='mouse';
 document.addEventListener('pointerdown',function(e){tur=e.pointerType||'mouse'},true);
 function kapat(x){x.classList.remove('acik');var a=x.querySelector('.mm-top');if(a)a.setAttribute('aria-expanded','false')}
-function ac(x){items.forEach(function(y){if(y!==x)kapat(y)});x.classList.add('acik');var a=x.querySelector('.mm-top');if(a)a.setAttribute('aria-expanded','true')}
+// Panel fotoğrafları sayfa açılırken inmez (her sayfada ~1 MB tasarruf); fare menüye gelince ya da panel açılınca yüklenir
+function yukle(k){[].forEach.call(k.querySelectorAll('img[data-src]'),function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
+var nv=document.querySelector('.nav');if(nv)nv.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')yukle(nv)},{once:true});
+function ac(x){yukle(x);items.forEach(function(y){if(y!==x)kapat(y)});x.classList.add('acik');var a=x.querySelector('.mm-top');if(a)a.setAttribute('aria-expanded','true')}
 items.forEach(function(x){
  x.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(t);t=setTimeout(function(){ac(x)},80)});
  x.addEventListener('pointerleave',function(e){if(e.pointerType!=='mouse')return;clearTimeout(t);t=setTimeout(function(){kapat(x)},150)});
@@ -139,7 +142,7 @@ def _panel(x, P, sayfa, kaynak, i):
     liste = [y for y in P.get('liste', []) if not y.get('_atla')]
     kart = [y for y in P.get('kartlar', []) if not y.get('_atla')][:4]
     li = '<li class="mm-bas"><a class="mm-hepsi" href="%s">Tümünü gör</a></li>' % _e(_adres(x['adres'], sayfa, kaynak)) + ''.join('<li>%s</li>' % _a(y, sayfa, '', kaynak) for y in liste)
-    kr = ''.join('<a class="mm-card" href="%s"><span class="mm-ph"><img src="%s" alt="%s" loading="lazy" width="400" height="400"></span><span class="mm-ad">%s</span></a>' % (
+    kr = ''.join('<a class="mm-card" href="%s"><span class="mm-ph"><img data-src="%s" alt="%s" decoding="async" width="400" height="400"></span><span class="mm-ad">%s</span></a>' % (
         _e(_adres(y['adres'], sayfa, kaynak)), _e(y.get('gorsel', '')), _e(y['ad']), _e(y['ad'])) for y in kart)
     return ('<div class="mm-item"><a class="mm-top" href="%s" aria-haspopup="true" aria-expanded="false" aria-controls="mm-p%d">%s%s</a>'
             '<div class="mm-panel" id="mm-p%d"><div class="mm-in"><ul class="mm-list%s">%s</ul><div class="mm-cards">%s</div></div></div></div>') % (
