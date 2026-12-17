@@ -74,7 +74,7 @@ __CSS__
 
 <section class="info"><div class="wrap grid" id="bilgi"></div></section>
 <footer><div class="wrap">IstanbulPrintLab · Kadıköy, İstanbul</div></footer>
-<div class="mbar"><div><span class="small" style="margin:0;display:block" id="mKdv">KDV dahil</span><b id="mTop">—</b></div><a href="#ozet">Özete git ↓</a></div>
+<div class="mbar"><div><span class="small" style="margin:0;display:block" id="mKdv">+ KDV</span><b id="mTop">—</b></div><a href="#ozet">Özete git ↓</a></div>
 
 <script>
 __MOTOR__
@@ -93,10 +93,10 @@ var tlYal = function(x){var k=Math.abs(x-Math.round(x))>0.004;return x.toLocaleS
 var tl0 = function(x){return tlYal(Math.round(x*(YD ? (G.yurtdisi_carpan||1.2) : 1)*100)/100);}; // yapılandırmadaki birim fiyatlar (yurt dışında x1,2)
 window.IPL_TL0 = function(x){return tl0(x);};
 // en az sipariş tutarı: Türkiye için KDV dahil gösterilir (fiyat dosyasında KDV hariç tutulur); yurt dışında yurt dışı fiyatı
-var PA = function(){ return YD ? tl0(G.asgari_baski) : 'KDV dahil ' + tlYal(Math.round(G.asgari_baski * (1 + G.kdv_orani) * 100) / 100); };
+var PA = function(){ return YD ? tl0(G.asgari_baski) : tlYal(G.asgari_baski) + ' + KDV'; };
 window.IPL_ASGARI = PA;
 var P0 = function(x){return tl0(x)+(YD ? '' : ' + KDV');};
-var DAHIL = function(){return YD ? 'KDV yok' : 'KDV dahil';};
+var DAHIL = function(){return YD ? 'KDV yok' : '+ KDV';}; // Türkiye: fiyatlar KDV hariç gösterilir, KDV sepette eklenir (Karan Bey, 17 Ara 2026)
 var FX = null, YEREL = window.IPL_YEREL || 'en-GB';
 var doviz = function(x){ if (!FX || !x) return ''; var f=function(v){return Math.round(v).toLocaleString(YEREL);}; return '≈ € '+f(x/FX.EUR)+' · $ '+f(x/FX.USD); };
 var ydCiz = function(){ try { if (typeof chipsYaz === 'function') chipsYaz(); ciz(); } catch (x) {} };
@@ -122,7 +122,7 @@ var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc
 // Örnek ölçü: alanlar boşken örneğin tutarı gösterilir, tek dokunuşla uygulanır
 var ORNEK = {en:'5',boy:'5',adet:'100'};
 function ornekMetni(){ return ORNEK.en+' × '+ORNEK.boy+' cm'+(ORNEK.adet?', '+ORNEK.adet+' adet':''); }
-function ornekFiyat(g){ var gg={}; for (var k in g) gg[k]=g[k]; for (var k2 in ORNEK) gg[k2]=ORNEK[k2]; try { var r = IPLMotor.hesapla(F, KOD, gg); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; } }
+function ornekFiyat(g){ var gg={}; for (var k in g) gg[k]=g[k]; for (var k2 in ORNEK) gg[k2]=ORNEK[k2]; try { var r = IPLMotor.hesapla(F, KOD, gg); return r.durum==='tamam' ? (YD ? r.toplam : r.araToplam) : null; } catch(x) { return null; } }
 document.addEventListener('click', function(e){ if (e.target && e.target.closest && e.target.closest('[data-ornek]')) { e.preventDefault(); for (var k in ORNEK) $(k).value = ORNEK[k]; ciz(); try { $('en').scrollIntoView({block:'center'}); } catch(x){} } });
 function girdi(){ return {en: $('en').value, boy: $('boy').value, adet: $('adet').value}; }
 
@@ -169,14 +169,14 @@ function ciz(){
     else { h += '<div class="line"><span>Rulo uzunluğu ('+k.ruloEn+' cm en)</span><span>'+metre(k.uzunluk)+'</span></div>';
       h += '<div class="line"><span>Baskı ('+tl0(k.birimMetre)+' / metre)</span><span>'+tl(k.baski)+'</span></div>'; }
     if (k.asgariFarki > 0) h += '<div class="line"><span>En az sipariş tutarına tamamlama</span><span>'+tl(k.asgariFarki)+'</span></div>';
-    if (!r.yurtdisi) h += '<div class=\"line total\"><span>Ara toplam (KDV hariç)</span><span>'+tl(r.araToplam)+'</span></div>'; h += IPLMotor.kampanyaSatiri(r, tl, typeof KMP_E !== 'undefined' ? KMP_E : null);
-    if (!r.yurtdisi) h += '<div class=\"line\"><span>KDV (%'+Math.round(G.kdv_orani*100)+')</span><span>'+tl(r.kdv)+'</span></div>';
-    if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; } else h += '<div class="line big"><span>Toplam</span><span>'+tl(r.toplam)+'</span></div>';
+    if (!r.yurtdisi) h += '<div class=\"line big\"><span>Toplam (KDV hariç)</span><span>'+tl(r.araToplam)+'</span></div>'; h += IPLMotor.kampanyaSatiri(r, tl, typeof KMP_E !== 'undefined' ? KMP_E : null);
+    if (!r.yurtdisi) h += '<p class="small" style="margin:4px 0 8px">'+'KDV (%20) sepette eklenir.'+'</p>';
+    if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
-    if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
+    if (YD && r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
     if (r.kargoAyrica) h += '<p class="small">Sipariş alanı '+r.kargoMaxM2+' m² sınırının üzerinde olduğu için ücretsiz kargo uygulanmaz; kargo ücreti alıcıya aittir. Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.</p>';
     if (k.asgariFarki > 0) h += '<p class="small">En az sipariş tutarı '+PA()+'\'dir; siparişiniz bunun altındaysa aradaki fark eklenir.</p>';
-    $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
+    $('mTop').textContent = tl(YD ? (r.genelToplam || r.toplam) : r.araToplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
   $('ozetIc').innerHTML = h;
   yerlesimCiz(r);

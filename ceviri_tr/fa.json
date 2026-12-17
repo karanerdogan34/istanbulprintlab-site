@@ -1654,5 +1654,9 @@
  "Dosya çok büyük (en fazla 60 MB). Logonuzu daha küçük bir dosya olarak kaydedip yeniden yükleyin.": "فایل خیلی بزرگ است (حداکثر ۶۰ مگابایت). لوگوی خود را در فایلی کوچک‌تر ذخیره و دوباره بارگذاری کنید.",
  "PNG (şeffaf zeminli), JPG, SVG veya PDF": "PNG (پس‌زمینهٔ شفاف)، JPG، SVG یا PDF",
  "Siparişimi tamamlamazsam, yalnızca bu siparişle ilgili bilgi vermek için telefonla bir kez aranmayı kabul ediyorum (isteğe bağlı).": "اگر سفارشم را کامل نکنم، موافقم یک بار تلفنی تماس گرفته شود، فقط برای اطلاع‌رسانی دربارهٔ همین سفارش (اختیاری).",
- "Ödemenizden sonra dosyanızı baskıdan önce bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi arar, düzeltilmiş dosyayı isteriz. Bu durumda düzeltilmiş dosyayı gönderemezseniz ya da baskı başlamadan siparişten vazgeçerseniz ödemenizin tamamını iade ederiz. Yasal haklarınız saklıdır.": "پس از پرداخت، فایل شما را پیش از چاپ یک بار دیگر بررسی می‌کنیم. اگر مشکلی ببینیم که چاپ را خراب کند (تصویر تار، اندازه نادرست)، پیش از شروع چاپ با شما تماس می‌گیریم و فایل اصلاح‌شده می‌خواهیم. در این صورت اگر نتوانید فایل اصلاح‌شده بفرستید یا پیش از شروع چاپ سفارش را لغو کنید، کل مبلغ را بازمی‌گردانیم. حقوق قانونی شما محفوظ است."
+ "Ödemenizden sonra dosyanızı baskıdan önce bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi arar, düzeltilmiş dosyayı isteriz. Bu durumda düzeltilmiş dosyayı gönderemezseniz ya da baskı başlamadan siparişten vazgeçerseniz ödemenizin tamamını iade ederiz. Yasal haklarınız saklıdır.": "پس از پرداخت، فایل شما را پیش از چاپ یک بار دیگر بررسی می‌کنیم. اگر مشکلی ببینیم که چاپ را خراب کند (تصویر تار، اندازه نادرست)، پیش از شروع چاپ با شما تماس می‌گیریم و فایل اصلاح‌شده می‌خواهیم. در این صورت اگر نتوانید فایل اصلاح‌شده بفرستید یا پیش از شروع چاپ سفارش را لغو کنید، کل مبلغ را بازمی‌گردانیم. حقوق قانونی شما محفوظ است.",
+ "+ KDV": "+ مالیات بر ارزش افزوده",
+ "Toplam (KDV hariç)": "جمع کل (بدون مالیات بر ارزش افزوده)",
+ "KDV (%20) sepette eklenir.": "مالیات بر ارزش افزوده (۲۰٪) در سبد خرید اضافه می‌شود.",
+ "832,50 ₺ + KDV": "999 ₺ (قیمت برای ارسال به خارج)"
 }

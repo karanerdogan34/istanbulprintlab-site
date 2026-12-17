@@ -1654,5 +1654,9 @@
  "Dosya çok büyük (en fazla 60 MB). Logonuzu daha küçük bir dosya olarak kaydedip yeniden yükleyin.": "فائل بہت بڑی ہے (زیادہ سے زیادہ 60 MB)۔ اپنا لوگو چھوٹی فائل میں محفوظ کر کے دوبارہ اپ لوڈ کریں۔",
  "PNG (şeffaf zeminli), JPG, SVG veya PDF": "PNG (شفاف پس منظر)، JPG، SVG یا PDF",
  "Siparişimi tamamlamazsam, yalnızca bu siparişle ilgili bilgi vermek için telefonla bir kez aranmayı kabul ediyorum (isteğe bağlı).": "اگر میں اپنا آرڈر مکمل نہ کروں تو صرف اسی آرڈر کے بارے میں معلومات کے لیے ایک بار فون کال پر رضامند ہوں (اختیاری)۔",
- "Ödemenizden sonra dosyanızı baskıdan önce bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi arar, düzeltilmiş dosyayı isteriz. Bu durumda düzeltilmiş dosyayı gönderemezseniz ya da baskı başlamadan siparişten vazgeçerseniz ödemenizin tamamını iade ederiz. Yasal haklarınız saklıdır.": "ادائیگی کے بعد ہم پرنٹ سے پہلے آپ کی فائل ایک بار پھر چیک کرتے ہیں۔ اگر کوئی ایسا مسئلہ نظر آئے جو پرنٹ خراب کر دے (دھندلی تصویر، غلط سائز) تو ہم پرنٹ شروع کرنے سے پہلے آپ کو کال کر کے درست فائل مانگتے ہیں۔ اس صورت میں اگر آپ درست فائل نہ بھیج سکیں یا پرنٹ شروع ہونے سے پہلے آرڈر منسوخ کر دیں تو ہم پوری رقم واپس کر دیتے ہیں۔ آپ کے قانونی حقوق محفوظ ہیں۔"
+ "Ödemenizden sonra dosyanızı baskıdan önce bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi arar, düzeltilmiş dosyayı isteriz. Bu durumda düzeltilmiş dosyayı gönderemezseniz ya da baskı başlamadan siparişten vazgeçerseniz ödemenizin tamamını iade ederiz. Yasal haklarınız saklıdır.": "ادائیگی کے بعد ہم پرنٹ سے پہلے آپ کی فائل ایک بار پھر چیک کرتے ہیں۔ اگر کوئی ایسا مسئلہ نظر آئے جو پرنٹ خراب کر دے (دھندلی تصویر، غلط سائز) تو ہم پرنٹ شروع کرنے سے پہلے آپ کو کال کر کے درست فائل مانگتے ہیں۔ اس صورت میں اگر آپ درست فائل نہ بھیج سکیں یا پرنٹ شروع ہونے سے پہلے آرڈر منسوخ کر دیں تو ہم پوری رقم واپس کر دیتے ہیں۔ آپ کے قانونی حقوق محفوظ ہیں۔",
+ "+ KDV": "+ VAT",
+ "Toplam (KDV hariç)": "کل رقم (VAT کے بغیر)",
+ "KDV (%20) sepette eklenir.": "VAT (20%) ٹوکری میں شامل کیا جاتا ہے۔",
+ "832,50 ₺ + KDV": "999 ₺ (بیرون ملک ترسیل کی قیمت)"
 }

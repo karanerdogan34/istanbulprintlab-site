@@ -40,7 +40,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var sayfa = ''; try { sayfa = window.parent.location.pathname; } catch (x) {}
     var ustBaslik = ''; try { var sp = ust && ust.querySelector('section.pdp'), h = sp && sp.querySelector('h1'); ustBaslik = (sp && sp.getAttribute('data-urun-ad')) || (h ? temiz(h.textContent) : ''); } catch (x) {}
     s.push({ no: t.no, anahtar: t.anahtar, ad: ustBaslik || temiz((document.querySelector('h1') || {}).textContent), kod: (window.IPLSiparis || {}).kod || '',
-      secim: secimler().satir.slice(0, 8), toplam: mTop ? temiz(mTop.textContent) : '', sayfa: sayfa, gorsel: gorsel, zaman: Date.now() });
+      secim: secimler().satir.slice(0, 8), toplam: mTop ? temiz(mTop.textContent) + (/\+ KDV/.test((document.getElementById('mKdv') || {}).textContent || '') ? ' + KDV' : '') : '', sayfa: sayfa, gorsel: gorsel, zaman: Date.now() });
     try { localStorage.setItem(SEPET_ANAHTAR, JSON.stringify(s)); } catch (x) { return false; }
     try { window.parent.postMessage({ ipl: 'sepet' }, location.origin); } catch (x) {}
     return true;
@@ -319,7 +319,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     seciliDosya().then(function (d) {
       var buyuk = d && d.blob.size > AZAMI;
       var veri = { istemci: istemci, telefon: tel, ad: tAd.value.trim(), web: document.getElementById('tWeb').value, urunAd: temiz((document.querySelector('h1') || {}).textContent),
-        ozet: mesaj({ sunucu: true }), toplam: mTop ? temiz(mTop.textContent) : '', sayfa: location.href,
+        ozet: mesaj({ sunucu: true }), toplam: mTop ? temiz(mTop.textContent) + (/\+ KDV/.test((document.getElementById('mKdv') || {}).textContent || '') ? ' + KDV' : '') : '', sayfa: location.href,
         not: buyuk ? 'Dosya 300 MB\'tan büyük (' + d.ad + ', ' + Math.round(d.blob.size / 1048576) + ' MB); WhatsApp/WeTransfer ile gönderecek.' : [d && d.not ? d.not + (d.parcali ? '' : ' — ZIP içinde baskı dosyası ve müşterinin asıl dosyası var.') : '', typeof window.IPLDosyaNot === 'function' ? window.IPLDosyaNot() : ''].filter(Boolean).join(' · '),
         dosya: d && !buyuk ? { ad: d.ad, boyut: d.blob.size, tur: d.tur } : null,
         urunKod: sip.kod, girdi: sip.girdi, odenebilir: odenebilir, hatirlatmaIzni: !!(tIzin && tIzin.checked) };
@@ -388,6 +388,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var sonFiyat = null;
     setInterval(function () {
       var m = document.getElementById('mTop'), v = m ? temiz(m.textContent) : '';
+      if (v && /\d/.test(v) && /\+ KDV/.test((document.getElementById('mKdv') || {}).textContent || '')) v += ' + KDV';
       if (v !== sonFiyat) { sonFiyat = v; try { window.parent.postMessage({ ipl: 'fiyat', metin: v }, location.origin); } catch (x) {} }
     }, 500);
   }

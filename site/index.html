@@ -967,7 +967,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 send($('#enTrackForm'),'Thank you — we will get back to you with your order status shortly.');
 send($('#trackForm'),'Talebiniz bize ulaştı; siparişinizin durumunu size bildireceğiz.');
 send($('#calc'),'Teklif talebiniz bize ulaştı. Dosyanızı kontrol ettikten sonra kesin fiyatı ve onay bilgilerini size ileteceğiz.',function(){var c=calc();if(!c)return false;var f=FD($('#calc'));$('#calc').elements.hesap_ozeti.value=c.w+'×'+c.h+' cm, '+c.q+' adet, '+f.get('mat')+', laminasyon: '+c.lam+', '+f.get('cut')+' kesim, '+$('#sLay').textContent+', '+$('#sArea').textContent+', ön fiyat '+fmt(c.net)+' + KDV (KDV dahil '+fmt(c.total)+')'});
-(function(){var cf=$('#camForm');if(!cf||!cf.elements.w)return;function r(){var w=+cf.elements.w.value,h=+cf.elements.h.value,q=+cf.elements.q.value,ca=$('#camArea'),cp=$('#camPrice');if(!(w>0&&h>0&&q>0)){ca.textContent='—';if(cp)cp.textContent='—';return}var a=Math.ceil(w*h*q/10000*100)/100,net=Math.ceil(Math.max(a,1)*2600);ca.textContent=a.toLocaleString('tr-TR')+' m²';if(cp)cp.textContent=fmt(Math.round(net*1.2))+' KDV dahil · '+fmt(net)+' + KDV'+(a<1?' (asgari 1 m²)':'')}cf.addEventListener('input',r);cf.addEventListener('change',r);r()})();
+(function(){var cf=$('#camForm');if(!cf||!cf.elements.w)return;function r(){var w=+cf.elements.w.value,h=+cf.elements.h.value,q=+cf.elements.q.value,ca=$('#camArea'),cp=$('#camPrice');if(!(w>0&&h>0&&q>0)){ca.textContent='—';if(cp)cp.textContent='—';return}var a=Math.ceil(w*h*q/10000*100)/100,net=Math.ceil(Math.max(a,1)*2600);ca.textContent=a.toLocaleString('tr-TR')+' m²';if(cp)cp.textContent=fmt(net)+' + KDV'+(a<1?' (asgari 1 m²)':'')}cf.addEventListener('input',r);cf.addEventListener('change',r);r()})();
 send($('#camForm'),'Talebiniz bize ulaştı. Ölçülere göre teklifinizi hazırlayıp sizi arayacağız.',function(){var cf=$('#camForm');cf.elements.uygulama.value=(FD(cf).get('cpMode')||'kumlama')+' · toplam '+$('#camArea').textContent});
 // m² ürün sayfaları
 // TCMB günlük kur (yalnızca EN sayfalar; TRY esas fiyat)
@@ -1030,7 +1030,7 @@ if(!reduce&&!navigator.webdriver&&'IntersectionObserver' in window){
 <div class="uf-ust"><img id="ufImg" alt="" width="48" height="64"><div><h2 id="ufAd" tabindex="-1"></h2><a id="ufDetay" href="/">Ürün ayrıntıları</a></div><button type="button" class="uf-kapat" id="ufKapat" aria-label="Kapat">×</button></div>
 <ol class="uf-adim"><li class="tamam" id="ufA1">01 Seç</li><li class="etkin" id="ufA2">02 Ölç</li><li id="ufA3">03 Öde</li></ol></div>
 <div class="uf-govde" id="ufGovde"><p class="uf-yuk" id="ufYuk">Hesaplayıcı açılıyor…</p><iframe id="ufFrame" title="Fiyat hesapla ve sipariş ver"></iframe></div>
-<div class="uf-alt" id="ufAlt" hidden><div><small>Toplam · KDV dahil</small><b id="ufTutar">—</b></div><button type="button" id="ufOzete">Siparişe geç</button></div>
+<div class="uf-alt" id="ufAlt" hidden><div><small>Toplam</small><b id="ufTutar">—</b></div><button type="button" id="ufOzete">Siparişe geç</button></div>
 </section>
 <script>
 (function(){

@@ -23,7 +23,8 @@ export function tutarHesapla(k) {
   if (!r || r.durum !== 'tamam') return { neden: 'teklif' };
   const toplam = Number(r.genelToplam || r.toplam), kargo = Number(r.kargoUcret || 0);
   if (!(toplam >= 1) || toplam > 1000000) return { neden: 'hesap' };
-  return { kurus: Math.round(toplam * 100), kargoKurus: Math.round(kargo * 100), nakliye: !!r.kargoYok, yurtdisi: !!r.kargoYurtdisi, kargoAyrica: !!r.kargoAyrica, aciklama: String(k.urunAd || 'Baskı siparişi').slice(0, 100) };
+  // araKurus/kdvKurus yalnız gösterim içindir (sepette KDV ayrı satır); ödenen tutar her zaman kurus
+  return { kurus: Math.round(toplam * 100), araKurus: Math.round(Number(r.araToplam || 0) * 100), kdvKurus: Math.round(Number(r.kdv || 0) * 100), kargoKurus: Math.round(kargo * 100), nakliye: !!r.kargoYok, yurtdisi: !!r.kargoYurtdisi, kargoAyrica: !!r.kargoAyrica, aciklama: String(k.urunAd || 'Baskı siparişi').slice(0, 100) };
 }
 
 // Müşteri "size dönüş yapacağız" mesajını gördüyse talep sessiz kalmamalı: işaretle ve ilk maili gönder

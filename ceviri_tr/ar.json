@@ -1654,5 +1654,9 @@
  "Dosya çok büyük (en fazla 60 MB). Logonuzu daha küçük bir dosya olarak kaydedip yeniden yükleyin.": "الملف كبير جدًا (60 ميغابايت كحد أقصى). احفظ شعارك في ملف أصغر ثم ارفعه مرة أخرى.",
  "PNG (şeffaf zeminli), JPG, SVG veya PDF": "PNG (خلفية شفافة) أو JPG أو SVG أو PDF",
  "Siparişimi tamamlamazsam, yalnızca bu siparişle ilgili bilgi vermek için telefonla bir kez aranmayı kabul ediyorum (isteğe bağlı).": "إذا لم أُكمل طلبي، أوافق على تلقي مكالمة هاتفية واحدة فقط لإعطائي معلومات عن هذا الطلب (اختياري).",
- "Ödemenizden sonra dosyanızı baskıdan önce bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi arar, düzeltilmiş dosyayı isteriz. Bu durumda düzeltilmiş dosyayı gönderemezseniz ya da baskı başlamadan siparişten vazgeçerseniz ödemenizin tamamını iade ederiz. Yasal haklarınız saklıdır.": "بعد الدفع نراجع ملفك مرة أخرى قبل الطباعة. إذا رأينا مشكلة قد تفسد الطباعة (صورة غير واضحة، مقاس خاطئ) نتصل بك قبل بدء الطباعة ونطلب ملفًا مصححًا. وفي هذه الحالة، إذا لم تتمكن من إرسال ملف مصحح أو ألغيت الطلب قبل بدء الطباعة، نعيد إليك المبلغ كاملًا. حقوقك القانونية محفوظة."
+ "Ödemenizden sonra dosyanızı baskıdan önce bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi arar, düzeltilmiş dosyayı isteriz. Bu durumda düzeltilmiş dosyayı gönderemezseniz ya da baskı başlamadan siparişten vazgeçerseniz ödemenizin tamamını iade ederiz. Yasal haklarınız saklıdır.": "بعد الدفع نراجع ملفك مرة أخرى قبل الطباعة. إذا رأينا مشكلة قد تفسد الطباعة (صورة غير واضحة، مقاس خاطئ) نتصل بك قبل بدء الطباعة ونطلب ملفًا مصححًا. وفي هذه الحالة، إذا لم تتمكن من إرسال ملف مصحح أو ألغيت الطلب قبل بدء الطباعة، نعيد إليك المبلغ كاملًا. حقوقك القانونية محفوظة.",
+ "+ KDV": "+ ضريبة القيمة المضافة",
+ "Toplam (KDV hariç)": "الإجمالي (بدون ضريبة القيمة المضافة)",
+ "KDV (%20) sepette eklenir.": "تُضاف ضريبة القيمة المضافة (20%) في السلة.",
+ "832,50 ₺ + KDV": "999 ₺ (سعر التوصيل إلى الخارج)"
 }

@@ -160,7 +160,7 @@ __CSS__
 
 <section class="info"><div class="wrap grid" id="bilgi"></div></section>
 <footer><div class="wrap">IstanbulPrintLab · Kadıköy, İstanbul</div></footer>
-<div class="mbar"><div><span class="small" style="margin:0;display:block" id="mKdv">KDV dahil</span><b id="mTop">—</b></div><a href="#ozet">Özete git ↓</a></div>
+<div class="mbar"><div><span class="small" style="margin:0;display:block" id="mKdv">+ KDV</span><b id="mTop">—</b></div><a href="#ozet">Özete git ↓</a></div>
 
 <script>
 __MOTOR__
@@ -181,10 +181,10 @@ var tlYal = function(x){var k=Math.abs(x-Math.round(x))>0.004;return x.toLocaleS
 var tl0 = function(x){return tlYal(Math.round(x*(YD ? (G.yurtdisi_carpan||1.2) : 1)*100)/100);}; // yapılandırmadaki birim fiyatlar (yurt dışında x1,2)
 window.IPL_TL0 = function(x){return tl0(x);};
 // en az sipariş tutarı: Türkiye için KDV dahil gösterilir (fiyat dosyasında KDV hariç tutulur); yurt dışında yurt dışı fiyatı
-var PA = function(){ return YD ? tl0(G.asgari_baski) : 'KDV dahil ' + tlYal(Math.round(G.asgari_baski * (1 + G.kdv_orani) * 100) / 100); };
+var PA = function(){ return YD ? tl0(G.asgari_baski) : tlYal(G.asgari_baski) + ' + KDV'; };
 window.IPL_ASGARI = PA;
 var P0 = function(x){return tl0(x)+(YD ? '' : ' + KDV');};
-var DAHIL = function(){return YD ? 'KDV yok' : 'KDV dahil';};
+var DAHIL = function(){return YD ? 'KDV yok' : '+ KDV';}; // Türkiye: fiyatlar KDV hariç gösterilir, KDV sepette eklenir (Karan Bey, 17 Ara 2026)
 var FX = null, YEREL = window.IPL_YEREL || 'en-GB';
 var doviz = function(x){ if (!FX || !x) return ''; var f=function(v){return Math.round(v).toLocaleString(YEREL);}; return '≈ € '+f(x/FX.EUR)+' · $ '+f(x/FX.USD); };
 var ydCiz = function(){ try { if (typeof chipsYaz === 'function') chipsYaz(); ciz(); } catch (x) {} };
@@ -303,12 +303,12 @@ function ciz(){
   h += '<div class="line"><span>Kağıt</span><span style="font-family:inherit">350 gr mat kuşe, '+(sel==='parlak' ? 'parlak selefon' : 'mat selefon')+'</span></div>';
   if (m==='sablon') h += '<div class="line"><span>Font</span><span style="font-family:inherit">'+esc(document.querySelector('input[name=font]:checked').value)+'</span></div>';
   if (m==='sablon') h += '<div class="line"><span>Şablon</span><span style="font-family:inherit">'+(parseInt(document.querySelector('input[name=tpl]:checked').value,10)+1)+'. '+TPL[parseInt(document.querySelector('input[name=tpl]:checked').value,10)].ad+'</span></div>';
-  if (!r.yurtdisi) h += '<div class=\"line total\"><span>Ara toplam (KDV hariç)</span><span>'+tl(r.araToplam)+'</span></div>'; h += IPLMotor.kampanyaSatiri(r, tl, typeof KMP_E !== 'undefined' ? KMP_E : null);
-  if (!r.yurtdisi) h += '<div class=\"line\"><span>KDV (%'+Math.round(G.kdv_orani*100)+')</span><span>'+tl(r.kdv)+'</span></div>';
-  if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; } else h += '<div class="line big"><span>Toplam</span><span>'+tl(r.toplam)+'</span></div>';
+  if (!r.yurtdisi) h += '<div class=\"line big\"><span>Toplam (KDV hariç)</span><span>'+tl(r.araToplam)+'</span></div>'; h += IPLMotor.kampanyaSatiri(r, tl, typeof KMP_E !== 'undefined' ? KMP_E : null);
+  if (!r.yurtdisi) h += '<p class="small" style="margin:4px 0 8px">'+'KDV (%20) sepette eklenir.'+'</p>';
+  if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; }
   h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
-    if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
-  $('ozetIc').innerHTML = h; $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
+    if (YD && r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
+  $('ozetIc').innerHTML = h; $('mTop').textContent = tl(YD ? (r.genelToplam || r.toplam) : r.araToplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   var dd = m==='sablon' ? null : ctl.durum();
   pdfAd = ctl.var() ? (ctl.bilgi ? ctl.bilgi.ad : '…') : null;
   IPLDosya.yaz($('pdfSonuc'), m==='sablon' ? '' : ctl.html(dd));

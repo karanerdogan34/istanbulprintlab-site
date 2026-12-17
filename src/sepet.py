@@ -14,7 +14,7 @@ SSS = [
     ]),
     ('Ödeme ve Siparişler', [
         ('Nasıl ödeyebilirim?', 'Kredi kartı ya da banka kartıyla, güvenli PayTR ödeme sayfasında ödersiniz. Kredi kartına taksit seçenekleri ödeme sayfasında görünür.'),
-        ('Sepetteki tutara KDV dahil mi?', 'Evet, sepette ve ödeme sayfasında gördüğünüz tutarlar KDV dahildir.'),
+        ('Fiyatlara KDV dahil mi?', 'Ürün sayfalarındaki fiyatlar KDV hariçtir. KDV (%20) sepette ayrı satır olarak eklenir; sepetteki toplam ve ödeme sayfasındaki tutar KDV dahildir.'),
         ('Üretim ne zaman başlar?', 'Ödemeniz alındıktan ve dosyanız kontrol edildikten sonra. Standart baskı işleri 1–2 iş gününde kargoya verilir.'),
     ]),
     ('Kargo', [
@@ -89,7 +89,7 @@ function post(b){return fetch(API,{method:'POST',credentials:'same-origin',heade
 function bos(){kok.innerHTML='<div class="sp-bos"><p>Sepetiniz boş.</p><a class="btn" href="/baski/">Alışverişe başla</a></div>'}
 function ciz(){var s=oku();if(!s.length){bos();return}
  var d={};if(son)son.kalemler.forEach(function(k){d[k.no]=k});
- var satir=s.map(function(x){var o=d[x.no],tut=o&&o.kurus!=null?tl(o.kurus):(x.toplam||'…');
+ var satir=s.map(function(x){var o=d[x.no],tut=o&&o.kdvKurus>0&&o.araKurus?tl(o.araKurus)+' <small>+ KDV</small>':o&&o.kurus!=null?tl(o.kurus):esc(x.toplam||'…');
   return '<tr data-no="'+esc(x.no)+'"><td><div class="sp-urun">'+(x.gorsel?'<img src="'+esc(x.gorsel)+'" alt="" width="100" height="100" loading="lazy">':'')
   +'<div><a class="ad" href="'+esc(x.sayfa||'/baski/')+'">'+esc(x.ad||'Ürün')+'</a><ul>'+(x.secim||[]).filter(function(t){return !/^Adet\b/i.test(t)}).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'<li class="sp-adet-m">Adet: '+esc(adet(x))+'</li></ul>'
   +'<div class="no">Sipariş no: '+esc(x.no)+'</div>'+(o&&o.hata?'<div class="sp-hata">'+esc(o.hata)+(o.odendi?'':' <a href="'+esc(x.sayfa||'/baski/')+'">Ürün sayfasına git</a>')+'</div>':'')
@@ -98,8 +98,8 @@ function ciz(){var s=oku();if(!s.length){bos();return}
   if(son.kargoAyrica)notlar.push('Büyük ölçülü ürünün kargo ücreti ayrıca bildirilir.');if(son.yurtdisi)notlar.push('Yurt dışı kargo ücreti ayrıca bildirilir.')}
  var hata=son&&son.kalemler.some(function(k){return k.hata});
  kok.innerHTML='<table class="sp-tablo"><thead><tr><th>Ürün</th><th class="adet">Adet</th><th class="sag">Tutar</th></tr></thead><tbody>'+satir+'</tbody></table>'
-  +'<div class="sp-alt">'+(son?'<div class="sp-satir">Kargo: '+(son.kargoKurus?tl(son.kargoKurus):(son.kalemler.filter(function(k){return !k.hata}).every(function(k){return k.nakliye})?'Atölyeden teslim veya nakliye':'Ücretsiz'))+'</div><div class="sp-toplam">Toplam: '+tl(son.toplamKurus)+'</div><div class="sp-satir">KDV dahil</div>':'<div class="sp-satir">Tutarlar hesaplanıyor…</div>')
-  +notlar.map(function(n){return '<p class="sp-not">'+esc(n)+'</p>'}).join('')+'<p class="sp-not">Her ürün ayrı üretildiği için asgari tutar (KDV dahil 999 ₺) her ürüne ayrı uygulanır.</p>'
+  +'<div class="sp-alt">'+(son?(son.kdvKurus>0?'<div class="sp-satir">Ara toplam (KDV hariç): '+tl(son.araKurus)+'</div><div class="sp-satir">KDV (%20): '+tl(son.kdvKurus)+'</div>':'')+'<div class="sp-satir">Kargo: '+(son.kargoKurus?tl(son.kargoKurus)+(son.kdvKurus>0?' (KDV dahil)':''):(son.kalemler.filter(function(k){return !k.hata}).every(function(k){return k.nakliye})?'Atölyeden teslim veya nakliye':'Ücretsiz'))+'</div>'+'<div class="sp-toplam">Toplam: '+tl(son.toplamKurus)+'</div><div class="sp-satir">KDV dahil</div>':'<div class="sp-satir">Tutarlar hesaplanıyor…</div>')
+  +notlar.map(function(n){return '<p class="sp-not">'+esc(n)+'</p>'}).join('')+'<p class="sp-not">Her ürün ayrı üretildiği için asgari tutar (832,50 ₺ + KDV) her ürüne ayrı uygulanır.</p>'
   +'<p class="sp-mesaj" id="spMesaj" role="alert"></p><button type="button" class="btn sp-ode" id="spOde"'+(!son||hata?' disabled':'')+'>Ödemeye geç</button><a class="sp-devam" href="/baski/">Alışverişe devam et</a></div>';
  kok.querySelectorAll('.sp-kaldir').forEach(function(b){b.addEventListener('click',function(){var no=b.closest('tr').dataset.no;yaz(oku().filter(function(x){return x.no!==no}));son=null;ciz();hesapla()})});
  var od=document.getElementById('spOde');if(od)od.addEventListener('click',ode);

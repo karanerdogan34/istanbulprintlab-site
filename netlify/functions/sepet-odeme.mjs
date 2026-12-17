@@ -72,8 +72,8 @@ export default async (req) => {
   const mal = iyi.reduce((s, x) => s + x.mal, 0);
   const yd = iyi.some((x) => x.t.yurtdisi), yi = iyi.some((x) => !x.t.yurtdisi);
   const ozet = {
-    kalemler: okunan.map((x) => (x.hata ? { no: x.no, hata: x.hata, odendi: !!x.odendi } : { no: x.no, kurus: x.mal, ad: x.k.urunAd, nakliye: !!x.t.nakliye })),
-    kargoKurus: kargo, toplamKurus: mal + kargo, ucretsizKargoyaKalanKurus: kh.kalan,
+    kalemler: okunan.map((x) => (x.hata ? { no: x.no, hata: x.hata, odendi: !!x.odendi } : { no: x.no, kurus: x.mal, araKurus: x.t.araKurus, kdvKurus: x.t.kdvKurus, ad: x.k.urunAd, nakliye: !!x.t.nakliye })),
+    kargoKurus: kargo, toplamKurus: mal + kargo, araKurus: okunan.filter((x) => !x.hata).reduce((a, x) => a + (x.t.araKurus || 0), 0), kdvKurus: okunan.filter((x) => !x.hata).reduce((a, x) => a + (x.t.kdvKurus || 0), 0), ucretsizKargoyaKalanKurus: kh.kalan,
     nakliye: iyi.some((x) => x.t.nakliye), yurtdisi: yd, kargoAyrica: iyi.some((x) => x.t.kargoAyrica),
   };
   if (g.onizleme) return json(ozet);
