@@ -36,6 +36,16 @@ STIL = """<style id="kol-css">
 .kol-fgrup label{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:15px;cursor:pointer}
 .kol-fgrup input{width:18px;height:18px;accent-color:#3E5843;margin:0}
 .kol-fgrup .adet{margin-left:auto;color:var(--mute,#5A6E5D);font-size:13px}
+.kol-fiyat-al{padding:6px 0 4px}
+.kol-fiyat-deg{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px}
+.kol-iki{position:relative;height:28px}
+.kol-iki::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:#ACB8AA}
+.kol-iki input[type=range]{position:absolute;left:0;top:0;width:100%;height:28px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;accent-color:#3E5843}
+.kol-iki input[type=range]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#3E5843;border:2px solid #FEFBF4;box-shadow:0 0 0 1px #3E5843;cursor:pointer}
+.kol-iki input[type=range]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#3E5843;border:2px solid #FEFBF4;cursor:pointer}
+.kol-iki input[type=range]::-moz-range-track{background:none}
+.kol-iki input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ink);outline-offset:2px}
+.kol-fiyat-not{font-size:13px;color:var(--mute,#5A6E5D);margin:8px 0 0}
 .kol-ftemiz{font:inherit;font-size:15px;color:var(--ink);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .kol-fkapat,.kol-fbas{display:none}
 .kol-bos{display:none;padding:40px 0;text-align:center}
@@ -105,19 +115,25 @@ var g=document.querySelector('.kol-grid');if(!g)return;
 var ks=[].slice.call(g.querySelectorAll('.kol-kart')),say=document.getElementById('kol-say'),bos=document.querySelector('.kol-bos'),gov=document.querySelector('.kol-govde');
 function ad(k){return k.querySelector('.kol-ad').textContent}
 function sirala(){var v=document.getElementById('kol-sirala').value;
- ks.slice().sort(function(a,b){if(v==='az')return ad(a).localeCompare(ad(b),'tr');if(v==='za')return ad(b).localeCompare(ad(a),'tr');if(v==='fa')return a.dataset.fiyat-b.dataset.fiyat;if(v==='fz')return b.dataset.fiyat-a.dataset.fiyat;return a.dataset.sira-b.dataset.sira}).forEach(function(k){g.appendChild(k)})}
-function uyar(k,gr,haric){return Object.keys(gr).every(function(a){if(a===haric)return true;var d=(k.dataset[a]||'').split(' ');return gr[a].some(function(v){return d.indexOf(v)>=0})})}
-function suz(){var gr={},sec=0;document.querySelectorAll('.kol-filtre input:checked').forEach(function(c){(gr[c.name]=gr[c.name]||[]).push(c.value);sec++});
+ ks.slice().sort(function(a,b){if(v==='az')return ad(a).localeCompare(ad(b),'tr');if(v==='za')return ad(b).localeCompare(ad(a),'tr');var fA=+a.dataset.fiyat||0,fB=+b.dataset.fiyat||0;if((v==='fa'||v==='fz')&&(!fA||!fB)&&fA!==fB)return fA?-1:1;if(v==='fa')return fA-fB;if(v==='fz')return fB-fA;return a.dataset.sira-b.dataset.sira}).forEach(function(k){g.appendChild(k)})}
+var fa=document.getElementById('kol-fmin'),fz=document.getElementById('kol-fmax');
+function faktif(){return fa&&fz&&(+fa.value>+fa.min||+fz.value<+fz.max)}
+function fok(k){if(!faktif())return true;var f=+k.dataset.fiyat;return f>0&&f>=+fa.value&&f<=+fz.value}
+function uyar(k,gr,haric){return fok(k)&&Object.keys(gr).every(function(a){if(a===haric)return true;var d=(k.dataset[a]||'').split(' ');return gr[a].some(function(v){return d.indexOf(v)>=0})})}
+function suz(){var gr={},sec=0;document.querySelectorAll('.kol-filtre input[type=checkbox]:checked').forEach(function(c){(gr[c.name]=gr[c.name]||[]).push(c.value);sec++});if(faktif())sec++;
  var n=0;ks.forEach(function(k){var ok=uyar(k,gr);k.hidden=!ok;if(ok)n++});
- document.querySelectorAll('.kol-filtre input').forEach(function(c){var m=0;ks.forEach(function(k){if(uyar(k,gr,c.name)&&(k.dataset[c.name]||'').split(' ').indexOf(c.value)>=0)m++});
+ document.querySelectorAll('.kol-filtre input[type=checkbox]').forEach(function(c){var m=0;ks.forEach(function(k){if(uyar(k,gr,c.name)&&(k.dataset[c.name]||'').split(' ').indexOf(c.value)>=0)m++});
   var l=c.closest('label');l.querySelector('.adet').textContent=m;var z=!m&&!c.checked;c.disabled=z;l.classList.toggle('sifir',z)});
  var fbs=document.querySelector('.kol-fbtn .kol-fsay');if(fbs)fbs.textContent=sec?' ('+sec+')':'';
  var bi=(gov&&gov.dataset.birim)||'ürün';if(say)say.textContent=n+' '+bi;var fs=document.querySelector('.kol-fsonuc');if(fs)fs.textContent=n+' '+(bi==='ürün'?'ürünü':'sonucu')+' göster';
  if(bos)bos.style.display=n?'none':'block';
- var t=document.querySelector('.kol-ftemiz');if(t)t.hidden=!Object.keys(gr).length}
+ var t=document.querySelector('.kol-ftemiz');if(t)t.hidden=!sec}
+function tlf(v){return (+v).toLocaleString('tr-TR')+' ₺'}
+function fyaz(e){if(!fa)return;if(+fa.value>+fz.value){if(e&&e.target===fa)fa.value=fz.value;else fz.value=fa.value}document.getElementById('kol-fmin-y').textContent=tlf(fa.value);document.getElementById('kol-fmax-y').textContent=tlf(fz.value)}
+if(fa){[fa,fz].forEach(function(r){r.addEventListener('input',function(e){fyaz(e);suz()})});fyaz()}
 document.getElementById('kol-sirala').addEventListener('change',sirala);
-document.querySelectorAll('.kol-filtre input').forEach(function(c){c.addEventListener('change',suz)});
-var tm=document.querySelector('.kol-ftemiz');if(tm)tm.addEventListener('click',function(){document.querySelectorAll('.kol-filtre input:checked').forEach(function(c){c.checked=false});suz()});
+document.querySelectorAll('.kol-filtre input[type=checkbox]').forEach(function(c){c.addEventListener('change',suz)});
+var tm=document.querySelector('.kol-ftemiz');if(tm)tm.addEventListener('click',function(){document.querySelectorAll('.kol-filtre input:checked').forEach(function(c){c.checked=false});if(fa){fa.value=fa.min;fz.value=fz.max;fyaz()}suz()});
 var fb=document.querySelector('.kol-fbtn'),kar=null;
 function fac(a){gov.classList.toggle('f-acik',a);fb.setAttribute('aria-expanded',a?'true':'false');
  var mob=matchMedia('(max-width:999.98px)').matches;
@@ -202,12 +218,31 @@ def filtre_paneli(gruplar, kartlar_etiket):
     return ''.join(out)
 
 
-SIRALAMA_BASKI = [('onerilen', 'Öne çıkanlar'), ('az', 'Ada göre, A–Z'), ('za', 'Ada göre, Z–A')]
-SIRALAMA_HAZIR = SIRALAMA_BASKI + [('fa', 'Fiyat, düşükten yükseğe'), ('fz', 'Fiyat, yüksekten düşüğe')]
+SIRALAMA_BASKI = [('onerilen', 'Öne çıkanlar'), ('fa', 'Fiyat, düşükten yükseğe'), ('fz', 'Fiyat, yüksekten düşüğe'), ('az', 'Ada göre, A–Z'), ('za', 'Ada göre, Z–A')]
+SIRALAMA_HAZIR = SIRALAMA_BASKI
+
+
+def fiyat_araligi(kartlar, filtre_html):
+    """Filtre paneline iki uçlu fiyat aralığı kaydırıcısı ekler (kart fiyatları KDV hariç, 'den başlayan fiyat)."""
+    if not filtre_html:
+        return filtre_html
+    f = sorted({int(x) for k in kartlar for x in re.findall(r'data-fiyat="(\d+)"', k) if int(x) > 0})
+    if len(f) < 3:
+        return filtre_html
+    adim = 50
+    lo, hi = (f[0] // adim) * adim, -(-f[-1] // adim) * adim
+    tl = lambda v: ('{:,}'.format(v)).replace(',', '.') + ' ₺'
+    grup = ('<details class="kol-fgrup" open><summary>Fiyat</summary><div class="kol-fiyat-al">'
+            '<div class="kol-fiyat-deg"><span id="kol-fmin-y">%s</span><span id="kol-fmax-y">%s</span></div>'
+            '<div class="kol-iki"><input type="range" id="kol-fmin" min="%d" max="%d" step="%d" value="%d" aria-label="En düşük fiyat">'
+            '<input type="range" id="kol-fmax" min="%d" max="%d" step="%d" value="%d" aria-label="En yüksek fiyat"></div>'
+            '<p class="kol-fiyat-not">KDV hariç, başlangıç fiyatı</p></div></details>') % (tl(lo), tl(hi), lo, hi, adim, lo, lo, hi, adim, hi)
+    return filtre_html.replace('<button type="button" class="kol-ftemiz"', grup + '<button type="button" class="kol-ftemiz"', 1)
 
 
 def sayfa(baslik, giris, kartlar, rehber_html, sss, filtre_html='', siralama=None):
     siralama = siralama or SIRALAMA_BASKI
+    filtre_html = fiyat_araligi(kartlar, filtre_html)
     sss_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(s), E(c)) for s, c in sss)
     sec = ''.join('<option value="%s">%s</option>' % (v, E(t)) for v, t in siralama)
     fbtn = ('<button type="button" class="kol-fbtn" aria-expanded="false" aria-controls="kol-filtre">%s Filtre<span class="kol-fsay"></span></button>' % FILTRE_IKON) if filtre_html else '<span></span>'
