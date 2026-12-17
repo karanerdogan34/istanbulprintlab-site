@@ -170,12 +170,13 @@ def _slayt(V):
         if x.get('tur') == 'video' and x.get('video'):
             # Masaüstü 16:9 video (2.4:1 kırpılır), telefonda dikey kesit. Kapak görseli hemen görünür;
             # video yalnız slayt açıkken oynar, hareket azaltma / veri tasarrufu açıksa hiç yüklenmez.
-            kt = x.get('kapak_telefon') or x.get('kapak')
+            kapak = x.get('gorsel') or x.get('kapak')  # video slaytında sol fotoğraf = videonun kapağı, sağ fotoğraf = telefondaki kapağı
+            kt = x.get('gorsel2') or x.get('kapak_telefon') or kapak
             out.append('<div class="gwa-sl gwa-sl-vid" role="group" aria-label="%d / %d"><div class="gwa-cift gwa-vid">'
                        '<picture><source media="(max-width:767.98px)" srcset="%s" width="576" height="720">'
                        '<img src="%s" alt="" %s width="1280" height="720" data-ipl="gorunum|[&quot;hero&quot;]"></picture>'
                        '<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="%s" data-src-tel="%s"></video></div>' % (
-                           i + 1, len(S), E(_img(kt)), E(_img(x.get('kapak'))), yukle, E(_img(x['video'])), E(_img(x.get('video_telefon') or x['video']))) + yazi)
+                           i + 1, len(S), E(_img(kt)), E(_img(kapak)), yukle, E(_img(x['video'])), E(_img(x.get('video_telefon') or x['video']))) + yazi)
             continue
         g2 = x.get('gorsel2') or x.get('gorsel')
         out.append('<div class="gwa-sl" role="group" aria-label="%d / %d"><div class="gwa-cift"><img src="%s" alt="" %s width="1200" height="1000">'

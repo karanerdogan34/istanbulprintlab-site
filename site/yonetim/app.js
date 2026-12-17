@@ -1742,7 +1742,7 @@ const SEMA = {
     metin: [
       // Yeni ana sayfa (G&W düzeni, 17 Ara 2026): bütün bölümler content/anasayfa.json → yeni_ana
       { yol: ['yeni_ana', 'slaytlar'], ad: 'En üstteki kayan bölüm (slaytlar)', tip: 'liste', oge: 'kart', ogeAd: 'Slayt', baslikAlan: 'baslik',
-        ipucu: 'İlk slaytın videosu “Sayfa ayarları › En üstteki video” bölümünden değişir. Diğer slaytlarda iki fotoğraf yan yana görünür (telefonda biri).',
+        ipucu: 'Videolu slaytta sol fotoğraf videonun kapağıdır, sağ fotoğraf telefondaki kapağıdır; videonun kendisi “Sayfa ayarları › En üstteki video” bölümünden değişir. Diğer slaytlarda iki fotoğraf yan yana görünür (telefonda biri).',
         alanlar: [['gorsel', 'Sol fotoğraf', 'gorsel'], ['gorsel2', 'Sağ fotoğraf', 'gorsel'], ['baslik', 'Başlık', 'satir', true], ['metin', 'Kısa yazı', 'uzun'],
           ['dugme', 'Düğme yazısı', 'satir'], ['adres', 'Düğmeye basınca gidilecek adres (ör. /baski/)', 'adres'], ['goster', 'Sitede göster', 'anahtar']] },
       { yol: ['yeni_ana', 'one_cikan_baslik'], ad: 'Öne çıkan baskılar başlığı', tip: 'satir' },
