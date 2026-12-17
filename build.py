@@ -266,7 +266,8 @@ def tum_urunler():
             continue
         g = K.sayfa_gorselleri(DIST, adres, '')
         if not g:
-            m = re.search(r'<img[^>]+src="(/img/[^"]+\.(?:webp|jpg|png))"', oku('%s%sindex.html' % (DIST, adres)))
+            sx = oku('%s%sindex.html' % (DIST, adres)); sx = sx[sx.find('<main'):]
+            m = re.search(r'<img[^>]+src="(/img/(?![^"]*logo)[^"]+\.(?:webp|jpg|png))"', sx)
             g = [m.group(1)] if m else []
         if not g:
             continue
@@ -380,7 +381,7 @@ def baski_koleksiyon():
         etiketler.append(et)
         ipl = 'anasayfa|' + json.dumps(['urun_dugmeleri', UD_SIRA[kod], 'gorsel'], ensure_ascii=False) if kod in UD_SIRA and A.get('urun_dugmeleri') else ''
         kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et, ipl))
-        TUM_KARTLAR.append((i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et))
+        TUM_KARTLAR.append((i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et, ipl))
         ARAMA_URUNLER.append({'ad': ad, 'adres': yol, 'gorsel': gorseller[0], 'fiyat': re.sub(r'^([\d.,]+ ₺)', r"\1'den başlayan", re.sub(r"'den$", '', fy)) if fy else '', 'f': {k: v for k, v in et.items()}})
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Baskı</div>\n' + K.sayfa(
         'Baskı', 'Ürününüzü seçin, ölçünüzü yazın, fiyatınızı anında görün. Kadıköy\'deki atölyemizde basılır; kargoyla gönderilen standart işler 1–2 iş gününde kargoda.',

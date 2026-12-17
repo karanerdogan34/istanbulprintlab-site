@@ -166,7 +166,33 @@ def sayfa_gorselleri(site, yol, ilk, en_fazla=6):
     return out[:en_fazla]
 
 
+def galeri_ipl(adres):
+    """Ürün sayfasının fotoğraf listesi (content/sayfalar/<yol>.json → fotolar): {fotoğraf yolu: panel alanı}."""
+    import json
+    kok = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'content', 'sayfalar')
+    yol = adres.strip('/')
+    f = os.path.join(kok, yol + '.json')
+    if not yol or not os.path.exists(f):
+        return {}
+    try:
+        L = json.load(open(f, encoding='utf-8')).get('fotolar') or []
+    except Exception:
+        return {}
+    out = {}
+    for j, x in enumerate(L):
+        g = x.get('gorsel') or ''
+        if g:
+            out.setdefault(g, 'content/sayfalar/%s.json|%s' % (yol, json.dumps(['fotolar', j, 'gorsel'])))
+            m = re.match(r'^(/img/urun/hazir/.+)-1200\.webp$', g)
+            if m:
+                out.setdefault(m.group(1) + '-720.jpg', out[g])
+    return out
+
+
 def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etiket=None, ipl='', baslayan=True):
+    harita = galeri_ipl(adres)  # kartın diğer fotoğrafları: ürün sayfasının panel fotoğraf alanına bağlı
+    if not ipl and gorseller and gorseller[0] in harita:
+        ipl = harita[gorseller[0]]
     # ipl: kapak fotoğrafının panel alanı (ör. anasayfa|["urun_dugmeleri", 3, "gorsel"]); panelde fotoğrafa tıklayınca bu alan açılır
     etiket = etiket or {}
     fiyat_html = re.sub(r"(&#x27;|')den( başlayan)?$", '', fiyat_html)
@@ -186,7 +212,7 @@ def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etike
             else:
                 imgs.append('<img class="on" src="%s" alt="%s" %s decoding="async" width="600" height="600"%s>' % (E(g), E(alt), yukle, (' data-ipl="%s"' % E(ipl)) if ipl else ''))
         else:
-            imgs.append('<img data-src="%s" alt="" decoding="async" width="600" height="600">' % E(g))
+            imgs.append('<img data-src="%s" alt="" decoding="async" width="600" height="600"%s>' % (E(g), (' data-ipl="%s"' % E(harita[g])) if g in harita else ''))
     oklar = ''
     if len(gorseller) > 1:
         oklar = ('<button type="button" class="kol-ok sol" aria-label="%s: önceki fotoğraf">%s</button>'
