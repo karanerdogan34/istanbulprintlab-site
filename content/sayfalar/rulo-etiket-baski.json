@@ -9,7 +9,23 @@
   "fotolar": [
     {
       "gorsel": "/img/etiket-rulo.webp",
-      "aciklama": "Rulo halinde renkli ürün etiketleri"
+      "aciklama": "Rulo halinde renkli ürün etiketleri",
+      "kucuk_aciklama": "Rulo halinde renkli ürün etiketleri"
+    },
+    {
+      "gorsel": "/img/etiket-rulo2.webp",
+      "aciklama": "Rulo halinde uyarı ve ürün etiketleri",
+      "kucuk_aciklama": "Rulo etiketler"
+    },
+    {
+      "gorsel": "/img/etiket-rulo3.webp",
+      "aciklama": "Rulo halinde marka etiketleri",
+      "kucuk_aciklama": "Marka etiketleri"
+    },
+    {
+      "gorsel": "/img/etiket-urun-rafi.webp",
+      "aciklama": "Kavanoz, şişe ve kutulara uygulanmış ürün etiketleri",
+      "kucuk_aciklama": "Ürünlere uygulanmış etiketler"
     }
   ],
   "ozellikler": [

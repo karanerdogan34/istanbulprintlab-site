@@ -17,15 +17,31 @@ import os
 import re
 from html import escape as E
 
-SLAYTLAR = [
-    # İlk slayt: yayındaki sitenin ana sayfa videosu (eller baskının üzerinde; Karan Bey isteği 17 Ara 2026)
-    ('VIDEO', None, 'Baskıda hız ve kalite',
-     "Kadıköy'deki atölyemizde basılır, standart işler 1–2 iş gününde kargoda.", 'Baskıları gör', '/baski/'),
-    ('yon-boyden.webp', 'pirinc-yonlendirme.webp', 'Hazır yönlendirme levhaları',
-     'Ofis, otel, klinik ve mağazalar için hazır ölçülerde.', 'Hazır ürünler', '/yonlendirme-tabelalari/'),
-    ('fuar-milka-stand.webp', 'gercek-cam-magaza.webp', 'Mağaza ve fuar uygulamaları',
-     'Ölçü alıp üretiyor, yerinde uyguluyoruz.', 'Projeleri gör', '/galeri/'),
-]
+import json
+from sayfalar import m2h
+
+# Ana sayfanın bütün yazı, fotoğraf ve videoları content/anasayfa.json → "yeni_ana" içinden gelir; panelden değiştirilir (17 Ara 2026).
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def veri():
+    with open(os.path.join(KOK, 'content', 'anasayfa.json'), encoding='utf-8') as f:
+        return json.load(f).get('yeni_ana') or {}
+
+
+def _boyut(y, vars_=(1200, 1000)):
+    """Fotoğrafın gerçek ölçüsü (sayfa yüklenirken yer kayması olmasın)."""
+    try:
+        from PIL import Image
+        with Image.open(os.path.join(KOK, 'site', _img(y).lstrip('/'))) as im:
+            return 'width="%d" height="%d"' % im.size
+    except Exception:
+        return 'width="%d" height="%d"' % vars_
+
+
+def _img(y):
+    y = str(y or '').strip()
+    return y if y.startswith('/') else '/img/' + y
 
 OK_SOL = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>'
 OK_SAG = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg>'
@@ -122,35 +138,67 @@ var s=document.querySelector('.gwa-seo button');if(s)s.addEventListener('click',
 })();</script>"""
 
 
-def _slayt():
+def _hero():
+    # Panel › Sayfa ayarları › En üstteki video (content/gorunum.json → hero) seçildiyse ilk slaytta o kullanılır
+    try:
+        with open(os.path.join(KOK, 'content', 'gorunum.json'), encoding='utf-8') as f:
+            return json.load(f).get('hero') or {}
+    except Exception:
+        return {}
+
+
+def _slayt(V):
+    S = [x for x in (V.get('slaytlar') or []) if x.get('goster', True) is not False]
+    H = _hero()
     out = ['<section class="gwa-slayt" aria-roledescription="slayt" aria-label="Öne çıkanlar">']
-    for i, (a, b, bas, alt, dug, adres) in enumerate(SLAYTLAR):
+    for i, x in enumerate(S):
         yukle = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
-        if a == 'VIDEO':
-            # Masaüstü 16:9 video (2.4:1 kırpılır), telefonda ellerin göründüğü dikey kesit (576x720). Kapak görseli hemen görünür;
-            # video yalnız slayt açıkken oynar, hareket azaltma / veri tasarrufu açıksa hiç yüklenmez.
-            out.append('<div class="gwa-sl gwa-sl-vid" role="group" aria-label="%d / %d"><div class="gwa-cift gwa-vid">'
-                       '<picture><source media="(max-width:767.98px)" srcset="/img/hero/poster-acma-dikey-kapak.webp" width="576" height="720">'
-                       '<img src="/img/hero/poster-acma-kapak.webp" alt="" %s width="1280" height="720"></picture>'
-                       '<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/img/hero/poster-acma-web.mp4" data-src-tel="/img/hero/poster-acma-dikey.mp4"></video></div>'
-                       '<div class="gwa-yazi"><h2>%s</h2><p>%s</p><a class="btn" href="%s">%s</a></div></div>' % (i + 1, len(SLAYTLAR), yukle, E(bas), E(alt), adres, E(dug)))
+        yazi = '<div class="gwa-yazi"><h2>%s</h2><p>%s</p>%s</div></div>' % (
+            E(x.get('baslik', '')), E(x.get('metin', '')), ('<a class="btn" href="%s">%s</a>' % (E(x.get('adres') or '/'), E(x['dugme']))) if x.get('dugme') else '')
+        if x.get('tur') == 'video' and H.get('kapak'):
+            # panelden yüklenen video ya da fotoğraf (data-ipl: fotoğrafa tıklayınca video düzenleyicisi açılır)
+            ipl = ' data-ipl="gorunum|[&quot;hero&quot;]"'
+            if H.get('video'):
+                out.append('<div class="gwa-sl gwa-sl-vid" role="group" aria-label="%d / %d"><div class="gwa-cift gwa-vid">'
+                           '<picture><source media="(max-width:767.98px)" srcset="%s"><img src="%s" alt="%s" %s width="1280" height="720"%s></picture>'
+                           '<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="%s" data-src-tel="%s"></video></div>' % (
+                               i + 1, len(S), E(_img(H.get('kapak_tel') or H['kapak'])), E(_img(H['kapak'])), E(H.get('alt', '')), yukle, ipl, E(_img(H['video'])), E(_img(H['video']))) + yazi)
+            else:
+                out.append('<div class="gwa-sl" role="group" aria-label="%d / %d"><div class="gwa-cift gwa-vid"><img src="%s" alt="%s" %s width="1280" height="720"%s style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover"></div>' % (
+                    i + 1, len(S), E(_img(H['kapak'])), E(H.get('alt', '')), yukle, ipl) + yazi)
             continue
-        out.append('<div class="gwa-sl" role="group" aria-label="%d / %d"><div class="gwa-cift"><img src="/img/%s" alt="" %s width="1200" height="1000">'
-                   '<img src="/img/%s" alt="" loading="lazy" width="1200" height="1000"></div><div class="gwa-yazi"><h2>%s</h2><p>%s</p>'
-                   '<a class="btn" href="%s">%s</a></div></div>' % (i + 1, len(SLAYTLAR), a, yukle, b, E(bas), E(alt), adres, E(dug)))
+        if x.get('tur') == 'video' and x.get('video'):
+            # Masaüstü 16:9 video (2.4:1 kırpılır), telefonda dikey kesit. Kapak görseli hemen görünür;
+            # video yalnız slayt açıkken oynar, hareket azaltma / veri tasarrufu açıksa hiç yüklenmez.
+            kt = x.get('kapak_telefon') or x.get('kapak')
+            out.append('<div class="gwa-sl gwa-sl-vid" role="group" aria-label="%d / %d"><div class="gwa-cift gwa-vid">'
+                       '<picture><source media="(max-width:767.98px)" srcset="%s" width="576" height="720">'
+                       '<img src="%s" alt="" %s width="1280" height="720" data-ipl="gorunum|[&quot;hero&quot;]"></picture>'
+                       '<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="%s" data-src-tel="%s"></video></div>' % (
+                           i + 1, len(S), E(_img(kt)), E(_img(x.get('kapak'))), yukle, E(_img(x['video'])), E(_img(x.get('video_telefon') or x['video']))) + yazi)
+            continue
+        g2 = x.get('gorsel2') or x.get('gorsel')
+        out.append('<div class="gwa-sl" role="group" aria-label="%d / %d"><div class="gwa-cift"><img src="%s" alt="" %s width="1200" height="1000">'
+                   '<img src="%s" alt="" loading="lazy" width="1200" height="1000"></div>' % (i + 1, len(S), E(_img(x.get('gorsel'))), yukle, E(_img(g2))) + yazi)
     out.append('<button type="button" class="gwa-ok sol" aria-label="Önceki slayt">%s</button><button type="button" class="gwa-ok sag" aria-label="Sonraki slayt">%s</button>' % (OK_SOL, OK_SAG))
-    out.append('<div class="gwa-nok">%s</div></section>' % ''.join('<button type="button" aria-label="Slayt %d"></button>' % (i + 1) for i in range(len(SLAYTLAR))))
+    out.append('<div class="gwa-nok">%s</div></section>' % ''.join('<button type="button" aria-label="Slayt %d"></button>' % (i + 1) for i in range(len(S))))
     return ''.join(out)
 
 
-def _bolum_seo(h1, sss_bolumu):
-    return ('<section class="wrap gwa-bolum gwa-seo"><h1>%s</h1>'
-            '<p>IstanbulPrintLab, Kadıköy\'deki atölyesinde folyo, sticker, branda, afiş, poster, foreks, roll-up, kartvizit, davetiye, DTF ve duvar kağıdı basar. '
-            'Sitede ölçünüzü yazıp fiyatı anında görür, dosyanızı yükleyip sepete ekler ve tek seferde ödersiniz.</p>'
-            '<div class="ac" id="gwa-devam"><p>Baskılarımızda Japonya\'dan orijinal Mimaki mürekkebi kullanıyoruz; mürekkebimiz GREENGUARD Gold sertifikalıdır, bu yüzden ofis, okul ve çocuk odası gibi iç mekânlarda da güvenle kullanılır. '
-            'Her dosya baskıdan önce kontrol edilir. Standart işler 1–2 iş gününde kargoya verilir; kargoyla gönderilen siparişlerde KDV dahil 3.000 ₺ ve üzerinde kargo ücretsizdir. '
-            'Türkiye\'nin her yerine ve yurt dışına gönderiyoruz. Ölçü alma ve uygulama gerektiren mağaza, fuar ve cephe işleri için teklif alabilirsiniz.</p></div>'
-            '<button type="button" aria-expanded="false" aria-controls="gwa-devam">Devamını göster</button></section>%s') % (E(h1), sss_bolumu)
+def _bolum_seo(h1, sss_bolumu, V):
+    return ('<section class="wrap gwa-bolum gwa-seo"><h1>%s</h1><p>%s</p>'
+            '<div class="ac" id="gwa-devam"><p>%s</p></div>'
+            '<button type="button" aria-expanded="false" aria-controls="gwa-devam">Devamını göster</button></section>%s') % (
+        E(h1), m2h(V.get('seo_metin', '')), m2h(V.get('seo_devam', '')), sss_bolumu)
+
+
+def _gm(b, ters=False):
+    if not b or b.get('goster') is False:
+        return ''
+    return ('<section class="wrap gwa-bolum"><div class="gwa-gm%s"><div class="resim"><img src="%s" alt="%s" loading="lazy" %s></div>'
+            '<div class="metin"><h2>%s</h2><p>%s</p>%s</div></div></section>') % (
+        ' ters' if ters else '', E(_img(b.get('gorsel'))), E(b.get('gorsel_aciklama', '')), _boyut(b.get('gorsel')), E(b.get('baslik', '')), m2h(b.get('metin', '')),
+        ('<p>%s</p>' % m2h(b['metin2'])) if b.get('metin2') else '')
 
 
 def uygula(dist):
@@ -188,26 +236,24 @@ def uygula(dist):
                       '<p class="gwa-yorum-alt">Google Haritalar’da %s · <a href="%s" target="_blank" rel="noopener">Tüm yorumları Google’da görün</a></p></div></section>') % (
             ''.join('<div class="gwa-yr"><div class="gwa-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</div><blockquote>%s</blockquote><cite>%s · Google</cite></div>' % (q, n) for q, n in yr),
             OK_SOL, OK_SAG, E(puan), gl.group(1) if gl else 'https://maps.google.com/')
+    V = veri()
+    iki = [k for k in (V.get('iki_kart') or []) if k.get('goster', True) is not False]
+    vid = V.get('atolye_video') or {}
     yeni = ''.join([
         CSS, (stil.group(0) if stil else ''),
-        _slayt(),
-        '<section class="wrap gwa-bolum" id="hizmetler"><div class="gwa-bas"><h2>Öne çıkan baskılar</h2><div class="gwa-bas-sag"><a href="/baski/">Tümünü gör</a>'
+        _slayt(V),
+        '<section class="wrap gwa-bolum" id="hizmetler"><div class="gwa-bas"><h2>%s</h2><div class="gwa-bas-sag"><a href="/baski/">%s</a>'
         '<button type="button" class="sol" data-ray="gwa-ray1" aria-label="Önceki ürünler">%s</button><button type="button" class="sag" data-ray="gwa-ray1" aria-label="Sonraki ürünler">%s</button></div></div>'
-        '<div class="gwa-ray" id="gwa-ray1">%s</div></section>' % (OK_SOL, OK_SAG, ''.join(kartlar)),
-        '<section class="wrap gwa-bolum"><div class="gwa-kisa"><h2>Kadıköy\'deki atölyemizde basıyoruz</h2><p>2012\'den beri reklam ve baskı işleri yapıyoruz. '
-        'Ölçünüzü yazın, fiyatı hemen görün, dosyanızı yükleyin; gerisini biz hallederiz. Standart işler 1–2 iş gününde kargoda.</p></div></section>',
-        '<section class="wrap gwa-bolum"><div class="gwa-iki"><a href="/baski/"><img src="/img/gercek-branda-birgen.webp" alt="" loading="lazy" width="1200" height="900"><span>Baskılara git</span></a>'
-        '<a href="/yonlendirme-tabelalari/"><img src="/img/yon-wc-harfler.webp" alt="" loading="lazy" width="1000" height="750"><span>Hazır ürünlere git</span></a></div></section>',
-        # Yılbaşı bölümü Karan Bey'in kararıyla kaldırıldı (16 Ara 2026)
+        '<div class="gwa-ray" id="gwa-ray1">%s</div></section>' % (E(V.get('one_cikan_baslik', 'Öne çıkan baskılar')), E(V.get('tumunu_gor', 'Tümünü gör')), OK_SOL, OK_SAG, ''.join(kartlar)),
+        ('<section class="wrap gwa-bolum"><div class="gwa-kisa"><h2>%s</h2><p>%s</p></div></section>' % (E(V['kisa_baslik']), m2h(V.get('kisa_metin', '')))) if V.get('kisa_baslik') else '',
+        ('<section class="wrap gwa-bolum"><div class="gwa-iki">%s</div></section>' % ''.join(
+            '<a href="%s"><img src="%s" alt="" loading="lazy" %s><span>%s</span></a>' % (E(k.get('adres') or '/'), E(_img(k.get('gorsel'))), _boyut(k.get('gorsel'), (1200, 900)), E(k.get('yazi', ''))) for k in iki)) if iki else '',
         yorum_html,
-        '<section class="wrap gwa-bolum"><div class="gwa-gm"><div class="resim"><img src="/img/baski-yakin.webp" alt="Mimaki makinede baskı yakın çekim" loading="lazy" width="1400" height="729"></div>'
-        '<div class="metin"><h2>GREENGUARD Gold sertifikalı mürekkep</h2><p>Japonya\'dan orijinal Mimaki mürekkebi kullanıyoruz. GREENGUARD Gold sertifikası, düşük kimyasal salınımı belgeler; '
-        'baskılarımız ofis, okul ve çocuk odası gibi iç mekânlarda güvenle kullanılır.</p><p><a href="/hakkimizda/">Atölyemizi tanıyın</a></p></div></div></section>',
-        '<div class="gwa-video"><img src="/img/atolye-video-poster.webp" alt="" loading="lazy" width="1280" height="720"><video data-src="/img/atolye.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>',
-        '<section class="wrap gwa-bolum"><div class="gwa-gm ters"><div class="resim"><img src="/img/pirinc-uretim-2.webp" alt="Kadıköy atölyemizde üretilen pirinç tabela parçaları" loading="lazy" width="1000" height="1000"></div>'
-        '<div class="metin"><h2>Atölyemizden</h2><p>Baskı, kesim ve paketleme aynı çatı altında, Kadıköy\'de yapılır. Dosyanızı baskıdan önce kontrol eder, bir sorun görürsek size haber veririz.</p>'
-        '<p>Sorunuz olursa <a href="https://wa.me/905325237364">WhatsApp\'tan yazın</a> ya da +90 532 523 73 64\'ü arayın.</p></div></div></section>',
-        _bolum_seo(h1, sss.group(0) if sss else ''),
+        _gm(V.get('bolum1')),
+        ('<div class="gwa-video"><img src="%s" alt="" loading="lazy" width="1280" height="720"><video data-src="%s" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>' % (
+            E(_img(vid.get('kapak'))), E(_img(vid.get('video'))))) if vid.get('video') and vid.get('goster', True) is not False else '',
+        _gm(V.get('bolum2'), True),
+        _bolum_seo(h1, sss.group(0) if sss else '', V),
         (kjs.group(0) if kjs else ''), JS,
     ])
     s = s[:a] + yeni + s[b:]

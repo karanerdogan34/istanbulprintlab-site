@@ -165,7 +165,8 @@ def sayfa_gorselleri(site, yol, ilk, en_fazla=6):
     return out[:en_fazla]
 
 
-def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etiket=None):
+def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etiket=None, ipl=''):
+    # ipl: kapak fotoğrafının panel alanı (ör. anasayfa|["urun_dugmeleri", 3, "gorsel"]); panelde fotoğrafa tıklayınca bu alan açılır
     etiket = etiket or {}
     fiyat_html = re.sub(r"(&#x27;|')den( başlayan)?$", '', fiyat_html)
     fiyat_html = re.sub(r'^([\d.,]+ ₺)', r'\1&#x27;den başlayan', fiyat_html)
@@ -178,10 +179,10 @@ def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etike
             yukle = ('loading="eager" fetchpriority="high"' if sira < 2 else 'loading="eager"') if sira < 4 else 'loading="lazy"'
             if m and all(os.path.exists(os.path.join(kok, '%s-%s.webp' % (m.group(1), b))) for b in ('360', '540', '720')):
                 imgs.append('<img class="on" src="/img/urun/%s-720.webp" srcset="/img/urun/%s-360.webp 360w, /img/urun/%s-540.webp 540w, /img/urun/%s-720.webp 720w" '
-                            'sizes="(max-width:767.98px) 46vw, (max-width:1199.98px) 33vw, 300px" alt="%s" %s decoding="async" width="600" height="600">'
-                            % (m.group(1), m.group(1), m.group(1), m.group(1), E(alt), yukle))
+                            'sizes="(max-width:767.98px) 46vw, (max-width:1199.98px) 33vw, 300px" alt="%s" %s decoding="async" width="600" height="600"%s>'
+                            % (m.group(1), m.group(1), m.group(1), m.group(1), E(alt), yukle, (' data-ipl="%s"' % E(ipl)) if ipl else ''))
             else:
-                imgs.append('<img class="on" src="%s" alt="%s" %s decoding="async" width="600" height="600">' % (E(g), E(alt), yukle))
+                imgs.append('<img class="on" src="%s" alt="%s" %s decoding="async" width="600" height="600"%s>' % (E(g), E(alt), yukle, (' data-ipl="%s"' % E(ipl)) if ipl else ''))
         else:
             imgs.append('<img data-src="%s" alt="" decoding="async" width="600" height="600">' % E(g))
     oklar = ''

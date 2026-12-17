@@ -1,4 +1,79 @@
 {
+  "yeni_ana": {
+    "slaytlar": [
+      {
+        "tur": "video",
+        "kapak": "/img/hero/poster-acma-kapak.webp",
+        "kapak_telefon": "/img/hero/poster-acma-dikey-kapak.webp",
+        "video": "/img/hero/poster-acma-web.mp4",
+        "video_telefon": "/img/hero/poster-acma-dikey.mp4",
+        "gorsel": "",
+        "gorsel2": "",
+        "baslik": "Baskıda hız ve kalite",
+        "metin": "Kadıköy'deki atölyemizde basılır, standart işler 1–2 iş gününde kargoda.",
+        "dugme": "Baskıları gör",
+        "adres": "/baski/",
+        "goster": true
+      },
+      {
+        "tur": "foto",
+        "gorsel": "/img/yon-boyden.webp",
+        "gorsel2": "/img/pirinc-yonlendirme.webp",
+        "baslik": "Hazır yönlendirme levhaları",
+        "metin": "Ofis, otel, klinik ve mağazalar için hazır ölçülerde.",
+        "dugme": "Hazır ürünler",
+        "adres": "/yonlendirme-tabelalari/",
+        "goster": true
+      },
+      {
+        "tur": "foto",
+        "gorsel": "/img/fuar-milka-stand.webp",
+        "gorsel2": "/img/gercek-cam-magaza.webp",
+        "baslik": "Mağaza ve fuar uygulamaları",
+        "metin": "Ölçü alıp üretiyor, yerinde uyguluyoruz.",
+        "dugme": "Projeleri gör",
+        "adres": "/galeri/",
+        "goster": true
+      }
+    ],
+    "one_cikan_baslik": "Öne çıkan baskılar",
+    "tumunu_gor": "Tümünü gör",
+    "kisa_baslik": "Kadıköy'deki atölyemizde basıyoruz",
+    "kisa_metin": "2012'den beri reklam ve baskı işleri yapıyoruz. Ölçünüzü yazın, fiyatı hemen görün, dosyanızı yükleyin; gerisini biz hallederiz. Standart işler 1–2 iş gününde kargoda.",
+    "iki_kart": [
+      {
+        "gorsel": "/img/gercek-branda-birgen.webp",
+        "yazi": "Baskılara git",
+        "adres": "/baski/"
+      },
+      {
+        "gorsel": "/img/yon-wc-harfler.webp",
+        "yazi": "Hazır ürünlere git",
+        "adres": "/yonlendirme-tabelalari/"
+      }
+    ],
+    "bolum1": {
+      "gorsel": "/img/baski-yakin.webp",
+      "gorsel_aciklama": "Mimaki makinede baskı yakın çekim",
+      "baslik": "GREENGUARD Gold sertifikalı mürekkep",
+      "metin": "Japonya'dan orijinal Mimaki mürekkebi kullanıyoruz. GREENGUARD Gold sertifikası, düşük kimyasal salınımı belgeler; baskılarımız ofis, okul ve çocuk odası gibi iç mekânlarda güvenle kullanılır.",
+      "metin2": "[Atölyemizi tanıyın](/hakkimizda/)"
+    },
+    "atolye_video": {
+      "kapak": "/img/atolye-video-poster.webp",
+      "video": "/img/atolye.mp4",
+      "goster": true
+    },
+    "bolum2": {
+      "gorsel": "/img/pirinc-uretim-2.webp",
+      "gorsel_aciklama": "Kadıköy atölyemizde üretilen pirinç tabela parçaları",
+      "baslik": "Atölyemizden",
+      "metin": "Baskı, kesim ve paketleme aynı çatı altında, Kadıköy'de yapılır. Dosyanızı baskıdan önce kontrol eder, bir sorun görürsek size haber veririz.",
+      "metin2": "Sorunuz olursa [WhatsApp'tan yazın](https://wa.me/905325237364) ya da +90 532 523 73 64'ü arayın."
+    },
+    "seo_metin": "IstanbulPrintLab, Kadıköy'deki atölyesinde folyo, sticker, branda, afiş, poster, foreks, roll-up, kartvizit, davetiye, DTF ve duvar kağıdı basar. Sitede ölçünüzü yazıp fiyatı anında görür, dosyanızı yükleyip sepete ekler ve tek seferde ödersiniz.",
+    "seo_devam": "Baskılarımızda Japonya'dan orijinal Mimaki mürekkebi kullanıyoruz; mürekkebimiz GREENGUARD Gold sertifikalıdır, bu yüzden ofis, okul ve çocuk odası gibi iç mekânlarda da güvenle kullanılır. Her dosya baskıdan önce kontrol edilir. Standart işler 1–2 iş gününde kargoya verilir; kargoyla gönderilen siparişlerde KDV dahil 3.000 ₺ ve üzerinde kargo ücretsizdir. Türkiye'nin her yerine ve yurt dışına gönderiyoruz. Ölçü alma ve uygulama gerektiren mağaza, fuar ve cephe işleri için teklif alabilirsiniz."
+  },
   "seo_baslik": "Kadıköy Dijital Baskı, Sticker ve Etiket | IstanbulPrintLab",
   "seo_aciklama": "Hızlı baskı İstanbul: sticker, etiket, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş günü içinde hazır. Fiyatı hesaplayın.",
   "ust_baslik": "İstanbul'da hızlı dijital baskı",

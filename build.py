@@ -283,7 +283,9 @@ def baski_koleksiyon():
     import koleksiyon as K
     F = js('siparis/src/fiyatlar.json')['urunler']
     A = js('content/anasayfa.json')
-    liste = [(d['kod'], d['yol'], d['ad']) for d in (A.get('urun_dugmeleri') or [dict(kod=k, yol=y, ad=a) for k, y, a in DUGMELER]) if d.get('goster') is not False and d.get('kod') in F and d.get('tur') != 'sayfa']
+    UD = A.get('urun_dugmeleri') or [dict(kod=k, yol=y, ad=a) for k, y, a in DUGMELER]
+    liste = [(d['kod'], d['yol'], d['ad']) for d in UD if d.get('goster') is not False and d.get('kod') in F and d.get('tur') != 'sayfa']
+    UD_SIRA = {d.get('kod'): j for j, d in enumerate(UD)}  # kart kapak fotoğrafı panelde ana sayfa > ürün kartları > Kart fotoğrafı alanından değişir
     if 'roll-up-baski' in F and sayfa_var('/roll-up-baski/'):
         liste.append(('roll-up-baski', '/roll-up-baski/', 'Roll-up'))
     kartlar = []
@@ -291,7 +293,8 @@ def baski_koleksiyon():
     for i, (kod, yol, ad) in enumerate(liste):
         if not sayfa_var(yol):
             continue
-        ilk = '/img/urun/%s-720.jpg' % kod if os.path.exists('site/img/urun/%s-720.jpg' % kod) else ''
+        ozel = (UD[UD_SIRA[kod]].get('gorsel') or '').strip() if kod in UD_SIRA else ''
+        ilk = ozel if ozel.startswith('/img/') and os.path.exists('site' + ozel) else ('/img/urun/%s-720.jpg' % kod if os.path.exists('site/img/urun/%s-720.jpg' % kod) else '')
         gorseller = K.sayfa_gorselleri('site', yol, ilk)
         if not gorseller:
             continue
@@ -304,7 +307,8 @@ def baski_koleksiyon():
         et['kargo'] = ['yok' if F[kod].get('kargo_yok') else 'var']
         et['tur'] = ['baski']
         etiketler.append(et)
-        kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et))
+        ipl = 'anasayfa|' + json.dumps(['urun_dugmeleri', UD_SIRA[kod], 'gorsel'], ensure_ascii=False) if kod in UD_SIRA and A.get('urun_dugmeleri') else ''
+        kartlar.append(K.kart(i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et, ipl))
         TUM_KARTLAR.append((i, ad, yol, gorseller, fiyat_html, sayi, URUN_GORSEL_ALT.get(kod, ad), not_, et))
         ARAMA_URUNLER.append({'ad': ad, 'adres': yol, 'gorsel': gorseller[0], 'fiyat': re.sub(r'^([\d.,]+ ₺)', r"\1'den başlayan", re.sub(r"'den$", '', fy)) if fy else '', 'f': {k: v for k, v in et.items()}})
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Baskı</div>\n' + K.sayfa(

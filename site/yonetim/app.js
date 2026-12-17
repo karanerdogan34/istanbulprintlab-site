@@ -1740,6 +1740,31 @@ const SEMA = {
   },
   anasayfa: {
     metin: [
+      // Yeni ana sayfa (G&W düzeni, 17 Ara 2026): bütün bölümler content/anasayfa.json → yeni_ana
+      { yol: ['yeni_ana', 'slaytlar'], ad: 'En üstteki kayan bölüm (slaytlar)', tip: 'liste', oge: 'kart', ogeAd: 'Slayt', baslikAlan: 'baslik',
+        ipucu: 'İlk slaytın videosu “Sayfa ayarları › En üstteki video” bölümünden değişir. Diğer slaytlarda iki fotoğraf yan yana görünür (telefonda biri).',
+        alanlar: [['gorsel', 'Sol fotoğraf', 'gorsel'], ['gorsel2', 'Sağ fotoğraf', 'gorsel'], ['baslik', 'Başlık', 'satir', true], ['metin', 'Kısa yazı', 'uzun'],
+          ['dugme', 'Düğme yazısı', 'satir'], ['adres', 'Düğmeye basınca gidilecek adres (ör. /baski/)', 'adres'], ['goster', 'Sitede göster', 'anahtar']] },
+      { yol: ['yeni_ana', 'one_cikan_baslik'], ad: 'Öne çıkan baskılar başlığı', tip: 'satir' },
+      { yol: ['yeni_ana', 'tumunu_gor'], ad: '“Tümünü gör” bağlantı yazısı', tip: 'satir' },
+      { yol: ['yeni_ana', 'kisa_baslik'], ad: 'Kısa tanıtım başlığı', tip: 'satir' },
+      { yol: ['yeni_ana', 'kisa_metin'], ad: 'Kısa tanıtım yazısı', tip: 'paragraf' },
+      { yol: ['yeni_ana', 'iki_kart'], ad: 'İki büyük fotoğraflı bağlantı', tip: 'liste', oge: 'kart', ogeAd: 'Kart', baslikAlan: 'yazi',
+        alanlar: [['gorsel', 'Fotoğraf', 'gorsel'], ['yazi', 'Fotoğrafın üstündeki yazı', 'satir', true], ['adres', 'Basınca gidilecek adres', 'adres'], ['goster', 'Sitede göster', 'anahtar']] },
+      { yol: ['yeni_ana', 'bolum1', 'gorsel'], ad: 'Mürekkep bölümü: fotoğraf', tip: 'gorsel', klasor: 'anasayfa' },
+      { yol: ['yeni_ana', 'bolum1', 'gorsel_aciklama'], ad: 'Mürekkep bölümü: fotoğraf açıklaması', tip: 'satir' },
+      { yol: ['yeni_ana', 'bolum1', 'baslik'], ad: 'Mürekkep bölümü: başlık', tip: 'satir' },
+      { yol: ['yeni_ana', 'bolum1', 'metin'], ad: 'Mürekkep bölümü: yazı', tip: 'paragraf' },
+      { yol: ['yeni_ana', 'bolum1', 'metin2'], ad: 'Mürekkep bölümü: ikinci satır (bağlantı)', tip: 'paragraf' },
+      { yol: ['yeni_ana', 'atolye_video', 'kapak'], ad: 'Atölye videosu: kapak fotoğrafı', tip: 'gorsel', klasor: 'anasayfa' },
+      { yol: ['yeni_ana', 'atolye_video', 'goster'], ad: 'Atölye videosunu göster', tip: 'anahtar' },
+      { yol: ['yeni_ana', 'bolum2', 'gorsel'], ad: 'Atölyemizden bölümü: fotoğraf', tip: 'gorsel', klasor: 'anasayfa' },
+      { yol: ['yeni_ana', 'bolum2', 'gorsel_aciklama'], ad: 'Atölyemizden bölümü: fotoğraf açıklaması', tip: 'satir' },
+      { yol: ['yeni_ana', 'bolum2', 'baslik'], ad: 'Atölyemizden bölümü: başlık', tip: 'satir' },
+      { yol: ['yeni_ana', 'bolum2', 'metin'], ad: 'Atölyemizden bölümü: yazı', tip: 'paragraf' },
+      { yol: ['yeni_ana', 'bolum2', 'metin2'], ad: 'Atölyemizden bölümü: ikinci satır', tip: 'paragraf' },
+      { yol: ['yeni_ana', 'seo_metin'], ad: 'Alttaki tanıtım yazısı', tip: 'paragraf' },
+      { yol: ['yeni_ana', 'seo_devam'], ad: 'Alttaki tanıtım yazısı (Devamını göster)', tip: 'paragraf' },
       { yol: ['ust_baslik'], ad: 'Üst yazı', tip: 'satir' },
       { yol: ['buyuk_baslik'], ad: 'Büyük başlık (satır satır)', tip: 'liste', oge: 'metin', ogeAd: 'Satır', enAz: 1 },
       { yol: ['giris'], ad: 'Giriş yazısı', tip: 'paragraf' },
@@ -4308,6 +4333,7 @@ async function gvAc(o, d) {
     if (!al) return bildir('Bu alan panelde bulunamadı.');
     if (alId === 'iletisim') return git({ ad: 'album', id: 'iletisim' });
     if (alId === 'gorunum' && yol[0] === 'ust_serit') return seritDuzenle();
+    if (alId === 'gorunum' && yol[0] === 'hero') return heroDuzenle();
     // En uzun eşleşen alan tanımı
     for (let n = yol.length; n >= 1; n--) {
       const def = yolDef(al, yol.slice(0, n));
