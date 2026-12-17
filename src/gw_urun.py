@@ -42,7 +42,8 @@ body.uf section.pdp .conf h1{margin-top:0!important}
 body.uf section.pdp .hs-fiyat b{font-size:22.72px}
 body.uf section.pdp .hs-btn .ana{display:none}
 body.uf section.pdp .hs-btn .ikinci{background:none!important;border:0!important;padding:0!important;margin:0!important;display:inline!important;min-height:0;color:#3E5843;text-decoration:underline;text-underline-offset:3px;font-size:15px;box-shadow:none}
-body.uf .gwu-cizgi{border:0;border-top:1px solid #ACB8AA;margin:18px 0}
+body.uf .gwu-cizgi{border:0;border-top:1px solid #ACB8AA;margin:0}
+body.uf .sp-cerceve{margin-top:0!important}
 body.uf .gwu-teslim{display:flex;gap:12px;align-items:flex-start;margin:18px 0 6px;font-size:15px;line-height:1.5}
 body.uf .gwu-teslim svg{flex:0 0 auto;margin-top:1px}
 body.uf .gwu-acik{margin-top:22px;border-top:1px solid #ACB8AA}

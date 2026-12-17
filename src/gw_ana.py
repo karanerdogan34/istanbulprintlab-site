@@ -174,13 +174,13 @@ def _slayt(V):
             kt = x.get('gorsel2') or x.get('kapak_telefon') or kapak
             out.append('<div class="gwa-sl gwa-sl-vid" role="group" aria-label="%d / %d"><div class="gwa-cift gwa-vid">'
                        '<picture><source media="(max-width:767.98px)" srcset="%s" width="576" height="720">'
-                       '<img src="%s" alt="" %s width="1280" height="720" data-ipl="gorunum|[&quot;hero&quot;]"></picture>'
+                       '<img src="%s" alt="%s" %s width="1280" height="720" data-ipl="gorunum|[&quot;hero&quot;]"></picture>'
                        '<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="%s" data-src-tel="%s"></video></div>' % (
-                           i + 1, len(S), E(_img(kt)), E(_img(kapak)), yukle, E(_img(x['video'])), E(_img(x.get('video_telefon') or x['video']))) + yazi)
+                           i + 1, len(S), E(_img(kt)), E(_img(kapak)), E(x.get('baslik', '')), yukle, E(_img(x['video'])), E(_img(x.get('video_telefon') or x['video']))) + yazi)
             continue
         g2 = x.get('gorsel2') or x.get('gorsel')
-        out.append('<div class="gwa-sl" role="group" aria-label="%d / %d"><div class="gwa-cift"><img src="%s" alt="" %s width="1200" height="1000">'
-                   '<img src="%s" alt="" loading="lazy" width="1200" height="1000"></div>' % (i + 1, len(S), E(_img(x.get('gorsel'))), yukle, E(_img(g2))) + yazi)
+        out.append('<div class="gwa-sl" role="group" aria-label="%d / %d"><div class="gwa-cift"><img src="%s" alt="%s" %s width="1200" height="1000">'
+                   '<img src="%s" alt="%s" loading="lazy" width="1200" height="1000"></div>' % (i + 1, len(S), E(_img(x.get('gorsel'))), E(x.get('baslik', '')), yukle, E(_img(g2)), E(x.get('baslik', ''))) + yazi)
     out.append('<button type="button" class="gwa-ok sol" aria-label="Önceki slayt">%s</button><button type="button" class="gwa-ok sag" aria-label="Sonraki slayt">%s</button>' % (OK_SOL, OK_SAG))
     out.append('<div class="gwa-nok">%s</div></section>' % ''.join('<button type="button" aria-label="Slayt %d"></button>' % (i + 1) for i in range(len(S))))
     return ''.join(out)
@@ -248,10 +248,10 @@ def uygula(dist):
         '<div class="gwa-ray" id="gwa-ray1">%s</div></section>' % (E(V.get('one_cikan_baslik', 'Öne çıkan baskılar')), E(V.get('tumunu_gor', 'Tümünü gör')), OK_SOL, OK_SAG, ''.join(kartlar)),
         ('<section class="wrap gwa-bolum"><div class="gwa-kisa"><h2>%s</h2><p>%s</p></div></section>' % (E(V['kisa_baslik']), m2h(V.get('kisa_metin', '')))) if V.get('kisa_baslik') else '',
         ('<section class="wrap gwa-bolum"><div class="gwa-iki">%s</div></section>' % ''.join(
-            '<a href="%s"><img src="%s" alt="" loading="lazy" %s><span>%s</span></a>' % (E(k.get('adres') or '/'), E(_img(k.get('gorsel'))), _boyut(k.get('gorsel'), (1200, 900)), E(k.get('yazi', ''))) for k in iki)) if iki else '',
+            '<a href="%s"><img src="%s" alt="%s" loading="lazy" %s><span>%s</span></a>' % (E(k.get('adres') or '/'), E(_img(k.get('gorsel'))), E(k.get('yazi', '')), _boyut(k.get('gorsel'), (1200, 900)), E(k.get('yazi', ''))) for k in iki)) if iki else '',
         yorum_html,
         _gm(V.get('bolum1')),
-        ('<div class="gwa-video"><img src="%s" alt="" loading="lazy" width="1280" height="720"><video data-src="%s" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>' % (
+        ('<div class="gwa-video"><img src="%s" alt="Kadıköy\'deki atölyemizde baskı" loading="lazy" width="1280" height="720"><video data-src="%s" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>' % (
             E(_img(vid.get('kapak'))), E(_img(vid.get('video'))))) if vid.get('video') and vid.get('goster', True) is not False else '',
         _gm(V.get('bolum2'), True),
         _bolum_seo(h1, sss.group(0) if sss else '', V),

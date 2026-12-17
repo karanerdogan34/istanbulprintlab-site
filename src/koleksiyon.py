@@ -221,7 +221,7 @@ def kart(sira, ad, adres, gorseller, fiyat_html, fiyat_sayi, alt, not_='', etike
             else:
                 imgs.append('<img class="on" src="%s" alt="%s" %s decoding="async" width="600" height="600"%s>' % (E(g), E(alt), yukle, (' data-ipl="%s"' % E(ipl)) if ipl else ''))
         else:
-            imgs.append('<img data-src="%s" alt="" decoding="async" width="600" height="600"%s>' % (E(g), (' data-ipl="%s"' % E(harita[g])) if g in harita else ''))
+            imgs.append('<img data-src="%s" alt="%s" decoding="async" width="600" height="600"%s>' % (E(g), E(alt or ad), (' data-ipl="%s"' % E(harita[g])) if g in harita else ''))
     oklar = ''
     if len(gorseller) > 1:
         oklar = ('<button type="button" class="kol-ok sol" aria-label="%s: önceki fotoğraf">%s</button>'

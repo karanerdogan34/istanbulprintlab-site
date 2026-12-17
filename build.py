@@ -309,7 +309,7 @@ def hazir_urunler():
                '<div class="sp-cerceve"><iframe data-sp src="/siparis/%s/?gomulu=1" title="Seçin ve sipariş verin"></iframe><noscript><p><a class="btn" href="/siparis/%s/">Sipariş ver</a></p></noscript></div>\n'
                '</div>\n</section>') % (E(u['ad']), cizim, E(u['ad']), E(HAZIR_GRUP_TEKIL.get(u.get('grup'), 'Hazır ürün')), E(u['ad']), E(u.get('aciklama', '')), HAZIR_CSS, kod, kod)
         yaz('%s/%s/index.html' % (DIST, kod), kabuk(sablon, '/%s/' % kod, '%s | IstanbulPrintLab' % u['ad'],
-            '%s: %s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % (u['ad'], u.get('olcu', '')), u['ad'], ana))
+            (lambda d: d if len(d) <= 160 else '%s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % u['ad'])('%s: %s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % (u['ad'], u.get('olcu', ''))), u['ad'], ana))
         n += 1
     return n
 
@@ -341,7 +341,7 @@ def hazir_koleksiyon():
                       ('Üzerine kendi logomuzu bastırabilir miyiz?', 'Evet. Sipariş sırasında “Kendi logonuz / tasarımınız” seçeneğini seçip logonuzu yükleyin. Baskıdan önce kontrol ederiz.'),
                       ('Ne zaman kargoya verilir?', 'Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir.')],
         K.filtre_paneli(filtre, etiketler))
-    yaz('%s/hazir-urunler/index.html' % DIST, kabuk(oku('site/afis-baski/index.html'), '/hazir-urunler/', 'Hazır Ürünler: Yönlendirme Levhaları ve Bayrak Tabelalar | IstanbulPrintLab',
+    yaz('%s/hazir-urunler/index.html' % DIST, kabuk(oku('site/afis-baski/index.html'), '/hazir-urunler/', 'Hazır Ürünler: Levha ve Bayrak Tabela | IstanbulPrintLab',
         'Yönlendirme levhaları, bayrak tabelalar ve ışıklı bayrak tabelalar. Rengi ve yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.', 'Hazır ürünler', ana))
     sm = oku('%s/sitemap.xml' % DIST)
     ek = ''.join('  <url><loc>https://www.istanbulprintlab.com/%s/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>\n' % k

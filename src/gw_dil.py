@@ -36,6 +36,7 @@ RTL_EK = ('<style id="gw-rtl">html[dir=rtl] body.uf,html[dir=rtl] body.uf h1,htm
 
 
 DIS_EK = ('<style id="gw-dis">'
+          'body.uf .gw-ara-btn{display:none!important}'  # arama Türkçe ürünleri bulur; yabancı dilde gösterilmez
           'body.uf .topbar .gw-msj{align-items:center}'
           # yabancı dil menüsü düz bağlantılardan oluşur (Türkçedeki açılır menü yok): uzun adlar iki satıra kırılmasın
           'body.uf header.site .nav>a{white-space:nowrap}body.uf header.site .nav{min-width:0;overflow:hidden}'
