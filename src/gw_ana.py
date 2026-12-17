@@ -39,6 +39,9 @@ CSS = """<style id="gwa-css">
 .gwa-cift img{width:100%;height:100%;object-fit:cover;display:block}
 .gwa-vid{display:block;position:relative}.gwa-vid picture,.gwa-vid video{position:absolute;inset:0;width:100%;height:100%}
 .gwa-vid video{object-fit:cover;object-position:50% 45%;display:block;opacity:0;transition:opacity .4s ease}.gwa-vid video.oynuyor{opacity:1}
+.gwa-vid video,.gwa-vid img{filter:brightness(1.28) saturate(1.08) contrast(1.04)}
+.gwa-sl-vid .gwa-yazi{background:radial-gradient(ellipse 46% 52% at 50% 50%,rgba(0,0,0,.34),rgba(0,0,0,0) 100%)}
+body.uf .gwa-sl-vid .gwa-yazi h2,.gwa-sl-vid .gwa-yazi p{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 18px rgba(0,0,0,.5)}
 .gwa-yazi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.32));color:#FEFBF4}
 body.uf .gwa-yazi h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size:48px;line-height:1.15;margin:0 0 10px;color:#FEFBF4;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .gwa-yazi p{margin:0 0 22px;font-size:17px;max-width:560px}
@@ -95,7 +98,7 @@ body.uf .gwa-yazi h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size
 .gwa-seo .ac{max-height:0;overflow:hidden;transition:max-height .4s ease}
 .gwa-seo.acik .ac{max-height:2400px}
 .gwa-seo button{font:inherit;background:none;border:0;padding:0;margin-top:10px;color:#3E5843;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (max-width:767.98px){.gwa-yazi{background:rgba(0,0,0,.5)}.gwa-slayt .gwa-ok{top:auto;bottom:6px;transform:none;width:38px;height:38px}.gwa-cift{aspect-ratio:.8/1;grid-template-columns:1fr}.gwa-cift img+img{display:none}.gwa-vid video{object-position:50% 50%}body.uf .gwa-yazi h2{font-size:32px}.gwa-yorum{padding:0 0 56px}.gwa-yorum .gwa-ok{top:auto;bottom:0;transform:none}.gwa-yorum .gwa-ok.sol{left:calc(50% - 46px)}.gwa-yorum .gwa-ok.sag{right:calc(50% - 46px)}.gwa-yr blockquote{font-size:21px}}
+@media (max-width:767.98px){.gwa-yazi{background:rgba(0,0,0,.5)}.gwa-slayt .gwa-ok{top:auto;bottom:6px;transform:none;width:38px;height:38px}.gwa-cift{aspect-ratio:.8/1;grid-template-columns:1fr}.gwa-cift img+img{display:none}.gwa-vid video{object-position:50% 50%}.gwa-sl-vid .gwa-yazi{background:radial-gradient(ellipse 75% 40% at 50% 50%,rgba(0,0,0,.38),rgba(0,0,0,0) 100%)}body.uf .gwa-yazi h2{font-size:32px}.gwa-yorum{padding:0 0 56px}.gwa-yorum .gwa-ok{top:auto;bottom:0;transform:none}.gwa-yorum .gwa-ok.sol{left:calc(50% - 46px)}.gwa-yorum .gwa-ok.sag{right:calc(50% - 46px)}.gwa-yr blockquote{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.gwa-sl.on,.gwa-yr.on{animation:none}.gwa-vid video{display:none}.gwa-iki img{transition:none}.gwa-seo .ac{transition:none}}
 </style>"""
 
@@ -126,7 +129,7 @@ def _slayt():
         if a == 'VIDEO':
             # Masaüstü 16:9 video (2.4:1 kırpılır), telefonda ellerin göründüğü dikey kesit (576x720). Kapak görseli hemen görünür;
             # video yalnız slayt açıkken oynar, hareket azaltma / veri tasarrufu açıksa hiç yüklenmez.
-            out.append('<div class="gwa-sl" role="group" aria-label="%d / %d"><div class="gwa-cift gwa-vid">'
+            out.append('<div class="gwa-sl gwa-sl-vid" role="group" aria-label="%d / %d"><div class="gwa-cift gwa-vid">'
                        '<picture><source media="(max-width:767.98px)" srcset="/img/hero/poster-acma-dikey-kapak.webp" width="576" height="720">'
                        '<img src="/img/hero/poster-acma-kapak.webp" alt="" %s width="1280" height="720"></picture>'
                        '<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/img/hero/poster-acma.mp4" data-src-tel="/img/hero/poster-acma-dikey.mp4"></video></div>'
