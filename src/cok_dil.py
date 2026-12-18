@@ -14,9 +14,9 @@ LD_RE = re.compile(r'"(name|text|description|headline|alternateName|caption)":\s
 KOD_GIBI = re.compile(r'[{}=<>]|^[\w.#\-\[\]:()]+$|^\s*$|https?:|^/(?! )')
 KENAR = re.compile(r'^(\s*)(.*?)(\s*)$', re.S)
 # yapılandırma (fiyat dosyası) içindeki görünen metinler
-CFG_RE = re.compile(r'"(ad|not|uyari|b|m|aciklama|ozel_mesaj|lamNot|malzeme_baslik|kargo_metni|mesaj)":\s*"((?:[^"\\]|\\.)*)"')
+CFG_RE = re.compile(r'"(ad|not|uyari|b|m|aciklama|olcu|ozel_mesaj|lamNot|malzeme_baslik|kargo_metni|mesaj)":\s*"((?:[^"\\]|\\.)*)"')
 # "chips" ve duvar kağıdı uygulama adımları (tutkalli / tutkalli_agir / yapiskanli) metin dizileridir
-CHIPS_RE = re.compile(r'"(chips|tutkalli|tutkalli_agir|yapiskanli)":\s*\[((?:\s*"(?:[^"\\]|\\.)*",?)*)\]')
+CHIPS_RE = re.compile(r'"(chips|renkler|tutkalli|tutkalli_agir|yapiskanli)":\s*\[((?:\s*"(?:[^"\\]|\\.)*",?)*)\]')
 KELIME_IZIN = {'adet', 'laminasyon', 'kuşgözü', 'kesim'}  # HTML parçası içindeki küçük harfli kelimeler
 JS_KELIME_IZIN = {'kuşgözü'}  # tek başına JS metni olarak çevrilebilecekler ('adet', 'laminasyon' kod anahtarıdır, çevrilmez)
 TEK_KELIME = re.compile(r'^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+$')

@@ -1303,6 +1303,7 @@ def main():
     import gw_dil
     print('G&W yabancı dil ana sayfa:', gw_dil.ana(DIST))
     print('G&W yabancı dil (tema, ürün sayfası):', gw_dil.tema(DIST), gw_dil.urun(DIST))
+    print('Yabancı dil hazır ürün sayfaları (fiyat, kırıntı):', gw_dil.hazir(DIST))
     panel_isaret.uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
     import ceviriler_en
     print('Panelden düzeltilen yabancı dil yazısı (İngilizce kaynaklı) uygulanan sayfa:', ceviriler_en.uygula(DIST))

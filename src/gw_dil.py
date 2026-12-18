@@ -237,3 +237,45 @@ def ana(dist):
         open(p, 'w', encoding='utf-8').write(s2)
         n += 1
     return n
+
+
+# ---- yabancı dil hazır ürün sayfaları: fiyat şeridi ve kırıntı yolu ----
+BIRIM_ADET = {'en': 'piece', 'de': 'Stück', 'fr': 'pièce', 'es': 'unidad', 'it': 'pezzo',
+              'ru': 'шт.', 'ar': 'قطعة', 'fa': 'عدد', 'ur': 'عدد'}
+
+
+def hazir(dist, carpan=1.2):
+    """Hazır ürünlerin yabancı dil sayfalarında fiyat yurt dışı fiyatıdır (KDV hariç TL x1,2, KDV yok)
+    ve kırıntı yolundaki ürün adı ile 'hazır ürünler' bağlantısı o dile çevrilir."""
+    import cok_dil as K
+    yollar = K.hazir_yollar()
+    if not yollar:
+        return 0
+    EN = K.sozluk('en')
+    n = 0
+    for dil in DILLER:
+        C = EN if dil == 'en' else dict(EN, **K.sozluk(dil))
+        for kod, yol in yollar.items():
+            yer = os.path.join(dist, dil, yol, 'index.html')
+            if not os.path.exists(yer):
+                continue
+            s = open(yer, encoding='utf-8').read()
+
+            def fiyat(m):
+                tl = float(m.group(1).replace('.', '').replace(',', '.')) * carpan
+                return ('<p class="hs-fiyat"><b><span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span></b> / %s'
+                        % (tl, K._sayi(tl, dil), BIRIM_ADET.get(dil, 'piece')))
+            s2 = re.sub(r'<p class="hs-fiyat"><b>([\d.,]+) ₺</b>\s*\+ KDV\s*/ adet', fiyat, s, 1)
+            # kırıntı yolu: hazır ürünler bağlantısı ve ürün adı
+            s2 = s2.replace('href="/hazir-urunler/"', 'href="/%s/#hizmetler"' % dil)
+            # üzerinde Türkçe yazı olan ürün çizimi yabancı dillerde İngilizce yazılısıyla değişir
+            s2 = s2.replace('/img/urun/hazir/%s-' % kod, '/img/urun/hazir/yabanci/%s-' % kod)
+
+            def kirinti(m):
+                ad = m.group(1).strip()
+                return '/ %s</div>' % (C.get(ad) or ad)
+            s2 = re.sub(r'/ ([^<>/]+)</div>', kirinti, s2, 1)
+            if s2 != s:
+                open(yer, 'w', encoding='utf-8').write(s2)
+                n += 1
+    return n
