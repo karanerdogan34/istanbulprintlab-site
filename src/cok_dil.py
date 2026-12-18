@@ -291,13 +291,15 @@ def uret(dist, diller_, yerel, rtl_css):
             if kodu in HZ:   # /siparis/<kod>/ çerçevesi bu dilin panelini açsın
                 s = s.replace('src="/siparis/%s/' % kodu, 'src="/%s/siparis/%s/' % (dil, kodu))
             yol = '/' + k.replace('index.html', '')
+            # hazır ürünlerin yabancı dildeki adresi çevrilmiş slug; kanonik ve og:url buna işaret etmeli
+            oz_yol = ('/%s/' % HZ[kodu]) if kodu in HZ else yol
             # dil, yön, dil değişkeni
             s = re.sub(r'<html lang="tr"', '<html lang="%s" dir="%s"' % (dil, yon), s, count=1)
             s = s.replace('<head>', '<head>\n<script>window.IPL_DIL=%s;window.IPL_YEREL=%s;</script>' % (json.dumps(dil), json.dumps(yerel.get(dil, 'en-GB'))), 1)
             if yon == 'rtl':
                 s = s.replace('</head>', rtl_css + '</head>', 1)
             # adresler: kendi adresi, panel ve ödeme bu dilde; karşılığı olan sayfalara o dilin sayfası
-            s = s.replace('href="%s%s"' % (SITE, yol), 'href="%s/%s%s"' % (SITE, dil, yol)).replace('content="%s%s"' % (SITE, yol), 'content="%s/%s%s"' % (SITE, dil, yol))
+            s = s.replace('href="%s%s"' % (SITE, yol), 'href="%s/%s%s"' % (SITE, dil, oz_yol)).replace('content="%s%s"' % (SITE, yol), 'content="%s/%s%s"' % (SITE, dil, oz_yol))
             s = s.replace("'/siparis/'+", "'/%s/siparis/'+" % dil).replace('src="/odeme/odeme.js"', 'src="/%s/odeme/odeme.js"' % dil)
             s = yalniz_tr_temizle(s)
             # panel özetindeki adet birimi ve KVKK bağlantı yazısı (JS içinde kaldığı için sözlükten geçmiyordu)
