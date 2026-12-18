@@ -1301,6 +1301,7 @@ def main():
     import gw_ana
     print('G&W ana sayfa:', gw_ana.uygula(DIST))
     import gw_dil
+    print('G&W yabancı dil ana sayfa:', gw_dil.ana(DIST))
     print('G&W yabancı dil (tema, ürün sayfası):', gw_dil.tema(DIST), gw_dil.urun(DIST))
     panel_isaret.uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
     import ceviriler_en

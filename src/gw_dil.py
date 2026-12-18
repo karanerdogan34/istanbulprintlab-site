@@ -128,3 +128,110 @@ def urun(dist):
             open(p, 'w', encoding='utf-8').write(s)
             n += 1
     return n
+
+
+# ---- yabancı dil ana sayfası: Türkçedeki yeni (G&W) ana sayfa düzeni ----
+# Yabancı sayfaya özel bölümler (butik vitrin, İstanbul ziyareti, ülke kargo, o dilin Google yorumları)
+# eski gövdeden alınır, yeni gövdeye taşınır; böylece ulke_kargo/yorum adımları yeniden çalıştırılmak zorunda kalmaz.
+OZEL = ('butik', 'istanbul-ziyaret', 'kargo-ulkeler', 'google-yorumlar')
+
+
+def _bolum(govde, kimlik):
+    m = re.search(r'<section[^>]*\bid="%s".*?</section>\n?' % re.escape(kimlik), govde, re.S)
+    return m.group(0) if m else ''
+
+
+# koleksiyon kartlarındaki "X ₺'den başlayan / m²" yazısı: yurt dışı fiyatı (KDV hariç TL x1,2, KDV yok)
+BIRIM = {'m²': dict(en='m²', de='m²', fr='m²', es='m²', it='m²', ru='м²', ar='م²', fa='مترمربع', ur='م²'),
+         'metre': dict(en='metre', de='Meter', fr='mètre', es='metro', it='metro', ru='метр', ar='متر', fa='متر', ur='میٹر'),
+         'tabaka': dict(en='sheet', de='Bogen', fr='feuille', es='hoja', it='foglio', ru='лист', ar='لوح', fa='ورق', ur='شیٹ'),
+         'adet': dict(en='piece', de='Stück', fr='pièce', es='unidad', it='pezzo', ru='шт.', ar='قطعة', fa='عدد', ur='عدد')}
+
+
+def _kol_fiyat(g, dil, carpan=1.2):
+    import cok_dil as K
+
+    def f(m):
+        tl = float(m.group(1).replace('.', '').replace(',', '.')) * carpan
+        birim = m.group(2)
+        ek = (' / ' + BIRIM[birim][dil]) if birim in BIRIM else ''
+        return ('<span class="kol-fiyat">%s<span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span>%s</span>'
+                % (K.ONEK.get(dil, ''), tl, K._sayi(tl, dil), ek))
+    # Türkçe kaynakta "<small>+ KDV</small>" vardır; yurt dışında KDV yok, o parça atılır
+    return re.sub(r'<span class="kol-fiyat">([\d.,]+) ₺(?:&#x27;|\')den başlayan\s*(?:<small\b.*?</small>)?\s*(?:/\s*([^<]*?))?\s*</span>', f, g, flags=re.S)
+
+
+def ana(dist):
+    """Türkçe ana sayfadaki yeni düzeni çevirip yabancı dil ana sayfalarına uygular."""
+    import cok_dil as K
+    tr = open(os.path.join(dist, 'index.html'), encoding='utf-8').read()
+    if 'id="gwa-css"' not in tr:
+        return 0
+    a = tr.find('<main'); a = tr.find('>', a) + 1; b = tr.find('</main>', a)
+    kaynak = tr[a:b]
+    bas = ''.join(re.findall(r'<style id="(?:gwa-css|kol-css)">.*?</style>', tr, re.S))
+    son = ''.join(re.findall(r'<script id="(?:gwa-js|kol-js)">.*?</script>', tr, re.S))
+    harita = K._tr_en_haritasi(dist)
+    for kod, yol in K.hazir_yollar().items():
+        harita.setdefault('/%s/' % kod, '/en/%s/' % yol)
+    import diller
+    EN = K.sozluk('en')
+    n = 0
+    for dil in DILLER:
+        p = os.path.join(dist, dil, 'index.html')
+        if not os.path.exists(p):
+            continue
+        s = open(p, encoding='utf-8').read()
+        if 'id="gwa-css"' in s or '<body class="uf"' not in s:
+            continue
+        C = EN if dil == 'en' else dict(EN, **K.sozluk(dil))
+        ea = s.find('<main'); ea = s.find('>', ea) + 1; eb = s.find('</main>', ea)
+        if ea <= 0 or eb < 0:
+            continue
+        eski = s[ea:eb]
+        g = kaynak
+        g = re.sub(r'<a class="ukart"[^>]*\sdata-yalniz-tr[^>]*>.*?</a>\n?', '', g, flags=re.S)
+        g = K.yalniz_tr_temizle(g)
+        # Türkçe müşteri yorumları yabancı sayfada gösterilmez: o dilin kendi (çevrildiği belirtilen)
+        # Google yorumları bölümü eski gövdeden taşınır
+        g = re.sub(r'<section class="wrap gwa-bolum"><div class="gwa-yorum".*?</section>\n?', '', g, flags=re.S)
+        # yurt dışı fiyatları KDV'siz gösterilir: Türkçedeki "KDV dahildir" notu yabancı sayfada olmaz
+        g = re.sub(r'<p class="(?:gwa-kdv|kol-kdv)"[^>]*>.*?</p>\n?', '', g, flags=re.S)
+        g = re.sub(r'\s*Fiyatlarımıza KDV <span class="ayrk">dahildir<span class="ayr"[^>]*></span></span>\s*', ' ', g)
+        g = g.replace('Fiyatlarımıza KDV dahildir. ', '').replace('Fiyatlarımıza KDV dahildir.', '')
+        g = K.kart_fiyatlari(g, dil, C)
+        g = K.cevir(g, C)
+        g = _kol_fiyat(g, dil)
+        g = K.one_cikan_fiyatlari(g)
+
+        def bag(m):
+            yalin, _, ek = m.group(2).partition('#')
+            if yalin in K.ESLE_YABANCI:
+                h = K.ESLE_YABANCI[yalin]
+                return '%s="%s"' % (m.group(1), h if diller.yalniz_en(h, dil) else h.replace('/en/', '/%s/' % dil, 1))
+            if yalin in harita:
+                h = harita[yalin]
+                h = h if diller.yalniz_en(h, dil) else h.replace('/en/', '/%s/' % dil, 1)
+                return '%s="%s%s"' % (m.group(1), h, ('#' + ek) if ek else '')
+            if yalin == '/':
+                return '%s="/%s/%s"' % (m.group(1), dil, ('#' + ek) if ek else '')
+            return m.group(0)
+        g = re.sub(r'(href)="(/[^"]*)"', bag, g)
+        g = g.replace("'/siparis/'+", "'/%s/siparis/'+" % dil)
+        # yabancı sayfaya özel bölümler korunur
+        vitrin = _bolum(eski, 'butik')
+        if vitrin:
+            g = g.replace('<section class="wrap gwa-bolum" id="hizmetler"', vitrin + '<section class="wrap gwa-bolum" id="hizmetler"', 1)
+        tasi = ''.join(_bolum(eski, k) for k in OZEL[1:])
+        if tasi:
+            if '<section class="wrap" id="sss"' in g:
+                g = g.replace('<section class="wrap" id="sss"', tasi + '<section class="wrap" id="sss"', 1)
+            else:
+                g += tasi
+        s2 = s[:ea] + g + s[eb:]
+        if 'id="gwa-css"' not in s2:
+            s2 = s2.replace('</head>', bas + '\n</head>', 1)
+        s2 = s2.replace('</body>', son + '\n</body>', 1)
+        open(p, 'w', encoding='utf-8').write(s2)
+        n += 1
+    return n

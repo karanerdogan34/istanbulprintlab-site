@@ -1,0 +1,22 @@
+{
+ "_aciklama": "Hazır ürünlerin yabancı dil sayfa adresleri (tüm dillerde aynı İngilizce adres kullanılır, baskı ürünlerindeki gibi).",
+ "yollar": {
+  "kare-yonlendirme-levhasi-kucuk": "square-directional-sign-small",
+  "kare-yonlendirme-levhasi-buyuk": "square-directional-sign-large",
+  "dikdortgen-yonlendirme-levhasi": "rectangular-directional-sign",
+  "dikey-yonlendirme-levhasi": "vertical-directional-sign",
+  "yarim-yuvarlak-yonlendirme-levhasi": "half-round-directional-sign",
+  "yuvarlak-yonlendirme-levhasi": "round-directional-sign",
+  "kucuk-yuvarlak-bayrak-tabela": "small-round-blade-sign",
+  "kare-bayrak-tabela": "square-blade-sign",
+  "yuvarlak-bayrak-tabela-40": "round-blade-sign-40cm",
+  "yuvarlak-bayrak-tabela-60": "round-blade-sign-60cm",
+  "asma-magaza-tabelasi": "hanging-shop-sign",
+  "buyuk-asma-magaza-tabelasi": "large-hanging-shop-sign",
+  "kup-isikli-bayrak-tabela": "cube-illuminated-blade-sign",
+  "yuvarlak-isikli-bayrak-tabela-kucuk": "round-illuminated-blade-sign-small",
+  "yuvarlak-isikli-bayrak-tabela-orta": "round-illuminated-blade-sign-medium",
+  "kavisli-isikli-bayrak-tabela": "curved-illuminated-blade-sign",
+  "dikdortgen-isikli-bayrak-tabela": "rectangular-illuminated-blade-sign"
+ }
+}

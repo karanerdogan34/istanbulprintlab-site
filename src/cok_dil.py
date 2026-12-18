@@ -148,6 +148,12 @@ def sozluk(dil, kok='ceviri_tr'):
 SITE = 'https://www.istanbulprintlab.com'
 
 
+def hazir_yollar(kok='content'):
+    """Türkçe hazır ürün kodu -> yabancı dil adresi (tüm dillerde aynı)"""
+    y = os.path.join(kok, 'hazir_yabanci_yol.json')
+    return json.load(open(y, encoding='utf-8'))['yollar'] if os.path.exists(y) else {}
+
+
 def _tr_en_haritasi(dist):
     """Türkçe yol -> İngilizce yol (İngilizce sayfalardaki hreflang="tr" etiketinden)"""
     import glob
@@ -240,7 +246,11 @@ def uret(dist, diller_, yerel, rtl_css):
     diller: {kod: (ad, yon)} — 'en' dahil. Dönüş: {dil: çevirisi eksik metin sayısı}"""
     import glob, shutil
     harita = _tr_en_haritasi(dist)
+    HZ = hazir_yollar()
     kaynaklar = ['index.html', 'odeme/index.html'] + sorted(f[len(dist) + 1:] for f in glob.glob('%s/siparis/*/index.html' % dist))
+    kaynaklar += ['%s/index.html' % k for k in sorted(HZ) if os.path.exists(os.path.join(dist, k, 'index.html'))]
+    for k, y in HZ.items():  # başka sayfalardan gelen bağlantılar da yabancı adrese gitsin
+        harita.setdefault('/%s/' % k, '/en/%s/' % y)
     eksik = {}
     EN = sozluk('en')
     for dil, (ad, yon) in diller_.items():
@@ -248,7 +258,7 @@ def uret(dist, diller_, yerel, rtl_css):
         # Panelden yeni eklenen hesaplayıcılı ürünün adı bu dile (ya da İngilizceye) çevrilmemişse sayfası ve kartı bu dilde çıkmaz.
         gizli = set()
         for k in kaynaklar:
-            if k.startswith('siparis/'):
+            if k.startswith('siparis/') or k.replace('/index.html', '') in HZ:
                 t = re.search(r'<title>(.*?)</title>', open(os.path.join(dist, k), encoding='utf-8').read(), re.S)
                 if t and not C.get(html.unescape(t.group(1)).strip()):
                     gizli.add(k)
@@ -277,6 +287,9 @@ def uret(dist, diller_, yerel, rtl_css):
             s = cevir(s, C)
             if k == 'index.html':
                 s = one_cikan_fiyatlari(s)
+            kodu = k.replace('/index.html', '')
+            if kodu in HZ:   # /siparis/<kod>/ çerçevesi bu dilin panelini açsın
+                s = s.replace('src="/siparis/%s/' % kodu, 'src="/%s/siparis/%s/' % (dil, kodu))
             yol = '/' + k.replace('index.html', '')
             # dil, yön, dil değişkeni
             s = re.sub(r'<html lang="tr"', '<html lang="%s" dir="%s"' % (dil, yon), s, count=1)
@@ -307,7 +320,7 @@ def uret(dist, diller_, yerel, rtl_css):
             s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', s)
             if k == 'index.html':  # dil bağlantıları için Türkçe karşılığı
                 s = s.replace('</head>', '<link rel="alternate" hreflang="tr" href="%s/">\n</head>' % SITE, 1)
-            hedef = os.path.join(dist, dil, k)
+            hedef = os.path.join(dist, dil, (HZ[kodu] + '/index.html') if kodu in HZ else k)
             os.makedirs(os.path.dirname(hedef), exist_ok=True)
             open(hedef, 'w', encoding='utf-8').write(s)
         # ödeme betiği
