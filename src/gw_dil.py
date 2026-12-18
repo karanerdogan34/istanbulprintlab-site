@@ -247,6 +247,7 @@ BIRIM_ADET = {'en': 'piece', 'de': 'Stück', 'fr': 'pièce', 'es': 'unidad', 'it
 def hazir(dist, carpan=1.2):
     """Hazır ürünlerin yabancı dil sayfalarında fiyat yurt dışı fiyatıdır (KDV hariç TL x1,2, KDV yok)
     ve kırıntı yolundaki ürün adı ile 'hazır ürünler' bağlantısı o dile çevrilir."""
+    import glob
     import cok_dil as K
     yollar = K.hazir_yollar()
     if not yollar:
@@ -269,7 +270,9 @@ def hazir(dist, carpan=1.2):
             # kırıntı yolu: hazır ürünler bağlantısı ve ürün adı
             s2 = s2.replace('href="/hazir-urunler/"', 'href="/%s/#hizmetler"' % dil)
             # üzerinde Türkçe yazı olan ürün çizimi yabancı dillerde İngilizce yazılısıyla değişir
-            s2 = s2.replace('/img/urun/hazir/%s-' % kod, '/img/urun/hazir/yabanci/%s-' % kod)
+            # (yalnız o ürünün yabancı sürümü varsa; yoksa görsel aynı kalır)
+            if glob.glob(os.path.join(dist, 'img', 'urun', 'hazir', 'yabanci', kod + '-*')):
+                s2 = s2.replace('/img/urun/hazir/%s-' % kod, '/img/urun/hazir/yabanci/%s-' % kod)
 
             def kirinti(m):
                 ad = m.group(1).strip()
