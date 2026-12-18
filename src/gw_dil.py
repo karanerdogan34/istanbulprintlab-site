@@ -5,6 +5,7 @@ Yabancı dillerde Türkçe sitenin sepeti, araması ve "çok satanlar" şeridi y
 kargo dünyaya, ödeme ürün sayfasından doğrudan yapılır. Duyuru şeridi sayfanın kendi (çevrilmiş) şerit yazısını
 ve dünyaya kargo / WhatsApp mesajını dönüşümlü gösterir.
 """
+import json
 import os
 import re
 
@@ -158,7 +159,13 @@ def _kol_fiyat(g, dil, carpan=1.2):
         return ('<span class="kol-fiyat">%s<span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span>%s</span>'
                 % (K.ONEK.get(dil, ''), tl, K._sayi(tl, dil), ek))
     # Türkçe kaynakta "<small>+ KDV</small>" vardır; yurt dışında KDV yok, o parça atılır
-    return re.sub(r'<span class="kol-fiyat">([\d.,]+) ₺(?:&#x27;|\')den başlayan\s*(?:<small\b.*?</small>)?\s*(?:/\s*([^<]*?))?\s*</span>', f, g, flags=re.S)
+    g = re.sub(r'<span class="kol-fiyat">([\d.,]+) ₺(?:&#x27;|\')den başlayan\s*(?:<small\b.*?</small>)?\s*(?:/\s*([^<]*?))?\s*</span>', f, g, flags=re.S)
+
+    def d(m):   # "den başlayan" olmayan sabit fiyatlı kartlar (hazır ürünler)
+        tl = float(m.group(1).replace('.', '').replace(',', '.')) * carpan
+        return ('<span class="kol-fiyat"><span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span></span>'
+                % (tl, K._sayi(tl, dil)))
+    return re.sub(r'<span class="kol-fiyat">([\d.,]+) ₺\s*(?:<small\b.*?</small>)?\s*</span>', d, g, flags=re.S)
 
 
 def ana(dist):
@@ -269,6 +276,8 @@ def hazir(dist, carpan=1.2):
             s2 = re.sub(r'<p class="hs-fiyat"><b>([\d.,]+) ₺</b>\s*\+ KDV\s*/ adet', fiyat, s, 1)
             # kırıntı yolu: hazır ürünler bağlantısı ve ürün adı
             s2 = s2.replace('href="/hazir-urunler/"', 'href="/%s/#hizmetler"' % dil)
+            # betik çalışmazsa açılan sipariş bağlantısı da bu dilin paneline gitsin
+            s2 = s2.replace('href="/siparis/%s/"' % kod, 'href="/%s/siparis/%s/"' % (dil, kod))
             # üzerinde Türkçe yazı olan ürün çizimi yabancı dillerde İngilizce yazılısıyla değişir
             # (yalnız o ürünün yabancı sürümü varsa; yoksa görsel aynı kalır)
             if glob.glob(os.path.join(dist, 'img', 'urun', 'hazir', 'yabanci', kod + '-*')):
@@ -281,4 +290,212 @@ def hazir(dist, carpan=1.2):
             if s2 != s:
                 open(yer, 'w', encoding='utf-8').write(s2)
                 n += 1
+    return n
+
+
+# ---- yabancı dil koleksiyon sayfaları ve yeni menü ----
+KOLEKSIYON = {'baski': 'printing', 'hazir-urunler': 'ready-made-signs', 'tum-urunler': 'all-products'}
+
+# koleksiyon betiği: ürün sayacı ve "N ürünü göster" düğmesi
+SAYAC = {'en': ('products', 'Show %s products'), 'de': ('Produkte', '%s Produkte anzeigen'),
+         'fr': ('produits', 'Afficher %s produits'), 'es': ('productos', 'Mostrar %s productos'),
+         'it': ('prodotti', 'Mostra %s prodotti'), 'ru': ('товаров', 'Показать %s'),
+         'ar': ('منتجًا', 'عرض %s'), 'fa': ('محصول', 'نمایش %s'), 'ur': ('مصنوعات', '%s دکھائیں')}
+
+
+def _sayac(g, dil):
+    bi, gos = SAYAC.get(dil, SAYAC['en'])
+    eski = ("var bi=(gov&&gov.dataset.birim)||'ürün';if(say)say.textContent=n+' '+bi;"
+            "var fs=document.querySelector('.kol-fsonuc');if(fs)fs.textContent=n+' '+(bi==='ürün'?'ürünü':'sonucu')+' göster';")
+    yeni = ("var bi=%s;if(say)say.textContent=n+' '+bi;"
+            "var fs=document.querySelector('.kol-fsonuc');if(fs)fs.textContent=%s.replace('%%s',n);"
+            % (json.dumps(bi, ensure_ascii=False), json.dumps(gos, ensure_ascii=False)))
+    return g.replace(eski, yeni)
+
+
+def _harita(dist):
+    """Türkçe yol -> yabancı dil yolu (İngilizce adresler; dil değiştirilerek kullanılır)"""
+    import cok_dil as K
+    h = K._tr_en_haritasi(dist)
+    for kod, yol in K.hazir_yollar().items():
+        h.setdefault('/%s/' % kod, '/en/%s/' % yol)
+    for tr, yol in KOLEKSIYON.items():
+        h['/%s/' % tr] = '/en/%s/' % yol
+    return h
+
+
+def _baglar(g, dil, harita):
+    """sayfa içi bağlantıları o dilin karşılığına çevirir (sorgu ve çapa korunur)"""
+    import cok_dil as K
+    import diller
+
+    def bag(m):
+        yol = m.group(2)
+        yalin = yol.split('?')[0].split('#')[0]
+        ek = yol[len(yalin):]
+        if yalin in K.ESLE_YABANCI:
+            h = K.ESLE_YABANCI[yalin]
+            return '%s="%s"' % (m.group(1), h if diller.yalniz_en(h, dil) else h.replace('/en/', '/%s/' % dil, 1))
+        if yalin in harita:
+            h = harita[yalin]
+            h = h if diller.yalniz_en(h, dil) else h.replace('/en/', '/%s/' % dil, 1)
+            return '%s="%s%s"' % (m.group(1), h, ek)
+        if yalin == '/':
+            return '%s="/%s/%s"' % (m.group(1), dil, ek)
+        return m.group(0)
+    return re.sub(r'(href)="(/[^"]*)"', bag, g)
+
+
+DIL_KOD = {'en': 'EN', 'de': 'DE', 'fr': 'FR', 'es': 'ES', 'it': 'IT', 'ru': 'RU', 'ar': 'AR', 'fa': 'FA', 'ur': 'UR'}
+
+
+def _dilsec(g, dil, yol_tr='/', yol_dil=None, kalip=None):
+    """Dil seçici: Türkçe kaynaktan geldiği için üstte 'Türkçe' yazar; bu dile çevrilir."""
+    m = re.search(r'<details class="dilsec">.*?</details>', g, re.S)
+    if not m:
+        return g
+    blok = m.group(0)
+    adlar = dict(re.findall(r'<a href="[^"]*" hreflang="([a-z]{2})"[^>]*>([^<]+)</a>', blok))
+    ad = adlar.get(dil, dil.upper())
+    yeni = blok
+    yeni = re.sub(r'(<span class="ad"[^>]*>)[^<]*(</span>)', lambda x: x.group(1) + ad + x.group(2), yeni, 1)
+    yeni = re.sub(r'(<span class="kod"[^>]*>)[^<]*(</span>)', lambda x: x.group(1) + DIL_KOD.get(dil, dil.upper()) + x.group(2), yeni, 1)
+    yeni = yeni.replace(' aria-current="true"', '')
+
+    def ba(x):
+        kod = x.group(2)
+        if kod == 'tr':
+            hedef = yol_tr
+        elif kod == dil:
+            hedef = yol_dil or '/%s/' % dil
+        elif kalip:
+            hedef = kalip % kod
+        else:
+            hedef = x.group(1)
+        im = ' aria-current="true"' if kod == dil else ''
+        return '<a href="%s" hreflang="%s" lang="%s"%s' % (hedef, kod, kod, im)
+    yeni = re.sub(r'<a href="([^"]*)" hreflang="([a-z]{2})" lang="[a-z]{2}"', ba, yeni)
+    return g[:m.start()] + yeni + g[m.end():]
+
+
+def _yabanci_parca(g, dil, C, harita, fiyat=True, yol_tr='/', yol_dil=None, kalip=None):
+    """Türkçe bir parçayı o dile çevirir: Türkçeye özel bağlantılar, KDV notu, fiyatlar, bağlantılar"""
+    import cok_dil as K
+    g = re.sub(r'<a class="ukart"[^>]*\sdata-yalniz-tr[^>]*>.*?</a>\n?', '', g, flags=re.S)
+    g = K.yalniz_tr_temizle(g)
+    g = re.sub(r'<p class="(?:gwa-kdv|kol-kdv)"[^>]*>.*?</p>\n?', '', g, flags=re.S)
+    g = re.sub(r'\s*Fiyatlarımıza KDV <span class="ayrk">dahildir<span class="ayr"[^>]*></span></span>\s*', ' ', g)
+    g = g.replace('Fiyatlarımıza KDV dahildir. Başlangıç fiyatı.', 'Başlangıç fiyatı.')
+    g = g.replace('Fiyatlarımıza KDV dahildir. ', '').replace('Fiyatlarımıza KDV dahildir.', '')
+    if fiyat:
+        g = _kol_fiyat(g, dil)
+    g = K.cevir(g, C)
+    if fiyat:
+        g = K.one_cikan_fiyatlari(g)
+    g = _baglar(g, dil, harita)
+    g = g.replace("'/siparis/'+", "'/%s/siparis/'+" % dil)
+    g = _dilsec(g, dil, yol_tr, yol_dil, kalip)
+    return g
+
+
+def koleksiyon(dist, diller_yon=None):
+    """Türkçe koleksiyon sayfalarının (baskı, hazır ürünler, tüm ürünler) yabancı dil sürümleri"""
+    import glob
+    import cok_dil as K
+    import diller
+    harita = _harita(dist)
+    EN = K.sozluk('en')
+    YON = dict(diller_yon or {})
+    n = 0
+    for dil in DILLER:
+        C = EN if dil == 'en' else dict(EN, **K.sozluk(dil))
+        yon = YON.get(dil, 'rtl' if dil in ('ar', 'fa', 'ur') else 'ltr')
+        for tr, yol in KOLEKSIYON.items():
+            kaynak = os.path.join(dist, tr, 'index.html')
+            if not os.path.exists(kaynak):
+                continue
+            s = open(kaynak, encoding='utf-8').read()
+            s = _yabanci_parca(s, dil, C, harita, yol_tr='/%s/' % tr, yol_dil='/%s/%s/' % (dil, yol), kalip='/%%s/%s/' % yol)
+            s = _sayac(s, dil)
+            for kod2 in K.hazir_yollar():
+                if glob.glob(os.path.join(dist, 'img', 'urun', 'hazir', 'yabanci', kod2 + '-*')):
+                    s = s.replace('/img/urun/hazir/%s-' % kod2, '/img/urun/hazir/yabanci/%s-' % kod2)
+            # kırıntı yolundaki son başlık
+            s = re.sub(r'/ ([^<>/]+)</div>', lambda m: '/ %s</div>' % (C.get(m.group(1).strip()) or m.group(1).strip()), s, 1)
+            s = re.sub(r'<html lang="tr"', '<html lang="%s" dir="%s"' % (dil, yon), s, count=1)
+            s = s.replace('<head>', '<head>\n<script>window.IPL_DIL=%s;</script>' % ('"%s"' % dil), 1)
+            s = s.replace('href="%s/%s/"' % (K.SITE, tr), 'href="%s/%s/%s/"' % (K.SITE, dil, yol))
+            s = s.replace('content="%s/%s/"' % (K.SITE, tr), 'content="%s/%s/%s/"' % (K.SITE, dil, yol))
+            s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', s)
+            s = s.replace('</head>', '<link rel="alternate" hreflang="tr" href="%s/%s/">\n</head>' % (K.SITE, tr), 1)
+            if yon == 'rtl':
+                # "içeriğe geç" bağlantısı soldan -9999px ile gizleniyor; RTL'de bu, sayfayı
+                # yatayda 10.000 px taşırıp içeriği görünür alanın dışına itiyordu (yukarı gizlenir)
+                s = s.replace('style="position:absolute;left:-9999px;top:8px" onfocus="this.style.left=\'8px\'" onblur="this.style.left=\'-9999px\'"',
+                              'style="position:absolute;inset-inline-start:8px;top:-9999px" onfocus="this.style.top=\'8px\'" onblur="this.style.top=\'-9999px\'"', 1)
+            if 'data-tl' in s and 'ForexSelling' not in s:
+                s = s.replace('</body>', K.FX_JS + '</body>', 1)
+            hedef = os.path.join(dist, dil, yol, 'index.html')
+            os.makedirs(os.path.dirname(hedef), exist_ok=True)
+            open(hedef, 'w', encoding='utf-8').write(s)
+            n += 1
+    return n
+
+
+def menu(dist):
+    """Türkçedeki yeni üst menüyü (ve telefon menüsünü) yabancı dil sayfalarına taşır"""
+    import glob
+    import cok_dil as K
+    tr = open(os.path.join(dist, 'index.html'), encoding='utf-8').read()
+    hm = re.search(r'<header class="site".*?</header>', tr, re.S)
+    mm = re.search(r'<div id="mobileNav".*?</div>\s*</div>\s*</div>', tr, re.S)
+    if not hm:
+        return 0
+    harita = _harita(dist)
+    EN = K.sozluk('en')
+    n = 0
+    for dil in DILLER:
+        C = EN if dil == 'en' else dict(EN, **K.sozluk(dil))
+        yeni = _yabanci_parca(hm.group(0), dil, C, harita, fiyat=False)
+        # sepet ve arama yalnız Türkçede
+        yeni = re.sub(r'<a[^>]*href="/sepet/"[^>]*>.*?</a>\n?', '', yeni, flags=re.S)
+        yeni = re.sub(r'<a[^>]*href="/arama/"[^>]*>.*?</a>\n?', '', yeni, flags=re.S)
+        ymm = _yabanci_parca(mm.group(0), dil, C, harita, fiyat=False) if mm else ''
+        for yer in glob.glob(os.path.join(dist, dil, '**', 'index.html'), recursive=True):
+            s = open(yer, encoding='utf-8').read()
+            if '<body class="uf"' not in s:
+                continue
+            e = re.search(r'<header class="site".*?</header>', s, re.S)
+            if not e:
+                continue
+            s2 = s[:e.start()] + yeni + s[e.end():]
+            if ymm:
+                em = re.search(r'<div id="mobileNav".*?</div>\s*</div>\s*</div>', s2, re.S)
+                if em:
+                    s2 = s2[:em.start()] + ymm + s2[em.end():]
+            if s2 != s:
+                open(yer, 'w', encoding='utf-8').write(s2)
+                n += 1
+    return n
+
+
+def site_haritasi(dist):
+    """Koleksiyon sayfalarının yabancı dil adreslerini site haritasına hreflang olarak ekler."""
+    import cok_dil as K
+    yer = os.path.join(dist, 'sitemap.xml')
+    if not os.path.exists(yer):
+        return 0
+    s = open(yer, encoding='utf-8').read()
+    n = 0
+    for tr, yol in KOLEKSIYON.items():
+        loc = '%s/%s/' % (K.SITE, tr)
+        m = re.search(r'<url><loc>%s</loc>.*?</url>' % re.escape(loc), s, re.S)
+        if not m or '/%s/' % yol in m.group(0):
+            continue
+        ek = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s/%s/"/>' % (d, K.SITE, d, yol)
+                     for d in DILLER if os.path.exists(os.path.join(dist, d, yol, 'index.html')))
+        s = s[:m.end() - len('</url>')] + ek + s[m.end() - len('</url>'):]
+        n += 1
+    if n:
+        open(yer, 'w', encoding='utf-8').write(s)
     return n
