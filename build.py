@@ -1333,6 +1333,8 @@ def main():
             h2 = h.replace('class="main" data-ipl="yazi|[&quot;Fiyatı hesapla&quot;]">Fiyatı hesapla</a>', 'class="main" data-ipl="yazi|[&quot;Sipariş ver&quot;]">Sipariş ver</a>')
             if h2 != h:
                 open(yol, 'w', encoding='utf-8').write(h2)
+    import meta_kirp
+    print('Arama motoru sınırına kırpılan (başlık, açıklama):', meta_kirp.uygula(DIST))
     print('Paylaşım görseli (logo):', paylasim_gorseli())
     print('Site haritasından çıkarılan dizine kapalı/olmayan adres:', site_haritasi_temizle())
     print('IndexNow için değişen sayfa:', indexnow_listesi())
