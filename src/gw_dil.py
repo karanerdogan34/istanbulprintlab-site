@@ -217,6 +217,8 @@ def ana(dist):
                 return '%s="/%s/%s"' % (m.group(1), dil, ('#' + ek) if ek else '')
             return m.group(0)
         g = re.sub(r'(href)="(/[^"]*)"', bag, g)
+        # Türkçe baskı koleksiyonunun yabancı dil karşılığı yok: aynı sayfadaki öne çıkan baskılar şeridine gider
+        g = g.replace('href="/baski/"', 'href="/%s/#hizmetler"' % dil)
         g = g.replace("'/siparis/'+", "'/%s/siparis/'+" % dil)
         # yabancı sayfaya özel bölümler korunur
         vitrin = _bolum(eski, 'butik')
