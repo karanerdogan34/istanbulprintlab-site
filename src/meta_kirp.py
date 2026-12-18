@@ -121,7 +121,8 @@ def kirp_baslik(baslik, sinir=BASLIK_SINIR):
     while aday and len(aday) + len(isaret) > sinir:
         if ' ' not in aday:
             break
-        aday = aday.rsplit(' ', 1)[0].rstrip(KUYRUK_TEMIZ)
+        aday = _durak_at(aday.rsplit(' ', 1)[0].rstrip(KUYRUK_TEMIZ))
+    aday = _durak_at(aday)
     return aday + isaret
 
 
