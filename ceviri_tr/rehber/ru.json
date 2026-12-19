@@ -1,6 +1,5 @@
 {
  "3M mi Oracal mı? Hangi folyo kaç yıl dayanır? | IstanbulPrintLab": "3M или Oracal? Сколько лет служит каждая плёнка? | IstanbulPrintLab",
- "3M ve Oracal folyoların dış mekân ömrü markaya değil seriye bağlıdır. Oracal 641, 651, 751, 951 ve 3M 7125 için üreticinin verdiği yıllar ve hangi işe hangi folyonun uygun olduğu.": "Срок службы плёнок 3M и Oracal на улице зависит от серии, а не от бренда. Данные производителей по Oracal 641, 651, 751, 951 и 3M 7125 и какая плёнка для какой задачи.",
  "Rehber · IstanbulPrintLab atölyesinden": "Руководство · из мастерской IstanbulPrintLab",
  "3M mi Oracal mı? Hangi folyo kaç yıl dayanır?": "3M или Oracal? Сколько лет служит каждая плёнка?",
  "Kısa cevap:": "Коротко:",
@@ -143,7 +142,6 @@
  "Tüm listeyi tek mesajda gönderin; hepsini tek numaralı teklifte toplayalım.": "Пришлите весь список одним сообщением — мы соберём всё в одно нумерованное предложение.",
  "Tüm liste için teklif al": "Запросить расчёт по всему списку",
  "GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı? | IstanbulPrintLab": "Что такое GREENGUARD Gold? Вредны ли чернила в обоях для детской? | IstanbulPrintLab",
- "GREENGUARD Gold sertifikası mürekkebin havaya ne kadar kimyasal bıraktığını ölçer. Sınır değerler, ne anlama geldiği ve çocuk odası duvar kağıdında nelere bakmanız gerektiği.": "Сертификат GREENGUARD Gold измеряет, сколько химических веществ чернила выделяют в воздух. Предельные значения, что они означают и на что смотреть в обоях для детской.",
  "GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı?": "Что такое GREENGUARD Gold? Вредны ли чернила в обоях для детской?",
  "Duvar kağıdında asıl soru, mürekkebin odanın havasına ne kadar kimyasal bıraktığıdır. Bizim kullandığımız Japonya'dan orijinal Mimaki CS250 mürekkebi GREENGUARD Gold sertifikalıdır (sertifika no. 187835-420, 27 Mart 2027'ye kadar geçerli). Bu belge, mürekkebin standart testlerde havaya çok az kimyasal bıraktığını gösterir.": "Для обоев главный вопрос — сколько химических веществ чернила выделяют в воздух комнаты. Оригинальные чернила Mimaki CS250 из Японии, которые мы используем, сертифицированы GREENGUARD Gold (сертификат № 187835-420, действует до 27 марта 2027 года). Этот сертификат показывает, что в стандартных испытаниях чернила выделяют в воздух очень мало химических веществ.",
  "Çocuk odası için desenli duvar kağıdı": "Обои с рисунком для детской комнаты",
@@ -180,7 +178,6 @@
  "Duvar kağıdı fiyatı hesapla": "Рассчитать цену обоев",
  "Çocuk odası duvar kağıdı": "Обои для детской комнаты",
  "İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı | IstanbulPrintLab": "Как отличить хорошую печать на баннере? Оригинальные и совместимые чернила | IstanbulPrintLab",
- "İyi branda baskıyı anlamak için bakmanız gereken 5 şey: malzeme, dikiş ve kuşgözü, renk, küçük yazı netliği ve mürekkep. Orijinal ve muadil mürekkep arasındaki fark.": "5 признаков хорошей печати на баннере: материал, подгибка и люверсы, цвет, чёткость мелкого текста и чернила. Разница между оригинальными и совместимыми чернилами.",
  "İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı": "Как отличить хорошую печать на баннере? Оригинальные и совместимые чернила",
  "İyi bir branda baskıyı 5 şeyden anlarsınız:": "Хорошую печать на баннере видно по 5 признакам:",
  "malzemenin kalınlığı": "толщина материала",
@@ -319,5 +316,8 @@
  "Son güncelleme: 5 Aralık 2026": "Обновлено: 5 декабря 2026",
  "Kontur kesimli işlerde kesim çizgisini ayrı katmanda, tek renk ve ince bir vektör çizgi olarak hazırlayın. Çok noktalı, girintili çıkıntılı çizgiler kesimi yavaşlatır ve bozabilir; çizgiyi sadeleştirin. Hazır şablon için kesim şablonu oluşturucuyu kullanabilirsiniz.": "Для контурной резки подготовьте линию реза на отдельном слое тонкой одноцветной векторной линией. Линии с множеством точек и зубцов замедляют резку и могут её испортить; упростите линию.",
  "GREENGUARD Gold ve çocuk odası duvar kağıdı | IstanbulPrintLab": "GREENGUARD Gold и обои для детской | IstanbulPrintLab",
- "İyi branda baskı nasıl anlaşılır? | IstanbulPrintLab": "Как отличить качественную печать баннера? | IstanbulPrintLab"
+ "İyi branda baskı nasıl anlaşılır? | IstanbulPrintLab": "Как отличить качественную печать баннера? | IstanbulPrintLab",
+ "3M ve Oracal folyoların dış mekân ömrü markaya değil seriye bağlıdır. Oracal 641, 651, 751, 951 ve 3M 7125 için üretici ömürleri ve hangi işe hangisi uygun.": "Срок службы плёнок 3M и Oracal на улице зависит от серии, а не от бренда. Данные производителей по Oracal 641, 651, 751, 951 и 3M 7125 и какая плёнка для какой задачи.",
+ "GREENGUARD Gold sertifikası mürekkebin havaya ne kadar kimyasal bıraktığını ölçer. Sınır değerler ve çocuk odası duvar kağıdında nelere bakmanız gerektiği.": "Сертификат GREENGUARD Gold измеряет, сколько химических веществ чернила выделяют в воздух. Предельные значения, что они означают и на что смотреть в обоях для детской.",
+ "İyi branda baskıyı anlamak için 5 şey: malzeme, dikiş ve kuşgözü, renk, küçük yazı netliği ve mürekkep. Orijinal ve muadil mürekkep arasındaki fark.": "5 признаков хорошей печати на баннере: материал, подгибка и люверсы, цвет, чёткость мелкого текста и чернила. Разница между оригинальными и совместимыми чернилами."
 }

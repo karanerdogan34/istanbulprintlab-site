@@ -1,6 +1,5 @@
 {
  "3M mi Oracal mı? Hangi folyo kaç yıl dayanır? | IstanbulPrintLab": "3M o Oracal? Quanti anni dura ogni vinile? | IstanbulPrintLab",
- "3M ve Oracal folyoların dış mekân ömrü markaya değil seriye bağlıdır. Oracal 641, 651, 751, 951 ve 3M 7125 için üreticinin verdiği yıllar ve hangi işe hangi folyonun uygun olduğu.": "Quanto dura all’aperto un vinile 3M o Oracal dipende dalla serie, non dalla marca. Durate dichiarate dai produttori per Oracal 641, 651, 751, 951 e 3M 7125, e quale vinile per quale lavoro.",
  "Rehber · IstanbulPrintLab atölyesinden": "Guida · dal laboratorio IstanbulPrintLab",
  "3M mi Oracal mı? Hangi folyo kaç yıl dayanır?": "3M o Oracal? Quanti anni dura ogni vinile?",
  "Kısa cevap:": "Risposta breve:",
@@ -143,7 +142,6 @@
  "Tüm listeyi tek mesajda gönderin; hepsini tek numaralı teklifte toplayalım.": "Inviate tutta la lista in un unico messaggio e raccogliamo tutto in un preventivo numerato.",
  "Tüm liste için teklif al": "Chiedete un preventivo per tutta la lista",
  "GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı? | IstanbulPrintLab": "Che cos’è GREENGUARD Gold? L’inchiostro della carta da parati per camerette è dannoso? | IstanbulPrintLab",
- "GREENGUARD Gold sertifikası mürekkebin havaya ne kadar kimyasal bıraktığını ölçer. Sınır değerler, ne anlama geldiği ve çocuk odası duvar kağıdında nelere bakmanız gerektiği.": "La certificazione GREENGUARD Gold misura quante sostanze chimiche un inchiostro rilascia nell’aria. I limiti, cosa significano e cosa controllare in una carta da parati per camerette.",
  "GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı?": "Che cos’è GREENGUARD Gold? L’inchiostro della carta da parati per camerette è dannoso?",
  "Duvar kağıdında asıl soru, mürekkebin odanın havasına ne kadar kimyasal bıraktığıdır. Bizim kullandığımız Japonya'dan orijinal Mimaki CS250 mürekkebi GREENGUARD Gold sertifikalıdır (sertifika no. 187835-420, 27 Mart 2027'ye kadar geçerli). Bu belge, mürekkebin standart testlerde havaya çok az kimyasal bıraktığını gösterir.": "Per la carta da parati la vera domanda è quante sostanze chimiche l’inchiostro rilascia nell’aria della stanza. L’inchiostro Mimaki CS250 originale dal Giappone che usiamo è certificato GREENGUARD Gold (certificato n. 187835-420, valido fino al 27 marzo 2027). Questo certificato dimostra che nelle prove standard l’inchiostro rilascia pochissime sostanze chimiche nell’aria.",
  "Çocuk odası için desenli duvar kağıdı": "Carta da parati fantasia per cameretta",
@@ -180,7 +178,6 @@
  "Duvar kağıdı fiyatı hesapla": "Calcola il prezzo della carta da parati",
  "Çocuk odası duvar kağıdı": "Carta da parati per camerette",
  "İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı | IstanbulPrintLab": "Come riconoscere una buona stampa su telo? Inchiostro originale o compatibile | IstanbulPrintLab",
- "İyi branda baskıyı anlamak için bakmanız gereken 5 şey: malzeme, dikiş ve kuşgözü, renk, küçük yazı netliği ve mürekkep. Orijinal ve muadil mürekkep arasındaki fark.": "5 cose per riconoscere una buona stampa su telo: materiale, orli e occhielli, colore, nitidezza dei testi piccoli e inchiostro. La differenza tra inchiostro originale e compatibile.",
  "İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı": "Come riconoscere una buona stampa su telo? Inchiostro originale o compatibile",
  "İyi bir branda baskıyı 5 şeyden anlarsınız:": "Una buona stampa su telo si riconosce da 5 cose:",
  "malzemenin kalınlığı": "lo spessore del materiale",
@@ -319,5 +316,8 @@
  "Son güncelleme: 5 Aralık 2026": "Ultimo aggiornamento: 5 dicembre 2026",
  "Kontur kesimli işlerde kesim çizgisini ayrı katmanda, tek renk ve ince bir vektör çizgi olarak hazırlayın. Çok noktalı, girintili çıkıntılı çizgiler kesimi yavaşlatır ve bozabilir; çizgiyi sadeleştirin. Hazır şablon için kesim şablonu oluşturucuyu kullanabilirsiniz.": "Nei lavori con taglio sagomato, preparate la linea di taglio su un livello separato, come linea vettoriale sottile di un solo colore. Le linee con molti punti e dentellature rallentano il taglio e possono rovinarlo; semplificate la linea.",
  "GREENGUARD Gold ve çocuk odası duvar kağıdı | IstanbulPrintLab": "GREENGUARD Gold e carta da parati per camerette | IstanbulPrintLab",
- "İyi branda baskı nasıl anlaşılır? | IstanbulPrintLab": "Come riconoscere una buona stampa su banner? | IstanbulPrintLab"
+ "İyi branda baskı nasıl anlaşılır? | IstanbulPrintLab": "Come riconoscere una buona stampa su banner? | IstanbulPrintLab",
+ "3M ve Oracal folyoların dış mekân ömrü markaya değil seriye bağlıdır. Oracal 641, 651, 751, 951 ve 3M 7125 için üretici ömürleri ve hangi işe hangisi uygun.": "Quanto dura all’aperto un vinile 3M o Oracal dipende dalla serie, non dalla marca. Durate dichiarate dai produttori per Oracal 641, 651, 751, 951 e 3M 7125, e quale vinile per quale lavoro.",
+ "GREENGUARD Gold sertifikası mürekkebin havaya ne kadar kimyasal bıraktığını ölçer. Sınır değerler ve çocuk odası duvar kağıdında nelere bakmanız gerektiği.": "La certificazione GREENGUARD Gold misura quante sostanze chimiche un inchiostro rilascia nell’aria. I limiti, cosa significano e cosa controllare in una carta da parati per camerette.",
+ "İyi branda baskıyı anlamak için 5 şey: malzeme, dikiş ve kuşgözü, renk, küçük yazı netliği ve mürekkep. Orijinal ve muadil mürekkep arasındaki fark.": "5 cose per riconoscere una buona stampa su telo: materiale, orli e occhielli, colore, nitidezza dei testi piccoli e inchiostro. La differenza tra inchiostro originale e compatibile."
 }
