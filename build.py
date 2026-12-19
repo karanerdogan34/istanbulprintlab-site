@@ -573,7 +573,7 @@ def fiyat_isle(s, P, dosya=''):
 
 # ---------- iletişim ----------
 ESKI = {'telefon': '+90 532 523 73 64', 'eposta': 'info@istanbulprintlab.com',
-        'adres': 'Fikirtepe Mah. Dispanser Sok. No:50/A-B', 'ilce': 'Kadıköy'}
+        'adres': 'Dispanser Sk. No:50/A, Fikirtepe Mah.', 'ilce': 'Kadıköy'}
 
 
 def tel(t):
@@ -1009,7 +1009,7 @@ def llms_txt():
     ] + teklif + [
         '',
         '## İletişim',
-        "- Atölye: Fikirtepe Mah. Dispanser Sok. No:50/A-B, Kadıköy / İstanbul",
+        "- Atölye: Dispanser Sk. No:50/A, Fikirtepe Mah., Kadıköy / İstanbul",
         '- Telefon ve WhatsApp: +90 532 523 73 64',
         '- E-posta: info@istanbulprintlab.com',
         '- Çalışma saatleri: Pazartesi–Cumartesi 09:00–19:00',
@@ -1043,7 +1043,7 @@ def llms_txt():
     ] + en_urunler + [
         '',
         '## Contact',
-        '- Workshop: Fikirtepe Mah. Dispanser Sok. No:50/A-B, Kadıköy / Istanbul, Türkiye',
+        '- Workshop: Dispanser Sk. No:50/A, Fikirtepe Mah., Kadıköy / Istanbul, Türkiye',
         '- Phone and WhatsApp: +90 532 523 73 64',
         '- Email: info@istanbulprintlab.com',
         '- Opening hours: Monday–Saturday 09:00–19:00 (GMT+3)',
