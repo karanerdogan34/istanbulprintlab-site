@@ -1,6 +1,5 @@
 {
  "3M mi Oracal mı? Hangi folyo kaç yıl dayanır? | IstanbulPrintLab": "3M or Oracal? How many years does each vinyl last? | IstanbulPrintLab",
- "3M ve Oracal folyoların dış mekân ömrü markaya değil seriye bağlıdır. Oracal 641, 651, 751, 951 ve 3M 7125 için üreticinin verdiği yıllar ve hangi işe hangi folyonun uygun olduğu.": "How long 3M and Oracal vinyl lasts outdoors depends on the series, not the brand. Manufacturer lifespans for Oracal 641, 651, 751, 951 and 3M 7125, and which vinyl suits which job.",
  "Rehber · IstanbulPrintLab atölyesinden": "Guide · from the IstanbulPrintLab workshop",
  "3M mi Oracal mı? Hangi folyo kaç yıl dayanır?": "3M or Oracal? How many years does each vinyl last?",
  "Kısa cevap:": "Short answer:",
@@ -143,7 +142,6 @@
  "Tüm listeyi tek mesajda gönderin; hepsini tek numaralı teklifte toplayalım.": "Send the whole list in one message, and we will put everything into one numbered quote.",
  "Tüm liste için teklif al": "Get a quote for the whole list",
  "GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı? | IstanbulPrintLab": "What is GREENGUARD Gold? Is the ink in children's room wallpaper harmful? | IstanbulPrintLab",
- "GREENGUARD Gold sertifikası mürekkebin havaya ne kadar kimyasal bıraktığını ölçer. Sınır değerler, ne anlama geldiği ve çocuk odası duvar kağıdında nelere bakmanız gerektiği.": "GREENGUARD Gold certification measures how much chemical an ink releases into the air. The limit values, what they mean and what to look for in children's room wallpaper.",
  "GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı?": "What is GREENGUARD Gold? Is the ink in children's room wallpaper harmful?",
  "Duvar kağıdında asıl soru, mürekkebin odanın havasına ne kadar kimyasal bıraktığıdır. Bizim kullandığımız Japonya'dan orijinal Mimaki CS250 mürekkebi GREENGUARD Gold sertifikalıdır (sertifika no. 187835-420, 27 Mart 2027'ye kadar geçerli). Bu belge, mürekkebin standart testlerde havaya çok az kimyasal bıraktığını gösterir.": "With wallpaper, the real question is how much chemical the ink releases into the room's air. The original Mimaki CS250 ink from Japan that we use is GREENGUARD Gold certified (certificate no. 187835-420, valid until 27 March 2027). This certificate shows that in standard tests the ink releases very little chemical into the air.",
  "Çocuk odası için desenli duvar kağıdı": "Patterned wallpaper for a children's room",
@@ -180,7 +178,6 @@
  "Duvar kağıdı fiyatı hesapla": "Calculate a wallpaper price",
  "Çocuk odası duvar kağıdı": "Children's room wallpaper",
  "İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı | IstanbulPrintLab": "How to spot a good banner print: original vs compatible ink | IstanbulPrintLab",
- "İyi branda baskıyı anlamak için bakmanız gereken 5 şey: malzeme, dikiş ve kuşgözü, renk, küçük yazı netliği ve mürekkep. Orijinal ve muadil mürekkep arasındaki fark.": "5 things to check to spot a good banner print: material, hems and eyelets, colour, sharpness of small text and ink. The difference between original and compatible ink.",
  "İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı": "How to spot a good banner print: original vs compatible ink",
  "İyi bir branda baskıyı 5 şeyden anlarsınız:": "You can tell a good banner print from 5 things:",
  "malzemenin kalınlığı": "the thickness of the material",
@@ -319,5 +316,8 @@
  "Son güncelleme: 5 Aralık 2026": "Last updated: 5 December 2026",
  "Kontur kesimli işlerde kesim çizgisini ayrı katmanda, tek renk ve ince bir vektör çizgi olarak hazırlayın. Çok noktalı, girintili çıkıntılı çizgiler kesimi yavaşlatır ve bozabilir; çizgiyi sadeleştirin. Hazır şablon için kesim şablonu oluşturucuyu kullanabilirsiniz.": "For contour-cut jobs, prepare the cut line on a separate layer as a thin, single-colour vector line. Lines with many points and jagged edges slow the cutting down and can spoil it; simplify the line.",
  "GREENGUARD Gold ve çocuk odası duvar kağıdı | IstanbulPrintLab": "GREENGUARD Gold and wallpaper for kids' rooms | IstanbulPrintLab",
- "İyi branda baskı nasıl anlaşılır? | IstanbulPrintLab": "How to tell a good banner print | IstanbulPrintLab"
+ "İyi branda baskı nasıl anlaşılır? | IstanbulPrintLab": "How to tell a good banner print | IstanbulPrintLab",
+ "3M ve Oracal folyoların dış mekân ömrü markaya değil seriye bağlıdır. Oracal 641, 651, 751, 951 ve 3M 7125 için üretici ömürleri ve hangi işe hangisi uygun.": "How long 3M and Oracal vinyl lasts outdoors depends on the series, not the brand. Manufacturer lifespans for Oracal 641, 651, 751, 951 and 3M 7125, and which vinyl suits which job.",
+ "GREENGUARD Gold sertifikası mürekkebin havaya ne kadar kimyasal bıraktığını ölçer. Sınır değerler ve çocuk odası duvar kağıdında nelere bakmanız gerektiği.": "GREENGUARD Gold certification measures how much chemical an ink releases into the air. The limit values, what they mean and what to look for in children's room wallpaper.",
+ "İyi branda baskıyı anlamak için 5 şey: malzeme, dikiş ve kuşgözü, renk, küçük yazı netliği ve mürekkep. Orijinal ve muadil mürekkep arasındaki fark.": "5 things to check to spot a good banner print: material, hems and eyelets, colour, sharpness of small text and ink. The difference between original and compatible ink."
 }

@@ -1,6 +1,5 @@
 {
  "3M mi Oracal mı? Hangi folyo kaç yıl dayanır? | IstanbulPrintLab": "3M یا Oracal؟ هر وینیل چند سال دوام دارد؟ | IstanbulPrintLab",
- "3M ve Oracal folyoların dış mekân ömrü markaya değil seriye bağlıdır. Oracal 641, 651, 751, 951 ve 3M 7125 için üreticinin verdiği yıllar ve hangi işe hangi folyonun uygun olduğu.": "دوام وینیل‌های 3M و Oracal در فضای باز به سری بستگی دارد، نه به برند. عمر اعلام‌شدهٔ سازنده برای Oracal 641، 651، 751، 951 و 3M 7125 و اینکه کدام وینیل برای کدام کار مناسب است.",
  "Rehber · IstanbulPrintLab atölyesinden": "راهنما · از کارگاه IstanbulPrintLab",
  "3M mi Oracal mı? Hangi folyo kaç yıl dayanır?": "3M یا Oracal؟ هر وینیل چند سال دوام دارد؟",
  "Kısa cevap:": "پاسخ کوتاه:",
@@ -143,7 +142,6 @@
  "Tüm listeyi tek mesajda gönderin; hepsini tek numaralı teklifte toplayalım.": "کل فهرست را در یک پیام بفرستید تا همه را در یک پیش‌فاکتور شماره‌دار جمع کنیم.",
  "Tüm liste için teklif al": "دریافت پیش‌فاکتور برای کل فهرست",
  "GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı? | IstanbulPrintLab": "GREENGUARD Gold چیست؟ آیا جوهر کاغذ دیواری اتاق کودک مضر است؟ | IstanbulPrintLab",
- "GREENGUARD Gold sertifikası mürekkebin havaya ne kadar kimyasal bıraktığını ölçer. Sınır değerler, ne anlama geldiği ve çocuk odası duvar kağıdında nelere bakmanız gerektiği.": "گواهی GREENGUARD Gold اندازه می‌گیرد که جوهر چه مقدار مادهٔ شیمیایی وارد هوا می‌کند. حدها، معنای آن‌ها و نکاتی که در کاغذ دیواری اتاق کودک باید دید.",
  "GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı?": "GREENGUARD Gold چیست؟ آیا جوهر کاغذ دیواری اتاق کودک مضر است؟",
  "Duvar kağıdında asıl soru, mürekkebin odanın havasına ne kadar kimyasal bıraktığıdır. Bizim kullandığımız Japonya'dan orijinal Mimaki CS250 mürekkebi GREENGUARD Gold sertifikalıdır (sertifika no. 187835-420, 27 Mart 2027'ye kadar geçerli). Bu belge, mürekkebin standart testlerde havaya çok az kimyasal bıraktığını gösterir.": "در کاغذ دیواری پرسش اصلی این است که جوهر چه مقدار مادهٔ شیمیایی وارد هوای اتاق می‌کند. جوهر اصل Mimaki CS250 از ژاپن که ما استفاده می‌کنیم گواهی GREENGUARD Gold دارد (شمارهٔ گواهی 187835-420، معتبر تا ۲۷ مارس ۲۰۲۷). این گواهی نشان می‌دهد جوهر در آزمون‌های استاندارد مقدار بسیار کمی مادهٔ شیمیایی وارد هوا می‌کند.",
  "Çocuk odası için desenli duvar kağıdı": "کاغذ دیواری طرح‌دار برای اتاق کودک",
@@ -180,7 +178,6 @@
  "Duvar kağıdı fiyatı hesapla": "محاسبهٔ قیمت کاغذ دیواری",
  "Çocuk odası duvar kağıdı": "کاغذ دیواری اتاق کودک",
  "İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı | IstanbulPrintLab": "چاپ بنر خوب را چطور تشخیص دهیم؟ جوهر اصل یا مشابه | IstanbulPrintLab",
- "İyi branda baskıyı anlamak için bakmanız gereken 5 şey: malzeme, dikiş ve kuşgözü, renk, küçük yazı netliği ve mürekkep. Orijinal ve muadil mürekkep arasındaki fark.": "۵ نکته برای تشخیص چاپ بنر خوب: جنس، لبه‌دوزی و پرچ، رنگ، وضوح نوشتهٔ ریز و جوهر. تفاوت جوهر اصل و جوهر مشابه.",
  "İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı": "چاپ بنر خوب را چطور تشخیص دهیم؟ جوهر اصل یا مشابه",
  "İyi bir branda baskıyı 5 şeyden anlarsınız:": "چاپ بنر خوب را از ۵ چیز می‌شناسید:",
  "malzemenin kalınlığı": "ضخامت جنس",
@@ -319,5 +316,8 @@
  "Son güncelleme: 5 Aralık 2026": "آخرین به‌روزرسانی: ۵ دسامبر ۲۰۲۶",
  "Kontur kesimli işlerde kesim çizgisini ayrı katmanda, tek renk ve ince bir vektör çizgi olarak hazırlayın. Çok noktalı, girintili çıkıntılı çizgiler kesimi yavaşlatır ve bozabilir; çizgiyi sadeleştirin. Hazır şablon için kesim şablonu oluşturucuyu kullanabilirsiniz.": "در کارهای برش دور طرح، خط برش را در لایه‌ای جدا و به‌صورت خط برداری نازک و تک‌رنگ آماده کنید. خطوط پرنقطه و دندانه‌دار برش را کند می‌کنند و ممکن است خرابش کنند؛ خط را ساده کنید.",
  "GREENGUARD Gold ve çocuk odası duvar kağıdı | IstanbulPrintLab": "GREENGUARD Gold و کاغذ دیواری اتاق کودک | IstanbulPrintLab",
- "İyi branda baskı nasıl anlaşılır? | IstanbulPrintLab": "چطور چاپ بنر خوب را تشخیص دهیم؟ | IstanbulPrintLab"
+ "İyi branda baskı nasıl anlaşılır? | IstanbulPrintLab": "چطور چاپ بنر خوب را تشخیص دهیم؟ | IstanbulPrintLab",
+ "3M ve Oracal folyoların dış mekân ömrü markaya değil seriye bağlıdır. Oracal 641, 651, 751, 951 ve 3M 7125 için üretici ömürleri ve hangi işe hangisi uygun.": "دوام وینیل‌های 3M و Oracal در فضای باز به سری بستگی دارد، نه به برند. عمر اعلام‌شدهٔ سازنده برای Oracal 641، 651، 751، 951 و 3M 7125 و اینکه کدام وینیل برای کدام کار مناسب است.",
+ "GREENGUARD Gold sertifikası mürekkebin havaya ne kadar kimyasal bıraktığını ölçer. Sınır değerler ve çocuk odası duvar kağıdında nelere bakmanız gerektiği.": "گواهی GREENGUARD Gold اندازه می‌گیرد که جوهر چه مقدار مادهٔ شیمیایی وارد هوا می‌کند. حدها، معنای آن‌ها و نکاتی که در کاغذ دیواری اتاق کودک باید دید.",
+ "İyi branda baskıyı anlamak için 5 şey: malzeme, dikiş ve kuşgözü, renk, küçük yazı netliği ve mürekkep. Orijinal ve muadil mürekkep arasındaki fark.": "۵ نکته برای تشخیص چاپ بنر خوب: جنس، لبه‌دوزی و پرچ، رنگ، وضوح نوشتهٔ ریز و جوهر. تفاوت جوهر اصل و جوهر مشابه."
 }
