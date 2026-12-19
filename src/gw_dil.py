@@ -492,9 +492,18 @@ def site_haritasi(dist):
         m = re.search(r'<url><loc>%s</loc>.*?</url>' % re.escape(loc), s, re.S)
         if not m or '/%s/' % yol in m.group(0):
             continue
+        diller = [d for d in DILLER if os.path.exists(os.path.join(dist, d, yol, 'index.html'))]
         ek = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s/%s/"/>' % (d, K.SITE, d, yol)
-                     for d in DILLER if os.path.exists(os.path.join(dist, d, yol, 'index.html')))
+                     for d in diller)
         s = s[:m.end() - len('</url>')] + ek + s[m.end() - len('</url>'):]
+        # her dilin sayfası haritada kendi <loc> satırıyla da yer alsın
+        hepsi = ('<xhtml:link rel="alternate" hreflang="tr" href="%s"/>' % loc) + ek + \
+                ('<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % loc)
+        yeni = ''.join('  <url><loc>%s/%s/%s/</loc><changefreq>weekly</changefreq><priority>0.6</priority>%s</url>\n'
+                       % (K.SITE, d, yol, hepsi)
+                       for d in diller if ('<loc>%s/%s/%s/</loc>' % (K.SITE, d, yol)) not in s)
+        if yeni:
+            s = s.replace('</urlset>', yeni + '</urlset>')
         n += 1
     if n:
         open(yer, 'w', encoding='utf-8').write(s)

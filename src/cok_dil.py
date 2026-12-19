@@ -322,6 +322,8 @@ def uret(dist, diller_, yerel, rtl_css):
             s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', s)
             if k == 'index.html':  # dil bağlantıları için Türkçe karşılığı
                 s = s.replace('</head>', '<link rel="alternate" hreflang="tr" href="%s/">\n</head>' % SITE, 1)
+            elif kodu in HZ:  # hazır ürünler: dil grubu bu geri bağlantıdan kuruluyor
+                s = s.replace('</head>', '<link rel="alternate" hreflang="tr" href="%s%s">\n</head>' % (SITE, yol), 1)
             hedef = os.path.join(dist, dil, (HZ[kodu] + '/index.html') if kodu in HZ else k)
             os.makedirs(os.path.dirname(hedef), exist_ok=True)
             open(hedef, 'w', encoding='utf-8').write(s)
