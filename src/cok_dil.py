@@ -215,7 +215,7 @@ def one_cikan_fiyatlari(s):
     s = re.sub(r'(<p class="price"[^>]*>)(.*?)</p>', p, s, flags=re.S)
     # alt bilgide telefon tıklanır bağlantı (RTL'de yönü doğru kalır), adres soldan sağa yalıtılır
     s = s.replace('<p class="muted">+90 532 523 73 64<br>', '<p class="muted"><a href="tel:+905325237364" style="color:inherit">+90 532 523 73 64</a><br>')
-    s = s.replace('<p class="muted">Fikirtepe Mah. Dispanser Sok. No:50/A-B<br>', '<p class="muted"><bdi dir="ltr">Fikirtepe Mah. Dispanser Sok. No:50/A-B</bdi><br>')
+    s = s.replace('<p class="muted">Dispanser Sk. No:50/A, Fikirtepe Mah.<br>', '<p class="muted"><bdi dir="ltr">Dispanser Sk. No:50/A, Fikirtepe Mah.</bdi><br>')
     return s
 
 

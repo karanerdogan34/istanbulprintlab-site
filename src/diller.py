@@ -276,7 +276,7 @@ def site_haritasi(dist, gruplar):
 
 
 # ---------- her dilde güven satırı: Kadıköy adresi, orijinal mürekkep, WhatsApp ----------
-ADRES = 'Fikirtepe Mah. Dispanser Sok. No:50/A-B, Kadıköy / İstanbul'
+ADRES = 'Dispanser Sk. No:50/A, Fikirtepe Mah., Kadıköy / İstanbul'
 WA = '+90 532 523 73 64'
 GUVEN = {
     'en': ('Our print workshop in Kadıköy, Istanbul', 'Original Mimaki ink, GREENGUARD Gold certified', 'Message us on WhatsApp'),

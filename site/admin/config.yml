@@ -107,7 +107,7 @@ collections:
         fields:
           - { label: "Telefon / WhatsApp", name: "telefon", widget: "string", hint: "Örnek: +90 532 523 73 64. Arama ve WhatsApp butonları da bu numaraya döner." }
           - { label: "E-posta", name: "eposta", widget: "string" }
-          - { label: "Adres (mahalle, sokak, no)", name: "adres", widget: "string", hint: "Örnek: Fikirtepe Mah. Dispanser Sok. No:50/A-B" }
+          - { label: "Adres (mahalle, sokak, no)", name: "adres", widget: "string", hint: "Örnek: Dispanser Sk. No:50/A, Fikirtepe Mah." }
           - { label: "İlçe", name: "ilce", widget: "string" }
 
   - name: "sayfalar"
