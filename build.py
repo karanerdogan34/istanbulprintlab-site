@@ -970,7 +970,21 @@ def llms_txt():
                     ('yilbasi-ayakli-fotoblok', 'Yılbaşı ayaklı fotoblok (AVM ve mağazalar)'), ('folyo-kaplama', 'Folyo kaplama'), ('cam-yazisi-uygulama', 'Cam yazısı uygulama')):
         if os.path.exists('%s/%s/index.html' % (DIST, yol)):
             teklif.append('- [%s](%s/%s/)' % (ad, taban, yol))
-    profiller = ['- Pinterest: https://www.pinterest.com/istanbulprintlab/', '- Trendyol mağazası: https://www.trendyol.com/magaza/istanbulprintlab-m-692531', '- Etsy: https://www.etsy.com/shop/IstanbulPrintLab']
+    # Rehber makaleleri: dizine açık her /rehber/ sayfası, H1 başlığıyla (elle liste tutulmuyor, yeni makale eklenince kendiliğinden girer)
+    REHBER_SIRA = ['greenguard-gold-cocuk-odasi-duvar-kagidi', '3m-mi-oracal-mi-folyo-omru', 'one-way-vision-nedir',
+                   'ofis-cami-kumlama-mi-baskili-film-mi', 'iyi-branda-baski-nasil-anlasilir', 'branda-mi-mesh-mi', 'sticker-mi-folyo-baski-mi']
+    rehberler = []
+    for f in sorted(glob.glob('%s/rehber/*/index.html' % DIST),
+                    key=lambda f: (REHBER_SIRA.index(f.split('/')[-2]) if f.split('/')[-2] in REHBER_SIRA else len(REHBER_SIRA), f)):
+        t = open(f, encoding='utf-8').read()
+        if re.search(r'<meta name="robots" content="[^"]*noindex', t):
+            continue
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+        if not h1:
+            continue
+        ad = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip())
+        rehberler.append('- [%s](%s/rehber/%s/)' % (ad, taban, f.split('/')[-2]))
+    profiller = ['- Pinterest: https://www.pinterest.com/istanbulprintlab/', '- Trendyol mağazası: https://www.trendyol.com/magaza/istanbulprintlab-m-692531', '- Etsy: https://www.etsy.com/shop/IstanbulPrintLab', '- Shopier mağazası: https://www.shopier.com/istanbulprintlab']
     metin = '\n'.join([
         '# IstanbulPrintLab',
         '',
@@ -994,13 +1008,7 @@ def llms_txt():
         '- Büyük ölçekli tabela ve cephe işleri kardeş markamız Reklamİstanbul tarafından yapılır: https://www.reklamistanbul.com.tr/',
         '',
         '## Rehberler (sık sorulan sorulara net cevaplar)',
-        '- [GREENGUARD Gold nedir? Çocuk odası duvar kağıdı mürekkebi zararlı mı?](%s/rehber/greenguard-gold-cocuk-odasi-duvar-kagidi/)' % taban,
-        '- [3M mi Oracal mı? Hangi folyo kaç yıl dayanır?](%s/rehber/3m-mi-oracal-mi-folyo-omru/)' % taban,
-        '- [One way vision nedir, içeriden görünür mü?](%s/rehber/one-way-vision-nedir/)' % taban,
-        '- [Ofis camına kumlama mı, baskılı film mi?](%s/rehber/ofis-cami-kumlama-mi-baskili-film-mi/)' % taban,
-        '- [İyi branda baskı nasıl anlaşılır? Orijinal ve muadil mürekkep farkı](%s/rehber/iyi-branda-baski-nasil-anlasilir/)' % taban,
-        '- [Branda mı, mesh mi?](%s/rehber/branda-mi-mesh-mi/)' % taban,
-        '- [Sticker mı folyo baskı mı?](%s/rehber/sticker-mi-folyo-baski-mi/)' % taban,
+    ] + rehberler + [
         '',
         '## Ürünler ve başlangıç fiyatları (KDV dahil)',
     ] + urunler + [
@@ -1373,7 +1381,7 @@ def paylasim_gorseli():
 
 # ---------- İşletme yapısal verisi (Google + yapay zekâ): logo, konum, Google İşletme Profili, 10 dil ----------
 ISLETME = dict(
-    profiller=['https://www.pinterest.com/istanbulprintlab/', 'https://www.trendyol.com/magaza/istanbulprintlab-m-692531', 'https://www.etsy.com/shop/IstanbulPrintLab'],
+    profiller=['https://www.pinterest.com/istanbulprintlab/', 'https://www.trendyol.com/magaza/istanbulprintlab-m-692531', 'https://www.etsy.com/shop/IstanbulPrintLab', 'https://www.shopier.com/istanbulprintlab'],
     harita='https://maps.google.com/?cid=11540116692720624947',  # Google İşletme Profili
     enlem=40.9917007, boylam=29.0510231, posta='34720',
     logo=SITE_ADRES + '/img/logo-ipl-black.png',
