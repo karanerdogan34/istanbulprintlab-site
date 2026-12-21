@@ -984,6 +984,19 @@ def llms_txt():
             continue
         ad = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip())
         rehberler.append('- [%s](%s/rehber/%s/)' % (ad, taban, f.split('/')[-2]))
+    # İngilizce rehber makaleleri (yabancı ziyaretçiler ve yapay zekâ asistanları /en/llms.txt'i okuyor):
+    # adresi yabanci_rehber.AD haritasından, başlığı İngilizce sözlükten alınır
+    en_rehberler = []
+    try:
+        _en_sozluk = json.load(open('ceviri_tr/rehber/en.json', encoding='utf-8'))
+    except Exception:
+        _en_sozluk = {}
+    for satir in rehberler:
+        tr_ad = satir[satir.index('](') + 2:].rstrip(')').rstrip('/').split('/')[-1]
+        tr_baslik = satir[satir.index('[') + 1:satir.index('](')]
+        en_ad, en_baslik = yabanci_rehber.AD.get(tr_ad), _en_sozluk.get(tr_baslik)
+        if en_ad and en_baslik and os.path.exists('%s/rehber/%s/index.html' % (DIST, tr_ad)):
+            en_rehberler.append('- [%s](%s/en/guides/%s/)' % (en_baslik, taban, en_ad))
     profiller = ['- Pinterest: https://www.pinterest.com/istanbulprintlab/', '- Trendyol mağazası: https://www.trendyol.com/magaza/istanbulprintlab-m-692531', '- Etsy: https://www.etsy.com/shop/IstanbulPrintLab', '- Shopier mağazası: https://www.shopier.com/istanbulprintlab']
     metin = '\n'.join([
         '# IstanbulPrintLab',
@@ -1047,6 +1060,9 @@ def llms_txt():
         '- International shipping is paid by the buyer. We find the cheapest suitable carrier and tell you the shipping cost before you pay.',
         '- We print with original Mimaki ink certified GREENGUARD Gold.',
         '',
+        '## Guides (clear answers to the questions customers ask most; the same guides exist in every language, e.g. /ru/guides/banner-or-mesh/)',
+    ] + en_rehberler + [
+        '',
         '## Products (English pages; the same pages exist in every language, e.g. /ru/stickers/)',
     ] + en_urunler + [
         '',
@@ -1059,6 +1075,8 @@ def llms_txt():
         '- Instagram: https://www.instagram.com/istanbulprintlab',
         '- Pinterest: https://www.pinterest.com/istanbulprintlab/',
         '- Etsy: https://www.etsy.com/shop/IstanbulPrintLab',
+        '- Trendyol store: https://www.trendyol.com/magaza/istanbulprintlab-m-692531',
+        '- Shopier store: https://www.shopier.com/istanbulprintlab',
         '',
     ])
     yaz('%s/llms.txt' % DIST, metin)
