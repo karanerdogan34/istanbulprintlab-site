@@ -154,6 +154,8 @@ def _kabuk(sablon, d, govde, sss):
     s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', s)
     s = s.replace('%s/pirinc-tabela/' % SITE, SITE + yol)
     s = s.replace('"name": "Butik pirinç tabela"', '"name": %s' % json.dumps(S.m2t(d['baslik']), ensure_ascii=False).replace('<', '\\u003c'))
+    # şablonun Service şeması pirinç tabelayı anlatır; üretilen hizmet sayfasına kopyalanmaz (yanıltıcı olur)
+    s = re.sub(r'<script type="application/ld\+json">\{[^<]*"@type": "Service"[^<]*\}</script>\n?', '', s)
     s = re.sub(r' data-en="[^"]*"', '', s)
     a, b = s.index('<main id="icerik">'), s.index('</main>')
     s = s[:a] + '<main id="icerik">\n' + govde + '\n' + s[b:]
