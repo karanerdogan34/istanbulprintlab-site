@@ -66,10 +66,6 @@
           "adres": "/fotoblok-baski/"
         },
         {
-          "ad": "Yılbaşı ayaklı fotoblok",
-          "adres": "/yilbasi-ayakli-fotoblok/"
-        },
-        {
           "ad": "Dekupe figür",
           "adres": "/dekupe-figur/"
         },
@@ -381,10 +377,6 @@
           "adres": "/santiye-paravani-giydirme/"
         },
         {
-          "ad": "Yılbaşı fotoblok",
-          "adres": "/yilbasi-ayakli-fotoblok/"
-        },
-        {
           "ad": "Dekupe figür",
           "adres": "/dekupe-figur/"
         },
@@ -408,11 +400,6 @@
           "ad": "Fuar projeleri",
           "adres": "/fuar-projeleri/",
           "gorsel": "/img/fuar-milka-stand.webp"
-        },
-        {
-          "ad": "Yılbaşı fotoblok",
-          "adres": "/yilbasi-ayakli-fotoblok/",
-          "gorsel": "/img/noel-baba-ayakli-fotoblok-avm-girisi.webp"
         }
       ]
     }
