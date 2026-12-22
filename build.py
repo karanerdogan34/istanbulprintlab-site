@@ -842,9 +842,18 @@ def tr_kargo_iade(urun, G):
         return ek
     gun = lambda a, b: {'@type': 'QuantitativeValue', 'minValue': a, 'maxValue': b, 'unitCode': 'DAY'}
     if urun is not None and urun.get('kargo_hep_ucretsiz'):  # kartvizit ve roll-up: hesaplayıcıda kargo her tutarda ücretsiz (motor.js ile aynı kural)
+        ek['hasMerchantReturnPolicy'] = {'@type': 'MerchantReturnPolicy',
+                                         'applicableCountry': 'TR',
+                                         'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted',
+                                         'merchantReturnLink': 'https://www.istanbulprintlab.com/iade-ve-degisim/'}
         return dict(ek, shippingDetails={'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00', 'currency': 'TRY'},
                                          'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
                                          'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': gun(1, 2), 'transitTime': gun(1, 3)}})
+    # iade politikası: ürünler ölçü/tasarıma göre üretildiği için cayma hakkı kapsamı dışında (/iade-ve-degisim/)
+    ek['hasMerchantReturnPolicy'] = {'@type': 'MerchantReturnPolicy',
+                                     'applicableCountry': 'TR',
+                                     'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted',
+                                     'merchantReturnLink': 'https://www.istanbulprintlab.com/iade-ve-degisim/'}
     ek['shippingDetails'] = {'@type': 'OfferShippingDetails',
                              'shippingRate': {'@type': 'MonetaryAmount', 'value': '%.2f' % G.get('kargo_ucreti', 200), 'currency': 'TRY'},
                              'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
@@ -1090,6 +1099,11 @@ def sss_ek_listesi(F, G):
     """Soru-cevabı olmayan sayfalar için rakamla cevap veren sorular (rakamlar fiyat dosyasından)."""
     def tl(x):
         return ('{:,.0f}'.format(x)).replace(',', '.') + ' ₺'
+
+    def tlk(x):
+        # paket fiyatları: yanlarında "+ KDV" olmadığı için kdv_dahil.py bunlara dokunmaz; KDV dahil tutar burada yazılır
+        n = ('{:,.2f}'.format(round(x * 1.2, 2))).replace(',', 'X').replace('.', ',').replace('X', '.')
+        return (n[:-3] if n.endswith(',00') else n) + ' ₺'
     std = 'Dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir.'
     asg = 'En az sipariş tutarı %s ₺ + KDV.' % '{:,.2f}'.format(G['asgari_baski']).replace(',', 'X').replace('.', ',').replace('X', '.')
     L = {}
@@ -1105,9 +1119,9 @@ def sss_ek_listesi(F, G):
             ('Kaç günde hazır olur?', std)]
     y = F.get('kartvizit-baski')
     if y:
-        pk = '\n'.join('%s adet: tek yön %s, çift yön %s' % (p['adet'], tl(p['tek']), tl(p['cift'])) for p in y['paketler'])
+        pk = '\n'.join('%s adet: tek yön %s, çift yön %s' % (p['adet'], tlk(p['tek']), tlk(p['cift'])) for p in y['paketler'])
         L['kartvizit-baski'] = [
-            ('Kartvizit fiyatı ne kadar?', 'Fiyatlar KDV hariçtir; selefon ve kargo dahildir.\n' + pk),
+            ('Kartvizit fiyatı ne kadar?', 'Fiyatlar KDV dahildir; selefon ve kargo dahildir.\n' + pk),
             ('Kendi tasarımımı yükleyebilir miyim?', 'Evet. Tasarımınızı PDF olarak yükleyin; aynı fiyatlarla basılır. Tasarımınız yoksa sitedeki 10 hazır şablondan birini seçip bilgilerinizi yazın.'),
             ('Hangi kağıda basılıyor?', '%s; ölçü %s.' % (y.get('kagit', ''), y.get('olcu', ''))),
             ('Kaç günde elime ulaşır?', std + ' Kargo ücretsizdir.')]
@@ -1128,10 +1142,10 @@ def sss_ek_listesi(F, G):
             ('Kaç günde hazır olur?', std)]
     y = F.get('davetiye-baski')
     if y:
-        pk = '\n'.join('%s adet: tek yön %s, çift yön %s' % (p['adet'], tl(p['tek']), tl(p['cift'])) for p in y['paketler'])
+        pk = '\n'.join('%s adet: tek yön %s, çift yön %s' % (p['adet'], tlk(p['tek']), tlk(p['cift'])) for p in y['paketler'])
         o = y['olcu']
         L['davetiye-baski'] = [
-            ('Davetiye fiyatı ne kadar?', 'Fiyatlar KDV hariçtir; zarf dahil değildir.\n' + pk),
+            ('Davetiye fiyatı ne kadar?', 'Fiyatlar KDV dahildir; zarf dahil değildir.\n' + pk),
             ('Davetiye ölçüsü nedir?', '%s × %s cm; yatay ya da dikey kullanılabilir.' % ('%g' % (o['en'] / 10), '%g' % (o['boy'] / 10))),
             ('Kendi tasarımımı yükleyebilir miyim?', 'Evet, PDF olarak yükleyin. Tasarımınız yoksa sitedeki hazır şablonlardan birini seçip bilgilerinizi yazın.'),
             ('Kaç günde hazır olur?', 'Onaydan sonra %s iş gününde kargoya verilir.' % y.get('uretim_is_gunu', 3))]
@@ -1140,6 +1154,30 @@ def sss_ek_listesi(F, G):
         ('Hangi yerler için yapıyorsunuz?', 'Ofis, klinik, hukuk bürosu ve butik mağaza kapıları; isim tabelaları ve "Toplantı Odası" gibi yönlendirme tabelaları.'),
         ('Nerede üretiliyor?', "Kadıköy'deki atölyemizde, ölçünüze göre üretilir.")]
     return L
+
+
+def rehber_article_semasi():
+    """Elle yazılmış rehber sayfalarına Article yapısal verisi (üretilen rehberlerde zaten var)."""
+    n = 0
+    for f in sorted(glob.glob('%s/rehber/*/index.html' % DIST)):
+        s = open(f, encoding='utf-8').read()
+        if '"Article"' in s:
+            continue
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+        ac = re.search(r'<meta name="description" content="([^"]*)"', s)
+        kan = re.search(r'rel="canonical" href="([^"]*)"', s)
+        if not (h1 and ac and kan):
+            continue
+        baslik = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h1.group(1)))).strip()
+        ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': baslik[:110],
+              'description': html.unescape(ac.group(1)), 'mainEntityOfPage': kan.group(1),
+              'inLanguage': 'tr',
+              'author': {'@type': 'Organization', 'name': 'IstanbulPrintLab'},
+              'publisher': {'@type': 'Organization', 'name': 'IstanbulPrintLab'}}
+        ek = '<script type="application/ld+json">%s</script>\n' % json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c')
+        open(f, 'w', encoding='utf-8').write(s.replace('</head>', ek + '</head>', 1))
+        n += 1
+    return n
 
 
 def sss_html_semasi():
@@ -1291,6 +1329,7 @@ def main():
     urun_semalari()
     sss_ekle()
     print('Sayfa içi SSS yapısal verisi:', sss_html_semasi())
+    print('Rehber Article yapısal verisi:', rehber_article_semasi())
     llms_txt()
     print('Bilgi kutusu:', bilgi_kutusu.ekle(DIST))
     print('Sistem sayfalarında değişen yazı:', sistem_metinleri.uygula(DIST))

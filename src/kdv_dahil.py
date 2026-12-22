@@ -170,8 +170,31 @@ def sayfa(html):
     return html
 
 
-def uygula(dist):
+def _arama_dizini(dist):
+    """Site içi arama kartları da Türkçe: /arama-dizini.json içindeki fiyat yazıları KDV dahile çevrilir
+    (dosya yalnızca Türkçe sayfalarda kullanılır; yabancı dillerde karşılığı yok)."""
+    yol = os.path.join(dist, 'arama-dizini.json')
+    if not os.path.exists(yol):
+        return 0
+    with open(yol, encoding='utf-8') as f:
+        d = json.load(f)
     n = 0
+    for x in d:
+        for alan in ('fiyat', 'aciklama'):
+            v = x.get(alan)
+            if isinstance(v, str) and '+ KDV' in v:
+                y = metin(v)
+                if y != v:
+                    x[alan] = y
+                    n += 1
+    if n:
+        with open(yol, 'w', encoding='utf-8') as f:
+            json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+    return n
+
+
+def uygula(dist):
+    n = _arama_dizini(dist)
     for kok, dizinler, dosyalar in os.walk(dist):
         rel = os.path.relpath(kok, dist).replace('\\', '/')
         ilk = rel.split('/')[0]

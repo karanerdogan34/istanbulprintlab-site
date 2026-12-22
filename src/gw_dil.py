@@ -274,6 +274,13 @@ def hazir(dist, carpan=1.2):
                 return ('<p class="hs-fiyat"><b><span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span></b> / %s'
                         % (tl, K._sayi(tl, dil), BIRIM_ADET.get(dil, 'piece')))
             s2 = re.sub(r'<p class="hs-fiyat"><b>([\d.,]+) ₺</b>\s*\+ KDV\s*/ adet', fiyat, s, 1)
+
+            def kisaca_fiyat(m):
+                # "Kısaca" tablosundaki fiyat satırı da sayfanın üstündeki yurt dışı fiyatıyla aynı olmalı
+                tl = float(m.group(1).replace('.', '').replace(',', '.')) * carpan
+                return ('<td><span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span> / %s</td>'
+                        % (tl, K._sayi(tl, dil), BIRIM_ADET.get(dil, 'piece')))
+            s2 = re.sub(r'<td>([\d.,]+) ₺ \+ KDV / adet</td>', kisaca_fiyat, s2, 1)
             # kırıntı yolu: hazır ürünler bağlantısı ve ürün adı
             s2 = s2.replace('href="/hazir-urunler/"', 'href="/%s/#hizmetler"' % dil)
             # betik çalışmazsa açılan sipariş bağlantısı da bu dilin paneline gitsin
@@ -417,6 +424,9 @@ def koleksiyon(dist, diller_yon=None):
             s = open(kaynak, encoding='utf-8').read()
             s = _yabanci_parca(s, dil, C, harita, yol_tr='/%s/' % tr, yol_dil='/%s/%s/' % (dil, yol), kalip='/%%s/%s/' % yol)
             s = _sayac(s, dil)
+            # sayacın sayfadaki ilk değeri de ('37 ürün') o dilde yazılır; betik sonra güncelliyor
+            s = re.sub(r'(<span class="kol-say"[^>]*>)(\d+) ürün</span>',
+                       lambda m: '%s%s %s</span>' % (m.group(1), m.group(2), SAYAC.get(dil, SAYAC['en'])[0]), s, count=1)
             for kod2 in K.hazir_yollar():
                 if glob.glob(os.path.join(dist, 'img', 'urun', 'hazir', 'yabanci', kod2 + '-*')):
                     s = s.replace('/img/urun/hazir/%s-' % kod2, '/img/urun/hazir/yabanci/%s-' % kod2)
