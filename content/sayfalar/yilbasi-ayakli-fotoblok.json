@@ -2,7 +2,7 @@
   "yol": "yilbasi-ayakli-fotoblok",
   "seo_baslik": "Yılbaşı Ayaklı Fotoblok ve Reklam Panosu | IstanbulPrintLab",
   "seo_aciklama": "AVM ve mağazalar için yılbaşı ayaklı fotoblok, ayaklı reklam panosu ve dekupe figür. Kadıköy atölyemizde foreks baskı, İstanbul'da teslim ve gece montajı. Son sipariş 15 Aralık.",
-  "etiket": "Yılbaşı · AVM ve mağazalar · Son sipariş 15 Aralık",
+  "etiket": "Yılbaşı · AVM ve mağazalar",
   "baslik": "Yılbaşı ayaklı fotoblok, ayaklı reklam panosu ve dekupe figür",
   "giris": "AVM'deki mağazalar ve markalar için yılbaşı **ayaklı fotoblok**, **ayaklı reklam panosu** ve karakter figürleri üretiyoruz. Tasarımınızı foreks levhaya basıyor, istenirse şekline göre kesiyor (**dekupe**), arkasına ayak takıp ayakta duracak şekilde teslim ediyoruz. Mağaza önü karşılama panosu, kampanya panosu, kaldırım panosu ve **yılbaşı fotoğraf köşesi** için de aynı yöntemle çalışıyoruz.",
   "neden": [],
@@ -70,8 +70,8 @@
       "deger": "Düz fotoblok **{{foreks}} ₺ + KDV / m²**'den; [m² fiyatını hesaplayın](/fotoblok-baski/). Ayaklı dekupe figür **{{dekupe}} ₺ + KDV'den başlayan fiyatlarla**; ölçü, tasarım ve adede göre teklif."
     },
     {
-      "ad": "Süre ve son sipariş",
-      "deger": "Dosya ve ödeme onayından sonra standart işler 1–2 iş gününde hazır. Yılbaşından önce teslim için son sipariş **15 Aralık**."
+      "ad": "Süre",
+      "deger": "Dosya ve ödeme onayından sonra standart işler 1–2 iş gününde hazır olur."
     },
     {
       "ad": "Teslim ve montaj",
@@ -106,7 +106,7 @@
     },
     {
       "soru": "Ne kadar önceden sipariş vermeliyim?",
-      "cevap": "Standart işler dosya ve ödeme onayından sonra 1–2 iş gününde hazır olur. Yılbaşından önce teslim için son sipariş tarihi 15 Aralık; Aralık yoğunluğu nedeniyle Kasım'da veya Aralık başında sipariş etmenizi öneririz.",
+      "cevap": "Bu sezon için siparişler kapandı. Ayaklı pano ve dekupe figür üretimimiz yıl boyu sürüyor; standart işler dosya ve ödeme onayından sonra 1–2 iş gününde hazır olur. Yılbaşı işleri yoğun olduğu için bir sonraki sezonda erken haber vermenizi öneririz.",
       "acik": false
     },
     {

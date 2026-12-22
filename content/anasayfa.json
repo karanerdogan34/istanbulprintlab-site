@@ -82,7 +82,7 @@
   "giris": "Ürününüzü seçin, ölçünüzü yazın, dosyanızı yükleyin; fiyatınız anında ekranda, ödemeniz birkaç dakikada. Kadıköy'deki atölyemizde basılır, 1–2 iş gününde kargoda.",
   "hiz_notu": "Japonya'dan orijinal Mimaki mürekkep · GREENGUARD Gold sertifikalı · Baskı öncesi dosya kontrolü",
   "yilbasi": {
-    "goster": true,
+    "goster": false,
     "gorsel": "/img/gercek-fotoblok-avm2.webp",
     "gorsel_aciklama": "AVM koridorunda yılbaşı mesajlı ayaklı fotoblok figür",
     "ust_yazi": "Yılbaşı · AVM ve mağazalar",
@@ -319,7 +319,7 @@
       "baglanti": "/yilbasi-ayakli-fotoblok/",
       "gorsel": "/img/gercek-fotoblok-avm.webp",
       "gorsel_aciklama": "AVM koridorunda yılbaşı ayaklı fotoblok figür",
-      "goster": true
+      "goster": false
     },
     {
       "baslik": "Fuar projeleri",
