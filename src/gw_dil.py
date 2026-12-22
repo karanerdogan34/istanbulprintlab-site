@@ -72,8 +72,11 @@ def _serit(s):
 def tema(dist):
     import json
     import gw_tema as G
+    import cok_dil as K
+    EN = K.sozluk('en')
     n = 0
     for dil in DILLER:
+        C = EN if dil == 'en' else dict(EN, **K.sozluk(dil))
         for kok, _, dosyalar in os.walk(os.path.join(dist, dil)):
             for ad in dosyalar:
                 if not ad.endswith('.html'):
@@ -87,6 +90,17 @@ def tema(dist):
                 js = G.JS.replace('MESAJLAR', json.dumps(M, ensure_ascii=False)).replace('})();</script>', DIS_JS + '})();</script>')
                 for a in ('Önceki duyuru', 'Sonraki duyuru', 'Menüyü kapat'):
                     js = js.replace("'%s'" % a, "'%s'" % t(a, dil).replace("'", "\\'")).replace('"%s"' % a, '"%s"' % t(a, dil))
+                # arama katmanının yazıları sözlükten (panelden düzenlenebilir metinler)
+                for a in ('Aranıyor', 'Sonuç bulunamadı. Başka bir kelime deneyin.', 'Ürünler',
+                          'Arama şu an yapılamadı.', 'Bu kelimeyle rehber bulundu; tümünü görmek için Enter tuşuna basın.'):
+                    k = C.get(a)
+                    if k:
+                        js = js.replace("'%s'" % a, "'%s'" % k.replace("'", "\\'")).replace('"%s"' % a, '"%s"' % k)
+                # site içi arama: her dil kendi dizinini okur, "tümünü gör" o dilin arama sayfasına gider
+                js = js.replace("fetch('/arama-dizini.json')", "fetch('/%s/arama-dizini.json')" % dil)
+                js = js.replace('/arama/?q=', '/%s/search/?q=' % dil)
+                js = js.replace('<span>Ürünler</span>', '<span>%s</span>' % C.get('Ürünler', 'Ürünler'))
+                js = js.replace("Tümünü gör ('+r.length+')", C.get('Tümünü gör', 'Tümünü gör').replace("'", "\\'") + " ('+r.length+')")
                 # Türkçe ürünlere giden "çok satanlar" şeridi yabancı dilde yok
                 a = js.find('var oc=null;')
                 if a > 0:
@@ -403,6 +417,31 @@ def _yabanci_parca(g, dil, C, harita, fiyat=True, yol_tr='/', yol_dil=None, kali
     g = g.replace("'/siparis/'+", "'/%s/siparis/'+" % dil)
     g = _dilsec(g, dil, yol_tr, yol_dil, kalip)
     return g
+
+
+def arama_sayfasi(dist, diller_yon=None):
+    """Türkçe /arama/ sayfasının yabancı dil sürümleri: /<dil>/search/ (noindex, site haritasına eklenmez)."""
+    import cok_dil as K
+    kaynak = os.path.join(dist, 'arama', 'index.html')
+    if not os.path.exists(kaynak):
+        return 0
+    harita = _harita(dist)
+    EN = K.sozluk('en')
+    YON = dict(diller_yon or {})
+    n = 0
+    for dil in DILLER:
+        C = EN if dil == 'en' else dict(EN, **K.sozluk(dil))
+        yon = YON.get(dil, 'rtl' if dil in ('ar', 'fa', 'ur') else 'ltr')
+        s = open(kaynak, encoding='utf-8').read()
+        s = _yabanci_parca(s, dil, C, harita, yol_tr='/arama/', yol_dil='/%s/search/' % dil, kalip='/%s/search/')
+        s = re.sub(r'<html lang="tr"', '<html lang="%s" dir="%s"' % (dil, yon), s, count=1)
+        s = s.replace('<head>', '<head>\n<script>window.IPL_DIL=%s;</script>' % ('"%s"' % dil), 1)
+        s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', s)
+        hedef = os.path.join(dist, dil, 'search')
+        os.makedirs(hedef, exist_ok=True)
+        open(os.path.join(hedef, 'index.html'), 'w', encoding='utf-8').write(s)
+        n += 1
+    return n
 
 
 def koleksiyon(dist, diller_yon=None):
