@@ -1364,7 +1364,6 @@ def main():
     print('Yabancı dil hazır ürün sayfaları (fiyat, kırıntı):', gw_dil.hazir(DIST))
     print('Yabancı dil yeni menü:', gw_dil.menu(DIST))
     print('Site haritasına yabancı koleksiyon adresleri:', gw_dil.site_haritasi(DIST))
-    print('Yabancı dil arama dizinleri:', arama.dizin_yaz_yabanci(DIST))
     panel_isaret.uygula(DIST, os.path.dirname(os.path.abspath(__file__)))
     import ceviriler_en
     print('Panelden düzeltilen yabancı dil yazısı (İngilizce kaynaklı) uygulanan sayfa:', ceviriler_en.uygula(DIST))
@@ -1375,6 +1374,7 @@ def main():
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     import sade_gorunum
     print('Sade görünüm (noktalı diziler, etiketler, çizgili kutular) uygulanan sayfa:', sade_gorunum.uygula(DIST))
+    print('Yabancı dil arama dizinleri:', arama.dizin_yaz_yabanci(DIST))  # yabancı sayfalar bittikten sonra okunur
     print('Tabela sayfalarında teklif formu ürünü:', tabela_formu())
     diller.isletme_sema(DIST)
     print('Yabancı dil ürün yapısal verisi:', yabanci_urun_semalari())
