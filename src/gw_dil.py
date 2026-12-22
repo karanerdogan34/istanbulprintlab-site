@@ -13,6 +13,11 @@ DILLER = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur')
 
 # Türkçe arayüz metni -> dil
 T = {
+ 'Önceki slayt': dict(en='Previous slide', de='Vorherige Folie', fr='Diapositive précédente', es='Diapositiva anterior', it='Diapositiva precedente', ru='Предыдущий слайд', ar='الشريحة السابقة', fa='اسلاید قبلی', ur='پچھلی سلائیڈ'),
+ 'Sonraki slayt': dict(en='Next slide', de='Nächste Folie', fr='Diapositive suivante', es='Diapositiva siguiente', it='Diapositiva successiva', ru='Следующий слайд', ar='الشريحة التالية', fa='اسلاید بعدی', ur='اگلی سلائیڈ'),
+ 'Slayt': dict(en='Slide', de='Folie', fr='Diapositive', es='Diapositiva', it='Diapositiva', ru='Слайд', ar='شريحة', fa='اسلاید', ur='سلائیڈ'),
+ 'Önceki ürünler': dict(en='Previous products', de='Vorherige Produkte', fr='Produits précédents', es='Productos anteriores', it='Prodotti precedenti', ru='Предыдущие товары', ar='المنتجات السابقة', fa='محصولات قبلی', ur='پچھلی مصنوعات'),
+ 'Sonraki ürünler': dict(en='Next products', de='Nächste Produkte', fr='Produits suivants', es='Productos siguientes', it='Prodotti successivi', ru='Следующие товары', ar='المنتجات التالية', fa='محصولات بعدی', ur='اگلی مصنوعات'),
  'Önceki duyuru': dict(en='Previous announcement', de='Vorherige Meldung', fr='Annonce précédente', es='Anuncio anterior', it='Annuncio precedente', ru='Предыдущее объявление', ar='الإعلان السابق', fa='اطلاعیه قبلی', ur='پچھلا اعلان'),
  'Sonraki duyuru': dict(en='Next announcement', de='Nächste Meldung', fr='Annonce suivante', es='Anuncio siguiente', it='Annuncio successivo', ru='Следующее объявление', ar='الإعلان التالي', fa='اطلاعیه بعدی', ur='اگلا اعلان'),
  'Menüyü kapat': dict(en='Close menu', de='Menü schließen', fr='Fermer le menu', es='Cerrar menú', it='Chiudi menu', ru='Закрыть меню', ar='إغلاق القائمة', fa='بستن منو', ur='مینو بند کریں'),
@@ -98,6 +103,12 @@ def tema(dist):
                         js = js.replace("'%s'" % a, "'%s'" % k.replace("'", "\\'")).replace('"%s"' % a, '"%s"' % k)
                 # site içi arama: her dil kendi dizinini okur, "tümünü gör" o dilin arama sayfasına gider
                 js = js.replace("fetch('/arama-dizini.json')", "fetch('/%s/arama-dizini.json')" % dil)
+                # arama kutusunun formu, yazıları ve ekran okuyucu etiketleri
+                js = js.replace('action="/arama/"', 'action="/%s/search/"' % dil)
+                for et in ('Ne arıyorsunuz?', 'Ara', 'Aramayı kapat'):
+                    k = C.get(et)
+                    if k:
+                        js = js.replace('aria-label="%s"' % et, 'aria-label="%s"' % k).replace('placeholder="%s"' % et, 'placeholder="%s"' % k)
                 js = js.replace('/arama/?q=', '/%s/search/?q=' % dil)
                 js = js.replace('<span>Ürünler</span>', '<span>%s</span>' % C.get('Ürünler', 'Ürünler'))
                 js = js.replace("Tümünü gör ('+r.length+')", C.get('Tümünü gör', 'Tümünü gör').replace("'", "\\'") + " ('+r.length+')")
@@ -255,6 +266,10 @@ def ana(dist):
         if 'id="gwa-css"' not in s2:
             s2 = s2.replace('</head>', bas + '\n</head>', 1)
         s2 = s2.replace('</body>', son + '\n</body>', 1)
+        # ekran okuyucu etiketleri (slayt ve ürün okları) sayfanın dilinde olmalı
+        for et in ('Önceki slayt', 'Sonraki slayt', 'Önceki ürünler', 'Sonraki ürünler'):
+            s2 = s2.replace('aria-label="%s"' % et, 'aria-label="%s"' % t(et, dil))
+        s2 = re.sub(r'aria-label="Slayt (\d+)"', lambda m: 'aria-label="%s %s"' % (t('Slayt', dil), m.group(1)), s2)
         open(p, 'w', encoding='utf-8').write(s2)
         n += 1
     return n
@@ -556,4 +571,35 @@ def site_haritasi(dist):
         n += 1
     if n:
         open(yer, 'w', encoding='utf-8').write(s)
+    return n
+
+ETIKET = ('Gerçek işlerimizden', 'Tabaka yerleşimi', 'Rulo yerleşimi', 'Ara', 'Aramayı kapat', 'Ne arıyorsunuz?')
+
+
+def etiketleri_cevir(dist):
+    """Yabancı sayfalarda kalan ekran okuyucu etiketlerini (aria-label, placeholder) sayfanın diline çevirir."""
+    import cok_dil as K
+    EN = K.sozluk('en')
+    n = 0
+    for dil in DILLER:
+        kok = os.path.join(dist, dil)
+        if not os.path.isdir(kok):
+            continue
+        C = EN if dil == 'en' else dict(EN, **K.sozluk(dil))
+        kes = C.get('kesim şablonu')
+        for yol, _k, dosyalar in os.walk(kok):
+            for ad in dosyalar:
+                if not ad.endswith('.html'):
+                    continue
+                f = os.path.join(yol, ad)
+                s = open(f, encoding='utf-8').read(); o = s
+                for et in ETIKET:
+                    k = C.get(et)
+                    if k:
+                        s = s.replace('aria-label="%s"' % et, 'aria-label="%s"' % k)
+                        s = s.replace('placeholder="%s"' % et, 'placeholder="%s"' % k)
+                if kes:
+                    s = s.replace('mm kesim şablonu', 'mm %s' % kes)
+                if s != o:
+                    open(f, 'w', encoding='utf-8').write(s); n += 1
     return n

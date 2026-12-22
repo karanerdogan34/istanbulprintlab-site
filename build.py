@@ -1374,6 +1374,7 @@ def main():
     yaz('%s/yonetim/ceviri-durumu.json' % DIST, json.dumps({'eski': EKSIK_ESKI if isinstance(EKSIK_ESKI, dict) else {}, 'yeni': EKSIK_YENI if isinstance(EKSIK_YENI, dict) else {}}, ensure_ascii=False))
     import sade_gorunum
     print('Sade görünüm (noktalı diziler, etiketler, çizgili kutular) uygulanan sayfa:', sade_gorunum.uygula(DIST))
+    print('Yabancı ekran okuyucu etiketi çevrilen sayfa:', gw_dil.etiketleri_cevir(DIST))
     print('Yabancı dil arama dizinleri:', arama.dizin_yaz_yabanci(DIST))  # yabancı sayfalar bittikten sonra okunur
     print('Tabela sayfalarında teklif formu ürünü:', tabela_formu())
     diller.isletme_sema(DIST)
