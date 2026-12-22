@@ -594,6 +594,7 @@ METIN = ('Bu kelimeyle rehber bulundu; tümünü görmek için Enter tuşuna bas
          'Tüm baskı ürünleri',
          'Fiyat için dokunun',
          'Devamını göster',
+         'Daha az göster',
          'Ada göre, A–Z',
          'Ada göre, Z–A',
          'Hazır ürünler',
@@ -655,6 +656,17 @@ def etiketleri_cevir(dist):
                     s = s.replace('data-birim="ürün"', 'data-birim="%s"' % C['ürün'])
                 if C.get('sonuç'):
                     s = s.replace('data-birim="sonuç"', 'data-birim="%s"' % C['sonuç'])
+                # arama sayfasının statik başlığı ve kırıntı yolu
+                if C.get('Arama'):
+                    s = s.replace('<title>Arama | IstanbulPrintLab</title>', '<title>%s | IstanbulPrintLab</title>' % C['Arama'])
+                    s = s.replace('</a> / Arama</div>', '</a> / %s</div>' % C['Arama'])
+                # arama sonuç sayfasının başlığı ve sonuç satırı
+                if C.get('arama sonuçları'):
+                    s = s.replace('\'"\'+q+\'" araması | IstanbulPrintLab\'', '\'"\'+q+\'" — %s | IstanbulPrintLab\'' % C['arama sonuçları'])
+                s = s.replace('\'"\'+q+\'" için \'+parca.join(\', \')+\' bulundu.\'', '\'"\'+q+\'" — \'+parca.join(\', \')')
+                for tr_k, sz_k in (("nu+' ürün'", 'ürün'), ("ny+' uygulama'", 'uygulama'), ("g.length+' rehber'", 'rehber')):
+                    if C.get(sz_k):
+                        s = s.replace(tr_k, tr_k.replace(sz_k, C[sz_k]))
                 if C.get('sonucu göster'):
                     s = s.replace("n+' '+(bi==='ürün'?'ürünü':'sonucu')+' göster'", "'%s ('+n+')'" % C['sonucu göster'])
                 s = _geri(s, sakla)
