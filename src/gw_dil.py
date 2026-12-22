@@ -42,7 +42,6 @@ RTL_EK = ('<style id="gw-rtl">html[dir=rtl] body.uf,html[dir=rtl] body.uf h1,htm
 
 
 DIS_EK = ('<style id="gw-dis">'
-          'body.uf .gw-ara-btn{display:none!important}'  # arama Türkçe ürünleri bulur; yabancı dilde gösterilmez
           'body.uf .topbar .gw-msj{align-items:center}'
           # yabancı dil menüsü düz bağlantılardan oluşur (Türkçedeki açılır menü yok): uzun adlar iki satıra kırılmasın
           'body.uf header.site .nav>a{white-space:nowrap}body.uf header.site .nav{min-width:0;overflow:hidden}'
@@ -666,12 +665,11 @@ def etiketleri_cevir(dist):
                     s = s.replace("aria-label','Arama'", "aria-label','%s'" % C['Arama'])
                 if C.get('ürün'):
                     s = s.replace("dataset.birim)||'ürün'", "dataset.birim)||'%s'" % C['ürün'])
-                    s = s.replace('data-birim="ürün"', 'data-birim="%s" data-tekil="%s"' % (C['ürün'], C.get('ürün:tekil', C['ürün'])))
-                if C.get('sonuç'):
-                    s = s.replace('data-birim="sonuç"', 'data-birim="%s" data-tekil="%s"' % (C['sonuç'], C.get('sonuç:tekil', C['sonuç'])))
-                # sayaç: tek sonuçta tekil ad
-                s = s.replace("var bi=(gov&&gov.dataset.birim)", "var bt=(gov&&gov.dataset.tekil)||'';var bi=(gov&&gov.dataset.birim)")
-                s = s.replace("if(say)say.textContent=n+' '+bi;", "if(say)say.textContent=n+' '+(n===1&&bt?bt:bi);")
+                    s = s.replace('data-birim="ürün"', 'data-birim="%s"' % C.get('Ürünler', C['ürün']))
+                if C.get('Sonuçlar'):
+                    s = s.replace('data-birim="sonuç"', 'data-birim="%s"' % C['Sonuçlar'])
+                # sayaç da etiket biçiminde: "Ergebnisse: 5"
+                s = s.replace("if(say)say.textContent=n+' '+bi;", "if(say)say.textContent=bi+': '+n;")
                 # arama sayfasının statik başlığı ve kırıntı yolu
                 if C.get('Arama'):
                     s = s.replace('<title>Arama | IstanbulPrintLab</title>', '<title>%s | IstanbulPrintLab</title>' % C['Arama'])
@@ -680,13 +678,23 @@ def etiketleri_cevir(dist):
                 if C.get('arama sonuçları'):
                     s = s.replace('\'"\'+q+\'" araması | IstanbulPrintLab\'', '\'"\'+q+\'" — %s | IstanbulPrintLab\'' % C['arama sonuçları'])
                 s = s.replace('\'"\'+q+\'" için \'+parca.join(\', \')+\' bulundu.\'', '\'"\'+q+\'" — \'+parca.join(\', \')')
-                # sayım: tek sonuçta tekil, çoğunda çoğul
-                for tr_k, sayi, sz_k in (("nu+' ürün'", 'nu', 'ürün'), ("ny+' uygulama'", 'ny', 'uygulama'),
-                                         ("g.length+' rehber'", 'g.length', 'rehber')):
-                    if C.get(sz_k) and C.get(sz_k + ':tekil'):
-                        s = s.replace(tr_k, "%s+' '+(%s===1?'%s':'%s')" % (sayi, sayi, C[sz_k + ':tekil'], C[sz_k]))
+                # sayım: "Produkte: 4" biçimi — Rusça ve Arapçada sayıya göre çekim sorunu çıkmasın
+                for tr_k, sayi, etiket in (("nu+' ürün'", 'nu', 'Ürünler'), ("ny+' uygulama'", 'ny', 'Uygulama ve projeler'),
+                                           ("g.length+' rehber'", 'g.length', 'Rehberler')):
+                    if C.get(etiket):
+                        s = s.replace(tr_k, "'%s: '+%s" % (C[etiket], sayi))
                 if C.get('sonucu göster'):
                     s = s.replace("n+' '+(bi==='ürün'?'ürünü':'sonucu')+' göster'", "'%s ('+n+')'" % C['sonucu göster'])
+                # arama düğmesi: her dilin kendi sonuç sayfasına (eski gizleme kararı kalktı)
+                if 'class="iconbtn gw-ara-btn"' not in s and C.get('Ara'):
+                    m = re.search(r'(<a href="/%s/order-status/" class="iconbtn[^"]*"[^>]*>.*?</a>)' % dil, s, re.S)
+                    if m:
+                        dugme = ('<a href="/%s/search/" class="iconbtn gw-ara-btn" aria-label="%s">'
+                                 '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" '
+                                 'stroke="currentColor" stroke-width="1.5" stroke-linecap="round">'
+                                 '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></a>'
+                                 % (dil, C['Ara']))
+                        s = s[:m.end(1)] + dugme + s[m.end(1):]
                 # paylaşım dili: yabancı sayfada tr_TR kalmamalı
                 if YEREL.get(dil):
                     s = s.replace('<meta property="og:locale" content="tr_TR">',
