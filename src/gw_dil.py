@@ -666,9 +666,12 @@ def etiketleri_cevir(dist):
                     s = s.replace("aria-label','Arama'", "aria-label','%s'" % C['Arama'])
                 if C.get('ürün'):
                     s = s.replace("dataset.birim)||'ürün'", "dataset.birim)||'%s'" % C['ürün'])
-                    s = s.replace('data-birim="ürün"', 'data-birim="%s"' % C['ürün'])
+                    s = s.replace('data-birim="ürün"', 'data-birim="%s" data-tekil="%s"' % (C['ürün'], C.get('ürün:tekil', C['ürün'])))
                 if C.get('sonuç'):
-                    s = s.replace('data-birim="sonuç"', 'data-birim="%s"' % C['sonuç'])
+                    s = s.replace('data-birim="sonuç"', 'data-birim="%s" data-tekil="%s"' % (C['sonuç'], C.get('sonuç:tekil', C['sonuç'])))
+                # sayaç: tek sonuçta tekil ad
+                s = s.replace("var bi=(gov&&gov.dataset.birim)", "var bt=(gov&&gov.dataset.tekil)||'';var bi=(gov&&gov.dataset.birim)")
+                s = s.replace("if(say)say.textContent=n+' '+bi;", "if(say)say.textContent=n+' '+(n===1&&bt?bt:bi);")
                 # arama sayfasının statik başlığı ve kırıntı yolu
                 if C.get('Arama'):
                     s = s.replace('<title>Arama | IstanbulPrintLab</title>', '<title>%s | IstanbulPrintLab</title>' % C['Arama'])
@@ -677,9 +680,11 @@ def etiketleri_cevir(dist):
                 if C.get('arama sonuçları'):
                     s = s.replace('\'"\'+q+\'" araması | IstanbulPrintLab\'', '\'"\'+q+\'" — %s | IstanbulPrintLab\'' % C['arama sonuçları'])
                 s = s.replace('\'"\'+q+\'" için \'+parca.join(\', \')+\' bulundu.\'', '\'"\'+q+\'" — \'+parca.join(\', \')')
-                for tr_k, sz_k in (("nu+' ürün'", 'ürün'), ("ny+' uygulama'", 'uygulama'), ("g.length+' rehber'", 'rehber')):
-                    if C.get(sz_k):
-                        s = s.replace(tr_k, tr_k.replace(sz_k, C[sz_k]))
+                # sayım: tek sonuçta tekil, çoğunda çoğul
+                for tr_k, sayi, sz_k in (("nu+' ürün'", 'nu', 'ürün'), ("ny+' uygulama'", 'ny', 'uygulama'),
+                                         ("g.length+' rehber'", 'g.length', 'rehber')):
+                    if C.get(sz_k) and C.get(sz_k + ':tekil'):
+                        s = s.replace(tr_k, "%s+' '+(%s===1?'%s':'%s')" % (sayi, sayi, C[sz_k + ':tekil'], C[sz_k]))
                 if C.get('sonucu göster'):
                     s = s.replace("n+' '+(bi==='ürün'?'ürünü':'sonucu')+' göster'", "'%s ('+n+')'" % C['sonucu göster'])
                 # paylaşım dili: yabancı sayfada tr_TR kalmamalı
