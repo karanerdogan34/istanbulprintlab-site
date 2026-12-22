@@ -452,6 +452,17 @@ def arama_sayfasi(dist, diller_yon=None):
         s = re.sub(r'<html lang="tr"', '<html lang="%s" dir="%s"' % (dil, yon), s, count=1)
         s = s.replace('<head>', '<head>\n<script>window.IPL_DIL=%s;</script>' % ('"%s"' % dil), 1)
         s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', s)
+        # kanonik, og:url ve og:title Türkçe /arama/ sayfasını gösteriyordu; kendi sayfasına çevrilir
+        kendi = 'https://www.istanbulprintlab.com/%s/search/' % dil
+        s = s.replace('<link rel="canonical" href="https://www.istanbulprintlab.com/arama/">',
+                      '<link rel="canonical" href="%s">' % kendi)
+        s = s.replace('<meta property="og:url" content="https://www.istanbulprintlab.com/arama/">',
+                      '<meta property="og:url" content="%s">' % kendi)
+        if C.get('Arama'):
+            s = s.replace('<meta property="og:title" content="Arama | IstanbulPrintLab">',
+                          '<meta property="og:title" content="%s | IstanbulPrintLab">' % C['Arama'])
+        s = s.replace('<meta property="og:locale" content="tr_TR">',
+                      '<meta property="og:locale" content="%s">' % YEREL.get(dil, dil))
         hedef = os.path.join(dist, dil, 'search')
         os.makedirs(hedef, exist_ok=True)
         open(os.path.join(hedef, 'index.html'), 'w', encoding='utf-8').write(s)
@@ -573,6 +584,8 @@ def site_haritasi(dist):
         open(yer, 'w', encoding='utf-8').write(s)
     return n
 
+YEREL = {'en': 'en_US', 'de': 'de_DE', 'fr': 'fr_FR', 'es': 'es_ES', 'it': 'it_IT', 'ru': 'ru_RU', 'ar': 'ar_AR', 'fa': 'fa_IR', 'ur': 'ur_PK'}
+
 ETIKET = ('Gerçek işlerimizden', 'Tabaka yerleşimi', 'Rulo yerleşimi', 'Ara', 'Aramayı kapat', 'Ne arıyorsunuz?')
 
 # Sayfa gövdesinde ve betiklerinde ziyaretçinin gördüğü Türkçe metinler. Uzun olan önce gelir ki
@@ -669,6 +682,10 @@ def etiketleri_cevir(dist):
                         s = s.replace(tr_k, tr_k.replace(sz_k, C[sz_k]))
                 if C.get('sonucu göster'):
                     s = s.replace("n+' '+(bi==='ürün'?'ürünü':'sonucu')+' göster'", "'%s ('+n+')'" % C['sonucu göster'])
+                # paylaşım dili: yabancı sayfada tr_TR kalmamalı
+                if YEREL.get(dil):
+                    s = s.replace('<meta property="og:locale" content="tr_TR">',
+                                  '<meta property="og:locale" content="%s">' % YEREL[dil])
                 s = _geri(s, sakla)
                 for et in ETIKET:
                     k = C.get(et)
