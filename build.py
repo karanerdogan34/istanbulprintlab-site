@@ -842,18 +842,9 @@ def tr_kargo_iade(urun, G):
         return ek
     gun = lambda a, b: {'@type': 'QuantitativeValue', 'minValue': a, 'maxValue': b, 'unitCode': 'DAY'}
     if urun is not None and urun.get('kargo_hep_ucretsiz'):  # kartvizit ve roll-up: hesaplayıcıda kargo her tutarda ücretsiz (motor.js ile aynı kural)
-        ek['hasMerchantReturnPolicy'] = {'@type': 'MerchantReturnPolicy',
-                                         'applicableCountry': 'TR',
-                                         'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted',
-                                         'merchantReturnLink': 'https://www.istanbulprintlab.com/iade-ve-degisim/'}
         return dict(ek, shippingDetails={'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00', 'currency': 'TRY'},
                                          'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
                                          'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': gun(1, 2), 'transitTime': gun(1, 3)}})
-    # iade politikası: ürünler ölçü/tasarıma göre üretildiği için cayma hakkı kapsamı dışında (/iade-ve-degisim/)
-    ek['hasMerchantReturnPolicy'] = {'@type': 'MerchantReturnPolicy',
-                                     'applicableCountry': 'TR',
-                                     'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted',
-                                     'merchantReturnLink': 'https://www.istanbulprintlab.com/iade-ve-degisim/'}
     ek['shippingDetails'] = {'@type': 'OfferShippingDetails',
                              'shippingRate': {'@type': 'MonetaryAmount', 'value': '%.2f' % G.get('kargo_ucreti', 200), 'currency': 'TRY'},
                              'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
