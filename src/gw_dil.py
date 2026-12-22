@@ -575,6 +575,50 @@ def site_haritasi(dist):
 
 ETIKET = ('Gerçek işlerimizden', 'Tabaka yerleşimi', 'Rulo yerleşimi', 'Ara', 'Aramayı kapat', 'Ne arıyorsunuz?')
 
+# Sayfa gövdesinde ve betiklerinde ziyaretçinin gördüğü Türkçe metinler. Uzun olan önce gelir ki
+# kısa olan uzunun içini bozmasın. Sözlükte karşılığı yoksa o metne dokunulmaz.
+METIN = ('Bu kelimeyle rehber bulundu; tümünü görmek için Enter tuşuna basın.',
+         'Arama şu an yapılamadı. Sayfayı yenileyin.',
+         'Sonuç bulunamadı. Başka bir kelimeyle deneyin ya da',
+         'Sonuç bulunamadı. Başka bir kelime deneyin.',
+         'IstanbulPrintLab ürünlerinde arama.',
+         'Aramak istediğiniz ürünü yazın.',
+         'Bu seçimlere uyan sonuç yok.',
+         'Bu seçimlere uyan ürün yok.',
+         'Ürün ara, ör. sticker, branda, cam',
+         'Arama şu an yapılamadı.',
+         'Ölçü gönderin, teklif alın',
+         'Uygulama ve projeler',
+         'Filtreleri temizleyin',
+         "WhatsApp'tan yazın",
+         'Tüm baskı ürünleri',
+         'Fiyat için dokunun',
+         'Devamını göster',
+         'Ada göre, A–Z',
+         'Ada göre, Z–A',
+         'Hazır ürünler',
+         'En alakalı',
+         'Rehberler',
+         'Aranıyor')
+
+
+def _koru(s):
+    """data-ipl çeviri verisi ve JSON-LD Türkçe kaynak metni taşır; çeviriden korunur."""
+    sakla = []
+
+    def al(m):
+        sakla.append(m.group(0))
+        return '\x00%d\x00' % (len(sakla) - 1)
+    s = re.sub(r'data-ipl="[^"]*"', al, s)
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>', al, s, flags=re.S)
+    return s, sakla
+
+
+def _geri(s, sakla):
+    for i, v in enumerate(sakla):
+        s = s.replace('\x00%d\x00' % i, v)
+    return s
+
 
 def etiketleri_cevir(dist):
     """Yabancı sayfalarda kalan ekran okuyucu etiketlerini (aria-label, placeholder) sayfanın diline çevirir."""
@@ -593,6 +637,27 @@ def etiketleri_cevir(dist):
                     continue
                 f = os.path.join(yol, ad)
                 s = open(f, encoding='utf-8').read(); o = s
+                s, sakla = _koru(s)
+                for mt in METIN:
+                    k = C.get(mt)
+                    if k:
+                        s = s.replace(mt, k)
+                # betikteki değişken metinler: sepet, menü geri düğmesi, sonuç sayacı
+                if C.get('Sepet') and C.get('ürün'):
+                    s = s.replace("n?'Sepet, '+n+' ürün':'Sepet'", "n?'%s, '+n+' %s':'%s'" % (C['Sepet'], C['ürün'], C['Sepet']))
+                if C.get('Geri'):
+                    s = s.replace("' Geri</button>'", "' %s</button>'" % C['Geri'])
+                    s = s.replace("+' Geri</button>", "+' %s</button>" % C['Geri'])
+                if C.get('Arama'):
+                    s = s.replace("aria-label','Arama'", "aria-label','%s'" % C['Arama'])
+                if C.get('ürün'):
+                    s = s.replace("dataset.birim)||'ürün'", "dataset.birim)||'%s'" % C['ürün'])
+                    s = s.replace('data-birim="ürün"', 'data-birim="%s"' % C['ürün'])
+                if C.get('sonuç'):
+                    s = s.replace('data-birim="sonuç"', 'data-birim="%s"' % C['sonuç'])
+                if C.get('sonucu göster'):
+                    s = s.replace("n+' '+(bi==='ürün'?'ürünü':'sonucu')+' göster'", "'%s ('+n+')'" % C['sonucu göster'])
+                s = _geri(s, sakla)
                 for et in ETIKET:
                     k = C.get(et)
                     if k:
