@@ -143,3 +143,69 @@ def sonuc_html(K, etiketler):
             '<div id="arKab" hidden>%s<div class="kol-govde" data-birim="sonuç">%s<div><div class="kol-grid" id="arGrid" data-gec></div>'
             '<p class="kol-bos">Bu seçimlere uyan sonuç yok. <button type="button" class="kol-ftemiz" style="display:inline">Filtreleri temizleyin</button>.</p></div></div></div>'
             '<div class="ar-rehber" id="arRehber"></div></section>%s%s') % (K.STIL, SONUC_STIL, arac, filtre, K.JS, SONUC_JS)
+
+
+def _koleksiyon_fiyatlari(dist, dil):
+    """Dilin koleksiyon sayfalarından adres -> fiyat yazısı (yurt dışı fiyatı, sayfada görünen biçimiyle)."""
+    f = {}
+    for yol in ('printing', 'ready-made-signs', 'all-products'):
+        p = os.path.join(dist, dil, yol, 'index.html')
+        if not os.path.exists(p):
+            continue
+        s = open(p, encoding='utf-8').read()
+        for kart in re.findall(r'<a class="kol-kart"[\s\S]*?</a>', s):
+            ad = re.search(r'href="(/%s/[a-z0-9-]+/)"' % dil, kart)
+            fi = re.search(r'<span class="kol-fiyat"[^>]*>([\s\S]*?)</span>\s*</a>', kart) or re.search(r'<span class="kol-fiyat"[^>]*>([\s\S]*?)</span>', kart)
+            if not (ad and fi):
+                continue
+            fiyat = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', fi.group(1)))).strip()
+            if fiyat and ad.group(1) not in f:
+                f[ad.group(1)] = fiyat
+    return f
+
+
+def dizin_yaz_yabanci(dist):
+    """Her dil için kendi arama dizini: adlar, açıklamalar ve fiyatlar o dilin sayfalarından okunur."""
+    import cok_dil as K
+    try:
+        import yabanci_rehber as Y
+        REHBER = Y.AD
+    except Exception:
+        REHBER = {}
+    kaynak_yol = os.path.join(dist, 'arama-dizini.json')
+    if not os.path.exists(kaynak_yol):
+        return 0
+    with open(kaynak_yol, encoding='utf-8') as f:
+        kaynak = json.load(f)
+    harita = K._tr_en_haritasi(dist)   # '/türkçe-yol/' -> '/en/yol/'
+    hazir = K.hazir_yollar()           # türkçe slug -> yabancı slug
+    n = 0
+    for dil in DILLER:
+        if not os.path.isdir(os.path.join(dist, dil)):
+            continue
+        fiyatlar = _koleksiyon_fiyatlari(dist, dil)
+        kayit = []
+        for x in kaynak:
+            a = x['adres']
+            slug = a.strip('/')
+            if a in harita:
+                yabanci = harita[a].replace('/en/', '/%s/' % dil, 1)
+            elif slug in hazir:
+                yabanci = '/%s/%s/' % (dil, hazir[slug])
+            elif a.startswith('/rehber/') and slug.split('/')[-1] in REHBER:
+                yabanci = '/%s/guides/%s/' % (dil, REHBER[slug.split('/')[-1]])
+            else:
+                continue  # o dilde karşılığı yok (ör. /galeri/)
+            b = _sayfa_bilgi(dist, yabanci.strip('/'))
+            if not b or not b['ad']:
+                continue
+            y = {'t': x['t'], 'ad': b['ad'], 'adres': yabanci, 'gorsel': b['gorsel'] or x.get('gorsel', ''),
+                 'fiyat': fiyatlar.get(yabanci, ''), 'aciklama': b['aciklama']}
+            if x.get('f'):
+                y['f'] = x['f']
+            kayit.append(y)
+        if kayit:
+            with open(os.path.join(dist, dil, 'arama-dizini.json'), 'w', encoding='utf-8') as f:
+                json.dump(kayit, f, ensure_ascii=False, separators=(',', ':'))
+            n += 1
+    return n
