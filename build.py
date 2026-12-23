@@ -87,6 +87,9 @@ def baslangic_fiyati(u):
         p = u['paketler'][0]
         return '%s + KDV\'den' % _tl(min(v for k, v in p.items() if k in ('tek', 'cift')))
     if t == 'hazir':  # hazır ürün (yönlendirme levhası, bayrak tabela): adet fiyatı
+        ol = [o.get('birim') for o in (u.get('olculer') or []) if o.get('birim')]
+        if ol:  # tek sayfada birden çok ölçü: en küçük fiyattan başlar
+            return "%s'den + KDV / adet" % _tl(min(ol))
         return '%s + KDV / adet' % _tl(u.get('birim') or 0)
     if t == 'sabit':  # roll-up: birim fiyat content/fiyatlar.json'dan (telefondan değişir)
         return '%s + KDV / adet' % _tl(js('content/fiyatlar.json').get(u.get('fiyat_anahtar'), u.get('birim') or 0))
@@ -639,7 +642,15 @@ def vakalar():
     yaz('%s/sitemap.xml' % DIST, sm)
     # Silinen (ya da adı değişen) her vaka sayfası, geçmişte yayınlanmış olsun olmasın, proje bölümüne yönlenir.
     # Netlify bu kuralı yalnızca o adreste dosya yoksa uygular; mevcut vaka sayfaları etkilenmez.
-    yaz('%s/_redirects' % DIST, yonlendir + oku('%s/_redirects' % DIST).rstrip('\n') + '\n/projeler/*  /#projeler  301\n')
+    # 60 cm yuvarlak bayrak tabela artık 40 cm sayfasında ölçü seçeneği; eski adresler oraya yönlenir
+    import diller as _d
+    birlesen = ('/yuvarlak-bayrak-tabela-60/  /yuvarlak-bayrak-tabela-40/  301\n'
+                '/siparis/yuvarlak-bayrak-tabela-60/  /siparis/yuvarlak-bayrak-tabela-40/  301\n'
+                + ''.join('/%s/round-blade-sign-60cm/  /%s/round-blade-sign-40cm/  301\n' % (d, d)
+                          for d in ['en'] + list(_d.DILLER))
+                + ''.join('/%s/siparis/yuvarlak-bayrak-tabela-60/  /%s/siparis/yuvarlak-bayrak-tabela-40/  301\n' % (d, d)
+                          for d in ['en'] + list(_d.DILLER)))
+    yaz('%s/_redirects' % DIST, yonlendir + birlesen + oku('%s/_redirects' % DIST).rstrip('\n') + '\n/projeler/*  /#projeler  301\n')
 
 
 def ic_baglanti_kontrol():

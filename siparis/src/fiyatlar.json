@@ -1404,19 +1404,19 @@
    ]
   },
   "yuvarlak-bayrak-tabela-40": {
-   "ad": "Yuvarlak bayrak tabela 40 cm",
+   "ad": "Yuvarlak bayrak tabela",
    "tur": "hazir",
    "grup": "bayrak",
    "birim": 24600,
-   "olcu": "Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil",
+   "olcu": "Ø40 cm (duvardan 54,5 cm, 3,2 kg) veya Ø60 cm (duvardan 76 cm, 8,7 kg), ahşap vidaları dahil",
    "renkler": [
     "Beyaz",
     "Siyah"
    ],
    "max_adet": 20,
-   "aciklama": "Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "aciklama": "İki ölçü: Ø40 cm (duvardan 54,5 cm, 3,2 kg) ve Ø60 cm (duvardan 76 cm, 8,7 kg); ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Ölçüyü, rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
    "chips": [
-    "Ø40 cm",
+    "Ø40 ve Ø60 cm",
     "Bayrak tabela",
     "3 iş günü içinde kargoda"
    ],
@@ -1437,41 +1437,17 @@
      "b": "Farklı ölçü ve çok adet",
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
-   ]
-  },
-  "yuvarlak-bayrak-tabela-60": {
-   "ad": "Yuvarlak bayrak tabela 60 cm",
-   "tur": "hazir",
-   "grup": "bayrak",
-   "birim": 29750,
-   "olcu": "Ø60 cm, duvardan 76 cm, 8,7 kg, ahşap vidaları dahil",
-   "renkler": [
-    "Beyaz",
-    "Siyah"
    ],
-   "max_adet": 20,
-   "aciklama": "Ø60 cm, duvardan 76 cm, 8,7 kg, ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-   "chips": [
-    "Ø60 cm",
-    "Bayrak tabela",
-    "3 iş günü içinde kargoda"
-   ],
-   "bilgi": [
+   "olculer": [
     {
-     "b": "Malzeme ve üretim",
-     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+     "ad": "Ø40 cm",
+     "birim": 24600,
+     "olcu": "Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil"
     },
     {
-     "b": "Ne zaman kargoda?",
-     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-    },
-    {
-     "b": "Kendi logonuzu basabilir miyiz?",
-     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
-    },
-    {
-     "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+     "ad": "Ø60 cm",
+     "birim": 29750,
+     "olcu": "Ø60 cm, duvardan 76 cm, 8,7 kg, ahşap vidaları dahil"
     }
    ]
   },

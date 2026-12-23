@@ -129,27 +129,14 @@
   {
    "grup": "bayrak",
    "slug": "yuvarlak-bayrak-tabela-40",
-   "ad": "Yuvarlak bayrak tabela 40 cm",
-   "olcu": "Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil",
+   "ad": "Yuvarlak bayrak tabela",
+   "olcu": "Ø40 cm (duvardan 54,5 cm, 3,2 kg) veya Ø60 cm (duvardan 76 cm, 8,7 kg), ahşap vidaları dahil",
    "renkler": [
     "Beyaz",
     "Siyah"
    ],
    "usd": 480,
    "fiyat_tl": 24600,
-   "gw": "round-outdoor-shop-sign"
-  },
-  {
-   "grup": "bayrak",
-   "slug": "yuvarlak-bayrak-tabela-60",
-   "ad": "Yuvarlak bayrak tabela 60 cm",
-   "olcu": "Ø60 cm, duvardan 76 cm, 8,7 kg, ahşap vidaları dahil",
-   "renkler": [
-    "Beyaz",
-    "Siyah"
-   ],
-   "usd": 580,
-   "fiyat_tl": 29750,
    "gw": "round-outdoor-shop-sign"
   },
   {

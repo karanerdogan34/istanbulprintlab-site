@@ -297,18 +297,20 @@ def hazir(dist, carpan=1.2):
                 continue
             s = open(yer, encoding='utf-8').read()
 
+            onek = K.ONEK.get(dil, '')  # birden çok ölçüde "en düşük fiyattan başlar"
+
             def fiyat(m):
                 tl = float(m.group(1).replace('.', '').replace(',', '.')) * carpan
-                return ('<p class="hs-fiyat"><b><span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span></b> / %s'
-                        % (tl, K._sayi(tl, dil), BIRIM_ADET.get(dil, 'piece')))
-            s2 = re.sub(r'<p class="hs-fiyat"><b>([\d.,]+) ₺</b>\s*\+ KDV\s*/ adet', fiyat, s, 1)
+                return ('<p class="hs-fiyat">%s<b><span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span></b> / %s'
+                        % (onek if m.group(2) else '', tl, K._sayi(tl, dil), BIRIM_ADET.get(dil, 'piece')))
+            s2 = re.sub(r'<p class="hs-fiyat"><b>([\d.,]+) ₺(&#x27;den|\'den)?</b>\s*\+ KDV\s*/ adet', fiyat, s, 1)
 
             def kisaca_fiyat(m):
                 # "Kısaca" tablosundaki fiyat satırı da sayfanın üstündeki yurt dışı fiyatıyla aynı olmalı
                 tl = float(m.group(1).replace('.', '').replace(',', '.')) * carpan
-                return ('<td><span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span> / %s</td>'
-                        % (tl, K._sayi(tl, dil), BIRIM_ADET.get(dil, 'piece')))
-            s2 = re.sub(r'<td>([\d.,]+) ₺ \+ KDV / adet</td>', kisaca_fiyat, s2, 1)
+                return ('<td>%s<span class="tlp" dir="ltr" data-tl="%.2f">%s ₺</span> / %s</td>'
+                        % (onek if m.group(2) else '', tl, K._sayi(tl, dil), BIRIM_ADET.get(dil, 'piece')))
+            s2 = re.sub(r'<td>([\d.,]+) ₺(&#x27;den|\'den)? \+ KDV / adet</td>', kisaca_fiyat, s2, 1)
             # kırıntı yolu: hazır ürünler bağlantısı ve ürün adı
             s2 = s2.replace('href="/hazir-urunler/"', 'href="/%s/#hizmetler"' % dil)
             # betik çalışmazsa açılan sipariş bağlantısı da bu dilin paneline gitsin
