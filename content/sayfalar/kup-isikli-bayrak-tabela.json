@@ -19,12 +19,8 @@
    "cevap": "Duvara dik takılan, içten LED aydınlatmalı tabeladır. Akşam ve kapalı havada da okunur; caddede iki yönden görünür."
   },
   {
-   "soru": "Malzeme ve üretim",
-   "cevap": "Alüminyum gövde ve akrilik yüzey; içten LED aydınlatmalı. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
-  },
-  {
    "soru": "Elektrik bağlantısı nasıl yapılıyor?",
-   "cevap": "12 V ile çalışır; dimmer ve 6 m kablo kutudan çıkar. Montajı ve elektrik bağlantısını bir elektrikçiye yaptırmanızı öneririz."
+   "cevap": "12 V ile çalışır; dimmer kutudan çıkar. Montajı ve elektrik bağlantısını bir elektrikçiye yaptırmanızı öneririz."
   },
   {
    "soru": "Nasıl monte edilir?",
@@ -37,18 +33,6 @@
   {
    "soru": "Kaç yüzü basılı?",
    "cevap": "Beş yüzü de basılıdır; her yönden okunur."
-  },
-  {
-   "soru": "Kendi logonuzu basabilir miyiz?",
-   "cevap": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
-  },
-  {
-   "soru": "Ne zaman kargoda?",
-   "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-  },
-  {
-   "soru": "Farklı ölçü ve çok adet",
-   "cevap": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
   }
  ]
 }

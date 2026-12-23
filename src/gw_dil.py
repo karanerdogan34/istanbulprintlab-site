@@ -589,7 +589,18 @@ ETIKET = ('Gerçek işlerimizden', 'Tabaka yerleşimi', 'Rulo yerleşimi', 'Ara'
 
 # Sayfa gövdesinde ve betiklerinde ziyaretçinin gördüğü Türkçe metinler. Uzun olan önce gelir ki
 # kısa olan uzunun içini bozmasın. Sözlükte karşılığı yoksa o metne dokunulmaz.
-METIN = ('Bu kelimeyle rehber bulundu; tümünü görmek için Enter tuşuna basın.',
+METIN = ('Seçimleriniz tamam. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.',
+         'Tabelanın yan görünüşü: toz boyalı alüminyum gövde ve duvar braketi',
+         'Yuvarlak bayrak tabela 40 cm, dükkân cephesine takılırken',
+         'Seçimleriniz tamam. Ödemenizi hemen yapabilirsiniz.',
+         'Kutusundan çıkan set: tabela, braket ve ahşap vidaları',
+         'Rengi ve üzerinde ne yazacağını seçin.',
+         'Beyaz yuvarlak bayrak tabela, duvara takılı',
+         'Bina cephesinde yuvarlak bayrak tabela',
+         ': önceki fotoğraf',
+         ': sonraki fotoğraf',
+         "WhatsApp'tan sor",
+         'Bu kelimeyle rehber bulundu; tümünü görmek için Enter tuşuna basın.',
          'Arama şu an yapılamadı. Sayfayı yenileyin.',
          'Sonuç bulunamadı. Başka bir kelimeyle deneyin ya da',
          'Sonuç bulunamadı. Başka bir kelime deneyin.',
@@ -633,6 +644,28 @@ def _geri(s, sakla):
     return s
 
 
+RENK_AD = ('Beyaz', 'Siyah', 'Pembe')
+
+
+def _renk_cevir(s, C):
+    """Renk adlarını yalnız görünen metinde (etiket ve >metin< arası) çevirir.
+    Sipariş yapılandırmasındaki ve betikteki renk değerleri Türkçe kalır; sipariş kaydı atölyede okunacak."""
+    kars = [(r, C[r]) for r in RENK_AD if C.get(r)]
+    if not kars:
+        return s
+
+    def cev(t):
+        for r, k in kars:
+            t = re.sub(r'(?<![0-9A-Za-zÇĞİÖŞÜçğıöşü])%s(?![0-9A-Za-zÇĞİÖŞÜçğıöşü])' % r, k.replace('\\', '\\\\'), t)
+        return t
+
+    parca = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', s, flags=re.S)
+    for i in range(0, len(parca), 2):  # betik ve stil dışındaki bölümler
+        parca[i] = re.sub(r'>([^<>]+)<', lambda m: '>' + cev(m.group(1)) + '<', parca[i])
+        parca[i] = re.sub(r'(aria-label|alt|title)="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), cev(m.group(2))), parca[i])
+    return ''.join(parca)
+
+
 def etiketleri_cevir(dist):
     """Yabancı sayfalarda kalan ekran okuyucu etiketlerini (aria-label, placeholder) sayfanın diline çevirir."""
     import cok_dil as K
@@ -655,6 +688,7 @@ def etiketleri_cevir(dist):
                     k = C.get(mt)
                     if k:
                         s = s.replace(mt, k)
+                s = _renk_cevir(s, C)
                 # betikteki değişken metinler: sepet, menü geri düğmesi, sonuç sayacı
                 if C.get('Sepet') and C.get('ürün'):
                     s = s.replace("n?'Sepet, '+n+' ürün':'Sepet'", "n?'%s, '+n+' %s':'%s'" % (C['Sepet'], C['ürün'], C['Sepet']))

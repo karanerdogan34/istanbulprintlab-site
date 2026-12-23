@@ -8,24 +8,16 @@
  "neden": [],
  "fotolar": [
   {
-   "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-1200.webp",
-   "aciklama": "Yuvarlak bayrak tabela 40 cm, dükkân cephesine takılırken"
-  },
-  {
    "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-2-1200.webp",
    "aciklama": "Beyaz yuvarlak bayrak tabela, duvara takılı"
   },
   {
-   "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-3-1200.webp",
-   "aciklama": "Tabelanın yan görünüşü: toz boyalı alüminyum gövde ve duvar braketi"
+   "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-1200.webp",
+   "aciklama": "Yuvarlak bayrak tabela 40 cm, dükkân cephesine takılırken"
   },
   {
    "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-4-1200.webp",
    "aciklama": "Kutusundan çıkan set: tabela, braket ve ahşap vidaları"
-  },
-  {
-   "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-5-1200.webp",
-   "aciklama": "Bina cephesinde yuvarlak bayrak tabela"
   }
  ],
  "ozellikler": [],
@@ -33,10 +25,6 @@
   {
    "soru": "Ne işe yarar?",
    "cevap": "Duvara dik takılır, cepheden dışarı çıkar. Cepheye paralel tabelayı yalnız karşıdan gelen görür; bayrak tabelayı caddede yürüyen de uzaktan görür."
-  },
-  {
-   "soru": "Malzeme ve üretim",
-   "cevap": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
   },
   {
    "soru": "Nasıl monte edilir?",
@@ -49,18 +37,6 @@
   {
    "soru": "İki yüzü de basılı mı?",
    "cevap": "Seçtiğiniz yazı, sembol veya logo iki yüze de basılır; iki yönden de okunur."
-  },
-  {
-   "soru": "Kendi logonuzu basabilir miyiz?",
-   "cevap": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
-  },
-  {
-   "soru": "Ne zaman kargoda?",
-   "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-  },
-  {
-   "soru": "Farklı ölçü ve çok adet",
-   "cevap": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
   }
  ]
 }
