@@ -1,17 +1,54 @@
 {
-  "yol": "kup-isikli-bayrak-tabela",
-  "seo_baslik": "Küp ışıklı bayrak tabela | IstanbulPrintLab",
-  "seo_aciklama": "Küp ışıklı bayrak tabela. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
-  "etiket": "Işıklı bayrak tabela",
-  "baslik": "Küp ışıklı bayrak tabela",
-  "giris": "20×20 cm, duvardan 42 cm, 5 yüzü baskılı, 12 V, dimmer dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-  "neden": [],
-  "fotolar": [
-    {
-      "gorsel": "/img/urun/hazir/kup-isikli-bayrak-tabela-1200.webp",
-      "aciklama": "Küp ışıklı bayrak tabela"
-    }
-  ],
-  "ozellikler": [],
-  "sss": []
+ "yol": "kup-isikli-bayrak-tabela",
+ "seo_baslik": "Küp ışıklı bayrak tabela | IstanbulPrintLab",
+ "seo_aciklama": "Küp ışıklı bayrak tabela. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "etiket": "Işıklı bayrak tabela",
+ "baslik": "Küp ışıklı bayrak tabela",
+ "giris": "20×20 cm, duvardan 42 cm, 5 yüzü baskılı, 12 V, dimmer dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "neden": [],
+ "fotolar": [
+  {
+   "gorsel": "/img/urun/hazir/kup-isikli-bayrak-tabela-1200.webp",
+   "aciklama": "Küp ışıklı bayrak tabela"
+  }
+ ],
+ "ozellikler": [],
+ "sss": [
+  {
+   "soru": "Ne işe yarar?",
+   "cevap": "Duvara dik takılan, içten LED aydınlatmalı tabeladır. Akşam ve kapalı havada da okunur; caddede iki yönden görünür."
+  },
+  {
+   "soru": "Malzeme ve üretim",
+   "cevap": "Alüminyum gövde ve akrilik yüzey; içten LED aydınlatmalı. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+  },
+  {
+   "soru": "Elektrik bağlantısı nasıl yapılıyor?",
+   "cevap": "12 V ile çalışır; dimmer ve 6 m kablo kutudan çıkar. Montajı ve elektrik bağlantısını bir elektrikçiye yaptırmanızı öneririz."
+  },
+  {
+   "soru": "Nasıl monte edilir?",
+   "cevap": "Duvar braketi vidalanır, tabela brakete takılır. Yüksek bir cepheye ya da rüzgâr alan bir yere takılacaksa montajı bir ustaya yaptırmanızı öneririz."
+  },
+  {
+   "soru": "Belediyeden izin gerekir mi?",
+   "cevap": "Cepheden dışarı çıkan tabelalar için çoğu belediyede izin ve ilan-reklam vergisi gerekir. Kurallar ilçeden ilçeye değiştiği için bağlı olduğunuz belediyeye sormanız gerekir."
+  },
+  {
+   "soru": "Kaç yüzü basılı?",
+   "cevap": "Beş yüzü de basılıdır; her yönden okunur."
+  },
+  {
+   "soru": "Kendi logonuzu basabilir miyiz?",
+   "cevap": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+  },
+  {
+   "soru": "Ne zaman kargoda?",
+   "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+  },
+  {
+   "soru": "Farklı ölçü ve çok adet",
+   "cevap": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+  }
+ ]
 }

@@ -1,17 +1,46 @@
 {
-  "yol": "kare-yonlendirme-levhasi-kucuk",
-  "seo_baslik": "Kare yönlendirme levhası – küçük | IstanbulPrintLab",
-  "seo_aciklama": "Kare yönlendirme levhası – küçük: 15×15 cm, 2,5 cm delikli bağlantı kulağı. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
-  "etiket": "Yönlendirme levhası",
-  "baslik": "Kare yönlendirme levhası – küçük",
-  "giris": "15×15 cm, 2,5 cm delikli bağlantı kulağı. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-  "neden": [],
-  "fotolar": [
-    {
-      "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-1200.webp",
-      "aciklama": "Kare yönlendirme levhası – küçük"
-    }
-  ],
-  "ozellikler": [],
-  "sss": []
+ "yol": "kare-yonlendirme-levhasi-kucuk",
+ "seo_baslik": "Kare yönlendirme levhası – küçük | IstanbulPrintLab",
+ "seo_aciklama": "Kare yönlendirme levhası – küçük: 15×15 cm, 2,5 cm delikli bağlantı kulağı. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "etiket": "Yönlendirme levhası",
+ "baslik": "Kare yönlendirme levhası – küçük",
+ "giris": "15×15 cm, 2,5 cm delikli bağlantı kulağı. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "neden": [],
+ "fotolar": [
+  {
+   "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-1200.webp",
+   "aciklama": "Kare yönlendirme levhası – küçük"
+  }
+ ],
+ "ozellikler": [],
+ "sss": [
+  {
+   "soru": "Ne işe yarar?",
+   "cevap": "Kapı, oda, kat ve koridorlarda yön ve isim göstermek için kullanılır. Otel, ofis, hastane, okul ve mağazalarda yaygındır."
+  },
+  {
+   "soru": "Malzeme ve üretim",
+   "cevap": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+  },
+  {
+   "soru": "Nasıl takılır?",
+   "cevap": "Levhanın üstünde delikli bağlantı kulağı vardır; duvara ya da kapıya vidayla takılır. Dübel, takılacağı yüzeye göre değiştiği için kutudan çıkmaz."
+  },
+  {
+   "soru": "İki yüzü de basılı mı?",
+   "cevap": "Seçtiğiniz yazı, sembol veya logo iki yüze de basılır; iki yönden de okunur."
+  },
+  {
+   "soru": "Kendi logonuzu basabilir miyiz?",
+   "cevap": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+  },
+  {
+   "soru": "Ne zaman kargoda?",
+   "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+  },
+  {
+   "soru": "Farklı ölçü ve çok adet",
+   "cevap": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+  }
+ ]
 }

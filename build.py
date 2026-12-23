@@ -308,6 +308,15 @@ def hazir_urunler():
                '<div class="conf">\n<div><span class="tag">%s</span>\n<h1 style="margin-top:8px">%s</h1>\n<p class="lead" style="margin-top:10px;max-width:760px">%s</p></div>\n%s\n'
                '<div class="sp-cerceve"><iframe data-sp src="/siparis/%s/?gomulu=1" title="Seçin ve sipariş verin"></iframe><noscript><p><a class="btn" href="/siparis/%s/">Sipariş ver</a></p></noscript></div>\n'
                '</div>\n</section>') % (E(u['ad']), cizim, E(u['ad']), E(HAZIR_GRUP_TEKIL.get(u.get('grup'), 'Hazır ürün')), E(u['ad']), E(u.get('aciklama', '')), HAZIR_CSS, kod, kod)
+        try:
+            _d = js('content/sayfalar/%s.json' % kod)
+        except Exception:
+            _d = {}
+        _sss = [x for x in (_d.get('sss') or []) if x.get('soru') and x.get('cevap')]
+        if _sss:  # G&W ürün sayfalarındaki gibi soru-cevap bölümü; FAQPage şeması sss_html_semasi() ile kurulur
+            ana += ('\n<section class="wrap" data-sss style="padding:8px 0 48px">\n<h2>Sık sorulanlar</h2>\n%s\n</section>'
+                    % ''.join('<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>'
+                              % (E(x['soru']), E(x['cevap'])) for x in _sss))
         yaz('%s/%s/index.html' % (DIST, kod), kabuk(sablon, '/%s/' % kod, '%s | IstanbulPrintLab' % u['ad'],
             (lambda d: d if len(d) <= 160 else '%s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % u['ad'])('%s: %s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % (u['ad'], u.get('olcu', ''))), u['ad'], ana))
         n += 1
@@ -1180,7 +1189,10 @@ def sss_html_semasi():
         if not m or '"FAQPage"' in s:
             continue
         temiz = lambda t: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))).strip()
-        L = [(temiz(q), temiz(a)) for q, a in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', m.group(1), re.S)]
+        # h3+p (panel sayfaları) ya da details/summary+p (ürün sayfaları) ikilileri
+        ikili = re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', m.group(1), re.S) \
+            or re.findall(r'<summary[^>]*>(.*?)</summary>\s*<p[^>]*>(.*?)</p>', m.group(1), re.S)
+        L = [(temiz(q), temiz(a)) for q, a in ikili]
         if not L:
             continue
         sema = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'tr',
