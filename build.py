@@ -290,8 +290,8 @@ def tum_urunler():
     return len(kartlar)
 
 
-HAZIR_GRUP = {'yonlendirme': 'Yönlendirme levhaları', 'bayrak': 'Bayrak tabelalar', 'isikli': 'Işıklı bayrak tabelalar', 'kaldirim': 'Kaldırım tabelaları', 'masa': 'Masaüstü ve kapı tabelaları'}
-HAZIR_GRUP_TEKIL = {'yonlendirme': 'Yönlendirme levhası', 'bayrak': 'Bayrak tabela', 'isikli': 'Işıklı bayrak tabela', 'kaldirim': 'Kaldırım tabelası', 'masa': 'Masaüstü tabela'}
+HAZIR_GRUP = {'yonlendirme': 'Yönlendirme levhaları', 'bayrak': 'Bayrak tabelalar', 'isikli': 'Işıklı bayrak tabelalar', 'kaldirim': 'Kaldırım tabelaları', 'masa': 'Masaüstü ve kapı tabelaları', 'pano': 'Harf ve afiş panoları'}
+HAZIR_GRUP_TEKIL = {'yonlendirme': 'Yönlendirme levhası', 'bayrak': 'Bayrak tabela', 'isikli': 'Işıklı bayrak tabela', 'kaldirim': 'Kaldırım tabelası', 'masa': 'Masaüstü tabela', 'pano': 'Duvar panosu'}
 HAZIR_CSS = ('<style>.pdp[data-siparisli]{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}@media (max-width:900px){.pdp[data-siparisli]{grid-template-columns:1fr}}'
              '.sp-cerceve{margin-top:22px}.sp-cerceve iframe{width:100%;border:0;display:block;height:900px;background:transparent}</style>')
 

@@ -329,6 +329,111 @@
    "usd": 120,
    "fiyat_tl": 6150,
    "gw": "open-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "oval-kaldirim-tabelasi",
+   "ad": "Oval kaldırım tabelası",
+   "olcu": "Açık ölçü 78×51 cm, baskı yüzü 45×68,8 cm, alüminyum",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 420,
+   "fiyat_tl": 21600,
+   "gw": "rounded-sidewalk-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "harfli-kaldirim-tabelasi",
+   "ad": "Harf dizilebilen kaldırım tabelası",
+   "olcu": "Açık ölçü 70×100 cm, asılı panel 60×80 cm, harf rayları ve harf takımı dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 780,
+   "fiyat_tl": 40100,
+   "gw": "large-letter-sidewalk-sign"
+  },
+  {
+   "grup": "masa",
+   "slug": "calisma-saatleri-levhasi",
+   "ad": "Çalışma saatleri levhası",
+   "olcu": "26×26 cm, toz boyalı çelik, mıknatıslı rakamlar, cama 3M Dual Lock ile takılır",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 140,
+   "fiyat_tl": 7200,
+   "gw": "opening-hours-sign"
+  },
+  {
+   "grup": "pano",
+   "slug": "ahsap-harf-panosu",
+   "ad": "Ahşap harf panosu",
+   "olcu": "100 cm genişlik, 10 ray, 400 ahşap harf ve rakam (3,5×4,6 cm), alüminyum ve çam",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "wooden-letter-board"
+  },
+  {
+   "grup": "pano",
+   "slug": "harf-panosu",
+   "ad": "Harf panosu",
+   "olcu": "60×80 cm, 2,5 cm derinlik, 3,8 cm harf yüksekliği, toz boyalı alüminyum, 5 kg",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "menu-board"
+  },
+  {
+   "grup": "pano",
+   "slug": "poster-askisi",
+   "ad": "Poster askısı",
+   "olcu": "Çerçeve 64×88 cm, görünen baskı alanı 59×83 cm; A1 afiş (59,4×84,1 cm), alüminyum ve polikarbon",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 480,
+   "fiyat_tl": 24600,
+   "gw": "poster-hanging-menu-board"
+  },
+  {
+   "grup": "pano",
+   "slug": "kagit-rulo-askisi",
+   "ad": "Kâğıt rulo askısı",
+   "olcu": "45, 60 ya da 90 cm genişlik; duvara monte, kesme çıtalı",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 136,
+   "fiyat_tl": 7000,
+   "gw": "wall-mounted-paper-roller",
+   "olculer": [
+    {
+     "ad": "45 cm",
+     "birim": 7000
+    },
+    {
+     "ad": "60 cm",
+     "birim": 8000
+    },
+    {
+     "ad": "90 cm",
+     "birim": 10100
+    }
+   ]
   }
  ]
 }

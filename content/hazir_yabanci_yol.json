@@ -23,6 +23,13 @@
   "ayakli-dikey-pano": "standing-curve-sign",
   "ayakli-yuvarlak-tabela": "standing-round-sign",
   "masaustu-siparis-panosu": "tabletop-sign",
-  "surgulu-acik-kapali-levhasi": "open-closed-sign"
+  "surgulu-acik-kapali-levhasi": "open-closed-sign",
+  "oval-kaldirim-tabelasi": "rounded-sidewalk-sign",
+  "harfli-kaldirim-tabelasi": "letter-sidewalk-sign",
+  "calisma-saatleri-levhasi": "opening-hours-sign",
+  "ahsap-harf-panosu": "wooden-letter-board",
+  "harf-panosu": "letter-board",
+  "poster-askisi": "poster-hanging-board",
+  "kagit-rulo-askisi": "paper-roll-holder"
  }
 }
