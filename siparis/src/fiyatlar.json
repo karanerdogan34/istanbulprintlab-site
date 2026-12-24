@@ -2240,6 +2240,7 @@
     "Siyah",
     "Beyaz"
    ],
+   "icerik": false,
    "max_adet": 20,
    "aciklama": "Girişte ya da içeride duran, çift taraflı menü ve yönlendirme standı. A4 çıktınız iki akrilik arasına girer; istediğiniz zaman kendiniz değiştirirsiniz.",
    "chips": [
@@ -2276,6 +2277,7 @@
     "Siyah",
     "Pirinç"
    ],
+   "icerik": false,
    "max_adet": 20,
    "aciklama": "Tezgâh, kasa ve raf üstünde fiyat, ürün adı ya da kısa not göstermek için küçük alüminyum kart tutucular. Kartı elle yazar, tutucunun önüne geçirirsiniz.",
    "chips": [
@@ -2312,6 +2314,7 @@
     "Siyah",
     "Pirinç"
    ],
+   "icerik": false,
    "max_adet": 20,
    "aciklama": "Kafe, restoran ve etkinlik masaları için 1’den 20’ye numaralı alüminyum masa numaraları. İki yüzünde de numara var; gün sonunda üst üste istiflenir.",
    "chips": [
@@ -2350,6 +2353,7 @@
     "Adaçayı",
     "Mavi"
    ],
+   "icerik": false,
    "max_adet": 20,
    "aciklama": "Masa üstünde kampanya, günün menüsü ya da kısa duyuru göstermek için mıknatıslı tent. Kartı mıknatısla tutturur, istediğiniz zaman değiştirirsiniz.",
    "chips": [
