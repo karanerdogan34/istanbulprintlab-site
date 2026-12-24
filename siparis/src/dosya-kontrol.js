@@ -102,12 +102,66 @@
             return page.render({canvasContext: cx, viewport: v2}).promise.then(function () {
               return new Promise(function (ok) { cv.toBlob(function (b) { ok(b ? URL.createObjectURL(b) : null); }, 'image/png'); });
             }, function () { return null; }).then(function (url) {
-              return {sayfa: doc.numPages, mm: {w: vp.width / 72 * 25.4, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek};
+              var mmG = vp.width / 72 * 25.4;
+              // kesim ölçümü için ayrı, daha keskin bir kare (en uzun kenar 1600 px)
+              var harfMm = null;
+              try {
+                var s3 = Math.min(4, 1600 / Math.max(vp.width, vp.height)), v3 = page.getViewport({scale: s3});
+                var cv3 = document.createElement('canvas'); cv3.width = Math.ceil(v3.width); cv3.height = Math.ceil(v3.height);
+                var cx3 = cv3.getContext('2d'); cx3.fillStyle = '#fff'; cx3.fillRect(0, 0, cv3.width, cv3.height);
+                return page.render({canvasContext: cx3, viewport: v3}).promise.then(function () {
+                  harfMm = enKucukHarfRaster(cv3, mmG);
+                  return {sayfa: doc.numPages, mm: {w: mmG, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek, harfMm: harfMm};
+                }, function () {
+                  return {sayfa: doc.numPages, mm: {w: mmG, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek, harfMm: null};
+                });
+              } catch (_) {}
+              return {sayfa: doc.numPages, mm: {w: mmG, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek, harfMm: null};
             });
           });
         });
       });
     });
+  }
+
+  // ---- kesim işlerinde gerçek en küçük harf yüksekliği
+  // Fiyat kademesi en küçük harfe göre belirlendiği için müşterinin beyanına güvenmiyoruz:
+  // dosyanın görüntüsündeki bağlantılı mürekkep parçalarının yüksekliği ölçülür, nokta/aksan
+  // gibi kırıntılar elenir, kalanların en küçüğü gerçek harf yüksekliği sayılır.
+  function enKucukHarfRaster(cv, mmGenislik) {
+    try {
+      var w = cv.width, h = cv.height;
+      if (!(w > 0 && h > 0 && mmGenislik > 0)) return null;
+      var p = cv.getContext('2d').getImageData(0, 0, w, h).data;
+      var n = w * h, ink = new Uint8Array(n), i, j;
+      for (i = 0, j = 0; i < n; i++, j += 4) {
+        var a = p[j + 3], l = p[j] * 0.299 + p[j + 1] * 0.587 + p[j + 2] * 0.114;
+        ink[i] = (a > 40 && l < 200) ? 1 : 0;
+      }
+      var etiket = new Uint8Array(n), yigin = new Int32Array(n), kutu = [];
+      for (var b = 0; b < n; b++) {
+        if (!ink[b] || etiket[b]) continue;
+        var bas = 0, son = 0; yigin[son++] = b; etiket[b] = 1;
+        var x0 = b % w, y0 = (b / w) | 0, x1 = x0, y1 = y0, alan = 0;
+        while (bas < son) {
+          var k = yigin[bas++], kx = k % w, ky = (k / w) | 0; alan++;
+          if (kx < x0) x0 = kx; if (kx > x1) x1 = kx; if (ky < y0) y0 = ky; if (ky > y1) y1 = ky;
+          if (kx > 0 && ink[k - 1] && !etiket[k - 1]) { etiket[k - 1] = 1; yigin[son++] = k - 1; }
+          if (kx < w - 1 && ink[k + 1] && !etiket[k + 1]) { etiket[k + 1] = 1; yigin[son++] = k + 1; }
+          if (ky > 0 && ink[k - w] && !etiket[k - w]) { etiket[k - w] = 1; yigin[son++] = k - w; }
+          if (ky < h - 1 && ink[k + w] && !etiket[k + w]) { etiket[k + w] = 1; yigin[son++] = k + w; }
+        }
+        if (alan >= 8) kutu.push({y: y1 - y0 + 1, alan: alan});
+      }
+      if (!kutu.length) return null;
+      var boylar = kutu.map(function (x) { return x.y; }).sort(function (a2, b2) { return a2 - b2; });
+      var ortanca = boylar[(boylar.length / 2) | 0];
+      var esik = Math.max(3, ortanca * 0.25);                 // nokta, aksan ve kırıntılar elenir
+      var kalan = kutu.filter(function (x) { return x.y >= esik; });
+      if (!kalan.length) return null;
+      var enKucukPx = Math.min.apply(null, kalan.map(function (x) { return x.y; }));
+      return enKucukPx * (mmGenislik / w);                    // piksel → mm
+    } catch (_) { return null; }
   }
 
   // ---- CDR / DWG sürümü
@@ -198,7 +252,28 @@
         document.body.removeChild(kap);
       } catch (_) {}
       var url = null; try { url = URL.createObjectURL(new Blob([t], {type: 'image/svg+xml'})); } catch (_) {}
-      return {mm: w && h ? {w: w, h: h} : null, yazi: yazi, gorsel: gorsel, enKucukMm: enKucuk, url: url};
+      // kesim fiyatı için gerçek en küçük harf yüksekliği: her şeklin kutu yüksekliği ölçülür
+      var harfMm = null;
+      try {
+        var kap2 = document.createElement('div'); kap2.style.cssText = 'position:absolute;left:-99999px;top:0;width:1000px;height:1000px;overflow:hidden';
+        var kop2 = document.importNode(s, true); kap2.appendChild(kop2); document.body.appendChild(kap2);
+        var vb2 = (s.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+        var olc2 = (vb2.length === 4 && vb2[2] && w) ? (w / vb2[2]) : null;
+        if (olc2) {
+          var boylar = [];
+          kop2.querySelectorAll('path,polygon,polyline,rect,circle,ellipse,text,tspan').forEach(function (el) {
+            try { var bb = el.getBBox(); if (bb.height > 0 && bb.width > 0) boylar.push(bb.height * olc2); } catch (_) {}
+          });
+          if (boylar.length) {
+            boylar.sort(function (x, y2) { return x - y2; });
+            var ort = boylar[(boylar.length / 2) | 0], es = Math.max(0.3, ort * 0.25);
+            var kal = boylar.filter(function (x) { return x >= es; });
+            if (kal.length) harfMm = kal[0];
+          }
+        }
+        document.body.removeChild(kap2);
+      } catch (_) {}
+      return {mm: w && h ? {w: w, h: h} : null, yazi: yazi, gorsel: gorsel, enKucukMm: enKucuk, url: url, harfMm: harfMm};
     });
   }
 

@@ -167,6 +167,7 @@ $('renkler').innerHTML = C.renkler.map(function(r,i){
 $('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');
 
 var dosya = null;
+var _sonOlcu = null;   // aynı dosya için ölçümü bir kez uygula, sonra müşteri elle değiştirebilsin
 var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, kesim: true, olcu: function(){ var g = girdi(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
 function mod(){ return document.querySelector('input[name=mod]:checked').value; }
 function renk(){ var r=document.querySelector('input[name=renk]:checked'); return C.renkler.filter(function(x){return x.kod===r.value;})[0]; }
@@ -227,14 +228,23 @@ function ciz(){
   var m = mod();
   $('s-yaz').style.display = m==='yaz' ? '' : 'none';
   $('s-dosya').style.display = m==='dosya' ? '' : 'none';
+  // Dosya yüklendiyse en küçük harf yüksekliğini müşterinin beyanından değil, dosyanın kendisinden alıyoruz:
+  // fiyat kademesi buna bağlı olduğu için beyan yanlış olduğunda fiyat olması gerekenden düşük çıkıyordu.
+  var _olculdu = false;
+  if (m==='dosya' && ctl && ctl.bilgi && ctl.bilgi.harfMm > 0) {
+    var _cm = Math.max(0.1, Math.round(ctl.bilgi.harfMm) / 10);
+    if (_sonOlcu !== ctl.bilgi) { $('harf').value = String(_cm).replace('.', ','); _sonOlcu = ctl.bilgi; }
+    _olculdu = true;
+  }
   var g = girdi(), r = IPLMotor.hesapla(F, KOD, g), h = '';
   ['en','boy','harf','harfYaz','adet'].forEach(function(a){$(a).removeAttribute('aria-invalid');});
   $('olcuErr').textContent=''; $('yazErr').textContent='';
   // dosya modunda büyük harf ölçülmüşse fiyat olması gerekenden düşük çıkar: müşteriyi uyar
   var _hn = $('harfNot'); if (!_hn) { _hn = document.createElement('p'); _hn.id = 'harfNot'; _hn.className = 'small'; _hn.style.cssText = 'margin:8px 0 0;color:#8a5a00'; $('olcuErr').parentNode.insertBefore(_hn, $('olcuErr')); }
   var _hb = IPLMotor.sayi($('harf').value), _bb = IPLMotor.sayi($('boy').value);
-  _hn.textContent = (m==='dosya' && _hb>0 && _bb>0 && _hb >= _bb*0.9)
-    ? 'En küçük harf, toplam yüksekliğin neredeyse tamamı görünüyor. Yazınızda küçük harf varsa onların yüksekliğini ölçün; yanlış ölçü fiyatı olduğundan düşük gösterir.' : '';
+  if (_olculdu) { _hn.style.color = '#2E6B3A'; _hn.textContent = 'En küçük harf yüksekliğini dosyanızdan ölçtük: ' + String(Math.round(ctl.bilgi.harfMm)/10).replace('.', ',') + ' cm. Fiyat bu ölçüye göre hesaplanıyor.'; }
+  else { _hn.style.color = '#8a5a00'; _hn.textContent = (m==='dosya' && _hb>0 && _bb>0 && _hb >= _bb*0.9)
+    ? 'En küçük harf, toplam yüksekliğin neredeyse tamamı görünüyor. Yazınızda küçük harf varsa onların yüksekliğini ölçün; yanlış ölçü fiyatı olduğundan düşük gösterir.' : ''; }
   if (m==='yaz') {
     onizle(g._o);
     if (g._o) { $('oEn').textContent=sy(g._o.en)+' cm'; $('oBoy').textContent=sy(g._o.boy)+' cm'; $('oHarf').textContent=sy(g._o.harf)+' cm'; }
