@@ -2379,6 +2379,43 @@
      "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
     }
    ]
+  },
+  "kemerli-harf-panosu": {
+   "ad": "Kemerli harf panosu",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 17450,
+   "olcu": "43×80 cm kemerli pano yüzü, çelik gövde, mıknatıslı harfler dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "aciklama": "43×80 cm. Kemer biçiminde, duvara asılan mıknatıslı harf panosu. Menüyü ya da duyuruyu harfleri dizerek yazarsınız, baskı beklemeden değiştirirsiniz.",
+   "chips": [
+    "43×80 cm",
+    "Mıknatıslı harfler dahil",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Çelik gövde, EVA köpük taban, mıknatıslı harfler. Küçük ve normal boy harf takımı birlikte gelir; yazıyı istediğiniz zaman değiştirirsiniz. Duvara asılır. Kadıköy’deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Nerede kullanılır?",
+     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekan içindir."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
   }
  }
 }

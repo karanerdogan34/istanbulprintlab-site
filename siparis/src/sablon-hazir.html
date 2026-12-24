@@ -70,7 +70,7 @@ __CSS__
 
    <section class="step">
     <h2><span class="n">05</span>Onay</h2>
-    <label class="chk"><input type="checkbox" id="onay"><span>Seçtiğim ürünü, rengi ve üzerindeki yazıyı kontrol edip onaylıyorum. Ekran ile ürün arasında minimal renk farklılıkları olabileceğini biliyorum.</span></label>
+    <label class="chk"><input type="checkbox" id="onay"><span id="onayYazi">Seçtiğim ürünü, rengi ve üzerindeki yazıyı kontrol edip onaylıyorum. Ekran ile ürün arasında minimal renk farklılıkları olabileceğini biliyorum.</span></label>
    </section>
    <section class="step" id="s-ulke" style="display:none">
     <h2><span class="n">00</span>Teslimat yeri</h2>
@@ -143,7 +143,9 @@ if (OLCULER.length) {
 // Üzerine baskı yapılmayan ürünlerde (kart tutucu, masa numarası, menü standı gibi) "Üzerinde ne
 // yazsın?" adımı gösterilmez; fiyatlar.json'da "icerik": false ile kapatılır.
 var ICERIK = C.icerik !== false;
-if (!ICERIK) { var ad3 = $('icerikler').closest('.step'); if (ad3) ad3.style.display = 'none'; }
+if (!ICERIK) { var ad3 = $('icerikler').closest('.step'); if (ad3) ad3.style.display = 'none';
+  // üzerine baskı olmayan üründe onay yazısı da 'üzerindeki yazı' demez
+  if ($('onayYazi')) $('onayYazi').textContent = 'Seçtiğim ürünü ve rengi kontrol edip onaylıyorum. Ekran ile ürün arasında minimal renk farklılıkları olabileceğini biliyorum.'; }
 // görünen adımlar baştan numaralanır
 (function(){ var i = 0; [].forEach.call(document.querySelectorAll('.step'), function(e){
   var n = e.querySelector('.n'); if (!n || e.style.display === 'none') return; i++; n.textContent = (i<10?'0':'')+i; }); })();

@@ -488,6 +488,19 @@
    "usd": 180,
    "fiyat_tl": 9250,
    "gw": "table-talkers"
+  },
+  {
+   "grup": "pano",
+   "slug": "kemerli-harf-panosu",
+   "ad": "Kemerli harf panosu",
+   "olcu": "43×80 cm kemerli pano yüzü, çelik gövde, mıknatıslı harfler dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 340,
+   "fiyat_tl": 17450,
+   "gw": "arch-menu-display"
   }
  ]
 }
