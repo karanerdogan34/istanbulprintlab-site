@@ -42,7 +42,7 @@
   },
   {
    "ad": "Kullanılabilir genişlik",
-   "deger": "152 cm (tek parça en büyük sticker eni)"
+   "deger": "150 cm (tek parça en büyük sticker eni)"
   },
   {
    "ad": "Kesim şekilleri",
@@ -64,7 +64,7 @@
  "sss": [
   {
    "soru": "İstanbul'da sticker baskı fiyatı ne kadar?",
-   "cevap": "Sticker baskı {{sticker}} ₺ + KDV / m²'dir, kesim dahildir. En az sipariş tutarı {{asgari}} ₺ + KDV. Örnek: 10 × 10 cm'lik 100 sticker yaklaşık 1 m² eder; en az sipariş tutarı nedeniyle {{asgari}} ₺ + KDV olur.",
+   "cevap": "Sticker baskı {{sticker}} ₺ + KDV / m²'dir, kesim dahildir. En az sipariş tutarı {{asgari}} ₺ + KDV. Örnek: 10 × 10 cm'lik 100 sticker yaklaşık 1 m² eder; {{sticker}} ₺ + KDV olur. Daha küçük işlerde en az sipariş tutarı ({{asgari}} ₺ + KDV) uygulanır.",
    "acik": false
   },
   {
@@ -79,7 +79,7 @@
   },
   {
    "soru": "En az kaç adet sipariş verebilirim?",
-   "cevap": "Adet sınırı yok; asgari sipariş tutarımız {{asgari}} ₺ + KDV'dir. Küçük işlerinizi adet artırarak bu tutara tamamlayabilirsiniz. Fiyat ölçüye ve adede göre değişir; hesaplayıcıdan görebilir ya da dosyanızı gönderip hesaplatabilirsiniz.",
+   "cevap": "Sitede tek seferde en fazla 500 adet sipariş verebilirsiniz; daha fazlası için bize yazın. Asgari sipariş tutarımız {{asgari}} ₺ + KDV'dir. Küçük işlerinizi adet artırarak bu tutara tamamlayabilirsiniz. Fiyat ölçüye ve adede göre değişir; hesaplayıcıdan görebilir ya da dosyanızı gönderip hesaplatabilirsiniz.",
    "acik": false
   },
   {
