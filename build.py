@@ -1728,11 +1728,11 @@ def hesap_seridi():
         MUR = "Japonya'dan orijinal Mimaki mürekkep"
         GG = 'GREENGUARD Gold sertifikalı, düşük kimyasal emisyonlu mürekkep'
         kalite = {
-            'folyo-baski': 'Orijinal Oracal ve 3M folyo · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard' % MUR,
+            'folyo-baski': 'Orijinal Oracal ve 3M folyo · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard · laminasyonlu folyoda Oracal ve 3M verilerine göre 7 yıl' % MUR,
             'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s · laminasyonda Oracal Oraguard' % MUR,
-            'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · tecrübemize göre, koşullara bağlı olarak dış mekânda 3 yıl ve üzeri' % MUR,
+            'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,
             'afis-baski': 'Dış mekâna dayanıklı Avrupa branda veya ekonomik blueback · %s · keskin, okunaklı yazılar' % MUR,
-            'mesh-baski': 'Rüzgârı geçiren dayanıklı mesh branda · %s · uzaktan okunaklı baskı' % MUR,
+            'mesh-baski': 'Rüzgârı geçiren dayanıklı mesh branda · %s · uzaktan okunaklı baskı · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,
             'one-way-vision-baski': 'Kapalı alanlara uygun, %s · net baskı · orijinal Oracal one way vision · %s · laminasyonda Oracal Oraguard' % (GG, MUR),
             'poster-baski': 'Ekrana en yakın renk için renk ayarlı baskı · %s · 240 gr saten kağıt' % MUR,
             'foreks-baski': '%s · ince yazıda bile net baskı · birinci sınıf levha · laminasyonda Oracal Oraguard' % MUR,
