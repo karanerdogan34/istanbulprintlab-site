@@ -24,6 +24,8 @@
       if (/^\d+,\d{3}$/.test(s)) return NaN;
       s = s.replace(',', '.');
     } else if (nokta > 1) {
+      // yalnızca düzgün binlik yazım sayıdır: "1.000.000" evet, "1.5.5" hayır (yazım hatası)
+      if (!/^\d{1,3}(\.\d{3})+$/.test(s)) return NaN;
       s = s.replace(/\./g, '');            // "1.000.000" — hepsi binlik
     } else if (nokta === 1) {
       var par = s.split('.');
