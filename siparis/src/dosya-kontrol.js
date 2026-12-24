@@ -217,7 +217,9 @@
         if (xs.length) { w = Math.max.apply(null, xs) - Math.min.apply(null, xs); h = Math.max.apply(null, ys) - Math.min.apply(null, ys); }
       }
       var yazi = /\n\s*(TEXT|MTEXT)\s*\n/.test('\n' + t + '\n');
-      return {mm: w > 0 && h > 0 ? {w: w * (birim || 1), h: h * (birim || 1)} : null, birimBelli: !!birim, yazi: yazi};
+      // dosyada çizilmiş bir nesne var mı? (boş ya da bozuk DXF'i ayırt etmek için)
+      var nesne = /\n\s*(LINE|LWPOLYLINE|POLYLINE|CIRCLE|ARC|SPLINE|ELLIPSE|TEXT|MTEXT|INSERT|HATCH|POINT|SOLID|3DFACE)\s*\n/.test('\n' + t + '\n');
+      return {mm: w > 0 && h > 0 ? {w: w * (birim || 1), h: h * (birim || 1)} : null, birimBelli: !!birim, yazi: yazi, bosDxf: !nesne || !(w > 0 && h > 0)};
     });
   }
 
@@ -337,6 +339,8 @@
         if (en < e.uygun) { sonuc = 'onay'; notlar.push('Dosyanızdaki fotoğraf bu ölçü için biraz düşük kalitede: baskı olur ama yakından bakınca hafif bulanık görünebilir.'); }
       }
       if (b.grup === 'vektor' && b.gorsel) return {sonuc: 'iki-secenek', metin: 'Dosyanızın içinde fotoğraf var; sistemimiz SVG içindeki fotoğrafı kontrol edemiyor.'};
+      // boş ya da bozuk DXF: içinde çizim yoksa "uygun" denmemeli
+      if (b.dxf && b.bosDxf) return {sonuc: 'uygun-degil', metin: '✗ DXF dosyanızın içinde çizim bulunamadı; dosya boş ya da bozuk görünüyor. Dosyayı tasarım programınızda açıp yeniden kaydedin ya da bize WhatsApp\'tan ulaşın.'};
       if (b.dxf && !b.birimBelli) notlar.push('DXF dosyanızda ölçü birimi yazmıyor; milimetre kabul ettik.');
       if (o.kesim && b.enKucukMm !== null && b.enKucukMm !== undefined && b.enKucukMm > 0) {
         var gercek = b.enKucukMm * (b.mm ? Math.max(enCm, boyCm) * 10 / Math.max(b.mm.w, b.mm.h) : 1);

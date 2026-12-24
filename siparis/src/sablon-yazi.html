@@ -73,6 +73,7 @@ textarea.yazi:focus{outline:none;border-color:var(--ink)}
      <label class="f">Toplam yükseklik (cm)<input id="boy" inputmode="decimal" autocomplete="off" placeholder="ör. 30"></label>
      <label class="f">En küçük harf (cm)<input id="harf" inputmode="decimal" autocomplete="off" placeholder="ör. 10"></label>
     </div>
+    <p class="small" style="margin:8px 0 0">Küçük harf varsa (a, e, o gibi) <b>onların</b> yüksekliğini ölçün, büyük harfin değil. Kesim zorluğu en küçük harfe göre belirlendiği için fiyat buna bağlı.</p>
     <div class="err" id="olcuErr"></div>
     <div class="opts" style="margin-top:14px">
      <label class="opt"><input type="radio" name="stil" value="duz" checked><b>Düz yazı / düz logo</b><small>Kalın, düz hatlar</small></label>
@@ -229,6 +230,11 @@ function ciz(){
   var g = girdi(), r = IPLMotor.hesapla(F, KOD, g), h = '';
   ['en','boy','harf','harfYaz','adet'].forEach(function(a){$(a).removeAttribute('aria-invalid');});
   $('olcuErr').textContent=''; $('yazErr').textContent='';
+  // dosya modunda büyük harf ölçülmüşse fiyat olması gerekenden düşük çıkar: müşteriyi uyar
+  var _hn = $('harfNot'); if (!_hn) { _hn = document.createElement('p'); _hn.id = 'harfNot'; _hn.className = 'small'; _hn.style.cssText = 'margin:8px 0 0;color:#8a5a00'; $('olcuErr').parentNode.insertBefore(_hn, $('olcuErr')); }
+  var _hb = IPLMotor.sayi($('harf').value), _bb = IPLMotor.sayi($('boy').value);
+  _hn.textContent = (m==='dosya' && _hb>0 && _bb>0 && _hb >= _bb*0.9)
+    ? 'En küçük harf, toplam yüksekliğin neredeyse tamamı görünüyor. Yazınızda küçük harf varsa onların yüksekliğini ölçün; yanlış ölçü fiyatı olduğundan düşük gösterir.' : '';
   if (m==='yaz') {
     onizle(g._o);
     if (g._o) { $('oEn').textContent=sy(g._o.en)+' cm'; $('oBoy').textContent=sy(g._o.boy)+' cm'; $('oHarf').textContent=sy(g._o.harf)+' cm'; }

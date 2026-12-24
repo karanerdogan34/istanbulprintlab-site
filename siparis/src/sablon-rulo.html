@@ -174,8 +174,11 @@ function fiyatlariYaz(){
 var chips = [{t: P0(minM2)+' / m²', ink: true}].concat((C.chips||[]).map(function(t){return {t:t};}));
 $('chips').innerHTML = chips.map(function(c){return '<span class="chip'+(c.ink?' ink':'')+'">'+esc(c.t)+'</span>';}).join('');
 var smz = document.querySelector('input[name=malzeme]:checked'), slm = document.querySelector('input[name=lam]:checked');
+// adres satırındaki ?malzeme=<kod>: ürün sayfasından gelen müşteri doğru folyoyla açılsın (ör. şeffaf sticker)
+var _ilkMz = (function(){ var m = /[?&]malzeme=([a-z0-9-]+)/.exec(location.search); if (!m) return null; for (var i = 0; i < C.malzemeler.length; i++) if (C.malzemeler[i].kod === m[1]) return m[1]; return null; })();
 $('malzemeler').innerHTML = C.malzemeler.map(function(m,i){
-  return '<label class="opt"><input type="radio" name="malzeme" value="'+m.kod+'"'+((smz ? smz.value===m.kod : i===0)?' checked':'')+'><b>'+esc(m.ad)+'</b><small>'+P0(m.m2)+' / m²</small></label>';
+  var sec = smz ? smz.value===m.kod : (_ilkMz ? _ilkMz===m.kod : i===0);
+  return '<label class="opt"><input type="radio" name="malzeme" value="'+m.kod+'"'+(sec?' checked':'')+'><b>'+esc(m.ad)+'</b><small>'+P0(m.m2)+' / m²</small></label>';
 }).join('');
 if (C.laminasyon) {
   $('lamlar').innerHTML = C.laminasyon.secenekler.map(function(l,i){
