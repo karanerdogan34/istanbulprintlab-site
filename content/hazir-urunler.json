@@ -434,6 +434,60 @@
      "birim": 10100
     }
    ]
+  },
+  {
+   "grup": "pano",
+   "slug": "ayakli-menu-standi",
+   "ad": "Ayaklı menü standı",
+   "olcu": "Tabela yüzü 22×30 cm (A4), toplam yükseklik 115 cm; büyük boy 31×43 cm (A3), 128 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 220,
+   "fiyat_tl": 11300,
+   "gw": "standing-sign-holder"
+  },
+  {
+   "grup": "masa",
+   "slug": "masaustu-kart-tutucu",
+   "ad": "Masaüstü kart tutucu — 12’li set",
+   "olcu": "Her tutucu 9×6×2,8 cm; sette 12 tutucu ve 100 kart",
+   "renkler": [
+    "Siyah",
+    "Pirinç"
+   ],
+   "usd": 220,
+   "fiyat_tl": 11300,
+   "gw": "card-counter-signs"
+  },
+  {
+   "grup": "masa",
+   "slug": "masa-numarasi-seti",
+   "ad": "Masa numarası seti — 20’li",
+   "olcu": "Her numara 10 cm yükseklik, 5 cm genişlik; 1–20 arası, iki yüzü de numaralı",
+   "renkler": [
+    "Siyah",
+    "Pirinç"
+   ],
+   "usd": 280,
+   "fiyat_tl": 14350,
+   "gw": "table-number-stacker"
+  },
+  {
+   "grup": "masa",
+   "slug": "masaustu-bilgi-tenti",
+   "ad": "Masaüstü bilgi tenti — 6’lı set",
+   "olcu": "Küçük boy yüz 11,5×6,3 cm (A6), orta boy 16×8,7 cm (A5); sette 6 tent ve 54 yuvarlak mıknatıs",
+   "renkler": [
+    "Siyah",
+    "Beyaz",
+    "Adaçayı",
+    "Mavi"
+   ],
+   "usd": 180,
+   "fiyat_tl": 9250,
+   "gw": "table-talkers"
   }
  ]
 }

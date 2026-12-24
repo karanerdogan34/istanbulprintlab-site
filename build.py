@@ -296,6 +296,31 @@ HAZIR_CSS = ('<style>.pdp[data-siparisli]{grid-template-columns:minmax(0,.82fr) 
              '.sp-cerceve{margin-top:22px}.sp-cerceve iframe{width:100%;border:0;display:block;height:900px;background:transparent}</style>')
 
 
+
+def kart_olcu(t):
+    """Koleksiyon kartının altındaki kısa ölçü yazısı. Türkçede ondalık ayracı virgül
+    olduğu için ', ' ile bölmek '45' ya da 'Ø40 cm (duvardan 54,5 cm' gibi yarım yazılar
+    bırakıyordu; parantez içindeki virgüller atlanır, anlamsız kalan parça yerine ilk
+    cümle alınır, uzun parça ilk ';' den kesilir."""
+    if not t:
+        return ''
+    par, d, son = [], 0, 0
+    for i, c in enumerate(t):
+        if c == '(':
+            d += 1
+        elif c == ')':
+            d = max(0, d - 1)
+        elif d == 0 and c == ',' and t[i + 1:i + 2] == ' ':
+            par.append(t[son:i]); son = i + 2
+    par.append(t[son:])
+    ilk = par[0].strip()
+    if len(ilk) < 6 or not re.search(r'[A-Za-zÇĞİÖŞÜçğıöşü]', ilk):
+        ilk = re.split(r';\s*', t)[0].strip()
+    if len(ilk) > 44 and ';' in ilk:
+        ilk = ilk.split(';')[0].strip()
+    return ilk
+
+
 def hazir_urunler():
     """Hazır ürün sayfaları (yönlendirme levhaları, bayrak tabelalar): sipariş modülü /siparis/<kod>/, yazı ve fotoğraflar
     content/sayfalar/<kod>.json'dan panelden değişir. Fotoğraf yoksa ürünün çizimi (site/img/urun/hazir/) görünür."""
@@ -342,7 +367,7 @@ def hazir_koleksiyon():
         et = {'grup': [u.get('grup', '')], 'renk': [renk_k(r) for r in u.get('renkler') or []], 'tur': ['hazir']}
         etiketler.append(et)
         fiyat_html = '%s <small>+ KDV</small>' % E(_tl(u['birim']))
-        x = (i, u['ad'], yol, g or ['/img/urun/hazir/%s-720.jpg' % kod], fiyat_html, u['birim'], u['ad'], u.get('olcu', '').split(', ')[0], {'tur': ['hazir']})
+        x = (i, u['ad'], yol, g or ['/img/urun/hazir/%s-720.jpg' % kod], fiyat_html, u['birim'], u['ad'], kart_olcu(u.get('olcu', '')), {'tur': ['hazir']})
         HAZIR_KARTLAR.append(x)
         ARAMA_URUNLER.append({'ad': u['ad'], 'adres': yol, 'gorsel': x[3][0], 'fiyat': '%s + KDV' % _tl(u['birim']), 'f': {'tur': ['hazir']}})
         kartlar.append(K.kart(*x[:8], et, baslayan=False))

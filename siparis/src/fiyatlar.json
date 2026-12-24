@@ -2229,6 +2229,152 @@
      "birim": 10100
     }
    ]
+  },
+  "ayakli-menu-standi": {
+   "ad": "Ayaklı menü standı",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 11300,
+   "olcu": "Tabela yüzü 22×30 cm (A4), toplam yükseklik 115 cm; büyük boy 31×43 cm (A3), 128 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "Girişte ya da içeride duran, çift taraflı menü ve yönlendirme standı. A4 çıktınız iki akrilik arasına girer; istediğiniz zaman kendiniz değiştirirsiniz.",
+   "chips": [
+    "Çift taraflı",
+    "A4 çıktı ile değiştirilebilir",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Nasıl çalışır?",
+     "m": "Ön kapağı açıp A4 çıktınızı iki akrilik arasına yerleştirirsiniz. Menü, kampanya ya da yönlendirme yazısı değiştiğinde yeni çıktıyı takmanız yeterli."
+    },
+    {
+     "b": "Nerede kullanılır?",
+     "m": "İç mekanda; giriş, kasa önü, fuar standı ve etkinlik alanları için. Dış mekanda sürekli yağmur alan yerlerde kullanılmaz."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
+  },
+  "masaustu-kart-tutucu": {
+   "ad": "Masaüstü kart tutucu — 12’li set",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 11300,
+   "olcu": "Her tutucu 9×6×2,8 cm; sette 12 tutucu ve 100 kart",
+   "renkler": [
+    "Siyah",
+    "Pirinç"
+   ],
+   "max_adet": 20,
+   "aciklama": "Tezgâh, kasa ve raf üstünde fiyat, ürün adı ya da kısa not göstermek için küçük alüminyum kart tutucular. Kartı elle yazar, tutucunun önüne geçirirsiniz.",
+   "chips": [
+    "12 tutucu + 100 kart",
+    "9×6 cm",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Sette ne var?",
+     "m": "12 alüminyum kart tutucu ve 100 adet yazılabilir kart. Kartlar bitince yenisini basabiliriz."
+    },
+    {
+     "b": "Baskılı kart isteriz",
+     "m": "Olur. Kartların üzerine logonuzu ve yazınızı UV DTF ile basarız; kart sayısını ve yazıları WhatsApp’tan gönderin."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
+  },
+  "masa-numarasi-seti": {
+   "ad": "Masa numarası seti — 20’li",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 14350,
+   "olcu": "Her numara 10 cm yükseklik, 5 cm genişlik; 1–20 arası, iki yüzü de numaralı",
+   "renkler": [
+    "Siyah",
+    "Pirinç"
+   ],
+   "max_adet": 20,
+   "aciklama": "Kafe, restoran ve etkinlik masaları için 1’den 20’ye numaralı alüminyum masa numaraları. İki yüzünde de numara var; gün sonunda üst üste istiflenir.",
+   "chips": [
+    "1–20 arası 20 adet",
+    "Çift yüz numaralı",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Neden iki yüzü de numaralı?",
+     "m": "Masanın hangi tarafından bakılırsa bakılsın numara okunur; personel ve müşteri için aynı."
+    },
+    {
+     "b": "Farklı numara aralığı",
+     "m": "20’den fazla masa için ek set üretiriz. İhtiyacınızı WhatsApp’tan yazın."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
+  },
+  "masaustu-bilgi-tenti": {
+   "ad": "Masaüstü bilgi tenti — 6’lı set",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 9250,
+   "olcu": "Küçük boy yüz 11,5×6,3 cm (A6), orta boy 16×8,7 cm (A5); sette 6 tent ve 54 yuvarlak mıknatıs",
+   "renkler": [
+    "Siyah",
+    "Beyaz",
+    "Adaçayı",
+    "Mavi"
+   ],
+   "max_adet": 20,
+   "aciklama": "Masa üstünde kampanya, günün menüsü ya da kısa duyuru göstermek için mıknatıslı tent. Kartı mıknatısla tutturur, istediğiniz zaman değiştirirsiniz.",
+   "chips": [
+    "6 tent + 54 mıknatıs",
+    "A6 ve A5 boy",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Nasıl değiştirilir?",
+     "m": "Kartı tentin yüzüne yuvarlak mıknatısla tutturursunuz; yeni kampanyada kartı değiştirmeniz yeterli."
+    },
+    {
+     "b": "Kartları siz basar mısınız?",
+     "m": "Evet. Kart tasarımınızı gönderin, A6 ya da A5 ölçüde basıp sete ekleyelim."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
   }
  }
 }
