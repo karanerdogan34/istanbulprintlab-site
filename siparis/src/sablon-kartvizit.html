@@ -244,7 +244,9 @@ var YK = 1; // dikey sıkıştırma: yığın alta taşarsa yukarı çekilir
 function bantYazi(r){ return lum(r) < 0.45 ? '#FFFFFF' : '#2E2E2E'; } // bandın üstündeki yazı bandın rengine göre seçilir
 var SK = 1; // genel yazı ölçeği: şablon sığmazsa kademeli küçültülür
 var OLCER = (function(){ try { return document.createElement('canvas').getContext('2d'); } catch(e){ return null; } })();
-function gen(txt,s,kalin){ if(!OLCER) return String(txt||'').length*s*0.55; OLCER.font=(kalin?'700 ':'400 ')+s+"px '"+FN+"',Arial,sans-serif"; return OLCER.measureText(String(txt||'')).width; }
+// Tuval ölçümü ile SVG'nin gerçek çizimi arasında binde birkaç fark olabiliyor; güvenlik payı ekliyoruz ki yazı kenar payını aşmasın.
+var OLCU_PAYI = 1.03;
+function gen(txt,s,kalin){ if(!OLCER) return String(txt||'').length*s*0.55*OLCU_PAYI; OLCER.font=(kalin?'700 ':'400 ')+s+"px '"+FN+"',Arial,sans-serif"; return OLCER.measureText(String(txt||'')).width*OLCU_PAYI; }
 function bol(txt,s,kalin,maxW){
   var kel=String(txt||'').replace(/\s+/g,' ').trim().split(' '), sat=[], cur='';
   // boşluksuz uzun sözcüğü (e-posta, web adresi) önce @ . _ - / sınırlarından böler;
