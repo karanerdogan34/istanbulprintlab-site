@@ -93,6 +93,9 @@
       kgAdet = sayi(g.kusgozu || 0);
       if (!(kgAdet >= 0) || Math.floor(kgAdet) !== kgAdet) return {durum: 'hata', hatalar: [{alan: 'kusgozu', mesaj: 'Kuşgözü adedi 0 veya daha büyük bir tam sayı olmalı.'}]};
       if (kgAdet > 0 && kgAdet < 4) return {durum: 'hata', hatalar: [{alan: 'kusgozu', mesaj: 'Kuşgözü en az 4 adet olmalı (her köşeye bir tane), ya da 0 yazın.'}]};
+      // Üst sınır: kuşgözleri kenara dizilir, aralarında en az 10 cm olmalı. Sınırsız girilirse fark edilmeden yüksek tutar eklenirdi.
+      var kgCevre = 2 * (en + boy), kgEnFazla = Math.max(4, Math.floor(kgCevre / 10));
+      if (kgAdet > kgEnFazla) return {durum: 'hata', hatalar: [{alan: 'kusgozu', mesaj: 'Bu ölçüdeki iş için en fazla ' + kgEnFazla + ' kuşgözü takılabilir (kenar uzunluğu ' + Math.round(kgCevre) + ' cm, aralarında en az 10 cm olmalı). Daha sık kuşgözü isterseniz bize yazın.'}]};
       kgBedel = kgAdet * topAdet * cfg.kusgozu.fiyat; // her parçanın her adedine aynı sayıda kuşgözü
     }
     var cerBedel = cerOn;

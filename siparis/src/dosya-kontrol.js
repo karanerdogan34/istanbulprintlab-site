@@ -476,7 +476,13 @@
     function yeniDosya(file) {
       if (!file) return;
       var uz = uzanti(file.name);
-      if (KABUL.indexOf(uz) < 0 && !file.iplTasarim) { yaz(o.sonuc, '<div class="msg bad">' + 'Bu dosya türü kabul edilmiyor. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF yükleyin.' + '</div>'); return; }
+      // Kabul edilmeyen tür: uyarıyı denetleyici durumuna yazıyoruz; doğrudan DOM'a yazılınca sayfanın bir sonraki çizimi siliyordu.
+      if (KABUL.indexOf(uz) < 0 && !file.iplTasarim) {
+        ctl.bilgi = null; ctl.asil = null; ctl.baski = null; ctl.bekliyor = null; ctl.bekleyen = null; ctl.ozelOnay = false;
+        ctl.hata = (uz ? '“.' + uz + '” dosyaları' : 'Bu dosya türü') + ' baskıya uygun değil. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF yükleyin. Word, PowerPoint, HEIC ve WEBP dosyalarını önce PDF ya da JPG olarak kaydedin.';
+        o.ciz();
+        return;
+      }
       if (ctl.bilgi && ctl.bilgi.url && /^blob:/.test(ctl.bilgi.url)) try { URL.revokeObjectURL(ctl.bilgi.url); } catch (_) {}
       ctl.bilgi = null; ctl.ozelOnay = false; ctl.asil = file; ctl.baski = null; ctl.hata = '';
       ctl.bekliyor = /\.(eps|ai)$/i.test(file.name) ? 'Dosyanız açılıyor ve PDF\'e çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.' : 'Dosyanız kontrol ediliyor…';
