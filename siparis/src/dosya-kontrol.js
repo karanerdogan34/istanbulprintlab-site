@@ -218,8 +218,10 @@
       }
       var yazi = /\n\s*(TEXT|MTEXT)\s*\n/.test('\n' + t + '\n');
       // dosyada çizilmiş bir nesne var mı? (boş ya da bozuk DXF'i ayırt etmek için)
-      var nesne = /\n\s*(LINE|LWPOLYLINE|POLYLINE|CIRCLE|ARC|SPLINE|ELLIPSE|TEXT|MTEXT|INSERT|HATCH|POINT|SOLID|3DFACE)\s*\n/.test('\n' + t + '\n');
-      return {mm: w > 0 && h > 0 ? {w: w * (birim || 1), h: h * (birim || 1)} : null, birimBelli: !!birim, yazi: yazi, bosDxf: !nesne || !(w > 0 && h > 0)};
+      var nesne = /\n\s*(LINE|LWPOLYLINE|POLYLINE|CIRCLE|ARC|SPLINE|ELLIPSE|TEXT|MTEXT|ATTDEF|INSERT|HATCH|POINT|SOLID|3DFACE|REGION|BODY|3DSOLID|SURFACE|MESH|TRACE|DIMENSION|LEADER|MLEADER|MLINE|XLINE|RAY|SHAPE|WIPEOUT|IMAGE|ACAD_PROXY_ENTITY|ACAD_TABLE|TOLERANCE|HELIX|LWPOLYLINE)\s*\n/.test('\n' + t + '\n');
+      // bosDxf: dosyada hiç çizim yok (gerçekten boş/bozuk). olcusuzDxf: çizim var ama ölçü okunamadı (blok/INSERT vb.) — reddetmeyip elle bakarız.
+      return {mm: w > 0 && h > 0 ? {w: w * (birim || 1), h: h * (birim || 1)} : null, birimBelli: !!birim, yazi: yazi,
+              bosDxf: !nesne && !(w > 0 && h > 0), olcusuzDxf: nesne && !(w > 0 && h > 0)};
     });
   }
 
@@ -341,6 +343,8 @@
       if (b.grup === 'vektor' && b.gorsel) return {sonuc: 'iki-secenek', metin: 'Dosyanızın içinde fotoğraf var; sistemimiz SVG içindeki fotoğrafı kontrol edemiyor.'};
       // boş ya da bozuk DXF: içinde çizim yoksa "uygun" denmemeli
       if (b.dxf && b.bosDxf) return {sonuc: 'uygun-degil', metin: '✗ DXF dosyanızın içinde çizim bulunamadı; dosya boş ya da bozuk görünüyor. Dosyayı tasarım programınızda açıp yeniden kaydedin ya da bize WhatsApp\'tan ulaşın.'};
+      // çizim var ama ölçüsünü okuyamadık (ör. çizim blok içinde): "uygun" demiyoruz, ama reddetmiyoruz da — biz bakarız
+      if (b.dxf && b.olcusuzDxf) return {sonuc: 'iki-secenek', metin: 'DXF dosyanızda çizim var ama ölçüsünü otomatik okuyamadık.'};
       if (b.dxf && !b.birimBelli) notlar.push('DXF dosyanızda ölçü birimi yazmıyor; milimetre kabul ettik.');
       if (o.kesim && b.enKucukMm !== null && b.enKucukMm !== undefined && b.enKucukMm > 0) {
         var gercek = b.enKucukMm * (b.mm ? Math.max(enCm, boyCm) * 10 / Math.max(b.mm.w, b.mm.h) : 1);
