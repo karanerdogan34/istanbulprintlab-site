@@ -251,12 +251,24 @@ function bol(txt,s,kalin,maxW){
   // ancak hiçbir parça sığmıyorsa harften keser. Böylece "ayse@" + "yilmazmimarlik." + "com" olur.
   function noktaBol(k){ var o=[], p='', i; for(i=0;i<k.length;i++){ p+=k[i]; if('@._-/'.indexOf(k[i])>=0){ o.push(p); p=''; } } if(p) o.push(p); return o; }
   function parcala(k){
+    // e-posta ise önce "@" işaretinden böl: "ayse@" + "firma.com.tr" en okunur bölme
+    var at=k.indexOf('@');
+    if(at>0 && at<k.length-1){
+      var e1=k.slice(0,at+1), e2=k.slice(at+1);
+      if(gen(e1,s,kalin)<=maxW && gen(e2,s,kalin)<=maxW) return [e1,e2];
+    }
     var par=noktaBol(k), c=[], p='', i, j, q;
     for(i=0;i<par.length;i++){
       if(p && gen(p+par[i],s,kalin)>maxW){ c.push(p); p=par[i]; } else p+=par[i];
       while(gen(p,s,kalin)>maxW && p.length>1){ q=''; for(j=0;j<p.length;j++){ if(q && gen(q+p[j],s,kalin)>maxW) break; q+=p[j]; } c.push(q); p=p.slice(q.length); }
     }
-    if(p) c.push(p); return c;
+    if(p) c.push(p);
+    // son satırda "tr" gibi 3 harften kısa bir kuyruk kalmasın: bir önceki satırdan parça indir
+    if(c.length>1 && c[c.length-1].length<4){
+      var o=c[c.length-2], y=noktaBol(o);
+      if(y.length>1){ var tas=y.pop(); if(gen(tas+c[c.length-1],s,kalin)<=maxW){ c[c.length-2]=y.join(''); c[c.length-1]=tas+c[c.length-1]; } }
+    }
+    return c;
   }
   kel.forEach(function(k){
     if(!k) return;
