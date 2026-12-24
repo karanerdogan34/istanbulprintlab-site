@@ -228,6 +228,279 @@
    "usd": 880,
    "fiyat_tl": 45100,
    "gw": "rectangle-light-box-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "sallanir-kaldirim-tabelasi",
+   "ad": "Sallanır kaldırım tabelası",
+   "olcu": "Tabela yüzü 51×66 cm; uzun kurulumda 60×160 cm, kısa kurulumda 60×79 cm, derinlik 70 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 480,
+   "fiyat_tl": 24600,
+   "gw": "swing-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "a-tipi-kaldirim-tabelasi",
+   "ad": "A tipi kaldırım tabelası",
+   "olcu": "Açık ölçü 61×74 cm, baskı yüzü 46 cm genişlik, 4 kg, katlanabilir",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 420,
+   "fiyat_tl": 21600,
+   "gw": "a-frame-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "afis-standi",
+   "ad": "Afiş standı",
+   "olcu": "99 cm boy, 62,5 cm genişlik, ayak 65 cm; A1 afiş (59,4×84,1 cm), çift taraflı akrilik cep",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 480,
+   "fiyat_tl": 24600,
+   "gw": "interchangeable-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "ayakli-dikey-pano",
+   "ad": "Ayaklı dikey pano",
+   "olcu": "Toplam 114 cm boy, baskı yüzü 28×95 cm, alüminyum",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "standing-curve-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "ayakli-yuvarlak-tabela",
+   "ad": "Ayaklı yuvarlak tabela",
+   "olcu": "Ø25 cm (boy 102 cm, 2 kg) veya Ø40 cm (boy 116 cm), alüminyum",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "standing-round-sign",
+   "olculer": [
+    {
+     "ad": "Ø25 cm",
+     "birim": 16450
+    },
+    {
+     "ad": "Ø40 cm",
+     "birim": 22600
+    }
+   ]
+  },
+  {
+   "grup": "masa",
+   "slug": "masaustu-siparis-panosu",
+   "ad": "Masaüstü sipariş panosu",
+   "olcu": "30×50 cm, çelik gövde, mıknatıslı harfler dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 280,
+   "fiyat_tl": 14400,
+   "gw": "rectangle-tabletop-sign"
+  },
+  {
+   "grup": "masa",
+   "slug": "surgulu-acik-kapali-levhasi",
+   "ad": "Sürgülü açık / kapalı levhası",
+   "olcu": "43,5×5,3 cm, 0,8 kg, alüminyum, yapıştırma pedleri dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 120,
+   "fiyat_tl": 6150,
+   "gw": "open-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "oval-kaldirim-tabelasi",
+   "ad": "Oval kaldırım tabelası",
+   "olcu": "Açık ölçü 78×51 cm, baskı yüzü 45×68,8 cm, alüminyum",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 420,
+   "fiyat_tl": 21600,
+   "gw": "rounded-sidewalk-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "harfli-kaldirim-tabelasi",
+   "ad": "Harf dizilebilen kaldırım tabelası",
+   "olcu": "Açık ölçü 70×100 cm, asılı panel 60×80 cm, harf rayları ve harf takımı dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 780,
+   "fiyat_tl": 40100,
+   "gw": "large-letter-sidewalk-sign"
+  },
+  {
+   "grup": "masa",
+   "slug": "calisma-saatleri-levhasi",
+   "ad": "Çalışma saatleri levhası",
+   "olcu": "26×26 cm, toz boyalı çelik, mıknatıslı rakamlar, cama 3M Dual Lock ile takılır",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 140,
+   "fiyat_tl": 7200,
+   "gw": "opening-hours-sign"
+  },
+  {
+   "grup": "pano",
+   "slug": "ahsap-harf-panosu",
+   "ad": "Ahşap harf panosu",
+   "olcu": "100 cm genişlik, 10 ray, 400 ahşap harf ve rakam (3,5×4,6 cm), alüminyum ve çam",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "wooden-letter-board"
+  },
+  {
+   "grup": "pano",
+   "slug": "harf-panosu",
+   "ad": "Harf panosu",
+   "olcu": "60×80 cm, 2,5 cm derinlik, 3,8 cm harf yüksekliği, toz boyalı alüminyum, 5 kg",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "menu-board"
+  },
+  {
+   "grup": "pano",
+   "slug": "poster-askisi",
+   "ad": "Poster askısı",
+   "olcu": "Çerçeve 64×88 cm, görünen baskı alanı 59×83 cm; A1 afiş (59,4×84,1 cm), alüminyum ve polikarbon",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 480,
+   "fiyat_tl": 24600,
+   "gw": "poster-hanging-menu-board"
+  },
+  {
+   "grup": "pano",
+   "slug": "kagit-rulo-askisi",
+   "ad": "Kâğıt rulo askısı",
+   "olcu": "45, 60 ya da 90 cm genişlik; duvara monte, kesme çıtalı",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 136,
+   "fiyat_tl": 7000,
+   "gw": "wall-mounted-paper-roller",
+   "olculer": [
+    {
+     "ad": "45 cm",
+     "birim": 7000
+    },
+    {
+     "ad": "60 cm",
+     "birim": 8000
+    },
+    {
+     "ad": "90 cm",
+     "birim": 10100
+    }
+   ]
+  },
+  {
+   "grup": "pano",
+   "slug": "ayakli-menu-standi",
+   "ad": "Ayaklı menü standı",
+   "olcu": "Tabela yüzü 22×30 cm (A4), toplam yükseklik 115 cm; büyük boy 31×43 cm (A3), 128 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 220,
+   "fiyat_tl": 11300,
+   "gw": "standing-sign-holder"
+  },
+  {
+   "grup": "masa",
+   "slug": "masaustu-kart-tutucu",
+   "ad": "Masaüstü kart tutucu — 12’li set",
+   "olcu": "Her tutucu 9×6×2,8 cm; sette 12 tutucu ve 100 kart",
+   "renkler": [
+    "Siyah",
+    "Pirinç"
+   ],
+   "usd": 220,
+   "fiyat_tl": 11300,
+   "gw": "card-counter-signs"
+  },
+  {
+   "grup": "masa",
+   "slug": "masa-numarasi-seti",
+   "ad": "Masa numarası seti — 20’li",
+   "olcu": "Her numara 10 cm yükseklik, 5 cm genişlik; 1–20 arası, iki yüzü de numaralı",
+   "renkler": [
+    "Siyah",
+    "Pirinç"
+   ],
+   "usd": 280,
+   "fiyat_tl": 14350,
+   "gw": "table-number-stacker"
+  },
+  {
+   "grup": "masa",
+   "slug": "masaustu-bilgi-tenti",
+   "ad": "Masaüstü bilgi tenti — 6’lı set",
+   "olcu": "Küçük boy yüz 11,5×6,3 cm (A6), orta boy 16×8,7 cm (A5); sette 6 tent ve 54 yuvarlak mıknatıs",
+   "renkler": [
+    "Siyah",
+    "Beyaz",
+    "Adaçayı",
+    "Mavi"
+   ],
+   "usd": 180,
+   "fiyat_tl": 9250,
+   "gw": "table-talkers"
+  },
+  {
+   "grup": "pano",
+   "slug": "kemerli-harf-panosu",
+   "ad": "Kemerli harf panosu",
+   "olcu": "43×80 cm kemerli pano yüzü, çelik gövde, mıknatıslı harfler dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 340,
+   "fiyat_tl": 17450,
+   "gw": "arch-menu-display"
   }
  ]
 }

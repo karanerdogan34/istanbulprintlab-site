@@ -5,10 +5,33 @@
 
   function yuvarla(x) { var v = Number(Math.abs(x).toFixed(6)); var r = Number(Math.round(Number(v + 'e2')) + 'e-2'); return x < 0 ? -r : r; } // kuruşta yarım yukarı
 
+  // Türkçe sayı yazımı: "1.000" bin demektir, 1 değil. Nokta hem binlik ayracı hem ondalık
+  // olabildiği için ayracı konumundan çözeriz; çözemezsek NaN döner ve kullanıcıya hata gösterilir.
   function sayi(v) {
     if (typeof v === 'number') return v;
     if (v === null || v === undefined) return NaN;
-    var s = String(v).trim().replace(/\s/g, '').replace(',', '.');
+    var s = String(v).trim().replace(/\s/g, '');
+    if (!s) return NaN;
+    if (!/^[\d.,]+$/.test(s)) return NaN;
+    var nokta = (s.match(/\./g) || []).length, virgul = (s.match(/,/g) || []).length;
+    if (virgul > 1) return NaN;
+    if (virgul === 1 && nokta > 0) {
+      // "1.234,5" — nokta binlik, virgül ondalık
+      if (s.indexOf(',') < s.lastIndexOf('.')) return NaN;
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else if (virgul === 1) {
+      // "1,000" Türkçede 1, İngilizcede 1000 demek — belirsiz; tahmin etmek yerine hata veriyoruz
+      if (/^\d+,\d{3}$/.test(s)) return NaN;
+      s = s.replace(',', '.');
+    } else if (nokta > 1) {
+      // yalnızca düzgün binlik yazım sayıdır: "1.000.000" evet, "1.5.5" hayır (yazım hatası)
+      if (!/^\d{1,3}(\.\d{3})+$/.test(s)) return NaN;
+      s = s.replace(/\./g, '');            // "1.000.000" — hepsi binlik
+    } else if (nokta === 1) {
+      var par = s.split('.');
+      // son grup tam 3 hane ve başta rakam varsa binlik ayracıdır: "1.000" = 1000, "10.5" = 10,5
+      if (par[0].length > 0 && par[1].length === 3) s = par[0] + par[1];
+    }
     if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
     return parseFloat(s);
   }
@@ -70,6 +93,9 @@
       kgAdet = sayi(g.kusgozu || 0);
       if (!(kgAdet >= 0) || Math.floor(kgAdet) !== kgAdet) return {durum: 'hata', hatalar: [{alan: 'kusgozu', mesaj: 'Kuşgözü adedi 0 veya daha büyük bir tam sayı olmalı.'}]};
       if (kgAdet > 0 && kgAdet < 4) return {durum: 'hata', hatalar: [{alan: 'kusgozu', mesaj: 'Kuşgözü en az 4 adet olmalı (her köşeye bir tane), ya da 0 yazın.'}]};
+      // Üst sınır: kuşgözleri kenara dizilir, aralarında en az 10 cm olmalı. Sınırsız girilirse fark edilmeden yüksek tutar eklenirdi.
+      var kgCevre = 2 * (en + boy), kgEnFazla = Math.max(4, Math.floor(kgCevre / 10));
+      if (kgAdet > kgEnFazla) return {durum: 'hata', hatalar: [{alan: 'kusgozu', mesaj: 'Bu ölçüdeki iş için en fazla ' + kgEnFazla + ' kuşgözü takılabilir (kenar uzunluğu ' + Math.round(kgCevre) + ' cm, aralarında en az 10 cm olmalı). Daha sık kuşgözü isterseniz bize yazın.'}]};
       kgBedel = kgAdet * topAdet * cfg.kusgozu.fiyat; // her parçanın her adedine aynı sayıda kuşgözü
     }
     var cerBedel = cerOn;

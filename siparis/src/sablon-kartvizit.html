@@ -230,39 +230,171 @@ function veri(ornek){
   var d = {}; Object.keys(ORNEK).forEach(function(k){ var v = $('k_'+k).value.trim(); d[k] = v || (ornek ? ORNEK[k] : ''); }); return d;
 }
 var FONTLAR = ["Montserrat", "Poppins", "Raleway", "Roboto", "Open Sans", "Oswald", "Josefin Sans", "Playfair Display", "Lora", "Merriweather"];
-var FF = '', FA = '';
-function fontAyarla(){ var f = document.querySelector('input[name=font]:checked').value; FF = "font-family:'"+f+"',Arial,sans-serif"; FA = FF; return f; }
+var FF = '', FA = '', FN = 'Montserrat'; // FN: ölçüm için seçili fontun adı
+function fontAyarla(){ var f = document.querySelector('input[name=font]:checked').value; FN = f; FF = "font-family:'"+f+"',Arial,sans-serif"; FA = FF; return f; }
 $('fontlar').innerHTML = FONTLAR.map(function(f,i){ return '<label class="opt"><input type="radio" name="font" value="'+f+'"'+(i===0?' checked':'')+'><b style="font-family:\''+f+'\';font-weight:700;font-size:19px">Ayşe Yılmaz</b><small>'+f+'</small></label>'; }).join('');
-function t(x,y,s,txt,ek){ return txt ? '<text x="'+x+'" y="'+y+'" style="'+FF+';font-size:'+s+'px;'+(ek||'')+'">'+esc(txt)+'</text>' : ''; }
-function ta(x,y,s,txt,ek){ return txt ? '<text x="'+x+'" y="'+y+'" style="'+FA+';font-size:'+s+'px;font-weight:700;'+(ek||'')+'">'+esc(txt)+'</text>' : ''; }
 function logo(x,y,w,h){ return logoURL ? '<image href="'+logoURL+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/>' : ''; }
-// sar: dar sütunlarda uzun adres, kelime sınırından iki satıra bölünür
-function sat(v,sar){ if(!sar||!v||v.length<=sar) return [v]; var i=v.lastIndexOf(' ',sar); if(i<1) i=v.indexOf(' '); return i<1?[v]:[v.slice(0,i),v.slice(i+1)]; }
-function iletisim(d,x,y,s,renk,anchor,sar){ var a=anchor?'text-anchor:'+anchor+';':''; var out='', yy=y; [d.tel,d.eposta,d.web].concat(sat(d.adres,sar)).forEach(function(v){ if(v){ out+=t(x,yy,s,v,'fill:'+renk+';'+a); yy+=s*1.55; } }); return out; }
+// ---- yazı yerleşimi -------------------------------------------------------
+// Yazı, seçili fontla gerçek genişliğinden ölçülür. Sütuna sığmayan yazı önce kelime
+// sınırından alt satıra geçer; satır sınırını da aşıyorsa punto küçültülür. Yazı asla
+// kırpılmaz, kesim payına taşmaz. Önizleme ile baskı PDF'i aynı SVG'den üretildiği için
+// satır bölümleri ikisinde de birebir aynıdır.
+var TABAN = 17; // en küçük yazı boyu (birim; 10 birim = 1 mm) — altına inilmez, onun yerine uyarı verilir
+var YK = 1; // dikey sıkıştırma: yığın alta taşarsa yukarı çekilir
+function bantYazi(r){ return lum(r) < 0.45 ? '#FFFFFF' : '#2E2E2E'; } // bandın üstündeki yazı bandın rengine göre seçilir
+var SK = 1; // genel yazı ölçeği: şablon sığmazsa kademeli küçültülür
+var OLCER = (function(){ try { return document.createElement('canvas').getContext('2d'); } catch(e){ return null; } })();
+// Tuval ölçümü ile SVG'nin gerçek çizimi arasında binde birkaç fark olabiliyor; güvenlik payı ekliyoruz ki yazı kenar payını aşmasın.
+var OLCU_PAYI = 1.03;
+function gen(txt,s,kalin){ if(!OLCER) return String(txt||'').length*s*0.55*OLCU_PAYI; OLCER.font=(kalin?'700 ':'400 ')+s+"px '"+FN+"',Arial,sans-serif"; return OLCER.measureText(String(txt||'')).width*OLCU_PAYI; }
+function bol(txt,s,kalin,maxW){
+  var kel=String(txt||'').replace(/\s+/g,' ').trim().split(' '), sat=[], cur='';
+  // boşluksuz uzun sözcüğü (e-posta, web adresi) önce @ . _ - / sınırlarından böler;
+  // ancak hiçbir parça sığmıyorsa harften keser. Böylece "ayse@" + "yilmazmimarlik." + "com" olur.
+  function noktaBol(k){ var o=[], p='', i; for(i=0;i<k.length;i++){ p+=k[i]; if('@._-/'.indexOf(k[i])>=0){ o.push(p); p=''; } } if(p) o.push(p); return o; }
+  function parcala(k){
+    // e-posta ise önce "@" işaretinden böl: "ayse@" + "firma.com.tr" en okunur bölme
+    var at=k.indexOf('@');
+    if(at>0 && at<k.length-1){
+      var e1=k.slice(0,at+1), e2=k.slice(at+1);
+      if(gen(e1,s,kalin)<=maxW && gen(e2,s,kalin)<=maxW) return [e1,e2];
+    }
+    var par=noktaBol(k), c=[], p='', i, j, q;
+    for(i=0;i<par.length;i++){
+      if(p && gen(p+par[i],s,kalin)>maxW){ c.push(p); p=par[i]; } else p+=par[i];
+      while(gen(p,s,kalin)>maxW && p.length>1){ q=''; for(j=0;j<p.length;j++){ if(q && gen(q+p[j],s,kalin)>maxW) break; q+=p[j]; } c.push(q); p=p.slice(q.length); }
+    }
+    if(p) c.push(p);
+    // son satırda "tr" gibi 3 harften kısa bir kuyruk kalmasın: bir önceki satırdan parça indir
+    if(c.length>1 && c[c.length-1].length<4){
+      var o=c[c.length-2], y=noktaBol(o);
+      if(y.length>1){ var tas=y.pop(); if(gen(tas+c[c.length-1],s,kalin)<=maxW){ c[c.length-2]=y.join(''); c[c.length-1]=tas+c[c.length-1]; } }
+    }
+    return c;
+  }
+  kel.forEach(function(k){
+    if(!k) return;
+    var dene = cur ? cur+' '+k : k;
+    if(cur && gen(dene,s,kalin)<=maxW){ cur=dene; return; }
+    if(cur){ sat.push(cur); cur=''; }
+    if(gen(k,s,kalin)<=maxW){ cur=k; return; }
+    var c=parcala(k); cur=c.pop()||''; c.forEach(function(x){ sat.push(x); }); // boşluksuz çok uzun sözcük (e-posta/adres): son çare
+  });
+  if(cur) sat.push(cur);
+  return sat.length?sat:[''];
+}
+function sig(txt,s,kalin,maxW,maxSatir,min){ var b=bol(txt,s,kalin,maxW), k=0; while(s>min && b.length>maxSatir && k++<80){ s-=1; b=bol(txt,s,kalin,maxW); } return {boy:s,satir:b}; }
+// yaz: sığdırılmış yazı bloğu. Döner: {svg, alt (son satırın taban çizgisi), boy, n}
+function yaz(txt,x,y,s,kalin,ek,maxW,maxSatir,min,ara){
+  if(!txt) return {svg:'',alt:y,boy:s,n:0};
+  s = Math.max(TABAN, Math.round(s*SK));
+  y = 30 + (y-30)*YK;
+  var r=sig(txt,s,kalin,maxW,maxSatir||1,Math.max(min||0,TABAN,Math.min(s,Math.round(s*0.55)))), ar=ara||1.18, out='', yy=y;
+  r.satir.forEach(function(l){ out+='<text x="'+x+'" y="'+yy+'" style="'+(kalin?FA:FF)+';font-size:'+r.boy+'px;'+(kalin?'font-weight:700;':'')+(ek||'')+'">'+esc(l)+'</text>'; yy+=r.boy*ar; });
+  return {svg:out, alt:y+(r.satir.length-1)*r.boy*ar, boy:r.boy, n:r.satir.length};
+}
+function t(x,y,s,txt,ek){ return yaz(txt,x,y,s,false,ek,760,1).svg; }
+function ta(x,y,s,txt,ek){ return yaz(txt,x,y,s,true,ek,760,1).svg; }
+// iletişim bloğu: her satır sütuna sığdırılır, adres gerektiği kadar satıra bölünür;
+// blok alt sınırı aşacaksa tüm blok birlikte küçültülür (hiçbir satır atılmaz).
+// tavan: bloğun çıkabileceği en üst taban çizgisi (üstteki yazıya girmesin)
+function iletisim(d,x,y,s,renk,anchor,maxW,altSinir,tavan){
+  maxW = maxW || 760; altSinir = altSinir || 505; tavan = 30+((tavan||y)-30)*YK; y = 30+(y-30)*YK;
+  var kalem=[d.tel,d.eposta,d.web,d.adres].filter(Boolean); if(!kalem.length) return '';
+  var a = anchor ? 'text-anchor:'+anchor+';' : '', boy=Math.max(TABAN, Math.round(s*SK)), sat=[], ara=1.55, k=0;
+  // e-posta/web gibi boşluksuz sözcükler bölünmek zorunda kalmasın diye önce puntoyu düşür
+  var kelime=[]; kalem.forEach(function(v){ String(v).split(/\s+/).forEach(function(w){ if(w) kelime.push(w); }); });
+  while(boy>TABAN && kelime.some(function(w){ return gen(w,boy,false)>maxW; })) boy-=1;
+  function diz(){ sat=[]; kalem.forEach(function(v){ bol(v,boy,false,maxW).forEach(function(l){ sat.push(l); }); }); }
+  function bas(){ return Math.max(tavan, Math.min(y, altSinir-(sat.length-1)*boy*ara)); } // sığmıyorsa blok yukarı çekilir
+  diz();
+  // sırayla: bloğu yukarı çek → satır aralığını daralt → puntoyu küçült (TABAN'a kadar)
+  while (bas()+(sat.length-1)*boy*ara > altSinir && k++ < 80) {
+    if (ara > 1.3) ara = Math.round((ara-0.05)*100)/100;
+    else if (boy > TABAN) { boy-=1; diz(); }
+    else break;
+  }
+  var out='', yy=bas();
+  sat.forEach(function(l){ out+='<text x="'+x+'" y="'+yy+'" style="'+FF+';font-size:'+boy+'px;'+a+'fill:'+renk+'">'+esc(l)+'</text>'; yy+=boy*ara; });
+  return out;
+}
 function ini(ad){ return (ad||'').split(/\s+/).filter(Boolean).slice(0,2).map(function(w){return w.charAt(0).toLocaleUpperCase('tr-TR');}).join(''); }
 
 // zemin ve kenara dayanan şekiller 3 mm (30 birim) taşma payına uzar; önizlemede kesim dışı görünmez
 function BG(r){ return '<rect x="-30" y="-30" width="910" height="610" fill="'+r+'"/>'; }
-// 10 şablon: ön yüz (850 × 550 birim = 85 × 55 mm)
+// 10 şablon: ön yüz (850 × 550 birim = 85 × 55 mm). Güvenli alan: x 30–820, y 30–520.
 var TPL = [
- {ad:'Sade', on:function(d,c){ return ''+BG(Z)+''+logo(60,50,160,70)+ta(60,300,46,d.ad,'fill:'+M+'')+t(60,345,26,d.unvan,'fill:'+c)+t(60,385,24,d.firma,'fill:'+MU+'')+iletisim(d,790,300,21,MU,'end'); }},
- {ad:'Ortalı', on:function(d,c){ return ''+BG(Z)+''+logo(345,40,160,70)+ta(425,230,48,d.ad,'fill:'+M+';text-anchor:middle')+t(425,272,26,d.unvan,'fill:'+c+';text-anchor:middle')+'<rect x="385" y="300" width="80" height="3" fill="'+c+'"/>'+iletisim(d,425,350,21,MU,'middle'); }},
- {ad:'Renkli', on:function(d,c){ return ''+BG(CR)+''+logo(60,50,160,70)+ta(60,300,46,d.ad,'fill:#fff')+t(60,345,26,d.unvan,'fill:#fff;opacity:.8')+t(60,385,24,d.firma,'fill:#fff;opacity:.8')+iletisim(d,790,300,21,'#fff','end'); }},
- {ad:'Yan şerit', on:function(d,c){ return ''+BG(Z)+'<rect x="-30" y="-30" width="100" height="610" fill="'+c+'"/>'+logo(650,40,160,70)+ta(120,200,46,d.ad,'fill:'+M+'')+t(120,245,26,d.unvan,'fill:'+c)+t(120,285,24,d.firma,'fill:'+MU+'')+iletisim(d,120,370,21,MU); }},
- {ad:'Üst bant', on:function(d,c){ return ''+BG(Z)+'<rect x="-30" y="-30" width="910" height="160" fill="'+c+'"/>'+t(60,82,30,d.firma,'fill:#fff;font-weight:600')+logo(630,30,180,70)+ta(60,250,44,d.ad,'fill:'+M+'')+t(60,292,25,d.unvan,'fill:'+c)+iletisim(d,60,360,21,MU); }},
- {ad:'Monogram', on:function(d,c){ return ''+BG(Z)+'<circle cx="170" cy="275" r="105" fill="none" stroke="'+c+'" stroke-width="4"/>'+ta(170,305,80,ini(d.ad),'fill:'+c+';text-anchor:middle')+ta(330,230,40,d.ad,'fill:'+M+'')+t(330,270,24,d.unvan,'fill:'+c)+iletisim(d,330,330,20,MU); }},
- {ad:'İki sütun', on:function(d,c){ return ''+BG(Z)+'<rect x="424" y="70" width="2" height="410" fill="'+c+'"/>'+logo(80,90,280,110)+ta(80,330,38,d.ad,'fill:'+M+'')+t(80,368,23,d.unvan,'fill:'+c)+t(80,404,22,d.firma,'fill:'+MU+'')+iletisim(d,470,230,21,MU,null,26); }},
- {ad:'Alt çizgi', on:function(d,c){ return ''+BG(Z)+'<rect x="-30" y="475" width="910" height="105" fill="'+c+'"/>'+logo(60,50,160,70)+ta(60,250,48,d.ad,'fill:'+M+'')+t(60,292,26,d.unvan,'fill:'+c)+iletisim(d,60,360,20,MU)+t(790,512,20,d.firma,'fill:#fff;text-anchor:end;font-weight:600'); }},
- {ad:'Köşe', on:function(d,c){ return ''+BG(Z)+'<path d="M880 -30 L880 250 L600 -30 Z" fill="'+c+'"/><path d="M-30 580 L-30 370 L180 580 Z" fill="'+c+'" opacity=".25"/>'+logo(60,50,160,70)+ta(60,280,46,d.ad,'fill:'+M+'')+t(60,322,26,d.unvan,'fill:'+c)+iletisim(d,790,390,20,MU,'end'); }},
- {ad:'Büyük isim', on:function(d,c){ return ''+BG(Z)+''+ta(60,160,64,(d.ad||'').split(' ')[0],'fill:'+M+'')+ta(60,230,64,(d.ad||'').split(' ').slice(1).join(' '),'fill:'+c)+t(60,285,24,d.unvan+(d.firma?' · '+d.firma:''),'fill:'+MU+'')+iletisim(d,60,370,20,MU)+logo(650,410,160,90); }}
+ {ad:'Sade', on:function(d,c){
+   var A=yaz(d.ad,60,300,46,true,'fill:'+M,380,2), U=yaz(d.unvan,60,A.alt+45,26,false,'fill:'+c,380,2), F=yaz(d.firma,60,U.alt+40,24,false,'fill:'+MU,380,2);
+   return BG(Z)+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,300,21,MU,'end',330,505); }},
+ {ad:'Ortalı', on:function(d,c){
+   var A=yaz(d.ad,425,230,48,true,'fill:'+M+';text-anchor:middle',700,2), U=yaz(d.unvan,425,A.alt+42,26,false,'fill:'+c+';text-anchor:middle',700,2),
+       F=yaz(d.firma,425,U.alt+34,23,false,'fill:'+MU+';text-anchor:middle',700,1), cy=F.alt+22;
+   return BG(Z)+logo(345,40,160,70)+A.svg+U.svg+F.svg+'<rect x="385" y="'+cy+'" width="80" height="3" fill="'+c+'"/>'+iletisim(d,425,cy+48,21,MU,'middle',700,505,cy+30); }},
+ {ad:'Renkli', on:function(d,c){
+   var RY=bantYazi(CR);
+   var A=yaz(d.ad,60,300,46,true,'fill:'+RY,380,2), U=yaz(d.unvan,60,A.alt+45,26,false,'fill:'+RY+';opacity:.8',380,2), F=yaz(d.firma,60,U.alt+40,24,false,'fill:'+RY+';opacity:.8',380,2);
+   return BG(CR)+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,300,21,RY,'end',330,505); }},
+ {ad:'Yan şerit', on:function(d,c){
+   var A=yaz(d.ad,120,200,46,true,'fill:'+M,500,2), U=yaz(d.unvan,120,A.alt+45,26,false,'fill:'+c,500,2), F=yaz(d.firma,120,U.alt+40,24,false,'fill:'+MU,500,2);
+   return BG(Z)+'<rect x="-30" y="-30" width="100" height="610" fill="'+c+'"/>'+logo(650,40,160,70)+A.svg+U.svg+F.svg+iletisim(d,120,Math.max(370,F.alt+55),21,MU,null,690,505,F.alt+34); }},
+ {ad:'Üst bant', on:function(d,c){
+   var BY=bantYazi(c), B=yaz(d.firma,60,82,30,false,'fill:'+BY+';font-weight:600',logoURL?540:740,1),
+       A=yaz(d.ad,60,250,44,true,'fill:'+M,740,2), U=yaz(d.unvan,60,A.alt+42,25,false,'fill:'+c,740,2);
+   return BG(Z)+'<rect x="-30" y="-30" width="910" height="160" fill="'+c+'"/>'+B.svg+logo(630,30,180,70)+A.svg+U.svg+iletisim(d,60,Math.max(360,U.alt+58),21,MU,null,740,505,U.alt+34); }},
+ {ad:'Monogram', on:function(d,c){
+   var A=yaz(d.ad,330,230,40,true,'fill:'+M,480,2), U=yaz(d.unvan,330,A.alt+40,24,false,'fill:'+c,480,2), F=yaz(d.firma,330,U.alt+34,22,false,'fill:'+MU,480,1);
+   var sol = logoURL ? logo(65,170,210,210) : ('<circle cx="170" cy="275" r="105" fill="none" stroke="'+c+'" stroke-width="4"/>'+yaz(ini(d.ad),170,305,80,true,'fill:'+c+';text-anchor:middle',180,1,36).svg); // logo yüklendiyse monogram yerine logo
+   return BG(Z)+sol+A.svg+U.svg+F.svg+iletisim(d,330,Math.max(330,F.alt+48),20,MU,null,480,505,F.alt+30); }},
+ {ad:'İki sütun', on:function(d,c){
+   var A=yaz(d.ad,80,330,38,true,'fill:'+M,320,2), U=yaz(d.unvan,80,A.alt+38,23,false,'fill:'+c,320,2), F=yaz(d.firma,80,U.alt+36,22,false,'fill:'+MU,320,2);
+   return BG(Z)+'<rect x="424" y="70" width="2" height="410" fill="'+c+'"/>'+logo(80,90,280,110)+A.svg+U.svg+F.svg+iletisim(d,470,230,21,MU,null,350,505); }},
+ {ad:'Alt çizgi', on:function(d,c){
+   var A=yaz(d.ad,60,250,48,true,'fill:'+M,740,2), U=yaz(d.unvan,60,A.alt+42,26,false,'fill:'+c,740,2);
+   return BG(Z)+'<rect x="-30" y="475" width="910" height="105" fill="'+c+'"/>'+logo(60,50,160,70)+A.svg+U.svg+iletisim(d,60,Math.max(360,U.alt+58),20,MU,null,740,455,U.alt+32)+yaz(d.firma,790,512,20,false,'fill:'+bantYazi(c)+';text-anchor:end;font-weight:600',700,1).svg; }},
+ {ad:'Köşe', on:function(d,c){
+   var A=yaz(d.ad,60,280,46,true,'fill:'+M,560,2), U=yaz(d.unvan,60,A.alt+42,26,false,'fill:'+c,560,2), F=yaz(d.firma,60,U.alt+36,23,false,'fill:'+MU,560,1);
+   return BG(Z)+'<path d="M880 -30 L880 250 L600 -30 Z" fill="'+c+'"/><path d="M-30 580 L-30 370 L180 580 Z" fill="'+c+'" opacity=".25"/>'+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,Math.max(390,F.alt+50),20,MU,'end',690,505,F.alt+30); }},
+ {ad:'Büyük isim', on:function(d,c){
+   // ilk satır: isim. "Dr.", "Av.", "Op." gibi kısa ön ekler tek başına kalmasın, sonraki kelimeyi de alsın
+   var p=String(d.ad||'').trim().split(/\s+/), i=1;
+   while(i<p.length-1 && (p[i-1].length<=3 || /\.$/.test(p[i-1]))) i++;
+   var b1=p.slice(0,i).join(' '), b2=p.slice(i).join(' ');
+   var A1=yaz(b1,60,160,64,true,'fill:'+M,740,1,28), A2=yaz(b2,60,A1.alt+70,64,true,'fill:'+c,740,1,28);
+   var alt=[d.unvan,d.firma].filter(Boolean).join(' · ');
+   var U=yaz(alt,60,A2.alt+55,24,false,'fill:'+MU,740,2);
+   return BG(Z)+A1.svg+A2.svg+U.svg+iletisim(d,60,Math.max(370,U.alt+55),20,MU,null,580,505,U.alt+32)+logo(650,410,160,90); }}
 ];
-function arka(d,c){ return ''+BG(Z)+''+(logoURL ? logo(275,165,300,140) : ta(425,290,52,d.firma||d.ad,'fill:'+M+';text-anchor:middle'))+'<rect x="385" y="345" width="80" height="4" fill="'+c+'"/>'+t(425,420,22,d.web,'fill:'+MU+';text-anchor:middle'); }
+function arka(d,c){
+  var B=logoURL ? {svg:logo(275,165,300,140), alt:305} : yaz(d.firma||d.ad,425,290,52,true,'fill:'+M+';text-anchor:middle',700,2,26);
+  var cy=Math.max(345,B.alt+45);
+  return BG(Z)+B.svg+'<rect x="385" y="'+cy+'" width="80" height="4" fill="'+c+'"/>'+yaz(d.web,425,cy+75,22,false,'fill:'+MU+';text-anchor:middle',700,1).svg; }
+// Güvenlik ağı: çizilen yüzdeki her yazı ölçülür; güvenli alanın (x 30–820, y 30–520)
+// dışına çıkan varsa tüm yazılar kademeli küçültülerek yeniden çizilir. Böylece hangi
+// bilgi girilirse girilsin kartvizitin dışına taşan yazı kalmaz.
+function tasmaVar(ic){
+  var re=/<text x="([-\d.]+)" y="([-\d.]+)" style="([^"]*)">([^<]*)<\/text>/g, m;
+  while((m=re.exec(ic))){
+    var x=+m[1], y=+m[2], st=m[3], txt=m[4].replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+    if(!txt.trim()) continue;
+    var bs=/font-size:([\d.]+)px/.exec(st), boy=bs?+bs[1]:16, kalin=/font-weight:\s*(700|bold)/.test(st), w=gen(txt,boy,kalin);
+    var x1=/text-anchor:middle/.test(st)?x-w/2:/text-anchor:end/.test(st)?x-w:x;
+    if(x1<30 || x1+w>820 || y-boy*0.78<30 || y+boy*0.22>520) return true;
+  }
+  return false;
+}
+function yuzCiz(fn,d,c){
+  var ic='';
+  var S=[1,0.96,0.92,0.88,0.84,0.8,0.76,0.72], D=[1,0.94,0.88,0.82,0.76];
+  for(var i=0;i<S.length;i++){ for(var j=0;j<D.length;j++){ SK=S[i]; YK=D[j]; ic=fn(d,c); if(!tasmaVar(ic)){ SK=1; YK=1; return ic; } } }
+  SK=1; YK=1; return ic; // hâlâ sığmıyorsa: kırmızı uyarı devreye girer, müşteriden kısaltması istenir
+}
 function svg(ic){ return '<svg viewBox="0 0 850 550" xmlns="http://www.w3.org/2000/svg" role="img">'+ic+'</svg>'; }
 
 function tplCiz(){
   fontAyarla(); var c = renkAyarla(), d = veri(true);
   var sec = document.querySelector('input[name=tpl]:checked'), sv = sec ? sec.value : '0';
-  $('tpls').innerHTML = TPL.map(function(p,i){ return '<label class="tpl"><input type="radio" name="tpl" value="'+i+'"'+(String(i)===sv?' checked':'')+'>'+svg(p.on(d,c))+'<small>'+(i+1)+'. '+p.ad+'</small></label>'; }).join('');
+  $('tpls').innerHTML = TPL.map(function(p,i){ return '<label class="tpl"><input type="radio" name="tpl" value="'+i+'"'+(String(i)===sv?' checked':'')+'>'+svg(yuzCiz(p.on,d,c))+'<small>'+(i+1)+'. '+p.ad+'</small></label>'; }).join('');
 }
 $('paketler').innerHTML = C.paketler.map(function(p,i){ return '<label class="opt"><input type="radio" name="paket" value="'+p.adet+'"'+(i===0?' checked':'')+'><b>'+p.adet.toLocaleString(SAYI_YEREL)+' adet</b><small class="pk" data-a="'+p.adet+'"></small></label>'; }).join('');
 
@@ -286,7 +418,7 @@ function ciz(){
   if (m==='sablon') {
     var ti = parseInt(document.querySelector('input[name=tpl]:checked').value,10), d = veri(false), dOn = veri(true);
     $('arkaNot').style.display = yon==='cift' ? '' : 'none';
-    $('onz').innerHTML = '<figure>'+svg(TPL[ti].on(dOn,c))+'<figcaption>Ön yüz</figcaption></figure>'+(yon==='cift' ? '<figure>'+svg(arka(dOn,c))+'<figcaption>Arka yüz</figcaption></figure>' : '');
+    $('onz').innerHTML = '<figure>'+svg(yuzCiz(TPL[ti].on,dOn,c))+'<figcaption>Ön yüz</figcaption></figure>'+(yon==='cift' ? '<figure>'+svg(yuzCiz(arka,dOn,c))+'<figcaption>Arka yüz</figcaption></figure>' : '');
     if (!d.ad) eksik.push('Ad Soyad'); if (!d.tel && !d.eposta) eksik.push('telefon veya e-posta');
     if (d.eposta && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.eposta)) eksik.push('geçerli e-posta');
     // metin taşma kontrolü: her yazı kesim çizgisinden en az 3 mm (30 birim) içeride olmalı
@@ -328,7 +460,7 @@ $('logo').addEventListener('change', function(e){ var f=e.target.files[0]; if(!f
 var baskiPDF = null;
 function pdfUret(){
   var ti = parseInt(document.querySelector('input[name=tpl]:checked').value,10), d = veri(false), c = renkAyarla(); fontAyarla();
-  var yuzler = [svg(TPL[ti].on(d,c))]; if (girdi().yon==='cift') yuzler.push(svg(arka(d,c)));
+  var yuzler = [svg(yuzCiz(TPL[ti].on,d,c))]; if (girdi().yon==='cift') yuzler.push(svg(yuzCiz(arka,d,c)));
   $('pdfDurum').innerHTML = '<p class="small">Baskı dosyası hazırlanıyor…</p>';
   return IPLKartvizitPDF.olustur({yuzler: yuzler, font: document.querySelector('input[name=font]:checked').value, yol: '/siparis/fontlar/', logo: logoURL}).then(function(r){
     if (!r.blob) { $('pdfDurum').innerHTML = '<div class="msg bad">Seçtiğiniz fontta şu karakter'+(r.eksik.length>1?'ler':'')+' yok: '+esc(r.eksik.join(' '))+'. Bu karakteri değiştirin ya da başka bir font seçin.</div>'; return null; }

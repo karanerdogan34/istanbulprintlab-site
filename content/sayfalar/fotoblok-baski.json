@@ -7,7 +7,7 @@
   "giris": "Fotoblok levha üzerine baskı: tanıtım panosu, dekupe figür, fotoğraf ve dekor panoları.",
   "neden": [
     "Kadıköy'deki atölyemizde Mimaki CJV200-160B ile üretim",
-    "Numaralı teklif ve dijital prova; onayınız olmadan üretim başlamaz",
+    "Fiyat anında ekranda; dosyanızı yükleyip hemen ödeyebilirsiniz. Onayınız olmadan üretim başlamaz",
     "Türkiye'ye ve dünyaya gönderim"
   ],
   "fotolar": [
@@ -46,7 +46,7 @@
     },
     {
       "ad": "Montaj",
-      "deger": "İstanbul içinde kendi ekibimizle yerinde montaj; diğer şehirlere ölçüsünde üretip kargoluyoruz."
+      "deger": "İstanbul içinde kendi ekibimizle yerinde montaj. Levhalar kargoda zarar gördüğü için kargo ile gönderilmez; Kadıköy’deki atölyemizden teslim alabilir ya da nakliye ile gönderebiliriz, nakliye bedeli önceden bildirilir."
     }
   ],
   "sss": [
@@ -72,7 +72,7 @@
     },
     {
       "soru": "Ne kadar sürede teslim edilir?",
-      "cevap": "Standart işlerde dosya ve ödeme onayından sonra 1–2 iş günü içinde üretim tamamlanır. İstanbul içinde montajı kendi ekibimiz yapar, diğer şehirlere kargolarız.",
+      "cevap": "Standart işlerde dosya ve ödeme onayından sonra 1–2 iş günü içinde üretim tamamlanır. İstanbul içinde montajı kendi ekibimiz yapar. Levhalar kargo ile gönderilmez; atölyemizden teslim alabilir ya da nakliye ile gönderebiliriz.",
       "acik": false
     },
     {

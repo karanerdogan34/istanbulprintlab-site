@@ -5,6 +5,7 @@ Yabancı dillerde Türkçe sitenin sepeti, araması ve "çok satanlar" şeridi y
 kargo dünyaya, ödeme ürün sayfasından doğrudan yapılır. Duyuru şeridi sayfanın kendi (çevrilmiş) şerit yazısını
 ve dünyaya kargo / WhatsApp mesajını dönüşümlü gösterir.
 """
+import html
 import json
 import os
 import re
@@ -192,6 +193,20 @@ def _kol_fiyat(g, dil, carpan=1.2):
     return re.sub(r'<span class="kol-fiyat">([\d.,]+) ₺\s*(?:<small\b.*?</small>)?\s*</span>', d, g, flags=re.S)
 
 
+
+def _yabanci_gorsel(s, dist):
+    """Ürün görselini yabancı dil sürümüyle değiştirir — yalnız o dosyanın yabancı sürümü varsa.
+    (Eskiden ürünün bir görseli yabancı klasöründe varsa o ürünün bütün görselleri yabancı yola
+    çevriliyor, karşılığı olmayanlar kırık çıkıyordu.)"""
+    kok = os.path.join(dist, 'img', 'urun', 'hazir', 'yabanci')
+
+    def g(m):
+        dosya = m.group(1)
+        return ('/img/urun/hazir/yabanci/' + dosya) if os.path.exists(os.path.join(kok, dosya)) else m.group(0)
+
+    return re.sub(r'/img/urun/hazir/([A-Za-z0-9._-]+\.(?:webp|jpg|jpeg|png))', g, s)
+
+
 def ana(dist):
     """Türkçe ana sayfadaki yeni düzeni çevirip yabancı dil ana sayfalarına uygular."""
     import cok_dil as K
@@ -317,8 +332,7 @@ def hazir(dist, carpan=1.2):
             s2 = s2.replace('href="/siparis/%s/"' % kod, 'href="/%s/siparis/%s/"' % (dil, kod))
             # üzerinde Türkçe yazı olan ürün çizimi yabancı dillerde İngilizce yazılısıyla değişir
             # (yalnız o ürünün yabancı sürümü varsa; yoksa görsel aynı kalır)
-            if glob.glob(os.path.join(dist, 'img', 'urun', 'hazir', 'yabanci', kod + '-*')):
-                s2 = s2.replace('/img/urun/hazir/%s-' % kod, '/img/urun/hazir/yabanci/%s-' % kod)
+            s2 = _yabanci_gorsel(s2, dist)
 
             def kirinti(m):
                 ad = m.group(1).strip()
@@ -493,9 +507,7 @@ def koleksiyon(dist, diller_yon=None):
             # sayacın sayfadaki ilk değeri de ('37 ürün') o dilde yazılır; betik sonra güncelliyor
             s = re.sub(r'(<span class="kol-say"[^>]*>)(\d+) ürün</span>',
                        lambda m: '%s%s %s</span>' % (m.group(1), m.group(2), SAYAC.get(dil, SAYAC['en'])[0]), s, count=1)
-            for kod2 in K.hazir_yollar():
-                if glob.glob(os.path.join(dist, 'img', 'urun', 'hazir', 'yabanci', kod2 + '-*')):
-                    s = s.replace('/img/urun/hazir/%s-' % kod2, '/img/urun/hazir/yabanci/%s-' % kod2)
+            s = _yabanci_gorsel(s, dist)
             # kırıntı yolundaki son başlık
             s = re.sub(r'/ ([^<>/]+)</div>', lambda m: '/ %s</div>' % (C.get(m.group(1).strip()) or m.group(1).strip()), s, 1)
             s = re.sub(r'<html lang="tr"', '<html lang="%s" dir="%s"' % (dil, yon), s, count=1)
@@ -686,6 +698,10 @@ def etiketleri_cevir(dist):
                 f = os.path.join(yol, ad)
                 s = open(f, encoding='utf-8').read(); o = s
                 s, sakla = _koru(s)
+                # kart ok düğmelerinin etiketi "<ürün adı>: önceki fotoğraf" biçiminde kuruluyor;
+                # sondaki parça aşağıda çevriliyor ama ürün adı Türkçe kalıyordu
+                s = re.sub(r'aria-label="([^"]+?): (önceki|sonraki) fotoğraf"',
+                           lambda m: 'aria-label="%s: %s fotoğraf"' % (C.get(html.unescape(m.group(1))) or m.group(1), m.group(2)), s)
                 for mt in METIN:
                     k = C.get(mt)
                     if k:

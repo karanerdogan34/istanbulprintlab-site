@@ -1,4 +1,9 @@
 {
-  "_aciklama": "Kapatılan hizmetler (yönetim panelinden). Listedeki sayfalar sitede görünmez, adresleri ana sayfaya yönlenir; listeden çıkarınca geri gelir.",
-  "kapali": []
+ "_aciklama": "Kapatılan hizmetler (yönetim panelinden). Listedeki sayfalar sitede görünmez, adresleri ana sayfaya yönlenir; listeden çıkarınca geri gelir.",
+ "kapali": [
+  "/yilbasi-ayakli-fotoblok/"
+ ],
+ "hedef": {
+  "/yilbasi-ayakli-fotoblok/": "/fotoblok-baski/"
+ }
 }

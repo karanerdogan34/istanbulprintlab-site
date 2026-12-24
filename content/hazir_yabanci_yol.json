@@ -16,6 +16,25 @@
   "yuvarlak-isikli-bayrak-tabela-kucuk": "round-illuminated-blade-sign-small",
   "yuvarlak-isikli-bayrak-tabela-orta": "round-illuminated-blade-sign-medium",
   "kavisli-isikli-bayrak-tabela": "curved-illuminated-blade-sign",
-  "dikdortgen-isikli-bayrak-tabela": "rectangular-illuminated-blade-sign"
+  "dikdortgen-isikli-bayrak-tabela": "rectangular-illuminated-blade-sign",
+  "sallanir-kaldirim-tabelasi": "swing-sidewalk-sign",
+  "a-tipi-kaldirim-tabelasi": "a-frame-sidewalk-sign",
+  "afis-standi": "poster-sidewalk-sign",
+  "ayakli-dikey-pano": "standing-curve-sign",
+  "ayakli-yuvarlak-tabela": "standing-round-sign",
+  "masaustu-siparis-panosu": "tabletop-sign",
+  "surgulu-acik-kapali-levhasi": "open-closed-sign",
+  "oval-kaldirim-tabelasi": "rounded-sidewalk-sign",
+  "harfli-kaldirim-tabelasi": "letter-sidewalk-sign",
+  "calisma-saatleri-levhasi": "opening-hours-sign",
+  "ahsap-harf-panosu": "wooden-letter-board",
+  "harf-panosu": "letter-board",
+  "poster-askisi": "poster-hanging-board",
+  "kagit-rulo-askisi": "paper-roll-holder",
+  "ayakli-menu-standi": "standing-menu-stand",
+  "masaustu-kart-tutucu": "counter-card-holders",
+  "masa-numarasi-seti": "table-number-set",
+  "masaustu-bilgi-tenti": "table-talker-tents",
+  "kemerli-harf-panosu": "arch-letter-board"
  }
 }

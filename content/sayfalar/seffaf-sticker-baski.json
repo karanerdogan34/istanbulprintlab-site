@@ -1,50 +1,50 @@
 {
-  "yol": "seffaf-sticker-baski",
-  "seo_baslik": "Şeffaf Sticker ve Şeffaf Etiket Baskı | IstanbulPrintLab",
-  "seo_aciklama": "Şeffaf sticker baskı: cam kavanoz, şişe, vitrin ve şeffaf ambalaj için. Kontur kesim, 1–2 iş gününde hazır. {{sticker}} ₺ + KDV / m² (KDV dahil {{sticker+kdv}} ₺).",
-  "etiket": "Küçük format · Cam, şişe, ambalaj",
-  "baslik": "Şeffaf sticker ve etiket baskı",
-  "giris": "Arka planı görünmeyen, \"baskı doğrudan yüzeye yapılmış gibi\" duran etiketler: cam kavanoz, şişe, vitrin ve şeffaf ambalaj için. Şeffaf Oracal folyoya baskı ve kontur kesim.",
-  "neden": [
-    "Baskı ve kontur kesim aynı Mimaki'de: kesim baskıya oturur",
-    "Dosya kontrolü ve dijital prova; onayınız olmadan üretim başlamaz",
-    "Standart işler onaydan sonra 1–2 iş gününde hazır"
-  ],
-  "fotolar": [
-    {
-      "gorsel": "/img/etiket-rulo3.webp",
-      "aciklama": "Şeffaf zemin üzerinde baskılı etiketler"
-    },
-    {
-      "gorsel": "/img/etiket-rulo2.webp",
-      "aciklama": "Rulo etiket baskı örnekleri"
-    },
-    {
-      "gorsel": "/img/urun/sticker-etiket-baski-720.jpg",
-      "aciklama": "Sticker ve etiket örnekleri"
-    }
-  ],
-  "ozellikler": [],
-  "sss": [
-    {
-      "soru": "Beyaz renk basılabilir mi?",
-      "cevap": "Şeffaf folyoda beyaz alanlar baskısız kalır, yani şeffaf görünür. Tasarımınızda beyaz önemliyse dosyanızı gönderin, en doğru sonucu verecek malzemeyi birlikte seçelim.",
-      "acik": false
-    },
-    {
-      "soru": "Koyu renkli yüzeyde görünür mü?",
-      "cevap": "Şeffaf etiket açık renkli ve şeffaf yüzeylerde en iyi sonucu verir. Koyu yüzeyde renkler koyulaşır; bu durumda beyaz folyo önerilir.",
-      "acik": false
-    },
-    {
-      "soru": "Suya dayanıklı mı?",
-      "cevap": "Folyo baskı olduğu için suya ve neme dayanıklıdır; kavanoz ve şişe etiketlerinde rahatlıkla kullanılır.",
-      "acik": false
-    },
-    {
-      "soru": "Fiyat nasıl hesaplanıyor?",
-      "cevap": "Beyaz folyo ile aynı birim fiyattan: {{sticker}} ₺ + KDV / m², basılan alana göre; asgari sipariş {{asgari}} ₺ + KDV.",
-      "acik": false
-    }
-  ]
+ "yol": "seffaf-sticker-baski",
+ "seo_baslik": "Şeffaf Sticker ve Şeffaf Etiket Baskı | IstanbulPrintLab",
+ "seo_aciklama": "Şeffaf sticker baskı: cam kavanoz, şişe, vitrin ve şeffaf ambalaj için. Kontur kesim, 1–2 iş gününde hazır. {{sticker}} ₺ + KDV / m² (KDV dahil {{sticker+kdv}} ₺).",
+ "etiket": "Küçük format · Cam, şişe, ambalaj",
+ "baslik": "Şeffaf sticker ve etiket baskı",
+ "giris": "Arka planı görünmeyen, \"baskı doğrudan yüzeye yapılmış gibi\" duran etiketler: cam kavanoz, şişe, vitrin ve şeffaf ambalaj için. Şeffaf Oracal folyoya baskı ve kontur kesim.",
+ "neden": [
+  "Baskı ve kontur kesim aynı Mimaki'de: kesim baskıya oturur",
+  "Dosya kontrolü ve dijital prova; onayınız olmadan üretim başlamaz",
+  "Standart işler onaydan sonra 1–2 iş gününde hazır"
+ ],
+ "fotolar": [
+  {
+   "gorsel": "/img/urun/sticker-etiket-baski-720.jpg",
+   "aciklama": "Sticker ve etiket örnekleri"
+  },
+  {
+   "gorsel": "/img/etiket-urun-rafi.webp",
+   "aciklama": "Kavanoz, şişe ve kutulara uygulanmış ürün etiketleri"
+  },
+  {
+   "gorsel": "/img/sticker-el.webp",
+   "aciklama": "Elde tutulan logo sticker"
+  }
+ ],
+ "ozellikler": [],
+ "sss": [
+  {
+   "soru": "Beyaz renk basılabilir mi?",
+   "cevap": "Şeffaf folyoda beyaz alanlar baskısız kalır, yani şeffaf görünür. Tasarımınızda beyaz önemliyse dosyanızı gönderin, en doğru sonucu verecek malzemeyi birlikte seçelim.",
+   "acik": false
+  },
+  {
+   "soru": "Koyu renkli yüzeyde görünür mü?",
+   "cevap": "Şeffaf etiket açık renkli ve şeffaf yüzeylerde en iyi sonucu verir. Koyu yüzeyde renkler koyulaşır; bu durumda beyaz folyo önerilir.",
+   "acik": false
+  },
+  {
+   "soru": "Suya dayanıklı mı?",
+   "cevap": "Folyo baskı olduğu için suya ve neme dayanıklıdır; kavanoz ve şişe etiketlerinde rahatlıkla kullanılır.",
+   "acik": false
+  },
+  {
+   "soru": "Fiyat nasıl hesaplanıyor?",
+   "cevap": "Beyaz folyo ile aynı birim fiyattan: {{sticker}} ₺ + KDV / m², basılan alana göre; asgari sipariş {{asgari}} ₺ + KDV.",
+   "acik": false
+  }
+ ]
 }

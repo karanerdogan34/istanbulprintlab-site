@@ -1701,6 +1701,721 @@
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
    ]
+  },
+  "sallanir-kaldirim-tabelasi": {
+   "ad": "Sallanır kaldırım tabelası",
+   "tur": "hazir",
+   "grup": "kaldirim",
+   "birim": 24600,
+   "olcu": "Tabela yüzü 51×66 cm; uzun kurulumda 60×160 cm, kısa kurulumda 60×79 cm, derinlik 70 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "Tabela yüzü 51×66 cm. Alüminyum gövde, iki yüzü baskılı, kum torbası dahil. Ayak uzatmaları takılınca 160 cm, çıkarılınca 79 cm boyunda kullanılır.",
+   "chips": [
+    "51×66 cm",
+    "Kaldırım tabelası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum, paslanmaz. Yazı, sembol veya logonuz UV DTF ile iki yüze de basılır. Pirinç ve gövde rengine uygun kancalarla, rüzgâra karşı bir kum torbasıyla birlikte gelir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "a-tipi-kaldirim-tabelasi": {
+   "ad": "A tipi kaldırım tabelası",
+   "tur": "hazir",
+   "grup": "kaldirim",
+   "birim": 21600,
+   "olcu": "Açık ölçü 61×74 cm, baskı yüzü 46 cm genişlik, 4 kg, katlanabilir",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "Açık ölçü 61×74 cm, 4 kg. Katlanır alüminyum A tipi kaldırım tabelası; iki yüzü baskılı, yağmura ve rüzgâra dayanıklı.",
+   "chips": [
+    "61×74 cm",
+    "Kaldırım tabelası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Paslanmaz alüminyum, toz boyalı. İki yüzü de UV DTF ile basılır. Kullanılmadığında katlanır; pirinç ve gövde rengine uygun kancalar dahildir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "afis-standi": {
+   "ad": "Afiş standı",
+   "tur": "hazir",
+   "grup": "kaldirim",
+   "birim": 24600,
+   "olcu": "99 cm boy, 62,5 cm genişlik, ayak 65 cm; A1 afiş (59,4×84,1 cm), çift taraflı akrilik cep",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "99 cm boy, 62,5 cm genişlik. A1 afişinizi iki taraftan gösteren akrilik cepli kaldırım standı. Afişi kendiniz değiştirebilirsiniz; kampanya değiştikçe tabela değişmez.",
+   "chips": [
+    "A1 afiş",
+    "Kaldırım tabelası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum gövde, çift taraflı şeffaf akrilik cep. A1 (59,4×84,1 cm) afiş sığar, görünen alan 57,5×81,5 cm. Afişi de biz basabiliriz; sipariş notuna yazın. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "ayakli-dikey-pano": {
+   "ad": "Ayaklı dikey pano",
+   "tur": "hazir",
+   "grup": "kaldirim",
+   "birim": 22600,
+   "olcu": "Toplam 114 cm boy, baskı yüzü 28×95 cm, alüminyum",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "Toplam 114 cm boy, baskı yüzü 28×95 cm. Üstü kavisli, ince ve uzun ayaklı pano; dar kaldırımda ve kapı önünde yer kaplamaz.",
+   "chips": [
+    "28×95 cm",
+    "Kaldırım tabelası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum, paslanmaz. İki yüzü de UV DTF ile basılır, dışarıda kullanıma uygundur. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "ayakli-yuvarlak-tabela": {
+   "ad": "Ayaklı yuvarlak tabela",
+   "tur": "hazir",
+   "grup": "kaldirim",
+   "birim": 22600,
+   "olcu": "Ø25 cm (boy 102 cm, 2 kg) veya Ø40 cm (boy 116 cm), alüminyum",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "Ø25 cm (102 cm boy) ya da Ø40 cm (116 cm boy). Ayaklı, iki yüzü baskılı yuvarlak tabela; kapı önüne konur, duvara iz bırakmaz.",
+   "chips": [
+    "Ø25 ve Ø40 cm",
+    "Kaldırım tabelası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum, paslanmaz. Tabela ve taban aynı çapta; iki yüzü de UV DTF ile basılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ],
+   "olculer": [
+    {
+     "ad": "Ø25 cm",
+     "birim": 16450
+    },
+    {
+     "ad": "Ø40 cm",
+     "birim": 22600
+    }
+   ]
+  },
+  "masaustu-siparis-panosu": {
+   "ad": "Masaüstü sipariş panosu",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 14400,
+   "olcu": "30×50 cm, çelik gövde, mıknatıslı harfler dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "30×50 cm. Tezgâh üstünde duran, mıknatıslı harflerle yazısını kendiniz değiştirebileceğiniz pano. Menü, sipariş teslim ya da günün duyurusu için.",
+   "chips": [
+    "30×50 cm",
+    "Masaüstü tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Çelik gövde, EVA köpük taban, mıknatıslı harfler. Küçük ve normal boy harf takımı birlikte gelir; yazıyı istediğiniz zaman değiştirirsiniz. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "surgulu-acik-kapali-levhasi": {
+   "ad": "Sürgülü açık / kapalı levhası",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 6150,
+   "olcu": "43,5×5,3 cm, 0,8 kg, alüminyum, yapıştırma pedleri dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "43,5×5,3 cm, 0,8 kg. Sürgüyü kaydırarak \"Açık\" ya da \"Kapalı\" yazısını gösterirsiniz. Kapıya ya da cama yapıştırılır, vida gerekmez.",
+   "chips": [
+    "43,5×5,3 cm",
+    "Masaüstü tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Çıkarılıp tekrar yapıştırılabilen pedlerle gelir; cama, kapıya ya da duvara takılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "oval-kaldirim-tabelasi": {
+   "ad": "Oval kaldırım tabelası",
+   "tur": "hazir",
+   "grup": "kaldirim",
+   "birim": 21600,
+   "olcu": "Açık ölçü 78×51 cm, baskı yüzü 45×68,8 cm, alüminyum",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "Açık ölçü 78×51 cm, baskı yüzü 45×68,8 cm. Üstü oval, yumuşak hatlı kaldırım tabelası; iki yüzü baskılı, dışarıda kullanıma uygun.",
+   "chips": [
+    "78×51 cm",
+    "Kaldırım tabelası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum, paslanmaz. İki yüzü de UV DTF ile basılır. Oval üst kenar, klasik A tipi tabelaya göre daha yumuşak bir görünüm verir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "harfli-kaldirim-tabelasi": {
+   "ad": "Harf dizilebilen kaldırım tabelası",
+   "tur": "hazir",
+   "grup": "kaldirim",
+   "birim": 40100,
+   "olcu": "Açık ölçü 70×100 cm, asılı panel 60×80 cm, harf rayları ve harf takımı dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "Açık ölçü 70×100 cm, asılı panel 60×80 cm. Yazısını harfleri dizerek kendiniz değiştirirsiniz; menü ve günlük duyuru için.",
+   "chips": [
+    "70×100 cm",
+    "Kaldırım tabelası",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum gövde, harf raylı panel. Üst bantta firma adınız baskılı gelir, alttaki panelin yazısını harflerle siz dizersiniz. Harf takımı dahildir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "calisma-saatleri-levhasi": {
+   "ad": "Çalışma saatleri levhası",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 7200,
+   "olcu": "26×26 cm, toz boyalı çelik, mıknatıslı rakamlar, cama 3M Dual Lock ile takılır",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "26×26 cm. Açılış ve kapanış saatlerini mıknatıslı rakamlarla dizersiniz. Cama 3M Dual Lock ile takılır, camdan 6 mm açıkta durur.",
+   "chips": [
+    "26×26 cm",
+    "Masaüstü tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı çelik gövde, mıknatıslı rakam takımı. 3M Dual Lock bağlantısıyla cama takılır; saatler değiştiğinde levhayı değil rakamları değiştirirsiniz. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "ahsap-harf-panosu": {
+   "ad": "Ahşap harf panosu",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 22600,
+   "olcu": "100 cm genişlik, 10 ray, 400 ahşap harf ve rakam (3,5×4,6 cm), alüminyum ve çam",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "100 cm genişlik, 10 ray. Çam harfleri raylara dizerek yazıyı kendiniz kurarsınız; 400 harf ve rakamla birlikte gelir.",
+   "chips": [
+    "100 cm genişlik",
+    "Duvar panosu",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum ray, çam harf ve rakamlar. 10 ray ve 400 parça harf takımı dahildir; yazıyı istediğiniz zaman söküp yeniden dizersiniz. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "harf-panosu": {
+   "ad": "Harf panosu",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 22600,
+   "olcu": "60×80 cm, 2,5 cm derinlik, 3,8 cm harf yüksekliği, toz boyalı alüminyum, 5 kg",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "60×80 cm, 5 kg. Raylı harf panosu: menüyü ya da duyuruyu harfleri dizerek yazarsınız, baskı beklemeden değiştirirsiniz.",
+   "chips": [
+    "60×80 cm",
+    "Duvar panosu",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum gövde, kâğıt kart harfler. Harf yüksekliği 3,8 cm; duvara asılır. Harf takımı dahildir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "poster-askisi": {
+   "ad": "Poster askısı",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 24600,
+   "olcu": "Çerçeve 64×88 cm, görünen baskı alanı 59×83 cm; A1 afiş (59,4×84,1 cm), alüminyum ve polikarbon",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "Çerçeve 64×88 cm. A1 afişinizi duvara ya da tavana asar, istediğiniz zaman değiştirirsiniz. Görünen baskı alanı 59×83 cm.",
+   "chips": [
+    "A1 afiş",
+    "Duvar panosu",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum çerçeve, polikarbon koruma. A1 (59,4×84,1 cm) afiş sığar. Afişi de biz basabiliriz; sipariş notuna yazın. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kagit-rulo-askisi": {
+   "ad": "Kâğıt rulo askısı",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 7000,
+   "olcu": "45, 60 ya da 90 cm genişlik; duvara monte, kesme çıtalı",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "max_adet": 20,
+   "aciklama": "45, 60 ya da 90 cm genişlik. Duvara monte kâğıt rulo askısı: menüyü, günün listesini ya da çocuk masasının kâğıdını çekip koparırsınız.",
+   "chips": [
+    "45, 60 ve 90 cm",
+    "Duvar panosu",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı çelik braketler ve kesme çıtası. Kâğıt rulo dahil değildir; kraft rulo da basarız, sipariş notuna yazın. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ],
+   "olculer": [
+    {
+     "ad": "45 cm",
+     "birim": 7000
+    },
+    {
+     "ad": "60 cm",
+     "birim": 8000
+    },
+    {
+     "ad": "90 cm",
+     "birim": 10100
+    }
+   ]
+  },
+  "ayakli-menu-standi": {
+   "ad": "Ayaklı menü standı",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 11300,
+   "olcu": "Tabela yüzü 22×30 cm (A4), toplam yükseklik 115 cm; büyük boy 31×43 cm (A3), 128 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "aciklama": "Girişte ya da içeride duran, çift taraflı menü ve yönlendirme standı. A4 çıktınız iki akrilik arasına girer; istediğiniz zaman kendiniz değiştirirsiniz.",
+   "chips": [
+    "Çift taraflı",
+    "A4 çıktı ile değiştirilebilir",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Nasıl çalışır?",
+     "m": "Ön kapağı açıp A4 çıktınızı iki akrilik arasına yerleştirirsiniz. Menü, kampanya ya da yönlendirme yazısı değiştiğinde yeni çıktıyı takmanız yeterli."
+    },
+    {
+     "b": "Nerede kullanılır?",
+     "m": "İç mekanda; giriş, kasa önü, fuar standı ve etkinlik alanları için. Dış mekanda sürekli yağmur alan yerlerde kullanılmaz."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
+  },
+  "masaustu-kart-tutucu": {
+   "ad": "Masaüstü kart tutucu — 12’li set",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 11300,
+   "olcu": "Her tutucu 9×6×2,8 cm; sette 12 tutucu ve 100 kart",
+   "renkler": [
+    "Siyah",
+    "Pirinç"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "aciklama": "Tezgâh, kasa ve raf üstünde fiyat, ürün adı ya da kısa not göstermek için küçük alüminyum kart tutucular. Kartı elle yazar, tutucunun önüne geçirirsiniz.",
+   "chips": [
+    "12 tutucu + 100 kart",
+    "9×6 cm",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Sette ne var?",
+     "m": "12 alüminyum kart tutucu ve 100 adet yazılabilir kart. Kartlar bitince yenisini basabiliriz."
+    },
+    {
+     "b": "Baskılı kart isteriz",
+     "m": "Olur. Kartların üzerine logonuzu ve yazınızı UV DTF ile basarız; kart sayısını ve yazıları WhatsApp’tan gönderin."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
+  },
+  "masa-numarasi-seti": {
+   "ad": "Masa numarası seti — 20’li",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 14350,
+   "olcu": "Her numara 10 cm yükseklik, 5 cm genişlik; 1–20 arası, iki yüzü de numaralı",
+   "renkler": [
+    "Siyah",
+    "Pirinç"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "aciklama": "Kafe, restoran ve etkinlik masaları için 1’den 20’ye numaralı alüminyum masa numaraları. İki yüzünde de numara var; gün sonunda üst üste istiflenir.",
+   "chips": [
+    "1–20 arası 20 adet",
+    "Çift yüz numaralı",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Neden iki yüzü de numaralı?",
+     "m": "Masanın hangi tarafından bakılırsa bakılsın numara okunur; personel ve müşteri için aynı."
+    },
+    {
+     "b": "Farklı numara aralığı",
+     "m": "20’den fazla masa için ek set üretiriz. İhtiyacınızı WhatsApp’tan yazın."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
+  },
+  "masaustu-bilgi-tenti": {
+   "ad": "Masaüstü bilgi tenti — 6’lı set",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 9250,
+   "olcu": "Küçük boy yüz 11,5×6,3 cm (A6), orta boy 16×8,7 cm (A5); sette 6 tent ve 54 yuvarlak mıknatıs",
+   "renkler": [
+    "Siyah",
+    "Beyaz",
+    "Adaçayı",
+    "Mavi"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "aciklama": "Masa üstünde kampanya, günün menüsü ya da kısa duyuru göstermek için mıknatıslı tent. Kartı mıknatısla tutturur, istediğiniz zaman değiştirirsiniz.",
+   "chips": [
+    "6 tent + 54 mıknatıs",
+    "A6 ve A5 boy",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Nasıl değiştirilir?",
+     "m": "Kartı tentin yüzüne yuvarlak mıknatısla tutturursunuz; yeni kampanyada kartı değiştirmeniz yeterli."
+    },
+    {
+     "b": "Kartları siz basar mısınız?",
+     "m": "Evet. Kart tasarımınızı gönderin, A6 ya da A5 ölçüde basıp sete ekleyelim."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
+  },
+  "kemerli-harf-panosu": {
+   "ad": "Kemerli harf panosu",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 17450,
+   "olcu": "43×80 cm kemerli pano yüzü, çelik gövde, mıknatıslı harfler dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "aciklama": "43×80 cm. Kemer biçiminde, duvara asılan mıknatıslı harf panosu. Menüyü ya da duyuruyu harfleri dizerek yazarsınız, baskı beklemeden değiştirirsiniz.",
+   "chips": [
+    "43×80 cm",
+    "Mıknatıslı harfler dahil",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Çelik gövde, EVA köpük taban, mıknatıslı harfler. Küçük ve normal boy harf takımı birlikte gelir; yazıyı istediğiniz zaman değiştirirsiniz. Duvara asılır. Kadıköy’deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Nerede kullanılır?",
+     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekan içindir."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Kendi logonuzu basabilir miyiz?",
+     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ]
   }
  }
 }

@@ -17,17 +17,32 @@ export default async (req) => {
     const r = await fetch(AKTARICI + yol, { headers: aktariciBasliklari(a, 'GET', yol), signal: AbortSignal.timeout(10000) });
     if (!r.ok) return json({ message: 'Aktarıcıya ulaşılamadı (HTTP ' + r.status + ').' }, 502);
     const kayitlar = (await r.json()).kayitlar || [];
-    const kabul = [], kalan = [];
+    let istek = {};
+    try { istek = await req.json(); } catch (_) {}
+    const kabul = [], kalan = [], ayrinti = [];
     for (const k of kayitlar) {
       const p = Object.fromEntries(new URLSearchParams(String(k.govde || '')));
       const s = await bildirimIsle(a, p, { kaynak: 'karantina' });
       (s.kod === 200 ? kabul : kalan).push(Number(k.id));
+      // Ne olduğunu panelde gösterebilmek için: ödeme numarası, durumu ve reddedilme sebebi.
+      ayrinti.push({
+        id: Number(k.id),
+        siparis: String(p.merchant_oid || '').slice(0, 64),
+        durum: String(p.status || ''),
+        tutar: String(p.total_amount || ''),
+        test: String(p.test_mode) === '1',
+        zaman: String(k.zaman || k.tarih || ''),
+        sonuc: s.kod === 200 ? 'islendi' : s.metin
+      });
     }
-    if (kabul.length) {
-      const yol2 = '/onay.php', govde = JSON.stringify({ kabul, red: [] });
+    // "temizle": kurtarılamayanlar aktarıcıdan düşürülür. Yalnızca panelden, açık istekle yapılır.
+    const temizle = istek && istek.temizle === true;
+    const dusurulecek = temizle ? kalan.slice() : [];
+    if (kabul.length || dusurulecek.length) {
+      const yol2 = '/onay.php', govde = JSON.stringify({ kabul, red: dusurulecek });
       await fetch(AKTARICI + yol2, { method: 'POST', body: govde, headers: { 'Content-Type': 'application/json', ...aktariciBasliklari(a, 'POST', yol2, govde) }, signal: AbortSignal.timeout(10000) });
     }
-    return json({ toplam: kayitlar.length, kurtarilan: kabul.length, reddedilen: kalan.length });
+    return json({ toplam: kayitlar.length, kurtarilan: kabul.length, reddedilen: kalan.length, temizlenen: dusurulecek.length, ayrinti });
   } catch (e) {
     console.error('Karantina yeniden deneme:', e && e.message);
     return json({ message: 'İşlem tamamlanamadı, biraz sonra tekrar deneyin.' }, 503);

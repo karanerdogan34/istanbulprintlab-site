@@ -1,86 +1,80 @@
 {
-  "yol": "rulo-etiket-baski",
-  "seo_baslik": "Rulo Etiket Baskı ve Bastırma İstanbul | IstanbulPrintLab",
-  "seo_aciklama": "Rulo etiket baskı ve etiket bastırma: ürün, kavanoz ve şişe etiketleri rulo ya da tabaka halinde. Kadıköy'de basılır, şeklinde kesilir, suya dayanıklıdır.",
-  "etiket": "Küçük format · Ürün ve ambalaj",
-  "baslik": "Rulo etiket baskısı",
-  "giris": "Etiket bastırmak ya da yaptırmak mı istiyorsunuz? Ürün, kavanoz, şişe ve kutu etiketlerinizi rulo halinde basıp şeklinde keseriz. Az sayıda etiket için tabaka halinde de yaparız; tabaka etiketin fiyatını hemen hesaplayabilirsiniz.",
-  "neden": [],
-  "fotolar": [
-    {
-      "gorsel": "/img/etiket-rulo.webp",
-      "aciklama": "Rulo halinde renkli ürün etiketleri",
-      "kucuk_aciklama": "Rulo halinde renkli ürün etiketleri"
-    },
-    {
-      "gorsel": "/img/etiket-rulo2.webp",
-      "aciklama": "Rulo halinde uyarı ve ürün etiketleri",
-      "kucuk_aciklama": "Rulo etiketler"
-    },
-    {
-      "gorsel": "/img/etiket-rulo3.webp",
-      "aciklama": "Rulo halinde marka etiketleri",
-      "kucuk_aciklama": "Marka etiketleri"
-    },
-    {
-      "gorsel": "/img/etiket-urun-rafi.webp",
-      "aciklama": "Kavanoz, şişe ve kutulara uygulanmış ürün etiketleri",
-      "kucuk_aciklama": "Ürünlere uygulanmış etiketler"
-    }
-  ],
-  "ozellikler": [
-    {
-      "ad": "Malzeme",
-      "deger": "Oracal baskı folyosu · beyaz parlak, beyaz mat, şeffaf"
-    },
-    {
-      "ad": "Baskı ve kesim",
-      "deger": "Mimaki CJV200-160B · baskı ve kontur kesim aynı makinede"
-    },
-    {
-      "ad": "Teslim şekli",
-      "deger": "Rulo ya da tabaka"
-    },
-    {
-      "ad": "Fiyat",
-      "deger": "Tabaka etiket: {{sticker}} ₺ + KDV / m² (kesim dahil), fiyatı hesaplayıcıda. Rulo etiket: adede ve sarım düzenine göre size özel fiyat."
-    }
-  ],
-  "sss": [
-    {
-      "soru": "Etiket bastırmak ne kadar tutar?",
-      "cevap": "Tabaka halinde etiket {{sticker}} ₺ + KDV / m²'dir, kesim dahildir; en az sipariş {{asgari}} ₺ + KDV. Rulo etiketin fiyatı adede ve sarım düzenine göre değişir: ölçüyü, adedi ve rulo bilgisini WhatsApp'tan yazın, size özel fiyat verelim.",
-      "acik": false
-    },
-    {
-      "soru": "Etiket kaç günde hazır olur?",
-      "cevap": "Tabaka etiketler dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir. Rulo etiketlerde süreyi fiyatla birlikte size yazarız.",
-      "acik": false
-    },
-    {
-      "soru": "Etiket yaptırmak için ne göndermeliyim?",
-      "cevap": "Etiket tasarımınızı PDF ya da yüksek çözünürlüklü PNG olarak, ölçüsü ve adediyle birlikte gönderin. Fiyatlara tasarım dahil değildir.",
-      "acik": false
-    },
-    {
-      "soru": "Rulo ile tabaka arasındaki fark nedir?",
-      "cevap": "Tabaka etiket elle yapıştırmaya uygundur; birçok etiket tek sayfada gelir. Rulo etiket toplu kullanım için sarılı gelir ve hızlı uygulanır.",
-      "acik": false
-    },
-    {
-      "soru": "Etiket makinesine uygun rulo yapıyor musunuz?",
-      "cevap": "Kullandığınız makinenin rulo iç çapı, sarım yönü ve etiketler arası boşluk gibi bilgilerini yazın; uygunluğunu kontrol edip teklifte bildirelim.",
-      "acik": false
-    },
-    {
-      "soru": "Şeffaf rulo etiket olur mu?",
-      "cevap": "Evet. Şeffaf folyoya da basıyoruz. [Şeffaf sticker ve etiket →](/seffaf-sticker-baski/)",
-      "acik": false
-    },
-    {
-      "soru": "Suya ve neme dayanıklı mı?",
-      "cevap": "Folyo etiket olduğu için suya ve neme dayanıklıdır; buzdolabı ve kavanoz ürünlerinde kullanılabilir.",
-      "acik": false
-    }
-  ]
+ "yol": "rulo-etiket-baski",
+ "seo_baslik": "Rulo Etiket Baskı ve Bastırma İstanbul | IstanbulPrintLab",
+ "seo_aciklama": "Rulo etiket baskı ve etiket bastırma: ürün, kavanoz ve şişe etiketleri rulo ya da tabaka halinde. Kadıköy'de basılır, şeklinde kesilir, suya dayanıklıdır.",
+ "etiket": "Küçük format · Ürün ve ambalaj",
+ "baslik": "Rulo etiket baskısı",
+ "giris": "Etiket bastırmak ya da yaptırmak mı istiyorsunuz? Ürün, kavanoz, şişe ve kutu etiketlerinizi rulo halinde basıp şeklinde keseriz. Az sayıda etiket için tabaka halinde de yaparız; tabaka etiketin fiyatını hemen hesaplayabilirsiniz.",
+ "neden": [],
+ "fotolar": [
+  {
+   "gorsel": "/img/etiket-rulo.webp",
+   "aciklama": "Rulo halinde renkli ürün etiketleri",
+   "kucuk_aciklama": "Rulo halinde renkli ürün etiketleri"
+  },
+  {
+   "gorsel": "/img/etiket-urun-rafi.webp",
+   "aciklama": "Kavanoz, şişe ve kutulara uygulanmış ürün etiketleri",
+   "kucuk_aciklama": "Ürünlere uygulanmış etiketler"
+  },
+  {
+   "gorsel": "/img/urun/sticker-etiket-baski-720.jpg",
+   "aciklama": "Sticker ve etiket örnekleri"
+  }
+ ],
+ "ozellikler": [
+  {
+   "ad": "Malzeme",
+   "deger": "Oracal baskı folyosu · beyaz parlak, beyaz mat, şeffaf"
+  },
+  {
+   "ad": "Baskı ve kesim",
+   "deger": "Mimaki CJV200-160B · baskı ve kontur kesim aynı makinede"
+  },
+  {
+   "ad": "Teslim şekli",
+   "deger": "Rulo ya da tabaka"
+  },
+  {
+   "ad": "Fiyat",
+   "deger": "Tabaka etiket: {{sticker}} ₺ + KDV / m² (kesim dahil), fiyatı hesaplayıcıda. Rulo etiket: adede ve sarım düzenine göre size özel fiyat."
+  }
+ ],
+ "sss": [
+  {
+   "soru": "Etiket bastırmak ne kadar tutar?",
+   "cevap": "Tabaka halinde etiket {{sticker}} ₺ + KDV / m²'dir, kesim dahildir; en az sipariş {{asgari}} ₺ + KDV. Rulo etiketin fiyatı adede ve sarım düzenine göre değişir: ölçüyü, adedi ve rulo bilgisini WhatsApp'tan yazın, size özel fiyat verelim.",
+   "acik": false
+  },
+  {
+   "soru": "Etiket kaç günde hazır olur?",
+   "cevap": "Tabaka etiketler dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir. Rulo etiketlerde süreyi fiyatla birlikte size yazarız.",
+   "acik": false
+  },
+  {
+   "soru": "Etiket yaptırmak için ne göndermeliyim?",
+   "cevap": "Etiket tasarımınızı PDF ya da yüksek çözünürlüklü PNG olarak, ölçüsü ve adediyle birlikte gönderin. Fiyatlara tasarım dahil değildir.",
+   "acik": false
+  },
+  {
+   "soru": "Rulo ile tabaka arasındaki fark nedir?",
+   "cevap": "Tabaka etiket elle yapıştırmaya uygundur; birçok etiket tek sayfada gelir. Rulo etiket toplu kullanım için sarılı gelir ve hızlı uygulanır.",
+   "acik": false
+  },
+  {
+   "soru": "Etiket makinesine uygun rulo yapıyor musunuz?",
+   "cevap": "Kullandığınız makinenin rulo iç çapı, sarım yönü ve etiketler arası boşluk gibi bilgilerini yazın; uygunluğunu kontrol edip teklifte bildirelim.",
+   "acik": false
+  },
+  {
+   "soru": "Şeffaf rulo etiket olur mu?",
+   "cevap": "Evet. Şeffaf folyoya da basıyoruz. [Şeffaf sticker ve etiket →](/seffaf-sticker-baski/)",
+   "acik": false
+  },
+  {
+   "soru": "Suya ve neme dayanıklı mı?",
+   "cevap": "Folyo etiket olduğu için suya ve neme dayanıklıdır; buzdolabı ve kavanoz ürünlerinde kullanılabilir.",
+   "acik": false
+  }
+ ]
 }

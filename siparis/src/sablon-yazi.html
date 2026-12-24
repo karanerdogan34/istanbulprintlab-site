@@ -73,6 +73,7 @@ textarea.yazi:focus{outline:none;border-color:var(--ink)}
      <label class="f">Toplam yükseklik (cm)<input id="boy" inputmode="decimal" autocomplete="off" placeholder="ör. 30"></label>
      <label class="f">En küçük harf (cm)<input id="harf" inputmode="decimal" autocomplete="off" placeholder="ör. 10"></label>
     </div>
+    <p class="small" style="margin:8px 0 0">Küçük harf varsa (a, e, o gibi) <b>onların</b> yüksekliğini ölçün, büyük harfin değil. Kesim zorluğu en küçük harfe göre belirlendiği için fiyat buna bağlı.</p>
     <div class="err" id="olcuErr"></div>
     <div class="opts" style="margin-top:14px">
      <label class="opt"><input type="radio" name="stil" value="duz" checked><b>Düz yazı / düz logo</b><small>Kalın, düz hatlar</small></label>
@@ -166,11 +167,29 @@ $('renkler').innerHTML = C.renkler.map(function(r,i){
 $('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');
 
 var dosya = null;
+var _sonOlcu = null;   // aynı dosya için ölçümü bir kez uygula, sonra müşteri elle değiştirebilsin
 var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, kesim: true, olcu: function(){ var g = girdi(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
 function mod(){ return document.querySelector('input[name=mod]:checked').value; }
 function renk(){ var r=document.querySelector('input[name=renk]:checked'); return C.renkler.filter(function(x){return x.kod===r.value;})[0]; }
 
 // Sitede yazılan metnin ölçüsünü fonttan hesapla
+// Seçilen yazı tipinde bulunmayan karakterler: tarayıcı başka bir yazı tipine düşer,
+// kesim dosyası müşterinin gördüğünden farklı çıkar. İki farklı yedekle ölçüp karşılaştırıyoruz:
+// genişlikler farklıysa karakter hedef yazı tipinde yok demektir.
+var _OLC2 = (function(){ try { return document.createElement('canvas').getContext('2d'); } catch(e){ return null; } })();
+function eksikGlifler(metin, font){
+  if (!_OLC2) return [];
+  var eksik = [], gorulen = {}, i, ch;
+  for (i = 0; i < metin.length; i++) {
+    ch = metin[i];
+    if (!ch.trim() || gorulen[ch]) continue;
+    gorulen[ch] = 1;
+    _OLC2.font = '100px "' + font + '", serif';      var a1 = _OLC2.measureText(ch).width;
+    _OLC2.font = '100px "' + font + '", monospace';  var a2 = _OLC2.measureText(ch).width;
+    if (Math.abs(a1 - a2) > 0.5) eksik.push(ch);
+  }
+  return eksik;
+}
 function olcYaz(){
   var metin = $('metin').value.replace(/\s+$/,''), harf = IPLMotor.sayi($('harfYaz').value);
   var font = document.querySelector('input[name=font]:checked').value;
@@ -226,14 +245,38 @@ function ciz(){
   var m = mod();
   $('s-yaz').style.display = m==='yaz' ? '' : 'none';
   $('s-dosya').style.display = m==='dosya' ? '' : 'none';
+  // Dosya yüklendiyse en küçük harf yüksekliğini müşterinin beyanından değil, dosyanın kendisinden alıyoruz:
+  // fiyat kademesi buna bağlı olduğu için beyan yanlış olduğunda fiyat olması gerekenden düşük çıkıyordu.
+  var _olculdu = false;
+  if (m==='dosya' && ctl && ctl.bilgi && ctl.bilgi.harfMm > 0) {
+    var _cm = Math.max(0.1, Math.round(ctl.bilgi.harfMm) / 10);
+    if (_sonOlcu !== ctl.bilgi) { $('harf').value = String(_cm).replace('.', ','); _sonOlcu = ctl.bilgi; }
+    _olculdu = true;
+  }
   var g = girdi(), r = IPLMotor.hesapla(F, KOD, g), h = '';
   ['en','boy','harf','harfYaz','adet'].forEach(function(a){$(a).removeAttribute('aria-invalid');});
   $('olcuErr').textContent=''; $('yazErr').textContent='';
+  // dosya modunda büyük harf ölçülmüşse fiyat olması gerekenden düşük çıkar: müşteriyi uyar
+  var _hn = $('harfNot'); if (!_hn) { _hn = document.createElement('p'); _hn.id = 'harfNot'; _hn.className = 'small'; _hn.style.cssText = 'margin:8px 0 0;color:#8a5a00'; $('olcuErr').parentNode.insertBefore(_hn, $('olcuErr')); }
+  var _hb = IPLMotor.sayi($('harf').value), _bb = IPLMotor.sayi($('boy').value);
+  if (_olculdu) { _hn.style.color = '#2E6B3A'; _hn.textContent = 'En küçük harf yüksekliğini dosyanızdan ölçtük: ' + String(Math.round(ctl.bilgi.harfMm)/10).replace('.', ',') + ' cm. Fiyat bu ölçüye göre hesaplanıyor.'; }
+  else { _hn.style.color = '#8a5a00'; _hn.textContent = (m==='dosya' && _hb>0 && _bb>0 && _hb >= _bb*0.9)
+    ? 'En küçük harf, toplam yüksekliğin neredeyse tamamı görünüyor. Yazınızda küçük harf varsa onların yüksekliğini ölçün; yanlış ölçü fiyatı olduğundan düşük gösterir.' : ''; }
   if (m==='yaz') {
     onizle(g._o);
     if (g._o) { $('oEn').textContent=sy(g._o.en)+' cm'; $('oBoy').textContent=sy(g._o.boy)+' cm'; $('oHarf').textContent=sy(g._o.harf)+' cm'; }
   }
   var dolu = m==='yaz' ? !!g._o : ($('en').value+$('boy').value+$('harf').value).trim()!=='';
+  // yazı tipinde olmayan karakter varsa fiyat verme: kesim dosyası ekranda görünenden farklı çıkar
+  if (m==='yaz' && g._o) {
+    var _eks = eksikGlifler($('metin').value, g._o.font);
+    if (_eks.length) {
+      $('yazErr').textContent = 'Seçtiğiniz yazı tipinde şu karakterler yok: ' + _eks.join(' ') + ' . Bunlar kesimde yanlış çıkar. Başka bir yazı tipi seçin, bu karakterleri çıkarın ya da WhatsApp\'tan bize yazın.';
+      $('mTop').textContent = '—';
+      $('ozet').innerHTML = '<div class="msg bad" style="margin-top:0">Seçtiğiniz yazı tipinde bulunmayan karakterler var: ' + esc(_eks.join(' ')) + '</div><a class="btn ghost" href="' + WA + encodeURIComponent('Merhaba, folyo yazı kesim için teklif almak istiyorum. Yazımda özel karakterler var: ' + $('metin').value) + '" target="_blank" rel="noopener">WhatsApp\'tan fiyat isteyin</a>';
+      return;
+    }
+  }
   if (r.durum==='hata') {
     if (dolu) {
       r.hatalar.forEach(function(e){ if ($(e.alan)) $(e.alan).setAttribute('aria-invalid','true'); });

@@ -102,12 +102,66 @@
             return page.render({canvasContext: cx, viewport: v2}).promise.then(function () {
               return new Promise(function (ok) { cv.toBlob(function (b) { ok(b ? URL.createObjectURL(b) : null); }, 'image/png'); });
             }, function () { return null; }).then(function (url) {
-              return {sayfa: doc.numPages, mm: {w: vp.width / 72 * 25.4, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek};
+              var mmG = vp.width / 72 * 25.4;
+              // kesim ölçümü için ayrı, daha keskin bir kare (en uzun kenar 1600 px)
+              var harfMm = null;
+              try {
+                var s3 = Math.min(4, 1600 / Math.max(vp.width, vp.height)), v3 = page.getViewport({scale: s3});
+                var cv3 = document.createElement('canvas'); cv3.width = Math.ceil(v3.width); cv3.height = Math.ceil(v3.height);
+                var cx3 = cv3.getContext('2d'); cx3.fillStyle = '#fff'; cx3.fillRect(0, 0, cv3.width, cv3.height);
+                return page.render({canvasContext: cx3, viewport: v3}).promise.then(function () {
+                  harfMm = enKucukHarfRaster(cv3, mmG);
+                  return {sayfa: doc.numPages, mm: {w: mmG, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek, harfMm: harfMm};
+                }, function () {
+                  return {sayfa: doc.numPages, mm: {w: mmG, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek, harfMm: null};
+                });
+              } catch (_) {}
+              return {sayfa: doc.numPages, mm: {w: mmG, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek, harfMm: null};
             });
           });
         });
       });
     });
+  }
+
+  // ---- kesim işlerinde gerçek en küçük harf yüksekliği
+  // Fiyat kademesi en küçük harfe göre belirlendiği için müşterinin beyanına güvenmiyoruz:
+  // dosyanın görüntüsündeki bağlantılı mürekkep parçalarının yüksekliği ölçülür, nokta/aksan
+  // gibi kırıntılar elenir, kalanların en küçüğü gerçek harf yüksekliği sayılır.
+  function enKucukHarfRaster(cv, mmGenislik) {
+    try {
+      var w = cv.width, h = cv.height;
+      if (!(w > 0 && h > 0 && mmGenislik > 0)) return null;
+      var p = cv.getContext('2d').getImageData(0, 0, w, h).data;
+      var n = w * h, ink = new Uint8Array(n), i, j;
+      for (i = 0, j = 0; i < n; i++, j += 4) {
+        var a = p[j + 3], l = p[j] * 0.299 + p[j + 1] * 0.587 + p[j + 2] * 0.114;
+        ink[i] = (a > 40 && l < 200) ? 1 : 0;
+      }
+      var etiket = new Uint8Array(n), yigin = new Int32Array(n), kutu = [];
+      for (var b = 0; b < n; b++) {
+        if (!ink[b] || etiket[b]) continue;
+        var bas = 0, son = 0; yigin[son++] = b; etiket[b] = 1;
+        var x0 = b % w, y0 = (b / w) | 0, x1 = x0, y1 = y0, alan = 0;
+        while (bas < son) {
+          var k = yigin[bas++], kx = k % w, ky = (k / w) | 0; alan++;
+          if (kx < x0) x0 = kx; if (kx > x1) x1 = kx; if (ky < y0) y0 = ky; if (ky > y1) y1 = ky;
+          if (kx > 0 && ink[k - 1] && !etiket[k - 1]) { etiket[k - 1] = 1; yigin[son++] = k - 1; }
+          if (kx < w - 1 && ink[k + 1] && !etiket[k + 1]) { etiket[k + 1] = 1; yigin[son++] = k + 1; }
+          if (ky > 0 && ink[k - w] && !etiket[k - w]) { etiket[k - w] = 1; yigin[son++] = k - w; }
+          if (ky < h - 1 && ink[k + w] && !etiket[k + w]) { etiket[k + w] = 1; yigin[son++] = k + w; }
+        }
+        if (alan >= 8) kutu.push({y: y1 - y0 + 1, alan: alan});
+      }
+      if (!kutu.length) return null;
+      var boylar = kutu.map(function (x) { return x.y; }).sort(function (a2, b2) { return a2 - b2; });
+      var ortanca = boylar[(boylar.length / 2) | 0];
+      var esik = Math.max(3, ortanca * 0.25);                 // nokta, aksan ve kırıntılar elenir
+      var kalan = kutu.filter(function (x) { return x.y >= esik; });
+      if (!kalan.length) return null;
+      var enKucukPx = Math.min.apply(null, kalan.map(function (x) { return x.y; }));
+      return enKucukPx * (mmGenislik / w);                    // piksel → mm
+    } catch (_) { return null; }
   }
 
   // ---- CDR / DWG sürümü
@@ -198,7 +252,28 @@
         document.body.removeChild(kap);
       } catch (_) {}
       var url = null; try { url = URL.createObjectURL(new Blob([t], {type: 'image/svg+xml'})); } catch (_) {}
-      return {mm: w && h ? {w: w, h: h} : null, yazi: yazi, gorsel: gorsel, enKucukMm: enKucuk, url: url};
+      // kesim fiyatı için gerçek en küçük harf yüksekliği: her şeklin kutu yüksekliği ölçülür
+      var harfMm = null;
+      try {
+        var kap2 = document.createElement('div'); kap2.style.cssText = 'position:absolute;left:-99999px;top:0;width:1000px;height:1000px;overflow:hidden';
+        var kop2 = document.importNode(s, true); kap2.appendChild(kop2); document.body.appendChild(kap2);
+        var vb2 = (s.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+        var olc2 = (vb2.length === 4 && vb2[2] && w) ? (w / vb2[2]) : null;
+        if (olc2) {
+          var boylar = [];
+          kop2.querySelectorAll('path,polygon,polyline,rect,circle,ellipse,text,tspan').forEach(function (el) {
+            try { var bb = el.getBBox(); if (bb.height > 0 && bb.width > 0) boylar.push(bb.height * olc2); } catch (_) {}
+          });
+          if (boylar.length) {
+            boylar.sort(function (x, y2) { return x - y2; });
+            var ort = boylar[(boylar.length / 2) | 0], es = Math.max(0.3, ort * 0.25);
+            var kal = boylar.filter(function (x) { return x >= es; });
+            if (kal.length) harfMm = kal[0];
+          }
+        }
+        document.body.removeChild(kap2);
+      } catch (_) {}
+      return {mm: w && h ? {w: w, h: h} : null, yazi: yazi, gorsel: gorsel, enKucukMm: enKucuk, url: url, harfMm: harfMm};
     });
   }
 
@@ -217,7 +292,11 @@
         if (xs.length) { w = Math.max.apply(null, xs) - Math.min.apply(null, xs); h = Math.max.apply(null, ys) - Math.min.apply(null, ys); }
       }
       var yazi = /\n\s*(TEXT|MTEXT)\s*\n/.test('\n' + t + '\n');
-      return {mm: w > 0 && h > 0 ? {w: w * (birim || 1), h: h * (birim || 1)} : null, birimBelli: !!birim, yazi: yazi};
+      // dosyada çizilmiş bir nesne var mı? (boş ya da bozuk DXF'i ayırt etmek için)
+      var nesne = /\n\s*(LINE|LWPOLYLINE|POLYLINE|CIRCLE|ARC|SPLINE|ELLIPSE|TEXT|MTEXT|ATTDEF|INSERT|HATCH|POINT|SOLID|3DFACE|REGION|BODY|3DSOLID|SURFACE|MESH|TRACE|DIMENSION|LEADER|MLEADER|MLINE|XLINE|RAY|SHAPE|WIPEOUT|IMAGE|ACAD_PROXY_ENTITY|ACAD_TABLE|TOLERANCE|HELIX|LWPOLYLINE)\s*\n/.test('\n' + t + '\n');
+      // bosDxf: dosyada hiç çizim yok (gerçekten boş/bozuk). olcusuzDxf: çizim var ama ölçü okunamadı (blok/INSERT vb.) — reddetmeyip elle bakarız.
+      return {mm: w > 0 && h > 0 ? {w: w * (birim || 1), h: h * (birim || 1)} : null, birimBelli: !!birim, yazi: yazi,
+              bosDxf: !nesne && !(w > 0 && h > 0), olcusuzDxf: nesne && !(w > 0 && h > 0)};
     });
   }
 
@@ -337,6 +416,10 @@
         if (en < e.uygun) { sonuc = 'onay'; notlar.push('Dosyanızdaki fotoğraf bu ölçü için biraz düşük kalitede: baskı olur ama yakından bakınca hafif bulanık görünebilir.'); }
       }
       if (b.grup === 'vektor' && b.gorsel) return {sonuc: 'iki-secenek', metin: 'Dosyanızın içinde fotoğraf var; sistemimiz SVG içindeki fotoğrafı kontrol edemiyor.'};
+      // boş ya da bozuk DXF: içinde çizim yoksa "uygun" denmemeli
+      if (b.dxf && b.bosDxf) return {sonuc: 'uygun-degil', metin: '✗ DXF dosyanızın içinde çizim bulunamadı; dosya boş ya da bozuk görünüyor. Dosyayı tasarım programınızda açıp yeniden kaydedin ya da bize WhatsApp\'tan ulaşın.'};
+      // çizim var ama ölçüsünü okuyamadık (ör. çizim blok içinde): "uygun" demiyoruz, ama reddetmiyoruz da — biz bakarız
+      if (b.dxf && b.olcusuzDxf) return {sonuc: 'iki-secenek', metin: 'DXF dosyanızda çizim var ama ölçüsünü otomatik okuyamadık.'};
       if (b.dxf && !b.birimBelli) notlar.push('DXF dosyanızda ölçü birimi yazmıyor; milimetre kabul ettik.');
       if (o.kesim && b.enKucukMm !== null && b.enKucukMm !== undefined && b.enKucukMm > 0) {
         var gercek = b.enKucukMm * (b.mm ? Math.max(enCm, boyCm) * 10 / Math.max(b.mm.w, b.mm.h) : 1);
@@ -468,7 +551,13 @@
     function yeniDosya(file) {
       if (!file) return;
       var uz = uzanti(file.name);
-      if (KABUL.indexOf(uz) < 0 && !file.iplTasarim) { yaz(o.sonuc, '<div class="msg bad">' + 'Bu dosya türü kabul edilmiyor. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF yükleyin.' + '</div>'); return; }
+      // Kabul edilmeyen tür: uyarıyı denetleyici durumuna yazıyoruz; doğrudan DOM'a yazılınca sayfanın bir sonraki çizimi siliyordu.
+      if (KABUL.indexOf(uz) < 0 && !file.iplTasarim) {
+        ctl.bilgi = null; ctl.asil = null; ctl.baski = null; ctl.bekliyor = null; ctl.bekleyen = null; ctl.ozelOnay = false;
+        ctl.hata = (uz ? '“.' + uz + '” dosyaları' : 'Bu dosya türü') + ' baskıya uygun değil. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF yükleyin. Word, PowerPoint, HEIC ve WEBP dosyalarını önce PDF ya da JPG olarak kaydedin.';
+        o.ciz();
+        return;
+      }
       if (ctl.bilgi && ctl.bilgi.url && /^blob:/.test(ctl.bilgi.url)) try { URL.revokeObjectURL(ctl.bilgi.url); } catch (_) {}
       ctl.bilgi = null; ctl.ozelOnay = false; ctl.asil = file; ctl.baski = null; ctl.hata = '';
       ctl.bekliyor = /\.(eps|ai)$/i.test(file.name) ? 'Dosyanız açılıyor ve PDF\'e çevriliyor… İlk seferde 30 saniye kadar sürebilir, sonrakiler hızlıdır. Lütfen sayfayı kapatmayın.' : 'Dosyanız kontrol ediliyor…';

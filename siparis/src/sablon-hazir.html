@@ -70,7 +70,7 @@ __CSS__
 
    <section class="step">
     <h2><span class="n">05</span>Onay</h2>
-    <label class="chk"><input type="checkbox" id="onay"><span>Seçtiğim ürünü, rengi ve üzerindeki yazıyı kontrol edip onaylıyorum. Ekran ile ürün arasında minimal renk farklılıkları olabileceğini biliyorum.</span></label>
+    <label class="chk"><input type="checkbox" id="onay"><span id="onayYazi">Seçtiğim ürünü, rengi ve üzerindeki yazıyı kontrol edip onaylıyorum. Ekran ile ürün arasında minimal renk farklılıkları olabileceğini biliyorum.</span></label>
    </section>
    <section class="step" id="s-ulke" style="display:none">
     <h2><span class="n">00</span>Teslimat yeri</h2>
@@ -137,10 +137,18 @@ $('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)
 var OLCULER = C.olculer || [];
 if (OLCULER.length) {
   $('olculer').innerHTML = OLCULER.map(function(o,i){return '<label class="opt"><input type="radio" name="olcuSec" value="'+esc(o.ad)+'"'+(i===0?' checked':'')+'><b>'+esc(o.ad)+'</b><small>'+esc(P0(o.birim))+'</small></label>';}).join('');
-} else {  // tek ölçülü üründe ölçü adımı yok, numaralar bir geri kayar
+} else {  // tek ölçülü üründe ölçü adımı yok
   var ad1 = $('olculer').closest('.step'); if (ad1) ad1.style.display = 'none';
-  [].forEach.call(document.querySelectorAll('.step .n'), function(e){ var n = parseInt(e.textContent,10); if (n>=2 && n<=5) e.textContent = '0'+(n-1); });
 }
+// Üzerine baskı yapılmayan ürünlerde (kart tutucu, masa numarası, menü standı gibi) "Üzerinde ne
+// yazsın?" adımı gösterilmez; fiyatlar.json'da "icerik": false ile kapatılır.
+var ICERIK = C.icerik !== false;
+if (!ICERIK) { var ad3 = $('icerikler').closest('.step'); if (ad3) ad3.style.display = 'none';
+  // üzerine baskı olmayan üründe onay yazısı da 'üzerindeki yazı' demez
+  if ($('onayYazi')) $('onayYazi').textContent = 'Seçtiğim ürünü ve rengi kontrol edip onaylıyorum. Ekran ile ürün arasında minimal renk farklılıkları olabileceğini biliyorum.'; }
+// görünen adımlar baştan numaralanır
+(function(){ var i = 0; [].forEach.call(document.querySelectorAll('.step'), function(e){
+  var n = e.querySelector('.n'); if (!n || e.style.display === 'none') return; i++; n.textContent = (i<10?'0':'')+i; }); })();
 $('renkler').innerHTML = (C.renkler||[]).map(function(r,i){return '<label class="opt"><input type="radio" name="renk" value="'+esc(r)+'"'+(i===0?' checked':'')+'><b>'+esc(r)+'</b></label>';}).join('');
 $('olcuNot').textContent = (OLCULER.length ? '' : 'Ölçü: '+C.olcu+'. ')+C.max_adet+' adetten fazlası için bize WhatsApp\'tan yazın.';
 
@@ -148,7 +156,7 @@ var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc
 function secili(ad){ var e = document.querySelector('input[name='+ad+']:checked'); return e ? e.value : ''; }
 function girdi(){ return {adet: $('adet').value, olcuSec: OLCULER.length ? secili('olcuSec') : '', renk: secili('renk'), icerik: secili('icerik'), yazi: $('yazi').value.trim()}; }
 // içerik hazır mı: sembolde hemen, numara/yazıda yazı girilince, logoda dosya okununca
-function icerikHazir(g){ if (!g.icerik) return false; if (g.icerik==='numara'||g.icerik==='yazi') return g.yazi.length>0; if (g.icerik==='logo') return !!(ctl.bilgi && !ctl.bekliyor); return true; }
+function icerikHazir(g){ if (!ICERIK) return true; if (!g.icerik) return false; if (g.icerik==='numara'||g.icerik==='yazi') return g.yazi.length>0; if (g.icerik==='logo') return !!(ctl.bilgi && !ctl.bekliyor); return true; }
 
 function ciz(){
   var g = girdi(), r = IPLMotor.hesapla(F, KOD, g);
@@ -189,7 +197,7 @@ function ciz(){
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
   $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
-  var neden = r.durum!=='tamam' ? 'Adedi girin.' : !g.icerik ? 'Üzerinde ne yazacağını seçin.' : !icOk ? (g.icerik==='logo' ? (ctl.bekliyor ? 'Logonuz kontrol ediliyor, lütfen bekleyin.' : 'Logonuzu yükleyin.') : 'Yazınızı yazın.') : (!$('onay').checked ? 'Onay kutusunu işaretleyin.' : '');
+  var neden = r.durum!=='tamam' ? 'Adedi girin.' : (ICERIK && !g.icerik) ? 'Üzerinde ne yazacağını seçin.' : !icOk ? (g.icerik==='logo' ? (ctl.bekliyor ? 'Logonuz kontrol ediliyor, lütfen bekleyin.' : 'Logonuzu yükleyin.') : 'Yazınızı yazın.') : (!$('onay').checked ? 'Onay kutusunu işaretleyin.' : '');
   $('devamNot').textContent = hazir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' : neden;
 }
 
