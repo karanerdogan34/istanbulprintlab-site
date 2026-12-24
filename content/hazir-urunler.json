@@ -228,6 +228,107 @@
    "usd": 880,
    "fiyat_tl": 45100,
    "gw": "rectangle-light-box-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "sallanir-kaldirim-tabelasi",
+   "ad": "Sallanır kaldırım tabelası",
+   "olcu": "Tabela yüzü 51×66 cm; uzun kurulumda 60×160 cm, kısa kurulumda 60×79 cm, derinlik 70 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 480,
+   "fiyat_tl": 24600,
+   "gw": "swing-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "a-tipi-kaldirim-tabelasi",
+   "ad": "A tipi kaldırım tabelası",
+   "olcu": "Açık ölçü 61×74 cm, baskı yüzü 46 cm genişlik, 4 kg, katlanabilir",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 420,
+   "fiyat_tl": 21600,
+   "gw": "a-frame-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "afis-standi",
+   "ad": "Afiş standı",
+   "olcu": "99 cm boy, 62,5 cm genişlik, ayak 65 cm; A1 afiş (59,4×84,1 cm), çift taraflı akrilik cep",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 480,
+   "fiyat_tl": 24600,
+   "gw": "interchangeable-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "ayakli-dikey-pano",
+   "ad": "Ayaklı dikey pano",
+   "olcu": "Toplam 114 cm boy, baskı yüzü 28×95 cm, alüminyum",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "standing-curve-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "ayakli-yuvarlak-tabela",
+   "ad": "Ayaklı yuvarlak tabela",
+   "olcu": "Ø25 cm (boy 102 cm, 2 kg) veya Ø40 cm (boy 116 cm), alüminyum",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "standing-round-sign",
+   "olculer": [
+    {
+     "ad": "Ø25 cm",
+     "birim": 16450
+    },
+    {
+     "ad": "Ø40 cm",
+     "birim": 22600
+    }
+   ]
+  },
+  {
+   "grup": "masa",
+   "slug": "masaustu-siparis-panosu",
+   "ad": "Masaüstü sipariş panosu",
+   "olcu": "30×50 cm, çelik gövde, mıknatıslı harfler dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 280,
+   "fiyat_tl": 14400,
+   "gw": "rectangle-tabletop-sign"
+  },
+  {
+   "grup": "masa",
+   "slug": "surgulu-acik-kapali-levhasi",
+   "ad": "Sürgülü açık / kapalı levhası",
+   "olcu": "43,5×5,3 cm, 0,8 kg, alüminyum, yapıştırma pedleri dahil",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 120,
+   "fiyat_tl": 6150,
+   "gw": "open-sign"
   }
  ]
 }
