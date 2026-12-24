@@ -50,7 +50,39 @@
     kb.disabled = true; m.textContent = 'Karantinadaki bildirimler yeniden deneniyor…';
     fetch('/.netlify/functions/odeme-karantina', { method: 'POST', credentials: 'same-origin', headers: { 'x-yonetim': '1' } })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (s) { if (!s.ok) throw new Error(s.j.message || 'İşlem yapılamadı.'); m.textContent = 'Karantina: ' + s.j.toplam + ' kayıt, ' + s.j.kurtarilan + ' kurtarıldı, ' + s.j.reddedilen + ' hâlâ reddediliyor.'; })
+      .then(function (s) {
+        if (!s.ok) throw new Error(s.j.message || 'İşlem yapılamadı.');
+        var t = 'Karantina: ' + s.j.toplam + ' kayıt, ' + s.j.kurtarilan + ' kurtarıldı, ' + s.j.reddedilen + ' hâlâ reddediliyor.';
+        if (s.j.temizlenen) t += ' ' + s.j.temizlenen + ' kayıt temizlendi.';
+        m.textContent = t;
+        // Kurtarılamayanlar ne, panelde tek tek görünsün; sonra elle temizlenebilsin.
+        var kap = document.getElementById('karantinaAyrinti');
+        if (kap) {
+          var kalanlar = (s.j.ayrinti || []).filter(function (x) { return x.sonuc !== 'islendi'; });
+          if (!kalanlar.length) { kap.innerHTML = ''; return; }
+          kap.innerHTML = '<div class="uyari"><b>Kurtarılamayan bildirimler</b><ul style="margin:8px 0 0;padding-left:18px">'
+            + kalanlar.map(function (x) {
+                return '<li>Sipariş <b>' + (x.siparis || '(numarasız)') + '</b> · durum: ' + (x.durum || '-')
+                  + (x.tutar ? ' · tutar: ' + (Number(x.tutar) / 100).toLocaleString('tr-TR') + ' TL' : '')
+                  + (x.test ? ' · TEST' : '') + '<br><small>Sebep: ' + x.sonuc + '</small></li>';
+              }).join('')
+            + '</ul><p style="margin:10px 0 0"><small>Bu bildirimler PayTR imzası ya da sipariş numarası geçersiz olduğu için işlenemiyor; gerçek bir ödemeye karşılık gelmiyorlar. Ödemeler listesinde eksik sipariş yoksa temizleyebilirsiniz.</small></p>'
+            + '<button class="dugme tehlike" id="karantinaTemizle">Bu ' + kalanlar.length + ' kaydı karantinadan temizle</button></div>';
+          var tb = document.getElementById('karantinaTemizle');
+          if (tb) tb.onclick = function () {
+            if (!window.confirm('Karantinadaki ' + kalanlar.length + ' kayıt kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?')) return;
+            tb.disabled = true; m.textContent = 'Karantina temizleniyor…';
+            fetch('/.netlify/functions/odeme-karantina', { method: 'POST', credentials: 'same-origin', headers: { 'x-yonetim': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ temizle: true }) })
+              .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+              .then(function (s2) {
+                if (!s2.ok) throw new Error(s2.j.message || 'Temizlenemedi.');
+                m.textContent = 'Karantina temizlendi: ' + (s2.j.temizlenen || 0) + ' kayıt silindi.';
+                kap.innerHTML = '';
+              })
+              .catch(function (e) { m.textContent = e.message; tb.disabled = false; });
+          };
+        }
+      })
       .catch(function (e) { m.textContent = e.message; })
       .then(function () { kb.disabled = false; });
   };
