@@ -43,7 +43,7 @@
     },
     {
       "ad": "Kullanım",
-      "deger": "Kenar dikişi ve kuşgözü ile asılır; ihtiyacınızı teklifte birlikte netleştiririz."
+      "deger": "Kenar dikişi, kenar katlama ve kuşgözü ile asılır; hepsini sipariş sayfasında seçip fiyatını anında görürsünüz."
     },
     {
       "ad": "Montaj",
@@ -58,7 +58,7 @@
     },
     {
       "soru": "Kenar dikişi ve kuşgözü yapıyor musunuz?",
-      "cevap": "Evet. Brandanın nereye ve nasıl asılacağını yazın; kenar dikişi, kuşgözü veya ip geçirme payını ihtiyacınıza göre teklifte birlikte netleştirelim.",
+      "cevap": "Evet. Kuşgözü, kenar katlama ve kenar dikişini sipariş sayfasında seçebilirsiniz; fiyatı anında görürsünüz. Kenar katlama metresi 150 ₺, kenar dikişi metresi 250 ₺. Farklı bir asma şekli gerekiyorsa bize yazın.",
       "acik": false
     },
     {

@@ -132,6 +132,29 @@
     "sinir_cm": 100,
     "uygun": 100,
     "uyari": 72
+   },
+   "kenar": {
+    "aciklama": "Kenar işçiliği: fiyat çevre uzunluğuna göre, metre başına.",
+    "secenekler": [
+     {
+      "kod": "yok",
+      "ad": "Kenar işçiliği yok",
+      "metre": 0,
+      "not": "Baskı düz kesilir."
+     },
+     {
+      "kod": "katlama",
+      "ad": "Kenar katlama",
+      "metre": 150,
+      "not": "Kenarlar içe katlanır; branda yırtılmaya karşı güçlenir."
+     },
+     {
+      "kod": "dikis",
+      "ad": "Kenar dikişi",
+      "metre": 250,
+      "not": "Kenarlar katlanıp dikilir; en dayanıklısı, germeli işler için."
+     }
+    ]
    }
   },
   "sticker-etiket-baski": {

@@ -73,6 +73,12 @@ __CSS__
     <p class="hint" id="olcuNot"></p>
    </section>
 
+   <section class="step" id="s-kenar" style="display:none">
+    <h2><span class="n">00</span>Kenar işçiliği</h2>
+    <div class="opts" id="kenarlar"></div>
+    <p class="hint" id="kenarNot"></p>
+   </section>
+
    <section class="step" id="s-kg" style="display:none">
     <h2><span class="n">00</span>Kuşgözü</h2>
     <div class="fields" style="grid-template-columns:minmax(0,140px) minmax(0,1fr);align-items:end">
@@ -265,6 +271,13 @@ function kgCiz(){
   pts.forEach(function(p){ var cx=pad+Math.min(Math.max(p[0]*sc,4),w-4), cy=pad+Math.min(Math.max(p[1]*sc,4),hh-4); svg+='<circle cx="'+cx+'" cy="'+cy+'" r="3.2" fill="#fff" stroke="#3E5843" stroke-width="1.4"/>'; });
   $('kgOnizleme').innerHTML=svg+'</svg><p class="hint" style="margin-top:6px">Kesikli çizgi güvenli alanı gösterir: yazı ve önemli öğeleri kenarlardan en az '+C.kusgozu.guvenli_cm+' cm içeride tutun.</p>';
 }
+if (C.kenar && C.kenar.secenekler) {
+  $('s-kenar').style.display = '';
+  $('kenarlar').innerHTML = C.kenar.secenekler.map(function(k,i){
+    return '<label class="opt"><input type="radio" name="kenar" value="'+k.kod+'"'+(i===0?' checked':'')+'><b>'+esc(k.ad)+'</b><small>'+(k.metre>0 ? P0(k.metre)+' / metre · '+esc(k.not||'') : esc(k.not||'')) +'</small></label>';
+  }).join('');
+  $('kenarlar').addEventListener('change', ciz);
+}
 if (C.kusgozu) { $('s-kg').style.display=''; $('kgOner').addEventListener('click', function(){ var en=IPLMotor.sayi($('en').value), boy=IPLMotor.sayi($('boy').value); if (en>0&&boy>0){ $('kusgozu').value=kgOneri(en,boy); ciz(); } }); }
 numarala();
 function olcuNotYaz(){ var mz=document.querySelector('input[name=malzeme]:checked'); var m=C.malzemeler.filter(function(x){return mz&&x.kod===mz.value;})[0]; var ne=(m&&m.net_en)||C.net_en;
@@ -344,7 +357,8 @@ function girdi(){
   var sk = document.querySelector('input[name=sekil]:checked');
   var sekil = sk ? sk.value : null;
   var boyV = (sekil==='yuvarlak'||sekil==='kare') ? $('en').value : $('boy').value;
-  var gg = {malzeme: mz && mz.value, laminasyon: lm ? lm.value : 'yok', sekil: sekil, en: $('en').value, boy: boyV, adet: $('adet').value, kusgozu: $('kusgozu').value};
+  var kn = document.querySelector('input[name=kenar]:checked');
+  var gg = {malzeme: mz && mz.value, laminasyon: lm ? lm.value : 'yok', sekil: sekil, en: $('en').value, boy: boyV, adet: $('adet').value, kusgozu: $('kusgozu').value, kenar: kn ? kn.value : 'yok'};
   if (YD) gg.yurtdisi = true;
   var PL = (typeof aktifParcalar === 'function') ? aktifParcalar() : [];
   if (PL.length) gg.ekParcalar = PL.map(function(p){ var t = function(v, b){ return (String(v).trim()||b).replace(/x|;/gi,''); }; return t(p.en.value,'0')+'x'+t(p.boy.value,'0')+'x'+t(p.adet.value,'0'); }).join(';');
@@ -401,6 +415,7 @@ function ciz(){
     if (k.asgariFarki > 0) h += '<div class="line"><span>En az sipariş tutarına tamamlama</span><span>'+tlK(k.asgariFarki)+'</span></div>';
     if (k.cerceve > 0) h += '<div class="line"><span>Çerçeve ('+esc(k.cerceveAd)+(g.adet>1?' × '+g.adet:'')+')</span><span>'+tlK(k.cerceve)+'</span></div>';
     if (k.kusgozu > 0) h += '<div class="line"><span>Kuşgözü ('+k.kusgozuAdet+' × '+tl0(C.kusgozu.fiyat)+')</span><span>'+tlK(k.kusgozu)+'</span></div>';
+    if (k.kenar > 0) h += '<div class="line"><span>'+esc(k.kenarAd)+' ('+String(k.kenarMetre).replace('.',',')+' m × '+tl0(k.kenarBirim)+')</span><span>'+tlK(k.kenar)+'</span></div>';
     if (k.laminasyon > 0) h += '<div class="line"><span>Laminasyon ('+tl0(Math.round(k.birimM2*(C.laminasyon.carpan-1)*100)/100)+' / m²)</span><span>'+tlK(k.laminasyon)+'</span></div>';
     if (r.yurtdisi) {
       h += IPLMotor.kampanyaSatiri(r, tl, typeof KMP_E !== 'undefined' ? KMP_E : null);

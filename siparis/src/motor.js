@@ -98,8 +98,19 @@
       if (kgAdet > kgEnFazla) return {durum: 'hata', hatalar: [{alan: 'kusgozu', mesaj: 'Bu ölçüdeki iş için en fazla ' + kgEnFazla + ' kuşgözü takılabilir (kenar uzunluğu ' + Math.round(kgCevre) + ' cm, aralarında en az 10 cm olmalı). Daha sık kuşgözü isterseniz bize yazın.'}]};
       kgBedel = kgAdet * topAdet * cfg.kusgozu.fiyat; // her parçanın her adedine aynı sayıda kuşgözü
     }
+    // Kenar işçiliği (branda): fiyat çevre uzunluğuna göre, metre başına
+    var kenar = null, kenarBedel = 0, kenarMetre = 0;
+    if (cfg.kenar && cfg.kenar.secenekler) {
+      var kkod = g.kenar || 'yok';
+      for (var ki = 0; ki < cfg.kenar.secenekler.length; ki++) if (cfg.kenar.secenekler[ki].kod === kkod) kenar = cfg.kenar.secenekler[ki];
+      if (!kenar) return {durum: 'hata', hatalar: [{alan: 'kenar', mesaj: 'Kenar işçiliği seçin.'}]};
+      if (kenar.metre > 0) {
+        tumP.forEach(function (pp) { kenarMetre += 2 * (pp.en + pp.boy) / 100 * pp.adet; });
+        kenarBedel = yuvarla(kenarMetre * kenar.metre);
+      }
+    }
     var cerBedel = cerOn;
-    var araToplam = yuvarla(baski + tamamlama + lamBedel + kgBedel + cerBedel);
+    var araToplam = yuvarla(baski + tamamlama + lamBedel + kgBedel + cerBedel + kenarBedel);
     var kmax = ('kargo_max_m2' in malz) ? malz.kargo_max_m2 : (('kargo_max_m2' in cfg) ? cfg.kargo_max_m2 : genel.kargo_max_m2); // m² sınırı üzerinde ücretsiz kargo yok, kargo ayrıca bildirilir
     var kdv = yuvarla(araToplam * genel.kdv_orani);
     return {
@@ -109,6 +120,7 @@
         m2: yuvarla(m2), m2Parca: yuvarla(m2Parca), birimM2: malz.m2,
         baski: yuvarla(baski), asgariFarki: yuvarla(tamamlama), laminasyon: yuvarla(lamBedel),
         kusgozuAdet: kgAdet * topAdet, kusgozu: yuvarla(kgBedel),
+        kenar: yuvarla(kenarBedel), kenarAd: kenar ? kenar.ad : null, kenarMetre: Math.round(kenarMetre * 10) / 10, kenarBirim: kenar ? kenar.metre : 0,
         parcalar: tumP.map(function (p) { return {en: p.en, boy: p.boy, adet: p.adet, m2: yuvarla(p.en * p.boy / 10000 * p.adet)}; }),
         cerceve: cerBedel, cerceveAd: cer ? cer.ad : null, cerceveBirim: cer ? cer.fiyat : 0
       },
@@ -394,7 +406,7 @@
   // Ürün bedeli (kargo hariç) sitede hemen ödenir; yurt dışı kargo ücreti en uygun firma bulunduktan sonra ayrıca bildirilir.
   function yurtdisiUygula(genel, r) {
     var c = genel.yurtdisi_carpan || 1.2, k = r.kalemler || {};
-    ['baski', 'asgariFarki', 'laminasyon', 'kusgozu', 'cerceve', 'birim', 'adetBasi'].forEach(function (a) { if (typeof k[a] === 'number') k[a] = yuvarla(k[a] * c); });
+    ['baski', 'asgariFarki', 'laminasyon', 'kusgozu', 'kenar', 'cerceve', 'birim', 'adetBasi'].forEach(function (a) { if (typeof k[a] === 'number') k[a] = yuvarla(k[a] * c); });
     r.araToplam = yuvarla(r.araToplam * c); r.kdv = 0; r.toplam = r.araToplam;
     r.yurtdisi = true; r.yurtdisiCarpan = c;
     r.kargoYok = false; r.kargoUcretsiz = false; r.kargoAyrica = false; r.kargoYurtdisi = true; r.kargoUcret = 0; // ürün bedeli hemen ödenir, kargo sonra
