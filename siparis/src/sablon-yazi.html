@@ -173,6 +173,23 @@ function mod(){ return document.querySelector('input[name=mod]:checked').value; 
 function renk(){ var r=document.querySelector('input[name=renk]:checked'); return C.renkler.filter(function(x){return x.kod===r.value;})[0]; }
 
 // Sitede yazılan metnin ölçüsünü fonttan hesapla
+// Seçilen yazı tipinde bulunmayan karakterler: tarayıcı başka bir yazı tipine düşer,
+// kesim dosyası müşterinin gördüğünden farklı çıkar. İki farklı yedekle ölçüp karşılaştırıyoruz:
+// genişlikler farklıysa karakter hedef yazı tipinde yok demektir.
+var _OLC2 = (function(){ try { return document.createElement('canvas').getContext('2d'); } catch(e){ return null; } })();
+function eksikGlifler(metin, font){
+  if (!_OLC2) return [];
+  var eksik = [], gorulen = {}, i, ch;
+  for (i = 0; i < metin.length; i++) {
+    ch = metin[i];
+    if (!ch.trim() || gorulen[ch]) continue;
+    gorulen[ch] = 1;
+    _OLC2.font = '100px "' + font + '", serif';      var a1 = _OLC2.measureText(ch).width;
+    _OLC2.font = '100px "' + font + '", monospace';  var a2 = _OLC2.measureText(ch).width;
+    if (Math.abs(a1 - a2) > 0.5) eksik.push(ch);
+  }
+  return eksik;
+}
 function olcYaz(){
   var metin = $('metin').value.replace(/\s+$/,''), harf = IPLMotor.sayi($('harfYaz').value);
   var font = document.querySelector('input[name=font]:checked').value;
@@ -250,6 +267,16 @@ function ciz(){
     if (g._o) { $('oEn').textContent=sy(g._o.en)+' cm'; $('oBoy').textContent=sy(g._o.boy)+' cm'; $('oHarf').textContent=sy(g._o.harf)+' cm'; }
   }
   var dolu = m==='yaz' ? !!g._o : ($('en').value+$('boy').value+$('harf').value).trim()!=='';
+  // yazı tipinde olmayan karakter varsa fiyat verme: kesim dosyası ekranda görünenden farklı çıkar
+  if (m==='yaz' && g._o) {
+    var _eks = eksikGlifler($('metin').value, g._o.font);
+    if (_eks.length) {
+      $('yazErr').textContent = 'Seçtiğiniz yazı tipinde şu karakterler yok: ' + _eks.join(' ') + ' . Bunlar kesimde yanlış çıkar. Başka bir yazı tipi seçin, bu karakterleri çıkarın ya da WhatsApp\'tan bize yazın.';
+      $('mTop').textContent = '—';
+      $('ozet').innerHTML = '<div class="msg bad" style="margin-top:0">Seçtiğiniz yazı tipinde bulunmayan karakterler var: ' + esc(_eks.join(' ')) + '</div><a class="btn ghost" href="' + WA + encodeURIComponent('Merhaba, folyo yazı kesim için teklif almak istiyorum. Yazımda özel karakterler var: ' + $('metin').value) + '" target="_blank" rel="noopener">WhatsApp\'tan fiyat isteyin</a>';
+      return;
+    }
+  }
   if (r.durum==='hata') {
     if (dolu) {
       r.hatalar.forEach(function(e){ if ($(e.alan)) $(e.alan).setAttribute('aria-invalid','true'); });
