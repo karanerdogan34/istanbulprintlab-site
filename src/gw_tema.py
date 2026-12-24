@@ -97,6 +97,7 @@ body.uf .gw-404 p{margin:0 0 18px}
 body.uf .gw-404 a{color:#3E5843;text-decoration:underline;text-underline-offset:3px}
 body.uf .gw-ara-btn{position:relative}
 @media (max-width:999.98px){body.uf .gw-ara-btn{position:absolute;left:64px;top:50%;transform:translateY(-50%)}}
+@media (max-width:460px){body.uf .gw-ara-btn{left:8px}}  /* dar ekranda ortadaki logoya binmesin */
 body.uf .gw-ara{position:fixed;inset:0;z-index:120;display:none}
 body.uf .gw-ara.acik{display:block}
 body.uf .gw-ara-kar{position:absolute;inset:0;background:rgba(0,0,0,.3)}

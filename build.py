@@ -87,6 +87,9 @@ def baslangic_fiyati(u):
         p = u['paketler'][0]
         return '%s + KDV\'den' % _tl(min(v for k, v in p.items() if k in ('tek', 'cift')))
     if t == 'hazir':  # hazır ürün (yönlendirme levhası, bayrak tabela): adet fiyatı
+        ol = [o.get('birim') for o in (u.get('olculer') or []) if o.get('birim')]
+        if ol:  # tek sayfada birden çok ölçü: en küçük fiyattan başlar
+            return "%s'den + KDV / adet" % _tl(min(ol))
         return '%s + KDV / adet' % _tl(u.get('birim') or 0)
     if t == 'sabit':  # roll-up: birim fiyat content/fiyatlar.json'dan (telefondan değişir)
         return '%s + KDV / adet' % _tl(js('content/fiyatlar.json').get(u.get('fiyat_anahtar'), u.get('birim') or 0))
@@ -308,6 +311,15 @@ def hazir_urunler():
                '<div class="conf">\n<div><span class="tag">%s</span>\n<h1 style="margin-top:8px">%s</h1>\n<p class="lead" style="margin-top:10px;max-width:760px">%s</p></div>\n%s\n'
                '<div class="sp-cerceve"><iframe data-sp src="/siparis/%s/?gomulu=1" title="Seçin ve sipariş verin"></iframe><noscript><p><a class="btn" href="/siparis/%s/">Sipariş ver</a></p></noscript></div>\n'
                '</div>\n</section>') % (E(u['ad']), cizim, E(u['ad']), E(HAZIR_GRUP_TEKIL.get(u.get('grup'), 'Hazır ürün')), E(u['ad']), E(u.get('aciklama', '')), HAZIR_CSS, kod, kod)
+        try:
+            _d = js('content/sayfalar/%s.json' % kod)
+        except Exception:
+            _d = {}
+        _sss = [x for x in (_d.get('sss') or []) if x.get('soru') and x.get('cevap')]
+        if _sss:  # G&W ürün sayfalarındaki gibi soru-cevap bölümü; FAQPage şeması sss_html_semasi() ile kurulur
+            ana += ('\n<section class="wrap" data-sss style="padding-top:8px;padding-bottom:48px">\n<h2>Sık sorulanlar</h2>\n%s\n</section>'
+                    % ''.join('<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>'
+                              % (E(x['soru']), E(x['cevap'])) for x in _sss))
         yaz('%s/%s/index.html' % (DIST, kod), kabuk(sablon, '/%s/' % kod, '%s | IstanbulPrintLab' % u['ad'],
             (lambda d: d if len(d) <= 160 else '%s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % u['ad'])('%s: %s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % (u['ad'], u.get('olcu', ''))), u['ad'], ana))
         n += 1
@@ -630,7 +642,15 @@ def vakalar():
     yaz('%s/sitemap.xml' % DIST, sm)
     # Silinen (ya da adı değişen) her vaka sayfası, geçmişte yayınlanmış olsun olmasın, proje bölümüne yönlenir.
     # Netlify bu kuralı yalnızca o adreste dosya yoksa uygular; mevcut vaka sayfaları etkilenmez.
-    yaz('%s/_redirects' % DIST, yonlendir + oku('%s/_redirects' % DIST).rstrip('\n') + '\n/projeler/*  /#projeler  301\n')
+    # 60 cm yuvarlak bayrak tabela artık 40 cm sayfasında ölçü seçeneği; eski adresler oraya yönlenir
+    import diller as _d
+    birlesen = ('/yuvarlak-bayrak-tabela-60/  /yuvarlak-bayrak-tabela-40/  301\n'
+                '/siparis/yuvarlak-bayrak-tabela-60/  /siparis/yuvarlak-bayrak-tabela-40/  301\n'
+                + ''.join('/%s/round-blade-sign-60cm/  /%s/round-blade-sign-40cm/  301\n' % (d, d)
+                          for d in ['en'] + list(_d.DILLER))
+                + ''.join('/%s/siparis/yuvarlak-bayrak-tabela-60/  /%s/siparis/yuvarlak-bayrak-tabela-40/  301\n' % (d, d)
+                          for d in ['en'] + list(_d.DILLER)))
+    yaz('%s/_redirects' % DIST, yonlendir + birlesen + oku('%s/_redirects' % DIST).rstrip('\n') + '\n/projeler/*  /#projeler  301\n')
 
 
 def ic_baglanti_kontrol():
@@ -1179,14 +1199,71 @@ def sss_html_semasi():
         m = re.search(r'<section[^>]*\sdata-sss[^>]*>(.*?)</section>', s, re.S)
         if not m or '"FAQPage"' in s:
             continue
-        temiz = lambda t: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))).strip()
-        L = [(temiz(q), temiz(a)) for q, a in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', m.group(1), re.S)]
+        art = re.compile(r'<span class="plus"[^>]*>.*?</span>', re.S)
+        temiz = lambda t: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', art.sub('', t)))).strip()
+        # h3+p (panel sayfaları) ya da details/summary+p (ürün sayfaları) ikilileri
+        ikili = re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', m.group(1), re.S) \
+            or re.findall(r'<summary[^>]*>(.*?)</summary>\s*<p[^>]*>(.*?)</p>', m.group(1), re.S)
+        L = [(temiz(q), temiz(a)) for q, a in ikili]
         if not L:
             continue
         sema = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'tr',
                 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in L]}
         s = s.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(sema, ensure_ascii=False), 1)
         open(f, 'w', encoding='utf-8').write(s); n += 1
+    return n
+
+
+def koleksiyon_hreflang():
+    """Koleksiyon sayfaları (baski / hazir-urunler / tum-urunler ve yabancı karşılıkları) dil bağlantıları
+    yazıldıktan sonra üretiliyor; hreflang kümesi burada kurulur (önceden yabancı sayfalarda yalnız tr vardı)."""
+    import gw_dil as GW
+    n = 0
+    for tr, yol in GW.KOLEKSIYON.items():
+        sayfalar = [('tr', '/%s/' % tr)] + [(d, '/%s/%s/' % (d, yol)) for d in GW.DILLER]
+        sayfalar = [(d, u) for d, u in sayfalar if os.path.exists('%s%sindex.html' % (DIST, u))]
+        if len(sayfalar) < 2:
+            continue
+        kume = ''.join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (d, SITE, u) for d, u in sayfalar)
+        kume += '<link rel="alternate" hreflang="x-default" href="%s/%s/">\n' % (SITE, tr)
+        for _d, u in sayfalar:
+            f = '%s%sindex.html' % (DIST, u)
+            s = open(f, encoding='utf-8').read()
+            s = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', '', s)
+            s = s.replace('</head>', kume + '</head>', 1)
+            open(f, 'w', encoding='utf-8').write(s); n += 1
+    return n
+
+
+def yabanci_sss_semasi():
+    """Yabancı sayfalardaki FAQPage şemasını, çeviri bittikten sonra sayfanın kendi görünen metninden yeniden kurar.
+    (Şema Türkçe kopyalanıyordu; Google'ın şartı şema ile görünen metnin birebir aynı olması.)"""
+    DIL = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur')
+    art = re.compile(r'<span class="plus"[^>]*>.*?</span>', re.S)
+    temiz = lambda t: html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', art.sub('', t)))).strip()
+    n = 0
+    for dil in DIL:
+        for f in glob.glob('%s/%s/*/index.html' % (DIST, dil)) + glob.glob('%s/%s/index.html' % (DIST, dil)):
+            s = open(f, encoding='utf-8').read()
+            if '"FAQPage"' not in s:
+                continue
+            m = re.search(r'<section[^>]*\sdata-sss[^>]*>(.*?)</section>', s, re.S)
+            if not m:  # metni zaten çevrilmiş şema: yalnız dil alanını düzelt
+                d = s.replace('"@type": "FAQPage", "inLanguage": "tr"', '"@type": "FAQPage", "inLanguage": "%s"' % dil)
+                if d != s:
+                    open(f, 'w', encoding='utf-8').write(d); n += 1
+                continue
+            ikili = re.findall(r'<summary[^>]*>(.*?)</summary>\s*<p[^>]*>(.*?)</p>', m.group(1), re.S)
+            L = [(temiz(q), temiz(a)) for q, a in ikili]
+            if not L:
+                continue
+            sema = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': dil,
+                    'mainEntity': [{'@type': 'Question', 'name': q,
+                                    'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in L]}
+            yeni = '<script type="application/ld+json">%s</script>' % json.dumps(sema, ensure_ascii=False)
+            s = re.sub(r'<script type="application/ld\+json">[^<]*?"FAQPage".*?</script>', lambda _: yeni, s, count=1, flags=re.S)
+            open(f, 'w', encoding='utf-8').write(s)
+            n += 1
     return n
 
 
@@ -1375,6 +1452,8 @@ def main():
     import sade_gorunum
     print('Sade görünüm (noktalı diziler, etiketler, çizgili kutular) uygulanan sayfa:', sade_gorunum.uygula(DIST))
     print('Yabancı ekran okuyucu etiketi çevrilen sayfa:', gw_dil.etiketleri_cevir(DIST))
+    print('Yabancı FAQPage şeması kendi dilinde:', yabanci_sss_semasi())
+    print('Yabancı koleksiyon sayfası hreflang:', koleksiyon_hreflang())
     print('Yabancı dil arama dizinleri:', arama.dizin_yaz_yabanci(DIST))  # yabancı sayfalar bittikten sonra okunur
     print('Tabela sayfalarında teklif formu ürünü:', tabela_formu())
     diller.isletme_sema(DIST)

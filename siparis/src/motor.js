@@ -178,7 +178,14 @@
     var adet = sayi(g.adet);
     if (!(adet >= 1) || Math.floor(adet) !== adet) return {durum: 'hata', hatalar: [{alan: 'adet', mesaj: 'Adet 1 veya daha büyük bir tam sayı olmalı.'}]};
     if (cfg.max_adet && adet > cfg.max_adet) return {durum: 'teklif', mesaj: cfg.max_adet + ' adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp\'tan yazın, fiyatı size iletelim.'};
-    var birim = cfg.birim, baski = yuvarla(birim * adet);
+    var birim = cfg.birim;
+    if (cfg.olculer && cfg.olculer.length) {  // tek sayfada birden çok ölçü: fiyat seçilen ölçüden gelir
+      var sec = null;
+      for (var oi = 0; oi < cfg.olculer.length; oi++) if (cfg.olculer[oi].ad === g.olcuSec) sec = cfg.olculer[oi];
+      if (!sec) return {durum: 'hata', hatalar: [{alan: 'olculer', mesaj: 'Ölçü seçin.'}]};
+      birim = sec.birim;
+    }
+    var baski = yuvarla(birim * adet);
     if (!(birim > 0)) return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Fiyat tanımlı değil.'}]};
     var tamamlama = baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0;
     var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani);

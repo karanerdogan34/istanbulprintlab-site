@@ -1,17 +1,38 @@
 {
-  "yol": "yuvarlak-isikli-bayrak-tabela-orta",
-  "seo_baslik": "Yuvarlak ışıklı bayrak tabela – orta | IstanbulPrintLab",
-  "seo_aciklama": "Yuvarlak ışıklı bayrak tabela – orta. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
-  "etiket": "Işıklı bayrak tabela",
-  "baslik": "Yuvarlak ışıklı bayrak tabela – orta",
-  "giris": "Ø60 cm, 10 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-  "neden": [],
-  "fotolar": [
-    {
-      "gorsel": "/img/urun/hazir/yuvarlak-isikli-bayrak-tabela-orta-1200.webp",
-      "aciklama": "Yuvarlak ışıklı bayrak tabela – orta"
-    }
-  ],
-  "ozellikler": [],
-  "sss": []
+ "yol": "yuvarlak-isikli-bayrak-tabela-orta",
+ "seo_baslik": "Yuvarlak ışıklı bayrak tabela – orta | IstanbulPrintLab",
+ "seo_aciklama": "Yuvarlak ışıklı bayrak tabela – orta. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "etiket": "Işıklı bayrak tabela",
+ "baslik": "Yuvarlak ışıklı bayrak tabela – orta",
+ "giris": "Ø60 cm, 10 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "neden": [],
+ "fotolar": [
+  {
+   "gorsel": "/img/urun/hazir/yuvarlak-isikli-bayrak-tabela-orta-1200.webp",
+   "aciklama": "Yuvarlak ışıklı bayrak tabela – orta"
+  }
+ ],
+ "ozellikler": [],
+ "sss": [
+  {
+   "soru": "Ne işe yarar?",
+   "cevap": "Duvara dik takılan, içten LED aydınlatmalı tabeladır. Akşam ve kapalı havada da okunur; caddede iki yönden görünür."
+  },
+  {
+   "soru": "Elektrik bağlantısı nasıl yapılıyor?",
+   "cevap": "12 V ile çalışır; dimmer ve 6 m kablo kutudan çıkar. Montajı ve elektrik bağlantısını bir elektrikçiye yaptırmanızı öneririz."
+  },
+  {
+   "soru": "Nasıl monte edilir?",
+   "cevap": "Duvar braketi vidalanır, tabela brakete takılır. Yüksek bir cepheye ya da rüzgâr alan bir yere takılacaksa montajı bir ustaya yaptırmanızı öneririz."
+  },
+  {
+   "soru": "Belediyeden izin gerekir mi?",
+   "cevap": "Cepheden dışarı çıkan tabelalar için çoğu belediyede izin ve ilan-reklam vergisi gerekir. Kurallar ilçeden ilçeye değiştiği için bağlı olduğunuz belediyeye sormanız gerekir."
+  },
+  {
+   "soru": "İki yüzü de basılı mı?",
+   "cevap": "Seçtiğiniz yazı, sembol veya logo iki yüze de basılır; iki yönden de okunur."
+  }
+ ]
 }

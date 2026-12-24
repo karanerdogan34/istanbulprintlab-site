@@ -1,17 +1,30 @@
 {
-  "yol": "dikey-yonlendirme-levhasi",
-  "seo_baslik": "Dikey yönlendirme levhası | IstanbulPrintLab",
-  "seo_aciklama": "Dikey yönlendirme levhası: 14,5×44 cm, 5 cm delikli bağlantı kulağı, 1 kg. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
-  "etiket": "Yönlendirme levhası",
-  "baslik": "Dikey yönlendirme levhası",
-  "giris": "14,5×44 cm, 5 cm delikli bağlantı kulağı, 1 kg. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-  "neden": [],
-  "fotolar": [
-    {
-      "gorsel": "/img/urun/hazir/dikey-yonlendirme-levhasi-1200.webp",
-      "aciklama": "Dikey yönlendirme levhası"
-    }
-  ],
-  "ozellikler": [],
-  "sss": []
+ "yol": "dikey-yonlendirme-levhasi",
+ "seo_baslik": "Dikey yönlendirme levhası | IstanbulPrintLab",
+ "seo_aciklama": "Dikey yönlendirme levhası: 14,5×44 cm, 5 cm delikli bağlantı kulağı, 1 kg. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "etiket": "Yönlendirme levhası",
+ "baslik": "Dikey yönlendirme levhası",
+ "giris": "14,5×44 cm, 5 cm delikli bağlantı kulağı, 1 kg. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "neden": [],
+ "fotolar": [
+  {
+   "gorsel": "/img/urun/hazir/dikey-yonlendirme-levhasi-1200.webp",
+   "aciklama": "Dikey yönlendirme levhası"
+  }
+ ],
+ "ozellikler": [],
+ "sss": [
+  {
+   "soru": "Ne işe yarar?",
+   "cevap": "Kapı, oda, kat ve koridorlarda yön ve isim göstermek için kullanılır. Otel, ofis, hastane, okul ve mağazalarda yaygındır."
+  },
+  {
+   "soru": "Nasıl takılır?",
+   "cevap": "Levhanın üstünde 5 cm'lik delikli bağlantı kulağı vardır; kulak duvara ya da kapı üstüne vidalanır, levha duvardan dik durur ve iki yönden okunur. Ahşap vidaları kutudan çıkar; duvarınız beton veya tuğlaysa zemine uygun dübeli ayrıca almanız gerekir."
+  },
+  {
+   "soru": "İki yüzü de basılı mı?",
+   "cevap": "Seçtiğiniz yazı, sembol veya logo iki yüze de basılır; iki yönden de okunur."
+  }
+ ]
 }

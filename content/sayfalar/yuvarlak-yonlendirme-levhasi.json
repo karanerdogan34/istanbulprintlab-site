@@ -1,17 +1,30 @@
 {
-  "yol": "yuvarlak-yonlendirme-levhasi",
-  "seo_baslik": "Yuvarlak yönlendirme levhası | IstanbulPrintLab",
-  "seo_aciklama": "Yuvarlak yönlendirme levhası: Ø28 cm, 5 cm delikli bağlantı kulağı. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
-  "etiket": "Yönlendirme levhası",
-  "baslik": "Yuvarlak yönlendirme levhası",
-  "giris": "Ø28 cm, 5 cm delikli bağlantı kulağı. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-  "neden": [],
-  "fotolar": [
-    {
-      "gorsel": "/img/urun/hazir/yuvarlak-yonlendirme-levhasi-1200.webp",
-      "aciklama": "Yuvarlak yönlendirme levhası"
-    }
-  ],
-  "ozellikler": [],
-  "sss": []
+ "yol": "yuvarlak-yonlendirme-levhasi",
+ "seo_baslik": "Yuvarlak yönlendirme levhası | IstanbulPrintLab",
+ "seo_aciklama": "Yuvarlak yönlendirme levhası: Ø28 cm, 5 cm delikli bağlantı kulağı. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "etiket": "Yönlendirme levhası",
+ "baslik": "Yuvarlak yönlendirme levhası",
+ "giris": "Ø28 cm, 5 cm delikli bağlantı kulağı. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "neden": [],
+ "fotolar": [
+  {
+   "gorsel": "/img/urun/hazir/yuvarlak-yonlendirme-levhasi-1200.webp",
+   "aciklama": "Yuvarlak yönlendirme levhası"
+  }
+ ],
+ "ozellikler": [],
+ "sss": [
+  {
+   "soru": "Ne işe yarar?",
+   "cevap": "Kapı, oda, kat ve koridorlarda yön ve isim göstermek için kullanılır. Otel, ofis, hastane, okul ve mağazalarda yaygındır."
+  },
+  {
+   "soru": "Nasıl takılır?",
+   "cevap": "Levhanın üstünde 5 cm'lik delikli bağlantı kulağı vardır; kulak duvara ya da kapı üstüne vidalanır, levha duvardan dik durur ve iki yönden okunur. Ahşap vidaları kutudan çıkar; duvarınız beton veya tuğlaysa zemine uygun dübeli ayrıca almanız gerekir."
+  },
+  {
+   "soru": "İki yüzü de basılı mı?",
+   "cevap": "Seçtiğiniz yazı, sembol veya logo iki yüze de basılır; iki yönden de okunur."
+  }
+ ]
 }

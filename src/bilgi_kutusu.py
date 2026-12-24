@@ -42,6 +42,9 @@ def _satirlar(k, u, G):
         malz = ['400 gr Avrupa dökme branda, alüminyum mekanizma ve taşıma çantası']
         olcu = '%d × %d cm' % (u['en'], u['boy'])
         kargo = 'Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz'
+    elif t == 'hazir':  # hazır tabelalar 3 iş gününde kargoda; genel baskı süresi geçerli değil
+        olcu = u.get('olcu')
+        kargo = 'Onaydan sonra 3 iş gününde kargoda'
     elif t == 'davetiye':
         malz = ['350 gr mat kuşe, selefonlu']
         olcu = '13 × 18 cm'
@@ -52,7 +55,7 @@ def _satirlar(k, u, G):
 def anahtarlar():
     """Çeviri için gereken TR metinleri."""
     F = json.load(open('siparis/src/fiyatlar.json'))
-    G = F['genel']; S = list(ETIKET) + ['KDV hariç']
+    G = F['genel']; S = list(ETIKET) + ['KDV hariç', 'KDV dahil']
     for k, u in F['urunler'].items():
         m, o, kg = _satirlar(k, u, G)
         for x in m + [o, kg]:
@@ -79,10 +82,10 @@ def ekle(dist):
         if olcu:
             sat.append((ETIKET[2], '<span>%s</span>' % E(olcu)))
         sat.append((ETIKET[3], '<span>%s</span>' % E(kargo)))
-        sat.append((ETIKET[4], '<span>KDV hariç</span>'))
+        sat.append((ETIKET[4], '<span>%s</span>' % ('KDV dahil' if u['tur'] == 'hazir' else 'KDV hariç')))  # hazır ürün fiyatları sayfada KDV dahil yazıyor
         if u['tur'] == 'kartvizit':  # kartvizitte asgari tutar değil, en az paket adedi geçerli
             sat.append((ETIKET[5], '<span>%d adet</span>' % min(x['adet'] for x in u['paketler'])))
-        elif u['tur'] not in ('davetiye', 'sabit'):
+        elif u['tur'] not in ('davetiye', 'sabit', 'hazir'):  # hazır üründe asgari baskı tutarı geçerli değil
             sat.append((ETIKET[5], '<span data-asgari></span>'))
         kutu = ('<dl class="bk" id="bilgiKutu" aria-label="%s">' % E(ETIKET[0])
                 + ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(a), b) for a, b in sat) + '</dl>'

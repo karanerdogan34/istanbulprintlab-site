@@ -1,17 +1,38 @@
 {
-  "yol": "kup-isikli-bayrak-tabela",
-  "seo_baslik": "Küp ışıklı bayrak tabela | IstanbulPrintLab",
-  "seo_aciklama": "Küp ışıklı bayrak tabela. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
-  "etiket": "Işıklı bayrak tabela",
-  "baslik": "Küp ışıklı bayrak tabela",
-  "giris": "20×20 cm, duvardan 42 cm, 5 yüzü baskılı, 12 V, dimmer dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-  "neden": [],
-  "fotolar": [
-    {
-      "gorsel": "/img/urun/hazir/kup-isikli-bayrak-tabela-1200.webp",
-      "aciklama": "Küp ışıklı bayrak tabela"
-    }
-  ],
-  "ozellikler": [],
-  "sss": []
+ "yol": "kup-isikli-bayrak-tabela",
+ "seo_baslik": "Küp ışıklı bayrak tabela | IstanbulPrintLab",
+ "seo_aciklama": "Küp ışıklı bayrak tabela. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "etiket": "Işıklı bayrak tabela",
+ "baslik": "Küp ışıklı bayrak tabela",
+ "giris": "20×20 cm, duvardan 42 cm, 5 yüzü baskılı, 12 V, dimmer dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "neden": [],
+ "fotolar": [
+  {
+   "gorsel": "/img/urun/hazir/kup-isikli-bayrak-tabela-1200.webp",
+   "aciklama": "Küp ışıklı bayrak tabela"
+  }
+ ],
+ "ozellikler": [],
+ "sss": [
+  {
+   "soru": "Ne işe yarar?",
+   "cevap": "Duvara dik takılan, içten LED aydınlatmalı tabeladır. Akşam ve kapalı havada da okunur; caddede iki yönden görünür."
+  },
+  {
+   "soru": "Elektrik bağlantısı nasıl yapılıyor?",
+   "cevap": "Trafosu tabelanın içindedir; 2 m kablosuyla gelir, fişi takıp çalıştırabilirsiniz. Elektrik tesisatına bağlanacaksa bağlantıyı bir elektrikçiye yaptırmanızı öneririz."
+  },
+  {
+   "soru": "Nasıl monte edilir?",
+   "cevap": "Duvar braketi vidalanır, tabela brakete takılır. Yüksek bir cepheye ya da rüzgâr alan bir yere takılacaksa montajı bir ustaya yaptırmanızı öneririz."
+  },
+  {
+   "soru": "Belediyeden izin gerekir mi?",
+   "cevap": "Cepheden dışarı çıkan tabelalar için çoğu belediyede izin ve ilan-reklam vergisi gerekir. Kurallar ilçeden ilçeye değiştiği için bağlı olduğunuz belediyeye sormanız gerekir."
+  },
+  {
+   "soru": "Kaç yüzü basılı?",
+   "cevap": "İki yüzü basılı olarak gönderilir. İsterseniz 4 ya da 5 yüzü de basabiliriz; sipariş öncesinde WhatsApp'tan (+90 532 523 73 64) yazın."
+  }
+ ]
 }

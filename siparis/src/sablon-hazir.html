@@ -27,12 +27,17 @@ __CSS__
  <div class="layout">
   <form id="f" novalidate>
    <section class="step">
-    <h2><span class="n">01</span>Renk</h2>
+    <h2><span class="n">01</span>Ölçü</h2>
+    <div class="opts" id="olculer"></div>
+   </section>
+
+   <section class="step" id="renkAdimi">
+    <h2><span class="n">02</span>Renk</h2>
     <div class="opts" id="renkler"></div>
    </section>
 
    <section class="step">
-    <h2><span class="n">02</span>Üzerinde ne yazsın?</h2>
+    <h2><span class="n">03</span>Üzerinde ne yazsın?</h2>
     <div class="opts" id="icerikler">
      <label class="opt"><input type="radio" name="icerik" value="wc-kadin"><b>WC kadın</b><small>Kadın sembolü</small></label>
      <label class="opt"><input type="radio" name="icerik" value="wc-erkek"><b>WC erkek</b><small>Erkek sembolü</small></label>
@@ -55,7 +60,7 @@ __CSS__
    </section>
 
    <section class="step">
-    <h2><span class="n">03</span>Adet</h2>
+    <h2><span class="n">04</span>Adet</h2>
     <div class="fields">
      <label class="f"><span>Adet</span><input id="adet" inputmode="numeric" autocomplete="off" value="1"></label>
     </div>
@@ -64,7 +69,7 @@ __CSS__
    </section>
 
    <section class="step">
-    <h2><span class="n">04</span>Onay</h2>
+    <h2><span class="n">05</span>Onay</h2>
     <label class="chk"><input type="checkbox" id="onay"><span>Seçtiğim ürünü, rengi ve üzerindeki yazıyı kontrol edip onaylıyorum. Ekran ile ürün arasında minimal renk farklılıkları olabileceğini biliyorum.</span></label>
    </section>
    <section class="step" id="s-ulke" style="display:none">
@@ -124,16 +129,24 @@ var _girdiTR = girdi; girdi = function(){ var g = _girdiTR.apply(this, arguments
 document.addEventListener('DOMContentLoaded', function(){});
 var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 
-var chips = [{t: P0(C.birim)+' / adet', ink:true}].concat((C.chips||[]).map(function(t){return {t:t};}));
+var EN_UCUZ = (C.olculer||[]).reduce(function(a,o){return a===null||o.birim<a?o.birim:a;}, null);
+var chips = [{t: (EN_UCUZ!==null ? P0(EN_UCUZ)+'\u2019den / adet' : P0(C.birim)+' / adet'), ink:true}].concat((C.chips||[]).map(function(t){return {t:t};}));
 function chipsYaz(){ $('chips').innerHTML = chips.map(function(c){return '<span class="chip'+(c.ink?' ink':'')+'">'+esc(c.t)+'</span>';}).join(''); }
 chipsYaz();
 $('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');
+var OLCULER = C.olculer || [];
+if (OLCULER.length) {
+  $('olculer').innerHTML = OLCULER.map(function(o,i){return '<label class="opt"><input type="radio" name="olcuSec" value="'+esc(o.ad)+'"'+(i===0?' checked':'')+'><b>'+esc(o.ad)+'</b><small>'+esc(P0(o.birim))+'</small></label>';}).join('');
+} else {  // tek ölçülü üründe ölçü adımı yok, numaralar bir geri kayar
+  var ad1 = $('olculer').closest('.step'); if (ad1) ad1.style.display = 'none';
+  [].forEach.call(document.querySelectorAll('.step .n'), function(e){ var n = parseInt(e.textContent,10); if (n>=2 && n<=5) e.textContent = '0'+(n-1); });
+}
 $('renkler').innerHTML = (C.renkler||[]).map(function(r,i){return '<label class="opt"><input type="radio" name="renk" value="'+esc(r)+'"'+(i===0?' checked':'')+'><b>'+esc(r)+'</b></label>';}).join('');
-$('olcuNot').textContent = 'Ölçü: '+C.olcu+'. '+C.max_adet+' adetten fazlası için bize WhatsApp\'tan yazın.';
+$('olcuNot').textContent = (OLCULER.length ? '' : 'Ölçü: '+C.olcu+'. ')+C.max_adet+' adetten fazlası için bize WhatsApp\'tan yazın.';
 
 var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz});
 function secili(ad){ var e = document.querySelector('input[name='+ad+']:checked'); return e ? e.value : ''; }
-function girdi(){ return {adet: $('adet').value, renk: secili('renk'), icerik: secili('icerik'), yazi: $('yazi').value.trim()}; }
+function girdi(){ return {adet: $('adet').value, olcuSec: OLCULER.length ? secili('olcuSec') : '', renk: secili('renk'), icerik: secili('icerik'), yazi: $('yazi').value.trim()}; }
 // içerik hazır mı: sembolde hemen, numara/yazıda yazı girilince, logoda dosya okununca
 function icerikHazir(g){ if (!g.icerik) return false; if (g.icerik==='numara'||g.icerik==='yazi') return g.yazi.length>0; if (g.icerik==='logo') return !!(ctl.bilgi && !ctl.bekliyor); return true; }
 
@@ -157,6 +170,7 @@ function ciz(){
   } else {
     var k = r.kalemler, ic = document.querySelector('input[name=icerik]:checked');
     h += '<div class="line"><span>'+esc(C.ad)+'</span><span>'+esc(g.adet)+' adet</span></div>';
+    if (g.olcuSec) h += '<div class="line"><span>Ölçü</span><span>'+esc(g.olcuSec)+'</span></div>';
     if (g.renk) h += '<div class="line"><span>Renk</span><span>'+esc(g.renk)+'</span></div>';
     if (ic) h += '<div class="line"><span>Üzerinde</span><span>'+esc(yz && g.yazi ? g.yazi : ic.closest('label').querySelector('b').textContent)+'</span></div>';
     h += '<div class="line"><span>Birim fiyat</span><span>'+tlK(k.birim)+'</span></div>';

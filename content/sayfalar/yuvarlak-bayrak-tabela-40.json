@@ -1,17 +1,50 @@
 {
-  "yol": "yuvarlak-bayrak-tabela-40",
-  "seo_baslik": "Yuvarlak bayrak tabela 40 cm | IstanbulPrintLab",
-  "seo_aciklama": "Yuvarlak bayrak tabela 40 cm: Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
-  "etiket": "Bayrak tabela",
-  "baslik": "Yuvarlak bayrak tabela 40 cm",
-  "giris": "Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-  "neden": [],
-  "fotolar": [
-    {
-      "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-1200.webp",
-      "aciklama": "Yuvarlak bayrak tabela 40 cm"
-    }
-  ],
-  "ozellikler": [],
-  "sss": []
+ "yol": "yuvarlak-bayrak-tabela-40",
+ "seo_baslik": "Yuvarlak bayrak tabela | IstanbulPrintLab",
+ "seo_aciklama": "Yuvarlak bayrak tabela, Ø40 ve Ø60 cm: toz boyalı alüminyum, iki yüzü baskılı, ahşap vidaları dahil. Ölçüyü ve rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "etiket": "Bayrak tabela",
+ "baslik": "Yuvarlak bayrak tabela",
+ "giris": "İki ölçü: Ø40 cm (duvardan 54,5 cm, 3,2 kg) ve Ø60 cm (duvardan 76 cm, 8,7 kg); ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Ölçüyü, rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "neden": [],
+ "fotolar": [
+  {
+   "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-1200.webp",
+   "aciklama": "Yuvarlak bayrak tabela 40 cm, dükkân cephesine takılırken"
+  },
+  {
+   "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-2-1200.webp",
+   "aciklama": "Beyaz yuvarlak bayrak tabela, duvara takılı"
+  },
+  {
+   "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-3-1200.webp",
+   "aciklama": "Tabelanın yan görünüşü: toz boyalı alüminyum gövde ve duvar braketi"
+  },
+  {
+   "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-4-1200.webp",
+   "aciklama": "Kutusundan çıkan set: tabela, braket ve ahşap vidaları"
+  },
+  {
+   "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-5-1200.webp",
+   "aciklama": "Bina cephesinde yuvarlak bayrak tabela"
+  }
+ ],
+ "ozellikler": [],
+ "sss": [
+  {
+   "soru": "Ne işe yarar?",
+   "cevap": "Duvara dik takılır, cepheden dışarı çıkar. Cepheye paralel tabelayı yalnız karşıdan gelen görür; bayrak tabelayı caddede yürüyen de uzaktan görür."
+  },
+  {
+   "soru": "Nasıl monte edilir?",
+   "cevap": "Duvar braketi vidalanır, tabela brakete takılır. Braket ve ahşap vidaları kutudan çıkar; duvarınız beton veya tuğlaysa zemine uygun dübeli ayrıca almanız gerekir. Yüksek bir cepheye ya da rüzgâr alan bir yere takılacaksa montajı bir ustaya yaptırmanızı öneririz."
+  },
+  {
+   "soru": "Belediyeden izin gerekir mi?",
+   "cevap": "Cepheden dışarı çıkan tabelalar için çoğu belediyede izin ve ilan-reklam vergisi gerekir. Kurallar ilçeden ilçeye değiştiği için bağlı olduğunuz belediyeye sormanız gerekir."
+  },
+  {
+   "soru": "İki yüzü de basılı mı?",
+   "cevap": "Seçtiğiniz yazı, sembol veya logo iki yüze de basılır; iki yönden de okunur."
+  }
+ ]
 }
