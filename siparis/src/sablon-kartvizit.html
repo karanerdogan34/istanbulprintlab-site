@@ -326,7 +326,10 @@ var TPL = [
    var A=yaz(d.ad,60,280,46,true,'fill:'+M,560,2), U=yaz(d.unvan,60,A.alt+42,26,false,'fill:'+c,560,2), F=yaz(d.firma,60,U.alt+36,23,false,'fill:'+MU,560,1);
    return BG(Z)+'<path d="M880 -30 L880 250 L600 -30 Z" fill="'+c+'"/><path d="M-30 580 L-30 370 L180 580 Z" fill="'+c+'" opacity=".25"/>'+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,Math.max(390,F.alt+50),20,MU,'end',690,505,F.alt+30); }},
  {ad:'Büyük isim', on:function(d,c){
-   var p=String(d.ad||'').split(' '), b1=p[0]||'', b2=p.slice(1).join(' ');
+   // ilk satır: isim. "Dr.", "Av.", "Op." gibi kısa ön ekler tek başına kalmasın, sonraki kelimeyi de alsın
+   var p=String(d.ad||'').trim().split(/\s+/), i=1;
+   while(i<p.length-1 && (p[i-1].length<=3 || /\.$/.test(p[i-1]))) i++;
+   var b1=p.slice(0,i).join(' '), b2=p.slice(i).join(' ');
    var A1=yaz(b1,60,160,64,true,'fill:'+M,740,1,28), A2=yaz(b2,60,A1.alt+70,64,true,'fill:'+c,740,1,28);
    var alt=[d.unvan,d.firma].filter(Boolean).join(' · ');
    var U=yaz(alt,60,A2.alt+55,24,false,'fill:'+MU,740,2);
