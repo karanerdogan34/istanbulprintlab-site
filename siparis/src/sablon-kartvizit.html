@@ -241,12 +241,23 @@ function logo(x,y,w,h){ return logoURL ? '<image href="'+logoURL+'" x="'+x+'" y=
 // satır bölümleri ikisinde de birebir aynıdır.
 var TABAN = 17; // en küçük yazı boyu (birim; 10 birim = 1 mm) — altına inilmez, onun yerine uyarı verilir
 var YK = 1; // dikey sıkıştırma: yığın alta taşarsa yukarı çekilir
+function bantYazi(r){ return lum(r) < 0.45 ? '#FFFFFF' : '#2E2E2E'; } // bandın üstündeki yazı bandın rengine göre seçilir
 var SK = 1; // genel yazı ölçeği: şablon sığmazsa kademeli küçültülür
 var OLCER = (function(){ try { return document.createElement('canvas').getContext('2d'); } catch(e){ return null; } })();
 function gen(txt,s,kalin){ if(!OLCER) return String(txt||'').length*s*0.55; OLCER.font=(kalin?'700 ':'400 ')+s+"px '"+FN+"',Arial,sans-serif"; return OLCER.measureText(String(txt||'')).width; }
 function bol(txt,s,kalin,maxW){
   var kel=String(txt||'').replace(/\s+/g,' ').trim().split(' '), sat=[], cur='';
-  function parcala(k){ var p='', c=[], i; for(i=0;i<k.length;i++){ if(p && gen(p+k[i],s,kalin)>maxW){ c.push(p); p=k[i]; } else p+=k[i]; } if(p) c.push(p); return c; }
+  // boşluksuz uzun sözcüğü (e-posta, web adresi) önce @ . _ - / sınırlarından böler;
+  // ancak hiçbir parça sığmıyorsa harften keser. Böylece "ayse@" + "yilmazmimarlik." + "com" olur.
+  function noktaBol(k){ var o=[], p='', i; for(i=0;i<k.length;i++){ p+=k[i]; if('@._-/'.indexOf(k[i])>=0){ o.push(p); p=''; } } if(p) o.push(p); return o; }
+  function parcala(k){
+    var par=noktaBol(k), c=[], p='', i, j, q;
+    for(i=0;i<par.length;i++){
+      if(p && gen(p+par[i],s,kalin)>maxW){ c.push(p); p=par[i]; } else p+=par[i];
+      while(gen(p,s,kalin)>maxW && p.length>1){ q=''; for(j=0;j<p.length;j++){ if(q && gen(q+p[j],s,kalin)>maxW) break; q+=p[j]; } c.push(q); p=p.slice(q.length); }
+    }
+    if(p) c.push(p); return c;
+  }
   kel.forEach(function(k){
     if(!k) return;
     var dene = cur ? cur+' '+k : k;
@@ -277,6 +288,9 @@ function iletisim(d,x,y,s,renk,anchor,maxW,altSinir,tavan){
   maxW = maxW || 760; altSinir = altSinir || 505; tavan = 30+((tavan||y)-30)*YK; y = 30+(y-30)*YK;
   var kalem=[d.tel,d.eposta,d.web,d.adres].filter(Boolean); if(!kalem.length) return '';
   var a = anchor ? 'text-anchor:'+anchor+';' : '', boy=Math.max(TABAN, Math.round(s*SK)), sat=[], ara=1.55, k=0;
+  // e-posta/web gibi boşluksuz sözcükler bölünmek zorunda kalmasın diye önce puntoyu düşür
+  var kelime=[]; kalem.forEach(function(v){ String(v).split(/\s+/).forEach(function(w){ if(w) kelime.push(w); }); });
+  while(boy>TABAN && kelime.some(function(w){ return gen(w,boy,false)>maxW; })) boy-=1;
   function diz(){ sat=[]; kalem.forEach(function(v){ bol(v,boy,false,maxW).forEach(function(l){ sat.push(l); }); }); }
   function bas(){ return Math.max(tavan, Math.min(y, altSinir-(sat.length-1)*boy*ara)); } // sığmıyorsa blok yukarı çekilir
   diz();
@@ -304,24 +318,26 @@ var TPL = [
        F=yaz(d.firma,425,U.alt+34,23,false,'fill:'+MU+';text-anchor:middle',700,1), cy=F.alt+22;
    return BG(Z)+logo(345,40,160,70)+A.svg+U.svg+F.svg+'<rect x="385" y="'+cy+'" width="80" height="3" fill="'+c+'"/>'+iletisim(d,425,cy+48,21,MU,'middle',700,505,cy+30); }},
  {ad:'Renkli', on:function(d,c){
-   var A=yaz(d.ad,60,300,46,true,'fill:#fff',380,2), U=yaz(d.unvan,60,A.alt+45,26,false,'fill:#fff;opacity:.8',380,2), F=yaz(d.firma,60,U.alt+40,24,false,'fill:#fff;opacity:.8',380,2);
-   return BG(CR)+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,300,21,'#fff','end',330,505); }},
+   var RY=bantYazi(CR);
+   var A=yaz(d.ad,60,300,46,true,'fill:'+RY,380,2), U=yaz(d.unvan,60,A.alt+45,26,false,'fill:'+RY+';opacity:.8',380,2), F=yaz(d.firma,60,U.alt+40,24,false,'fill:'+RY+';opacity:.8',380,2);
+   return BG(CR)+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,300,21,RY,'end',330,505); }},
  {ad:'Yan şerit', on:function(d,c){
    var A=yaz(d.ad,120,200,46,true,'fill:'+M,500,2), U=yaz(d.unvan,120,A.alt+45,26,false,'fill:'+c,500,2), F=yaz(d.firma,120,U.alt+40,24,false,'fill:'+MU,500,2);
    return BG(Z)+'<rect x="-30" y="-30" width="100" height="610" fill="'+c+'"/>'+logo(650,40,160,70)+A.svg+U.svg+F.svg+iletisim(d,120,Math.max(370,F.alt+55),21,MU,null,690,505,F.alt+34); }},
  {ad:'Üst bant', on:function(d,c){
-   var B=yaz(d.firma,60,82,30,false,'fill:#fff;font-weight:600',logoURL?540:740,1),
+   var BY=bantYazi(c), B=yaz(d.firma,60,82,30,false,'fill:'+BY+';font-weight:600',logoURL?540:740,1),
        A=yaz(d.ad,60,250,44,true,'fill:'+M,740,2), U=yaz(d.unvan,60,A.alt+42,25,false,'fill:'+c,740,2);
    return BG(Z)+'<rect x="-30" y="-30" width="910" height="160" fill="'+c+'"/>'+B.svg+logo(630,30,180,70)+A.svg+U.svg+iletisim(d,60,Math.max(360,U.alt+58),21,MU,null,740,505,U.alt+34); }},
  {ad:'Monogram', on:function(d,c){
    var A=yaz(d.ad,330,230,40,true,'fill:'+M,480,2), U=yaz(d.unvan,330,A.alt+40,24,false,'fill:'+c,480,2), F=yaz(d.firma,330,U.alt+34,22,false,'fill:'+MU,480,1);
-   return BG(Z)+'<circle cx="170" cy="275" r="105" fill="none" stroke="'+c+'" stroke-width="4"/>'+yaz(ini(d.ad),170,305,80,true,'fill:'+c+';text-anchor:middle',180,1,36).svg+A.svg+U.svg+F.svg+iletisim(d,330,Math.max(330,F.alt+48),20,MU,null,480,505,F.alt+30); }},
+   var sol = logoURL ? logo(65,170,210,210) : ('<circle cx="170" cy="275" r="105" fill="none" stroke="'+c+'" stroke-width="4"/>'+yaz(ini(d.ad),170,305,80,true,'fill:'+c+';text-anchor:middle',180,1,36).svg); // logo yüklendiyse monogram yerine logo
+   return BG(Z)+sol+A.svg+U.svg+F.svg+iletisim(d,330,Math.max(330,F.alt+48),20,MU,null,480,505,F.alt+30); }},
  {ad:'İki sütun', on:function(d,c){
    var A=yaz(d.ad,80,330,38,true,'fill:'+M,320,2), U=yaz(d.unvan,80,A.alt+38,23,false,'fill:'+c,320,2), F=yaz(d.firma,80,U.alt+36,22,false,'fill:'+MU,320,2);
    return BG(Z)+'<rect x="424" y="70" width="2" height="410" fill="'+c+'"/>'+logo(80,90,280,110)+A.svg+U.svg+F.svg+iletisim(d,470,230,21,MU,null,350,505); }},
  {ad:'Alt çizgi', on:function(d,c){
    var A=yaz(d.ad,60,250,48,true,'fill:'+M,740,2), U=yaz(d.unvan,60,A.alt+42,26,false,'fill:'+c,740,2);
-   return BG(Z)+'<rect x="-30" y="475" width="910" height="105" fill="'+c+'"/>'+logo(60,50,160,70)+A.svg+U.svg+iletisim(d,60,Math.max(360,U.alt+58),20,MU,null,740,455,U.alt+32)+yaz(d.firma,790,512,20,false,'fill:#fff;text-anchor:end;font-weight:600',700,1).svg; }},
+   return BG(Z)+'<rect x="-30" y="475" width="910" height="105" fill="'+c+'"/>'+logo(60,50,160,70)+A.svg+U.svg+iletisim(d,60,Math.max(360,U.alt+58),20,MU,null,740,455,U.alt+32)+yaz(d.firma,790,512,20,false,'fill:'+bantYazi(c)+';text-anchor:end;font-weight:600',700,1).svg; }},
  {ad:'Köşe', on:function(d,c){
    var A=yaz(d.ad,60,280,46,true,'fill:'+M,560,2), U=yaz(d.unvan,60,A.alt+42,26,false,'fill:'+c,560,2), F=yaz(d.firma,60,U.alt+36,23,false,'fill:'+MU,560,1);
    return BG(Z)+'<path d="M880 -30 L880 250 L600 -30 Z" fill="'+c+'"/><path d="M-30 580 L-30 370 L180 580 Z" fill="'+c+'" opacity=".25"/>'+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,Math.max(390,F.alt+50),20,MU,'end',690,505,F.alt+30); }},
