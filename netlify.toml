@@ -19,7 +19,8 @@
 [[headers]]
   for = "/img/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    # bir hafta: aynı adla değiştirilen fotoğraf telefonda bir yıl eski haliyle kalmasın (bkz. src/gorsel_surum.py)
+    Cache-Control = "public, max-age=604800"
 
 [[headers]]
   for = "/yonetim/*"
