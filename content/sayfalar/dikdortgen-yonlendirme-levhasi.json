@@ -9,11 +9,13 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/dikdortgen-yonlendirme-levhasi-1200.webp",
-   "aciklama": "Dikdörtgen yönlendirme levhası"
+   "aciklama": "Dikdörtgen yönlendirme levhası",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/dikdortgen-yonlendirme-levhasi-2-1200.webp",
-   "aciklama": "Dikdörtgen yönlendirme levhası"
+   "aciklama": "Dikdörtgen yönlendirme levhası",
+   "renk": "Beyaz"
   }
  ],
  "ozellikler": [],

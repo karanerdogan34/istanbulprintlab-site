@@ -9,19 +9,23 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/delikli-ahsap-harf-panosu-1200.webp",
-   "aciklama": "Delikli ahşap harf panosu"
+   "aciklama": "Delikli ahşap harf panosu",
+   "renk": "Ceviz"
   },
   {
    "gorsel": "/img/urun/hazir/delikli-ahsap-harf-panosu-2-1200.webp",
-   "aciklama": "Delikli ahşap harf panosu"
+   "aciklama": "Delikli ahşap harf panosu",
+   "renk": "Ceviz"
   },
   {
    "gorsel": "/img/urun/hazir/delikli-ahsap-harf-panosu-3-1200.webp",
-   "aciklama": "Delikli ahşap harf panosu"
+   "aciklama": "Delikli ahşap harf panosu",
+   "renk": "Ceviz"
   },
   {
    "gorsel": "/img/urun/hazir/delikli-ahsap-harf-panosu-4-1200.webp",
-   "aciklama": "Delikli ahşap harf panosu"
+   "aciklama": "Delikli ahşap harf panosu",
+   "renk": "Ceviz"
   }
  ],
  "ozellikler": [],

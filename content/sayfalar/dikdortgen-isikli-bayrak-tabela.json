@@ -9,11 +9,13 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/dikdortgen-isikli-bayrak-tabela-1200.webp",
-   "aciklama": "Dikdörtgen ışıklı bayrak tabela"
+   "aciklama": "Dikdörtgen ışıklı bayrak tabela",
+   "renk": "Beyaz"
   },
   {
    "gorsel": "/img/urun/hazir/dikdortgen-isikli-bayrak-tabela-2-1200.webp",
-   "aciklama": "Dikdörtgen ışıklı bayrak tabela"
+   "aciklama": "Dikdörtgen ışıklı bayrak tabela",
+   "renk": "Beyaz"
   }
  ],
  "ozellikler": [],

@@ -155,13 +155,24 @@ if (!ICERIK) { var ad3 = $('icerikler').closest('.step'); if (ad3) ad3.style.dis
 (function(){ var i = 0; [].forEach.call(document.querySelectorAll('.step'), function(e){
   var n = e.querySelector('.n'); if (!n || e.style.display === 'none') return; i++; n.textContent = (i<10?'0':'')+i; }); })();
 // bazı renkler yalnız bir ölçüde var: ölçü değişince o ölçünün renkleri gösterilir, seçili renk varsa korunur
+var FOTO = __FOTOLAR__, ILK_RENK = (C.renkler||[])[FOTO.ilk] || ''; // açılışta kapak fotoğrafındaki renk seçilidir
 var _renkSon = null;
 function renkCiz(){
   var o = OLCULER.filter(function(x){return x.kod===secili('olcuSec');})[0], L = (o && o.renkler) || C.renkler || [], a = L.join('|');
   if (a === _renkSon) return; _renkSon = a;
-  var s = secili('renk'), n = L.indexOf(s) < 0 ? 0 : L.indexOf(s);
+  var s = secili('renk') || ILK_RENK, n = L.indexOf(s) < 0 ? 0 : L.indexOf(s);
   $('renkler').innerHTML = L.map(function(r,i){return '<label class="opt"><input type="radio" name="renk" value="'+esc(r)+'"'+(i===n?' checked':'')+'><b>'+(C.renk_ton && C.renk_ton[r] ? '<i aria-hidden="true" style="display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;border:1px solid rgba(0,0,0,.18);background:'+esc(C.renk_ton[r])+'"></i>' : '')+esc(r)+'</b></label>';}).join('');
 }
+// Renk (takvimde çerçeve) seçilince ürün sayfasındaki büyük fotoğraf o rengin ilk fotoğrafına geçer; o renkte fotoğraf yoksa değişmez.
+$('f').addEventListener('change', function(e){
+  var t = e.target, f = t && (t.name === 'renk' ? (FOTO.renk||{})[(C.renkler||[]).indexOf(t.value)] : t.name === 'olcuSec' ? (FOTO.olcu||{})[t.value] : null);
+  if (!f || window.parent === window) return;
+  try {
+    var b = window.parent.document.querySelectorAll('section.pdp .thumbs button'), i, y = function(x){ return String(x.getAttribute('data-src')||'').split('?')[0].split('/').pop(); };
+    for (i = 0; i < b.length; i++) if (b[i].getAttribute('aria-pressed') === 'true' && f.indexOf(y(b[i])) >= 0) return; // açık fotoğraf zaten o renkte
+    for (i = 0; i < b.length; i++) if (f.indexOf(y(b[i])) >= 0) { b[i].click(); return; }
+  } catch (x) {}
+});
 // iki parça ayrı ayrı çevrilir; sayı cümlenin içinde kalır ki yabancı dilde söz dizimi bozulmasın
 $('olcuNot').textContent = (OLCULER.length ? '' : 'Ölçü'+': '+C.olcu+'. ')+'20 adetten fazlası için bize WhatsApp\'tan yazın.'.replace('20', C.max_adet);
 

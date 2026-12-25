@@ -9,19 +9,23 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/poster-askisi-1200.webp",
-   "aciklama": "Poster askısı"
+   "aciklama": "Poster askısı",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/poster-askisi-2-1200.webp",
-   "aciklama": "Poster askısı"
+   "aciklama": "Poster askısı",
+   "renk": "Beyaz"
   },
   {
    "gorsel": "/img/urun/hazir/poster-askisi-3-1200.webp",
-   "aciklama": "Poster askısı"
+   "aciklama": "Poster askısı",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/poster-askisi-4-1200.webp",
-   "aciklama": "Poster askısı"
+   "aciklama": "Poster askısı",
+   "renk": "Beyaz"
   }
  ],
  "ozellikler": [],

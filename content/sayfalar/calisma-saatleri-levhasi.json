@@ -9,15 +9,18 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/calisma-saatleri-levhasi-1200.webp",
-   "aciklama": "Çalışma saatleri levhası"
+   "aciklama": "Çalışma saatleri levhası",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/calisma-saatleri-levhasi-2-1200.webp",
-   "aciklama": "Çalışma saatleri levhası"
+   "aciklama": "Çalışma saatleri levhası",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/calisma-saatleri-levhasi-3-1200.webp",
-   "aciklama": "Çalışma saatleri levhası"
+   "aciklama": "Çalışma saatleri levhası",
+   "renk": "Siyah"
   }
  ],
  "ozellikler": [],

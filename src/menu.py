@@ -209,3 +209,27 @@ def uygula(dist, kaynak='content/menu.json', kapali=(), gizli=()):
                 open(yol, 'w', encoding='utf-8').write(s2)
                 n += 1
     return n
+
+
+def mobil_diller(dist):
+    """Telefon menüsünün sonundaki tek "English" bağlantısı yerine tüm diller: adresler sayfanın kendi dil seçicisinden alınır."""
+    n = 0
+    for kok, _, dosyalar in os.walk(dist):
+        for f in dosyalar:
+            if not f.endswith('.html'):
+                continue
+            yol = os.path.join(kok, f)
+            s = open(yol, encoding='utf-8').read()
+            a = s.find('<nav id="mobileNav"')
+            b = s.find('</nav>', a)
+            d = re.search(r'<details class="dilsec"><summary.*?</summary><div>(.*?)</div></details>', s, re.S)
+            if a < 0 or b < 0 or not d or 'mm-dil' in s[a:b]:
+                continue
+            m = re.search(r'<a class="sub" href="/en/"[^>]*>[^<]*</a>\n?$', s[a:b])
+            if not m:
+                continue
+            yeni = '<details class="mm-acc mm-dil"><summary>Dil / Language</summary><div>%s</div></details>\n' % d.group(1)
+            s = s[:a + m.start()] + yeni + s[b:]
+            open(yol, 'w', encoding='utf-8').write(s)
+            n += 1
+    return n

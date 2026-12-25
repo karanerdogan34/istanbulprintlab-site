@@ -31,6 +31,26 @@
       b.type = 'button'; b.onclick = function () { secili = f[0]; filtreCiz(); listeCiz(); }; fk.appendChild(b);
     });
   }
+  // Kalıcı silme iki adımlıdır: ilk dokunuş soruyu gösterir, ikincisi siler. Ödenmiş siparişte düğme yoktur (sunucu da reddeder).
+  function silDugmesi(k) {
+    var kap = el('div', null, 'margin-top:8px'), st = 'padding:8px 12px;border-radius:999px;font-size:14px;cursor:pointer;margin:0 8px 0 0;', b = el('button', 'Kaydı sil', st + 'border:1px solid #B61D0F;background:#fff;color:#B61D0F');
+    b.type = 'button';
+    b.onclick = function () {
+      kap.textContent = '';
+      kap.appendChild(el('div', k.no + ' (' + (k.ad || k.telefon) + ') kalıcı olarak silinsin mi? Geri alınamaz.', 'font-size:14px;margin:0 0 6px'));
+      var e = el('button', 'Evet, kalıcı sil', st + 'border:1px solid #B61D0F;background:#B61D0F;color:#fff'), v = el('button', 'Vazgeç', st + 'border:1px solid #3E5843;background:#fff;color:#3E5843');
+      e.type = v.type = 'button'; v.onclick = function () { kap.textContent = ''; kap.appendChild(b); };
+      e.onclick = function () {
+        e.disabled = v.disabled = true; e.textContent = 'Siliniyor…';
+        fetch('/.netlify/functions/talep-sil', { method: 'POST', credentials: 'same-origin', headers: { 'x-yonetim': '1', 'content-type': 'application/json' }, body: JSON.stringify({ no: k.no, onay: k.no }) })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Silinemedi.'); }); })
+          .then(function () { TUM = TUM.filter(function (x) { return x.no !== k.no; }); filtreCiz(); listeCiz(); m.textContent = k.no + ' kalıcı olarak silindi.'; })
+          .catch(function (x) { kap.textContent = ''; kap.appendChild(el('div', x.message, 'color:#B61D0F;font-size:14px;margin:0 0 6px')); kap.appendChild(b); });
+      };
+      kap.appendChild(e); kap.appendChild(v);
+    };
+    kap.appendChild(b); return kap;
+  }
   function listeCiz() {
     var L = TUM.filter(function (k) { return secili === 'hepsi' || (secili === 'talep' ? (k.durum === 'talep' || k.durum === 'sorunlu') : k.durum === secili); });
     liste.textContent = '';
@@ -52,6 +72,7 @@
       if (k.durum !== 'yarim' || k.hatirlatma) kart.appendChild(bag('Ara', 'tel:+' + k.tel));
       if (k.durum !== 'yarim') kart.appendChild(bag('WhatsApp', 'https://wa.me/' + k.tel + '?text=' + encodeURIComponent('Merhaba, istanbulprintlab.com üzerinden gönderdiğiniz ' + k.no + ' numaralı sipariş talebiniz hakkında yazıyoruz.')));
       if (d.link) kart.appendChild(bag('Dosyayı aç', d.link));
+      if (k.durum !== 'odendi') kart.appendChild(silDugmesi(k));
       liste.appendChild(kart);
     });
   }

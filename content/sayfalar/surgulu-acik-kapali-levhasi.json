@@ -9,11 +9,13 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/surgulu-acik-kapali-levhasi-1200.webp",
-   "aciklama": "Sürgülü açık / kapalı levhası"
+   "aciklama": "Sürgülü açık / kapalı levhası",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/surgulu-acik-kapali-levhasi-2-1200.webp",
-   "aciklama": "Sürgülü açık / kapalı levhası"
+   "aciklama": "Sürgülü açık / kapalı levhası",
+   "renk": "Beyaz"
   }
  ],
  "ozellikler": [],

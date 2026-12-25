@@ -9,7 +9,8 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set"
+   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-2-1200.webp",
@@ -17,11 +18,13 @@
   },
   {
    "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-3-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set"
+   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-4-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set"
+   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+   "renk": "Beyaz"
   }
  ],
  "ozellikler": [],

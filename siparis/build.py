@@ -98,6 +98,16 @@ for kod, u in F['urunler'].items():
     for a, b in [('__CSS__', css), ('__MOTOR__', motor + '\n' + dosya_js), ('__FIYATLAR__', json.dumps(dict(F, urunler={kod: u}), ensure_ascii=False)), ('__URUN__', kod),
                  ('__BASLIK__', u['ad']), ('__ACIKLAMA__', u.get('aciklama', '')), ('__KARGO_METNI__', kargo), ('__KPDF__', kpdf), ('__QR__', qr), ('__WA__', wa), ('__TASARIM__', ('window.IPL_URUN_KODU=%s;\n' % json.dumps(kod)) + ('' if '__KPDF__' in s else kpdf + '\n') + tasarim)]:
         s = s.replace(a, b)
+    if '__FOTOLAR__' in s:  # panelde/içerikte fotoğrafa yazılan "renk" ve "olcu" bilgisi: seçim → fotoğraf dosyaları
+        eslesme, yol = {}, os.path.join(K, '..', 'content', 'sayfalar', kod + '.json')
+        fotolar = (json.load(open(yol, encoding='utf-8')).get('fotolar') or []) if os.path.exists(yol) else []
+        if fotolar and fotolar[0].get('renk') in (u.get('renkler') or []):
+            eslesme['ilk'] = u['renkler'].index(fotolar[0]['renk'])  # sıra no: yabancı dilde renk adları çevrilir, sıra değişmez
+        for x in fotolar:
+            for alan in ('renk', 'olcu'):
+                if x.get(alan) and x.get('gorsel') and (alan != 'renk' or x[alan] in (u.get('renkler') or [])):
+                    eslesme.setdefault(alan, {}).setdefault(u['renkler'].index(x[alan]) if alan == 'renk' else x[alan], []).append(x['gorsel'].split('?')[0].split('/')[-1])
+        s = s.replace('__FOTOLAR__', json.dumps(eslesme, ensure_ascii=False))
     if YAYIN: s = re.sub(r'<div class="testbar">.*?</div>\n?', '', s)
     os.makedirs(os.path.join(CIKTI, kod), exist_ok=True)
     open(os.path.join(CIKTI, kod, 'index.html'), 'w', encoding='utf-8').write(s)

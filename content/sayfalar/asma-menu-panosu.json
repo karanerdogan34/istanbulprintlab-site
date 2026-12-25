@@ -9,15 +9,18 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/asma-menu-panosu-1200.webp",
-   "aciklama": "Asma menü panosu"
+   "aciklama": "Asma menü panosu",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/asma-menu-panosu-2-1200.webp",
-   "aciklama": "Asma menü panosu"
+   "aciklama": "Asma menü panosu",
+   "renk": "Beyaz"
   },
   {
    "gorsel": "/img/urun/hazir/asma-menu-panosu-3-1200.webp",
-   "aciklama": "Asma menü panosu"
+   "aciklama": "Asma menü panosu",
+   "renk": "Siyah"
   }
  ],
  "ozellikler": [],

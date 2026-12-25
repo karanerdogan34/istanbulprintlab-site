@@ -9,11 +9,13 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/masa-numarasi-seti-1200.webp",
-   "aciklama": "Masa numarası seti — 20’li"
+   "aciklama": "Masa numarası seti — 20’li",
+   "renk": "Pirinç"
   },
   {
    "gorsel": "/img/urun/hazir/masa-numarasi-seti-2-1200.webp",
-   "aciklama": "Masa numarası seti — 20’li"
+   "aciklama": "Masa numarası seti — 20’li",
+   "renk": "Siyah"
   }
  ],
  "ozellikler": [],

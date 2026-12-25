@@ -9,11 +9,13 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/ayakli-dikey-pano-1200.webp",
-   "aciklama": "Ayaklı dikey pano"
+   "aciklama": "Ayaklı dikey pano",
+   "renk": "Beyaz"
   },
   {
    "gorsel": "/img/urun/hazir/ayakli-dikey-pano-2-1200.webp",
-   "aciklama": "Ayaklı dikey pano"
+   "aciklama": "Ayaklı dikey pano",
+   "renk": "Beyaz"
   }
  ],
  "ozellikler": [],
