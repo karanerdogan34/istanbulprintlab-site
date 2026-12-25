@@ -362,9 +362,10 @@ def hazir_koleksiyon():
         g = K.sayfa_gorselleri(DIST, yol, '')
         if g and g[0] == '/img/urun/hazir/%s-1200.webp' % kod:
             g[0] = '/img/urun/hazir/%s-720.jpg' % kod  # çizimin küçük kopyaları (kart hızlı açılsın)
-        for r in u.get('renkler') or []:
+        rf = u.get('renk_filtre') or u.get('renkler') or []  # filtrede sade renk adı görünür
+        for r in rf:
             renkler[renk_k(r)] = r
-        et = {'grup': [u.get('grup', '')], 'renk': [renk_k(r) for r in u.get('renkler') or []], 'tur': ['hazir']}
+        et = {'grup': [u.get('grup', '')], 'renk': [renk_k(r) for r in rf], 'tur': ['hazir']}
         etiketler.append(et)
         birim = min([o['birim'] for o in u.get('olculer') or []] or [u['birim']])  # çok ölçülü ürün en küçük fiyattan başlar
         cok = len({o['birim'] for o in u.get('olculer') or []}) > 1
@@ -683,7 +684,8 @@ def vakalar():
                 + ''.join('/%s/  /%s/  301\n/siparis/%s/  /siparis/%s/  301\n' % (x, y, x, y) + ''.join('/%s/%s/  /%s/%s/  301\n/%s/siparis/%s/  /%s/siparis/%s/  301\n' % (d, fx, d, fy, d, x, d, y) for d in ['en'] + list(_d.DILLER))
                           for x, y, fx, fy in (('kare-yonlendirme-levhasi-buyuk', 'kare-yonlendirme-levhasi-kucuk', 'square-directional-sign-large', 'square-directional-sign-small'),
                                                ('kucuk-yuvarlak-bayrak-tabela', 'yuvarlak-bayrak-tabela-40', 'small-round-blade-sign', 'round-blade-sign-40cm'),
-                                               ('yuvarlak-isikli-bayrak-tabela-kucuk', 'yuvarlak-isikli-bayrak-tabela-orta', 'round-illuminated-blade-sign-small', 'round-illuminated-blade-sign-medium')))
+                                               ('yuvarlak-isikli-bayrak-tabela-kucuk', 'yuvarlak-isikli-bayrak-tabela-orta', 'round-illuminated-blade-sign-small', 'round-illuminated-blade-sign-medium'),
+                                               ('buyuk-asma-magaza-tabelasi', 'asma-magaza-tabelasi', 'large-hanging-shop-sign', 'hanging-shop-sign')))
                 + ''.join('/%s/round-blade-sign-60cm/  /%s/round-blade-sign-40cm/  301\n' % (d, d)
                           for d in ['en'] + list(_d.DILLER))
                 + ''.join('/%s/siparis/yuvarlak-bayrak-tabela-60/  /%s/siparis/yuvarlak-bayrak-tabela-40/  301\n' % (d, d)

@@ -1415,15 +1415,15 @@
    "tur": "hazir",
    "grup": "bayrak",
    "birim": 18450,
-   "olcu": "46×46 cm, duvardan 62 cm, 3,7 kg",
+   "olcu": "46×46 / 80×55 cm",
    "renkler": [
     "Siyah",
     "Beyaz"
    ],
    "max_adet": 20,
-   "aciklama": "46×46 cm, duvardan 62 cm, 3,7 kg. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "aciklama": "Küçük boy: 46×46 cm, duvardan 62 cm, 3,7 kg. Büyük boy: 80×55 cm, toplam genişlik 95,5 cm, 7,2 kg; askı siyah, bronz veya beyaz. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
    "chips": [
-    "46×46 cm",
+    "46×46 / 80×55 cm",
     "Bayrak tabela",
     "3 iş günü içinde kargoda"
    ],
@@ -1444,41 +1444,19 @@
      "b": "Farklı ölçü ve çok adet",
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
-   ]
-  },
-  "buyuk-asma-magaza-tabelasi": {
-   "ad": "Büyük asma mağaza tabelası",
-   "tur": "hazir",
-   "grup": "bayrak",
-   "birim": 29750,
-   "olcu": "80×55 cm, toplam genişlik 95,5 cm, 7,2 kg; askı siyah, bronz veya beyaz",
-   "renkler": [
-    "Siyah",
-    "Beyaz"
    ],
-   "max_adet": 20,
-   "aciklama": "80×55 cm, toplam genişlik 95,5 cm, 7,2 kg; askı siyah, bronz veya beyaz. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-   "chips": [
-    "80×55 cm",
-    "Bayrak tabela",
-    "3 iş günü içinde kargoda"
-   ],
-   "bilgi": [
+   "olculer": [
     {
-     "b": "Malzeme ve üretim",
-     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+     "kod": "o46x46",
+     "ad": "46×46 cm",
+     "boy_ad": "Küçük boy",
+     "birim": 18450
     },
     {
-     "b": "Ne zaman kargoda?",
-     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-    },
-    {
-     "b": "Kendi logonuzu basabilir miyiz?",
-     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
-    },
-    {
-     "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+     "kod": "o80x55",
+     "ad": "80×55 cm",
+     "boy_ad": "Büyük boy",
+     "birim": 29750
     }
    ]
   },
@@ -2018,8 +1996,10 @@
    "birim": 22600,
    "olcu": "100 cm genişlik, 10 ray, 400 ahşap harf ve rakam (3,5×4,6 cm), alüminyum ve çam",
    "renkler": [
-    "Siyah",
-    "Beyaz"
+    "Siyah ray, ahşap harf",
+    "Siyah ray, beyaz harf",
+    "Beyaz ray, ahşap harf",
+    "Beyaz ray, beyaz harf"
    ],
    "max_adet": 20,
    "aciklama": "100 cm genişlik, 10 ray. Çam harfleri raylara dizerek yazıyı kendiniz kurarsınız; 400 harf ve rakamla birlikte gelir.",
@@ -2045,6 +2025,10 @@
      "b": "Farklı ölçü ve çok adet",
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
+   ],
+   "renk_filtre": [
+    "Siyah",
+    "Beyaz"
    ]
   },
   "harf-panosu": {
@@ -2207,6 +2191,20 @@
      "b": "Kendi logonuzu basabilir miyiz?",
      "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
     }
+   ],
+   "olculer": [
+    {
+     "kod": "a4",
+     "ad": "A4, 22×30 cm",
+     "boy_ad": "Küçük boy",
+     "birim": 11300
+    },
+    {
+     "kod": "a3",
+     "ad": "A3, 31×43 cm",
+     "boy_ad": "Büyük boy",
+     "birim": 14350
+    }
    ]
   },
   "masaustu-kart-tutucu": {
@@ -2319,6 +2317,20 @@
     {
      "b": "Kendi logonuzu basabilir miyiz?",
      "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
+    }
+   ],
+   "olculer": [
+    {
+     "kod": "a6",
+     "ad": "A6 kart",
+     "boy_ad": "Küçük boy",
+     "birim": 9250
+    },
+    {
+     "kod": "a5",
+     "ad": "A5 kart",
+     "boy_ad": "Orta boy",
+     "birim": 10250
     }
    ]
   },
