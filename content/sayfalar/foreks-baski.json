@@ -30,7 +30,7 @@
  "ozellikler": [
   {
    "ad": "Malzeme",
-   "deger": "Foreks (PVC) levha üzerine dijital baskı"
+   "deger": "Fotoblok levha üzerine dijital baskı"
   },
   {
    "ad": "Ölçü",
@@ -48,7 +48,7 @@
  "sss": [
   {
    "soru": "Foreks ile fotoblok aynı şey mi?",
-   "cevap": "Hayır, farklı malzemelerdir. Foreks sert PVC levhadır; fotoblok ise iki karton arasında köpük bulunan daha hafif levhadır. İkisine de aynı dijital baskıyı uygularız ve şu anda metrekare fiyatları aynıdır.",
+   "cevap": "Sektörde sert pano baskılarına çoğu zaman \"foreks\" denir. Biz bu işleri fotoblok levha üzerine üretiyoruz; fiyat ve ölçü sınırları [fotoblok baskı](/fotoblok-baski/) ile aynıdır.",
    "acik": false
   },
   {

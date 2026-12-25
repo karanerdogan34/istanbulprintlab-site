@@ -1452,6 +1452,12 @@ def main():
     print('Yabancı sayfalarda şerit yazısı:', gorunum.serit_yabanci(DIST, ['en', 'ru', 'ar', 'de', 'fr', 'es', 'it', 'ur', 'fa']))
     print('Logo değişen sayfa:', gorunum.logo(DIST))
     print('Panel yönlendirmeleri:', yonlendirmeler.uygula(DIST))
+    # Güvence: kaynak yönlendirmelerin hepsi yayına çıkan dosyada olmalı (24 Ara: kurallar silinmiş,
+    # ziyaretçi istatistiği ve eski adresler 404 vermişti). Eksik varsa yayın durur.
+    _cikan = set(oku('%s/_redirects' % DIST).splitlines())
+    _eksik = [x for x in oku('site/_redirects').splitlines() if x.strip() and not x.startswith('#') and x not in _cikan]
+    if _eksik:
+        raise RuntimeError('Yönlendirme kuralları kayboldu (%d): %s' % (len(_eksik), _eksik[0]))
     print('Google listesi (panel):', gorunum.google_listesi(DIST))
     print('Yeni görünüm uygulanan sayfa:', yeni_gorunum.uygula(DIST))
     print('Kampanya gösterilen sayfa:', kampanya.uygula(DIST, URUN_SEMA))

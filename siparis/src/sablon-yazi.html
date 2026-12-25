@@ -276,6 +276,9 @@ function ciz(){
       // özeti #ozetIc içine yaz: #ozet'in içini değiştirmek #ozetIc kutusunu siliyor,
       // sonraki hesaplamalar ona yazamayıp duruyordu (karakter silinince fiyat geri gelmiyordu)
       $('ozetIc').innerHTML = '<div class="msg bad" style="margin-top:0">Seçtiğiniz yazı tipinde bulunmayan karakterler var: ' + esc(_eks.join(' ')) + '</div><a class="btn ghost" href="' + WA + encodeURIComponent('Merhaba, folyo yazı kesim için teklif almak istiyorum. Yazımda özel karakterler var: ' + $('metin').value) + '" target="_blank" rel="noopener">WhatsApp\'tan fiyat isteyin</a>';
+      // önceki geçerli yazıdan kalan "ödenebilir" durumu kapansın: yoksa yanlış çıkacak yazı eski onayla sipariş edilebiliyordu
+      window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: false};
+      $('devam').disabled = true; $('devamNot').textContent = 'Yazı tipinde olmayan karakterleri çıkarın ya da başka bir yazı tipi seçin.';
       return;
     }
   }

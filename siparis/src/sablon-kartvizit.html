@@ -289,10 +289,17 @@ function yaz(txt,x,y,s,kalin,ek,maxW,maxSatir,min,ara){
   if(!txt) return {svg:'',alt:y,boy:s,n:0};
   s = Math.max(TABAN, Math.round(s*SK));
   y = 30 + (y-30)*YK;
-  var r=sig(txt,s,kalin,maxW,maxSatir||1,Math.max(min||0,TABAN,Math.min(s,Math.round(s*0.55)))), ar=ara||1.18, out='', yy=y;
+  var r=sig(txt,s,kalin,maxW,maxSatir||1,Math.max(min||0,TABAN,Math.min(s,Math.round(s*0.55)))), ar=ara||1.24, out='', yy=y;
   r.satir.forEach(function(l){ out+='<text x="'+x+'" y="'+yy+'" style="'+(kalin?FA:FF)+';font-size:'+r.boy+'px;'+(kalin?'font-weight:700;':'')+(ek||'')+'">'+esc(l)+'</text>'; yy+=r.boy*ar; });
-  return {svg:out, alt:y+(r.satir.length-1)*r.boy*ar, boy:r.boy, n:r.satir.length};
+  // alt, sıkıştırma ÖNCESİ koordinatta döner: bir sonraki yaz() onu kendisi sıkıştırır.
+  // (Gerçek koordinat dönünce ikinci kez sıkıştırılıyor, uzun adda unvan adın üstüne biniyordu.)
+  return {svg:out, alt:30+(y+(r.satir.length-1)*r.boy*ar-30)/YK, boy:r.boy, n:r.satir.length};
 }
+// H: şablon koordinatı → çizim koordinatı (çizgi/şekil için). SB: sıkıştırmadan etkilenmeyecek sabit yer (bant, daire içi).
+function H(y){ return 30+(y-30)*YK; }
+function SB(y){ return 30+(y-30)/YK; }
+// İletişim sütunu: uzun e-posta/web bölünmesin diye sütun gerektiği kadar genişler (en fazla ust), isim sütunu daralır
+function ILW(d,az,ust){ var w=az; [d.eposta,d.web].forEach(function(v){ String(v||'').split(/\s+/).forEach(function(k){ if(k) w=Math.max(w,Math.ceil(gen(k,TABAN,false))+2); }); }); return Math.min(w,ust); }
 function t(x,y,s,txt,ek){ return yaz(txt,x,y,s,false,ek,760,1).svg; }
 function ta(x,y,s,txt,ek){ return yaz(txt,x,y,s,true,ek,760,1).svg; }
 // iletişim bloğu: her satır sütuna sığdırılır, adres gerektiği kadar satıra bölünür;
@@ -325,36 +332,39 @@ function BG(r){ return '<rect x="-30" y="-30" width="910" height="610" fill="'+r
 // 10 şablon: ön yüz (850 × 550 birim = 85 × 55 mm). Güvenli alan: x 30–820, y 30–520.
 var TPL = [
  {ad:'Sade', on:function(d,c){
-   var A=yaz(d.ad,60,300,46,true,'fill:'+M,380,2), U=yaz(d.unvan,60,A.alt+45,26,false,'fill:'+c,380,2), F=yaz(d.firma,60,U.alt+40,24,false,'fill:'+MU,380,2);
-   return BG(Z)+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,300,21,MU,'end',330,505); }},
+   var w=ILW(d,330,450), W=710-w;
+   var A=yaz(d.ad,60,300,46,true,'fill:'+M,W,2), U=yaz(d.unvan,60,A.alt+45,26,false,'fill:'+c,W,2), F=yaz(d.firma,60,U.alt+40,24,false,'fill:'+MU,W,2);
+   return BG(Z)+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,300,21,MU,'end',w,505); }},
  {ad:'Ortalı', on:function(d,c){
    var A=yaz(d.ad,425,230,48,true,'fill:'+M+';text-anchor:middle',700,2), U=yaz(d.unvan,425,A.alt+42,26,false,'fill:'+c+';text-anchor:middle',700,2),
        F=yaz(d.firma,425,U.alt+34,23,false,'fill:'+MU+';text-anchor:middle',700,1), cy=F.alt+22;
-   return BG(Z)+logo(345,40,160,70)+A.svg+U.svg+F.svg+'<rect x="385" y="'+cy+'" width="80" height="3" fill="'+c+'"/>'+iletisim(d,425,cy+48,21,MU,'middle',700,505,cy+30); }},
+   return BG(Z)+logo(345,40,160,70)+A.svg+U.svg+F.svg+'<rect x="385" y="'+H(cy)+'" width="80" height="3" fill="'+c+'"/>'+iletisim(d,425,cy+48,21,MU,'middle',700,505,cy+30); }},
  {ad:'Renkli', on:function(d,c){
    var RY=bantYazi(CR);
-   var A=yaz(d.ad,60,300,46,true,'fill:'+RY,380,2), U=yaz(d.unvan,60,A.alt+45,26,false,'fill:'+RY+';opacity:.8',380,2), F=yaz(d.firma,60,U.alt+40,24,false,'fill:'+RY+';opacity:.8',380,2);
-   return BG(CR)+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,300,21,RY,'end',330,505); }},
+   var w=ILW(d,330,450), W=710-w;
+   var A=yaz(d.ad,60,300,46,true,'fill:'+RY,W,2), U=yaz(d.unvan,60,A.alt+45,26,false,'fill:'+RY+';opacity:.8',W,2), F=yaz(d.firma,60,U.alt+40,24,false,'fill:'+RY+';opacity:.8',W,2);
+   return BG(CR)+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,300,21,RY,'end',w,505); }},
  {ad:'Yan şerit', on:function(d,c){
    var A=yaz(d.ad,120,200,46,true,'fill:'+M,500,2), U=yaz(d.unvan,120,A.alt+45,26,false,'fill:'+c,500,2), F=yaz(d.firma,120,U.alt+40,24,false,'fill:'+MU,500,2);
    return BG(Z)+'<rect x="-30" y="-30" width="100" height="610" fill="'+c+'"/>'+logo(650,40,160,70)+A.svg+U.svg+F.svg+iletisim(d,120,Math.max(370,F.alt+55),21,MU,null,690,505,F.alt+34); }},
  {ad:'Üst bant', on:function(d,c){
-   var BY=bantYazi(c), B=yaz(d.firma,60,82,30,false,'fill:'+BY+';font-weight:600',logoURL?540:740,1),
+   var BY=bantYazi(c), B=yaz(d.firma,60,SB(82),30,false,'fill:'+BY+';font-weight:600',logoURL?540:740,1),
        A=yaz(d.ad,60,250,44,true,'fill:'+M,740,2), U=yaz(d.unvan,60,A.alt+42,25,false,'fill:'+c,740,2);
    return BG(Z)+'<rect x="-30" y="-30" width="910" height="160" fill="'+c+'"/>'+B.svg+logo(630,30,180,70)+A.svg+U.svg+iletisim(d,60,Math.max(360,U.alt+58),21,MU,null,740,505,U.alt+34); }},
  {ad:'Monogram', on:function(d,c){
    var A=yaz(d.ad,330,230,40,true,'fill:'+M,480,2), U=yaz(d.unvan,330,A.alt+40,24,false,'fill:'+c,480,2), F=yaz(d.firma,330,U.alt+34,22,false,'fill:'+MU,480,1);
-   var sol = logoURL ? logo(65,170,210,210) : ('<circle cx="170" cy="275" r="105" fill="none" stroke="'+c+'" stroke-width="4"/>'+yaz(ini(d.ad),170,305,80,true,'fill:'+c+';text-anchor:middle',180,1,36).svg); // logo yüklendiyse monogram yerine logo
+   var sol = logoURL ? logo(65,170,210,210) : ('<circle cx="170" cy="275" r="105" fill="none" stroke="'+c+'" stroke-width="4"/>'+yaz(ini(d.ad),170,SB(305),80,true,'fill:'+c+';text-anchor:middle',180,1,36).svg); // logo yüklendiyse monogram yerine logo
    return BG(Z)+sol+A.svg+U.svg+F.svg+iletisim(d,330,Math.max(330,F.alt+48),20,MU,null,480,505,F.alt+30); }},
  {ad:'İki sütun', on:function(d,c){
-   var A=yaz(d.ad,80,330,38,true,'fill:'+M,320,2), U=yaz(d.unvan,80,A.alt+38,23,false,'fill:'+c,320,2), F=yaz(d.firma,80,U.alt+36,22,false,'fill:'+MU,320,2);
-   return BG(Z)+'<rect x="424" y="70" width="2" height="410" fill="'+c+'"/>'+logo(80,90,280,110)+A.svg+U.svg+F.svg+iletisim(d,470,230,21,MU,null,350,505); }},
+   var w=ILW(d,350,450), X=820-w, W=X-150, cz=X-46;
+   var A=yaz(d.ad,80,330,38,true,'fill:'+M,W,2), U=yaz(d.unvan,80,A.alt+38,23,false,'fill:'+c,W,2), F=yaz(d.firma,80,U.alt+36,22,false,'fill:'+MU,W,2);
+   return BG(Z)+'<rect x="'+cz+'" y="70" width="2" height="410" fill="'+c+'"/>'+logo(80,90,Math.min(280,W),110)+A.svg+U.svg+F.svg+iletisim(d,X,230,21,MU,null,w,505); }},
  {ad:'Alt çizgi', on:function(d,c){
    var A=yaz(d.ad,60,250,48,true,'fill:'+M,740,2), U=yaz(d.unvan,60,A.alt+42,26,false,'fill:'+c,740,2);
-   return BG(Z)+'<rect x="-30" y="475" width="910" height="105" fill="'+c+'"/>'+logo(60,50,160,70)+A.svg+U.svg+iletisim(d,60,Math.max(360,U.alt+58),20,MU,null,740,455,U.alt+32)+yaz(d.firma,790,512,20,false,'fill:'+bantYazi(c)+';text-anchor:end;font-weight:600',700,1).svg; }},
+   return BG(Z)+'<rect x="-30" y="475" width="910" height="105" fill="'+c+'"/>'+logo(60,50,160,70)+A.svg+U.svg+iletisim(d,60,Math.max(360,U.alt+58),20,MU,null,740,455,U.alt+32)+yaz(d.firma,790,SB(512),20,false,'fill:'+bantYazi(c)+';text-anchor:end;font-weight:600',700,1).svg; }},
  {ad:'Köşe', on:function(d,c){
    var A=yaz(d.ad,60,280,46,true,'fill:'+M,560,2), U=yaz(d.unvan,60,A.alt+42,26,false,'fill:'+c,560,2), F=yaz(d.firma,60,U.alt+36,23,false,'fill:'+MU,560,1);
-   return BG(Z)+'<path d="M880 -30 L880 250 L600 -30 Z" fill="'+c+'"/><path d="M-30 580 L-30 370 L180 580 Z" fill="'+c+'" opacity=".25"/>'+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,Math.max(390,F.alt+50),20,MU,'end',690,505,F.alt+30); }},
+   return BG(Z)+'<path d="M880 -30 L880 250 L600 -30 Z" fill="'+c+'"/><path d="M-30 580 L-30 370 L180 580 Z" fill="'+c+'" opacity=".25"/>'+logo(60,50,160,70)+A.svg+U.svg+F.svg+iletisim(d,790,Math.max(390,F.alt+50),20,MU,'end',640,505,F.alt+30); }},
  {ad:'Büyük isim', on:function(d,c){
    // ilk satır: isim. "Dr.", "Av.", "Op." gibi kısa ön ekler tek başına kalmasın, sonraki kelimeyi de alsın
    var p=String(d.ad||'').trim().split(/\s+/), i=1;
@@ -368,7 +378,7 @@ var TPL = [
 function arka(d,c){
   var B=logoURL ? {svg:logo(275,165,300,140), alt:305} : yaz(d.firma||d.ad,425,290,52,true,'fill:'+M+';text-anchor:middle',700,2,26);
   var cy=Math.max(345,B.alt+45);
-  return BG(Z)+B.svg+'<rect x="385" y="'+cy+'" width="80" height="4" fill="'+c+'"/>'+yaz(d.web,425,cy+75,22,false,'fill:'+MU+';text-anchor:middle',700,1).svg; }
+  return BG(Z)+B.svg+'<rect x="385" y="'+H(cy)+'" width="80" height="4" fill="'+c+'"/>'+yaz(d.web,425,cy+75,22,false,'fill:'+MU+';text-anchor:middle',700,1).svg; }
 // Güvenlik ağı: çizilen yüzdeki her yazı ölçülür; güvenli alanın (x 30–820, y 30–520)
 // dışına çıkan varsa tüm yazılar kademeli küçültülerek yeniden çizilir. Böylece hangi
 // bilgi girilirse girilsin kartvizitin dışına taşan yazı kalmaz.
