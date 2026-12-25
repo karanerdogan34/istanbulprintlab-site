@@ -765,7 +765,7 @@ def kisaca_satirlari(yol, kod, F, C, G):
         else:
             olcu = 'Bir kenar en fazla %s cm, diğer kenar en fazla %s metre' % (u['net_en'], G['tek_parca_max_boy'] // 100)
     elif t == 'yazi':
-        olcu = 'Genişlik en fazla %s cm; harf yüksekliği en az %s cm' % (u['max_en'], min(k['min_harf'] for k in u['kademeler']))
+        olcu = 'Harf yüksekliği en az %s cm; tek parça yazının yüksekliği en fazla %s cm, uzunluğu en fazla %s metre' % (min(k['min_harf'] for k in u['kademeler']), u['max_en'], G['tek_parca_max_boy'] // 100)
     elif t == 'dtf':
         olcu = ('Tek parça en fazla %s × %s cm; en küçük tasarım %s cm' % (u['tabaka']['en'], u['tabaka']['boy'], u['min_cm'])) if u.get('tabaka') else \
                ('Genişlik en fazla %s cm, uzunluk en fazla %s metre; en küçük tasarım %s cm' % (u['rulo_en'], G['tek_parca_max_boy'] // 100, u['min_cm']))
@@ -1157,7 +1157,7 @@ def sss_ek_listesi(F, G):
             ('Folyo yazı kesim fiyatı ne kadar?', 'Harfleri %s cm ve üstü olan yazılarda %s + KDV / m², %s–%s cm arası harflerde %s + KDV / m². Aktarma bandı fiyata dahildir. %s %s cm\'den küçük harfler ve el yazısı için bize yazın, size özel fiyat verelim.' % (
                 k[0]['min_harf'], tl(k[0]['m2']), k[-1]['min_harf'], k[0]['min_harf'], tl(k[-1]['m2']), asg, k[-1]['min_harf'])),
             ('Hangi renkler var?', '%s. Altın, gümüş ve listede olmayan renkler için bize yazın.' % ', '.join(renk)),
-            ('En büyük ne kadar olabilir?', 'Genişlik en fazla %s cm, uzunluk en fazla %s metre.' % (y['max_en'], G['tek_parca_max_boy'] // 100)),
+            ('En büyük ne kadar olabilir?', 'Tek parça yazının yüksekliği en fazla %s cm, uzunluğu en fazla %s metre olabilir.' % (y['max_en'], G['tek_parca_max_boy'] // 100)),
             ('Kaç günde hazır olur?', std)]
     y = F.get('kartvizit-baski')
     if y:

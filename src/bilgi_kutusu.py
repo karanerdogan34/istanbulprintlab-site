@@ -24,7 +24,7 @@ def _satirlar(k, u, G):
             kargo = 'Kargoyla gönderilmez; İstanbul içi teslimat ya da Kadıköy atölyeden teslim alma'
     elif t == 'yazi':
         malz = ['Renkli kesim folyosu']
-        olcu = 'Harf yüksekliği en az 5 cm, toplam en en fazla %d cm' % u['max_en']
+        olcu = 'Harf yüksekliği en az 5 cm; yazının yüksekliği en fazla %d cm, uzunluğu en fazla %d metre' % (u['max_en'], G['tek_parca_max_boy'] // 100)
     elif t == 'dtf':
         if 'tabaka' in u:
             malz = ['DTF transfer filmi']

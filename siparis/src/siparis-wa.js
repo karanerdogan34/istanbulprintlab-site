@@ -159,7 +159,8 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     // fiyat "teklif" durumuna düşüp sipariş düğmesi gizlenince telefon alanı da gizlensin
     if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }
     // baskıya hazır işte düğme "öde" adımını haber verir (gönderdikten sonra kartla ödeme açılır)
-    if (!gonderiliyor && !document.getElementById('talepSonuc')) { var y = (window.IPLSiparis || {}).odenebilir ? (SEPET ? 'Sepete ekle' : 'Siparişi tamamla ve öde') : 'Sipariş talebini gönder'; if (btn.textContent !== y) btn.textContent = y; }
+    if (!gonderiliyor && !document.getElementById('talepSonuc')) { // sepetli sayfada düğme baştan "Sepete ekle" yazar (seçimler bitene kadar kapalıdır); yalnız ekibimizin bakması gereken işte talep gönderilir
+      var y = (window.IPLSiparis || {}).odenebilir ? (SEPET ? 'Sepete ekle' : 'Siparişi tamamla ve öde') : (SEPET && btn.disabled ? 'Sepete ekle' : 'Sipariş talebini gönder'); if (btn.textContent !== y) btn.textContent = y; }
     if (tPol) { var pg = (window.IPLSiparis || {}).odenebilir && !document.getElementById('talepSonuc') && (!HAZIR || hazirLogo()) ? '' : 'none'; if (tPol.style.display !== pg) tPol.style.display = pg; }
     if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, nt = notMetni(od), nc = od ? 'msg ok' : 'msg';
       // dosya yüklendiyse durumu dosya kutusu söyler; genel "dosyanızı yükleyin" notu gizlenir
