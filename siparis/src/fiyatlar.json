@@ -2905,6 +2905,113 @@
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
    ]
+  },
+  "2027-ajanda-takvim": {
+   "ad": "2027 ajanda takvim poster",
+   "tur": "hazir",
+   "grup": "takvim",
+   "kendi_sayfasi": true,
+   "yalniz_tr": true,
+   "asgari_yok": true,
+   "kisaca": false,
+   "birim": 832.5,
+   "olcu": "70×100 cm poster / 61×91 cm çerçeveli",
+   "renkler": [
+    "Açık gri",
+    "Siyah",
+    "Antrasit",
+    "Gece mavisi",
+    "Taş bej",
+    "Toprak kırmızısı",
+    "Adaçayı",
+    "Zeytin yeşili",
+    "Krem",
+    "Pudra",
+    "Hardal",
+    "Bordo"
+   ],
+   "renk_ton": {
+    "Açık gri": "#E4E4E2",
+    "Siyah": "#1B1B1B",
+    "Antrasit": "#393D40",
+    "Gece mavisi": "#1E3C78",
+    "Taş bej": "#C9C5BC",
+    "Toprak kırmızısı": "#A5503B",
+    "Adaçayı": "#8B9A85",
+    "Zeytin yeşili": "#3F4A3C",
+    "Krem": "#E8DFCE",
+    "Pudra": "#D9B7AB",
+    "Hardal": "#C59A3B",
+    "Bordo": "#5D2B36"
+   },
+   "renk_filtre": [
+    "Siyah",
+    "Adaçayı",
+    "Mavi",
+    "Pembe"
+   ],
+   "icerik": false,
+   "max_adet": 49,
+   "olcu_baslik": "Çerçevesiz ya da çerçeveli",
+   "renk_baslik": "Takvim rengi",
+   "serit_not": "Türkiye'nin her yerine kargo · çerçeveli olan atölyeden teslim",
+   "aciklama": "Tüm yılı tek bakışta gösteren, kalemle üzerine yazılabilen yıllık duvar planlayıcı. 12 renk seçeneği; poster ya da çerçeveli.",
+   "chips": [
+    "12 renk",
+    "Kalemle yazılır",
+    "2 iş günü içinde kargoda"
+   ],
+   "kargo_metni": "Çerçevesiz takvim sağlam tüp içinde kargolanır: KDV dahil 3.000 ₺ altındaki siparişlerde kargo 200 ₺, üzerinde ücretsizdir. Çerçeveli takvim kırılma riski nedeniyle kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alırsınız ya da kurye gönderirsiniz.",
+   "bilgi": [
+    {
+     "b": "Kağıt ve baskı",
+     "m": "Mat kağıda, Kadıköy'deki atölyemizde Mimaki ile basılır. Çerçevesiz ölçü 70×100 cm, çerçeveli ölçü 61×91 cm’dir."
+    },
+    {
+     "b": "Hangi kalemle yazılır?",
+     "m": "Açık renklerde tükenmez ya da jel kalem uygundur. Siyah ve gece mavisi gibi koyu renklerde beyaz ya da açık renk jel kalem kullanın. Kağıt posterdir; yazılan yazı silinmez."
+    },
+    {
+     "b": "Nasıl asılır?",
+     "m": "Çerçevesiz takvimi yapıştırma hamuru ya da bantla asabilir, kendi çerçevenize koyabilirsiniz. Çerçeveli takvimi doğrudan duvara asarsınız."
+    },
+    {
+     "b": "Toplu ve logolu sipariş",
+     "m": "50 adet ve üzeri siparişlerde firmanızın logosunu ücretsiz ekleriz. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ],
+   "olculer": [
+    {
+     "kod": "poster",
+     "ad": "70×100 cm",
+     "boy_ad": "Çerçevesiz poster",
+     "birim": 832.5,
+     "fiyat_dahil": "takvim"
+    },
+    {
+     "kod": "siyah",
+     "ad": "61×91 cm",
+     "boy_ad": "Siyah çerçeveli",
+     "birim": 3332.5,
+     "fiyat_dahil": "takvim_cerceveli",
+     "kargo_yok": true,
+     "kampanya_disi": true
+    },
+    {
+     "kod": "beyaz",
+     "ad": "61×91 cm",
+     "boy_ad": "Beyaz çerçeveli",
+     "birim": 3332.5,
+     "fiyat_dahil": "takvim_cerceveli",
+     "kargo_yok": true,
+     "kampanya_disi": true
+    }
+   ],
+   "kampanya": {
+    "oran": 30,
+    "baslangic": "2026-12-25",
+    "bitis": "2026-12-31"
+   }
   }
  }
 }

@@ -14,6 +14,11 @@ except Exception:
 for _u in F['urunler'].values():
     if _u.get('fiyat_anahtar'):
         _u['birim'] = _GF.get(_u['fiyat_anahtar'], _u.get('birim'))
+    for _o in _u.get('olculer') or []:  # takvim: telefondaki KDV dahil fiyat (content/fiyatlar.json → takvim, takvim_cerceveli)
+        if _o.get('fiyat_dahil') in _GF:
+            _o['birim'] = round(_GF[_o['fiyat_dahil']] / (1 + F['genel']['kdv_orani']), 2)
+    if _u.get('olculer') and _u['olculer'][0].get('fiyat_dahil'):
+        _u['birim'] = min(_o['birim'] for _o in _u['olculer'])
 
 
 # Metinlerde fiyat yazmak için: {{metre_fiyat}}, {{tabaka.fiyat}} (ürünün kendi değeri) ya da {{genel.asgari_baski}}.

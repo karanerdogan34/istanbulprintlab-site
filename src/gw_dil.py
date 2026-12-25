@@ -431,11 +431,23 @@ def _dilsec(g, dil, yol_tr='/', yol_dil=None, kalip=None):
     return g[:m.start()] + yeni + g[m.end():]
 
 
+def _takvim_karti(g):
+    """2027 takvimi yabancı dillerde sitede satılmaz (sipariş WhatsApp/teklif): kart fiyatsız ve indirimsiz görünür."""
+    def f(m):
+        a = re.sub(r'<em [^>]*ukart-kmp[^>]*>.*?</em>', '', m.group(0), flags=re.S)
+        a = re.sub(r'data-fiyat="[^"]*"', 'data-fiyat="0"', a, count=1)
+        a = re.sub(r'<span class="kol-fiyat">.*?</span>(?=(?:<span class="kol-not">[^<]*</span>)?</a>)', '<span class="kol-fiyat">Ürünleri inceleyin</span>', a, count=1, flags=re.S)
+        a = re.sub(r'<span class="kol-not">[^<]*</span>', '', a)
+        return a
+    return re.sub(r'<a class="kol-kart" href="/2027-ajanda-takvim/".*?</a>', f, g, flags=re.S)
+
+
 def _yabanci_parca(g, dil, C, harita, fiyat=True, yol_tr='/', yol_dil=None, kalip=None):
     """Türkçe bir parçayı o dile çevirir: Türkçeye özel bağlantılar, KDV notu, fiyatlar, bağlantılar"""
     import cok_dil as K
     g = re.sub(r'<a class="ukart"[^>]*\sdata-yalniz-tr[^>]*>.*?</a>\n?', '', g, flags=re.S)
     g = K.yalniz_tr_temizle(g)
+    g = _takvim_karti(g)
     g = re.sub(r'<p class="(?:gwa-kdv|kol-kdv)"[^>]*>.*?</p>\n?', '', g, flags=re.S)
     g = re.sub(r'\s*Fiyatlarımıza KDV <span class="ayrk">dahildir<span class="ayr"[^>]*></span></span>\s*', ' ', g)
     g = g.replace('Fiyatlarımıza KDV dahildir. Başlangıç fiyatı.', 'Başlangıç fiyatı.')

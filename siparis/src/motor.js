@@ -204,18 +204,17 @@
     var adet = sayi(g.adet);
     if (!(adet >= 1) || Math.floor(adet) !== adet) return {durum: 'hata', hatalar: [{alan: 'adet', mesaj: 'Adet 1 veya daha büyük bir tam sayı olmalı.'}]};
     if (cfg.max_adet && adet > cfg.max_adet) return {durum: 'teklif', mesaj: cfg.max_adet + ' adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp\'tan yazın, fiyatı size iletelim.'};
-    var birim = cfg.birim;
+    var birim = cfg.birim, sec = null;
     if (cfg.olculer && cfg.olculer.length) {  // tek sayfada birden çok ölçü: fiyat seçilen ölçüden gelir
-      var sec = null;
       for (var oi = 0; oi < cfg.olculer.length; oi++) if (cfg.olculer[oi].kod === g.olcuSec || cfg.olculer[oi].ad === g.olcuSec) sec = cfg.olculer[oi];
       if (!sec) return {durum: 'hata', hatalar: [{alan: 'olculer', mesaj: 'Ölçü seçin.'}]};
       birim = sec.birim;
     }
     var baski = yuvarla(birim * adet);
     if (!(birim > 0)) return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Fiyat tanımlı değil.'}]};
-    var tamamlama = baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0;
+    var tamamlama = !cfg.asgari_yok && baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0; // asgari_yok: takvim tek adet satılır (Karan Bey, 1 Ara 2026)
     var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani);
-    return {durum: 'tamam', uyarilar: [],
+    return {durum: 'tamam', uyarilar: [], secimKargoYok: !!(sec && sec.kargo_yok),
       kalemler: {adet: adet, birim: birim, baski: baski, asgariFarki: tamamlama},
       araToplam: araToplam, kdv: kdv, toplam: yuvarla(araToplam + kdv),
       kargoUcretsiz: !!cfg.kargo_hep_ucretsiz, kargoAyrica: false};
@@ -317,7 +316,7 @@
     if (!r || r.durum !== 'tamam') return r;
     var ucret = genel.kargo_ucreti || 0;
     r.kargoYok = false; r.kargoUcret = 0;
-    if (cfg.kargo_yok) { r.kargoYok = true; r.kargoUcretsiz = false; r.kargoAyrica = false; }
+    if (cfg.kargo_yok || r.secimKargoYok) { r.kargoYok = true; r.kargoUcretsiz = false; r.kargoAyrica = false; }
     else if (cfg.kargo_hep_ucretsiz) { r.kargoUcretsiz = true; r.kargoAyrica = false; }
     else if (cfg.kargo_hep_alici || r.kargoAyrica) { r.kargoUcretsiz = false; }
     else if (r.toplam >= genel.kargo_ucretsiz_esik) { r.kargoUcretsiz = true; }
@@ -336,13 +335,15 @@
     var g = bugun(simdi);
     return (g >= k.baslangic && g <= k.bitis) ? k : null;
   }
-  function indirimli(cfg, oran) {
+  function indirimli(cfg, oran, kdv) {
     var c = JSON.parse(JSON.stringify(cfg)), f = 1 - oran / 100;
     var y = function (v) { return Math.round(v * f); };
     (c.malzemeler || []).forEach(function (m) { if (typeof m.m2 === 'number' && m.m2 > 0) m.m2 = y(m.m2); });
     (c.kademeler || []).forEach(function (m) { if (typeof m.m2 === 'number') m.m2 = y(m.m2); });
     (c.paketler || []).forEach(function (m) { ['tek', 'cift'].forEach(function (t) { if (typeof m[t] === 'number') m[t] = y(m[t]); }); });
     if (typeof c.metre_fiyat === 'number') c.metre_fiyat = y(c.metre_fiyat);
+    if (c.olculer) c.olculer.forEach(function (o) { // seçenekli üründe KDV dahil fiyat tam liraya yuvarlanır; kampanya_disi seçenek (ör. çerçeveli) indirimsiz
+      if (typeof o.birim === 'number' && !o.kampanya_disi) { o.eskiBirim = o.birim; o.birim = yuvarla(Math.round(yuvarla(o.birim * (1 + (kdv || 0)) * f)) / (1 + (kdv || 0))); } });
     if (typeof c.birim === 'number') c.birim = y(c.birim);
     if (c.tabaka && typeof c.tabaka.fiyat === 'number') c.tabaka.fiyat = y(c.tabaka.fiyat);
     delete c.kampanya;
@@ -353,7 +354,7 @@
     var cfg0 = fiyatlar.urunler[urunKod];
     var k = kampanyaAktif(cfg0, girdi && girdi._simdi);
     if (!k) return hesapla1(fiyatlar, urunKod, girdi, cfg0);
-    var r = hesapla1(fiyatlar, urunKod, girdi, indirimli(cfg0, k.oran));
+    var r = hesapla1(fiyatlar, urunKod, girdi, indirimli(cfg0, k.oran, fiyatlar.genel.kdv_orani));
     if (r && r.durum === 'tamam') {
       var r0 = hesapla1(fiyatlar, urunKod, girdi, cfg0);
       if (r0 && r0.durum === 'tamam' && r0.araToplam > r.araToplam) r.kampanya = {oran: k.oran, baslangic: k.baslangic, bitis: k.bitis, eskiAraToplam: r0.araToplam, indirim: yuvarla(r0.araToplam - r.araToplam)};
@@ -386,7 +387,7 @@
     else if (cfg.tur === 'sabit') r = sabitHesapla(cfg, G, girdi);
     else if (cfg.tur === 'hazir') r = sabitHesapla(cfg, G, girdi); // hazır ürünler (yönlendirme levhası, bayrak tabela): adet × birim fiyat
     else return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Bu ürün türü henüz tanımlı değil.'}]};
-    if (girdi && girdi.yurtdisi && r && r.durum === 'tamam') return yurtdisiUygula(G, r);
+    if (girdi && girdi.yurtdisi && !cfg.yalniz_tr && r && r.durum === 'tamam') return yurtdisiUygula(G, r);
     return kargoUygula(cfg, G, r);
   }
 
@@ -411,6 +412,6 @@
     return 'Alıcı ödemeli';
   }
 
-  var M = {hesapla: hesapla, dosyaKontrol: dosyaKontrol, sayi: sayi, kargoYazi: kargoYazi, kampanyaAktif: kampanyaAktif, kampanyaSatiri: kampanyaSatiri, bugun: bugun};
+  var M = {hesapla: hesapla, dosyaKontrol: dosyaKontrol, sayi: sayi, kargoYazi: kargoYazi, kampanyaAktif: kampanyaAktif, indirimli: indirimli, kampanyaSatiri: kampanyaSatiri, bugun: bugun};
   if (typeof module === 'object' && module.exports) module.exports = M; else kok.IPLMotor = M;
 })(typeof self !== 'undefined' ? self : this);

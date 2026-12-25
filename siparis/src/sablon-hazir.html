@@ -27,12 +27,12 @@ __CSS__
  <div class="layout">
   <form id="f" novalidate>
    <section class="step">
-    <h2><span class="n">01</span>Ölçü</h2>
+    <h2><span class="n">01</span><span id="olcuBas">Ölçü</span></h2>
     <div class="opts" id="olculer"></div>
    </section>
 
    <section class="step" id="renkAdimi">
-    <h2><span class="n">02</span>Renk</h2>
+    <h2><span class="n">02</span><span id="renkBas">Renk</span></h2>
     <div class="opts" id="renkler"></div>
    </section>
 
@@ -105,6 +105,9 @@ __MOTOR__
 var F = __FIYATLAR__;
 var KOD = '__URUN__';
 var C = F.urunler[KOD], G = F.genel;
+var KMP = IPLMotor.kampanyaAktif(C); if (KMP) C = IPLMotor.indirimli(C, KMP.oran, G.kdv_orani); // yalnız gösterim: tutarı motor kendisi hesaplar
+if (C.olcu_baslik) document.getElementById('olcuBas').textContent = C.olcu_baslik;
+if (C.renk_baslik) document.getElementById('renkBas').textContent = C.renk_baslik;
 var WA = 'https://wa.me/905325237364?text=';
 var $ = function(id){return document.getElementById(id);};
 var tl = function(x){return x.toLocaleString(SAYI_YEREL,{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';};
@@ -136,7 +139,7 @@ chipsYaz();
 $('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');
 var OLCULER = C.olculer || [];
 if (OLCULER.length) {
-  $('olculer').innerHTML = OLCULER.map(function(o,i){return '<label class="opt"><input type="radio" name="olcuSec" value="'+esc(o.kod)+'"'+(i===0?' checked':'')+'><b>'+esc(o.boy_ad||o.ad)+'</b><small>'+(o.boy_ad?esc(o.ad)+' · ':'')+esc(P0(o.birim)).replace(' ₺','\u00a0₺')+'</small></label>';}).join('');
+  $('olculer').innerHTML = OLCULER.map(function(o,i){return '<label class="opt"><input type="radio" name="olcuSec" value="'+esc(o.kod)+'"'+(i===0?' checked':'')+'><b>'+esc(o.boy_ad||o.ad)+'</b><small>'+(o.boy_ad?esc(o.ad)+' · ':'')+(o.eskiBirim ? '<s>'+esc(P0(o.eskiBirim)).replace(' ₺','\u00a0₺')+'</s> ' : '')+esc(P0(o.birim)).replace(' ₺','\u00a0₺')+'</small></label>';}).join('');
 } else {  // tek ölçülü üründe ölçü adımı yok
   var ad1 = $('olculer').closest('.step'); if (ad1) ad1.style.display = 'none';
 }
@@ -155,7 +158,7 @@ function renkCiz(){
   var o = OLCULER.filter(function(x){return x.kod===secili('olcuSec');})[0], L = (o && o.renkler) || C.renkler || [], a = L.join('|');
   if (a === _renkSon) return; _renkSon = a;
   var s = secili('renk'), n = L.indexOf(s) < 0 ? 0 : L.indexOf(s);
-  $('renkler').innerHTML = L.map(function(r,i){return '<label class="opt"><input type="radio" name="renk" value="'+esc(r)+'"'+(i===n?' checked':'')+'><b>'+esc(r)+'</b></label>';}).join('');
+  $('renkler').innerHTML = L.map(function(r,i){return '<label class="opt"><input type="radio" name="renk" value="'+esc(r)+'"'+(i===n?' checked':'')+'><b>'+(C.renk_ton && C.renk_ton[r] ? '<i aria-hidden="true" style="display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;border:1px solid rgba(0,0,0,.18);background:'+esc(C.renk_ton[r])+'"></i>' : '')+esc(r)+'</b></label>';}).join('');
 }
 // iki parça ayrı ayrı çevrilir; sayı cümlenin içinde kalır ki yabancı dilde söz dizimi bozulmasın
 $('olcuNot').textContent = (OLCULER.length ? '' : 'Ölçü'+': '+C.olcu+'. ')+'20 adetten fazlası için bize WhatsApp\'tan yazın.'.replace('20', C.max_adet);
@@ -191,6 +194,7 @@ function ciz(){
     if (g.renk) h += '<div class="line"><span>Renk</span><span>'+esc(g.renk)+'</span></div>';
     if (ic) h += '<div class="line"><span>Üzerinde</span><span>'+esc(yz && g.yazi ? g.yazi : ic.closest('label').querySelector('b').textContent)+'</span></div>';
     h += '<div class="line"><span>Birim fiyat</span><span>'+tlK(k.birim)+'</span></div>';
+    h += IPLMotor.kampanyaSatiri(r, tlK);
     if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
     if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
