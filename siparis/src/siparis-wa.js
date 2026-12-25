@@ -23,11 +23,11 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   var HAZIR = !!document.getElementById('icerikler');
   // üzerine baskı yapılmayan üründe yazı adımı gizlidir; not da yalnız renkten söz eder
   function yalnizRenk() { var a = document.getElementById('icerikler').closest('.step'); return !!a && a.style.display === 'none'; }
-  function hazirLogo() { var e = document.querySelector('input[name=icerik]:checked'); return !!(e && e.value === 'logo'); }
+  function hazirLogo() { var e = document.querySelector('input[name=icerik]:checked'); return !!(e && e.getAttribute('data-dosya')); }
   // kartvizit, davetiye ve folyo yazıda müşteri sitede yazar; dosya istenmez
   function yazarak() { var e = document.querySelector('input[name=mod]:checked'); return !!e && (e.value === 'sablon' || e.value === 'yaz'); }
   function notMetni(od) {
-    if (HAZIR) return od ? (SEPET ? 'Seçimleriniz tamam. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.' : 'Seçimleriniz tamam. Ödemenizi hemen yapabilirsiniz.') : yalnizRenk() ? 'Rengi seçip onay kutusunu işaretleyin.' : 'Rengi ve üzerinde ne yazacağını seçin.';
+    if (HAZIR) return od ? (SEPET ? 'Seçimleriniz tamam. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.' : 'Seçimleriniz tamam. Ödemenizi hemen yapabilirsiniz.') : yalnizRenk() ? 'Rengi seçip onay kutusunu işaretleyin.' : 'Seçimlerinizi tamamlayıp onay kutusunu işaretleyin.';
     if (yazarak() && !od) return 'Bilgilerinizi yazıp onay kutusunu işaretleyin.';
     return tasarimModu() ? (od ? NOT_ODE_T : NOT_TASARIM) : (od ? (SEPET ? NOT_SEPET : NOT_ODE) : NOT_GENEL);
   }

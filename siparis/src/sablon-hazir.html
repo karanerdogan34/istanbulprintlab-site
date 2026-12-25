@@ -37,17 +37,19 @@ __CSS__
    </section>
 
    <section class="step">
-    <h2><span class="n">03</span>Üzerinde ne yazsın?</h2>
+    <h2><span class="n">03</span>__ICERIK_BASLIK__</h2>
     <div class="opts" id="icerikler">
-     <label class="opt"><input type="radio" name="icerik" value="wc-kadin"><b>WC kadın</b><small>Kadın sembolü</small></label>
-     <label class="opt"><input type="radio" name="icerik" value="wc-erkek"><b>WC erkek</b><small>Erkek sembolü</small></label>
-     <label class="opt"><input type="radio" name="icerik" value="wc-ortak"><b>WC kadın ve erkek</b><small>İki sembol yan yana</small></label>
-     <label class="opt"><input type="radio" name="icerik" value="engelli-wc"><b>Engelli WC</b><small>Engelli sembolü</small></label>
-     <label class="opt"><input type="radio" name="icerik" value="cikis"><b>Çıkış ve ok</b><small>ÇIKIŞ yazısı ve yön oku</small></label>
-     <label class="opt"><input type="radio" name="icerik" value="giris"><b>Giriş ve ok</b><small>GİRİŞ yazısı ve yön oku</small></label>
-     <label class="opt"><input type="radio" name="icerik" value="numara"><b>Oda / kat numarası</b><small>Numarayı aşağıya yazın</small></label>
-     <label class="opt"><input type="radio" name="icerik" value="yazi"><b>Kendi yazınız</b><small>Yazınızı aşağıya yazın</small></label>
-     <label class="opt"><input type="radio" name="icerik" value="logo"><b>Kendi logonuz / tasarımınız</b><small>Dosyanızı yükleyin</small></label>
+__ICERIKLER__
+    </div>
+    __ICERIK_NOT__
+    <div id="okAlan" style="display:none">
+     <p class="hint" style="margin-top:14px">Ok hangi yönü göstersin?</p>
+     <div class="opts">
+      <label class="opt"><input type="radio" name="okyon" value="sag"><b>Ok sağa</b></label>
+      <label class="opt"><input type="radio" name="okyon" value="sol"><b>Ok sola</b></label>
+      <label class="opt"><input type="radio" name="okyon" value="yukari"><b>Ok yukarı</b></label>
+      <label class="opt"><input type="radio" name="okyon" value="asagi"><b>Ok aşağı</b></label>
+     </div>
     </div>
     <div class="fields" id="yaziAlan" style="display:none">
      <label class="f" style="grid-column:1/-1"><span id="yaziEtiket">Yazınız</span><input id="yazi" autocomplete="off" maxlength="60" placeholder="ör. Toplantı Odası"></label>
@@ -164,19 +166,21 @@ function renkCiz(){
 $('olcuNot').textContent = (OLCULER.length ? '' : 'Ölçü'+': '+C.olcu+'. ')+'20 adetten fazlası için bize WhatsApp\'tan yazın.'.replace('20', C.max_adet);
 
 var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz});
+function icSec(){ return document.querySelector('input[name=icerik]:checked'); }
+function icVar(ne){ var e = icSec(); return !!(e && e.getAttribute('data-'+ne)); }
 function secili(ad){ var e = document.querySelector('input[name='+ad+']:checked'); return e ? e.value : ''; }
-function girdi(){ return {adet: $('adet').value, olcuSec: OLCULER.length ? secili('olcuSec') : '', renk: secili('renk'), icerik: secili('icerik'), yazi: $('yazi').value.trim()}; }
+function girdi(){ return {adet: $('adet').value, olcuSec: OLCULER.length ? secili('olcuSec') : '', renk: secili('renk'), icerik: secili('icerik'), yazi: icVar('yazi') ? $('yazi').value.trim() : '', ok: icVar('ok') ? secili('okyon') : ''}; }
 // içerik hazır mı: sembolde hemen, numara/yazıda yazı girilince, logoda dosya okununca
-function icerikHazir(g){ if (!ICERIK) return true; if (!g.icerik) return false; if (g.icerik==='numara'||g.icerik==='yazi') return g.yazi.length>0; if (g.icerik==='logo') return !!(ctl.bilgi && !ctl.bekliyor); return true; }
+function icerikHazir(g){ if (!ICERIK) return true; if (!g.icerik) return false; return (!icVar('yazi') || g.yazi.length>0) && (!icVar('ok') || !!g.ok) && (!icVar('dosya') || !!(ctl.bilgi && !ctl.bekliyor)); }
 
 function ciz(){
   renkCiz();
   var g = girdi(), r = IPLMotor.hesapla(F, KOD, g);
-  var yz = g.icerik==='numara'||g.icerik==='yazi';
+  var yz = icVar('yazi'), sk = icSec() && icSec().closest('label');
   $('yaziAlan').style.display = yz ? '' : 'none';
-  $('yaziEtiket').textContent = g.icerik==='numara' ? 'Oda / kat numarası' : 'Yazınız';
-  $('yazi').placeholder = g.icerik==='numara' ? 'ör. 204 ya da 3. Kat' : 'ör. Toplantı Odası';
-  $('logoAlan').style.display = g.icerik==='logo' ? '' : 'none';
+  if (yz) { $('yaziEtiket').textContent = sk.querySelector('.yz-et').textContent; $('yazi').placeholder = sk.querySelector('.yz-or').textContent; }
+  $('okAlan').style.display = icVar('ok') ? '' : 'none';
+  $('logoAlan').style.display = icVar('dosya') ? '' : 'none';
   $('adet').removeAttribute('aria-invalid');
   $('olcuErr').textContent = '';
   var h = '';
@@ -192,7 +196,7 @@ function ciz(){
     h += '<div class="line"><span>'+esc(C.ad)+'</span><span>'+esc(g.adet)+' adet</span></div>';
     if (g.olcuSec) h += '<div class="line"><span>Ölçü</span><span>'+esc(OLCULER.filter(function(o){return o.kod===g.olcuSec;}).map(function(o){return (o.boy_ad?o.boy_ad+', ':'')+o.ad;})[0]||g.olcuSec)+'</span></div>';
     if (g.renk) h += '<div class="line"><span>Renk</span><span>'+esc(g.renk)+'</span></div>';
-    if (ic) h += '<div class="line"><span>Üzerinde</span><span>'+esc(yz && g.yazi ? g.yazi : ic.closest('label').querySelector('b').textContent)+'</span></div>';
+    if (ic) h += '<div class="line"><span>Üzerinde</span><span>'+esc(ic.closest('label').querySelector('b').textContent + (yz && g.yazi ? ': '+g.yazi : '') + (g.ok ? ' · '+document.querySelector('input[name=okyon]:checked').closest('label').textContent.trim() : ''))+'</span></div>';
     h += '<div class="line"><span>Birim fiyat</span><span>'+tlK(k.birim)+'</span></div>';
     h += IPLMotor.kampanyaSatiri(r, tlK);
     if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
@@ -201,7 +205,7 @@ function ciz(){
     $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
   $('ozetIc').innerHTML = h;
-  if (g.icerik==='logo') IPLDosya.yaz($('dosyaSonuc'), ctl.html(ctl.durum()));
+  if (icVar('dosya')) IPLDosya.yaz($('dosyaSonuc'), ctl.html(ctl.durum()));
 
   var icOk = icerikHazir(g);
   $('icerikErr').textContent = '';
@@ -210,7 +214,7 @@ function ciz(){
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
   $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
-  var neden = r.durum!=='tamam' ? 'Adedi girin.' : (ICERIK && !g.icerik) ? 'Üzerinde ne yazacağını seçin.' : !icOk ? (g.icerik==='logo' ? (ctl.bekliyor ? 'Logonuz kontrol ediliyor, lütfen bekleyin.' : 'Logonuzu yükleyin.') : 'Yazınızı yazın.') : (!$('onay').checked ? 'Onay kutusunu işaretleyin.' : '');
+  var neden = r.durum!=='tamam' ? 'Adedi girin.' : (ICERIK && !g.icerik) ? 'Yukarıdaki seçeneklerden birini seçin.' : !icOk ? (icVar('dosya') && ctl.bekliyor ? 'Dosyanız kontrol ediliyor, lütfen bekleyin.' : icVar('dosya') && !ctl.bilgi ? 'Dosyanızı yükleyin.' : icVar('yazi') && !g.yazi ? 'Yazınızı yazın.' : 'Okun yönünü seçin.') : (!$('onay').checked ? 'Onay kutusunu işaretleyin.' : '');
   $('devamNot').textContent = hazir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' : neden;
 }
 
