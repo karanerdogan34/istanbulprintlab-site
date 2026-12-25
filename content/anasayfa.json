@@ -20,7 +20,7 @@
         "baslik": "Hazır yönlendirme levhaları",
         "metin": "Ofis, otel, klinik ve mağazalar için hazır ölçülerde.",
         "dugme": "Hazır ürünler",
-        "adres": "/yonlendirme-tabelalari/",
+        "adres": "/hazir-urunler/",
         "goster": true
       },
       {
@@ -35,6 +35,21 @@
       }
     ],
     "one_cikan_baslik": "Öne çıkan baskılar",
+    "hazir_baslik": "Hazır tabelalar",
+    "hazir_urunler": [
+      "kare-yonlendirme-levhasi-kucuk",
+      "yuvarlak-bayrak-tabela-40",
+      "a-tipi-kaldirim-tabelasi",
+      "kup-isikli-bayrak-tabela",
+      "asma-magaza-tabelasi",
+      "dikdortgen-yonlendirme-levhasi",
+      "kare-bayrak-tabela",
+      "ayakli-dikey-pano",
+      "oval-kaldirim-tabelasi",
+      "yuvarlak-isikli-bayrak-tabela-orta",
+      "surgulu-acik-kapali-levhasi",
+      "oval-harf-panosu"
+    ],
     "tumunu_gor": "Tümünü gör",
     "kisa_baslik": "Kadıköy'deki atölyemizde basıyoruz",
     "kisa_metin": "2012'den beri reklam ve baskı işleri yapıyoruz. Ölçünüzü yazın, fiyatı hemen görün, dosyanızı yükleyin; gerisini biz hallederiz. Standart işler 1–2 iş gününde kargoda.",
@@ -47,7 +62,7 @@
       {
         "gorsel": "/img/yon-turkishwin.webp",
         "yazi": "Hazır ürünlere git",
-        "adres": "/yonlendirme-tabelalari/"
+        "adres": "/hazir-urunler/"
       }
     ],
     "bolum1": {

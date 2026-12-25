@@ -46,6 +46,10 @@
       "baslik": "Hizmetler",
       "baglantilar": [
         {
+          "ad": "Hazır ürünler",
+          "adres": "/hazir-urunler/"
+        },
+        {
           "ad": "Sticker ve etiket",
           "adres": "/sticker-baski/"
         },

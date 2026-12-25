@@ -65,7 +65,7 @@ STIL = """<style id="kol-css">
  .kol-fsonuc{display:block;width:100%}}
 @media (min-width:1000px){.kol-fsonuc,.kol-fkarart{display:none!important}}
 @media (max-width:767.98px){.kol-grid,.kol-govde.f-acik .kol-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
- .kol-arac{grid-template-columns:auto 1fr;font-size:14px}.kol-say{display:none}.kol-gor{display:none}}
+ .kol-arac{grid-template-columns:auto minmax(0,1fr);font-size:14px}.kol-sag,.kol-sirala{min-width:0;max-width:100%}.kol-sirala select{min-width:0;max-width:100%;flex:0 1 auto;text-overflow:ellipsis}.kol-say{display:none}.kol-gor{display:none}}
 .kol-grid.liste{grid-template-columns:minmax(0,1fr)!important;gap:20px}
 .kol-grid.liste .kol-kart{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 24px;align-items:center;padding-bottom:20px;border-bottom:1px solid #ACB8AA}
 .kol-grid.liste .kol-kart[hidden]{display:none}
