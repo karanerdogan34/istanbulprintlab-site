@@ -185,6 +185,8 @@ def isaretle(kaynak, aday_listesi, geri=None, serbest=True):
     for t, uc, metin, A, der, tek, yap, bolge in T.ogeler:
         if not metin or 'data-ipl' in A:
             continue
+        if 'kol-fiyat' in str(dict(A).get('class') or ''):  # fiyat hesaplanır; yazı gibi düzenlenirse başka kaydı bozar
+            continue
         b = uygun(bul(metin), bolge)
         if not b:
             continue

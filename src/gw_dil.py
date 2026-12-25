@@ -252,6 +252,8 @@ def ana(dist):
 
         def bag(m):
             yalin, _, ek = m.group(2).partition('#')
+            if yalin == '/hazir-urunler/':  # bu dilin koleksiyon sayfası hemen sonra üretilir
+                return '%s="/%s/%s/"' % (m.group(1), dil, KOLEKSIYON['hazir-urunler'])
             if yalin in K.ESLE_YABANCI:
                 h = K.ESLE_YABANCI[yalin]
                 return '%s="%s"' % (m.group(1), h if diller.yalniz_en(h, dil) else h.replace('/en/', '/%s/' % dil, 1))
@@ -549,8 +551,16 @@ def menu(dist):
         yeni = re.sub(r'<a[^>]*href="/sepet/"[^>]*>.*?</a>\n?', '', yeni, flags=re.S)
         yeni = re.sub(r'<a[^>]*href="/arama/"[^>]*>.*?</a>\n?', '', yeni, flags=re.S)
         ymm = _yabanci_parca(mm.group(0), dil, C, harita, fiyat=False) if mm else ''
+        hazir_adres = '/%s/%s/' % (dil, KOLEKSIYON['hazir-urunler'])
+        hazir_bag = '<a href="%s">%s</a>' % (hazir_adres, C.get('Hazır ürünler', 'Ready-made products')) if os.path.exists(os.path.join(dist, dil, KOLEKSIYON['hazir-urunler'])) else ''
         for yer in glob.glob(os.path.join(dist, dil, '**', 'index.html'), recursive=True):
             s = open(yer, encoding='utf-8').read()
+            f = s.find('<footer')  # sayfa altındaki ilk listenin başına "Hazır ürünler"
+            if f > 0 and hazir_bag and 'href="%s"' % hazir_adres not in s[f:]:
+                y = re.sub(r'(<nav[^>]*><b[^>]*>[^<]*</b>)', lambda m: m.group(1) + hazir_bag, s[f:], count=1)
+                if y != s[f:]:
+                    s = s[:f] + y
+                    open(yer, 'w', encoding='utf-8').write(s)
             if '<body class="uf"' not in s:
                 continue
             e = re.search(r'<header class="site".*?</header>', s, re.S)

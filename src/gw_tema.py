@@ -96,8 +96,12 @@ body.uf .gw-404 h1{margin:0 0 14px}
 body.uf .gw-404 p{margin:0 0 18px}
 body.uf .gw-404 a{color:#3E5843;text-decoration:underline;text-underline-offset:3px}
 body.uf .gw-ara-btn{position:relative}
-@media (max-width:999.98px){body.uf .gw-ara-btn{position:absolute;left:64px;top:50%;transform:translateY(-50%)}}
-@media (max-width:460px){body.uf .gw-ara-btn{left:8px}}  /* dar ekranda ortadaki logoya binmesin */
+/* telefon ve tablet: menü + arama solda yan yana (akışta, sabit konum yok; biri diğerinin altında kalamaz), logo ortada, sepet sağda */
+@media (max-width:999.98px){body.uf header.site>.wrap{grid-template-columns:96px minmax(0,1fr) 96px;padding-left:16px;padding-right:16px}
+  body.uf header.site>.wrap>.row{grid-column:1;grid-row:1;justify-self:start;gap:8px!important;flex-wrap:nowrap}
+  body.uf header.site #menuBtn{order:-1}body.uf header.site .row>.iconbtn{flex:none}
+  body.uf header.site .logo{grid-column:2;grid-row:1;justify-self:center;min-width:0}body.uf header.site .logo img{max-width:100%;object-fit:contain}}
+@media (max-width:359.98px){body.uf header.site>.wrap{grid-template-columns:92px minmax(0,1fr) 92px;padding-left:10px;padding-right:10px}body.uf header.site>.wrap>.row{gap:4px!important}body.uf header.site .gw-sepet{right:10px}}
 body.uf .gw-ara{position:fixed;inset:0;z-index:120;display:none}
 body.uf .gw-ara.acik{display:block}
 body.uf .gw-ara-kar{position:absolute;inset:0;background:rgba(0,0,0,.3)}

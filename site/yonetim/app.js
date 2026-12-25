@@ -1746,6 +1746,7 @@ const SEMA = {
         alanlar: [['gorsel', 'Sol fotoğraf', 'gorsel'], ['gorsel2', 'Sağ fotoğraf', 'gorsel'], ['baslik', 'Başlık', 'satir', true], ['metin', 'Kısa yazı', 'uzun'],
           ['dugme', 'Düğme yazısı', 'satir'], ['adres', 'Düğmeye basınca gidilecek adres (ör. /baski/)', 'adres'], ['goster', 'Sitede göster', 'anahtar']] },
       { yol: ['yeni_ana', 'one_cikan_baslik'], ad: 'Öne çıkan baskılar başlığı', tip: 'satir' },
+      { yol: ['yeni_ana', 'hazir_baslik'], ad: 'Hazır tabelalar başlığı', tip: 'satir' },
       { yol: ['yeni_ana', 'tumunu_gor'], ad: '“Tümünü gör” bağlantı yazısı', tip: 'satir' },
       { yol: ['yeni_ana', 'kisa_baslik'], ad: 'Kısa tanıtım başlığı', tip: 'satir' },
       { yol: ['yeni_ana', 'kisa_metin'], ad: 'Kısa tanıtım yazısı', tip: 'paragraf' },

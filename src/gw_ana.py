@@ -78,6 +78,7 @@ body.uf .gwa-yazi h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size
 .gwa-bas-sag button:hover{border-color:#3E5843}
 .gwa-ray{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .gwa-ray::-webkit-scrollbar{display:none}
+.gwa-tumu{text-align:center;margin:24px 0 0}
 .gwa-ray>.kol-kart{scroll-snap-align:start}
 @media (max-width:999.98px){.gwa-ray{grid-auto-columns:calc((100% - 40px)/3)}}
 @media (max-width:767.98px){.gwa-ray{grid-auto-columns:72%;gap:12px}.gwa-bas-sag button{display:none}}
@@ -238,6 +239,14 @@ def uygula(dist):
             ''.join('<div class="gwa-yr"><div class="gwa-yildiz" aria-label="5 üzerinden 5 yıldız">★★★★★</div><blockquote>%s</blockquote><cite>%s · Google</cite></div>' % (q, n) for q, n in yr),
             OK_SOL, OK_SAG, E(puan), gl.group(1) if gl else 'https://maps.google.com/')
     V = veri()
+    # Hazır tabelalar: hazır ürünler koleksiyonundaki kartların aynısı (fotoğraf, fiyat, ölçü); sıra content/anasayfa.json → hazir_urunler
+    hk = {}
+    try:
+        for k in re.findall(r'<a class="kol-kart".*?</a>', open(os.path.join(dist, 'hazir-urunler', 'index.html'), encoding='utf-8').read(), re.S):
+            hk[re.search(r'href="/([^"/]+)/"', k).group(1)] = k.replace(' loading="eager" fetchpriority="high"', ' loading="lazy"')
+    except OSError:
+        pass
+    hazir = ''.join(hk[x] for x in (V.get('hazir_urunler') or []) if x in hk)
     iki = [k for k in (V.get('iki_kart') or []) if k.get('goster', True) is not False]
     vid = V.get('atolye_video') or {}
     yeni = ''.join([
@@ -246,6 +255,10 @@ def uygula(dist):
         '<section class="wrap gwa-bolum" id="hizmetler"><div class="gwa-bas"><h2>%s</h2><div class="gwa-bas-sag"><a href="/baski/">%s</a>'
         '<button type="button" class="sol" data-ray="gwa-ray1" aria-label="Önceki ürünler">%s</button><button type="button" class="sag" data-ray="gwa-ray1" aria-label="Sonraki ürünler">%s</button></div></div>'
         '<div class="gwa-ray" id="gwa-ray1">%s</div></section>' % (E(V.get('one_cikan_baslik', 'Öne çıkan baskılar')), E(V.get('tumunu_gor', 'Tümünü gör')), OK_SOL, OK_SAG, ''.join(kartlar)),
+        ('<section class="wrap gwa-bolum" id="hazir-tabelalar"><div class="gwa-bas"><h2>%s</h2><div class="gwa-bas-sag">'
+         '<button type="button" class="sol" data-ray="gwa-ray2" aria-label="Önceki ürünler">%s</button><button type="button" class="sag" data-ray="gwa-ray2" aria-label="Sonraki ürünler">%s</button></div></div>'
+         '<div class="gwa-ray" id="gwa-ray2">%s</div><p class="gwa-tumu"><a class="btn" href="/hazir-urunler/">%s</a></p></section>' % (
+             E(V.get('hazir_baslik', 'Hazır tabelalar')), OK_SOL, OK_SAG, hazir, E(V.get('tumunu_gor', 'Tümünü gör')))) if hazir and V.get('hazir_baslik') else '',
         ('<section class="wrap gwa-bolum"><div class="gwa-kisa"><h2>%s</h2><p>%s</p></div></section>' % (E(V['kisa_baslik']), m2h(V.get('kisa_metin', '')))) if V.get('kisa_baslik') else '',
         ('<section class="wrap gwa-bolum"><div class="gwa-iki">%s</div></section>' % ''.join(
             '<a href="%s"><img src="%s" alt="%s" loading="lazy" %s><span>%s</span></a>' % (E(k.get('adres') or '/'), E(_img(k.get('gorsel'))), E(k.get('yazi', '')), _boyut(k.get('gorsel'), (1200, 900)), E(k.get('yazi', ''))) for k in iki)) if iki else '',
