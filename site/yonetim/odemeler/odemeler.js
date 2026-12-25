@@ -72,12 +72,15 @@
           if (tb) tb.onclick = function () {
             if (!window.confirm('Karantinadaki ' + kalanlar.length + ' kayıt kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?')) return;
             tb.disabled = true; m.textContent = 'Karantina temizleniyor…';
-            fetch('/.netlify/functions/odeme-karantina', { method: 'POST', credentials: 'same-origin', headers: { 'x-yonetim': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ temizle: true }) })
+            fetch('/.netlify/functions/odeme-karantina', { method: 'POST', credentials: 'same-origin', headers: { 'x-yonetim': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ temizle: true, idler: kalanlar.map(function (x) { return x.id; }) }) })
               .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
               .then(function (s2) {
                 if (!s2.ok) throw new Error(s2.j.message || 'Temizlenemedi.');
-                m.textContent = 'Karantina temizlendi: ' + (s2.j.temizlenen || 0) + ' kayıt silindi.';
+                if ((s2.j.temizlenen || 0) < kalanlar.length) throw new Error((s2.j.temizlenen || 0) + ' / ' + kalanlar.length + ' kayıt temizlendi; kalanlar hâlâ karantinada.');
+                m.textContent = 'Karantina temizlendi: ' + s2.j.temizlenen + ' kayıt çıkarıldı.';
                 kap.innerHTML = '';
+                if (K && K.aktarici) K.aktarici.karantina = Math.max(0, (K.aktarici.karantina || 0) - s2.j.temizlenen);
+                var son = m.textContent; ciz(); m.textContent = son;
               })
               .catch(function (e) { m.textContent = e.message; tb.disabled = false; });
           };
