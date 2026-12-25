@@ -2352,5 +2352,7 @@
  "konum bağlantısını haritadan kopyalayıp yapıştırın": "copy the location link from the map and paste it",
  "” dosyaları": "” file type",
  "Bu dosya türü": "This file type",
- "Gönderiliyor…": "Sending…"
+ "Gönderiliyor…": "Sending…",
+ " standart ölçü · ": " standard sizes · ",
+ " renk seçeneği": " colours"
 }
