@@ -1,10 +1,10 @@
 {
  "yol": "asma-magaza-tabelasi",
  "seo_baslik": "Asma mağaza tabelası | IstanbulPrintLab",
- "seo_aciklama": "Asma mağaza tabelası: 46×46 cm, duvardan 62 cm, 3,7 kg. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "seo_aciklama": "Asma mağaza tabelası, 46×46 / 80×55 cm. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
  "etiket": "Bayrak tabela",
  "baslik": "Asma mağaza tabelası",
- "giris": "46×46 cm, duvardan 62 cm, 3,7 kg. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "giris": "Küçük boy: 46×46 cm, duvardan 62 cm, 3,7 kg. Büyük boy: 80×55 cm, toplam genişlik 95,5 cm, 7,2 kg; askı siyah, bronz veya beyaz. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
  "neden": [],
  "fotolar": [
   {
@@ -29,6 +29,22 @@
   },
   {
    "gorsel": "/img/urun/hazir/asma-magaza-tabelasi-6-1200.webp",
+   "aciklama": "Asma mağaza tabelası"
+  },
+  {
+   "gorsel": "/img/urun/hazir/asma-magaza-tabelasi-7-1200.webp",
+   "aciklama": "Asma mağaza tabelası"
+  },
+  {
+   "gorsel": "/img/urun/hazir/asma-magaza-tabelasi-8-1200.webp",
+   "aciklama": "Asma mağaza tabelası"
+  },
+  {
+   "gorsel": "/img/urun/hazir/asma-magaza-tabelasi-9-1200.webp",
+   "aciklama": "Asma mağaza tabelası"
+  },
+  {
+   "gorsel": "/img/urun/hazir/asma-magaza-tabelasi-10-1200.webp",
    "aciklama": "Asma mağaza tabelası"
   }
  ],

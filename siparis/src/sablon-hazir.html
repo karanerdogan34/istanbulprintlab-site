@@ -136,7 +136,7 @@ chipsYaz();
 $('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');
 var OLCULER = C.olculer || [];
 if (OLCULER.length) {
-  $('olculer').innerHTML = OLCULER.map(function(o,i){return '<label class="opt"><input type="radio" name="olcuSec" value="'+esc(o.ad)+'"'+(i===0?' checked':'')+'><b>'+esc(o.ad)+'</b><small>'+esc(P0(o.birim))+'</small></label>';}).join('');
+  $('olculer').innerHTML = OLCULER.map(function(o,i){return '<label class="opt"><input type="radio" name="olcuSec" value="'+esc(o.kod)+'"'+(i===0?' checked':'')+'><b>'+esc(o.boy_ad||o.ad)+'</b><small>'+(o.boy_ad?esc(o.ad)+' · ':'')+esc(P0(o.birim)).replace(' ₺','\u00a0₺')+'</small></label>';}).join('');
 } else {  // tek ölçülü üründe ölçü adımı yok
   var ad1 = $('olculer').closest('.step'); if (ad1) ad1.style.display = 'none';
 }
@@ -149,8 +149,16 @@ if (!ICERIK) { var ad3 = $('icerikler').closest('.step'); if (ad3) ad3.style.dis
 // görünen adımlar baştan numaralanır
 (function(){ var i = 0; [].forEach.call(document.querySelectorAll('.step'), function(e){
   var n = e.querySelector('.n'); if (!n || e.style.display === 'none') return; i++; n.textContent = (i<10?'0':'')+i; }); })();
-$('renkler').innerHTML = (C.renkler||[]).map(function(r,i){return '<label class="opt"><input type="radio" name="renk" value="'+esc(r)+'"'+(i===0?' checked':'')+'><b>'+esc(r)+'</b></label>';}).join('');
-$('olcuNot').textContent = (OLCULER.length ? '' : 'Ölçü: '+C.olcu+'. ')+C.max_adet+' adetten fazlası için bize WhatsApp\'tan yazın.';
+// bazı renkler yalnız bir ölçüde var: ölçü değişince o ölçünün renkleri gösterilir, seçili renk varsa korunur
+var _renkSon = null;
+function renkCiz(){
+  var o = OLCULER.filter(function(x){return x.kod===secili('olcuSec');})[0], L = (o && o.renkler) || C.renkler || [], a = L.join('|');
+  if (a === _renkSon) return; _renkSon = a;
+  var s = secili('renk'), n = L.indexOf(s) < 0 ? 0 : L.indexOf(s);
+  $('renkler').innerHTML = L.map(function(r,i){return '<label class="opt"><input type="radio" name="renk" value="'+esc(r)+'"'+(i===n?' checked':'')+'><b>'+esc(r)+'</b></label>';}).join('');
+}
+// iki parça ayrı ayrı çevrilir; sayı cümlenin içinde kalır ki yabancı dilde söz dizimi bozulmasın
+$('olcuNot').textContent = (OLCULER.length ? '' : 'Ölçü'+': '+C.olcu+'. ')+'20 adetten fazlası için bize WhatsApp\'tan yazın.'.replace('20', C.max_adet);
 
 var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz});
 function secili(ad){ var e = document.querySelector('input[name='+ad+']:checked'); return e ? e.value : ''; }
@@ -159,6 +167,7 @@ function girdi(){ return {adet: $('adet').value, olcuSec: OLCULER.length ? secil
 function icerikHazir(g){ if (!ICERIK) return true; if (!g.icerik) return false; if (g.icerik==='numara'||g.icerik==='yazi') return g.yazi.length>0; if (g.icerik==='logo') return !!(ctl.bilgi && !ctl.bekliyor); return true; }
 
 function ciz(){
+  renkCiz();
   var g = girdi(), r = IPLMotor.hesapla(F, KOD, g);
   var yz = g.icerik==='numara'||g.icerik==='yazi';
   $('yaziAlan').style.display = yz ? '' : 'none';
@@ -178,7 +187,7 @@ function ciz(){
   } else {
     var k = r.kalemler, ic = document.querySelector('input[name=icerik]:checked');
     h += '<div class="line"><span>'+esc(C.ad)+'</span><span>'+esc(g.adet)+' adet</span></div>';
-    if (g.olcuSec) h += '<div class="line"><span>Ölçü</span><span>'+esc(g.olcuSec)+'</span></div>';
+    if (g.olcuSec) h += '<div class="line"><span>Ölçü</span><span>'+esc(OLCULER.filter(function(o){return o.kod===g.olcuSec;}).map(function(o){return (o.boy_ad?o.boy_ad+', ':'')+o.ad;})[0]||g.olcuSec)+'</span></div>';
     if (g.renk) h += '<div class="line"><span>Renk</span><span>'+esc(g.renk)+'</span></div>';
     if (ic) h += '<div class="line"><span>Üzerinde</span><span>'+esc(yz && g.yazi ? g.yazi : ic.closest('label').querySelector('b').textContent)+'</span></div>';
     h += '<div class="line"><span>Birim fiyat</span><span>'+tlK(k.birim)+'</span></div>';
@@ -207,7 +216,7 @@ $('f').addEventListener('input', ciz);
 $('f').addEventListener('change', ciz);
 $('f').addEventListener('submit', function(e){e.preventDefault();});
 ciz();
-if (YABANCI) { $('s-ulke').style.display = ''; $('ulkeler').addEventListener('change', function(){ YD = document.querySelector('input[name=ulke]:checked').value === 'yd'; ydCiz(); }); }
+if (YABANCI) { $('s-ulke').style.display = ''; var _nu = [].filter.call(document.querySelectorAll('.step'), function(e){return e.style.display !== 'none';}).length; $('s-ulke').querySelector('.n').textContent = (_nu<10?'0':'')+_nu; $('ulkeler').addEventListener('change', function(){ YD = document.querySelector('input[name=ulke]:checked').value === 'yd'; ydCiz(); }); }
 })();
 </script>
 <script>__TASARIM__</script>

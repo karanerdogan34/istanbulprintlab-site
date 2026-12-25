@@ -207,7 +207,7 @@
     var birim = cfg.birim;
     if (cfg.olculer && cfg.olculer.length) {  // tek sayfada birden çok ölçü: fiyat seçilen ölçüden gelir
       var sec = null;
-      for (var oi = 0; oi < cfg.olculer.length; oi++) if (cfg.olculer[oi].ad === g.olcuSec) sec = cfg.olculer[oi];
+      for (var oi = 0; oi < cfg.olculer.length; oi++) if (cfg.olculer[oi].kod === g.olcuSec || cfg.olculer[oi].ad === g.olcuSec) sec = cfg.olculer[oi];
       if (!sec) return {durum: 'hata', hatalar: [{alan: 'olculer', mesaj: 'Ölçü seçin.'}]};
       birim = sec.birim;
     }
