@@ -23,9 +23,12 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   var HAZIR = !!document.getElementById('icerikler');
   // üzerine baskı yapılmayan üründe yazı adımı gizlidir; not da yalnız renkten söz eder
   function yalnizRenk() { var a = document.getElementById('icerikler').closest('.step'); return !!a && a.style.display === 'none'; }
-  function hazirLogo() { var e = document.querySelector('input[name=icerik]:checked'); return !!(e && e.value === 'logo'); }
+  function hazirLogo() { var e = document.querySelector('input[name=icerik]:checked'); return !!(e && e.getAttribute('data-dosya')); }
+  // kartvizit, davetiye ve folyo yazıda müşteri sitede yazar; dosya istenmez
+  function yazarak() { var e = document.querySelector('input[name=mod]:checked'); return !!e && (e.value === 'sablon' || e.value === 'yaz'); }
   function notMetni(od) {
-    if (HAZIR) return od ? (SEPET ? 'Seçimleriniz tamam. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.' : 'Seçimleriniz tamam. Ödemenizi hemen yapabilirsiniz.') : yalnizRenk() ? 'Rengi seçip onay kutusunu işaretleyin.' : 'Rengi ve üzerinde ne yazacağını seçin.';
+    if (HAZIR) return od ? (SEPET ? 'Seçimleriniz tamam. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.' : 'Seçimleriniz tamam. Ödemenizi hemen yapabilirsiniz.') : yalnizRenk() ? 'Rengi seçip onay kutusunu işaretleyin.' : 'Seçimlerinizi tamamlayıp onay kutusunu işaretleyin.';
+    if (yazarak() && !od) return 'Bilgilerinizi yazıp onay kutusunu işaretleyin.';
     return tasarimModu() ? (od ? NOT_ODE_T : NOT_TASARIM) : (od ? (SEPET ? NOT_SEPET : NOT_ODE) : NOT_GENEL);
   }
   // G&W düzenli Türkçe ürün sayfasında (?gw=1) baskıya hazır ürün sepete eklenir; ödeme /sepet/ sayfasında, tek seferde yapılır.
@@ -48,7 +51,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var sayfa = ''; try { sayfa = window.parent.location.pathname; } catch (x) {}
     var ustBaslik = ''; try { var sp = ust && ust.querySelector('section.pdp'), h = sp && sp.querySelector('h1'); ustBaslik = (sp && sp.getAttribute('data-urun-ad')) || (h ? temiz(h.textContent) : ''); } catch (x) {}
     s.push({ no: t.no, anahtar: t.anahtar, ad: ustBaslik || temiz((document.querySelector('h1') || {}).textContent), kod: (window.IPLSiparis || {}).kod || '',
-      secim: secimler().satir.slice(0, 8), toplam: mTop ? temiz(mTop.textContent) + (/\+ KDV/.test((document.getElementById('mKdv') || {}).textContent || '') ? ' + KDV' : '') : '', sayfa: sayfa, gorsel: gorsel, zaman: Date.now() });
+      secim: secimler().satir.slice(0, 24), toplam: mTop ? temiz(mTop.textContent) + (/\+ KDV/.test((document.getElementById('mKdv') || {}).textContent || '') ? ' + KDV' : '') : '', sayfa: sayfa, gorsel: gorsel, zaman: Date.now() });
     try { localStorage.setItem(SEPET_ANAHTAR, JSON.stringify(s)); } catch (x) { return false; }
     try { window.parent.postMessage({ ipl: 'sepet' }, location.origin); } catch (x) {}
     return true;
@@ -110,6 +113,8 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
         if (lab) { var b = lab.querySelector('b'), sm = lab.querySelector('small');
           // yazı tipi seçeneklerinde kalın metin örnek yazıdır; yazı tipinin adı alttaki küçük satırdadır
           if (b && b.style.fontFamily && sm) deger = temiz(sm.textContent); else deger = temiz(b ? b.textContent : (sm ? sm.textContent : '')) || temiz(lab.getAttribute('title')); }
+        // hazır üründe boy adının yanına ölçüsü de yazılır (aynı adlı iki ölçü karışmasın)
+        if (el.name === 'olcuSec' && sm && / · /.test(sm.textContent)) deger += ', ' + temiz(sm.textContent.split(' · ')[0]);
         if (el.value === 'ozel') { var oz = document.getElementById('renkOzel'); if (oz) deger = 'Özel renk ' + oz.value.toUpperCase(); }
         if (deger) satir.push(grupBasligi(el) + ': ' + deger);
         return;
@@ -388,8 +393,8 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   function durumYaz() {
     if (gonderiliyor || btn.style.display === 'none') return;
     var o = !!((window.IPLSiparis || {}).odenebilir);
-    var d = o + '|' + tasarimModu(); if (d === sonDurum) return; sonDurum = d;
-    not.textContent = o || tasarimModu() || HAZIR ? notMetni(o) : notOnay;
+    var d = o + '|' + tasarimModu() + '|' + yazarak(); if (d === sonDurum) return; sonDurum = d;
+    not.textContent = o || tasarimModu() || HAZIR || yazarak() ? notMetni(o) : notOnay;
   }
   setInterval(durumYaz, 600); durumYaz();
   // Ana sayfadaki panelde: güncel tutar üst sayfanın alt çubuğunda da görünür

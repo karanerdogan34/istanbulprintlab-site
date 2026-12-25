@@ -117,7 +117,7 @@
   "sss": [
     {
       "soru": "Nasıl sipariş veririm?",
-      "cevap": "Ürününüzün fotoğrafına dokunun; açılan panelde ölçünüzü yazın, fiyatınız anında görünür. Dosyanızı yükleyip onaylayın, telefon numaranızı yazıp siparişi gönderin. Dosyanız ön kontrolden geçtiyse kartla hemen ödersiniz; düzeltme gerekiyorsa size dönüp birlikte çözeriz.",
+      "cevap": "Ürününüzün fotoğrafına dokunun; açılan sayfada ölçünüzü yazın, fiyatınız anında görünür. Dosyanızı yükleyip onaylayın, telefon numaranızı yazıp ürünü sepete ekleyin. Ödemeyi sepette kartla yaparsınız. Dosyanızda düzeltme gerekirse size dönüp birlikte çözeriz.",
       "acik": true
     },
     {
@@ -137,7 +137,7 @@
     },
     {
       "soru": "Hangi dosya formatlarını kabul ediyorsunuz?",
-      "cevap": "PDF, AI, EPS ve SVG tercih ederiz. Yazılar eğriye çevrilmiş, kesim çizgisi ayrı katmanda olmalı. PNG, JPG ve TIFF gerçek ölçüde en az 150 dpi olmalı. Ürün sayfasında dosyanızı yüklediğinizde bunlar otomatik kontrol edilir.",
+      "cevap": "PDF, AI, EPS ve SVG tercih ederiz. Yazılar eğriye çevrilmiş, kesim çizgisi ayrı katmanda olmalı. PNG, JPG ve TIFF dosyalarda gerçek ölçüde 150 dpi ve üzeri en iyi sonucu verir. Ürün sayfasında dosyanızı yüklediğinizde bunlar otomatik kontrol edilir.",
       "acik": false
     },
     {
@@ -273,7 +273,7 @@
       "fiyat_yabanci": "{{takvim}} ₺ · KDV dahil",
       "baglanti": "/2027-ajanda-takvim/",
       "dugme": "İncele ve sipariş ver",
-      "gorsel": "/img/takvim-cerceve.webp",
+      "gorsel": "/img/urun/hazir/2027-ajanda-takvim-3-1200.webp",
       "gorsel_aciklama": "Çerçeveli 2027 ajanda takvim",
       "goster": true
     },

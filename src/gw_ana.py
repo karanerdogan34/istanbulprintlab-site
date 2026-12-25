@@ -111,7 +111,7 @@ body.uf .gwa-yazi h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size
 .gwa-video{position:relative;margin-top:72px;aspect-ratio:2.4/1;overflow:hidden;background:#2E4737}
 .gwa-video video,.gwa-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (max-width:767.98px){.gwa-video{aspect-ratio:4/3}}
-.gwa-seo h1{font-size:30px;margin:0 0 14px}
+.gwa-seo h1{font-size:30px;margin:0 0 14px}.gwa-seo{margin-bottom:56px}
 .gwa-seo .ac{max-height:0;overflow:hidden;transition:max-height .4s ease}
 .gwa-seo.acik .ac{max-height:2400px}
 .gwa-seo button{font:inherit;background:none;border:0;padding:0;margin-top:10px;color:#3E5843;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

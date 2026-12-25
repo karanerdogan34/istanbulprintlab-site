@@ -1,29 +1,41 @@
 {
   "yol": "2027-ajanda-takvim",
-  "seo_baslik": "2027 Ajanda Takvim Poster — 12 Renk, Çerçeveli | IstanbulPrintLab",
-  "seo_aciklama": "2027 ajanda takvim poster: 70×100 cm {{takvim}} ₺, çerçeveli 61×91 cm {{takvim_cerceveli}} ₺, 12 renk, 2 iş günü içinde kargoda. Toplu siparişte 50+ adet {{takvim_50}} ₺ + KDV, logo ücretsiz.",
+  "seo_baslik": "2027 Ajanda Takvim Poster — 12 Renk | IstanbulPrintLab",
+  "seo_aciklama": "2027 ajanda takvim poster: 70×100 cm, 12 renk; siyah ya da beyaz çerçeveli 61×91 cm seçenek. Kartla sipariş verin, 2 iş günü içinde kargoda. 50+ adette logo ücretsiz.",
   "etiket": "Sezon ürünü · 2027 sizin olsun",
   "baslik": "2027 ajanda takvim poster",
   "giris": "Tüm yılı tek bakışta gösteren, kalemle üzerine yazılabilen yıllık duvar planlayıcı. 12 renk seçeneği; poster ya da çerçeveli.",
   "neden": [
     "Kadıköy'deki atölyemizde Mimaki CJV200-160B ile üretim",
     "Sağlam tüp ve korumalı paketleme",
-    "Türkiye'nin her yerine kargo"
+    "Çerçevesiz takvimde Türkiye'nin her yerine kargo"
   ],
   "fotolar": [
     {
-      "gorsel": "/img/takvim-cerceve.webp",
-      "aciklama": "Çerçeveli 2027 ajanda takvim poster"
+      "gorsel": "/img/urun/hazir/2027-ajanda-takvim-1200.webp",
+      "aciklama": "2027 ajanda takvim poster; gece mavisi, adaçayı ve krem renk"
+    },
+    {
+      "gorsel": "/img/urun/hazir/2027-ajanda-takvim-2-1200.webp",
+      "aciklama": "2027 ajanda takvimin 12 rengi, isimleriyle"
+    },
+    {
+      "gorsel": "/img/urun/hazir/2027-ajanda-takvim-3-1200.webp",
+      "aciklama": "Siyah çerçeveli krem 2027 ajanda takvim, çalışma masasının üstünde"
+    },
+    {
+      "gorsel": "/img/urun/hazir/2027-ajanda-takvim-4-1200.webp",
+      "aciklama": "Beyaz çerçeveli toprak kırmızısı 2027 ajanda takvim, okuma köşesinde"
     }
   ],
   "ozellikler": [
     {
       "ad": "Renk",
-      "deger": "12 renk seçeneği"
+      "deger": "Açık gri, siyah, antrasit, gece mavisi, taş bej, toprak kırmızısı, adaçayı, zeytin yeşili, krem, pudra, hardal, bordo"
     },
     {
       "ad": "Ölçü",
-      "deger": "Poster 70 × 100 cm · çerçeveli en fazla 61 × 91 cm"
+      "deger": "Çerçevesiz poster 70 × 100 cm · siyah ya da beyaz çerçeveli 61 × 91 cm"
     },
     {
       "ad": "Toplu sipariş",
@@ -37,7 +49,12 @@
   "sss": [
     {
       "soru": "Takvim ne zaman kargoya verilir?",
-      "cevap": "Siparişiniz 2 iş günü içinde sağlam tüp içinde kargoya verilir; çerçeveli takvimler korumalı paketle gönderilir.",
+      "cevap": "Çerçevesiz takvim 2 iş günü içinde sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.",
+      "acik": false
+    },
+    {
+      "soru": "Üzerine hangi kalemle yazılır?",
+      "cevap": "Açık renklerde tükenmez ya da jel kalem uygundur. Siyah ve gece mavisi gibi koyu renklerde beyaz ya da açık renk jel kalem kullanın. Kağıt posterdir; yazılan yazı silinmez.",
       "acik": false
     },
     {
@@ -47,7 +64,7 @@
     },
     {
       "soru": "Hangi renkler var?",
-      "cevap": "12 renk seçeneği var. Renk tercihinizi siparişte belirtin; emin olamazsanız WhatsApp'tan renk görsellerini gönderelim.",
+      "cevap": "Açık gri, siyah, antrasit, gece mavisi, taş bej, toprak kırmızısı, adaçayı, zeytin yeşili, krem, pudra, hardal ve bordo. Rengi sipariş verirken seçersiniz; 12 rengin hepsi ikinci fotoğrafta.",
       "acik": false
     }
   ]

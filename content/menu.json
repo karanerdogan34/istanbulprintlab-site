@@ -299,10 +299,6 @@
     "Hazır Ürünler": {
       "liste": [
         {
-          "ad": "Tüm hazır ürünler",
-          "adres": "/hazir-urunler/"
-        },
-        {
           "ad": "Yönlendirme levhaları",
           "adres": "/hazir-urunler/?grup=yonlendirme"
         },
@@ -313,6 +309,18 @@
         {
           "ad": "Işıklı bayrak tabelalar",
           "adres": "/hazir-urunler/?grup=isikli"
+        },
+        {
+          "ad": "Kaldırım tabelaları",
+          "adres": "/hazir-urunler/?grup=kaldirim"
+        },
+        {
+          "ad": "Masaüstü ve kapı tabelaları",
+          "adres": "/hazir-urunler/?grup=masa"
+        },
+        {
+          "ad": "Harf ve afiş panoları",
+          "adres": "/hazir-urunler/?grup=pano"
         },
         {
           "ad": "Yönlendirme tabelaları",

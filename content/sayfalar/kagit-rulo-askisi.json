@@ -28,15 +28,15 @@
  "sss": [
   {
    "soru": "Ne işe yarar?",
-   "cevap": "Duvarda durur, yazısını ya da afişini siz değiştirirsiniz. Her kampanyada yeni tabela bastırmanız gerekmez."
+   "cevap": "Menüyü, günün listesini ya da çocuk masasının kâğıdını çekip koparırsınız; yazı değişince yeni kâğıda geçersiniz."
   },
   {
    "soru": "Montaj gerekir mi?",
    "cevap": "Evet, duvara vidalanır. Vida ve dübel yerinizin duvar tipine göre seçilmelidir; alçıpan duvarda uygun dübel kullanın."
   },
   {
-   "soru": "Harf ya da afiş dahil mi?",
-   "cevap": "Harf panolarında harf takımı kutudan çıkar. Poster askısında afiş yoktur; isterseniz afişi de biz basarız."
+   "soru": "Kâğıt rulo dahil mi?",
+   "cevap": "Hayır. Baskılı kraft rulo isterseniz WhatsApp'tan yazın, fiyatını iletelim."
   }
  ]
 }

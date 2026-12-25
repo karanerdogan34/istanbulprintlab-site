@@ -21,7 +21,7 @@ BETIK = ('<script>(function(){var t=new Date(Date.now()+108e5).toISOString().sli
          'document.querySelectorAll("[data-kb]").forEach(function(e){var a=t>=e.getAttribute("data-kb")&&t<=e.getAttribute("data-ke");'
          'e.hidden=e.classList.contains("kmp-on")?!a:a;});})();</script>')
 STIL = ('<style>.kmp-rozet{margin:6px 0 0;font-size:14px;font-weight:600;color:#3E5843}'
-        '.hs-fiyat s,.ukart s{color:#8a8172;font-weight:400;margin-right:4px}'
+        '.hs-fiyat s,.ukart s,.kol-fiyat s{color:#8a8172;font-weight:400;margin-right:4px}'
         '.ukart{position:relative}.ukart-kmp{position:absolute;top:10px;left:10px;z-index:2;background:#3E5843;color:#fff;'
         'font-style:normal;font-weight:700;font-size:13px;line-height:1;padding:6px 8px;border-radius:999px}</style>')
 YUZDE_SONDA = {'en', 'de', 'fr', 'es', 'it', 'ru'}
@@ -78,8 +78,35 @@ def _oz_off(k, sinif):
     return 'class="%s" data-kb="%s" data-ke="%s"%s' % (sinif, k['baslangic'], k['bitis'], ' hidden' if aktif(k) else '')
 
 
+KDV = 1.2
+
+
 def indirimli(n, oran):
     return int(round(n * (1 - oran / 100.0)))
+
+
+def _yarim_yukari(x):
+    return int(x + 0.5 + 1e-9)
+
+
+def indirimli_net(kod, n, oran, U=None):
+    """motor.js → indirimli() ile aynı kural: seçenekli (olculer) üründe KDV dahil fiyat tam liraya yuvarlanır."""
+    U = U or json.load(open(KAYNAK, encoding='utf-8'))['urunler']
+    if (U.get(kod) or {}).get('olculer'):
+        return round(_yarim_yukari(n * KDV * (1 - oran / 100.0)) / KDV, 2)
+    return indirimli(n, oran)
+
+
+def _dahil(n):
+    """KDV hariç tutar → Türkçe sayfada yazılan KDV dahil tutar"""
+    v = round(n * KDV + 1e-9, 2)
+    return _tl(v) if v == int(v) else '{:,.2f}'.format(v).replace(',', 'X').replace('.', ',').replace('X', '.')
+
+
+def kart_fiyati(k, birim, u):
+    """Hazır ürün kartı: üstü çizili eski fiyat + indirimli fiyat (KDV dahil)"""
+    yeni = round(_yarim_yukari(birim * KDV * (1 - k['oran'] / 100.0)) / KDV, 2) if u.get('olculer') else indirimli(birim, k['oran'])
+    return '<span %s><s>%s ₺</s> %s ₺</span><span %s>%s ₺</span>' % (_oz(k, 'kmp-on'), _dahil(birim), _dahil(yeni), _oz_off(k, 'kmp-off'), _dahil(birim))
 
 
 def _betik_ekle(s):
@@ -101,16 +128,28 @@ def uygula(dist, urun_sema):
         if not k or not os.path.exists(f):
             continue
         s = open(f, encoding='utf-8').read()
-        m = re.search(r'(<p class="hs-fiyat">)<b>(\d{1,3}(?:\.\d{3})*) ₺</b>', s)
+        m = re.search(r'(<p class="hs-fiyat">)<b>(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?) ₺((?:&#x27;|\')den)?</b>\s*\+ KDV', s)
         if not m:
             continue
-        eski = _sayi(m.group(2)); yeni = indirimli(eski, k['oran'])
-        fiyat = ('<span %s><s>%s ₺</s> <b>%s ₺</b></span><b %s>%s ₺</b>' % (_oz(k, 'kmp-on'), _tl(eski), _tl(yeni), _oz_off(k, 'kmp-off'), _tl(eski)))
+        # Türkçe sayfada bütün fiyatlar KDV dahil yazılır (kdv_dahil.py yalnız tek tutarı çevirebildiği için burada hazır yazılır)
+        eski = float(m.group(2).replace('.', '').replace(',', '.')); yeni = indirimli_net(kod, eski, k['oran']); den = m.group(3) or ''
+        fiyat = ('<span %s><s>%s ₺</s> <b>%s ₺%s</b></span><b %s>%s ₺%s</b>' % (_oz(k, 'kmp-on'), _dahil(eski), _dahil(yeni), den, _oz_off(k, 'kmp-off'), _dahil(eski), den))
         s = s[:m.start()] + m.group(1) + fiyat + s[m.end():]
         e = s.find('</p>', m.start())
         rozet = '<p %s>%%%s kampanya indirimi · %s – %s</p>' % (_oz(k, 'kmp-on kmp-rozet'), _tl(k['oran']), _tarih(k['baslangic']), _tarih(k['bitis']))
         s = s[:e + 4] + rozet + s[e + 4:]
         open(f, 'w', encoding='utf-8').write(_betik_ekle(s)); n += 1
+    # hazır ürün ve tüm ürünler kartları: fiyat build.py'de yazıldı; burada fotoğrafa indirim rozeti ve tarih betiği eklenir
+    for yol in ('hazir-urunler', 'tum-urunler'):
+        f = os.path.join(dist, yol, 'index.html')
+        if not os.path.exists(f):
+            continue
+        s = open(f, encoding='utf-8').read(); s0 = s
+        for kod, k in K.items():
+            s = re.sub(r'(<a class="kol-kart" href="/%s/"[^>]*>\s*<span class="kol-ph">)(?!<em)' % re.escape(kod),
+                       lambda m: m.group(1) + '<em %s>−%%%s</em>' % (_oz(k, 'kmp-on ukart-kmp'), _tl(k['oran'])), s)
+        if s != s0:
+            open(f, 'w', encoding='utf-8').write(_betik_ekle(s)); n += 1
     # 2) Ana sayfa kartları (bütün diller)
     for f in [os.path.join(dist, 'index.html')] + glob.glob(os.path.join(dist, '*', 'index.html')):
         dil = os.path.basename(os.path.dirname(f)) if os.path.dirname(f) != dist.rstrip('/') else 'tr'
@@ -138,5 +177,29 @@ def sema_fiyati(kod, fiyat):
     """Ürün yapısal verisi için: derleme günü süren kampanyada indirimli fiyat ve son gün."""
     k = kampanyalar().get(kod)
     if k and aktif(k):
-        return indirimli(fiyat, k['oran']), k['bitis']
+        return indirimli_net(kod, fiyat, k['oran']), k['bitis']
     return fiyat, None
+
+
+def toplu(dist, yol, kod, net):
+    """Toplu sipariş fiyatı (KDV hariç net, ör. takvim 50+ adet) kampanyada toplu_oran kadar iner. kdv_dahil.py'den SONRA çalışır:
+    sayfadaki KDV dahil tutar üstü çizili eski + yeni fiyata, yapısal veride (soru-cevap) o gün geçerli tutara çevrilir."""
+    k = kampanyalar().get(kod)
+    f = os.path.join(dist, yol, 'index.html')
+    if not k or not k.get('toplu_oran') or not os.path.exists(f):
+        return 0
+    eski = _dahil(net)
+    yeni = _dahil(round(net * (1 - k['toplu_oran'] / 100.0), 2))
+    s = open(f, encoding='utf-8').read()
+    kalip = re.compile(r'(?<![\d.,])%s\s₺' % re.escape(eski))
+    n = 0
+    out = []
+    for p in re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<[^>]*>)', s, flags=re.S):
+        if p.startswith('<script') and 'ld+json' in p[:80]:
+            p = kalip.sub((yeni if aktif(k) else eski) + ' ₺', p)
+        elif not p.startswith('<'):
+            p, a = kalip.subn('<span %s><s>%s ₺</s> %s ₺</span><span %s>%s ₺</span>' % (_oz(k, 'kmp-on'), eski, yeni, _oz_off(k, 'kmp-off'), eski), p)
+            n += a
+        out.append(p)
+    open(f, 'w', encoding='utf-8').write(_betik_ekle(''.join(out)))
+    return n

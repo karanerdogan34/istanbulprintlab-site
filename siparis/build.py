@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """IPL web-to-print sipariş sayfaları derlemesi (test ortamı).
 Kaynak: src/fiyatlar.json + src/motor.js + src/sablon-*.html → dist/<urun>/index.html (tek dosya, her şey gömülü)."""
-import json, os, shutil
+import json, os, shutil, sys
 K = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(K, 'src'))
+import icerik  # noqa: E402
 oku = lambda p: open(os.path.join(K, p), encoding='utf-8').read()
 F = json.loads(oku('src/fiyatlar.json'))
 # Sabit fiyatlı ürünlerde (roll-up) birim fiyat sitenin genel fiyat dosyasından okunur (content/fiyatlar.json — telefondan değişir):
@@ -14,6 +16,11 @@ except Exception:
 for _u in F['urunler'].values():
     if _u.get('fiyat_anahtar'):
         _u['birim'] = _GF.get(_u['fiyat_anahtar'], _u.get('birim'))
+    for _o in _u.get('olculer') or []:  # takvim: telefondaki KDV dahil fiyat (content/fiyatlar.json → takvim, takvim_cerceveli)
+        if _o.get('fiyat_dahil') in _GF:
+            _o['birim'] = round(_GF[_o['fiyat_dahil']] / (1 + F['genel']['kdv_orani']), 2)
+    if _u.get('olculer') and _u['olculer'][0].get('fiyat_dahil'):
+        _u['birim'] = min(_o['birim'] for _o in _u['olculer'])
 
 
 # Metinlerde fiyat yazmak için: {{metre_fiyat}}, {{tabaka.fiyat}} (ürünün kendi değeri) ya da {{genel.asgari_baski}}.
@@ -82,6 +89,9 @@ CIKTI = os.environ.get('CIKTI') or os.path.join(K, 'dist')  # site derlemesi dis
 # YAYIN=1 python3 build.py → test bandı kaldırılır
 for kod, u in F['urunler'].items():
     s = oku('src/sablon-%s.html' % u['tur'])
+    if '__ICERIKLER__' in s:  # hazır üründe baskı adımı ürüne göre (src/icerik.py)
+        for a, b in zip(('__ICERIK_BASLIK__', '__ICERIKLER__', '__ICERIK_NOT__'), icerik.adim(u)):
+            s = s.replace(a, b)
     esik = F['genel']['kargo_ucretsiz_esik']
     kargo = u.get('kargo_metni') or ('Türkiye içinde kargo ücretsizdir. Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.' if u['tur'] == 'hazir' else None) or ('KDV dahil %s ₺ altındaki siparişlerde kargo ücreti %s ₺, %s ₺ ve üzeri siparişlerde kargo ücretsizdir.%s Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.' % (format(esik, ',').replace(',', '.'), format(F['genel']['kargo_ucreti'], ',').replace(',', '.'), format(esik, ',').replace(',', '.'), '' if u['tur'] in ('kartvizit', 'davetiye') else ' %s m²\'nin üzerindeki siparişlerde kargo ücreti ayrıca bildirilir.' % F['genel']['kargo_max_m2']))
     # sayfaya yalnızca kendi ürününün fiyatları gömülür (daha hafif sayfa, daha hızlı açılış)

@@ -28,15 +28,15 @@
  "sss": [
   {
    "soru": "Ne işe yarar?",
-   "cevap": "Duvarda durur, yazısını ya da afişini siz değiştirirsiniz. Her kampanyada yeni tabela bastırmanız gerekmez."
+   "cevap": "Duvarda ya da tavanda durur, afişini siz değiştirirsiniz. Her kampanyada yeni tabela bastırmanız gerekmez."
   },
   {
    "soru": "Montaj gerekir mi?",
    "cevap": "Evet, duvara vidalanır. Vida ve dübel yerinizin duvar tipine göre seçilmelidir; alçıpan duvarda uygun dübel kullanın."
   },
   {
-   "soru": "Harf ya da afiş dahil mi?",
-   "cevap": "Harf panolarında harf takımı kutudan çıkar. Poster askısında afiş yoktur; isterseniz afişi de biz basarız."
+   "soru": "Afiş dahil mi?",
+   "cevap": "Hayır. Afişi afiş baskı sayfamızdan ayrıca sipariş edebilirsiniz."
   }
  ]
 }

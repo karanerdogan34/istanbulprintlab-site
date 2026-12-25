@@ -33,12 +33,12 @@
     },
     {
       "soru": "Çerçeveli poster de yapıyor musunuz?",
-      "cevap": "Evet, çerçeveli ve çerçevesiz seçenekler var; ölçüye göre teklifte netleşir.",
+      "cevap": "Evet. Çerçeveyi ve ölçüsünü bu sayfada seçin, fiyatı hemen görün.",
       "acik": false
     },
     {
       "soru": "Hazır poster satıyor musunuz?",
-      "cevap": "2027 ajanda takvim posterimiz gibi hazır ürünlerimiz de var; ana sayfadaki ürünlerden inceleyebilirsiniz.",
+      "cevap": "2027 ajanda takvim posterimiz var; menüdeki Hazır Ürünler bölümünden inceleyebilirsiniz.",
       "acik": false
     }
   ]
