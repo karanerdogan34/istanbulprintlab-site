@@ -21,9 +21,11 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   function tasarimModu() { var m = typeof window.IPLTasarimMod === 'function' ? window.IPLTasarimMod() : 'dosya'; return m === 'ai' || m === 'sablon'; }
   // hazır ürün (yönlendirme levhası, bayrak tabela): dosya yok; not seçimlerden söz eder
   var HAZIR = !!document.getElementById('icerikler');
+  // üzerine baskı yapılmayan üründe yazı adımı gizlidir; not da yalnız renkten söz eder
+  function yalnizRenk() { var a = document.getElementById('icerikler').closest('.step'); return !!a && a.style.display === 'none'; }
   function hazirLogo() { var e = document.querySelector('input[name=icerik]:checked'); return !!(e && e.value === 'logo'); }
   function notMetni(od) {
-    if (HAZIR) return od ? (SEPET ? 'Seçimleriniz tamam. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.' : 'Seçimleriniz tamam. Ödemenizi hemen yapabilirsiniz.') : 'Rengi ve üzerinde ne yazacağını seçin.';
+    if (HAZIR) return od ? (SEPET ? 'Seçimleriniz tamam. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.' : 'Seçimleriniz tamam. Ödemenizi hemen yapabilirsiniz.') : yalnizRenk() ? 'Rengi seçip onay kutusunu işaretleyin.' : 'Rengi ve üzerinde ne yazacağını seçin.';
     return tasarimModu() ? (od ? NOT_ODE_T : NOT_TASARIM) : (od ? (SEPET ? NOT_SEPET : NOT_ODE) : NOT_GENEL);
   }
   // G&W düzenli Türkçe ürün sayfasında (?gw=1) baskıya hazır ürün sepete eklenir; ödeme /sepet/ sayfasında, tek seferde yapılır.

@@ -1,0 +1,42 @@
+{
+ "yol": "cam-mesaj-levhasi",
+ "seo_baslik": "Cam mesaj levhası | IstanbulPrintLab",
+ "seo_aciklama": "Cam mesaj levhası. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "etiket": "Masaüstü tabela",
+ "baslik": "Cam mesaj levhası",
+ "giris": "Cama ya da cam kapıya takılan mıknatıslı levha. Mesajınızı hazır kelimeler ve harflerle siz yazar, istediğiniz zaman değiştirirsiniz.",
+ "neden": [],
+ "fotolar": [
+  {
+   "gorsel": "/img/urun/hazir/cam-mesaj-levhasi-1200.webp",
+   "aciklama": "Cam mesaj levhası"
+  },
+  {
+   "gorsel": "/img/urun/hazir/cam-mesaj-levhasi-2-1200.webp",
+   "aciklama": "Cam mesaj levhası"
+  },
+  {
+   "gorsel": "/img/urun/hazir/cam-mesaj-levhasi-3-1200.webp",
+   "aciklama": "Cam mesaj levhası"
+  },
+  {
+   "gorsel": "/img/urun/hazir/cam-mesaj-levhasi-4-1200.webp",
+   "aciklama": "Cam mesaj levhası"
+  }
+ ],
+ "ozellikler": [],
+ "sss": [
+  {
+   "soru": "Malzeme ve üretim",
+   "cevap": "Çelik levha; mıknatıslı kelime, harf ve rakam takımı dahildir. Cama 3M Dual Lock pedleriyle takılır; levhayı çıkarıp yazıyı değiştirir, aynı yere geri takarsınız. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+  },
+  {
+   "soru": "Ne zaman kargoda?",
+   "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+  },
+  {
+   "soru": "Farklı ölçü ve çok adet",
+   "cevap": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+  }
+ ]
+}

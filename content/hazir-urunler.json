@@ -192,6 +192,19 @@
   },
   {
    "grup": "kaldirim",
+   "slug": "harfli-sallanir-tabela",
+   "ad": "Harf dizilebilen sallanır tabela",
+   "olcu": "60×160 / 60×79 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 620,
+   "fiyat_tl": 31800,
+   "gw": "letter-swing-sign"
+  },
+  {
+   "grup": "kaldirim",
    "slug": "a-tipi-kaldirim-tabelasi",
    "ad": "A tipi kaldırım tabelası",
    "olcu": "Açık ölçü 61×74 cm, baskı yüzü 46 cm genişlik, 4 kg, katlanabilir",
@@ -205,6 +218,19 @@
   },
   {
    "grup": "kaldirim",
+   "slug": "buyuk-a-tipi-kaldirim-tabelasi",
+   "ad": "Büyük A tipi kaldırım tabelası",
+   "olcu": "70×100 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 680,
+   "fiyat_tl": 34850,
+   "gw": "large-sidewalk-sign"
+  },
+  {
+   "grup": "kaldirim",
    "slug": "afis-standi",
    "ad": "Afiş standı",
    "olcu": "99 cm boy, 62,5 cm genişlik, ayak 65 cm; A1 afiş (59,4×84,1 cm), çift taraflı akrilik cep",
@@ -215,6 +241,19 @@
    "usd": 480,
    "fiyat_tl": 24600,
    "gw": "interchangeable-sign"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "uzun-afis-standi",
+   "ad": "Uzun afiş standı",
+   "olcu": "62,5×160 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 620,
+   "fiyat_tl": 31800,
+   "gw": "tall-poster-sign"
   },
   {
    "grup": "kaldirim",
@@ -264,6 +303,19 @@
    "usd": 280,
    "fiyat_tl": 14400,
    "gw": "rectangle-tabletop-sign"
+  },
+  {
+   "grup": "masa",
+   "slug": "oval-masaustu-pano",
+   "ad": "Oval masaüstü pano",
+   "olcu": "30×50 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 280,
+   "fiyat_tl": 14400,
+   "gw": "arch-tabletop-sign"
   },
   {
    "grup": "masa",
@@ -318,6 +370,19 @@
    "gw": "opening-hours-sign"
   },
   {
+   "grup": "masa",
+   "slug": "cam-mesaj-levhasi",
+   "ad": "Cam mesaj levhası",
+   "olcu": "26×35 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 160,
+   "fiyat_tl": 8200,
+   "gw": "window-sign"
+  },
+  {
    "grup": "pano",
    "slug": "ahsap-harf-panosu",
    "ad": "Ahşap harf panosu",
@@ -331,6 +396,47 @@
    "usd": 440,
    "fiyat_tl": 22600,
    "gw": "wooden-letter-board"
+  },
+  {
+   "grup": "pano",
+   "slug": "delikli-ahsap-harf-panosu",
+   "ad": "Delikli ahşap harf panosu",
+   "olcu": "71×50 / 100×71 cm",
+   "renkler": [
+    "Ceviz",
+    "Meşe",
+    "Siyah"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "wooden-pegletterboard"
+  },
+  {
+   "grup": "pano",
+   "slug": "metal-harf-panosu",
+   "ad": "Raylı metal harf panosu",
+   "olcu": "100 cm genişlik, 10 ray",
+   "renkler": [
+    "Pirinç ray, siyah harf",
+    "Siyah ray, siyah harf",
+    "Siyah ray, pirinç harf"
+   ],
+   "usd": 540,
+   "fiyat_tl": 27700,
+   "gw": "atelier-letter-board"
+  },
+  {
+   "grup": "pano",
+   "slug": "miknatisli-menu-panosu",
+   "ad": "Mıknatıslı raylı menü panosu",
+   "olcu": "80 cm genişlik, 10 ray",
+   "renkler": [
+    "Siyah harf, beyaz ray",
+    "Beyaz harf, siyah ray"
+   ],
+   "usd": 380,
+   "fiyat_tl": 19500,
+   "gw": "magnetic-letter-menu-board"
   },
   {
    "grup": "pano",
@@ -357,6 +463,19 @@
    "usd": 480,
    "fiyat_tl": 24600,
    "gw": "poster-hanging-menu-board"
+  },
+  {
+   "grup": "pano",
+   "slug": "asma-menu-panosu",
+   "ad": "Asma menü panosu",
+   "olcu": "50×70 / 71×100 / 80×43 / 100×71 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 380,
+   "fiyat_tl": 19500,
+   "gw": "hanging-menu-board"
   },
   {
    "grup": "pano",
@@ -399,6 +518,19 @@
    "gw": "standing-sign-holder"
   },
   {
+   "grup": "pano",
+   "slug": "egik-menu-standi",
+   "ad": "Eğik menü standı",
+   "olcu": "A3, 42×29,7 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "menu-stand"
+  },
+  {
    "grup": "masa",
    "slug": "masaustu-kart-tutucu",
    "ad": "Masaüstü kart tutucu — 12’li set",
@@ -410,6 +542,19 @@
    "usd": 220,
    "fiyat_tl": 11300,
    "gw": "card-counter-signs"
+  },
+  {
+   "grup": "masa",
+   "slug": "fiyat-etiketi-seti",
+   "ad": "Mıknatıslı fiyat etiketi — 20’li set",
+   "olcu": "3,5×1,2 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 120,
+   "fiyat_tl": 6150,
+   "gw": "pricing-signs"
   },
   {
    "grup": "masa",
@@ -440,6 +585,21 @@
    "gw": "table-talkers"
   },
   {
+   "grup": "masa",
+   "slug": "buyuk-masaustu-bilgi-tenti",
+   "ad": "Büyük masaüstü bilgi tenti — 2’li set",
+   "olcu": "23×32,5 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz",
+    "Adaçayı",
+    "Pembe"
+   ],
+   "usd": 180,
+   "fiyat_tl": 9250,
+   "gw": "large-table-talkers-set-of-2"
+  },
+  {
    "grup": "pano",
    "slug": "oval-harf-panosu",
    "ad": "Oval harf panosu",
@@ -451,6 +611,20 @@
    "usd": 340,
    "fiyat_tl": 17450,
    "gw": "arch-menu-display"
+  },
+  {
+   "grup": "pano",
+   "slug": "dikdortgen-harf-panosu",
+   "ad": "Dikdörtgen harf panosu",
+   "olcu": "43×80 cm",
+   "renkler": [
+    "Siyah",
+    "Beyaz",
+    "Pembe"
+   ],
+   "usd": 340,
+   "fiyat_tl": 17450,
+   "gw": "rectangle-menu-display"
   }
  ]
 }
