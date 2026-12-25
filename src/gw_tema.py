@@ -135,7 +135,8 @@ body.uf .gw-msj i{font-style:normal}
 @media (max-width:767.98px){body.uf .gw-msj .gw-d{display:none}}
 @media (min-width:1000px) and (max-width:1060px){body.uf header.site nav.nav.hide-sm{display:flex!important}body.uf header.site .row .hide-sm{display:inline-flex!important}body.uf header.site .show-sm{display:none!important}body.uf .nav .mm-top,body.uf .nav>a{padding-left:10px;padding-right:10px}}
 @media (min-width:1000px){body.uf .wrap{max-width:1600px;padding-left:50px;padding-right:50px}}
-@media (min-width:1000px) and (max-width:1259.98px){body.uf .topbar{font-size:14px}body.uf .topbar .gw-sag>a:not([href^="tel:"]),body.uf .topbar .gw-sag .row>a:not([href^="tel:"]){display:none}body.uf .wrap,body.uf header.site>.wrap,body.uf .topbar>.wrap{padding-left:28px;padding-right:28px}body.uf header.site .logo img{width:140px;height:auto;max-width:none}
+@media (min-width:1000px) and (max-width:1365.98px){body.uf header.site>.wrap{grid-template-columns:auto minmax(0,1fr) auto}body.uf header.site nav.nav{white-space:nowrap;gap:2px}body.uf header.site .nav>a,body.uf header.site .nav .mm-top{padding-left:9px;padding-right:9px;font-size:16px}
+ body.uf .topbar{font-size:14px}body.uf .topbar .gw-sag>a:not([href^="tel:"]),body.uf .topbar .gw-sag .row>a:not([href^="tel:"]){display:none}body.uf .wrap,body.uf header.site>.wrap,body.uf .topbar>.wrap{padding-left:28px;padding-right:28px}body.uf header.site .logo img{width:140px;height:auto;max-width:none}
  body.uf header.site>.wrap>.row{flex-wrap:nowrap;gap:8px}body.uf header.site>.wrap>.row .btn{padding-left:12px;padding-right:12px;white-space:nowrap;letter-spacing:.02em}}
 @media (min-width:1400px){body.uf .wrap{padding-left:60px;padding-right:60px}}
 body.uf .gw-odeme{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
