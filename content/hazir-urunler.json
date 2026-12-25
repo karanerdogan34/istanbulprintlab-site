@@ -23,28 +23,15 @@
   {
    "grup": "yonlendirme",
    "slug": "kare-yonlendirme-levhasi-kucuk",
-   "ad": "Kare yönlendirme levhası – küçük",
-   "olcu": "15×15 cm, 2,5 cm delikli bağlantı kulağı, ahşap vidaları dahil",
-   "renkler": [
-    "Beyaz",
-    "Siyah"
-   ],
-   "usd": 80,
-   "fiyat_tl": 4100,
-   "gw": "square-bladesign"
-  },
-  {
-   "grup": "yonlendirme",
-   "slug": "kare-yonlendirme-levhasi-buyuk",
-   "ad": "Kare yönlendirme levhası – büyük",
-   "olcu": "30×30 cm, 5 cm delikli bağlantı kulağı, ahşap vidaları dahil",
+   "ad": "Kare yönlendirme levhası",
+   "olcu": "15×15 cm veya 30×30 cm, delikli bağlantı kulağı ve ahşap vidaları dahil",
    "renkler": [
     "Beyaz",
     "Siyah",
     "Adaçayı yeşili"
    ],
-   "usd": 140,
-   "fiyat_tl": 7200,
+   "usd": 80,
+   "fiyat_tl": 4100,
    "gw": "square-bladesign"
   },
   {
@@ -102,19 +89,6 @@
   },
   {
    "grup": "bayrak",
-   "slug": "kucuk-yuvarlak-bayrak-tabela",
-   "ad": "Küçük yuvarlak bayrak tabela",
-   "olcu": "Ø25 cm, duvardan 34 cm, 1,8 kg, masa ayağı dahil",
-   "renkler": [
-    "Beyaz",
-    "Siyah"
-   ],
-   "usd": 220,
-   "fiyat_tl": 11300,
-   "gw": "circle-sign"
-  },
-  {
-   "grup": "bayrak",
    "slug": "kare-bayrak-tabela",
    "ad": "Kare bayrak tabela",
    "olcu": "39,3×39,3 cm, duvardan 55 cm, 5 kg",
@@ -130,7 +104,7 @@
    "grup": "bayrak",
    "slug": "yuvarlak-bayrak-tabela-40",
    "ad": "Yuvarlak bayrak tabela",
-   "olcu": "Ø40 cm (duvardan 54,5 cm, 3,2 kg) veya Ø60 cm (duvardan 76 cm, 8,7 kg), ahşap vidaları dahil",
+   "olcu": "Ø25, Ø40 veya Ø60 cm, duvar braketi dahil",
    "renkler": [
     "Beyaz",
     "Siyah"

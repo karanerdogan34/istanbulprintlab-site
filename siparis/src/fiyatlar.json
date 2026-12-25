@@ -1114,19 +1114,20 @@
    ]
   },
   "kare-yonlendirme-levhasi-kucuk": {
-   "ad": "Kare yönlendirme levhası – küçük",
+   "ad": "Kare yönlendirme levhası",
    "tur": "hazir",
    "grup": "yonlendirme",
    "birim": 4100,
-   "olcu": "15×15 cm, 2,5 cm delikli bağlantı kulağı, ahşap vidaları dahil",
+   "olcu": "15×15 cm veya 30×30 cm, delikli bağlantı kulağı ve ahşap vidaları dahil",
    "renkler": [
     "Beyaz",
-    "Siyah"
+    "Siyah",
+    "Adaçayı yeşili"
    ],
    "max_adet": 20,
-   "aciklama": "15×15 cm, 2,5 cm delikli bağlantı kulağı, ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "aciklama": "İki ölçü: küçük 15×15 cm ve büyük 30×30 cm; delikli bağlantı kulağı ve ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Ölçüyü, rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
    "chips": [
-    "15×15 cm",
+    "15×15 ve 30×30 cm",
     "Yönlendirme levhası",
     "3 iş günü içinde kargoda"
    ],
@@ -1147,42 +1148,28 @@
      "b": "Farklı ölçü ve çok adet",
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
-   ]
-  },
-  "kare-yonlendirme-levhasi-buyuk": {
-   "ad": "Kare yönlendirme levhası – büyük",
-   "tur": "hazir",
-   "grup": "yonlendirme",
-   "birim": 7200,
-   "olcu": "30×30 cm, 5 cm delikli bağlantı kulağı, ahşap vidaları dahil",
-   "renkler": [
-    "Beyaz",
-    "Siyah",
-    "Adaçayı yeşili"
    ],
-   "max_adet": 20,
-   "aciklama": "30×30 cm, 5 cm delikli bağlantı kulağı, ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-   "chips": [
-    "30×30 cm",
-    "Yönlendirme levhası",
-    "3 iş günü içinde kargoda"
-   ],
-   "bilgi": [
+   "olculer": [
     {
-     "b": "Malzeme ve üretim",
-     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+     "kod": "o15x15",
+     "ad": "15×15 cm",
+     "boy_ad": "Küçük boy",
+     "birim": 4100,
+     "renkler": [
+      "Beyaz",
+      "Siyah"
+     ]
     },
     {
-     "b": "Ne zaman kargoda?",
-     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-    },
-    {
-     "b": "Kendi logonuzu basabilir miyiz?",
-     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
-    },
-    {
-     "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+     "kod": "o30x30",
+     "ad": "30×30 cm",
+     "boy_ad": "Büyük boy",
+     "birim": 7200,
+     "renkler": [
+      "Beyaz",
+      "Siyah",
+      "Adaçayı yeşili"
+     ]
     }
    ]
   },
@@ -1331,42 +1318,6 @@
     }
    ]
   },
-  "kucuk-yuvarlak-bayrak-tabela": {
-   "ad": "Küçük yuvarlak bayrak tabela",
-   "tur": "hazir",
-   "grup": "bayrak",
-   "birim": 11300,
-   "olcu": "Ø25 cm, duvardan 34 cm, 1,8 kg, masa ayağı dahil",
-   "renkler": [
-    "Beyaz",
-    "Siyah"
-   ],
-   "max_adet": 20,
-   "aciklama": "Ø25 cm, duvardan 34 cm, 1,8 kg, masa ayağı dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-   "chips": [
-    "Ø25 cm",
-    "Bayrak tabela",
-    "3 iş günü içinde kargoda"
-   ],
-   "bilgi": [
-    {
-     "b": "Malzeme ve üretim",
-     "m": "Toz boyalı alüminyum. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
-    },
-    {
-     "b": "Ne zaman kargoda?",
-     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-    },
-    {
-     "b": "Kendi logonuzu basabilir miyiz?",
-     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
-    },
-    {
-     "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
-    }
-   ]
-  },
   "kare-bayrak-tabela": {
    "ad": "Kare bayrak tabela",
    "tur": "hazir",
@@ -1407,16 +1358,16 @@
    "ad": "Yuvarlak bayrak tabela",
    "tur": "hazir",
    "grup": "bayrak",
-   "birim": 24600,
-   "olcu": "Ø40 cm (duvardan 54,5 cm, 3,2 kg) veya Ø60 cm (duvardan 76 cm, 8,7 kg), ahşap vidaları dahil",
+   "birim": 11300,
+   "olcu": "Ø25, Ø40 veya Ø60 cm, duvar braketi dahil",
    "renkler": [
     "Beyaz",
     "Siyah"
    ],
    "max_adet": 20,
-   "aciklama": "İki ölçü: Ø40 cm (duvardan 54,5 cm, 3,2 kg) ve Ø60 cm (duvardan 76 cm, 8,7 kg); ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Ölçüyü, rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "aciklama": "Üç ölçü: küçük Ø25 cm (duvardan 34 cm, masa ayağı dahil), orta Ø40 cm (duvardan 54,5 cm) ve büyük Ø60 cm (duvardan 76 cm). İki yüzü UV DTF baskılı, toz boyalı alüminyum. Ölçüyü, rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
    "chips": [
-    "Ø40 ve Ø60 cm",
+    "Ø25, Ø40 ve Ø60 cm",
     "Bayrak tabela",
     "3 iş günü içinde kargoda"
    ],
@@ -1440,14 +1391,22 @@
    ],
    "olculer": [
     {
-     "ad": "Ø40 cm",
-     "birim": 24600,
-     "olcu": "Ø40 cm, duvardan 54,5 cm, 3,2 kg, ahşap vidaları dahil"
+     "kod": "o25",
+     "ad": "Ø25 cm",
+     "boy_ad": "Küçük boy",
+     "birim": 11300
     },
     {
+     "kod": "o40",
+     "ad": "Ø40 cm",
+     "boy_ad": "Orta boy",
+     "birim": 24600
+    },
+    {
+     "kod": "o60",
      "ad": "Ø60 cm",
-     "birim": 29750,
-     "olcu": "Ø60 cm, duvardan 76 cm, 8,7 kg, ahşap vidaları dahil"
+     "boy_ad": "Büyük boy",
+     "birim": 29750
     }
    ]
   },
@@ -1883,10 +1842,12 @@
    ],
    "olculer": [
     {
+     "kod": "o25",
      "ad": "Ø25 cm",
      "birim": 16450
     },
     {
+     "kod": "o40",
      "ad": "Ø40 cm",
      "birim": 22600
     }
@@ -2217,14 +2178,17 @@
    ],
    "olculer": [
     {
+     "kod": "o45",
      "ad": "45 cm",
      "birim": 7000
     },
     {
+     "kod": "o60",
      "ad": "60 cm",
      "birim": 8000
     },
     {
+     "kod": "o90",
      "ad": "90 cm",
      "birim": 10100
     }

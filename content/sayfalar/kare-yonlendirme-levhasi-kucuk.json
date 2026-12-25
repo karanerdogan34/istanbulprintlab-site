@@ -1,47 +1,51 @@
 {
  "yol": "kare-yonlendirme-levhasi-kucuk",
- "seo_baslik": "Kare yönlendirme levhası – küçük | IstanbulPrintLab",
- "seo_aciklama": "Kare yönlendirme levhası – küçük: 15×15 cm, 2,5 cm delikli bağlantı kulağı. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "seo_baslik": "Kare yönlendirme levhası | IstanbulPrintLab",
+ "seo_aciklama": "Kare yönlendirme levhası, 15×15 ve 30×30 cm: toz boyalı alüminyum, iki yüzü baskılı. Ölçüyü ve rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
  "etiket": "Yönlendirme levhası",
- "baslik": "Kare yönlendirme levhası – küçük",
- "giris": "15×15 cm, 2,5 cm delikli bağlantı kulağı. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "baslik": "Kare yönlendirme levhası",
+ "giris": "İki ölçü: küçük 15×15 cm ve büyük 30×30 cm; delikli bağlantı kulağı ve ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Ölçüyü, rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
  "neden": [],
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-1200.webp",
-   "aciklama": "Kare yönlendirme levhası – küçük"
+   "aciklama": "Kare yönlendirme levhası, 15×15 cm"
+  },
+  {
+   "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-buyuk-1200.webp",
+   "aciklama": "Kare yönlendirme levhası, 30×30 cm"
   },
   {
    "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-2-1200.webp",
-   "aciklama": "Kare yönlendirme levhası – küçük"
+   "aciklama": "Kare yönlendirme levhası, 15×15 cm"
   },
   {
    "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-3-1200.webp",
-   "aciklama": "Kare yönlendirme levhası – küçük"
+   "aciklama": "Kare yönlendirme levhası, 15×15 cm"
   },
   {
    "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-4-1200.webp",
-   "aciklama": "Kare yönlendirme levhası – küçük"
+   "aciklama": "Kare yönlendirme levhası, 15×15 cm"
   },
   {
    "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-5-1200.webp",
-   "aciklama": "Kare yönlendirme levhası – küçük"
+   "aciklama": "Kare yönlendirme levhası, 15×15 cm"
   },
   {
    "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-6-1200.webp",
-   "aciklama": "Kare yönlendirme levhası – küçük"
+   "aciklama": "Kare yönlendirme levhası, 15×15 cm"
   },
   {
    "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-7-1200.webp",
-   "aciklama": "Kare yönlendirme levhası – küçük"
+   "aciklama": "Kare yönlendirme levhası, 15×15 cm"
   },
   {
    "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-8-1200.webp",
-   "aciklama": "Kare yönlendirme levhası – küçük"
+   "aciklama": "Kare yönlendirme levhası, 15×15 cm"
   },
   {
    "gorsel": "/img/urun/hazir/kare-yonlendirme-levhasi-kucuk-9-1200.webp",
-   "aciklama": "Kare yönlendirme levhası – küçük"
+   "aciklama": "Kare yönlendirme levhası, 15×15 cm"
   }
  ],
  "ozellikler": [],
@@ -52,7 +56,7 @@
   },
   {
    "soru": "Nasıl takılır?",
-   "cevap": "Levhanın üstünde 2,5 cm'lik delikli bağlantı kulağı vardır; kulak duvara ya da kapı üstüne vidalanır, levha duvardan dik durur ve iki yönden okunur. Ahşap vidaları kutudan çıkar; duvarınız beton veya tuğlaysa zemine uygun dübeli ayrıca almanız gerekir."
+   "cevap": "Levhanın üstünde delikli bağlantı kulağı vardır; kulak duvara ya da kapı üstüne vidalanır, levha duvardan dik durur ve iki yönden okunur. Ahşap vidaları kutudan çıkar; duvarınız beton veya tuğlaysa zemine uygun dübeli ayrıca almanız gerekir."
   },
   {
    "soru": "İki yüzü de basılı mı?",

@@ -1,10 +1,10 @@
 {
  "yol": "yuvarlak-bayrak-tabela-40",
  "seo_baslik": "Yuvarlak bayrak tabela | IstanbulPrintLab",
- "seo_aciklama": "Yuvarlak bayrak tabela, Ø40 ve Ø60 cm: toz boyalı alüminyum, iki yüzü baskılı, ahşap vidaları dahil. Ölçüyü ve rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+ "seo_aciklama": "Yuvarlak bayrak tabela, Ø25, Ø40 ve Ø60 cm: toz boyalı alüminyum, iki yüzü baskılı. Ölçüyü ve rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
  "etiket": "Bayrak tabela",
  "baslik": "Yuvarlak bayrak tabela",
- "giris": "İki ölçü: Ø40 cm (duvardan 54,5 cm, 3,2 kg) ve Ø60 cm (duvardan 76 cm, 8,7 kg); ahşap vidaları dahil. İki yüzü UV DTF baskılı, toz boyalı alüminyum. Ölçüyü, rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+ "giris": "Üç ölçü: küçük Ø25 cm (duvardan 34 cm, masa ayağı dahil), orta Ø40 cm (duvardan 54,5 cm) ve büyük Ø60 cm (duvardan 76 cm). İki yüzü UV DTF baskılı, toz boyalı alüminyum. Ölçüyü, rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
  "neden": [],
  "fotolar": [
   {
@@ -14,6 +14,14 @@
   {
    "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-2-1200.webp",
    "aciklama": "Beyaz yuvarlak bayrak tabela, duvara takılı"
+  },
+  {
+   "gorsel": "/img/urun/hazir/kucuk-yuvarlak-bayrak-tabela-1200.webp",
+   "aciklama": "Yuvarlak bayrak tabela, Ø25 cm"
+  },
+  {
+   "gorsel": "/img/urun/hazir/kucuk-yuvarlak-bayrak-tabela-3-1200.webp",
+   "aciklama": "Yuvarlak bayrak tabela, Ø25 cm"
   },
   {
    "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-3-1200.webp",
@@ -42,6 +50,22 @@
   {
    "gorsel": "/img/urun/hazir/yuvarlak-bayrak-tabela-40-9-1200.webp",
    "aciklama": "Yuvarlak bayrak tabela"
+  },
+  {
+   "gorsel": "/img/urun/hazir/kucuk-yuvarlak-bayrak-tabela-5-1200.webp",
+   "aciklama": "Yuvarlak bayrak tabela, Ø25 cm"
+  },
+  {
+   "gorsel": "/img/urun/hazir/kucuk-yuvarlak-bayrak-tabela-6-1200.webp",
+   "aciklama": "Yuvarlak bayrak tabela, Ø25 cm"
+  },
+  {
+   "gorsel": "/img/urun/hazir/kucuk-yuvarlak-bayrak-tabela-7-1200.webp",
+   "aciklama": "Yuvarlak bayrak tabela, Ø25 cm"
+  },
+  {
+   "gorsel": "/img/urun/hazir/kucuk-yuvarlak-bayrak-tabela-2-1200.webp",
+   "aciklama": "Yuvarlak bayrak tabela, Ø25 cm"
   }
  ],
  "ozellikler": [],
@@ -52,7 +76,7 @@
   },
   {
    "soru": "Nasıl monte edilir?",
-   "cevap": "Duvar braketi vidalanır, tabela brakete takılır. Braket ve ahşap vidaları kutudan çıkar; duvarınız beton veya tuğlaysa zemine uygun dübeli ayrıca almanız gerekir. Yüksek bir cepheye ya da rüzgâr alan bir yere takılacaksa montajı bir ustaya yaptırmanızı öneririz."
+   "cevap": "Duvar braketi vidalanır, tabela brakete takılır. Ø25 cm olanın masa ayağı da kutudan çıkar; isterseniz masaya koyabilirsiniz. Braket ve ahşap vidaları kutudan çıkar; duvarınız beton veya tuğlaysa zemine uygun dübeli ayrıca almanız gerekir. Yüksek bir cepheye ya da rüzgâr alan bir yere takılacaksa montajı bir ustaya yaptırmanızı öneririz."
   },
   {
    "soru": "Belediyeden izin gerekir mi?",
