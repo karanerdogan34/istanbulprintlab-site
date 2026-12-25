@@ -46,7 +46,7 @@
   },
   {
    "ad": "Kesim şekilleri",
-   "deger": "Kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahil; logo şeklinde girift kesimler ayrıca fiyatlandırılır"
+   "deger": "Kesim şeklini yüklediğiniz dosya belirler, ayrıca seçim yapmanız gerekmez: kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahildir. Logo şeklinde girift kesimler ayrıca fiyatlandırılır"
   },
   {
    "ad": "Kullanım",

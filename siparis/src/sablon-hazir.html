@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', function(){});
 var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 
 var EN_UCUZ = (C.olculer||[]).reduce(function(a,o){return a===null||o.birim<a?o.birim:a;}, null);
-var chips = [{t: (EN_UCUZ!==null ? P0(EN_UCUZ)+'\u2019den / adet' : P0(C.birim)+' / adet'), ink:true}].concat((C.chips||[]).map(function(t){return {t:t};}));
+var chips = [{t: (EN_UCUZ!==null ? P0(EN_UCUZ)+'’den başlayan / adet' : P0(C.birim)+' / adet'), ink:true}].concat((C.chips||[]).map(function(t){return {t:t};}));
 function chipsYaz(){ $('chips').innerHTML = chips.map(function(c){return '<span class="chip'+(c.ink?' ink':'')+'">'+esc(c.t)+'</span>';}).join(''); }
 chipsYaz();
 $('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');

@@ -273,7 +273,9 @@
         }
         document.body.removeChild(kap2);
       } catch (_) {}
-      return {mm: w && h ? {w: w, h: h} : null, yazi: yazi, gorsel: gorsel, enKucukMm: enKucuk, url: url, harfMm: harfMm};
+      // içinde hiç çizilebilir nesne yoksa dosya boş demektir (boş SVG 'uygun' görünüyordu)
+      var nesneSay = d.querySelectorAll('path,polygon,polyline,rect,circle,ellipse,line,text,tspan,image,use,foreignObject').length;
+      return {mm: w && h ? {w: w, h: h} : null, yazi: yazi, gorsel: gorsel, enKucukMm: enKucuk, url: url, harfMm: harfMm, bosSvg: nesneSay === 0};
     });
   }
 
@@ -417,6 +419,7 @@
       }
       if (b.grup === 'vektor' && b.gorsel) return {sonuc: 'iki-secenek', metin: 'Dosyanızın içinde fotoğraf var; sistemimiz SVG içindeki fotoğrafı kontrol edemiyor.'};
       // boş ya da bozuk DXF: içinde çizim yoksa "uygun" denmemeli
+      if (b.bosSvg) return {sonuc: 'uygun-degil', metin: '✗ SVG dosyanızın içinde çizim bulunamadı; dosya boş ya da bozuk görünüyor. Dosyayı tasarım programınızda açıp yeniden kaydedin ya da bize WhatsApp\'tan ulaşın.'};
       if (b.dxf && b.bosDxf) return {sonuc: 'uygun-degil', metin: '✗ DXF dosyanızın içinde çizim bulunamadı; dosya boş ya da bozuk görünüyor. Dosyayı tasarım programınızda açıp yeniden kaydedin ya da bize WhatsApp\'tan ulaşın.'};
       // çizim var ama ölçüsünü okuyamadık (ör. çizim blok içinde): "uygun" demiyoruz, ama reddetmiyoruz da — biz bakarız
       if (b.dxf && b.olcusuzDxf) return {sonuc: 'iki-secenek', metin: 'DXF dosyanızda çizim var ama ölçüsünü otomatik okuyamadık.'};

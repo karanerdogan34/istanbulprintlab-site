@@ -473,7 +473,9 @@ def fiyatlari_dogrula(P):
             continue
         if isinstance(v, float) and v.is_integer():
             P[k] = v = int(v)
-        if (not isinstance(v, int) or isinstance(v, bool)) and not (k == 'asgari' and isinstance(v, float)):  # asgari kuruşlu olabilir (KDV dahil 999 ₺ = 832,50 ₺ + KDV)
+        # asgari ve laminasyonlu fiyatlar kuruşlu olabilir: laminasyon çarpanı (1,75) tam sayı
+        # üretmiyor ve hesaplayıcı kuruşa yuvarlıyor; sayfadaki yazı onunla birebir olmalı.
+        if (not isinstance(v, int) or isinstance(v, bool)) and not (k in ('asgari', 'folyo_lam', 'foreks_lam') and isinstance(v, float)):
             raise FiyatHatasi('"%s" fiyatı tam sayı olmalı (girilen: %r).' % (k, v))
         lo, hi = ARALIK.get(k, VARSAYILAN_ARALIK)
         if not lo <= v <= hi:
@@ -530,8 +532,11 @@ def siparis_fiyatlari():
         'branda_siyah': m2('branda-baski', 'branda-arkasi-siyah'), 'mesh': m2('mesh-baski'),
         'asgari': G['asgari_baski'], 'kargo_esik': G['kargo_ucretsiz_esik'], 'kargo_ucreti': G['kargo_ucreti'], 'kargo_max_m2': G['kargo_max_m2'],
     }
-    d['folyo_lam'] = int(round(d['folyo'] * lam('folyo-baski')))
-    d['foreks_lam'] = int(round(d['foreks'] * lam('foreks-baski')))
+    # Motor kuruşa yuvarlıyor (yuvarla); burada tam sayıya yuvarlanınca sayfadaki laminasyonlu
+    # fiyat hesaplayıcınınkinden 30 kuruş farklı çıkıyordu (2.097,60 ₺ yerine 2.097,90 ₺).
+    kurus = lambda x: round(x + 1e-9, 2)
+    d['folyo_lam'] = kurus(d['folyo'] * lam('folyo-baski'))
+    d['foreks_lam'] = kurus(d['foreks'] * lam('foreks-baski'))
     return d
 
 
@@ -595,7 +600,7 @@ def fiyat_isle(s, P, dosya=''):
             n = n * Decimal('1.2')
         if tur == ':ham':  # JavaScript'e giden ham sayı: kuruşlu değer (ör. 832.5) yuvarlanmaz
             return str(int(n)) if n == n.to_integral() else str(n.quantize(Decimal('0.01')).normalize())
-        if not tur and k == 'asgari' and not carpan and n != n.to_integral():  # kuruşlu tutar (ör. asgari 832,50 ₺ + KDV) yuvarlanmaz
+        if not tur and k in ('asgari', 'folyo_lam', 'foreks_lam') and not carpan and n != n.to_integral():  # kuruşlu tutar (ör. asgari 832,50 ₺ + KDV, laminasyonlu 1.748,25 ₺) yuvarlanmaz
             t = '{:,.2f}'.format(n.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
             return t if ingilizce else t.replace(',', 'X').replace('.', ',').replace('X', '.')
         n = int(n.quantize(Decimal('1'), rounding=ROUND_HALF_UP))

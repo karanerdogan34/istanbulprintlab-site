@@ -71,3 +71,7 @@
 /hizmet/*  /baski/  301
 /urun/*  /tum-urunler/  301
 /urun-kategori/*  /baski/  301
+/hazir-tabelalar  /hazir-urunler/  301
+/hazir-tabelalar/*  /hazir-urunler/  301
+/hazir-urun  /hazir-urunler/  301
+/hazir-urun/*  /hazir-urunler/  301

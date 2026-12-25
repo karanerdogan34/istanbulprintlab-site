@@ -176,7 +176,7 @@
  "20×20 cm, duvardan 42 cm, 5 yüzü baskılı, 12 V, dimmer dahil": "20×20 سم، بروز 42 سم عن الجدار، مطبوعة على 5 أوجه، 12 فولت، مع مخفّت الإضاءة",
  "20×20 cm, duvardan 42 cm, 5 yüzü baskılı, 12 V, dimmer dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.": "20×20 سم، بروز 42 سم عن الجدار، مطبوعة على 5 أوجه، 12 فولت، مع مخفّت الإضاءة. مطبوعة على الوجهين، بإضاءة LED. اختر اللون والنص أو الرمز؛ يظهر السعر فورًا.",
  "20×20 cm, duvardan 42 cm, iki yüzü baskılı, trafosu içinde, 2 m kablo dahil": "20×20 سم، بروز 42 سم عن الجدار، مطبوع على وجهين، محوّل داخلي، مع كابل بطول 2 متر",
- "20×20 cm, duvardan 42 cm, iki yüzü baskılı, trafosu içinde, 2 m kablo dahil. LED aydınlatmalı; fişi takıp çalıştırabilirsiniz. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.": "20×20 سم، بروز 42 سم عن الجدار، مطبوع على وجهين، محوّل داخلي، مع كابل بطول 2 متر. إضاءة LED؛ يكفي توصيله بالكهرباء. اختر اللون والنص أو الرمز؛ يظهر السعر فورًا.",
+ "20×20 cm, duvardan 42 cm, iki yüzü baskılı, trafosu içinde, 2 m kablo dahil. LED aydınlatmalı; fişi takıp çalıştırabilirsiniz. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.": "20×20 سم، بروز 42 سم عن الجدار، مطبوع على وجهين، محوّل داخلي، مع كابل بطول 2 متر. إضاءة LED؛ يكفي توصيلها بالكهرباء. اختر اللون والنص أو الرمز؛ يظهر السعر على الشاشة فورًا.",
  "20×30 cm": "20×30 سم",
  "20×30 cm, 5 cm delikli bağlantı kulağı, 1 kg": "20×30 سم، لسان تثبيت مثقوب 5 سم، 1 كغ",
  "20×30 cm, 5 cm delikli bağlantı kulağı, 1 kg, ahşap vidaları dahil": "20×30 سم، لسان تثبيت مثقوب 5 سم، 1 كغ، مع براغي خشب",
@@ -2318,5 +2318,13 @@
  "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekan içindir.": "في المقاهي والمطاعم والمخابز والمتاجر: خلف الكاشير، أو على جدار المدخل، أو في منطقة الانتظار. وهي للاستخدام الداخلي.",
  "Kemerli harf panosu | IstanbulPrintLab": "لوحة حروف مقوّسة | IstanbulPrintLab",
  "Kemerli harf panosu — Sipariş | IstanbulPrintLab": "لوحة حروف مقوّسة — طلب | IstanbulPrintLab",
- "Kemerli harf panosu. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.": "لوحة حروف مقوّسة. اختر اللون والنص، وادفع بالبطاقة؛ يُشحن خلال 3 أيام عمل."
+ "Kemerli harf panosu. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.": "لوحة حروف مقوّسة. اختر اللون والنص، وادفع بالبطاقة؛ يُشحن خلال 3 أيام عمل.",
+ "5 cm'den küçük harfler, el yazısı ve ince bağlı hatlar, girift logolar, gold ve gümüş gibi özel renkler ile 124 cm'yi aşan (baskılı kesimle yapılması gereken) işler teklifle fiyatlandırılır.": "الحروف الأصغر من 5 سم، والخط اليدوي والخطوط الرفيعة المتصلة، والشعارات المعقدة، والألوان الخاصة كالذهبي والفضي، والأعمال الأكبر من 124 سم (تحتاج طباعة وقصًّا) تُسعَّر بعرض سعر.",
+ "Pazar ve resmi tatiller iş gününe sayılmaz; atölyemiz cumartesi açıktır.": "أيام الأحد والعطل الرسمية لا تُحتسب أيام عمل؛ وورشتنا تفتح أيام السبت.",
+ "Hazır ürünlerde (yönlendirme levhası, bayrak tabela, kaldırım tabelası gibi) siparişiniz 3 iş günü içinde kargoya verilir.": "في المنتجات الجاهزة (لوحات الإرشاد واللوحات الجانبية ولوحات الرصيف ونحوها) يُشحن طلبك خلال 3 أيام عمل.",
+ "2027 ajanda takvim posteri 2 iş günü içinde, sağlam tüp içinde kargoya verilir.": "يُشحن ملصق تقويم الأجندة 2027 خلال يومي عمل داخل أنبوب متين.",
+ "İstanbul içinde kendi ekibimizle montaj; levhalar kargoyla gönderilmez, atölyeden teslim ya da nakliye": "التركيب بفريقنا داخل إسطنبول؛ الألواح لا تُرسَل بالشحن السريع — الاستلام من الورشة أو النقل بشركة نقل",
+ "Kesim şeklini yüklediğiniz dosya belirler, ayrıca seçim yapmanız gerekmez: kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahildir. Logo şeklinde girift kesimler ayrıca fiyatlandırılır": "شكل القص يحدده الملف الذي ترفعه، ولا حاجة لاختيار إضافي: القص المربع/المستطيل والدائري/البيضاوي والكونتور البسيط مشمول في السعر. أما القص المعقّد على شكل شعار فيُسعَّر على حدة",
+ "’den başlayan / adet": " فما فوق / قطعة",
+ "Hayır, farklı malzemelerdir. Foreks sert PVC levhadır; fotoblok ise iki karton arasında köpük bulunan daha hafif levhadır. İkisine de aynı dijital baskıyı uygularız ve şu anda metrekare fiyatları aynıdır.": "لا، هما مادتان مختلفتان. الفوركس لوح PVC صلب؛ أما الفوم بورد فلوح أخف فيه رغوة بين طبقتي كرتون. نطبع عليهما الطباعة الرقمية نفسها، وسعر المتر المربع متساوٍ حاليًا."
 }
