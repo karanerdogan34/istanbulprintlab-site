@@ -376,7 +376,7 @@ def hazir_koleksiyon():
         kartlar.append(K.kart(*x[:8], et, baslayan=False))
     filtre = [('grup', 'Ürün', [(k, v) for k, v in HAZIR_GRUP.items()]), ('renk', 'Renk', sorted(renkler.items(), key=lambda x: x[1]))]
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Hazır ürünler</div>\n' + K.sayfa(
-        'Hazır ürünler', 'Yönlendirme levhaları ve bayrak tabelalar. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; Kadıköy\'deki atölyemizde hazırlanır, 3 iş günü içinde kargoda.',
+        'Hazır ürünler', 'Yönlendirme levhaları, bayrak ve kaldırım tabelaları, masaüstü ürünler ve menü panoları. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.',
         kartlar, '', [('Hazır ürünlerde fiyatlara KDV dahil mi?', 'Fiyatlar KDV hariçtir; KDV sepette eklenir.'),
                       ('Üzerine kendi logomuzu bastırabilir miyiz?', 'Evet. Sipariş sırasında “Kendi logonuz / tasarımınız” seçeneğini seçip logonuzu yükleyin. Baskıdan önce kontrol ederiz.'),
                       ('Ne zaman kargoya verilir?', 'Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir.')],
@@ -668,7 +668,7 @@ def vakalar():
     yeni = [x for x, _ in sluglar]
     yonlendir = ''
     for sl in sorted(var - set(yeni)):
-        yonlendir += '/projeler/%s/ /#projeler 301\n' % sl
+        yonlendir += '/projeler/%s/ /galeri/ 301\n' % sl
         sm = re.sub(r'\n?[ \t]*<url><loc>https://www\.istanbulprintlab\.com/projeler/%s/</loc>.*?</url>' % re.escape(sl), '', sm, flags=re.S)
     ek = ''.join('  <url><loc>https://www.istanbulprintlab.com/projeler/%s/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>\n' % sl for sl in yeni if sl not in var)
     if ek:
@@ -690,7 +690,7 @@ def vakalar():
                           for d in ['en'] + list(_d.DILLER))
                 + ''.join('/%s/siparis/yuvarlak-bayrak-tabela-60/  /%s/siparis/yuvarlak-bayrak-tabela-40/  301\n' % (d, d)
                           for d in ['en'] + list(_d.DILLER)))
-    yaz('%s/_redirects' % DIST, yonlendir + birlesen + oku('%s/_redirects' % DIST).rstrip('\n') + '\n/projeler/*  /#projeler  301\n')
+    yaz('%s/_redirects' % DIST, yonlendir + birlesen + oku('%s/_redirects' % DIST).rstrip('\n') + '\n/projeler/*  /galeri/  301\n')
 
 
 def ic_baglanti_kontrol():
@@ -1503,6 +1503,8 @@ def main():
     print('Yabancı koleksiyon sayfası hreflang:', koleksiyon_hreflang())
     print('Yabancı dil arama dizinleri:', arama.dizin_yaz_yabanci(DIST))  # yabancı sayfalar bittikten sonra okunur
     print('Tabela sayfalarında teklif formu ürünü:', tabela_formu())
+    print('Teklif formu ürün listesi güncellenen sayfa:', form_urunleri())
+    print('Boşa giden bağlantısı düzeltilen sayfa:', bosa_giden_baglantilar())
     diller.isletme_sema(DIST)
     print('Yabancı dil ürün yapısal verisi:', yabanci_urun_semalari())
     print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())
@@ -1644,6 +1646,62 @@ TABELA_FORM = {'otel-tabelalari': ('Otel ve ofis yönlendirme tabelaları', 'ör
                'pirinc-tabela': ('Pirinç tabela / kapı isimliği', 'ör. 40×20 cm, 3 adet')}
 
 
+def bosa_giden_baglantilar():
+    """Tema değişince kalkan bölümlere giden bağlantılar gerçek sayfalara bağlanır:
+    #projeler → projeler sayfası, #hizli-siparis → tüm ürünler, formu olmayan yabancı ürün sayfasında #teklif → o dilin ana sayfasındaki form."""
+    n = 0
+    for f in glob.glob('%s/**/index.html' % DIST, recursive=True):
+        yol = f[len(DIST):-len('index.html')]
+        if re.match(r'/([a-z]{2}/)?(siparis|admin|yonetim|odeme)/', yol):
+            continue
+        dil = (re.match(r'/(en|de|fr|es|it|ru|ar|fa|ur)/', yol) or [None, ''])[1]
+        kok = '/%s/' % dil if dil else '/'
+        s = s0 = oku(f)
+        proje = kok + ('projects/' if dil else 'galeri/')
+        if dil and not os.path.exists(DIST + proje + 'index.html'):  # yabancı dilde projeler listesi yok; vaka sayfası var
+            proje += 'antre-gourmet/'
+        if os.path.exists(DIST + proje + 'index.html') and 'id="projeler"' not in s:
+            s = s.replace('href="#projeler"', 'href="%s"' % proje)
+        if os.path.exists(DIST + proje + 'index.html'):
+            s = s.replace('href="%s#projeler"' % kok, 'href="%s"' % proje)
+        if 'id="hizli-siparis"' not in s:
+            s = s.replace('href="#hizli-siparis"', 'href="%s"' % (kok + 'all-products/' if dil else '/baski/'))
+        if 'id="teklif"' not in s:
+            s = s.replace('href="#teklif"', 'href="%s#teklif"' % kok)
+        if s != s0:
+            yaz(f, s)
+            n += 1
+    return n
+
+
+# Teklif formunda sayfanın kendi ürünü seçili gelir; listede olmayan ürünler eklenir (yalnız Türkçe sayfalar)
+FORM_EK = ('Kartvizit / davetiye', 'UV DTF / sıcak DTF', 'Hazır tabela / menü panosu')
+FORM_URUN = {'kartvizit-baski': FORM_EK[0], 'davetiye-baski': FORM_EK[0], 'soguk-dtf-baski': FORM_EK[1], 'sicak-dtf-baski': FORM_EK[1],
+             'ayakli-panolar': 'Fotoblok / dekupe figür', 'vitrin-giydirme': 'Folyo / cam yazısı', 'folyo-kaplama': 'Folyo / cam yazısı',
+             'cam-yazisi-uygulama': 'Folyo / cam yazısı', 'santiye-paravani-giydirme': 'Afiş / branda', 'fuar-projeleri': 'Roll-up / foreks'}
+
+
+def form_urunleri():
+    n = 0
+    F = js('siparis/src/fiyatlar.json')['urunler']
+    for f in glob.glob('%s/**/index.html' % DIST, recursive=True):
+        yol = f[len(DIST) + 1:-len('/index.html')] if f != DIST + '/index.html' else ''
+        if re.match(r'(en|de|fr|es|it|ru|ar|fa|ur|siparis|admin|yonetim|odeme)(/|$)', yol):
+            continue
+        s = oku(f)
+        m = re.search(r'(<select name="urun" class="inp" id="qP">)(.*?)(</select>)', s, re.S)
+        if not m or FORM_EK[0] in m.group(2):
+            continue
+        ic = m.group(2).replace('<option>2027 ajanda takvim</option>', ''.join('<option>%s</option>' % x for x in FORM_EK) + '<option>2027 ajanda takvim</option>', 1)
+        sec = FORM_URUN.get(yol) or (FORM_EK[2] if (F.get(yol) or {}).get('tur') == 'hazir' or yol == 'hazir-urunler' else None)
+        if sec and '<option>%s</option>' % sec in ic:
+            ic = re.sub(r'<option selected(="")?>', '<option>', ic).replace('<option>%s</option>' % sec, '<option selected>%s</option>' % sec, 1)
+        s = s[:m.start()] + m.group(1) + ic + m.group(3) + s[m.end():]
+        yaz(f, s)
+        n += 1
+    return n
+
+
 def tabela_formu():
     """Tabela sayfalarının teklif formunda ürün listesine tabela seçenekleri eklenir ve sayfanın ürünü seçili gelir
     (önceden varsayılan "Sticker / etiket" geliyordu)."""
@@ -1769,7 +1827,7 @@ def hesap_seridi():
         u = F[m.group(1)]
         fy = baslangic_fiyati(u).split(' + ', 1)
         fiyat = ('<b>%s</b> + %s' % (E(fy[0]), E(fy[1]))) if len(fy) > 1 else ''
-        asgari = '3 iş günü içinde kargoda · Türkiye içi kargo ücretsiz' if u['tur'] == 'hazir' else 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else '' if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV · Montaj ve kargo hariç · Dosyanız yoksa tasarım desteği WhatsApp\'ta' % _tl_k(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
+        asgari = '3 iş günü içinde kargoda · Türkiye içi kargo ücretsiz' if u['tur'] == 'hazir' else 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else 'En az %d adet · Zarf dahil değildir' % min(p['adet'] for p in u['paketler']) if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV · Montaj ve kargo hariç · Dosyanız yoksa tasarım desteği WhatsApp\'ta' % _tl_k(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
         # kalite notu: Mimaki'de basılan ürünlerde mürekkep + malzeme + geçiş; yazı kesimde malzeme
         # her ürüne kendi alıcısının derdine göre kalite farkı (garanti yılı yok: belgeyle doğrulanınca eklenecek)
         MUR = "Japonya'dan orijinal Mimaki mürekkep"

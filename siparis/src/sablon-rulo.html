@@ -76,7 +76,7 @@ __CSS__
    <section class="step" id="s-kg" style="display:none">
     <h2><span class="n">00</span>Kuşgözü</h2>
     <div class="fields" style="grid-template-columns:minmax(0,140px) minmax(0,1fr);align-items:end">
-     <label class="f">Parça başına adet<input id="kusgozu" inputmode="numeric" autocomplete="off" value="0"></label>
+     <label class="f">Kuşgözü sayısı (parça başına)<input id="kusgozu" inputmode="numeric" autocomplete="off" value="0"></label>
      <div><button type="button" class="btn ghost" id="kgOner" style="margin:0;min-height:52px;width:100%;padding:0 12px">Önerileni yaz</button></div>
     </div>
     <div class="err" id="kgErr"></div>
@@ -306,7 +306,12 @@ $('parcaEkle').addEventListener('click', parcaEkle);
 if (C.kusgozu) { var kgH = document.createElement('p'); kgH.className = 'hint'; kgH.textContent = 'Kuşgözü sayısı her parçanın her adedine aynı şekilde uygulanır.'; $('parcalar').parentNode.insertBefore(kgH, $('parcalar')); }
 // parçalı siparişte ölçü, adet ya da dosya değişince onay kutusu kalkar; müşteri son hâli yeniden onaylar
 // (malzeme, laminasyon, kuşgözü, tasarım yolu ya da çerçeve seçimi dahil: parçalar varken her değişiklik)
-$('f').addEventListener('change', function(e){ var t = e.target; if (!parcalar.length || !t || t.id === 'onay' || t.closest('[data-sonuc],#dosyaSonuc')) return; $('onay').checked = false; }, true);
+// iPhone'da onay kutusuna dokunmak yazı alanını kapatmaz; "değişti" bildirimi sonradan gelir. Onaylandığı andan beri
+// gerçekten bir şey değişmediyse onay kalkmaz.
+var _onayIz = null;
+function onayIzi(){ return [].map.call($('f').querySelectorAll('input:not([type=file]):not(#onay),textarea,select'), function(e){ return /radio|checkbox/.test(e.type) ? (e.checked?1:0) : e.value; }).join('|'); }
+$('onay').addEventListener('click', function(){ _onayIz = $('onay').checked ? onayIzi() : null; });
+$('f').addEventListener('change', function(e){ var t = e.target; if (!parcalar.length || !t || t.id === 'onay' || t.closest('[data-sonuc],#dosyaSonuc')) return; if (t.type !== 'file' && onayIzi() === _onayIz) return; $('onay').checked = false; }, true);
 // gönderilecek dosya: birden fazla parça varsa her parçanın dosyası tek sıkıştırmasız ZIP'te (sunucu, Drive ve ödeme tek dosya mantığıyla çalışır)
 window.IPLParcaDosyasi = function(){
   var L = aktifParcalar(); if (!L.length) return null;

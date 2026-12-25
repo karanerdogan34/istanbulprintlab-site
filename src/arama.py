@@ -10,21 +10,23 @@ import re
 from html import escape as E, unescape
 
 ESANLAM = {
-    '/sticker-baski/': 'çıkartma etiket yapıştırma logo sticker',
+    '/sticker-baski/': 'stiker çıkarma çıkartma etiket yapıştırma logo sticker',
     '/folyo-baski/': 'vinil cam giydirme vitrin kaplama yapışkanlı',
     '/branda-baski/': 'vinil banner pankart dış mekan',
-    '/mesh-baski/': 'delikli branda file banner',
-    '/one-way-vision-baski/': 'delikli folyo tek yönlü cam',
+    '/mesh-branda/': 'mesh delikli branda file banner',
+    '/one-way-vision/': 'onewayvision delikli folyo tek yönlü cam',
     '/afis-baski/': 'poster ilan duyuru',
     '/poster-baski/': 'tablo duvar posteri çerçeve',
-    '/foreks-baski/': 'pvc levha dekota tabela',
+    '/foreks-baski/': 'forex pvc levha dekota tabela',
     '/fotoblok-baski/': 'dekupe ayaklı figür karton maket',
-    '/roll-up-baski/': 'rollup roll up banner stand',
+    '/roll-up-baski/': 'rolap rollup roll up banner stand',
     '/kartvizit-baski/': 'kartvizit kart',
     '/davetiye-baski/': 'düğün nişan davetiye',
     '/soguk-dtf-baski/': 'uv dtf transfer etiket bardak',
     '/sicak-dtf-baski/': 'tişört tisort kumaş tekstil baskı transfer',
     '/duvar-kagidi-baski/': 'tapet duvar kaplama',
+    '/kup-isikli-bayrak-tabela/': 'lightbox ışıklı kutu led tabela', '/kavisli-isikli-bayrak-tabela/': 'lightbox ışıklı kutu led tabela',
+    '/dikdortgen-isikli-bayrak-tabela/': 'lightbox ışıklı kutu led tabela', '/yuvarlak-isikli-bayrak-tabela-orta/': 'lightbox ışıklı kutu led tabela',
     '/folyo-yazi-kesim/': 'cam yazısı harf kesim vinil yazı',
 }
 

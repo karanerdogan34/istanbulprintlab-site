@@ -137,9 +137,11 @@ body.uf .gw-odeme{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 body.uf .gw-odeme b{display:inline-block;padding:3px 8px;border:1px solid rgba(254,251,244,.45);border-radius:3px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#FEFBF4}
 body.uf .gw-odeme span{font-size:13px;color:rgba(254,251,244,.75)}
 body.uf section.pdp .hs-btn{display:flex;justify-content:flex-start}
+body.uf .gw-alt{display:none}body.uf summary .plus{flex:none;align-self:flex-start}
+html[dir=rtl] a[href="#icerik"]:not(:focus){left:auto!important;right:-9999px!important}html[dir=rtl],html[dir=rtl] body.uf{overflow-x:clip}body.uf table td{overflow-wrap:anywhere}
 @media (max-width:999.98px){body.uf #mobileNav{overflow-x:hidden}
  body.uf .gw-altac{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;font-family:Petrona,Georgia,serif;font-weight:600;font-size:20px;color:var(--ink);background:none;border:0;border-bottom:1px solid #ACB8AA;padding:14px 0;cursor:pointer;text-align:left}
- body.uf .gw-alt{position:fixed;top:0;bottom:0;left:0;width:88vw;max-width:420px;z-index:91;background:#FEFBF4;overflow-y:auto;padding:20px 24px 32px;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
+ body.uf .gw-alt{display:block;position:fixed;top:0;bottom:0;left:0;width:88vw;max-width:420px;z-index:91;background:#FEFBF4;overflow-y:auto;padding:20px 24px 32px;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
  body.uf .gw-alt.acik{transform:none;visibility:visible;transition:transform .3s ease}
  body.uf .gw-alt-ust{display:flex;justify-content:space-between;align-items:center}
  body.uf .gw-alt-kapat{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--ink);cursor:pointer}

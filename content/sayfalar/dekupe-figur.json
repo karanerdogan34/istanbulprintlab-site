@@ -18,6 +18,14 @@
   {
    "gorsel": "/img/gercek-fotoblok-avm.webp",
    "aciklama": "AVM'de mağaza önünde ayaklı dekupe figür"
+  },
+  {
+   "gorsel": "/img/gercek-fotoblok-atolye.webp",
+   "aciklama": "Atölyede kesimi tamamlanmış dekupe karakter figürü"
+  },
+  {
+   "gorsel": "/img/gercek-fotoblok-avm2.webp",
+   "aciklama": "AVM koridorunda ayaklı dekupe pano"
   }
  ],
  "ozellikler": [],
@@ -39,7 +47,7 @@
   },
   {
    "soru": "Yılbaşı için de yapıyor musunuz?",
-   "cevap": "Elbette; yılbaşı figürleri için [yılbaşı ayaklı fotoblok](/yilbasi-ayakli-fotoblok/) sayfamıza bakabilirsiniz.",
+   "cevap": "Evet. Tasarımınızı ya da fikrinizi, ölçüyü ve adedi gönderin; fiyatını yazalım.",
    "acik": false
   }
  ]

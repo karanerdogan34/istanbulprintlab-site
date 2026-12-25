@@ -620,6 +620,7 @@ METIN = ('Seçimleriniz tamam. Sepete ekleyip diğer ürünlerinizle birlikte te
          'Kutusundan çıkan set: tabela, braket ve ahşap vidaları',
          'Rengi ve üzerinde ne yazacağını seçin.',
          'Rengi seçip onay kutusunu işaretleyin.',
+         'Bilgilerinizi yazıp onay kutusunu işaretleyin.',
          'Beyaz yuvarlak bayrak tabela, duvara takılı',
          'Bina cephesinde yuvarlak bayrak tabela',
          ': önceki fotoğraf',

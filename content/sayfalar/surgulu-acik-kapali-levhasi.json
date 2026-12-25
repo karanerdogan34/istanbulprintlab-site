@@ -20,15 +20,11 @@
  "sss": [
   {
    "soru": "Ne işe yarar?",
-   "cevap": "Tezgâhın ya da kapının yanında durur, müşteriye tek bakışta bilgi verir. Duvara delik açmadan, yer kaplamadan kullanılır."
+   "cevap": "Sürgüyü kaydırırsınız; açık mı kapalı mı olduğunuz kapıdan görünür."
   },
   {
    "soru": "Nasıl takılır?",
-   "cevap": "Masaüstü panoda montaj yoktur, tezgâha koyarsınız. Sürgülü levha ise birlikte gelen yapıştırma pedleriyle cama, kapıya ya da duvara takılır."
-  },
-  {
-   "soru": "Yazısını sonradan değiştirebilir miyim?",
-   "cevap": "Masaüstü panoda evet: mıknatıslı harfleri istediğiniz gibi dizersiniz. Baskılı ürünlerde yazı sabittir."
+   "cevap": "Birlikte gelen yapıştırma pedleriyle cama, kapıya ya da duvara takılır; vida gerekmez."
   }
  ]
 }
