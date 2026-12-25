@@ -34,6 +34,9 @@ body.uf .topbar .gw-sag{position:absolute;right:max(16px,calc((100% - 1600px)/2 
 @media (max-width:999.98px){body.uf .topbar .gw-sag{display:none}}
 @media (max-width:767.98px){body.uf .topbar{font-size:13px}body.uf .topbar>.wrap{padding-left:8px;padding-right:8px}}
 body.uf .topbar .eski{display:none!important}
+body.uf .topbar .dilsec>summary,body.uf .topbar .dilsec .ad{font-size:13px;font-family:inherit;font-weight:400}
+@media (min-width:1000px) and (max-width:1439.98px){body.uf .topbar>.wrap{justify-content:space-between;gap:24px}body.uf .topbar .gw-duyuru{justify-content:flex-start;text-align:left;flex:1 1 auto}body.uf .topbar .gw-msj{flex:0 1 auto}
+ body.uf .topbar .gw-sag{position:static;transform:none;flex:0 0 auto;gap:16px;white-space:nowrap}}
 /* başlık: sabit değil, krem zemin, altında 1 px çizgi; logo sol, menü orta, simgeler sağ */
 body.uf header.site{position:relative;top:auto;padding:0;background:var(--paper);border-bottom:1px solid var(--cizgi);transition:background-color .175s ease-in}
 body.uf header.site>.wrap{max-width:1600px;height:auto;min-height:90px;border-radius:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none;
@@ -132,6 +135,8 @@ body.uf .gw-msj i{font-style:normal}
 @media (max-width:767.98px){body.uf .gw-msj .gw-d{display:none}}
 @media (min-width:1000px) and (max-width:1060px){body.uf header.site nav.nav.hide-sm{display:flex!important}body.uf header.site .row .hide-sm{display:inline-flex!important}body.uf header.site .show-sm{display:none!important}body.uf .nav .mm-top,body.uf .nav>a{padding-left:10px;padding-right:10px}}
 @media (min-width:1000px){body.uf .wrap{max-width:1600px;padding-left:50px;padding-right:50px}}
+@media (min-width:1000px) and (max-width:1259.98px){body.uf .topbar{font-size:14px}body.uf .topbar .gw-sag>a:not([href^="tel:"]),body.uf .topbar .gw-sag .row>a:not([href^="tel:"]){display:none}body.uf .wrap,body.uf header.site>.wrap,body.uf .topbar>.wrap{padding-left:28px;padding-right:28px}body.uf header.site .logo img{width:140px;height:auto;max-width:none}
+ body.uf header.site>.wrap>.row{flex-wrap:nowrap;gap:8px}body.uf header.site>.wrap>.row .btn{padding-left:12px;padding-right:12px;white-space:nowrap;letter-spacing:.02em}}
 @media (min-width:1400px){body.uf .wrap{padding-left:60px;padding-right:60px}}
 body.uf .gw-odeme{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 body.uf .gw-odeme b{display:inline-block;padding:3px 8px;border:1px solid rgba(254,251,244,.45);border-radius:3px;font-size:12px;font-weight:600;letter-spacing:.04em;color:#FEFBF4}
