@@ -153,22 +153,9 @@
   },
   {
    "grup": "isikli",
-   "slug": "yuvarlak-isikli-bayrak-tabela-kucuk",
-   "ad": "Yuvarlak ışıklı bayrak tabela – küçük",
-   "olcu": "Ø40 cm, 5,8 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
-   "renkler": [
-    "Beyaz",
-    "Siyah"
-   ],
-   "usd": 680,
-   "fiyat_tl": 34850,
-   "gw": "round-light-box-sign-medium"
-  },
-  {
-   "grup": "isikli",
    "slug": "yuvarlak-isikli-bayrak-tabela-orta",
-   "ad": "Yuvarlak ışıklı bayrak tabela – orta",
-   "olcu": "Ø60 cm, 10 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
+   "ad": "Yuvarlak ışıklı bayrak tabela",
+   "olcu": "Ø40 / Ø60 cm, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
    "renkler": [
     "Beyaz",
     "Siyah"

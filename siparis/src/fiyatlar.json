@@ -1517,20 +1517,20 @@
     }
    ]
   },
-  "yuvarlak-isikli-bayrak-tabela-kucuk": {
-   "ad": "Yuvarlak ışıklı bayrak tabela – küçük",
+  "yuvarlak-isikli-bayrak-tabela-orta": {
+   "ad": "Yuvarlak ışıklı bayrak tabela",
    "tur": "hazir",
    "grup": "isikli",
    "birim": 34850,
-   "olcu": "Ø40 cm, 5,8 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
+   "olcu": "Ø40 / Ø60 cm, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
    "renkler": [
     "Beyaz",
     "Siyah"
    ],
    "max_adet": 20,
-   "aciklama": "Ø40 cm, 5,8 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
+   "aciklama": "Ø40 cm (5,8 kg) / Ø60 cm (10 kg), 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
    "chips": [
-    "Ø40 cm",
+    "Ø40 / Ø60 cm",
     "Işıklı bayrak tabela",
     "3 iş günü içinde kargoda"
    ],
@@ -1551,41 +1551,19 @@
      "b": "Farklı ölçü ve çok adet",
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
-   ]
-  },
-  "yuvarlak-isikli-bayrak-tabela-orta": {
-   "ad": "Yuvarlak ışıklı bayrak tabela – orta",
-   "tur": "hazir",
-   "grup": "isikli",
-   "birim": 45100,
-   "olcu": "Ø60 cm, 10 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil",
-   "renkler": [
-    "Beyaz",
-    "Siyah"
    ],
-   "max_adet": 20,
-   "aciklama": "Ø60 cm, 10 kg, 12 V, 4000–4500 K, dimmer ve 6 m kablo dahil. İki yüzü baskılı, LED aydınlatmalı. Rengi ve üzerindeki yazıyı ya da sembolü seçin; fiyat anında ekranda.",
-   "chips": [
-    "Ø60 cm",
-    "Işıklı bayrak tabela",
-    "3 iş günü içinde kargoda"
-   ],
-   "bilgi": [
+   "olculer": [
     {
-     "b": "Malzeme ve üretim",
-     "m": "Alüminyum gövde ve akrilik yüzey; içten LED aydınlatmalı. Yazı, sembol veya logonuz UV DTF ile basılır; iki yüzü de basılı teslim edilir. Kadıköy'deki atölyemizde hazırlanır."
+     "kod": "o40",
+     "ad": "Ø40 cm",
+     "boy_ad": "Küçük boy",
+     "birim": 34850
     },
     {
-     "b": "Ne zaman kargoda?",
-     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-    },
-    {
-     "b": "Kendi logonuzu basabilir miyiz?",
-     "m": "Evet. Logonuzu PDF, AI, EPS, SVG veya PNG olarak yükleyin; baskıdan önce kontrol eder, gerekirse sizinle görüşürüz."
-    },
-    {
-     "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+     "kod": "o60",
+     "ad": "Ø60 cm",
+     "boy_ad": "Büyük boy",
+     "birim": 45100
     }
    ]
   },

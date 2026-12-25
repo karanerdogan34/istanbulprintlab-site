@@ -682,7 +682,8 @@ def vakalar():
                 # küçük/büyük ölçüler tek kartta (Karan Bey, 25 Ara 2026)
                 + ''.join('/%s/  /%s/  301\n/siparis/%s/  /siparis/%s/  301\n' % (x, y, x, y) + ''.join('/%s/%s/  /%s/%s/  301\n/%s/siparis/%s/  /%s/siparis/%s/  301\n' % (d, fx, d, fy, d, x, d, y) for d in ['en'] + list(_d.DILLER))
                           for x, y, fx, fy in (('kare-yonlendirme-levhasi-buyuk', 'kare-yonlendirme-levhasi-kucuk', 'square-directional-sign-large', 'square-directional-sign-small'),
-                                               ('kucuk-yuvarlak-bayrak-tabela', 'yuvarlak-bayrak-tabela-40', 'small-round-blade-sign', 'round-blade-sign-40cm')))
+                                               ('kucuk-yuvarlak-bayrak-tabela', 'yuvarlak-bayrak-tabela-40', 'small-round-blade-sign', 'round-blade-sign-40cm'),
+                                               ('yuvarlak-isikli-bayrak-tabela-kucuk', 'yuvarlak-isikli-bayrak-tabela-orta', 'round-illuminated-blade-sign-small', 'round-illuminated-blade-sign-medium')))
                 + ''.join('/%s/round-blade-sign-60cm/  /%s/round-blade-sign-40cm/  301\n' % (d, d)
                           for d in ['en'] + list(_d.DILLER))
                 + ''.join('/%s/siparis/yuvarlak-bayrak-tabela-60/  /%s/siparis/yuvarlak-bayrak-tabela-40/  301\n' % (d, d)
