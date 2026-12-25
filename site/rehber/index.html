@@ -540,8 +540,8 @@ tabs.forEach(function(t,i){
 function sel(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j})}
 
 // price calculator (fiyatlar KDV hariç; KDV ayrıca eklenir)
-var PRICE={{sticker:ham}},KDV=0.2,MINNET={{asgari:ham}},FREESHIP={{kargo_esik:ham}},ROLL=130,ROLLMAX=152,GAP=0.4;
-// Yerleşim: fiyat 130 cm rulo üzerinden; 130 cm'ye sığmayan (152 cm'ye kadar) işler 130 cm rulo üzerinden
+var PRICE={{sticker:ham}},KDV=0.2,MINNET={{asgari:ham}},FREESHIP={{kargo_esik:ham}},ROLL=130,ROLLMAX=150,GAP=0.4;
+// Yerleşim: fiyat 130 cm rulo üzerinden; 130 cm'ye sığmayan (150 cm'ye kadar) işler 130 cm rulo üzerinden
 function layout(w,h,q){var R,ww,hh,rot;
   if(w<=ROLL){R=ROLL;ww=w;hh=h;rot=false}else if(h<=ROLL){R=ROLL;ww=h;hh=w;rot=true}
   else if(Math.min(w,h)<=ROLLMAX){R=ROLLMAX;rot=h<w;ww=Math.min(w,h);hh=Math.max(w,h)}else return null;
@@ -557,7 +557,7 @@ function calc(){
   err.textContent='';
   if(!(w>0&&h>0&&q>0)){err.textContent='Genişlik, yükseklik ve adet girin.';clr();draw(null);return null}
   var best=layout(w,h,q);if(best){best.q=q;best.w=w;best.h=h}
-  if(!best){err.textContent='Tek parça en fazla 152 cm genişlikte olabilir. Daha büyük işler için teklif alın.';clr();draw(null);return null}
+  if(!best){err.textContent='Tek parça en fazla 150 cm genişlikte olabilir. Daha büyük işler için teklif alın.';clr();draw(null);return null}
   var f=FD($('#calc')),lam=f.get('lam')||'yok',cut=f.get('cut'),rate=PRICE*(lam==='yok'?1:2);
   var area=Math.ceil(best.R*best.len/10000*100)/100,net=Math.ceil(area*rate),minUsed=net<MINNET;if(minUsed)net=MINNET;
   var total=Math.round(net*(1+KDV));
@@ -754,7 +754,7 @@ $$('.mcalc').forEach(function(f){
     if(!(w>0&&h>0&&q>0)){er.textContent=EN?'Enter width, height and quantity.':'Genişlik, yükseklik ve adet girin.';return}
     var area;
     if(ROLLM){var best=layout(w,h,q);
-      if(!best){er.textContent=EN?'A single piece can be up to 152 cm wide. Please request a quote for larger sizes.':'Tek parça en fazla 152 cm genişlikte olabilir.';var mt=$('.mTotal',f);mt.__a=(mt.__a||0)+1;mt.textContent='—';mt.dataset.v=0;$('.mArea',f).textContent='—';return}
+      if(!best){er.textContent=EN?'A single piece can be up to 150 cm wide. Please request a quote for larger sizes.':'Tek parça en fazla 150 cm genişlikte olabilir.';var mt=$('.mTotal',f);mt.__a=(mt.__a||0)+1;mt.textContent='—';mt.dataset.v=0;$('.mArea',f).textContent='—';return}
       area=Math.ceil(best.R*best.len/10000*100)/100;$('.mLay',f).textContent=EN?best.per+' per row · '+best.rows+' rows':best.per+' adet/sıra · '+best.rows+' sıra'}
     else{var A=+f.dataset.maxa,B=+f.dataset.maxb;if(A&&B&&!((w<=A&&h<=B)||(w<=B&&h<=A))){er.textContent=EN?('A single piece can be up to '+A+' × '+B+' cm.'):('Tek parça en fazla '+A+' × '+B+' cm olabilir; daha büyük ölçüler tek parça halinde üretilemez.');$('.mArea',f).textContent='—';var mt=$('.mTotal',f);mt.__a=(mt.__a||0)+1;mt.textContent='—';mt.dataset.v=0;return}
       area=Math.ceil(w*h*q/10000*100)/100}

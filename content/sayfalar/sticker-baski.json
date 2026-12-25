@@ -4,7 +4,7 @@
  "seo_aciklama": "Sticker baskı İstanbul: ölçü ve adedi yazın, fiyatı anında görün. Kadıköy'de basılır, şeklinde kesilir, 1–2 iş gününde kargoda. {{sticker}} ₺ + KDV / m².",
  "etiket": "Küçük format · İç ve dış mekan",
  "baslik": "Sticker ve etiket baskı",
- "giris": "Logonuz, ürün etiketiniz ya da kampanya stickerınız: ölçüsünü ve adedini yazın, fiyatı hemen görün. Kadıköy'deki atölyemizde basar; kare, yuvarlak ya da logonuzun şeklinde keseriz. Çok ince ve karmaşık kesimler için bize yazın. 1–2 iş gününde kargoda.",
+ "giris": "Logonuz, ürün etiketiniz ya da kampanya stickerınız: ölçüsünü ve adedini yazın, fiyatı hemen görün. Kadıköy'deki atölyemizde basar; kare, dikdörtgen ya da yuvarlak keseriz. Oval ve logonuzun şeklinde kesim için bize yazın, fiyatını iletelim. 1–2 iş gününde kargoda.",
  "neden": [
   "Baskı ve kontur kesim aynı Mimaki'de: kesim baskıya oturur",
   "Dosyanız yüklenir yüklenmez otomatik kontrol, ardından ekibimizin kontrolü",
@@ -46,7 +46,7 @@
   },
   {
    "ad": "Kesim şekilleri",
-   "deger": "Kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahil; logo şeklinde girift kesimler ayrıca fiyatlandırılır"
+   "deger": "Kare, dikdörtgen ve yuvarlak kesim fiyata dahildir; şekli sipariş ekranında seçersiniz. Oval, logo şeklinde ve girift kesimler teklifle fiyatlandırılır"
   },
   {
    "ad": "Kullanım",
@@ -54,7 +54,7 @@
   },
   {
    "ad": "Dış mekan dayanımı",
-   "deger": "Dış mekân folyosuyla basılan stickerlar uzun yıllar rengini korur; güneşe ve suya dayanıklıdır"
+   "deger": "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 7 yıl dayanır; güneşe ve suya dayanıklıdır"
   },
   {
    "ad": "Teslim şekli",

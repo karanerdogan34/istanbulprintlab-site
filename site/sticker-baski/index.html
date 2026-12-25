@@ -457,7 +457,7 @@ main{counter-reset:sec}
 <tr><th scope="row">Kullanılabilir genişlik</th><td>150 cm (tek parça en büyük sticker eni)</td></tr>
 <tr><th scope="row">Kesim şekilleri</th><td>Kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahil; logo şeklinde girift kesimler ayrıca fiyatlandırılır</td></tr>
 <tr><th scope="row">Kullanım</th><td>İç ve dış mekan</td></tr>
-<tr><th scope="row">Dış mekan dayanımı</th><td>Dış mekân folyosuyla basılan stickerlar uzun yıllar rengini korur; güneşe ve suya dayanıklıdır</td></tr>
+<tr><th scope="row">Dış mekan dayanımı</th><td>Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 7 yıl dayanır; güneşe ve suya dayanıklıdır</td></tr>
 <tr><th scope="row">Teslim şekli</th><td>Elle yapıştırmaya uygun tabaka ya da toplu kullanım için rulo</td></tr>
 </tbody></table>
 </div>
@@ -465,11 +465,11 @@ main{counter-reset:sec}
 <ul>
 <li><b>Ölçü:</b> Dosyayı gerçek ölçüde (1:1) hazırlayın.</li>
 <li><b>Taşma payı:</b> Arka plan kesim çizgisinden 3 mm dışarı taşsın.</li>
-<li><b>Güvenli alan:</b> Yazı ve logolar kesim çizgisinin 2 mm içinde kalsın.</li>
+<li><b>Güvenli alan:</b> Yazı ve logolar kesim çizgisinden en az 3 mm içeride kalsın.</li>
 <li><b>Yazılar:</b> Tüm yazıları eğriye (outline) çevirin; gömülü yazı tipi küçük ve bozuk basılabilir.</li>
 <li><b>Kesim çizgisi:</b> Ayrı katmanda, tek renk ince vektör çizgi. Az noktalı, sade çizgi kullanın; çok detaylı çizgiler kesimi yavaşlatır ve bozabilir.</li>
 <li><b>Renk:</b> CMYK hazırlayın. RGB dosyalar CMYK'ya çevrilir, canlı renklerde ton farkı olabilir.</li>
-<li><b>Çözünürlük:</b> Fotoğraf ve piksel görseller gerçek ölçüde en az 150 dpi, tercihen 300 dpi.</li>
+<li><b>Çözünürlük:</b> Fotoğraf ve piksel görseller gerçek ölçüde en az 100 PPI, tercihen 300 PPI.</li>
 </ul>
 <p style="margin-top:14px"><a href="/hakkimizda/#rehber">Kesim şablonu oluşturucuyu kullanın →</a></p>
 </div>
@@ -674,7 +674,7 @@ $$('.mcalc').forEach(function(f){
     if(!(w>0&&h>0&&q>0)){er.textContent=EN?'Enter width, height and quantity.':'Genişlik, yükseklik ve adet girin.';return}
     var area;
     if(ROLLM){var best=layout(w,h,q);
-      if(!best){er.textContent=EN?'A single piece can be up to 152 cm wide. Please request a quote for larger sizes.':'Tek parça en fazla 152 cm genişlikte olabilir.';var mt=$('.mTotal',f);mt.__a=(mt.__a||0)+1;mt.textContent='—';mt.dataset.v=0;$('.mArea',f).textContent='—';return}
+      if(!best){er.textContent=EN?'A single piece can be up to 150 cm wide. Please request a quote for larger sizes.':'Tek parça en fazla 150 cm genişlikte olabilir.';var mt=$('.mTotal',f);mt.__a=(mt.__a||0)+1;mt.textContent='—';mt.dataset.v=0;$('.mArea',f).textContent='—';return}
       area=Math.ceil(best.R*best.len/10000*100)/100;$('.mLay',f).textContent=EN?best.per+' per row · '+best.rows+' rows':best.per+' adet/sıra · '+best.rows+' sıra'}
     else{var A=+f.dataset.maxa,B=+f.dataset.maxb;if(A&&B&&!((w<=A&&h<=B)||(w<=B&&h<=A))){er.textContent=EN?('A single piece can be up to '+A+' × '+B+' cm.'):('Tek parça en fazla '+A+' × '+B+' cm olabilir; daha büyük ölçüler tek parça halinde üretilemez.');$('.mArea',f).textContent='—';var mt=$('.mTotal',f);mt.__a=(mt.__a||0)+1;mt.textContent='—';mt.dataset.v=0;return}
       area=Math.ceil(w*h*q/10000*100)/100}

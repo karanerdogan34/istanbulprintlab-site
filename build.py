@@ -473,7 +473,9 @@ def fiyatlari_dogrula(P):
             continue
         if isinstance(v, float) and v.is_integer():
             P[k] = v = int(v)
-        if (not isinstance(v, int) or isinstance(v, bool)) and not (k == 'asgari' and isinstance(v, float)):  # asgari kuruşlu olabilir (KDV dahil 999 ₺ = 832,50 ₺ + KDV)
+        # asgari ve laminasyonlu fiyatlar kuruşlu olabilir: laminasyon çarpanı (1,75) tam sayı
+        # üretmiyor ve hesaplayıcı kuruşa yuvarlıyor; sayfadaki yazı onunla birebir olmalı.
+        if (not isinstance(v, int) or isinstance(v, bool)) and not (k in ('asgari', 'folyo_lam', 'foreks_lam') and isinstance(v, float)):
             raise FiyatHatasi('"%s" fiyatı tam sayı olmalı (girilen: %r).' % (k, v))
         lo, hi = ARALIK.get(k, VARSAYILAN_ARALIK)
         if not lo <= v <= hi:
@@ -528,10 +530,14 @@ def siparis_fiyatlari():
         'sticker': m2('sticker-etiket-baski'), 'folyo': m2('folyo-baski'), 'owv': m2('one-way-vision-baski'),
         'foreks': m2('foreks-baski', '3mm'), 'branda_beyaz': m2('branda-baski', 'branda-arkasi-beyaz'),
         'branda_siyah': m2('branda-baski', 'branda-arkasi-siyah'), 'mesh': m2('mesh-baski'),
+        'duvar_kagidi': min(m['m2'] for m in U['duvar-kagidi-baski']['malzemeler'] if m['m2']),  # en uygun malzemenin m² fiyatı
         'asgari': G['asgari_baski'], 'kargo_esik': G['kargo_ucretsiz_esik'], 'kargo_ucreti': G['kargo_ucreti'], 'kargo_max_m2': G['kargo_max_m2'],
     }
-    d['folyo_lam'] = int(round(d['folyo'] * lam('folyo-baski')))
-    d['foreks_lam'] = int(round(d['foreks'] * lam('foreks-baski')))
+    # Motor kuruşa yuvarlıyor (yuvarla); burada tam sayıya yuvarlanınca sayfadaki laminasyonlu
+    # fiyat hesaplayıcınınkinden 30 kuruş farklı çıkıyordu (2.097,60 ₺ yerine 2.097,90 ₺).
+    kurus = lambda x: round(x + 1e-9, 2)
+    d['folyo_lam'] = kurus(d['folyo'] * lam('folyo-baski'))
+    d['foreks_lam'] = kurus(d['foreks'] * lam('foreks-baski'))
     return d
 
 
@@ -595,7 +601,7 @@ def fiyat_isle(s, P, dosya=''):
             n = n * Decimal('1.2')
         if tur == ':ham':  # JavaScript'e giden ham sayı: kuruşlu değer (ör. 832.5) yuvarlanmaz
             return str(int(n)) if n == n.to_integral() else str(n.quantize(Decimal('0.01')).normalize())
-        if not tur and k == 'asgari' and not carpan and n != n.to_integral():  # kuruşlu tutar (ör. asgari 832,50 ₺ + KDV) yuvarlanmaz
+        if not tur and k in ('asgari', 'folyo_lam', 'foreks_lam') and not carpan and n != n.to_integral():  # kuruşlu tutar (ör. asgari 832,50 ₺ + KDV, laminasyonlu 1.748,25 ₺) yuvarlanmaz
             t = '{:,.2f}'.format(n.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
             return t if ingilizce else t.replace(',', 'X').replace('.', ',').replace('X', '.')
         n = int(n.quantize(Decimal('1'), rounding=ROUND_HALF_UP))
@@ -759,7 +765,7 @@ def kisaca_satirlari(yol, kod, F, C, G):
         else:
             olcu = 'Bir kenar en fazla %s cm, diğer kenar en fazla %s metre' % (u['net_en'], G['tek_parca_max_boy'] // 100)
     elif t == 'yazi':
-        olcu = 'Genişlik en fazla %s cm; harf yüksekliği en az %s cm' % (u['max_en'], min(k['min_harf'] for k in u['kademeler']))
+        olcu = 'Harf yüksekliği en az %s cm; tek parça yazının yüksekliği en fazla %s cm, uzunluğu en fazla %s metre' % (min(k['min_harf'] for k in u['kademeler']), u['max_en'], G['tek_parca_max_boy'] // 100)
     elif t == 'dtf':
         olcu = ('Tek parça en fazla %s × %s cm; en küçük tasarım %s cm' % (u['tabaka']['en'], u['tabaka']['boy'], u['min_cm'])) if u.get('tabaka') else \
                ('Genişlik en fazla %s cm, uzunluk en fazla %s metre; en küçük tasarım %s cm' % (u['rulo_en'], G['tek_parca_max_boy'] // 100, u['min_cm']))
@@ -1151,7 +1157,7 @@ def sss_ek_listesi(F, G):
             ('Folyo yazı kesim fiyatı ne kadar?', 'Harfleri %s cm ve üstü olan yazılarda %s + KDV / m², %s–%s cm arası harflerde %s + KDV / m². Aktarma bandı fiyata dahildir. %s %s cm\'den küçük harfler ve el yazısı için bize yazın, size özel fiyat verelim.' % (
                 k[0]['min_harf'], tl(k[0]['m2']), k[-1]['min_harf'], k[0]['min_harf'], tl(k[-1]['m2']), asg, k[-1]['min_harf'])),
             ('Hangi renkler var?', '%s. Altın, gümüş ve listede olmayan renkler için bize yazın.' % ', '.join(renk)),
-            ('En büyük ne kadar olabilir?', 'Genişlik en fazla %s cm, uzunluk en fazla %s metre.' % (y['max_en'], G['tek_parca_max_boy'] // 100)),
+            ('En büyük ne kadar olabilir?', 'Tek parça yazının yüksekliği en fazla %s cm, uzunluğu en fazla %s metre olabilir.' % (y['max_en'], G['tek_parca_max_boy'] // 100)),
             ('Kaç günde hazır olur?', std)]
     y = F.get('kartvizit-baski')
     if y:
@@ -1447,6 +1453,12 @@ def main():
     print('Yabancı sayfalarda şerit yazısı:', gorunum.serit_yabanci(DIST, ['en', 'ru', 'ar', 'de', 'fr', 'es', 'it', 'ur', 'fa']))
     print('Logo değişen sayfa:', gorunum.logo(DIST))
     print('Panel yönlendirmeleri:', yonlendirmeler.uygula(DIST))
+    # Güvence: kaynak yönlendirmelerin hepsi yayına çıkan dosyada olmalı (24 Ara: kurallar silinmiş,
+    # ziyaretçi istatistiği ve eski adresler 404 vermişti). Eksik varsa yayın durur.
+    _cikan = set(oku('%s/_redirects' % DIST).splitlines())
+    _eksik = [x for x in oku('site/_redirects').splitlines() if x.strip() and not x.startswith('#') and x not in _cikan]
+    if _eksik:
+        raise RuntimeError('Yönlendirme kuralları kayboldu (%d): %s' % (len(_eksik), _eksik[0]))
     print('Google listesi (panel):', gorunum.google_listesi(DIST))
     print('Yeni görünüm uygulanan sayfa:', yeni_gorunum.uygula(DIST))
     print('Kampanya gösterilen sayfa:', kampanya.uygula(DIST, URUN_SEMA))
@@ -1753,8 +1765,8 @@ def hesap_seridi():
         MUR = "Japonya'dan orijinal Mimaki mürekkep"
         GG = 'GREENGUARD Gold sertifikalı, düşük kimyasal emisyonlu mürekkep'
         kalite = {
-            'folyo-baski': 'Orijinal Oracal ve 3M folyo · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard · laminasyonlu folyoda Oracal ve 3M verilerine göre 7 yıl' % MUR,
-            'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s · laminasyonda Oracal Oraguard' % MUR,
+            'folyo-baski': 'Orijinal Oracal folyo (3M folyo için WhatsApp\'tan fiyat alın) · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard · laminasyonlu folyoda Oracal ve 3M verilerine göre 7 yıl' % MUR,
+            'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s · laminasyonda Oracal Oraguard · laminasyonlu stickerda Oracal verilerine göre 7 yıl' % MUR,
             'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,
             'afis-baski': 'Dış mekâna dayanıklı Avrupa branda veya ekonomik blueback · %s · keskin, okunaklı yazılar' % MUR,
             'mesh-baski': 'Rüzgârı geçiren dayanıklı mesh branda · %s · uzaktan okunaklı baskı · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,
@@ -1763,7 +1775,7 @@ def hesap_seridi():
             'foreks-baski': '%s · ince yazıda bile net baskı · birinci sınıf levha · laminasyonda Oracal Oraguard' % MUR,
             'fotoblok-baski': '%s · ince yazıda bile net baskı · birinci sınıf levha · laminasyonda Oracal Oraguard' % MUR,
             'duvar-kagidi-baski': '%s · çocuk odaları dahil iç mekâna uygun · %s · PVC içermeyen seçenek' % (GG, MUR),
-            'folyo-yazi-kesim': 'Orijinal Oracal ve 3M kesim folyosu · Mimaki ile net, temiz kesim · transfer bandı dahil',
+            'folyo-yazi-kesim': 'Orijinal Oracal kesim folyosu (3M için WhatsApp\'tan fiyat alın) · Mimaki ile net, temiz kesim · transfer bandı dahil',
             'soguk-dtf-baski': 'Profesyonel Mimaki UV DTF makinesinde baskı · küçük yazılarda ve ince detaylarda net sonuç',
         }.get(m.group(1), '')
         wa = 'https://wa.me/905325237364?text=' + urllib.parse.quote('Merhaba, %s için fiyat bilgisi almak istiyorum.' % u['ad'])

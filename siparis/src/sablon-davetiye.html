@@ -366,7 +366,9 @@ var TPL = [
  {ad:'Monogram', yon:'d', on:function(d,c){ return BG(DW,DH,Z)+'<circle cx="'+(DW/2)+'" cy="260" r="130" fill="none" stroke="'+c+'" stroke-width="5"/>'+T(DW/2,300,sigdir(ini(d),IF(),scriptMi()?120:96,!scriptMi(),196,46),ini(d),IF(),'fill:'+c+';text-anchor:middle;'+(scriptMi()?'':'font-weight:700'))+ortala(d,c,{x:DW/2,w:1040},440,DH-120); }},
  {ad:'Modern', yon:'d', on:function(d,c){ return BG(DW,DH,Z)+'<rect x="-30" y="-30" width="140" height="'+(DH+60)+'" fill="'+CR+'"/>'+ortala(d,c,{x:220,w:980,hiza:'sol'},130,DH-130); }},
  {ad:'Büyük tarih', yon:'d', on:function(d,c){ var t = tarihOku(), gun = t ? String(t.getDate()) : '21', ay = t ? buyuk(AY[t.getMonth()]) : 'KASIM';
-   return BG(DW,DH,Z)+T(DW/2,400,sigdir(gun,MF(),260,true,600,120),gun,MF(),'fill:'+c+';font-weight:700;text-anchor:middle')+T(DW/2,505,sigdir(ay,MF(),44,true,1000,24),ay,MF(),'fill:'+M+';font-weight:700;text-anchor:middle')+'<rect x="'+(DW/2-60)+'" y="550" width="120" height="4" fill="'+c+'"/>'+ortala(d,c,{x:DW/2,w:1040,ayracYok:true,is:scriptMi()?170:110},600,DH-120); }},
+   // bazı yazı tiplerinde 3, 4, 5, 7, 9 taban çizgisinin altına iner ve ay adına değiyordu: inen pay kadar yukarı alınır
+   var gs = sigdir(gun,MF(),260,true,600,120); gen(gun,MF(),gs,true); var inen = olcer.measureText(gun).actualBoundingBoxDescent || 0, gy = 400 - Math.max(0, Math.round(inen - 30));
+   return BG(DW,DH,Z)+T(DW/2,gy,gs,gun,MF(),'fill:'+c+';font-weight:700;text-anchor:middle')+T(DW/2,505,sigdir(ay,MF(),44,true,1000,24),ay,MF(),'fill:'+M+';font-weight:700;text-anchor:middle')+'<rect x="'+(DW/2-60)+'" y="550" width="120" height="4" fill="'+c+'"/>'+ortala(d,c,{x:DW/2,w:1040,ayracYok:true,is:scriptMi()?170:110},600,DH-120); }},
  {ad:'İki sütun', yon:'y', on:function(d,c){ var sc=scriptMi(), s=sc?180:120;
    var sol = '';
    var isimler = ortala({baslik:d.baslik,isim1:d.isim1,isim2:d.isim2},c,{x:450,w:660,ayracYok:true,is:s,bs:36},120,DW-120);
@@ -376,10 +378,14 @@ var TPL = [
  {ad:'Alt bant', yon:'y', on:function(d,c){ var mf=MF(), alt='';
    // alt bant: tarih, mekan ve adres banda sığdırılır — adresin fazlası ATILMAZ, küçülerek sığar
    var sat = [d.tarih, d.saat].filter(Boolean).join(' · '), BW = 1500;
-   var s1=sigdir(sat,mf,44,true,BW,24); alt += T(DH/2,DW-215,s1,sat,mf,'fill:#FFFFFF;font-weight:700;text-anchor:middle');
-   var s2=sigdir(d.mekan||'',mf,38,true,BW,22); alt += T(DH/2,DW-150,s2,d.mekan||'',mf,'fill:#FFFFFF;font-weight:700;text-anchor:middle');
+   var s1=sigdir(sat,mf,44,true,BW,24), s2=sigdir(d.mekan||'',mf,38,true,BW,22);
    var s3=30, ad=sar(d.adres||'',mf,s3,false,BW); while(ad.length>2 && s3>18){ s3-=2; ad=sar(d.adres||'',mf,s3,false,BW); }
-   var ay=DW-95-(ad.length-1)*s3*1.3; ad.forEach(function(l){ alt += T(DH/2,ay,s3,l,mf,'fill:#FFFFFF;text-anchor:middle'); ay+=s3*1.3; });
+   // aşağıdan yukarı dizilir: adres kaç satırsa mekan ve tarih o kadar yukarı çıkar, üst üste binmez
+   var ay=DW-(ad.length>1?64:95)-(ad.length-1)*s3*1.3;
+   var y2=Math.min(DW-150, Math.floor(ay-s3*0.95-s2*0.3-6)), y1=Math.min(DW-215, Math.floor(y2-s2*0.95-s1*0.3-8));
+   alt += T(DH/2,y1,s1,sat,mf,'fill:#FFFFFF;font-weight:700;text-anchor:middle');
+   alt += T(DH/2,y2,s2,d.mekan||'',mf,'fill:#FFFFFF;font-weight:700;text-anchor:middle');
+   ad.forEach(function(l){ alt += T(DH/2,ay,s3,l,mf,'fill:#FFFFFF;text-anchor:middle'); ay+=s3*1.3; });
    return BG(DH,DW,Z)+'<rect x="-30" y="'+(DW-300)+'" width="'+(DH+60)+'" height="330" fill="'+CR+'"/>'+ortala({baslik:d.baslik,isim1:d.isim1,isim2:d.isim2,metin:d.metin,lcv:d.lcv},c,{x:DH/2,w:1400,isimTekSatir:true,ms:38},110,DW-330)+alt; }}
 ];
 // arka yüz: konum QR, mekan, adres, program, lcv (şablonun yönünü izler)
@@ -438,7 +444,7 @@ function ciz(){
     var ic = '<figure>'+svg(p.on(dOn,c), p.yon)+'<figcaption>Ön yüz</figcaption></figure>'+(yon==='cift' ? '<figure>'+svg(arka(dOn,c,p.yon), p.yon)+'<figcaption>Arka yüz</figcaption></figure>' : '');
     $('onz').innerHTML = ic;
     if (!d.isim1) eksik.push('1. isim'); if (!d.mekan) eksik.push('mekan adı');
-    if (yon==='cift' && d.konum && !/^https?:\/\//i.test(d.konum)) eksik.push('konum bağlantısı https:// ile başlamalı');
+    if (yon==='cift' && d.konum && !/^https?:\/\//i.test(d.konum)) eksik.push('konum bağlantısını haritadan kopyalayıp yapıştırın');
     var b = boyut(p.yon), pay = 50, tasan = false;
     document.querySelectorAll('#onz svg').forEach(function(sv){ sv.querySelectorAll('text').forEach(function(tx){ try { var bb = tx.getBBox(); if (bb.width && (bb.x < pay || bb.x + bb.width > b.w - pay || bb.y < pay || bb.y + bb.height > b.h - pay)) { tasan = true; tx.style.fill = '#A3271B'; } } catch(e){} }); });
     if (tasan && doluMu()) eksik.push('kırmızı görünen yazılar kesim payına taşıyor; metni kısaltın veya başka bir şablon seçin');

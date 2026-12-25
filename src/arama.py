@@ -31,6 +31,25 @@ ESANLAM = {
 DILLER = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur')
 
 
+# Menü panellerinde ve baskı koleksiyonunda yer almadığı için aramaya hiç girmeyen sayfalar
+# ("şeffaf sticker", "rulo etiket" aramaları boş dönüyordu).
+EK_SAYFALAR = [
+    ('/seffaf-sticker-baski/', 'urun', 'şeffaf sticker transparan çıkartma cam etiketi'),
+    ('/logo-sticker-baski/', 'urun', 'logo sticker marka çıkartma kontur kesim'),
+    ('/rulo-etiket-baski/', 'urun', 'rulo etiket makaralı etiket ürün etiketi ambalaj'),
+    ('/cocuk-odasi-duvar-kagidi/', 'uygulama', 'çocuk odası duvar kağıdı bebek odası'),
+    ('/okullar-icin-baski/', 'uygulama', 'okul anaokulu sınıf koridor baskı'),
+    ('/otel-tabelalari/', 'uygulama', 'otel tabela oda numarası yönlendirme'),
+    ('/kurumsal/', 'uygulama', 'kurumsal firma toplu sipariş'),
+    ('/istanbul/', 'uygulama', 'istanbul kadıköy baskı'),
+    ('/baski/', 'uygulama', 'baskı ürünleri tüm baskılar'),
+    ('/tum-urunler/', 'uygulama', 'tüm ürünler katalog'),
+    ('/hakkimizda/', 'bilgi', 'hakkımızda atölye biz kimiz'),
+    ('/teslimat-ve-kargo/', 'bilgi', 'teslimat kargo gönderim süre'),
+    ('/iade-ve-degisim/', 'bilgi', 'iade değişim iptal'),
+    ('/siparis-durumu/', 'bilgi', 'sipariş durumu takip'),
+]
+
 def _sayfa_bilgi(dist, adres):
     p = os.path.join(dist, adres.strip('/'), 'index.html')
     if not os.path.exists(p):
@@ -70,6 +89,14 @@ def dizin_yaz(dist, urunler, menu):
                 b = _sayfa_bilgi(dist, a)
                 if b and b['ad']:
                     kayit.append({'t': 'rehber', 'ad': b['ad'], 'adres': a, 'gorsel': '', 'fiyat': '', 'aciklama': b['aciklama']})
+    for a, tur, k in EK_SAYFALAR:
+        if a in goruldu:
+            continue
+        b = _sayfa_bilgi(dist, a)
+        if not b or not b['ad']:
+            continue
+        kayit.append({'t': tur, 'ad': b['ad'], 'adres': a, 'gorsel': b['gorsel'], 'fiyat': '', 'aciklama': b['aciklama'], 'k': k})
+        goruldu.add(a)
     with open(os.path.join(dist, 'arama-dizini.json'), 'w', encoding='utf-8') as f:
         json.dump(kayit, f, ensure_ascii=False, separators=(',', ':'))
     return len(kayit)

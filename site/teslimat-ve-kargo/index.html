@@ -405,7 +405,7 @@ main{counter-reset:sec}
 <section class="wrap" style="padding-top:24px;padding-bottom:112px"><div style="max-width:860px">
 <h1 class="h2" style="margin-bottom:12px" data-y="y1">Teslimat ve Kargo Koşulları</h1>
 <p data-y="y2">Siparişlerinizi Kadıköy'deki atölyemizde üretir, sağlam paketleyip kargoya veririz. Kargoda zarar görebilecek büyük ve hacimli ürünleri ise nakliye ile teslim eder ya da atölyemizden teslim veririz.</p>
-<h2 data-y="y3">Hazırlık ve kargoya veriliş süresi</h2><ul><li data-y="y4">Siparişiniz, ödemesi alınıp baskı dosyanız onaylandıktan sonra 1–2 iş günü içinde kargoya verilir.</li><li data-y="y5">Davetiye, büyük adetli işler ve özel üretimlerde süre farklı olabilir; bu durumda teslim süresi ödemeden önce size yazılı olarak bildirilir.</li><li data-y="y6">Cumartesi, pazar ve resmi tatiller iş gününe sayılmaz.</li><li data-y="y7">Kargo firmasının teslim süresi bulunduğunuz ile göre genellikle 1–3 iş günüdür.</li></ul>
+<h2 data-y="y3">Hazırlık ve kargoya veriliş süresi</h2><ul><li data-y="y4">Siparişiniz, ödemesi alınıp baskı dosyanız onaylandıktan sonra 1–2 iş günü içinde kargoya verilir.</li><li data-y="y5">Davetiye, büyük adetli işler ve özel üretimlerde süre farklı olabilir; bu durumda teslim süresi ödemeden önce size yazılı olarak bildirilir.</li><li data-y="y6">Pazar ve resmi tatiller iş gününe sayılmaz; atölyemiz cumartesi açıktır.</li><li data-y="y6b">Hazır ürünlerde (yönlendirme levhası, bayrak tabela, kaldırım tabelası gibi) siparişiniz 3 iş günü içinde kargoya verilir.</li><li data-y="y6c">2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.</li><li data-y="y7">Kargo firmasının teslim süresi bulunduğunuz ile göre genellikle 1–3 iş günüdür.</li></ul>
 <h2 data-y="y8">Kargo ücreti</h2><p data-y="y9">Aşağıdaki kurallar Türkiye içi gönderiler için geçerlidir. Sınır, kargo hariç KDV dahil ürün toplamına göre uygulanır.</p><ul><li data-y="y30">KDV dahil {{kargo_esik}} ₺ altındaki siparişlerde kargo ücreti {{kargo_ucreti}} ₺'dir (KDV dahil) ve alıcıya aittir.</li><li data-y="y31">KDV dahil {{kargo_esik}} ₺ ve üzeri siparişlerde, kargoya uygun ürünlerde kargo ücretsizdir.</li><li data-y="y10">Kargoya uygun ürünler: kartvizit, davetiye, sticker ve etiket, folyo baskı, branda baskı, afiş, poster, UV DTF ve sıcak DTF baskılar, duvar kağıdı ve roll-up.</li><li data-y="y32">Yalnızca kartvizitten oluşan siparişlerde kargo her tutarda ücretsizdir (asgari sipariş tutarı geçerlidir). Kartvizit başka ürünlerle aynı siparişteyse siparişin tamamına bakılır: toplam KDV dahil {{kargo_esik}} ₺'nin altındaysa {{kargo_ucreti}} ₺ kargo ücreti uygulanır.</li><li data-y="y33">İstisnalar: toplam baskı alanı {{kargo_max_m2}} m²'yi aşan siparişler ile kargo firmasının ağırlık veya ölçü sınırlarını aşan gönderilerde kargo ücreti ödemeden önce size bildirilir ve ödeme bağlantınızda ayrı satır olarak gösterilir.</li><li data-y="y11">Ödeme bağlantısında ürün tutarı, kargo/nakliye bedeli ve ödeyeceğiniz toplam ayrı ayrı yazar.</li></ul>
 <h2 data-y="y12">Kargoyla gönderilmeyen ürünler</h2><ul><li data-y="y13">Foreks ve fotoblok gibi büyük ebatlı, sert ve hacimli ürünler kargoda zarar görebileceği için kargo ile gönderilmez.</li><li data-y="y14">Bu ürünler nakliye ile teslim edilir ya da Kadıköy'deki atölyemizden teslim alınır. Nakliye bedeli ve teslim günü sipariş öncesinde size bildirilir; nakliye bedeli alıcıya aittir.</li><li data-y="y15">Atölyeden teslim alacaksanız ürünün ölçüsüne uygun bir taşıma aracı ayarlamanızı rica ederiz.</li></ul>
 <h2 data-y="y16">Atölyeden teslim</h2><p data-y="y17">Siparişinizi kargo yerine Kadıköy'deki atölyemizden ücretsiz teslim alabilirsiniz: Dispanser Sk. No:50/A, Fikirtepe Mah., Kadıköy / İstanbul. Siparişiniz hazır olduğunda size haber veririz; gelmeden önce WhatsApp'tan (+90 532 523 73 64) yazmanızı rica ederiz.</p>
@@ -547,8 +547,8 @@ tabs.forEach(function(t,i){
 function sel(i){tabs.forEach(function(t,j){t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j})}
 
 // price calculator (fiyatlar KDV hariç; KDV ayrıca eklenir)
-var PRICE={{sticker:ham}},KDV=0.2,MINNET={{asgari:ham}},FREESHIP={{kargo_esik:ham}},ROLL=130,ROLLMAX=152,GAP=0.4;
-// Yerleşim: fiyat 130 cm rulo üzerinden; 130 cm'ye sığmayan (152 cm'ye kadar) işler 130 cm rulo üzerinden
+var PRICE={{sticker:ham}},KDV=0.2,MINNET={{asgari:ham}},FREESHIP={{kargo_esik:ham}},ROLL=130,ROLLMAX=150,GAP=0.4;
+// Yerleşim: fiyat 130 cm rulo üzerinden; 130 cm'ye sığmayan (150 cm'ye kadar) işler 130 cm rulo üzerinden
 function layout(w,h,q){var R,ww,hh,rot;
   if(w<=ROLL){R=ROLL;ww=w;hh=h;rot=false}else if(h<=ROLL){R=ROLL;ww=h;hh=w;rot=true}
   else if(Math.min(w,h)<=ROLLMAX){R=ROLLMAX;rot=h<w;ww=Math.min(w,h);hh=Math.max(w,h)}else return null;
@@ -564,7 +564,7 @@ function calc(){
   err.textContent='';
   if(!(w>0&&h>0&&q>0)){err.textContent='Genişlik, yükseklik ve adet girin.';clr();draw(null);return null}
   var best=layout(w,h,q);if(best){best.q=q;best.w=w;best.h=h}
-  if(!best){err.textContent='Tek parça en fazla 152 cm genişlikte olabilir. Daha büyük işler için teklif alın.';clr();draw(null);return null}
+  if(!best){err.textContent='Tek parça en fazla 150 cm genişlikte olabilir. Daha büyük işler için teklif alın.';clr();draw(null);return null}
   var f=FD($('#calc')),lam=f.get('lam')||'yok',cut=f.get('cut'),rate=PRICE*(lam==='yok'?1:2);
   var area=Math.ceil(best.R*best.len/10000*100)/100,net=Math.ceil(area*rate),minUsed=net<MINNET;if(minUsed)net=MINNET;
   var total=Math.round(net*(1+KDV));
@@ -761,7 +761,7 @@ $$('.mcalc').forEach(function(f){
     if(!(w>0&&h>0&&q>0)){er.textContent=EN?'Enter width, height and quantity.':'Genişlik, yükseklik ve adet girin.';return}
     var area;
     if(ROLLM){var best=layout(w,h,q);
-      if(!best){er.textContent=EN?'A single piece can be up to 152 cm wide. Please request a quote for larger sizes.':'Tek parça en fazla 152 cm genişlikte olabilir.';var mt=$('.mTotal',f);mt.__a=(mt.__a||0)+1;mt.textContent='—';mt.dataset.v=0;$('.mArea',f).textContent='—';return}
+      if(!best){er.textContent=EN?'A single piece can be up to 150 cm wide. Please request a quote for larger sizes.':'Tek parça en fazla 150 cm genişlikte olabilir.';var mt=$('.mTotal',f);mt.__a=(mt.__a||0)+1;mt.textContent='—';mt.dataset.v=0;$('.mArea',f).textContent='—';return}
       area=Math.ceil(best.R*best.len/10000*100)/100;$('.mLay',f).textContent=EN?best.per+' per row · '+best.rows+' rows':best.per+' adet/sıra · '+best.rows+' sıra'}
     else{var A=+f.dataset.maxa,B=+f.dataset.maxb;if(A&&B&&!((w<=A&&h<=B)||(w<=B&&h<=A))){er.textContent=EN?('A single piece can be up to '+A+' × '+B+' cm.'):('Tek parça en fazla '+A+' × '+B+' cm olabilir; daha büyük ölçüler tek parça halinde üretilemez.');$('.mArea',f).textContent='—';var mt=$('.mTotal',f);mt.__a=(mt.__a||0)+1;mt.textContent='—';mt.dataset.v=0;return}
       area=Math.ceil(w*h*q/10000*100)/100}

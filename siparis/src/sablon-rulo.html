@@ -267,7 +267,7 @@ function kgCiz(){
 }
 if (C.cerceve && $('cerSayi')) {
   var _no = C.cerceve.olculer.length, _nr = (function(){ var g={}; C.cerceve.renkler.forEach(function(r){g[r.kod]=1;}); return Object.keys(g).length; })();
-  $('cerSayi').textContent = _no + ' standart ölçü, ' + _nr + ' renk';
+  $('cerSayi').textContent = _no + ' standart ölçü · ' + _nr + ' renk seçeneği';
 }
 if (C.kusgozu) { $('s-kg').style.display=''; $('kgOner').addEventListener('click', function(){ var en=IPLMotor.sayi($('en').value), boy=IPLMotor.sayi($('boy').value); if (en>0&&boy>0){ $('kusgozu').value=kgOneri(en,boy); ciz(); } }); }
 numarala();

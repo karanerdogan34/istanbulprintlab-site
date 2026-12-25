@@ -110,7 +110,7 @@
                 var cv3 = document.createElement('canvas'); cv3.width = Math.ceil(v3.width); cv3.height = Math.ceil(v3.height);
                 var cx3 = cv3.getContext('2d'); cx3.fillStyle = '#fff'; cx3.fillRect(0, 0, cv3.width, cv3.height);
                 return page.render({canvasContext: cx3, viewport: v3}).promise.then(function () {
-                  harfMm = enKucukHarfRaster(cv3, mmG);
+                  harfMm = enKucukHarfRaster(cv3, mmG); // {mm, en, boy}
                   return {sayfa: doc.numPages, mm: {w: mmG, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek, harfMm: harfMm};
                 }, function () {
                   return {sayfa: doc.numPages, mm: {w: mmG, h: vp.height / 72 * 25.4}, gorseller: gorseller, yazi: yazi, url: url, metinOrnek: metinOrnek, harfMm: null};
@@ -151,16 +151,32 @@
           if (ky > 0 && ink[k - w] && !etiket[k - w]) { etiket[k - w] = 1; yigin[son++] = k - w; }
           if (ky < h - 1 && ink[k + w] && !etiket[k + w]) { etiket[k + w] = 1; yigin[son++] = k + w; }
         }
-        if (alan >= 8) kutu.push({y: y1 - y0 + 1, alan: alan});
+        if (alan >= 8) kutu.push({y: y1 - y0 + 1, x0: x0, x1: x1, y0: y0, y1: y1, alan: alan});
       }
       if (!kutu.length) return null;
       var boylar = kutu.map(function (x) { return x.y; }).sort(function (a2, b2) { return a2 - b2; });
       var ortanca = boylar[(boylar.length / 2) | 0];
-      var esik = Math.max(3, ortanca * 0.25);                 // nokta, aksan ve kırıntılar elenir
-      var kalan = kutu.filter(function (x) { return x.y >= esik; });
-      if (!kalan.length) return null;
+      var esik = Math.max(3, ortanca * 0.12);                 // kırıntılar elenir
+      var aday = kutu.filter(function (x) { return x.y >= esik; });
+      // i/ö/ü noktası, ğ/ş işareti, nokta, virgül, kesme ve tire harf sayılmaz; ama küçük puntolu ayrı bir satır sayılır
+      function satir(c) { return aday.filter(function (q) { return Math.abs((q.y0 + q.y1) - (c.y0 + c.y1)) <= c.y && q.y > c.y * 0.6 && q.y < c.y * 1.7; }); }
+      // işaret, harfinin tam üstünde/altında ve ortasında durur; bir harfte en çok iki tanedir (ü, ö)
+      function sahip(c) { return aday.filter(function (q) { var bosluk = Math.max(q.y0 - c.y1, c.y0 - q.y1);
+        return q !== c && c.y < q.y * 0.5 && bosluk < q.y * 0.45 && Math.abs((q.x0 + q.x1) - (c.x0 + c.x1)) / 2 <= Math.max((q.x1 - q.x0) * 0.36, q.y * 0.2); })[0]; }
+      function isaretSatiri(st) { var hs = st.map(sahip); return hs.every(function (h) { return h && hs.filter(function (x) { return x === h; }).length <= 2; }); }
+      function yaninda(c) { return aday.some(function (q) { return q !== c && c.y < q.y * 0.5 && c.y0 >= q.y0 - q.y * 0.15 && c.y1 <= q.y1 + q.y * 0.4; }); }
+      var kalan = aday.filter(function (c) {
+        if (c.y >= ortanca * 0.75 && aday.length < 3) return true;
+        var st = satir(c);
+        if (isaretSatiri(st)) return false;
+        return !(yaninda(c) && st.length <= 3);
+      });
+      if (!kalan.length) kalan = aday; if (!kalan.length) return null;
       var enKucukPx = Math.min.apply(null, kalan.map(function (x) { return x.y; }));
-      return enKucukPx * (mmGenislik / w);                    // piksel → mm
+      var X0 = Math.min.apply(null, kutu.map(function (x) { return x.x0; })), X1 = Math.max.apply(null, kutu.map(function (x) { return x.x1; }));
+      var Y0 = Math.min.apply(null, kutu.map(function (x) { return x.y0; })), Y1 = Math.max.apply(null, kutu.map(function (x) { return x.y1; }));
+      // mm: dosyanın kendi ölçüsünde; en/boy: yazının toplam genişliğine ve yüksekliğine oranı (müşteri başka ölçü girerse harf de ona göre küçülür)
+      return {mm: enKucukPx * (mmGenislik / w), en: enKucukPx / (X1 - X0 + 1), boy: enKucukPx / (Y1 - Y0 + 1)};
     } catch (_) { return null; }
   }
 
@@ -228,6 +244,18 @@
     var n = parseFloat(m[1]), b = (m[2] || 'px').toLowerCase();
     return n * {mm: 1, cm: 10, 'in': 25.4, pt: 25.4 / 72, pc: 25.4 / 6, px: 25.4 / 96}[b];
   }
+  function svgHarf(s, w, h) {
+    return new Promise(function (ok) {
+      var o = Math.min(1600 / Math.max(w, h), 4 * 96 / 25.4), gw = Math.max(1, Math.round(w * o)), gh = Math.max(1, Math.round(h * o));
+      var k = s.cloneNode(true);
+      if (!k.getAttribute('viewBox')) k.setAttribute('viewBox', '0 0 ' + (w * 96 / 25.4) + ' ' + (h * 96 / 25.4));
+      k.setAttribute('width', gw); k.setAttribute('height', gh);
+      var im = new Image(), sure = setTimeout(function () { ok(null); }, 8000);
+      im.onload = function () { clearTimeout(sure); try { var cv = document.createElement('canvas'); cv.width = gw; cv.height = gh; var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, gw, gh); cx.drawImage(im, 0, 0, gw, gh); ok(enKucukHarfRaster(cv, w)); } catch (_) { ok(null); } };
+      im.onerror = function () { clearTimeout(sure); ok(null); };
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(k));
+    });
+  }
   function svgOku(file) {
     return file.text().then(function (t) {
       var d = new DOMParser().parseFromString(t, 'image/svg+xml'), s = d.documentElement;
@@ -252,28 +280,13 @@
         document.body.removeChild(kap);
       } catch (_) {}
       var url = null; try { url = URL.createObjectURL(new Blob([t], {type: 'image/svg+xml'})); } catch (_) {}
-      // kesim fiyatı için gerçek en küçük harf yüksekliği: her şeklin kutu yüksekliği ölçülür
-      var harfMm = null;
-      try {
-        var kap2 = document.createElement('div'); kap2.style.cssText = 'position:absolute;left:-99999px;top:0;width:1000px;height:1000px;overflow:hidden';
-        var kop2 = document.importNode(s, true); kap2.appendChild(kop2); document.body.appendChild(kap2);
-        var vb2 = (s.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
-        var olc2 = (vb2.length === 4 && vb2[2] && w) ? (w / vb2[2]) : null;
-        if (olc2) {
-          var boylar = [];
-          kop2.querySelectorAll('path,polygon,polyline,rect,circle,ellipse,text,tspan').forEach(function (el) {
-            try { var bb = el.getBBox(); if (bb.height > 0 && bb.width > 0) boylar.push(bb.height * olc2); } catch (_) {}
-          });
-          if (boylar.length) {
-            boylar.sort(function (x, y2) { return x - y2; });
-            var ort = boylar[(boylar.length / 2) | 0], es = Math.max(0.3, ort * 0.25);
-            var kal = boylar.filter(function (x) { return x >= es; });
-            if (kal.length) harfMm = kal[0];
-          }
-        }
-        document.body.removeChild(kap2);
-      } catch (_) {}
-      return {mm: w && h ? {w: w, h: h} : null, yazi: yazi, gorsel: gorsel, enKucukMm: enKucuk, url: url, harfMm: harfMm};
+      // içinde hiç çizilebilir nesne yoksa dosya boş demektir (boş SVG 'uygun' görünüyordu)
+      var nesneSay = d.querySelectorAll('path,polygon,polyline,rect,circle,ellipse,line,text,tspan,image,use,foreignObject').length;
+      var sonucSvg = {mm: w && h ? {w: w, h: h} : null, yazi: yazi, gorsel: gorsel, enKucukMm: enKucuk, url: url, harfMm: null, bosSvg: nesneSay === 0};
+      if (sonucSvg.bosSvg || !(w && h)) return sonucSvg;
+      // kesim fiyatı için en küçük harf: şekil kutularından değil, çizilmiş halinden ölçülür
+      // (bütün yazı tek yolda birleştirilmişse kutu yazının tamamını verir ve fiyat olduğundan düşük çıkardı)
+      return svgHarf(s, w, h).then(function (hm) { sonucSvg.harfMm = hm; return sonucSvg; }, function () { return sonucSvg; });
     });
   }
 
@@ -379,6 +392,8 @@
       return {sonuc: 'iki-secenek', metin: t};
     }
     if (o.sabitMm) { enCm = o.sabitMm.w / 10; boyCm = o.sabitMm.h / 10; }
+    // boş dosya hemen söylenir, ölçü girilmesi beklenmez
+    if (b.bosSvg) return {sonuc: 'uygun-degil', metin: '✗ SVG dosyanızın içinde çizim bulunamadı; dosya boş ya da bozuk görünüyor. Dosyayı tasarım programınızda açıp yeniden kaydedin ya da bize WhatsApp\'tan ulaşın.'};
     if (!(enCm > 0 && boyCm > 0)) return {sonuc: 'bekle', metin: 'Dosyanızın baskıya uygun olup olmadığını görmek için önce ölçüyü yazın.'};
     var notlar = [], sonuc = 'uygun';
     if (o.kesim && !b.tasarim && (b.grup === 'resim' || (b.gorseller && b.gorseller.length))) {

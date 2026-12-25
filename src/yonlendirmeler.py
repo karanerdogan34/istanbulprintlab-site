@@ -50,5 +50,7 @@ def uygula(dist, kaynak=KAYNAK):
             satirlar.append('%s  %s  %s\n' % (e, yeni, kod))
     if satirlar:
         rd = os.path.join(dist, '_redirects')
-        open(rd, 'w', encoding='utf-8').write(''.join(satirlar) + open(rd, encoding='utf-8').read())
+        # önce oku, sonra yaz: open(rd,'w') dosyayı hemen boşaltır; tek satırda okununca eski kurallar siliniyordu
+        eski_kurallar = open(rd, encoding='utf-8').read()
+        open(rd, 'w', encoding='utf-8').write(''.join(satirlar) + eski_kurallar)
     return len(satirlar)

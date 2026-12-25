@@ -115,5 +115,7 @@ def uygula(dist, kok='.'):
     if yonlendir:
         rd = os.path.join(dist, '_redirects')
         ek = ''.join('%s  %s  302\n' % (y, h) for y, h in yonlendir)
-        open(rd, 'w', encoding='utf-8').write(ek + open(rd, encoding='utf-8').read())
+        # önce oku, sonra yaz: open(rd,'w') dosyayı hemen boşaltır; tek satırda okununca eski kurallar siliniyordu
+        eski_kurallar = open(rd, encoding='utf-8').read()
+        open(rd, 'w', encoding='utf-8').write(ek + eski_kurallar)
     return n_sayfa, rapor
