@@ -625,7 +625,7 @@
  "Değiştir": "Modifier",
  "Değiştirilecek tasarım bulunamadı. Lütfen tekrar deneyin.": "Le design à modifier est introuvable. Veuillez réessayer.",
  "Değiştirmek için tıklayın": "Cliquez pour changer",
- "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "Plaques en laiton, plaques de porte, signalétique pour hôtels et bureaux et impression rapide depuis notre atelier de Kadıköy, à Istanbul. Expédition mondiale ; devis en dollars ou en euros.",
+ "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "Impression numérique à Istanbul : stickers, étiquettes, vinyle, affiches, bâches et enseignes, depuis notre atelier de Kadıköy. Prix immédiat, envoi dans le monde entier.",
  "Dikdörtgen": "Rectangle",
  "Dikdörtgen yönlendirme levhası": "Plaque de signalétique rectangulaire",
  "Dikdörtgen yönlendirme levhası | IstanbulPrintLab": "Plaque de signalétique rectangulaire | IstanbulPrintLab",
@@ -2197,9 +2197,9 @@
  "İsimlerin yazı tipi": "Police des prénoms",
  "İskele, şantiye, bina cephesi ve rüzgâr alan yüzeyler için delikli mesh baskı. Ölçünüzü ve kuşgözü adedini girin, dosyanızı yükleyin; fiyat anında ekranda.": "Impression micro-perforée pour échafaudages, chantiers, façades et surfaces exposées au vent. Saisissez la taille et le nombre d’œillets, envoyez votre fichier : le prix s’affiche tout de suite.",
  "İstanbul AVM'lerinde mağaza kapandıktan sonra": "Dans les centres commerciaux d’Istanbul, après la fermeture :",
- "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "Plaques en laiton, signalétique et impression depuis Istanbul | IstanbulPrintLab",
+ "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "Impression numérique Istanbul : stickers, vinyle | IstanbulPrintLab",
  "İstanbul hizmet bölgeleri": "Nos zones à Istanbul",
- "İstanbul'da hızlı dijital baskı": "Atelier de signalétique et d'impression à Istanbul",
+ "İstanbul'da hızlı dijital baskı": "Impression numérique rapide à Istanbul",
  "İstekleriniz:": "Vos demandes :",
  "İsteğe bağlı · PNG veya JPG": "Facultatif · PNG ou JPG",
  "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Facultatif · PNG, JPG, SVG ou PDF",
@@ -2326,5 +2326,8 @@
  "Kesim şeklini yüklediğiniz dosya belirler, ayrıca seçim yapmanız gerekmez: kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahildir. Logo şeklinde girift kesimler ayrıca fiyatlandırılır": "La forme de découpe vient du fichier que vous téléversez, rien d’autre à choisir : carré/rectangle, cercle/ovale et découpe de contour simple sont compris dans le prix. Les découpes complexes en forme de logo sont facturées à part",
  "’den başlayan / adet": " et plus / pièce",
  "Hayır, farklı malzemelerdir. Foreks sert PVC levhadır; fotoblok ise iki karton arasında köpük bulunan daha hafif levhadır. İkisine de aynı dijital baskıyı uygularız ve şu anda metrekare fiyatları aynıdır.": "Non, ce sont deux matériaux différents. Le Forex est une plaque de PVC rigide ; le carton-mousse est une plaque plus légère, avec une mousse entre deux cartons. Nous y appliquons la même impression numérique et leurs prix au mètre carré sont actuellement identiques.",
- "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "L’affiche calendrier-agenda 2027 part sous 1 à 2 jours ouvrés, dans un tube solide. Le calendrier encadré n’est pas expédié ; il se retire à notre atelier ou par votre propre coursier."
+ "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "L’affiche calendrier-agenda 2027 part sous 1 à 2 jours ouvrés, dans un tube solide. Le calendrier encadré n’est pas expédié ; il se retire à notre atelier ou par votre propre coursier.",
+ "Kare, dikdörtgen ve yuvarlak kesim fiyata dahildir; şekli sipariş ekranında seçersiniz. Oval, logo şeklinde ve girift kesimler teklifle fiyatlandırılır": "Les découpes carrées, rectangulaires et rondes sont comprises dans le prix ; vous choisissez la forme sur l'écran de commande. Les découpes ovales, à la forme du logo ou complexes sont sur devis",
+ "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 7 yıl dayanır; güneşe ve suya dayanıklıdır": "Les autocollants pelliculés tiennent 7 ans en extérieur selon les données Oracal ; ils résistent au soleil et à l'eau",
+ "Malzeme siparişinize özel alınır; teslim süresi sipariş onayında bildirilir": "Le support est commandé spécialement pour vous ; le délai est indiqué à la confirmation de commande"
 }

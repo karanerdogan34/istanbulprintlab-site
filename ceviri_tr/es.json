@@ -625,7 +625,7 @@
  "Değiştir": "Cambiar",
  "Değiştirilecek tasarım bulunamadı. Lütfen tekrar deneyin.": "No se encontró el diseño que desea cambiar. Inténtelo de nuevo.",
  "Değiştirmek için tıklayın": "Haga clic para cambiar",
- "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "Placas de latón, placas para puertas, señalización para hoteles y oficinas e impresión rápida desde nuestro taller de Kadıköy, en Estambul. Envíos a todo el mundo; presupuestos en dólares o euros.",
+ "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "Impresión digital en Estambul: pegatinas, etiquetas, vinilo, carteles, lonas y rótulos desde nuestro taller de Kadıköy. Precio al instante y envío a todo el mundo.",
  "Dikdörtgen": "Rectángulo",
  "Dikdörtgen yönlendirme levhası": "Placa de señalización rectangular",
  "Dikdörtgen yönlendirme levhası | IstanbulPrintLab": "Placa de señalización rectangular | IstanbulPrintLab",
@@ -2197,9 +2197,9 @@
  "İsimlerin yazı tipi": "Fuente de los nombres",
  "İskele, şantiye, bina cephesi ve rüzgâr alan yüzeyler için delikli mesh baskı. Ölçünüzü ve kuşgözü adedini girin, dosyanızı yükleyin; fiyat anında ekranda.": "Impresión microperforada para andamios, obras, fachadas y superficies con viento. Escribe la medida y el número de ojales, sube tu archivo: el precio aparece al momento.",
  "İstanbul AVM'lerinde mağaza kapandıktan sonra": "En centros comerciales de Estambul, después del cierre:",
- "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "Placas de latón, señalización e impresión desde Estambul | IstanbulPrintLab",
+ "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "Impresión digital Estambul: pegatinas, vinilo | IstanbulPrintLab",
  "İstanbul hizmet bölgeleri": "Zonas de Estambul donde trabajamos",
- "İstanbul'da hızlı dijital baskı": "Taller de señalética e impresión en Estambul",
+ "İstanbul'da hızlı dijital baskı": "Impresión digital rápida en Estambul",
  "İstekleriniz:": "Sus peticiones:",
  "İsteğe bağlı · PNG veya JPG": "Opcional · PNG o JPG",
  "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Opcional · PNG, JPG, SVG o PDF",
@@ -2326,5 +2326,8 @@
  "Kesim şeklini yüklediğiniz dosya belirler, ayrıca seçim yapmanız gerekmez: kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahildir. Logo şeklinde girift kesimler ayrıca fiyatlandırılır": "La forma de corte la define el archivo que sube, no hay que elegir nada más: cuadrado/rectángulo, círculo/óvalo y corte de contorno sencillo están incluidos en el precio. Los cortes intrincados con forma de logotipo se cotizan aparte",
  "’den başlayan / adet": " y más / ud.",
  "Hayır, farklı malzemelerdir. Foreks sert PVC levhadır; fotoblok ise iki karton arasında köpük bulunan daha hafif levhadır. İkisine de aynı dijital baskıyı uygularız ve şu anda metrekare fiyatları aynıdır.": "No, son materiales distintos. El forex es una plancha rígida de PVC; la cartón pluma es una plancha más ligera con espuma entre dos cartones. Aplicamos la misma impresión digital en ambas y sus precios por metro cuadrado son ahora los mismos.",
- "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "El póster calendario-agenda 2027 se envía en 1–2 días laborables, en un tubo resistente. El calendario enmarcado no se envía; se recoge en nuestro taller o con su propio mensajero."
+ "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "El póster calendario-agenda 2027 se envía en 1–2 días laborables, en un tubo resistente. El calendario enmarcado no se envía; se recoge en nuestro taller o con su propio mensajero.",
+ "Kare, dikdörtgen ve yuvarlak kesim fiyata dahildir; şekli sipariş ekranında seçersiniz. Oval, logo şeklinde ve girift kesimler teklifle fiyatlandırılır": "El corte cuadrado, rectangular y redondo está incluido en el precio; la forma se elige en la pantalla de pedido. Los cortes ovalados, con la forma del logotipo o complejos se presupuestan aparte",
+ "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 7 yıl dayanır; güneşe ve suya dayanıklıdır": "Las pegatinas laminadas duran 7 años en exterior según los datos de Oracal; resisten el sol y el agua",
+ "Malzeme siparişinize özel alınır; teslim süresi sipariş onayında bildirilir": "El material se pide para su encargo; el plazo se indica al confirmar el pedido"
 }

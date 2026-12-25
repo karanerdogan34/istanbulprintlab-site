@@ -530,6 +530,7 @@ def siparis_fiyatlari():
         'sticker': m2('sticker-etiket-baski'), 'folyo': m2('folyo-baski'), 'owv': m2('one-way-vision-baski'),
         'foreks': m2('foreks-baski', '3mm'), 'branda_beyaz': m2('branda-baski', 'branda-arkasi-beyaz'),
         'branda_siyah': m2('branda-baski', 'branda-arkasi-siyah'), 'mesh': m2('mesh-baski'),
+        'duvar_kagidi': min(m['m2'] for m in U['duvar-kagidi-baski']['malzemeler'] if m['m2']),  # en uygun malzemenin m² fiyatı
         'asgari': G['asgari_baski'], 'kargo_esik': G['kargo_ucretsiz_esik'], 'kargo_ucreti': G['kargo_ucreti'], 'kargo_max_m2': G['kargo_max_m2'],
     }
     # Motor kuruşa yuvarlıyor (yuvarla); burada tam sayıya yuvarlanınca sayfadaki laminasyonlu
@@ -1764,8 +1765,8 @@ def hesap_seridi():
         MUR = "Japonya'dan orijinal Mimaki mürekkep"
         GG = 'GREENGUARD Gold sertifikalı, düşük kimyasal emisyonlu mürekkep'
         kalite = {
-            'folyo-baski': 'Orijinal Oracal ve 3M folyo · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard · laminasyonlu folyoda Oracal ve 3M verilerine göre 7 yıl' % MUR,
-            'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s · laminasyonda Oracal Oraguard' % MUR,
+            'folyo-baski': 'Orijinal Oracal folyo (3M folyo için WhatsApp\'tan fiyat alın) · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard · laminasyonlu folyoda Oracal ve 3M verilerine göre 7 yıl' % MUR,
+            'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s · laminasyonda Oracal Oraguard · laminasyonlu stickerda Oracal verilerine göre 7 yıl' % MUR,
             'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,
             'afis-baski': 'Dış mekâna dayanıklı Avrupa branda veya ekonomik blueback · %s · keskin, okunaklı yazılar' % MUR,
             'mesh-baski': 'Rüzgârı geçiren dayanıklı mesh branda · %s · uzaktan okunaklı baskı · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,
@@ -1774,7 +1775,7 @@ def hesap_seridi():
             'foreks-baski': '%s · ince yazıda bile net baskı · birinci sınıf levha · laminasyonda Oracal Oraguard' % MUR,
             'fotoblok-baski': '%s · ince yazıda bile net baskı · birinci sınıf levha · laminasyonda Oracal Oraguard' % MUR,
             'duvar-kagidi-baski': '%s · çocuk odaları dahil iç mekâna uygun · %s · PVC içermeyen seçenek' % (GG, MUR),
-            'folyo-yazi-kesim': 'Orijinal Oracal ve 3M kesim folyosu · Mimaki ile net, temiz kesim · transfer bandı dahil',
+            'folyo-yazi-kesim': 'Orijinal Oracal kesim folyosu (3M için WhatsApp\'tan fiyat alın) · Mimaki ile net, temiz kesim · transfer bandı dahil',
             'soguk-dtf-baski': 'Profesyonel Mimaki UV DTF makinesinde baskı · küçük yazılarda ve ince detaylarda net sonuç',
         }.get(m.group(1), '')
         wa = 'https://wa.me/905325237364?text=' + urllib.parse.quote('Merhaba, %s için fiyat bilgisi almak istiyorum.' % u['ad'])

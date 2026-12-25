@@ -625,7 +625,7 @@
  "Değiştir": "Change",
  "Değiştirilecek tasarım bulunamadı. Lütfen tekrar deneyin.": "The design to change could not be found. Please try again.",
  "Değiştirmek için tıklayın": "Click to change",
- "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "Brass signs, door plates, hotel and office wayfinding and fast printing from our Kadıköy workshop in Istanbul. Shipped worldwide; quotes in US dollars or euros.",
+ "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "Digital printing in Istanbul: stickers, labels, vinyl, posters, banners and signs from our Kadıköy workshop. See the price instantly; shipped worldwide.",
  "Dikdörtgen": "Rectangle",
  "Dikdörtgen yönlendirme levhası": "Rectangular directional sign",
  "Dikdörtgen yönlendirme levhası | IstanbulPrintLab": "Rectangular directional sign | IstanbulPrintLab",
@@ -2197,9 +2197,9 @@
  "İsimlerin yazı tipi": "Font for the names",
  "İskele, şantiye, bina cephesi ve rüzgâr alan yüzeyler için delikli mesh baskı. Ölçünüzü ve kuşgözü adedini girin, dosyanızı yükleyin; fiyat anında ekranda.": "Perforated mesh print for scaffolding, building sites, facades and windy surfaces. Type your size and number of eyelets, upload your file; the price is on the screen right away.",
  "İstanbul AVM'lerinde mağaza kapandıktan sonra": "In Istanbul malls, after the shops close:",
- "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "Brass Signs, Wayfinding Systems and Printing from Istanbul | IstanbulPrintLab",
+ "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "Digital Printing Istanbul: Stickers, Vinyl, Signs | IstanbulPrintLab",
  "İstanbul hizmet bölgeleri": "Areas we serve in Istanbul",
- "İstanbul'da hızlı dijital baskı": "Signage and printing workshop in Istanbul",
+ "İstanbul'da hızlı dijital baskı": "Fast digital printing in Istanbul",
  "İstekleriniz:": "Your requests:",
  "İsteğe bağlı · PNG veya JPG": "Optional · PNG or JPG",
  "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Optional · PNG, JPG, SVG or PDF",
@@ -2326,5 +2326,8 @@
  "Kesim şeklini yüklediğiniz dosya belirler, ayrıca seçim yapmanız gerekmez: kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahildir. Logo şeklinde girift kesimler ayrıca fiyatlandırılır": "The cutting shape comes from the file you upload, there is nothing extra to pick: square/rectangle, circle/oval and simple contour cutting are included in the price. Intricate cuts in the shape of a logo are priced separately",
  "’den başlayan / adet": " and up / pc",
  "Hayır, farklı malzemelerdir. Foreks sert PVC levhadır; fotoblok ise iki karton arasında köpük bulunan daha hafif levhadır. İkisine de aynı dijital baskıyı uygularız ve şu anda metrekare fiyatları aynıdır.": "No, they are different materials. Forex is a rigid PVC board; foam board is a lighter board with foam between two layers of card. We print the same digital print on both, and their square-metre prices are currently the same.",
- "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "The 2027 agenda calendar poster is dispatched within 1–2 working days, in a sturdy tube. The framed calendar is not shipped; collect it from our workshop or send your own courier."
+ "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "The 2027 agenda calendar poster is dispatched within 1–2 working days, in a sturdy tube. The framed calendar is not shipped; collect it from our workshop or send your own courier.",
+ "Kare, dikdörtgen ve yuvarlak kesim fiyata dahildir; şekli sipariş ekranında seçersiniz. Oval, logo şeklinde ve girift kesimler teklifle fiyatlandırılır": "Square, rectangular and round cuts are included in the price; you pick the shape on the order screen. Oval, logo-shaped and intricate cuts are quoted separately",
+ "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 7 yıl dayanır; güneşe ve suya dayanıklıdır": "Laminated stickers last 7 years outdoors according to Oracal data; resistant to sun and water",
+ "Malzeme siparişinize özel alınır; teslim süresi sipariş onayında bildirilir": "Material is ordered for your job; the lead time is given when the order is confirmed"
 }

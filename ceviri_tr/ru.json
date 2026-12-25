@@ -625,7 +625,7 @@
  "Değiştir": "Изменить",
  "Değiştirilecek tasarım bulunamadı. Lütfen tekrar deneyin.": "Не удалось найти дизайн для изменения. Попробуйте ещё раз.",
  "Değiştirmek için tıklayın": "Нажмите, чтобы изменить",
- "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "Латунные таблички, дверные таблички, навигация для отелей и офисов и быстрая печать из нашей мастерской в Кадыкёе, Стамбул. Доставка по всему миру; предложения в долларах или евро.",
+ "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "Цифровая печать в Стамбуле: наклейки, этикетки, плёнка, плакаты, баннеры и таблички из нашей мастерской в Кадыкёе. Цена сразу на экране, доставка по всему миру.",
  "Dikdörtgen": "Прямоугольник",
  "Dikdörtgen yönlendirme levhası": "Прямоугольная указательная табличка",
  "Dikdörtgen yönlendirme levhası | IstanbulPrintLab": "Прямоугольная указательная табличка | IstanbulPrintLab",
@@ -2197,9 +2197,9 @@
  "İsimlerin yazı tipi": "Шрифт имён",
  "İskele, şantiye, bina cephesi ve rüzgâr alan yüzeyler için delikli mesh baskı. Ölçünüzü ve kuşgözü adedini girin, dosyanızı yükleyin; fiyat anında ekranda.": "Печать на перфорированной сетке для лесов, строек, фасадов и поверхностей на ветру. Укажите размер и количество люверсов, загрузите файл — цена сразу на экране.",
  "İstanbul AVM'lerinde mağaza kapandıktan sonra": "В торговых центрах Стамбула после закрытия магазинов:",
- "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "Латунные таблички, навигация и печать из Стамбула | IstanbulPrintLab",
+ "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "Цифровая печать в Стамбуле: наклейки, плёнка | IstanbulPrintLab",
  "İstanbul hizmet bölgeleri": "Районы Стамбула, где мы работаем",
- "İstanbul'da hızlı dijital baskı": "Мастерская вывесок и печати в Стамбуле",
+ "İstanbul'da hızlı dijital baskı": "Быстрая цифровая печать в Стамбуле",
  "İstekleriniz:": "Ваши запросы:",
  "İsteğe bağlı · PNG veya JPG": "Необязательно · PNG или JPG",
  "İsteğe bağlı · PNG, JPG, SVG veya PDF": "Необязательно · PNG, JPG, SVG или PDF",
@@ -2326,5 +2326,8 @@
  "Kesim şeklini yüklediğiniz dosya belirler, ayrıca seçim yapmanız gerekmez: kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahildir. Logo şeklinde girift kesimler ayrıca fiyatlandırılır": "Форму реза задаёт загруженный вами файл, выбирать отдельно ничего не нужно: квадрат/прямоугольник, круг/овал и простой контурный рез входят в цену. Сложный рез по форме логотипа считается отдельно",
  "’den başlayan / adet": " и выше / шт.",
  "Hayır, farklı malzemelerdir. Foreks sert PVC levhadır; fotoblok ise iki karton arasında köpük bulunan daha hafif levhadır. İkisine de aynı dijital baskıyı uygularız ve şu anda metrekare fiyatları aynıdır.": "Нет, это разные материалы. Форекс — жёсткая ПВХ-плита; пенокартон — более лёгкая плита с пеной между двумя слоями картона. На оба мы наносим одну и ту же цифровую печать, и цены за квадратный метр сейчас одинаковые.",
- "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "Постер-календарь с планером на 2027 год отправляется в течение 1–2 рабочих дней в прочном тубусе. Календарь в раме не отправляется; его можно забрать в нашей мастерской или прислать своего курьера."
+ "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "Постер-календарь с планером на 2027 год отправляется в течение 1–2 рабочих дней в прочном тубусе. Календарь в раме не отправляется; его можно забрать в нашей мастерской или прислать своего курьера.",
+ "Kare, dikdörtgen ve yuvarlak kesim fiyata dahildir; şekli sipariş ekranında seçersiniz. Oval, logo şeklinde ve girift kesimler teklifle fiyatlandırılır": "Квадратная, прямоугольная и круглая резка входит в цену; форму вы выбираете на экране заказа. Овальная, сложная резка и резка по форме логотипа рассчитываются отдельно",
+ "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 7 yıl dayanır; güneşe ve suya dayanıklıdır": "Ламинированные наклейки служат на улице 7 лет по данным Oracal; устойчивы к солнцу и воде",
+ "Malzeme siparişinize özel alınır; teslim süresi sipariş onayında bildirilir": "Материал заказывается под ваш заказ; срок сообщаем при подтверждении"
 }

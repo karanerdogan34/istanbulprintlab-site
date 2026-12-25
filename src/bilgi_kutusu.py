@@ -20,7 +20,7 @@ def _satirlar(k, u, G):
         else:
             olcu = 'Tek parça en fazla %d cm × %d m' % (u['net_en'], G['tek_parca_max_boy'] // 100)
         if k in ('foreks-baski', 'fotoblok-baski'):
-            malz = ['PVC foreks levha, 3–10 mm' if k == 'foreks-baski' else 'Fotoblok levha, 3–10 mm']
+            malz = ['Fotoblok levha, 3–10 mm']  # sektörde foreks denen işler de fotoblok levhaya basılır
             kargo = 'Kargoyla gönderilmez; İstanbul içi teslimat ya da Kadıköy atölyeden teslim alma'
     elif t == 'yazi':
         malz = ['Renkli kesim folyosu']
@@ -34,6 +34,7 @@ def _satirlar(k, u, G):
             olcu = 'Tasarım en az %d cm, bir kenarı en fazla %d cm' % (u['min_cm'], u['rulo_en'])
     elif t == 'duvar':
         olcu = 'Duvar kenarları en fazla %d metre' % (G['tek_parca_max_boy'] // 100)
+        kargo = 'Malzeme siparişinize özel alınır; teslim süresi sipariş onayında bildirilir'
     elif t == 'kartvizit':
         malz = ['350 gr mat kuşe kağıt']
         olcu = '85 × 55 mm'

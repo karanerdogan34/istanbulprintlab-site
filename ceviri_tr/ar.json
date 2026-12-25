@@ -625,7 +625,7 @@
  "Değiştir": "تغيير",
  "Değiştirilecek tasarım bulunamadı. Lütfen tekrar deneyin.": "تعذّر العثور على التصميم المراد تعديله. يُرجى المحاولة مرة أخرى.",
  "Değiştirmek için tıklayın": "اضغط للتغيير",
- "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "لافتات من النحاس الأصفر ولوحات أبواب ولافتات إرشادية للفنادق والمكاتب وطباعة سريعة من ورشتنا في قاضي كوي بإسطنبول. شحن إلى جميع أنحاء العالم، وعروض أسعار بالدولار أو باليورو.",
+ "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "طباعة رقمية في إسطنبول: ملصقات وفينيل وبوسترات ولافتات من ورشتنا في قاضي كوي. شاهد السعر فورًا، والشحن إلى جميع أنحاء العالم.",
  "Dikdörtgen": "مستطيل",
  "Dikdörtgen yönlendirme levhası": "لوحة إرشادية مستطيلة",
  "Dikdörtgen yönlendirme levhası | IstanbulPrintLab": "لوحة إرشادية مستطيلة | IstanbulPrintLab",
@@ -2197,9 +2197,9 @@
  "İsimlerin yazı tipi": "خط الأسماء",
  "İskele, şantiye, bina cephesi ve rüzgâr alan yüzeyler için delikli mesh baskı. Ölçünüzü ve kuşgözü adedini girin, dosyanızı yükleyin; fiyat anında ekranda.": "طباعة شبكية مثقبة للسقالات ومواقع البناء والواجهات والأسطح المعرضة للرياح. أدخل المقاس وعدد الحلقات، وارفع ملفك؛ يظهر السعر فورًا.",
  "İstanbul AVM'lerinde mağaza kapandıktan sonra": "في مراكز التسوق بإسطنبول بعد إغلاق المحلات:",
- "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "لافتات من النحاس الأصفر وأنظمة إرشادية وطباعة من إسطنبول | IstanbulPrintLab",
+ "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "طباعة رقمية في إسطنبول: ملصقات وفينيل ولافتات | IstanbulPrintLab",
  "İstanbul hizmet bölgeleri": "مناطق خدمتنا في إسطنبول",
- "İstanbul'da hızlı dijital baskı": "ورشة لافتات وطباعة في إسطنبول",
+ "İstanbul'da hızlı dijital baskı": "طباعة رقمية سريعة في إسطنبول",
  "İstekleriniz:": "طلباتك:",
  "İsteğe bağlı · PNG veya JPG": "اختياري · PNG أو JPG",
  "İsteğe bağlı · PNG, JPG, SVG veya PDF": "اختياري · PNG أو JPG أو SVG أو PDF",
@@ -2326,5 +2326,8 @@
  "Kesim şeklini yüklediğiniz dosya belirler, ayrıca seçim yapmanız gerekmez: kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahildir. Logo şeklinde girift kesimler ayrıca fiyatlandırılır": "شكل القص يحدده الملف الذي ترفعه، ولا حاجة لاختيار إضافي: القص المربع/المستطيل والدائري/البيضاوي والكونتور البسيط مشمول في السعر. أما القص المعقّد على شكل شعار فيُسعَّر على حدة",
  "’den başlayan / adet": " فما فوق / قطعة",
  "Hayır, farklı malzemelerdir. Foreks sert PVC levhadır; fotoblok ise iki karton arasında köpük bulunan daha hafif levhadır. İkisine de aynı dijital baskıyı uygularız ve şu anda metrekare fiyatları aynıdır.": "لا، هما مادتان مختلفتان. الفوركس لوح PVC صلب؛ أما الفوم بورد فلوح أخف فيه رغوة بين طبقتي كرتون. نطبع عليهما الطباعة الرقمية نفسها، وسعر المتر المربع متساوٍ حاليًا.",
- "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "يُشحن ملصق تقويم الأجندة 2027 خلال 1–2 يوم عمل داخل أنبوب متين. أما التقويم المؤطر فلا يُشحن؛ يُستلم من ورشتنا أو عبر مندوب ترسلونه."
+ "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "يُشحن ملصق تقويم الأجندة 2027 خلال 1–2 يوم عمل داخل أنبوب متين. أما التقويم المؤطر فلا يُشحن؛ يُستلم من ورشتنا أو عبر مندوب ترسلونه.",
+ "Kare, dikdörtgen ve yuvarlak kesim fiyata dahildir; şekli sipariş ekranında seçersiniz. Oval, logo şeklinde ve girift kesimler teklifle fiyatlandırılır": "القص المربع والمستطيل والدائري مشمول في السعر، وتختار الشكل في شاشة الطلب. أما القص البيضاوي أو على شكل الشعار أو القص المعقد فيُسعَّر بعرض خاص",
+ "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 7 yıl dayanır; güneşe ve suya dayanıklıdır": "تدوم الملصقات المغلّفة 7 سنوات في الخارج وفقًا لبيانات Oracal، وهي مقاومة للشمس والماء",
+ "Malzeme siparişinize özel alınır; teslim süresi sipariş onayında bildirilir": "تُطلب الخامة خصيصًا لطلبك، وتُحدَّد مدة التسليم عند تأكيد الطلب"
 }

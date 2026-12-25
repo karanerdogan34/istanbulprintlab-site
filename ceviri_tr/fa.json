@@ -625,7 +625,7 @@
  "Değiştir": "تغییر",
  "Değiştirilecek tasarım bulunamadı. Lütfen tekrar deneyin.": "طرحی که باید تغییر کند پیدا نشد. لطفاً دوباره تلاش کنید.",
  "Değiştirmek için tıklayın": "برای تغییر کلیک کنید",
- "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "تابلوهای برنجی، پلاک در، تابلوهای راهنمای هتل و دفتر و چاپ سریع از کارگاه ما در کادیکوی استانبول. ارسال به سراسر جهان؛ پیش‌فاکتور به دلار یا یورو.",
+ "Dijital baskı İstanbul: sticker, etiket, folyo, fotoblok, afiş ve branda Kadıköy'deki atölyemizde. Standart işler 1–2 iş gününde hazır. Fiyatı hemen görün.": "چاپ دیجیتال در استانبول: استیکر، لیبل، وینیل، پوستر، بنر و تابلو از کارگاه ما در کادیکوی. قیمت را فوری ببینید؛ ارسال به سراسر جهان.",
  "Dikdörtgen": "مستطیل",
  "Dikdörtgen yönlendirme levhası": "تابلوی راهنمای مستطیلی",
  "Dikdörtgen yönlendirme levhası | IstanbulPrintLab": "تابلوی راهنمای مستطیلی | IstanbulPrintLab",
@@ -2197,9 +2197,9 @@
  "İsimlerin yazı tipi": "فونت نام‌ها",
  "İskele, şantiye, bina cephesi ve rüzgâr alan yüzeyler için delikli mesh baskı. Ölçünüzü ve kuşgözü adedini girin, dosyanızı yükleyin; fiyat anında ekranda.": "چاپ مش سوراخ‌دار برای داربست، کارگاه ساختمانی، نما و سطوح بادخیز. اندازه و تعداد پرچ را وارد کنید و فایل را بارگذاری کنید؛ قیمت فوراً نمایش داده می‌شود.",
  "İstanbul AVM'lerinde mağaza kapandıktan sonra": "در مراکز خرید استانبول، پس از بسته شدن مغازه‌ها:",
- "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "تابلو برنجی، تابلو راهنما و چاپ از استانبول | IstanbulPrintLab",
+ "İstanbul Dijital Baskı: Sticker, Etiket, Folyo | IstanbulPrintLab": "چاپ دیجیتال استانبول: استیکر، وینیل، تابلو | IstanbulPrintLab",
  "İstanbul hizmet bölgeleri": "مناطق خدمت ما در استانبول",
- "İstanbul'da hızlı dijital baskı": "کارگاه تابلوسازی و چاپ در استانبول",
+ "İstanbul'da hızlı dijital baskı": "چاپ دیجیتال سریع در استانبول",
  "İstekleriniz:": "درخواست‌های شما:",
  "İsteğe bağlı · PNG veya JPG": "اختیاری · PNG یا JPG",
  "İsteğe bağlı · PNG, JPG, SVG veya PDF": "اختیاری · PNG، JPG، SVG یا PDF",
@@ -2326,5 +2326,8 @@
  "Kesim şeklini yüklediğiniz dosya belirler, ayrıca seçim yapmanız gerekmez: kare/dikdörtgen, daire/oval ve düz kontur kesim fiyata dahildir. Logo şeklinde girift kesimler ayrıca fiyatlandırılır": "شکل برش را فایلی که بارگذاری می‌کنید تعیین می‌کند و لازم نیست چیز دیگری انتخاب کنید: برش مربع/مستطیل، دایره/بیضی و کانتور ساده در قیمت هست. برش‌های ظریف به شکل لوگو جداگانه قیمت می‌خورد",
  "’den başlayan / adet": " به بالا / عدد",
  "Hayır, farklı malzemelerdir. Foreks sert PVC levhadır; fotoblok ise iki karton arasında köpük bulunan daha hafif levhadır. İkisine de aynı dijital baskıyı uygularız ve şu anda metrekare fiyatları aynıdır.": "نه، دو ماده متفاوت‌اند. فورکس ورق PVC سخت است؛ فوم‌برد ورق سبک‌تری است که بین دو مقوا فوم دارد. روی هر دو همان چاپ دیجیتال را انجام می‌دهیم و قیمت هر مترمربع در حال حاضر یکسان است.",
- "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "پوستر تقویم سررسید ۲۰۲۷ ظرف ۱ تا ۲ روز کاری، داخل لوله محکم ارسال می‌شود. تقویم قاب‌دار ارسال نمی‌شود؛ از کارگاه ما تحویل بگیرید یا پیک خودتان را بفرستید."
+ "2027 ajanda takvim posteri 1–2 iş günü içinde, sağlam tüp içinde kargoya verilir. Çerçeveli takvim kargoyla gönderilmez; atölyemizden teslim alınır ya da göndereceğiniz kuryeye verilir.": "پوستر تقویم سررسید ۲۰۲۷ ظرف ۱ تا ۲ روز کاری، داخل لوله محکم ارسال می‌شود. تقویم قاب‌دار ارسال نمی‌شود؛ از کارگاه ما تحویل بگیرید یا پیک خودتان را بفرستید.",
+ "Kare, dikdörtgen ve yuvarlak kesim fiyata dahildir; şekli sipariş ekranında seçersiniz. Oval, logo şeklinde ve girift kesimler teklifle fiyatlandırılır": "برش مربع، مستطیل و گرد در قیمت لحاظ شده است و شکل را در صفحه سفارش انتخاب می‌کنید. برش بیضی، به شکل لوگو و برش‌های پیچیده جداگانه قیمت‌گذاری می‌شود",
+ "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 7 yıl dayanır; güneşe ve suya dayanıklıdır": "استیکرهای لمینت‌شده طبق داده‌های Oracal در فضای باز ۷ سال دوام دارند و در برابر آفتاب و آب مقاوم‌اند",
+ "Malzeme siparişinize özel alınır; teslim süresi sipariş onayında bildirilir": "متریال مخصوص سفارش شما تهیه می‌شود و زمان تحویل هنگام تأیید سفارش اعلام می‌شود"
 }
