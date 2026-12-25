@@ -18,7 +18,7 @@ CFG_RE = re.compile(r'"(ad|not|uyari|b|m|aciklama|olcu|ozel_mesaj|lamNot|malzeme
 # "chips" ve duvar kağıdı uygulama adımları (tutkalli / tutkalli_agir / yapiskanli) metin dizileridir
 CHIPS_RE = re.compile(r'"(chips|renkler|tutkalli|tutkalli_agir|yapiskanli)":\s*\[((?:\s*"(?:[^"\\]|\\.)*",?)*)\]')
 KELIME_IZIN = {'adet', 'laminasyon', 'kuşgözü', 'kesim'}  # HTML parçası içindeki küçük harfli kelimeler
-JS_KELIME_IZIN = {'kuşgözü'}  # tek başına JS metni olarak çevrilebilecekler ('adet', 'laminasyon' kod anahtarıdır, çevrilmez)
+JS_KELIME_IZIN = {'kuşgözü', 'Gönderiliyor…'}  # tek başına JS metni olarak çevrilebilecekler ('adet', 'laminasyon' kod anahtarıdır, çevrilmez)
 TEK_KELIME = re.compile(r'^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+$')
 KORU = {'Tarih', 'Currency', 'Date', 'Error', 'Image', 'Object', 'Math', 'Number', 'String', 'Array', 'Promise', 'Event', 'Blob', 'File', 'Enter', 'Escape'}
 JS_OZ = re.compile(r'\b(placeholder|aria-label|title|alt)="([^"]+)"')

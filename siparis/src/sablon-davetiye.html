@@ -444,7 +444,7 @@ function ciz(){
     var ic = '<figure>'+svg(p.on(dOn,c), p.yon)+'<figcaption>Ön yüz</figcaption></figure>'+(yon==='cift' ? '<figure>'+svg(arka(dOn,c,p.yon), p.yon)+'<figcaption>Arka yüz</figcaption></figure>' : '');
     $('onz').innerHTML = ic;
     if (!d.isim1) eksik.push('1. isim'); if (!d.mekan) eksik.push('mekan adı');
-    if (yon==='cift' && d.konum && !/^https?:\/\//i.test(d.konum)) eksik.push('konum bağlantısı https:// ile başlamalı');
+    if (yon==='cift' && d.konum && !/^https?:\/\//i.test(d.konum)) eksik.push('konum bağlantısını haritadan kopyalayıp yapıştırın');
     var b = boyut(p.yon), pay = 50, tasan = false;
     document.querySelectorAll('#onz svg').forEach(function(sv){ sv.querySelectorAll('text').forEach(function(tx){ try { var bb = tx.getBBox(); if (bb.width && (bb.x < pay || bb.x + bb.width > b.w - pay || bb.y < pay || bb.y + bb.height > b.h - pay)) { tasan = true; tx.style.fill = '#A3271B'; } } catch(e){} }); });
     if (tasan && doluMu()) eksik.push('kırmızı görünen yazılar kesim payına taşıyor; metni kısaltın veya başka bir şablon seçin');
