@@ -2986,6 +2986,7 @@
    ],
    "kampanya": {
     "oran": 30,
+    "toplu_oran": 25,
     "baslangic": "2026-12-25",
     "bitis": "2026-12-31"
    }

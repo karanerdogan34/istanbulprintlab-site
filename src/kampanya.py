@@ -179,3 +179,27 @@ def sema_fiyati(kod, fiyat):
     if k and aktif(k):
         return indirimli_net(kod, fiyat, k['oran']), k['bitis']
     return fiyat, None
+
+
+def toplu(dist, yol, kod, net):
+    """Toplu sipariş fiyatı (KDV hariç net, ör. takvim 50+ adet) kampanyada toplu_oran kadar iner. kdv_dahil.py'den SONRA çalışır:
+    sayfadaki KDV dahil tutar üstü çizili eski + yeni fiyata, yapısal veride (soru-cevap) o gün geçerli tutara çevrilir."""
+    k = kampanyalar().get(kod)
+    f = os.path.join(dist, yol, 'index.html')
+    if not k or not k.get('toplu_oran') or not os.path.exists(f):
+        return 0
+    eski = _dahil(net)
+    yeni = _dahil(round(net * (1 - k['toplu_oran'] / 100.0), 2))
+    s = open(f, encoding='utf-8').read()
+    kalip = re.compile(r'(?<![\d.,])%s\s₺' % re.escape(eski))
+    n = 0
+    out = []
+    for p in re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<[^>]*>)', s, flags=re.S):
+        if p.startswith('<script') and 'ld+json' in p[:80]:
+            p = kalip.sub((yeni if aktif(k) else eski) + ' ₺', p)
+        elif not p.startswith('<'):
+            p, a = kalip.subn('<span %s><s>%s ₺</s> %s ₺</span><span %s>%s ₺</span>' % (_oz(k, 'kmp-on'), eski, yeni, _oz_off(k, 'kmp-off'), eski), p)
+            n += a
+        out.append(p)
+    open(f, 'w', encoding='utf-8').write(_betik_ekle(''.join(out)))
+    return n

@@ -1526,6 +1526,7 @@ def main():
     print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())
     import kdv_dahil
     print('Türkçe sayfalarda fiyatlar KDV dahile çevrildi:', kdv_dahil.uygula(DIST))
+    print('Toplu takvim indirimi yazılan yer:', kampanya.toplu(DIST, '2027-ajanda-takvim', '2027-ajanda-takvim', js('content/fiyatlar.json')['takvim_50']))
     # hazır ürün sayfalarında telefondaki alt düğme: fiyat zaten sayfada, işlem sipariş vermek
     for kod, u in js('siparis/src/fiyatlar.json')['urunler'].items():
         if u.get('tur') != 'hazir':
