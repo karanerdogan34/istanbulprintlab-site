@@ -9,15 +9,18 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/dikey-yonlendirme-levhasi-1200.webp",
-   "aciklama": "Dikey yönlendirme levhası"
+   "aciklama": "Dikey yönlendirme levhası",
+   "renk": "Beyaz"
   },
   {
    "gorsel": "/img/urun/hazir/dikey-yonlendirme-levhasi-2-1200.webp",
-   "aciklama": "Dikey yönlendirme levhası"
+   "aciklama": "Dikey yönlendirme levhası",
+   "renk": "Beyaz"
   },
   {
    "gorsel": "/img/urun/hazir/dikey-yonlendirme-levhasi-3-1200.webp",
-   "aciklama": "Dikey yönlendirme levhası"
+   "aciklama": "Dikey yönlendirme levhası",
+   "renk": "Siyah"
   }
  ],
  "ozellikler": [],

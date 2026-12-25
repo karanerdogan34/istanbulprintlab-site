@@ -5,6 +5,7 @@
 // (hiçbir durumda kalemlerin tek tek ödenmesinden fazla tutmaz).
 //   POST { kalemler: [{no, anahtar}], onizleme: true }  → kalem tutarları, kargo, toplam (hiçbir şey yazılmaz)
 //   POST { kalemler: [{no, anahtar}] }                  → imzalı ödeme bağlantısı (/odeme/?l=…)
+//   POST { adet: {no, anahtar, adet} }                  → talebin adedini değiştirir (tutar sunucuda yeniden hesaplanır)
 import crypto from 'node:crypto';
 import { json } from '../lib/ortak.mjs';
 import { ayarlar, linkImzala, SITE } from '../lib/paytr.mjs';
@@ -12,10 +13,12 @@ import { linkOku, linkYaz, linkAtomik } from '../lib/kayit.mjs';
 import { talepOku, talepGuncelle, anahtarDogru, NO_DESENI, yeniNo } from '../lib/talep.mjs';
 import { fiyatlar } from '../lib/uretilen/siparis-motor.mjs';
 import { tutarHesapla, odemeAcilamadi } from './talep-odeme.mjs';
+import { adetDegisir, adetHesapla, adetTam, ozetAdet, tlYazi } from '../lib/adet.mjs';
 
 const GUN = 86400e3;
 const EN_FAZLA = 8;
 const KILIT_MS = 2 * 60e3; // odeme-baslat ile aynı: açık bir ödeme penceresi olan bağlantı iptal edilmez
+const ADET_KILIT_MS = 35 * 60e3; // PayTR ödeme penceresi 30 dk açık kalabilir: o sürede eski adetle ödeme gelebilir, adet değiştirilmez
 const DOSYASIZ = new Set(['folyo-yazi-kesim']);
 const NEDEN = {
   'uygun-degil': 'Bu ürün teklifle fiyatlandırılıyor; sepetten çıkarın, talebiniz bize ulaştı.',
@@ -54,11 +57,46 @@ function kargoHesapla(kalemler) {
   return esik && malToplam >= esik ? { kargo: 0, kalan: 0 } : { kargo: ucret, kalan: esik ? esik - malToplam : 0 };
 }
 
+async function adetDegistir(x) {
+  const no = String((x && x.no) || ''), yeni = adetTam(x && x.adet);
+  if (!NO_DESENI.test(no) || !(await anahtarDogru(no, x.anahtar))) return json({ message: 'Bu ürün doğrulanamadı.' }, 403);
+  if (!yeni) return json({ message: 'Adet 1 veya daha büyük bir tam sayı olmalı.' }, 400);
+  const k = await talepOku(no);
+  if (!k) return json({ message: 'Bu ürün bulunamadı; sepetten çıkarın.' }, 404);
+  if (!adetDegisir(k)) return json({ message: 'Bu ürünün adedi ürün sayfasından değiştirilir.' }, 409);
+  const h = adetHesapla(k, yeni);
+  if (h.hata) return json({ message: h.hata }, 409);
+  if (String(k.hesap.girdi.adet) === String(yeni)) return json({ no, adet: yeni });
+  if (k.odendi) return json({ message: 'Bu ürünün ödemesi alınmış; adedi değiştirilemez.' }, 409);
+  // Eski adetle açılmış ödeme bağlantısı önce iptal edilir: eski tutarla ödeme gelemesin
+  if (k.odeme && k.odeme.linkId) {
+    const r = await linkAtomik(k.odeme.linkId, (l) => {
+      if (l.durum !== 'bekliyor') return null;
+      if (l.sonDenemeZaman && Date.now() - Date.parse(l.sonDenemeZaman) < ADET_KILIT_MS) return null;
+      return { ...l, durum: 'iptal', iptal: { zaman: new Date().toISOString(), neden: 'adet' } };
+    });
+    if (!r.tamam && r.kayit) {
+      if (r.kayit.durum === 'odendi') return json({ message: 'Bu ürünün ödemesi alınmış; adedi değiştirilemez.' }, 409);
+      if (r.kayit.durum === 'bekliyor') return json({ message: 'Bu ürün için az önce ödeme sayfası açıldı. Adedi değiştirmek için ürünü sepetten çıkarıp yeniden ekleyin.' }, 409);
+    }
+  }
+  const y = await talepGuncelle(no, (e) => {
+    if (e.odendi || !e.hesap || !e.hesap.girdi) return null;
+    const ilk = (e.adetDegisti && e.adetDegisti.ilk) || String(e.hesap.girdi.adet);
+    return { ...e, hesap: { ...e.hesap, girdi: { ...e.hesap.girdi, adet: String(yeni) } }, toplam: tlYazi(h.tutar), ozet: ozetAdet(e.ozet, ilk, yeni, h.tutar), adetDegisti: { ilk, zaman: new Date().toISOString() } };
+  });
+  if (!y || String(y.hesap.girdi.adet) !== String(yeni)) return json({ message: 'Adet değiştirilemedi. Sayfayı yenileyip tekrar deneyin.' }, 409);
+  return json({ no, adet: yeni });
+}
+
 export default async (req) => {
   const url = new URL(req.url), kaynak = req.headers.get('origin');
   if (req.method !== 'POST' || !kaynak || kaynak !== url.origin || !(req.headers.get('content-type') || '').startsWith('application/json')) return json({ message: 'İzin yok' }, 403);
   let g;
   try { g = await req.json(); } catch (_) { return json({ message: 'Geçersiz istek' }, 400); }
+  if (g.adet && typeof g.adet === 'object') {
+    try { return await adetDegistir(g.adet); } catch (e) { console.error('Sepette adet:', e && e.message); return json({ message: 'Adet şu an değiştirilemedi. Lütfen tekrar deneyin.' }, 503); }
+  }
   const ham = Array.isArray(g.kalemler) ? g.kalemler : [];
   if (!ham.length) return json({ message: 'Sepetiniz boş.' }, 400);
   if (ham.length > EN_FAZLA) return json({ message: 'Bir ödemede en fazla ' + EN_FAZLA + ' ürün olabilir.' }, 400);
@@ -72,7 +110,7 @@ export default async (req) => {
   const mal = iyi.reduce((s, x) => s + x.mal, 0);
   const yd = iyi.some((x) => x.t.yurtdisi), yi = iyi.some((x) => !x.t.yurtdisi);
   const ozet = {
-    kalemler: okunan.map((x) => (x.hata ? { no: x.no, hata: x.hata, odendi: !!x.odendi } : { no: x.no, kurus: x.mal, araKurus: x.t.araKurus, kdvKurus: x.t.kdvKurus, ad: x.k.urunAd, nakliye: !!x.t.nakliye })),
+    kalemler: okunan.map((x) => (x.hata ? { no: x.no, hata: x.hata, odendi: !!x.odendi } : { no: x.no, kurus: x.mal, araKurus: x.t.araKurus, kdvKurus: x.t.kdvKurus, ad: x.k.urunAd, nakliye: !!x.t.nakliye, adet: x.k.hesap.girdi.adet, adetOlur: adetDegisir(x.k) })),
     kargoKurus: kargo, toplamKurus: mal + kargo, araKurus: okunan.filter((x) => !x.hata).reduce((a, x) => a + (x.t.araKurus || 0), 0), kdvKurus: okunan.filter((x) => !x.hata).reduce((a, x) => a + (x.t.kdvKurus || 0), 0), ucretsizKargoyaKalanKurus: kh.kalan,
     nakliye: iyi.some((x) => x.t.nakliye), yurtdisi: yd, kargoAyrica: iyi.some((x) => x.t.kargoAyrica),
   };

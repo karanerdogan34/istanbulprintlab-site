@@ -21,11 +21,13 @@
     },
     {
       "gorsel": "/img/urun/hazir/2027-ajanda-takvim-3-1200.webp",
-      "aciklama": "Siyah çerçeveli krem 2027 ajanda takvim, çalışma masasının üstünde"
+      "aciklama": "Siyah çerçeveli krem 2027 ajanda takvim, çalışma masasının üstünde",
+      "olcu": "siyah"
     },
     {
       "gorsel": "/img/urun/hazir/2027-ajanda-takvim-4-1200.webp",
-      "aciklama": "Beyaz çerçeveli toprak kırmızısı 2027 ajanda takvim, okuma köşesinde"
+      "aciklama": "Beyaz çerçeveli toprak kırmızısı 2027 ajanda takvim, okuma köşesinde",
+      "olcu": "beyaz"
     }
   ],
   "ozellikler": [

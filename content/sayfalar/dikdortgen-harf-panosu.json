@@ -9,7 +9,13 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/dikdortgen-harf-panosu-1200.webp",
-   "aciklama": "Dikdörtgen harf panosu"
+   "aciklama": "Dikdörtgen harf panosu",
+   "renk": "Beyaz"
+  },
+  {
+   "gorsel": "/img/urun/hazir/dikdortgen-harf-panosu-2-1200.webp",
+   "aciklama": "Dikdörtgen harf panosu",
+   "renk": "Siyah"
   }
  ],
  "ozellikler": [],

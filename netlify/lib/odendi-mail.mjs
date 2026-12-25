@@ -40,6 +40,12 @@ function metinKur(l, d, talepler) {
     /Kargo hariç/.test(l.a || '') ? 'DİKKAT: Kargo ücreti ayrıca bildirilecek.' : null,
     '',
   ];
+  // Ödenen bağlantıdaki adet ile talepteki adet ayrışırsa (sepette adet değişikliğiyle ödeme çakışması) atölye uyarılır
+  const odenenAdet = (no) => { const x = s.kalemler ? s.kalemler.find((y) => y.talep === no) : s.talep === no ? s : null; return x && x.girdi && x.girdi.adet; };
+  for (const k of talepler) {
+    const o = odenenAdet(k.no), t = k.hesap && k.hesap.girdi && k.hesap.girdi.adet;
+    if (o && t && String(o) !== String(t)) ust.push('DİKKAT: ' + k.no + ' için ÖDENEN ADET ' + o + ', talepte ' + t + ' yazıyor. Üretmeden önce müşteriyi arayın.', '');
+  }
   const govde = talepler.length
     ? talepler.map((k, i) => (talepler.length > 1 ? '════ ÜRÜN ' + (i + 1) + ' / ' + talepler.length + ' ════\n' : '') + mailMetni(k)).join('\n\n')
     : 'Açıklama: ' + (l.a || '') + '\n(Bu ödeme bağlantısı yönetimden üretilmiş; sipariş ayrıntısı bağlantıyı oluştururken yazılanlardır.)';

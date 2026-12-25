@@ -20,6 +20,7 @@ const depo = () => {
         if (o.onlyIfMatch && etag(k) !== o.onlyIfMatch) return { modified: false };
         bellek.set(k, JSON.stringify(v)); return { modified: true };
       },
+      delete: async (k) => { bellek.delete(k); },
       list: async ({ prefix }) => ({ blobs: [...bellek.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }),
     };
   }
@@ -27,6 +28,13 @@ const depo = () => {
 };
 
 export const talepOku = (no) => depo().get('talep/' + no, { type: 'json' });
+// Kalıcı siler (yönetimden, elle). Aynı tıklamanın kimlik kaydı da silinir; geri alınamaz.
+export async function talepSil(no) {
+  const d = depo(), k = await d.get('talep/' + no, { type: 'json' });
+  await d.delete('talep/' + no);
+  if (k && k.istemci) await d.delete('istemci/' + k.istemci);
+  return !(await d.get('talep/' + no, { type: 'json' }));
+}
 export const talepYaz = (no, v) => depo().setJSON('talep/' + no, v);
 // Yeni talep: yalnızca bu numarada kayıt yoksa yazar (numara çakışmasında var olan müşteri kaydı ezilmez)
 export const talepYeniYaz = async (no, v) => { const r = await depo().setJSON('talep/' + no, v, { onlyIfNew: true }); return !!(r && r.modified); };

@@ -1521,6 +1521,7 @@ def main():
     print('Tabela sayfalarında teklif formu ürünü:', tabela_formu())
     print('Teklif formu ürün listesi güncellenen sayfa:', form_urunleri())
     print('Boşa giden bağlantısı düzeltilen sayfa:', bosa_giden_baglantilar())
+    print('Telefon menüsüne tüm diller:', menu.mobil_diller(DIST))
     diller.isletme_sema(DIST)
     print('Yabancı dil ürün yapısal verisi:', yabanci_urun_semalari())
     print('İşletme yapısal verisi tamamlanan sayfa:', sema_tamamla())

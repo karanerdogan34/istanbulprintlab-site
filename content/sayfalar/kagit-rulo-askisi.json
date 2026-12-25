@@ -9,19 +9,23 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/kagit-rulo-askisi-1200.webp",
-   "aciklama": "Kâğıt rulo askısı"
+   "aciklama": "Kâğıt rulo askısı",
+   "renk": "Beyaz"
   },
   {
    "gorsel": "/img/urun/hazir/kagit-rulo-askisi-2-1200.webp",
-   "aciklama": "Kâğıt rulo askısı"
+   "aciklama": "Kâğıt rulo askısı",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/kagit-rulo-askisi-3-1200.webp",
-   "aciklama": "Kâğıt rulo askısı"
+   "aciklama": "Kâğıt rulo askısı",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/kagit-rulo-askisi-4-1200.webp",
-   "aciklama": "Kâğıt rulo askısı"
+   "aciklama": "Kâğıt rulo askısı",
+   "renk": "Siyah"
   }
  ],
  "ozellikler": [],

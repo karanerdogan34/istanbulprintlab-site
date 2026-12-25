@@ -9,19 +9,23 @@
  "fotolar": [
   {
    "gorsel": "/img/urun/hazir/uzun-afis-standi-1200.webp",
-   "aciklama": "Uzun afiş standı"
+   "aciklama": "Uzun afiş standı",
+   "renk": "Beyaz"
   },
   {
    "gorsel": "/img/urun/hazir/uzun-afis-standi-2-1200.webp",
-   "aciklama": "Uzun afiş standı"
+   "aciklama": "Uzun afiş standı",
+   "renk": "Beyaz"
   },
   {
    "gorsel": "/img/urun/hazir/uzun-afis-standi-3-1200.webp",
-   "aciklama": "Uzun afiş standı"
+   "aciklama": "Uzun afiş standı",
+   "renk": "Siyah"
   },
   {
    "gorsel": "/img/urun/hazir/uzun-afis-standi-4-1200.webp",
-   "aciklama": "Uzun afiş standı"
+   "aciklama": "Uzun afiş standı",
+   "renk": "Beyaz"
   }
  ],
  "ozellikler": [],
