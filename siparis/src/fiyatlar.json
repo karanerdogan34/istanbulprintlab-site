@@ -2380,19 +2380,19 @@
     }
    ]
   },
-  "kemerli-harf-panosu": {
-   "ad": "Kemerli harf panosu",
+  "oval-harf-panosu": {
+   "ad": "Oval harf panosu",
    "tur": "hazir",
    "grup": "pano",
    "birim": 17450,
-   "olcu": "43×80 cm kemerli pano yüzü, çelik gövde, mıknatıslı harfler dahil",
+   "olcu": "43×80 cm oval pano yüzü, çelik gövde, mıknatıslı harfler dahil",
    "renkler": [
     "Siyah",
     "Beyaz"
    ],
    "icerik": false,
    "max_adet": 20,
-   "aciklama": "43×80 cm. Kemer biçiminde, duvara asılan mıknatıslı harf panosu. Menüyü ya da duyuruyu harfleri dizerek yazarsınız, baskı beklemeden değiştirirsiniz.",
+   "aciklama": "43×80 cm. Üst kenarı oval, duvara asılan mıknatıslı harf panosu. Menüyü ya da duyuruyu harfleri dizerek yazarsınız, baskı beklemeden değiştirirsiniz.",
    "chips": [
     "43×80 cm",
     "Mıknatıslı harfler dahil",
