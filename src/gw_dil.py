@@ -683,6 +683,11 @@ def _geri(s, sakla):
 
 
 RENK_AD = ('Beyaz', 'Siyah', 'Pembe')
+# yalnız renk listesinden oluşan metinlerde çevrilenler (ör. "Siyah, Pirinç" ya da "Pirinç ray, siyah harf / ...")
+RENK_LISTE = ('Pirinç ray, siyah harf', 'Siyah ray, siyah harf', 'Siyah ray, pirinç harf', 'Siyah ray, ahşap harf', 'Siyah ray, beyaz harf',
+              'Beyaz ray, ahşap harf', 'Beyaz ray, beyaz harf', 'Siyah harf, beyaz ray', 'Beyaz harf, siyah ray',
+              'Beyaz', 'Siyah', 'Pembe', 'Adaçayı', 'Mavi', 'Pirinç', 'Ceviz', 'Meşe')
+_RL = '(?:%s)' % '|'.join(RENK_LISTE)
 
 
 def _renk_cevir(s, C):
@@ -693,6 +698,8 @@ def _renk_cevir(s, C):
         return s
 
     def cev(t):
+        if re.fullmatch(r'\s*%s(?:(?:, | / )%s)*\s*' % (_RL, _RL), t):
+            return re.sub(_RL, lambda m: C.get(m.group(0)) or m.group(0), t)
         for r, k in kars:
             t = re.sub(r'(?<![0-9A-Za-zÇĞİÖŞÜçğıöşü])%s(?![0-9A-Za-zÇĞİÖŞÜçğıöşü])' % r, k.replace('\\', '\\\\'), t)
         return t
