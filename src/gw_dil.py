@@ -687,7 +687,13 @@ RENK_AD = ('Beyaz', 'Siyah', 'Pembe')
 RENK_LISTE = ('Pirinç ray, siyah harf', 'Siyah ray, siyah harf', 'Siyah ray, pirinç harf', 'Siyah ray, ahşap harf', 'Siyah ray, beyaz harf',
               'Beyaz ray, ahşap harf', 'Beyaz ray, beyaz harf', 'Siyah harf, beyaz ray', 'Beyaz harf, siyah ray',
               'Beyaz', 'Siyah', 'Pembe', 'Adaçayı', 'Mavi', 'Pirinç', 'Ceviz', 'Meşe')
-_RL = '(?:%s)' % '|'.join(RENK_LISTE)
+try:  # panelden eklenen yeni renk adları da çevrilir (çevirisi content/ceviriler.json'da)
+    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'siparis', 'src', 'fiyatlar.json'), encoding='utf-8') as _f:
+        _EK = {r for u in json.load(_f)['urunler'].values() if u.get('tur') == 'hazir' for r in (u.get('renkler') or []) if isinstance(r, str)}
+except Exception:
+    _EK = set()
+RENK_LISTE = tuple(sorted(set(RENK_LISTE) | _EK, key=lambda r: -len(r)))
+_RL = '(?:%s)' % '|'.join(map(re.escape, RENK_LISTE))
 
 
 def _renk_cevir(s, C):

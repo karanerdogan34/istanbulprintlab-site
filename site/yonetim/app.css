@@ -223,3 +223,4 @@ html,body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
 .dugme.tehlike{border-color:var(--kirmizi);color:var(--kirmizi)}
 :root{--vurgu:#3E5843}
 .buyuk-ekle{text-transform:uppercase;letter-spacing:.08em;font-weight:500;font-size:15px}
+.kare .renk-etiket{left:auto;right:6px;top:auto;bottom:6px}

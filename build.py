@@ -354,8 +354,10 @@ def hazir_urunler():
             ana += ('\n<section class="wrap" data-sss style="padding-top:8px;padding-bottom:48px">\n<h2>Sık sorulanlar</h2>\n%s\n</section>'
                     % ''.join('<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>'
                               % (E(x['soru']), E(x['cevap'])) for x in _sss))
+        # Baskısız ürünlerde (icerik: False) müşteri yazı seçmez; Google açıklaması da öyle demez (26 Ara 2026)
+        SEC = 'Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.' if u.get('icerik') is False else 'Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.'
         yaz('%s/%s/index.html' % (DIST, kod), kabuk(sablon, '/%s/' % kod, '%s | IstanbulPrintLab' % u['ad'],
-            (lambda d: d if len(d) <= 160 else '%s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % u['ad'])('%s: %s. Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.' % (u['ad'], u.get('olcu', ''))), u['ad'], ana))
+            (lambda d: d if len(d) <= 160 else '%s. %s' % (u['ad'], SEC))('%s: %s. %s' % (u['ad'], u.get('olcu', ''), SEC)), u['ad'], ana))
         n += 1
     return n
 
