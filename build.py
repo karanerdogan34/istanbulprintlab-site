@@ -772,9 +772,19 @@ def kisaca_satirlari(yol, kod, F, C, G):
     u = F[kod]
     t = u['tur']
     if t == 'hazir':
-        return [('Fiyat', baslangic_fiyati(u)), ('Ölçü', u.get('olcu', '')), ('Renk', ', '.join(u.get('renkler') or [])),
-                ('Malzeme', 'Alüminyum gövde, akrilik yüzey, LED aydınlatma' if u.get('grup') == 'isikli' else 'Toz boyalı alüminyum'),
-                ('Baskı', 'Yazı, sembol veya logo UV DTF ile basılır'), ('Teslim', 'Onaydan sonra 3 iş günü içinde kargoda; Türkiye içi kargo ücretsiz')]
+        renkler = u.get('renkler') or []
+        satir = [('Fiyat', baslangic_fiyati(u)), ('Ölçü', u.get('olcu', '')), ('Renk', (' / ' if any(',' in r for r in renkler) else ', ').join(renkler))]
+        # Baskısız ürünlerde (harf panosu, fiyat etiketi, masa numarası...) genel "UV DTF" satırı yazılmaz; malzemesi
+        # farklı olanlarda genel "toz boyalı alüminyum" da yazılmaz, doğrusu sayfadaki "Malzeme ve üretim" sorusunda (26 Ara 2026)
+        ozel = next((x['m'] for x in u.get('bilgi', []) if x['b'].startswith('Malzeme')), '')
+        baskili = u.get('icerik') is not False
+        if u.get('grup') == 'isikli':
+            satir.append(('Malzeme', 'Alüminyum gövde, akrilik yüzey, LED aydınlatma'))
+        elif baskili or not ozel or ozel.startswith('Toz boyalı alüminyum'):
+            satir.append(('Malzeme', 'Toz boyalı alüminyum'))
+        if baskili:
+            satir.append(('Baskı', 'Yazı, sembol veya logo UV DTF ile basılır'))
+        return satir + [('Teslim', 'Onaydan sonra 3 iş günü içinde kargoda; Türkiye içi kargo ücretsiz')]
     bf = baslangic_fiyati(u).replace("'den", "'den başlar")
     satir = [('Birim fiyat' if t in ('rulo', 'yazi', 'dtf', 'duvar') else 'Fiyat', bf)]
     if t in ('kartvizit', 'davetiye'):
