@@ -35,6 +35,16 @@
    "gorsel": "/img/urun/hazir/ahsap-harf-panosu-6-1200.webp",
    "aciklama": "Ahşap harf panosu",
    "renk": "Siyah ray, ahşap harf"
+  },
+  {
+   "gorsel": "/img/urun/hazir/ahsap-harf-panosu-7-1200.webp",
+   "aciklama": "Ahşap harf panosu",
+   "renk": "Siyah ray, beyaz harf"
+  },
+  {
+   "gorsel": "/img/urun/hazir/ahsap-harf-panosu-8-1200.webp",
+   "aciklama": "Ahşap harf panosu",
+   "renk": "Beyaz ray, beyaz harf"
   }
  ],
  "ozellikler": [],
