@@ -1,4 +1,4 @@
-"""G&W düzeninin yabancı dil sayfalarına uygulanması (Aralık 2026, Karan Bey: "yabancı dil sayfaları yeni tasarıma").
+"""Yeni düzeninin yabancı dil sayfalarına uygulanması (Aralık 2026, Karan Bey: "yabancı dil sayfaları yeni tasarıma").
 
 Türkçe sayfalardaki tema (gw_tema) ve ürün sayfası düzeni (gw_urun) yabancı dil sayfalarına da uygulanır.
 Yabancı dillerde Türkçe sitenin sepeti, araması ve "çok satanlar" şeridi yok (bunlar Türkçe ürünlere gider);
@@ -145,7 +145,7 @@ def urun(dist):
                 continue
             s = s.replace('<div class="gwu-acik"></div>', '')
             s = s.replace(' Özellikler<span class="gwu-arti"', ' %s<span class="gwu-arti"' % t('Özellikler', dil))
-            # sipariş çerçevesi de G&W yazı tipleriyle (sepet yalnız Türkçede; çerçeve dili IPL_DIL'den anlar)
+            # sipariş çerçevesi de Yeni yazı tipleriyle (sepet yalnız Türkçede; çerçeve dili IPL_DIL'den anlar)
             s = re.sub(r'(<iframe data-sp src="/%s/siparis/[a-z0-9-]+/\?gomulu=1)(")' % dil, r'\1&amp;gw=1\2', s, 1)
             js = U.JS
             for a in ('Önceki fotoğraf', 'Sonraki fotoğraf'):
@@ -156,7 +156,7 @@ def urun(dist):
     return n
 
 
-# ---- yabancı dil ana sayfası: Türkçedeki yeni (G&W) ana sayfa düzeni ----
+# ---- yabancı dil ana sayfası: Türkçedeki yeni (Yeni) ana sayfa düzeni ----
 # Yabancı sayfaya özel bölümler (butik vitrin, İstanbul ziyareti, ülke kargo, o dilin Google yorumları)
 # eski gövdeden alınır, yeni gövdeye taşınır; böylece ulke_kargo/yorum adımları yeniden çalıştırılmak zorunda kalmaz.
 OZEL = ('butik', 'istanbul-ziyaret', 'kargo-ulkeler', 'google-yorumlar')

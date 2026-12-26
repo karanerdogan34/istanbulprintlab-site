@@ -31,7 +31,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (yazarak() && !od) return 'Bilgilerinizi yazıp onay kutusunu işaretleyin.';
     return tasarimModu() ? (od ? NOT_ODE_T : NOT_TASARIM) : (od ? (SEPET ? NOT_SEPET : NOT_ODE) : NOT_GENEL);
   }
-  // G&W düzenli Türkçe ürün sayfasında (?gw=1) baskıya hazır ürün sepete eklenir; ödeme /sepet/ sayfasında, tek seferde yapılır.
+  // Yeni düzenli Türkçe ürün sayfasında (?gw=1) baskıya hazır ürün sepete eklenir; ödeme /sepet/ sayfasında, tek seferde yapılır.
   var SEPET = document.documentElement.classList.contains('gw') && window.parent !== window && !(window.IPL_DIL && window.IPL_DIL !== 'tr');
   var NOT_SEPET = 'Dosyanız baskıya uygun. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.';
   var SEPET_ANAHTAR = 'ipl_sepet', SEPET_EN_FAZLA = 8;

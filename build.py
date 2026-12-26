@@ -256,14 +256,14 @@ def galeri():
 
 
 
-# ---------- koleksiyon sayfaları (G&W mantığı, Aralık 2026) ----------
+# ---------- koleksiyon sayfaları (Yeni mantığı, Aralık 2026) ----------
 ARAMA_URUNLER = []
 TUM_KARTLAR = []
 HAZIR_KARTLAR = []
 
 
 def tum_urunler():
-    """G&W 'Shop All' karşılığı: baskı ürünleri + hazır ürünler tek koleksiyonda (/tum-urunler/)."""
+    """Yeni 'Shop All' karşılığı: baskı ürünleri + hazır ürünler tek koleksiyonda (/tum-urunler/)."""
     import koleksiyon as K
     kartlar = [K.kart(*x) for x in TUM_KARTLAR]
     etiketler = [x[8] for x in TUM_KARTLAR]
@@ -350,7 +350,7 @@ def hazir_urunler():
         except Exception:
             _d = {}
         _sss = [x for x in (_d.get('sss') or []) if x.get('soru') and x.get('cevap')]
-        if _sss:  # G&W ürün sayfalarındaki gibi soru-cevap bölümü; FAQPage şeması sss_html_semasi() ile kurulur
+        if _sss:  # Yeni ürün sayfalarındaki gibi soru-cevap bölümü; FAQPage şeması sss_html_semasi() ile kurulur
             ana += ('\n<section class="wrap" data-sss style="padding-top:8px;padding-bottom:48px">\n<h2>Sık sorulanlar</h2>\n%s\n</section>'
                     % ''.join('<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>'
                               % (E(x['soru']), E(x['cevap'])) for x in _sss))
@@ -1491,16 +1491,16 @@ def main():
     import arama
     print('Arama dizini kaydı:', arama.dizin_yaz(DIST, ARAMA_URUNLER, js('content/menu.json')))
     import gw_tema
-    print('G&W teması uygulanan sayfa:', gw_tema.uygula(DIST))
+    print('Yeni teması uygulanan sayfa:', gw_tema.uygula(DIST))
     import gw_urun
-    print('G&W ürün sayfası düzeni:', gw_urun.uygula(DIST, js('siparis/src/fiyatlar.json')['urunler'], {u['adres']: u['ad'] for u in ARAMA_URUNLER}))
+    print('Yeni ürün sayfası düzeni:', gw_urun.uygula(DIST, js('siparis/src/fiyatlar.json')['urunler'], {u['adres']: u['ad'] for u in ARAMA_URUNLER}))
     import gw_ana
-    print('G&W ana sayfa:', gw_ana.uygula(DIST))
+    print('Yeni ana sayfa:', gw_ana.uygula(DIST))
     import gw_dil
-    print('G&W yabancı dil ana sayfa:', gw_dil.ana(DIST))
+    print('Yeni yabancı dil ana sayfa:', gw_dil.ana(DIST))
     print('Yabancı dil koleksiyon sayfaları:', gw_dil.koleksiyon(DIST))
     print('Yabancı dil arama sayfaları:', gw_dil.arama_sayfasi(DIST))
-    print('G&W yabancı dil (tema, ürün sayfası):', gw_dil.tema(DIST), gw_dil.urun(DIST))
+    print('Yeni yabancı dil (tema, ürün sayfası):', gw_dil.tema(DIST), gw_dil.urun(DIST))
     print('Yabancı dil hazır ürün sayfaları (fiyat, kırıntı):', gw_dil.hazir(DIST))
     print('Yabancı dil yeni menü:', gw_dil.menu(DIST))
     print('Site haritasına yabancı koleksiyon adresleri:', gw_dil.site_haritasi(DIST))

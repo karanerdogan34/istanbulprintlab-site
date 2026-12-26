@@ -84,10 +84,10 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .gomulu main.wrap,.gomulu .info .wrap{padding-left:0;padding-right:0}
 .gomulu .hero{padding:0 0 18px}
 .gomulu #chips .chip.ink{display:none} /* başlangıç fiyatı ürün sayfasının üst şeridinde zaten yazıyor */
-/* G&W düzenli ürün sayfasında (?gw=1) kısa bilgi kutusu gizli: aynı bilgiler sayfadaki 'Özellikler' bölümünde */
+/* Yeni düzenli ürün sayfasında (?gw=1) kısa bilgi kutusu gizli: aynı bilgiler sayfadaki 'Özellikler' bölümünde */
 .gw .bk,.gw section.info{display:none!important}
 .gw main.wrap{padding-bottom:0!important}
-/* G&W görünümü (Duet dökümü 3.1–3.4): Archivo gövde, Petrona başlık, 3 px köşe, büyük harf düğme */
+/* Yeni görünümü (Duet dökümü 3.1–3.4): Archivo gövde, Petrona başlık, 3 px köşe, büyük harf düğme */
 .gw body{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.6;font-stretch:100%}
 .gw .step h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size:20px}
 .gw .chip{border-radius:3px;white-space:normal;line-height:1.4}
@@ -150,7 +150,7 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 @media (max-width:420px){#s-kg .fields{grid-template-columns:minmax(0,1fr)!important}}
 .line.kmp{color:#B61D0F;font-size:14px}.line.kmp small{display:block;color:var(--soft);font-size:12px}.line.kmp s{color:var(--soft)}
 
-/* George & Willy renkleri (15 Ara 2026): ana butonlar koyu yeşil, kutuların içi krem; kırmızı yalnızca üst şeritte ve hata mesajlarında */
+/* Renkler (15 Ara 2026): ana butonlar koyu yeşil, kutuların içi krem; kırmızı yalnızca üst şeritte ve hata mesajlarında */
 .btn,.panel .btn{background:var(--ink);border-color:var(--ink);color:#FEFBF4}
 .btn:hover,.panel .btn:hover{background:#2E4737;border-color:#2E4737}
 .btn.ghost,.panel .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--ink)}

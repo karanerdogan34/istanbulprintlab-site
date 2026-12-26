@@ -380,7 +380,7 @@
     var p = C.ppi || {uygun: 250, uyari: 180};
     return (C.ppi_kucuk && Math.max(enCm, boyCm) < C.ppi_kucuk.sinir_cm) ? C.ppi_kucuk : p;
   }
-  var GW_SEPET = document.documentElement.classList.contains('gw') && !(window.IPL_DIL && window.IPL_DIL !== 'tr'); // G&W düzeninde ödeme sepette yapılır (yalnız Türkçe; yabancı dilde sepet yok)
+  var GW_SEPET = document.documentElement.classList.contains('gw') && !(window.IPL_DIL && window.IPL_DIL !== 'tr'); // Yeni düzeninde ödeme sepette yapılır (yalnız Türkçe; yabancı dilde sepet yok)
   var M_UYGUN = GW_SEPET ? '✓ Dosyanız baskıya uygun. Sepete ekleyebilirsiniz.' : '✓ Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.';
   function durum(C, b, enCm, boyCm, o) {
     o = o || {};
@@ -787,7 +787,7 @@
   window.IPLDosya = {kur: kur, yaz: yaz, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, zipAkis: zipAkis, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
 })();
 
-// G&W görünümü: uzun bilgi cümleleri (ör. GREENGUARD) küçük etiket kutusu yerine düz not olarak gösterilir.
+// Yeni görünümü: uzun bilgi cümleleri (ör. GREENGUARD) küçük etiket kutusu yerine düz not olarak gösterilir.
 (function () {
   function isaretle() { var c = document.getElementById('chips'); if (!c) return; [].forEach.call(c.querySelectorAll('.chip'), function (e) { e.classList.toggle('uzun', (e.textContent || '').length > 45); }); }
   function kur() { var c = document.getElementById('chips'); if (!c) return; isaretle(); try { new MutationObserver(isaretle).observe(c, { childList: true, subtree: true, characterData: true }); } catch (x) {} }

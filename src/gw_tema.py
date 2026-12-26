@@ -1,7 +1,7 @@
 """George & Willy teması: ortak iskelet (Aralık 2026).
 
 Değerler Duet'in "George & Willy sitesi: IPL için ince döküm" belgesinden
-(G&W'nin Symmetry 7.4.0 teması): renkler, yazı tipleri, başlık ölçüleri,
+(Yeni'nin Symmetry 7.4.0 teması): renkler, yazı tipleri, başlık ölçüleri,
 duyuru şeridi, başlık düzeni, menü hareketleri, butonlar.
 Türkçe sayfalara (body.uf) en sonda bir stil dosyası olarak eklenir; böylece
 eski kuralları ezer, sayfaların kendisine dokunmaz.
@@ -13,7 +13,7 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
         '<link id="gw-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;1,400&family=Petrona:wght@600;700&display=swap">')
 
 CSS = """<style id="gw-tema">
-/* ---- G&W ortak iskelet: döküm bölüm 3 ve 9 ---- */
+/* ---- Ortak iskelet: döküm bölüm 3 ve 9 ---- */
 body.uf{--ink:#3E5843;--paper:#FEFBF4;--stone:#FAF2E6;--line:#CED2C8;--cizgi:#ACB8AA;--gw-kirmizi:#B61D0F;--gw-hover:#B0272A;
   font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.6}
 body.uf h1,body.uf h2,body.uf h3,body.uf h4,body.uf h5,body.uf h6,body.uf .h1,body.uf .h2{font-family:Petrona,Georgia,serif;font-weight:700;line-height:1.2;letter-spacing:0;color:var(--ink)}
