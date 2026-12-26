@@ -2,7 +2,7 @@
 
 Sepet tarayıcıda tutulur (localStorage 'ipl_sepet'): her kalem ürün sayfasında kaydedilmiş, dosyası yüklenmiş bir taleptir.
 Tutarlar ve kargo sunucudan gelir (sepet-odeme, önizleme); tarayıcıdaki tutar yalnız ilk açılışta, yanıt gelene kadar görünür.
-Karar (Karan Bey, 16 Ara 2026): G&W gibi çekmece yok, "Sepete ekle" doğrudan bu sayfaya getirir.
+Karar (Karan Bey, 16 Ara 2026): Yeni gibi çekmece yok, "Sepete ekle" doğrudan bu sayfaya getirir.
 Adet ve ölçü ürün sayfasında seçilir (fiyat dosyaya ve ölçüye bağlı); sepette yalnız ürün çıkarılabilir.
 """
 from html import escape as E

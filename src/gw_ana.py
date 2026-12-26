@@ -1,13 +1,13 @@
 """Ana sayfa, George & Willy düzeni (Duet dökümü 4.2; Aralık 2026). Yalnız Türkçe ana sayfa (dist/index.html).
 
-Sıra (G&W'ye göre, IPL'de karşılığı olmayanlar atlanır ya da gerçek içerikle değiştirilir):
+Sıra (Yeni'ye göre, IPL'de karşılığı olmayanlar atlanır ya da gerçek içerikle değiştirilir):
   1. Bölünmüş slayt (iki görsel yan yana, masaüstü 2.4 / telefon 0.8, otomatik geçiş yok, oklar)
-  2. Öne çıkan baskılar: yatay kayan ürün kartları (G&W "Çok satanlar"; satış verisi olmadığı için "Öne çıkan")
+  2. Öne çıkan baskılar: yatay kayan ürün kartları (Yeni "Çok satanlar"; satış verisi olmadığı için "Öne çıkan")
   3. Kısa metin (ortalı başlık + 1 paragraf)
   4. İki büyük görsel kart (Baskılara git / Hazır ürünlere git)
   5. Yılbaşı kampanyası (mevcut bölüm, görsel + metin)
   6. Müşteri yorumları slaytı (yalnız gerçek Google yorumları)
-  7. Görsel + metin: GREENGUARD Gold (G&W'deki basın alıntısının yerine, gerçek belge)
+  7. Görsel + metin: GREENGUARD Gold (Yeni'deki basın alıntısının yerine, gerçek belge)
   8. Tam genişlik atölye videosu (yalnız hareket azaltma kapalıysa kendiliğinden oynar)
   9. Görsel + metin: atölyemiz
  10. SEO metni: H1 + paragraf + "Devamını göster"; ardından mevcut SSS
