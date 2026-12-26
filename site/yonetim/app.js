@@ -631,15 +631,18 @@ function hizmetSecenekleri() {
 }
 const sayfaAdi = (yol) => { const a = D.albumler.find((x) => x.sayfa === yol && hizmetSayfasiMi(x)); return a ? a.ad + ' · ' + yol : yol; };
 const hedefYazi = (yol, varsayilan) => { const a = durumAl(); const h = a && (gorunenAlbum(a).veri.hedef || {})[yol]; return h ? h + ' sayfasına' : varsayilan; };
+// Adres bir hazır ürünün sayfası mı (fiyatlar.json'da tur: 'hazir')
+const hazirAdres = (yol) => { const m = /^\/([a-z0-9-]+)\/$/.exec(yol || ''); const sf = sfAlbum(); const u = m && sf && (gorunenAlbum(sf).veri.urunler || {})[m[1]]; return !!(u && u.tur === 'hazir'); };
 function hizmetDurumKutusu(yol) {
   if (!durumAl()) return '';
   const bilgi = /^\/(rehber|istanbul)\//.test(yol); const liste = yol.startsWith('/rehber/') ? 'Rehber listesine' : 'Hizmet bölgeleri listesine';
   if (bilgi) return hizmetKapali(yol)
     ? `<div class="uyari kapali-kutu"><b>Bu sayfa sitede kapalı.</b> Sayfa görünmüyor, adresi ${kacir(hedefYazi(yol, liste))} yönleniyor; listelerdeki bağlantısı kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">Sayfayı yeniden aç</button></div>`
     : `<button class="dugme tehlike ekle-dar ara-bosluk" data-hizmet-kapat="${kacir(yol)}">Bu sayfayı siteden kaldır (silinmez; sonra yeniden açabilirsiniz)</button>`;
+  const hz = hazirAdres(yol);
   return hizmetKapali(yol)
-    ? `<div class="uyari kapali-kutu"><b>Bu hizmet sitede kapalı.</b> Sayfa görünmüyor, adresi ${kacir(hedefYazi(yol, 'ana sayfaya'))} yönleniyor; menü ve kartlardaki bağlantıları kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">Hizmeti yeniden aç</button></div>`
-    : `<button class="dugme tehlike ekle-dar ara-bosluk" data-hizmet-kapat="${kacir(yol)}">Bu hizmeti kapat (siteden kalkar; sonra yeniden açabilirsiniz)</button>`;
+    ? `<div class="uyari kapali-kutu"><b>Bu ${hz ? 'ürün' : 'hizmet'} sitede kapalı.</b> Sayfa görünmüyor, adresi ${kacir(hedefYazi(yol, 'ana sayfaya'))} yönleniyor; menü ve kartlardaki bağlantıları kalktı.<button class="dugme ana tam ara-bosluk" data-hizmet-ac="${kacir(yol)}">${hz ? 'Ürünü' : 'Hizmeti'} yeniden aç</button></div>`
+    : `<button class="dugme tehlike ekle-dar ara-bosluk" data-hizmet-kapat="${kacir(yol)}">Bu ${hz ? 'ürünü' : 'hizmeti'} kapat (siteden kalkar; sonra yeniden açabilirsiniz)</button>`;
 }
 function hizmetDurumOlaylari() {
   kok.querySelectorAll('[data-hizmet-kapat]').forEach((b) => b.onclick = () => hizmetDurumDegistir(b.dataset.hizmetKapat, true));
@@ -673,6 +676,7 @@ function yonlendirmeSec(yol, varsayilan) {
     const kel = (y) => new Set(y.split(/[\/-]+/).filter((k) => k.length > 2 && !['baski', 'icin'].includes(k)));
     const K = kel(yol); let oneri = varsayilan, en = 0;
     for (const y of L) { if (y === '/' || y.split('/').length !== yol.split('/').length) continue; const n = [...kel(y)].filter((k) => K.has(k)).length; if (n > en) { en = n; oneri = y; } }
+    if (hazirAdres(yol) && L.includes('/hazir-urunler/')) oneri = '/hazir-urunler/'; // hazır ürün kapanınca ziyaretçi öbür hazır ürünleri görsün
     varsayilan = oneri;
     const ad = (y) => y === '/' ? 'Ana sayfa' : (S.ad(y) || y);
     const p = perde(`<h2>Sayfayı siteden kaldır</h2>
@@ -3208,7 +3212,7 @@ function islemOzeti(i) {
   if (i.tur === 'alan' || i.tur === 'liste') return metinDegisikligiOzeti(i);
   if (i.tur === 'ekle') return (i.tasindi ? 'Başka sayfadan taşınan fotoğraf' : 'Yeni fotoğraf') + ` <img class="ozet-kucuk" src="${kacir(resimAdresi(i.gorsel))}" alt="">`;
   if (i.tur === 'kaldir') return i.tasiHedef ? 'Fotoğraf başka sayfaya taşınıyor' : 'Fotoğraf sayfadan kaldırılıyor';
-  return { duzenle: 'Fotoğraf açıklaması değişti', basa: 'Fotoğraf başa alındı', tasi: 'Fotoğraf sırası değişti', gizle: i.deger ? 'Fotoğraf gizlendi' : 'Fotoğraf yeniden gösteriliyor', kapak: 'Kapak fotoğrafı değişti' }[i.tur] || 'Fotoğraf düzenlemesi';
+  return { duzenle: i.renk || i.olcu ? 'Fotoğraf bilgisi değişti (' + [i.renk && 'renk: ' + kacir(i.renk), i.olcu && 'ölçü: ' + kacir(i.olcu)].filter(Boolean).join(', ') + ')' : 'Fotoğraf açıklaması değişti', basa: 'Fotoğraf başa alındı', tasi: 'Fotoğraf sırası değişti', gizle: i.deger ? 'Fotoğraf gizlendi' : 'Fotoğraf yeniden gösteriliyor', kapak: 'Kapak fotoğrafı değişti' }[i.tur] || 'Fotoğraf düzenlemesi';
 }
 // Bir değişikliği ve ona bağlı olanları (aynı fotoğrafın sonraki düzenlemeleri, taşımanın öbür yarısı) birlikte çıkarır.
 function bagliIslemler(i) {
