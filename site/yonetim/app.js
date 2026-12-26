@@ -275,7 +275,7 @@ function islemUygula(al, i, siki) {
     if (bul() >= 0) return olmadi('Aynı fotoğraf zaten sayfada.');
     const yeni = al.tur === 'projeler'
       ? { baslik: i.baslik || '', etiket: '', aciklama: i.kisa || '', gorsel: i.gorsel, alt: i.alt || '', baglanti: '' }
-      : { gorsel: i.gorsel, aciklama: i.aciklama || '' };
+      : { gorsel: i.gorsel, aciklama: i.aciklama || '', ...(i.renk ? { renk: i.renk } : {}), ...(i.olcu ? { olcu: i.olcu } : {}) };
     if (al.tur === 'projeler') L.unshift(yeni); else L.push(yeni);
     return;
   }
@@ -293,7 +293,7 @@ function islemUygula(al, i, siki) {
         else x.baglanti = i.baglanti;
       }
     }
-    else x.aciklama = i.aciklama;
+    else { x.aciklama = i.aciklama; for (const k of ['renk', 'olcu']) if (i[k] !== undefined) { if (i[k]) x[k] = i[k]; else delete x[k]; } }
   } else if (i.tur === 'basa') { L.splice(n, 1); L.unshift(x); }
   else if (i.tur === 'tasi') { const m = Math.max(0, Math.min(L.length - 1, n + i.yon)); L.splice(n, 1); L.splice(m, 0, x); }
   else if (i.tur === 'gizle' && al.tur === 'projeler') { if (i.deger) x.gizle = true; else delete x.gizle; }
@@ -361,6 +361,8 @@ function ciz() {
   if (D.ekran.ad === 'kampanyalar') return kampanyalarEkrani();
   if (D.ekran.ad === 'urunler') return urunlerEkrani();
   if (D.ekran.ad === 'urun') return urunEkrani(D.ekran.kod);
+  if (D.ekran.ad === 'hazirlar') return hazirlarEkrani();
+  if (D.ekran.ad === 'hazir') return hazirUrunEkrani(D.ekran.kod);
   if (D.ekran.ad === 'kurallar') return kurallarEkrani();
   if (D.ekran.ad === 'diller') return dillerEkrani();
   if (D.ekran.ad === 'sistem') return sistemYazilariEkrani();
@@ -460,6 +462,7 @@ function anaEkran() {
   const anaIc = bS('giris', 'Giriş', 'Büyük başlık ve giriş yazısı')
     + (alBul('gorunum') ? anaSatir('En üstteki video / fotoğraf', 'Başlığın yanındaki video ya da fotoğraf', 'data-hero', gorunumSay('hero')) : '')
     + anaSatir('Ürün kartları', ud.length + ' kart · fotoğraf, yazı ve fiyatlar', 'data-git="urunler"', albumSay('siparisFiyat'))
+    + (hazirlar().length ? anaSatir('Hazır ürünler', hazirlar().length + ' ürün · fiyat, renk, ölçü, fotoğraf, aç/kapat', 'data-git="hazirlar"', hazirlar().reduce((n, [k]) => n + hazirBekleyen(k), 0)) : '')
     + bS('one', 'Öne çıkan ürünlerimiz', '') + bS('yilbasi', 'Yılbaşı fotoblok bandı', '') + bS('cam', 'Ofis cam filmi bandı', 'Şu an gizli')
     + bS('projeler', 'Projelerimiz ve referanslarımız', 'Proje kartları, referans isimleri, galeri') + bS('yorumlar', 'Google yorumları', '')
     + bS('sss', 'Sık sorulanlar', '') + bS('hakkimizda', 'Hakkımızda (kısa)', '') + bS('teklif', '“Projenizi birlikte üretelim”', 'Ana sayfanın en altındaki teklif bölümü')
@@ -483,6 +486,7 @@ function anaEkran() {
     ${baslik(5, 'Alt kısım', 'İletişim bilgileri ve alt bağlantılar', aS('iletisim', 'İletişim bilgileri', 'Telefon, e-posta, adres · bütün sayfalarda') + bS('menu_alt', 'Alt kısımdaki bağlantılar', 'Hizmetler, Araçlar, Kurumsal sütunları'), albumSay('iletisim') + bolumBekleyen('menu_alt'))}
     ${baslik(6, 'Fiyat ve sipariş kuralları', 'Asgari sipariş, kargo, yurt dışı farkı, diğer fiyatlar', anaSatir('Genel kurallar', 'Asgari sipariş, ücretsiz kargo sınırı, kargo ücreti, yurt dışı çarpanı', 'data-git="kurallar"', 0)
       + anaSatir('Ürün fiyatları', 'Hesaplayıcılardaki bütün fiyatlar', 'data-album="siparisFiyat"', albumSay('siparisFiyat'))
+      + (hazirlar().length ? anaSatir('Hazır ürünlerin fiyatları', 'Levha, tabela, pano ve standlar', 'data-git="hazirlar"', 0) : '')
       + anaSatir('Kampanyalar (indirim)', 'Üstü çizili fiyat, indirim oranı ve son gün', 'data-git="kampanyalar"', 0)
       + anaSatir('Sipariş, ödeme ve sistem yazıları', 'Düğmeler, adımlar, uyarılar, teslim süresi, ödeme ve 404 sayfaları', 'data-git="sistem"', albumSay('metinler')) + aS('fiyatlar', 'Diğer fiyatlar', 'Roll-up, takvim, cam filmi, dekupe'), albumSay('fiyatlar', 'siparisFiyat'))}
     ${baslik(7, 'Siparişler ve ödemeler', 'Anında çalışır, “Yayınla” beklemez', '<li><a class="ak-alt" href="/yonetim/talepler/"><span><b>Sipariş talepleri</b><small>Hesaplayıcıdan gelenler</small></span><span class="ok2">›</span></a></li><li><a class="ak-alt" href="/yonetim/odeme-linki/"><span><b>Ödeme linki oluştur</b><small>Kartla ödeme</small></span><span class="ok2">›</span></a></li><li><a class="ak-alt" href="/yonetim/odemeler/"><span><b>Ödemeler ve fatura bilgileri</b></span><span class="ok2">›</span></a></li>', 0)}
@@ -1245,7 +1249,6 @@ function urunlerEkrani() {
     ${o ? `<div class="bolum">Kartların altındaki not</div><ul class="liste kartlar"><li><button class="metin-kart" data-hal="${kacir(hal.id)}" data-anahtar="y108"><span class="mk-ad">Paragraf</span><span class="mk-deger">${kacir(sade(htmlDenMetin(o.ic)))}</span></button></li></ul>` : ''}
     <button class="dugme ekle-dar ara-bosluk" id="yeniHesap">+ Yeni hesaplayıcılı ürün (m² ile fiyatlanan)</button>
     <button class="dugme ekle-dar ara-bosluk" id="yeniKart">+ Yeni kart (bir hizmet sayfasına gider, teklifle)</button>
-    <button class="dugme ekle-dar ara-bosluk" id="yeniHesap">+ Yeni hesaplayıcılı ürün (var olan bir hesaplayıcıyı kopyalayarak)</button>
     <div class="aciklama-not">Hesaplayıcılı ürün: müşteri ölçü girer, fiyatı anında görür. Hizmet kartı: teklifle fiyatlanan işler için.</div>`;
   $('#yeniKart').onclick = yeniKartEkrani;
   if ($('#yeniHesap')) $('#yeniHesap').onclick = yeniHesapEkrani;
@@ -1259,8 +1262,53 @@ function urunlerEkrani() {
   kok.querySelectorAll('.satir img').forEach((im) => im.onerror = () => { im.onerror = null; im.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='; });
   yayinCubugu();
 }
+// ---------- hazır ürünler (yönlendirme levhası, bayrak tabela, pano, stand…) ----------
+const hazirlar = () => { const sf = sfAlbum(); return sf ? Object.entries(gorunenAlbum(sf).veri.urunler || {}).filter(([, u]) => u.tur === 'hazir') : []; };
+const hazirSayfa = (kod) => alBul('content/sayfalar/' + kod + '.json');
+const hazirKapak = (kod) => { const a = hazirSayfa(kod); const f = a && liste(gorunenAlbum(a))[0]; return f && f.gorsel ? resimAdresi(f.gorsel) : `${SITE}/img/urun/hazir/${kod}-360.webp`; };
+const hazirBekleyen = (kod) => D.islemler.filter((i) => (i.album === 'siparisFiyat' && i.yol && i.yol[0] === 'urunler' && i.yol[1] === kod) || i.album === 'content/sayfalar/' + kod + '.json').length;
+const hazirFiyatYazi = (u) => { const L = (u.olculer || []).map((o) => o.birim).filter((x) => typeof x === 'number'); const v = L.length ? Math.min(...L) : u.birim; return typeof v === 'number' ? 'KDV dahil ' + tl(v * (1 + KDV)) + (new Set(L).size > 1 ? '’den başlar' : '') : ''; };
+function hazirlarEkrani() {
+  const H = hazirlar(); if (!H.length) return git({ ad: 'ana' }, true);
+  const ciz2 = (q) => {
+    q = (q || '').toLocaleLowerCase('tr').trim(); const L = H.filter(([, u]) => !q || u.ad.toLocaleLowerCase('tr').includes(q));
+    $('#hzl').innerHTML = L.map(([kod, u]) => { const b = hazirBekleyen(kod); const s = hazirSayfa(kod); return `<li><button class="satir" data-hazir="${kacir(kod)}"><img loading="lazy" src="${kacir(hazirKapak(kod))}" alt=""><span class="ad"><b>${kacir(u.ad)}</b><small>${hizmetKapali('/' + kod + '/') ? 'KAPALI · sitede görünmüyor' : hazirFiyatYazi(u) + (s ? ' · ' + liste(gorunenAlbum(s)).length + ' fotoğraf' : '')}</small></span>${b ? `<span class="rozet">${b}</span>` : ''}</button></li>`; }).join('') || '<li class="aciklama-not">Bulunamadı.</li>';
+    kok.querySelectorAll('[data-hazir]').forEach((x) => x.onclick = () => git({ ad: 'hazir', kod: x.dataset.hazir }));
+    kok.querySelectorAll('#hzl img').forEach((im) => im.onerror = () => { im.onerror = null; im.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='; });
+  };
+  kok.innerHTML = `${ustCubuk('Hazır ürünler', '/hazir-urunler/')}
+    <div class="aciklama-not">${H.length} ürün. Fiyatını, rengini, ölçüsünü, fotoğraflarını ve yazılarını değiştirmek ya da ürünü kapatmak için dokunun.</div>
+    <input class="ara" id="hzara" type="search" placeholder="Hazır ürün ara"><ul class="liste" id="hzl"></ul>`;
+  $('#geri').onclick = () => history.back(); $('#hzara').oninput = (e) => ciz2(e.target.value); ciz2(''); yayinCubugu();
+}
+function hazirUrunEkrani(kod) {
+  const sf = sfAlbum(); const g = sf && gorunenAlbum(sf); const u = g && (g.veri.urunler || {})[kod]; if (!u || u.tur !== 'hazir') return git({ ad: 'hazirlar' }, true);
+  const K = siparisKalemleri(sf.veri).filter((x) => x.yol[1] === kod); const s = hazirSayfa(kod); const F = s ? liste(gorunenAlbum(s)) : [];
+  const fotosuz = (u.renkler || []).length > 1 && F.some((f) => f.renk) ? u.renkler.filter((r) => !F.some((f) => f.renk === r)) : [];
+  kok.innerHTML = `${ustCubuk(u.ad, '/' + kod + '/')}
+    <img class="onizleme kart-onizleme" src="${kacir(hazirKapak(kod))}" alt="">
+    ${hizmetDurumKutusu('/' + kod + '/')}
+    <div class="bolum">Fiyat</div>
+    ${K.length ? `<div class="aciklama-not">KDV hariç girilir; altında müşterinin gördüğü KDV dahil tutar yazar. Yurt dışı fiyatı otomatik hesaplanır.</div><ul class="liste">${K.map((k) => fiyatSatiri(sf, g, k)).join('')}</ul>` : `<ul class="liste">${anaSatir('Bu ürünün fiyatı “Diğer fiyatlar” ekranında', 'Açmak için dokunun', 'data-album="fiyatlar"', albumSay('fiyatlar'))}</ul>`}
+    ${(sf.veri.urunler || {})[kod] ? `<ul class="liste kartlar"><li><button class="metin-kart" id="kmpAc"><span class="mk-ad">Kampanya (indirim)</span><span class="mk-deger">${u.kampanya && kmpDurum(u.kampanya) !== 'bitti' ? `%${u.kampanya.oran} · ${gunYaz(u.kampanya.baslangic)} – ${gunYaz(u.kampanya.bitis)}` : 'Kampanya yok · eklemek için dokunun'}</span></button></li></ul>` : ''}
+    <div class="bolum">Fotoğraflar</div>
+    ${fotosuz.length ? `<div class="uyari kucuk-uyari">Fotoğrafı olmayan renk: <b>${kacir(fotosuz.join(', '))}</b>. Müşteri bu rengi seçince fotoğraf değişmez.</div>` : ''}
+    ${s ? `<ul class="liste">${anaSatir('Fotoğraflar', F.length + ' fotoğraf · ekle, sırala, rengini seç, kaldır', `data-album="${kacir(s.id)}"`, D.islemler.filter((i) => i.album === s.id && i.gorsel).length)}</ul>` : ''}
+    <div class="bolum">Seçenekler ve sipariş yazıları</div>
+    <ul class="liste kartlar">${urunMetinAlanlari(kod).filter((x) => yolAl(sf.veri, x.yol) !== undefined).map((x) => alanKarti(sf, g, x)).join('')}</ul>
+    ${s ? `<div class="bolum">Sayfa ve Google</div><ul class="liste">${anaSatir('Sayfa yazıları, sık sorulanlar, Google görünümü', kacir(s.sayfa), 'data-metin', albumSay(s.id))}</ul>` : ''}`;
+  $('#geri').onclick = () => history.back();
+  kok.querySelectorAll('[data-sf]').forEach((x) => x.onclick = () => siparisFiyatDuzenle(JSON.parse(x.dataset.sf)));
+  kok.querySelectorAll('[data-yol]').forEach((x) => x.onclick = () => { const df = yolDef(sf, JSON.parse(x.dataset.yol)); if (df) alanDuzenle(sf, df); });
+  kok.querySelectorAll('[data-album]').forEach((x) => x.onclick = () => git({ ad: 'album', id: x.dataset.album }));
+  kok.querySelectorAll('[data-metin]').forEach((x) => x.onclick = () => git({ ad: 'album', id: s.id, sekme: 'metin' }));
+  if ($('#kmpAc')) $('#kmpAc').onclick = () => kampanyaDuzenle(kod);
+  const im = $('.kart-onizleme'); if (im) im.onerror = () => { im.onerror = null; im.classList.add('yok'); };
+  hizmetDurumOlaylari(); yayinCubugu();
+}
 function urunEkrani(kod) {
   const { an, def, L } = urunKartlari(); const n = L.findIndex((d) => kartKey(d) === kod); const sf = sfAlbum();
+  if (n < 0 && hazirlar().some(([k]) => k === kod)) return git({ ad: 'hazir', kod }, true);
   if (!an || n < 0 || !sf) return git({ ad: 'urunler' }, true);
   const d = L[n]; const sekme = d.tur === 'sayfa' ? 'kart' : (D.ekran.sekme || 'kart');
   const sayfaId = alBul('content/sayfalar/' + (URUN_SAYFASI[kod] || kod) + '.json') ? 'content/sayfalar/' + (URUN_SAYFASI[kod] || kod) + '.json' : 'content/hizmetler/' + kod + '.json';
@@ -1457,6 +1505,7 @@ function albumEkrani(id) {
     <div class="izgara">${L.map((x, n) => !x.gorsel ? '' : `<button class="kare ${x.gizle ? 'soluk' : ''}" data-g="${kacir(x.gorsel)}">
         ${/\.mp4$/i.test(x.gorsel) ? `<video muted playsinline preload="metadata" src="${kacir(resimAdresi(x.gorsel))}"></video>` : `<img loading="lazy" src="${kacir(resimAdresi(x.gorsel))}" alt="">`}
         ${yeniler.has(x.gorsel) ? '<span class="etiket yeni">Yayında değil</span>' : x.gizle ? '<span class="etiket gizli">Gizli</span>' : (x.gorsel === kapak ? '<span class="etiket">Kapak</span>' : (n === 0 && ilkEtiket ? `<span class="etiket">${ilkEtiket}</span>` : ''))}
+        ${x.renk ? `<span class="etiket renk-etiket">${kacir(x.renk)}</span>` : ''}
       </button>`).join('')}</div>
     ${L.length ? '' : '<div class="aciklama-not">Bu sayfada henüz fotoğraf yok. + düğmesiyle ekleyin.</div>'}
     <button class="fab" id="fab" aria-label="Bu sayfaya fotoğraf ekle">+</button>`;
@@ -1470,12 +1519,14 @@ function albumEkrani(id) {
   kok.innerHTML = `<div class="ust"><button class="geri" id="geri" aria-label="Geri">‹</button><h1>${kacir(al.ad)}</h1>
       ${hizmetKapali(al.sayfa) || al.yeni ? '' : `<a class="dugme ust-baglanti" href="${kacir(siteYolu(al.sayfa))}" target="_blank" rel="noopener">Sayfayı aç</a>`}</div>
     ${al.yeni ? `<div class="degisiklik-kutu"><b>Bu sayfa henüz sitede yok.</b> “Yayınla” ile birlikte oluşturulur. ${al.tur === 'vaka' ? 'Metinler sekmesinden ihtiyaç, zorluk ve çözümü yazın; Fotoğraflar sekmesinden kareleri ekleyin.' : (al.tur === 'rehberSayfa' || al.tur === 'semtSayfa') ? 'Metinler sekmesinden bölümleri (ara başlık + yazı) ve sık sorulan soruları yazın; Fotoğraflar sekmesinden fotoğraf ekleyebilirsiniz.' : 'Metinler sekmesinden maddeleri, özellikleri ve sık sorulan soruları yazın; Fotoğraflar sekmesinden fotoğraf ekleyin.'}<button class="dugme tehlike tam ara-bosluk" id="vakaIptal">${al.tur === 'vaka' ? 'Bu yeni vakayı iptal et' : 'Bu yeni sayfayı iptal et'}</button></div>` : ''}
+    ${hazirKod(al) ? `<button class="dugme ekle-dar ara-bosluk" id="hazirGit">Fiyat, renk ve ölçü ayarları ›</button>` : ''}
     ${kaldirilabilirMi(al) && !al.yeni ? hizmetDurumKutusu(al.sayfa) : ''}
     ${sekmeler.length > 1 ? `<div class="sekmeler" role="tablist">${sekmeler.map(([k, ad]) => `<button role="tab" data-sekme="${k}" aria-selected="${k === sekme}" class="${k === sekme ? 'secili' : ''}">${ad}</button>`).join('')}</div>` : ''}
     ${govde}`;
   $('#geri').onclick = () => history.back();
   kok.querySelectorAll('[data-sekme]').forEach((b) => b.onclick = () => { D.ekran = { ...D.ekran, sekme: b.dataset.sekme }; history.replaceState(D.ekran, ''); ciz(); });
   if ($('#fab')) $('#fab').onclick = () => fotoSec(id);
+  if ($('#hazirGit')) $('#hazirGit').onclick = () => git({ ad: 'hazir', kod: hazirKod(al) });
   if ($('#vakaIptal')) $('#vakaIptal').onclick = async () => {
     if (!confirm('Bu yeni sayfa ve içine eklediğiniz her şey taslaktan silinsin mi?')) return;
     // Bu vakaya taşınmış fotoğraflar kaynak sayfalarında kalır.
@@ -1563,6 +1614,14 @@ function hedefSec(F, albumId) {
   doldur(''); $('#hara', p).oninput = (e) => doldur(e.target.value);
 }
 
+// Hazır ürün sayfasının fotoğrafı: hangi renk/ölçü seçilince gösterilsin? (sayfada ilk eşleşen fotoğraf gelir)
+function hazirKod(al) { const m = al && /^content\/sayfalar\/([a-z0-9-]+)\.json$/.exec(al.id || ''); const sf = sfAlbum(); const u = m && sf && (gorunenAlbum(sf).veri.urunler || {})[m[1]]; return u && u.tur === 'hazir' ? m[1] : null; }
+function fotoSecenekHtml(al, x, ek) {
+  const kod = hazirKod(al); if (!kod) return ''; const u = gorunenAlbum(sfAlbum()).veri.urunler[kod];
+  const sec = (k, ad, L, v) => `<label class="alan"><span>${ad}</span><select class="duz" ${ek ? `data-n="${ek.n}" data-k="${k}"` : `id="f_${k}"`}><option value="">Belirtilmedi (hepsi)</option>${v && !L.some(([a]) => a === v) ? `<option value="${kacir(v)}" selected>${kacir(v)} (artık listede yok)</option>` : ''}${L.map(([a, b]) => `<option value="${kacir(a)}" ${a === v ? 'selected' : ''}>${kacir(b)}</option>`).join('')}</select></label>`;
+  return ((u.renkler || []).length > 1 ? sec('renk', 'Hangi renk? (müşteri bu rengi seçince bu fotoğraf gelir)', u.renkler.map((r) => [r, r]), (x || {}).renk) : '')
+    + ((u.olculer || []).length > 1 ? sec('olcu', 'Hangi ölçü? (isteğe bağlı)', u.olculer.map((o) => [o.kod, [o.boy_ad, o.ad].filter(Boolean).join(' · ')]), (x || {}).olcu) : '');
+}
 async function eklemeFormu(F, al) {
   const p = perde(`<h2>Fotoğraflar hazırlanıyor…</h2><div class="ilerleme"><i id="ilr"></i></div><div class="aciklama-not perde-not" id="ilm"></div>`, { kilitli: true });
   const hazir = []; const hatalar = [];
@@ -1582,7 +1641,7 @@ async function eklemeFormu(F, al) {
     <img class="onizleme" src="${h.url}" alt="">
     ${proje ? `<label class="alan"><span>Başlık (firma / proje) — zorunlu</span><input data-n="${n}" data-k="baslik" placeholder="Örn. Antre Gourmet"></label>
                <label class="alan"><span>Ne yapıldı? (isteğe bağlı)</span><input data-n="${n}" data-k="kisa" placeholder="Örn. Cam vitrine folyo kesim yazı"></label>`
-            : `<label class="alan"><span>Fotoğrafta ne var? (isteğe bağlı)</span><input data-n="${n}" data-k="aciklama" placeholder="Örn. Mağaza camına uygulanmış logo sticker"></label>`}
+            : `<label class="alan"><span>Fotoğrafta ne var? (isteğe bağlı)</span><input data-n="${n}" data-k="aciklama" placeholder="Örn. Mağaza camına uygulanmış logo sticker"></label>${fotoSecenekHtml(al, null, { n })}`}
   </div>`;
   const f = perde(`<h2>${kacir(al.ad)}</h2>
     <div class="aciklama-not perde-not">${proje ? 'Her fotoğraf anasayfada bir proje kartı olur.' : 'Kısa bir açıklama Google’da bulunmanıza yardım eder. Boş bırakırsanız sayfa adı kullanılır.'}</div>
@@ -1602,7 +1661,7 @@ async function eklemeFormu(F, al) {
       dosyalar.push([gorsel, h.blob]); onz[gorsel] = h.url;
       const i = { tur: 'ekle', album: al.id, gorsel, taban: al.oid };
       if (proje) { i.baslik = deger(n, 'baslik'); i.kisa = deger(n, 'kisa'); i.alt = [i.baslik, i.kisa].filter(Boolean).join(' — '); }
-      else i.aciklama = deger(n, 'aciklama') || al.ad;
+      else { i.aciklama = deger(n, 'aciklama') || al.ad; for (const k of ['renk', 'olcu']) if (deger(n, k)) i[k] = deger(n, k); }
       yeni.push(i);
     }
     const onceki = D.sonKullanilan;
@@ -1627,7 +1686,7 @@ function fotoDetay(al, gorsel) {
                <label class="alan"><span>Küçük etiket (başlığın üstünde) — hazır seçimlere dokunarak ekleyin, en fazla 3</span><input id="d3" value="${kacir(x.etiket || '')}" placeholder="Örn. Perakende · Cephe"></label>
                <div class="secenekler cipler">${['Cephe', 'Tabela', 'Mağaza', 'Ofis', 'AVM', 'Otel', 'Fuar', 'Cam filmi', 'Araç giydirme'].map((c) => `<button type="button" data-cip="${c}">${c}</button>`).join('')}</div>
                <label class="alan"><span>Karta tıklayınca</span><select class="duz" id="d4"><option value="">Teklif formu açılsın</option>${D.albumler.filter((a) => a.tur === 'vaka').map((a) => `<option value="${kacir(a.sayfa)}" ${a.sayfa === (x.baglanti || '') ? 'selected' : ''}>Vaka sayfası: ${kacir(a.ad)}</option>`).join('')}</select></label>`
-            : `<label class="alan"><span>Fotoğrafta ne var?</span><input id="d1" value="${kacir(x.aciklama)}"></label>`}
+            : `<label class="alan"><span>Fotoğrafta ne var?</span><input id="d1" value="${kacir(x.aciklama)}"></label>${fotoSecenekHtml(al, x)}`}
     <div class="dugmeler">
       <button class="dugme tam" id="kaydet">Yazıyı kaydet</button>
       <button class="dugme tam" id="basa" ${n === 0 ? 'disabled' : ''}>${al.tur === 'sayfa' ? 'Ana fotoğraf yap (en üste)' : 'En başa al'}</button>
@@ -1644,7 +1703,7 @@ function fotoDetay(al, gorsel) {
     p.remove(); if (mesaj) bildir(mesaj); ciz();
   };
   p.querySelectorAll('[data-cip]').forEach((b) => b.onclick = () => { const e = $('#d3', p); const L = e.value.split('·').map((t) => t.trim()).filter(Boolean); if (!L.includes(b.dataset.cip)) L.push(b.dataset.cip); e.value = L.slice(-3).join(' · '); });
-  $('#kaydet', p).onclick = () => proje ? ekle({ tur: 'duzenle', baslik: $('#d1', p).value.trim(), kisa: $('#d2', p).value.trim(), etiket: $('#d3', p).value.trim().slice(0, 60), baglanti: $('#d4', p).value }, 'Kaydedildi') : ekle({ tur: 'duzenle', aciklama: $('#d1', p).value.trim() }, 'Kaydedildi');
+  $('#kaydet', p).onclick = () => proje ? ekle({ tur: 'duzenle', baslik: $('#d1', p).value.trim(), kisa: $('#d2', p).value.trim(), etiket: $('#d3', p).value.trim().slice(0, 60), baglanti: $('#d4', p).value }, 'Kaydedildi') : ekle({ tur: 'duzenle', aciklama: $('#d1', p).value.trim(), ...($('#f_renk', p) ? { renk: $('#f_renk', p).value } : {}), ...($('#f_olcu', p) ? { olcu: $('#f_olcu', p).value } : {}) }, 'Kaydedildi');
   $('#basa', p).onclick = () => ekle({ tur: 'basa' });
   $('#sol', p).onclick = () => ekle({ tur: 'tasi', yon: -1 });
   $('#sag', p).onclick = () => ekle({ tur: 'tasi', yon: 1 });
@@ -1876,7 +1935,23 @@ function urunMetinAlanlari(kod) {
     { yol: y('aciklama'), ad: 'Kısa tanıtım yazısı', tip: 'paragraf' },
     { yol: y('chips'), ad: 'Başlığın altındaki kısa etiketler', tip: 'liste', oge: 'metin', ogeAd: 'Etiket' },
     { yol: y('bilgi'), ad: 'Bilgi maddeleri (başlık + açıklama)', tip: 'liste', oge: 'cift', ogeAd: 'Madde', alanlar: [['b', 'Başlık'], ['m', 'Açıklama']] },
+    ...hazirAlanlari(kod),
   ];
+}
+// Hazır ürünün seçenekleri: ölçü yazısı, renkler, ölçü adları, en fazla adet (fiyatlar siparisKalemleri'nde).
+function hazirAlanlari(kod) {
+  const sf = sfAlbum(); const u = sf && ((gorunenAlbum(sf).veri.urunler || {})[kod]); if (!u || u.tur !== 'hazir') return [];
+  const y = (...p) => ['urunler', kod, ...p]; const L = [];
+  if (u.olcu !== undefined) L.push({ yol: y('olcu'), ad: 'Ölçü satırı', tip: 'satir', zorunlu: true, ipucu: 'Ürün kartında ve özellikler tablosunda görünür. Örn. 60×80 cm, 5 kg' });
+  if (Array.isArray(u.renkler)) L.push({ yol: y('renkler'), ad: 'Renk seçenekleri', tip: 'liste', oge: 'metin', ogeAd: 'Renk', enAz: 1, ipucu: 'Müşterinin seçtiği renkler, bu sırayla. Yeni renk ekleyince ya da adını değiştirince o rengin fotoğrafını açıp “Hangi renk?” seçimini yapın.' });
+  if (Array.isArray(u.renk_filtre)) L.push({ yol: y('renk_filtre'), ad: 'Hazır ürünler sayfasındaki renk süzgeci', tip: 'liste', oge: 'metin', ogeAd: 'Renk', enAz: 1 });
+  (u.olculer || []).forEach((o, i) => {
+    L.push({ yol: y('olculer', i, 'ad'), ad: `${i + 1}. ölçü`, tip: 'satir', zorunlu: true });
+    if (o.boy_ad !== undefined) L.push({ yol: y('olculer', i, 'boy_ad'), ad: `${i + 1}. ölçünün adı`, tip: 'satir', zorunlu: true });
+    if (Array.isArray(o.renkler)) L.push({ yol: y('olculer', i, 'renkler'), ad: `${i + 1}. ölçüde olan renkler (${o.ad})`, tip: 'liste', oge: 'metin', ogeAd: 'Renk', enAz: 1, ipucu: 'Bu ölçüde yalnız burada yazan renkler seçilebilir. Adları “Renk seçenekleri” listesindekiyle aynı yazın.' });
+  });
+  if (typeof u.max_adet === 'number') L.push({ yol: y('max_adet'), ad: 'Bir siparişte en fazla adet', tip: 'sayi', aralik: [1, 500], ipucu: 'Bundan fazlası teklifle fiyatlandırılır.' });
+  return L;
 }
 const SEO_ALANLARI = [
   { yol: ['seo_baslik'], ad: 'Google başlığı', tip: 'satir', zorunlu: true, seo: 'baslik', ipucu: 'Google sonuçlarında mavi görünen başlık. Önerilen: 30–60 karakter.' },
@@ -2698,6 +2773,7 @@ function birimFiyatlar(u) {
   (u.paketler || []).forEach((m) => ['tek', 'cift'].forEach((t) => { if (typeof m[t] === 'number') F['p:' + m.adet + ':' + t] = m[t]; }));
   if (typeof u.metre_fiyat === 'number') F.metre = u.metre_fiyat;
   if (u.tabaka && typeof u.tabaka.fiyat === 'number') F.tabaka = u.tabaka.fiyat;
+  if (u.tur === 'hazir') { if ((u.olculer || []).length) u.olculer.forEach((o) => { if (typeof o.birim === 'number' && !o.kampanya_disi) F['o:' + o.kod] = o.birim; }); else if (typeof u.birim === 'number') F.birim = u.birim; }
   return F;
 }
 function enDusukBirim(u) { const v = Object.values(birimFiyatlar(u)); return v.length ? Math.min(...v) : null; }
@@ -2848,6 +2924,7 @@ function topluFiyat() {
 // ---------- sipariş fiyatları (siparis/src/fiyatlar.json) ----------
 // Hesaplayıcıların kullandığı bütün fiyatlar. Yapı değiştirilemez; yalnızca fiyat sayıları değişir.
 const URUN_ADI = { 'foreks-baski': 'Foreks Baskı', 'fotoblok-baski': 'Fotoblok Baskı' };
+const hazirFiyatiBaskaYerde = (u) => (u.olculer || []).some((o) => o.fiyat_dahil);
 function siparisKalemleri(V) {
   const K = [];
   const ekle = (yol, urun, ad, birim, tip = 'tl') => K.push({ yol, urun, ad, birim, tip });
@@ -2865,13 +2942,18 @@ function siparisKalemleri(V) {
     if (u.tabaka && typeof u.tabaka.fiyat === 'number') ekle(y('tabaka', 'fiyat'), ad, u.tabaka.en + ' × ' + u.tabaka.boy + ' cm tabaka', 'tabaka');
     if (u.kusgozu && typeof u.kusgozu.fiyat === 'number') ekle(y('kusgozu', 'fiyat'), ad, 'Kuşgözü', 'adet');
     if (u.cerceve) (u.cerceve.olculer || []).forEach((o, i) => Object.keys(o.fiyat || {}).forEach((r) => ekle(y('cerceve', 'olculer', i, 'fiyat', r), ad, 'Çerçeve ' + o.ad + ', ' + (r === 'mese' ? 'meşe' : r), 'adet')));
+    // Hazır ürünler (levha, tabela, pano): ölçü başına ya da tek fiyat. Takvimin fiyatı “Diğer fiyatlar”dan gelir.
+    if (u.tur === 'hazir' && !hazirFiyatiBaskaYerde(u)) {
+      if ((u.olculer || []).length) u.olculer.forEach((o, i) => { if (typeof o.birim === 'number') ekle(y('olculer', i, 'birim'), ad, [o.boy_ad, o.ad].filter(Boolean).join(' · '), 'adet'); });
+      else if (typeof u.birim === 'number') ekle(y('birim'), ad, 'Fiyat', /set/i.test(ad) ? 'set' : 'adet');
+    }
     if (u.laminasyon && typeof u.laminasyon.carpan === 'number') ekle(y('laminasyon', 'carpan'), ad, 'Laminasyon ek ücreti', 'baskı fiyatına eklenir · çarpan olarak girilir (örn. 1,75 = %75)', 'carpan');
   }
   return K;
 }
 const sfAlbum = () => D.albumler.find((a) => a.id === 'siparisFiyat');
 const sfYaz = (k, v) => k.tip === 'm2' ? String(v).replace('.', ',') + ' m²' : k.tip === 'carpan' ? (k.yol.includes('laminasyon') ? '+ %' + Math.round((v - 1) * 100) + ' (× ' + String(v).replace('.', ',') + ')' : '× ' + String(v).replace('.', ',')) : tl(v);
-const sfAralik = (k) => k.yol[1] === 'kargo_max_m2' ? [1, 1000] : k.yol[1] === 'yurtdisi_carpan' ? [1, 3] : k.tip === 'carpan' ? [1, 4] : k.yol[1] === 'kargo_ucretsiz_esik' ? [0, 200000] : k.yol[1] === 'kargo_ucreti' ? [0, 5000] : k.yol[1] === 'asgari_baski' ? [0, 20000] : k.birim === 'adet' && k.ad === 'Kuşgözü' ? [1, 1000] : [50, 60000];
+const sfAralik = (k) => k.yol[1] === 'kargo_max_m2' ? [1, 1000] : k.yol[1] === 'yurtdisi_carpan' ? [1, 3] : k.tip === 'carpan' ? [1, 4] : k.yol[1] === 'kargo_ucretsiz_esik' ? [0, 200000] : k.yol[1] === 'kargo_ucreti' ? [0, 5000] : k.yol[1] === 'asgari_baski' ? [0, 20000] : k.birim === 'adet' && k.ad === 'Kuşgözü' ? [1, 1000] : k.yol[k.yol.length - 1] === 'birim' ? [500, 200000] : [50, 60000];
 function siparisFiyatEkrani() {
   const al = sfAlbum(); if (!al) return git({ ad: 'ana' }, true);
   const g = gorunenAlbum(al); const K = siparisKalemleri(al.veri);
@@ -3440,7 +3522,7 @@ function cevrilecekYazilar(dosyalar) {
       continue;
     }
     if (i.album === 'siparisFiyat') { // yalnız müşterinin gördüğü yazı alanları
-      const al2 = (v, k) => (Array.isArray(v) ? v.flatMap((x) => al2(x, k)) : v && typeof v === 'object' ? Object.entries(v).flatMap(([kk, x]) => al2(x, kk)) : typeof v === 'string' && ['ad', 'aciklama', 'chips', 'b', 'm', 'not', 'uyari', 'malzeme_baslik', 'kargo_metni', 'ozel_mesaj', 'lamNot', 'mesaj'].includes(k) ? [v] : []);
+      const al2 = (v, k) => (Array.isArray(v) ? v.flatMap((x) => al2(x, k)) : v && typeof v === 'object' ? Object.entries(v).flatMap(([kk, x]) => al2(x, kk)) : typeof v === 'string' && ['ad', 'aciklama', 'chips', 'b', 'm', 'not', 'uyari', 'malzeme_baslik', 'kargo_metni', 'ozel_mesaj', 'lamNot', 'mesaj', 'renkler', 'renk_filtre', 'olcu', 'boy_ad'].includes(k) ? [v] : []);
       const eski = new Set(al2(i.eski, i.yol[i.yol.length - 1])); for (const t of al2(i.yeni, i.yol[i.yol.length - 1])) if (!eski.has(t)) S.add(t);
       if (i.yol.length === 2 && i.yeni && i.yeni.ad) S.add(i.yeni.ad + ' — Sipariş | IstanbulPrintLab');
       continue;
@@ -4488,6 +4570,9 @@ function gvAyarlar() {
   if (y === '/') { S.push(['sira', 'Bölümlerin sırası ve gizleme', 'Hangi bölüm önce gelsin, hangisi görünmesin']); S.push(['kampanya', 'Yılbaşı kampanyası', hizmetKapali('/yilbasi-ayakli-fotoblok/') ? 'Şu an KAPALI · açmak için dokunun' : 'Şu an AÇIK · bandı ve kampanya sayfasını kapatabilirsiniz']); S.push(['hero', 'En üstteki video / fotoğraf', 'Başlığın yanındaki video ya da fotoğraf']); }
   const ud = (gorunenAlbum(alBul('anasayfa') || { veri: {} }).veri.urun_dugmeleri || []).find((x) => x.yol === y);
   if (ud) S.push(['urun', 'Fiyatlar ve fiyat hesaplayıcı', 'Birim fiyatlar, malzemeler, hesaplayıcıdaki yazılar']);
+  const hzKod = (hazirlar().find(([k2]) => y === '/' + k2 + '/') || [])[0];
+  if (hzKod) S.unshift(['hazir', 'Bu ürünün ayarları', 'Fiyat, kampanya, renk, ölçü, fotoğraflar, aç/kapat']);
+  if (hazirlar().length) S.push(['hazirlar', 'Hazır ürünler', hazirlar().length + ' ürün · hepsinin fiyatı, rengi, fotoğrafı']);
   S.push(['menu', 'Üst menü', 'Bağlantılar, sırası ve adresleri']);
   S.push(['alt', 'Alt kısım', 'İletişim bilgileri ve alt bağlantılar']);
   if (hizmet) S.push(['liste', 'Bu sayfadaki tüm alanlar (liste halinde)', 'Fotoğraflar, maddeler, sık sorulanlar, sayfayı kapatma']);
@@ -4536,6 +4621,8 @@ function gvAyarlar() {
     if (a === 'yeniSemt') return yeniBilgiEkrani('semt');
     if (a === 'kaldir') return hizmetDurumDegistir(y, !hizmetKapali(y));
     if (a === 'urun') return git({ ad: 'urun', kod: ud.kod, sekme: 'fiyat' });
+    if (a === 'hazir') return git({ ad: 'hazir', kod: hzKod });
+    if (a === 'hazirlar') return git({ ad: 'hazirlar' });
     if (a === 'liste') return git({ ad: 'album', id: (hizmet || jsonAl || hal).id });
   });
 }
