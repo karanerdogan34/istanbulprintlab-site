@@ -2641,7 +2641,7 @@
    ],
    "icerik": false,
    "max_adet": 20,
-   "aciklama": "Tezgâh, kasa ve raf üstünde fiyat, ürün adı ya da kısa not göstermek için küçük alüminyum kart tutucular. Kartı elle yazar, tutucunun önüne geçirirsiniz.",
+   "aciklama": "Tezgâh, kasa ve raf üstünde fiyat, ürün adı ya da kısa not göstermek için küçük metal kart tutucular. Kartı elle yazar, tutucunun önüne geçirirsiniz.",
    "chips": [
     "12 tutucu + 100 kart",
     "9×6 cm",
@@ -2650,7 +2650,11 @@
    "bilgi": [
     {
      "b": "Sette ne var?",
-     "m": "12 alüminyum kart tutucu ve 100 adet yazılabilir kart. Kartlar bitince yenisini basabiliriz."
+     "m": "12 kart tutucu ve 100 adet yazılabilir kart. Kartlar bitince yenisini basabiliriz."
+    },
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Siyah tutucular toz boyalı alüminyum, pirinç tutucular gerçek pirinçtir."
     },
     {
      "b": "Baskılı kart isteriz",
