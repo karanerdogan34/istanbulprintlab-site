@@ -2700,7 +2700,7 @@
    "tur": "hazir",
    "grup": "masa",
    "birim": 14350,
-   "olcu": "Her numara 10 cm yükseklik, 5 cm genişlik; 1–20 arası, iki yüzü de numaralı",
+   "olcu": "Her numara 17,4 cm yükseklik, 5 cm genişlik, 5,9 cm derinlik; 1–20 arası, iki yüzü de numaralı",
    "renkler": [
     "Siyah",
     "Pirinç"
@@ -2714,6 +2714,10 @@
     "3 iş günü içinde kargoda"
    ],
    "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Eloksallı alüminyum; ıslansa da paslanmaz. Kullanılmadığında üst üste tek sıra istiflenir. Nemli bezle silin, aşındırıcı temizleyici kullanmayın. Kadıköy'deki atölyemizde hazırlanır."
+    },
     {
      "b": "Neden iki yüzü de numaralı?",
      "m": "Masanın hangi tarafından bakılırsa bakılsın numara okunur; personel ve müşteri için aynı."
