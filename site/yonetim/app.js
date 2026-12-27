@@ -1274,7 +1274,7 @@ const hazirlar = () => {
   return Object.entries(V.urunler || {}).filter(([, u]) => u.tur === 'hazir').map((x, n) => [x, n]).sort((a, b) => no(a[0][0]) - no(b[0][0]) || a[1] - b[1]).map(([x]) => x);
 };
 const HAZIR_SIRA = { yol: ['hazir_sira'], ad: 'Hazır ürünlerin sırası', tip: 'yapi' };
-const HAZIR_GRUPLAR = { yonlendirme: ['Yönlendirme levhaları', 'Yönlendirme levhası'], bayrak: ['Bayrak tabelalar', 'Bayrak tabela'], isikli: ['Işıklı bayrak tabelalar', 'Işıklı bayrak tabela'], kaldirim: ['Kaldırım tabelaları', 'Kaldırım tabelası'], masa: ['Masaüstü ve kapı tabelaları', 'Masaüstü tabela'], pano: ['Harf ve afiş panoları', 'Duvar panosu'] }; // build.py HAZIR_GRUP ile aynı
+const HAZIR_GRUPLAR = { yonlendirme: ['Yönlendirme levhaları', 'Yönlendirme levhası'], bayrak: ['Bayrak tabelalar', 'Bayrak tabela'], isikli: ['Işıklı bayrak tabelalar', 'Işıklı bayrak tabela'], kaldirim: ['Kaldırım tabelaları', 'Kaldırım tabelası'], vitrin: ['Teşhir vitrinleri', 'Teşhir vitrini'], masa: ['Masaüstü ve kapı tabelaları', 'Masaüstü tabela'], pano: ['Harf ve afiş panoları', 'Duvar panosu'] }; // build.py HAZIR_GRUP ile aynı
 const grupAdi = (g) => (HAZIR_GRUPLAR[g] || [g === 'takvim' ? 'Takvim' : 'Grup yok'])[0];
 // Müşteriye baskı için ne sorulsun? (siparis/src/icerik.py → TIP)
 const HAZIR_BASKI = [['', 'Baskı yok (müşteri yalnız renk ve ölçü seçer)'], ['magaza', 'Logo ve işletme adı'], ['yon-kare', 'Yönlendirme yazısı ya da sembol (WC, çıkış, oda no…)'], ['magaza-dikey', 'Logo ya da dikey yazı'], ['kaldirim', 'İki yüzüne tasarım, logo ya da yazı']];
@@ -2116,6 +2116,8 @@ function hazirAlanlari(kod) {
     if (o.boy_ad !== undefined) L.push({ yol: y('olculer', i, 'boy_ad'), ad: `${i + 1}. ölçünün adı`, tip: 'satir', zorunlu: true });
     if (Array.isArray(o.renkler)) L.push({ yol: y('olculer', i, 'renkler'), ad: `${i + 1}. ölçüde olan renkler (${o.ad})`, tip: 'liste', oge: 'metin', ogeAd: 'Renk', enAz: 1, ipucu: 'Bu ölçüde yalnız burada yazan renkler seçilebilir. Adları “Renk seçenekleri” listesindekiyle aynı yazın.' });
   });
+  if (typeof u.fiyat_notu === 'string') L.push({ yol: y('fiyat_notu'), ad: 'Fiyatın altındaki not', tip: 'paragraf', ipucu: 'Müşterinin satın almadan bilmesi gereken kısa bilgi. Boş bırakırsanız görünmez.' });
+  if (typeof u.sure === 'number') L.push({ yol: y('sure'), ad: 'Hazırlanma süresi (iş günü)', tip: 'sayi', aralik: [5, 20], ipucu: '5–20 iş günü. Ürün sayfasındaki teslim yazıları ve Google açıklaması bu süreyi gösterir. Soru-cevaplarda geçen süreyi ayrıca “Metinler”den değiştirin.' });
   if (typeof u.max_adet === 'number') L.push({ yol: y('max_adet'), ad: 'Bir siparişte en fazla adet', tip: 'sayi', aralik: [1, 500], ipucu: 'Bundan fazlası teklifle fiyatlandırılır.' });
   return L;
 }

@@ -3071,6 +3071,281 @@
     "baslangic": "2026-12-25",
     "bitis": "2026-12-31"
    }
+  },
+  "uc-katli-teshir-vitrini": {
+   "ad": "Üç katlı teşhir vitrini",
+   "tur": "hazir",
+   "grup": "vitrin",
+   "birim": 43200,
+   "olcu": "42, 68 ya da 98 cm genişlik; 60 cm yükseklik, 38 cm derinlik",
+   "renkler": [
+    "Siyah"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "olculer": [
+    {
+     "kod": "g42",
+     "ad": "42 cm genişlik",
+     "birim": 43200
+    },
+    {
+     "kod": "g68",
+     "ad": "68 cm genişlik",
+     "birim": 48300
+    },
+    {
+     "kod": "g98",
+     "ad": "98 cm genişlik",
+     "birim": 56550
+    }
+   ],
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Kurabiye, kek ve ekmeği üç katta gösteren tezgâh üstü vitrin. Şeffaf yüzleri ürünü tozdan korur, müşteri içindekini rahatça görür.",
+   "fiyat_notu": "Fotoğraf örnek boyu gösterir; vitrin seçtiğiniz genişlikte hazırlanır. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "42, 68 ve 98 cm",
+    "Teşhir vitrini",
+    "7 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum çerçeve, şeffaf akrilik paneller, pirinç renkli kulplar. Katların arası 17 cm; her kat en fazla 8 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Soğutmalı mı?",
+     "m": "Hayır. Oda sıcaklığında bekleyen kek, kurabiye ve ekmek gibi ürünler içindir; soğutma ya da ısıtma yapmaz."
+    },
+    {
+     "b": "İçine sıcak ürün konur mu?",
+     "m": "Hayır. Akrilik paneller ısıdan etkilenebilir; ürünü soğuduktan sonra yerleştirin."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Yumuşak mikrofiber bezle silin. Akriliği çizebilecek sert bez ve aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "tek-katli-teshir-vitrini": {
+   "ad": "Tek katlı teşhir vitrini",
+   "tur": "hazir",
+   "grup": "vitrin",
+   "birim": 17500,
+   "olcu": "42, 68 ya da 98 cm genişlik; 26 cm yükseklik, 38 cm derinlik",
+   "renkler": [
+    "Pirinç"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "olculer": [
+    {
+     "kod": "g42",
+     "ad": "42 cm genişlik",
+     "birim": 17500
+    },
+    {
+     "kod": "g68",
+     "ad": "68 cm genişlik",
+     "birim": 21600
+    },
+    {
+     "kod": "g98",
+     "ad": "98 cm genişlik",
+     "birim": 26750
+    }
+   ],
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Kek, kurabiye ve kruvasanı tezgâhta düzenli gösteren alçak vitrin. Şeffaf yüzleri ürünü tozdan korur, arka kapağından kolayca servis yaparsınız.",
+   "fiyat_notu": "Fotoğraf örnek boyu gösterir; vitrin seçtiğiniz genişlikte hazırlanır. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "42, 68 ve 98 cm",
+    "Teşhir vitrini",
+    "7 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Pirinç renkli alüminyum çerçeve, şeffaf akrilik paneller. 42 cm boyun kapağı yukarı açılır; 68 ve 98 cm boyların kapağı sürgülüdür. En fazla 8 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Soğutmalı mı?",
+     "m": "Hayır. Oda sıcaklığında bekleyen kek, kurabiye ve ekmek gibi ürünler içindir; soğutma ya da ısıtma yapmaz."
+    },
+    {
+     "b": "İçine sıcak ürün konur mu?",
+     "m": "Hayır. Akrilik paneller ısıdan etkilenebilir; ürünü soğuduktan sonra yerleştirin."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Yumuşak mikrofiber bezle silin. Akriliği çizebilecek sert bez ve aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "ahsap-teshir-vitrini": {
+   "ad": "Ahşap çerçeveli cam vitrin",
+   "tur": "hazir",
+   "grup": "vitrin",
+   "birim": 117200,
+   "olcu": "122 cm genişlik, 62 cm yükseklik, 62 cm derinlik",
+   "renkler": [
+    "Ceviz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Fırın, kafe ve pastaneler için büyük boy tezgâh üstü cam vitrin. Ahşap çerçevesi sıcak bir görünüm verir, raflarının yüksekliğini siz ayarlarsınız.",
+   "fiyat_notu": "İki cam raf birlikte gelir; fotoğrafta tek raf takılıdır. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "122×62×62 cm",
+    "Teşhir vitrini",
+    "7 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Ceviz renkli meşe çerçeve, temperli cam paneller ve cam raflar. Rafların yüksekliği 7 kademede ayarlanır; her raf en fazla 12 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kaç rafı var?",
+     "m": "İki cam raf birlikte gelir; tabanla birlikte üç kat kullanırsınız. Fotoğraftaki vitrinde tek raf takılıdır."
+    },
+    {
+     "b": "Soğutmalı mı?",
+     "m": "Hayır. Oda sıcaklığında bekleyen kek, kurabiye ve ekmek gibi ürünler içindir; soğutma ya da ısıtma yapmaz."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Camları normal cam temizleyiciyle silebilirsiniz. Kapaklar yerinden çıkar, içini rahatça temizlersiniz."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "delikli-ahsap-raf-panosu": {
+   "ad": "Delikli ahşap raf panosu",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 16450,
+   "olcu": "80×80 cm pano, 1,8 cm kalınlık",
+   "renkler": [
+    "Doğal ahşap"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "olculer": [
+    {
+     "kod": "std",
+     "ad": "2 raf, 8 çubuk",
+     "birim": 16450
+    },
+    {
+     "kod": "cift",
+     "ad": "4 raf, 16 çubuk",
+     "birim": 20550
+    }
+   ],
+   "aciklama": "Raflarının yerini istediğiniz zaman değiştirdiğiniz ahşap duvar panosu. Çubukları deliklere takar, rafları üstüne koyarsınız; mağaza, kafe ve ev için.",
+   "fiyat_notu": "Fiyat bir pano ve seçtiğiniz raf takımı içindir; fotoğrafta iki pano yan yana asılıdır.",
+   "chips": [
+    "80×80 cm",
+    "Duvar panosu",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Huş kontrplak pano ve raflar, ahşap çubuklar. Küçük raf 33,6×18 cm, büyük raf 60,3×18 cm, çubuk 20 cm; her raf en fazla 5 kg taşır. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kutudan ne çıkar?",
+     "m": "2 raflı takımda 1 pano, 1 küçük raf, 1 büyük raf ve 8 çubuk; 4 raflı takımda 1 pano, 2 küçük raf, 2 büyük raf ve 16 çubuk vardır. Fotoğrafta iki pano yan yana asılıdır."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Evet, duvara vidalanır. Vida ve dübel yerinizin duvar tipine göre seçilmelidir; alçıpan duvarda uygun dübel kullanın."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kaldirim-tabelasi-agirlik-torbasi": {
+   "ad": "Kaldırım tabelası ağırlık torbası — 2’li set",
+   "tur": "hazir",
+   "grup": "kaldirim",
+   "birim": 2050,
+   "olcu": "40×30 cm",
+   "renkler": [
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "kargo_hep_ucretsiz": true,
+   "aciklama": "Rüzgârlı günde kaldırım tabelasını yerinde tutan torba. İçine kum doldurur, tabelanın alt çubuğuna oturtursunuz.",
+   "fiyat_notu": "2 boş torba gönderilir. Kum ve tabela fiyata dahil değildir.",
+   "chips": [
+    "40×30 cm",
+    "Kaldırım tabelası",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Kalın kumaştan dikilmiş 2 torba. Dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Torbalar dolu mu gelir?",
+     "m": "Hayır, boş gelir; kumu siz doldurursunuz. Tabela fiyata dahil değildir."
+    },
+    {
+     "b": "Hangi tabelalarla kullanılır?",
+     "m": "Alt çubuğu olan A tipi kaldırım tabelalarıyla kullanılır. Emin değilseniz tabelanızın fotoğrafını WhatsApp’tan gönderin."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
   }
  }
 }

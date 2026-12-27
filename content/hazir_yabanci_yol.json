@@ -46,6 +46,11 @@
   "buyuk-masaustu-bilgi-tenti": "large-table-talker-tents",
   "fiyat-etiketi-seti": "pricing-sign-set",
   "urun-etiketi-seti": "magnetic-counter-signs",
-  "kucuk-kagit-rulo-askisi": "small-paper-roll-holder"
+  "kucuk-kagit-rulo-askisi": "small-paper-roll-holder",
+  "uc-katli-teshir-vitrini": "three-tier-display-case",
+  "tek-katli-teshir-vitrini": "countertop-display-case",
+  "ahsap-teshir-vitrini": "wooden-glass-display-case",
+  "delikli-ahsap-raf-panosu": "wooden-pegboard-shelf",
+  "kaldirim-tabelasi-agirlik-torbasi": "sidewalk-sign-sandbags"
  }
 }

@@ -650,6 +650,66 @@
    "usd": 340,
    "fiyat_tl": 17450,
    "gw": "rectangle-menu-display"
+  },
+  {
+   "grup": "vitrin",
+   "slug": "uc-katli-teshir-vitrini",
+   "ad": "Üç katlı teşhir vitrini",
+   "olcu": "42, 68 ya da 98 cm genişlik; 60 cm yükseklik, 38 cm derinlik",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 840,
+   "fiyat_tl": 43200,
+   "gw": "3-tier-display"
+  },
+  {
+   "grup": "vitrin",
+   "slug": "tek-katli-teshir-vitrini",
+   "ad": "Tek katlı teşhir vitrini",
+   "olcu": "42, 68 ya da 98 cm genişlik; 26 cm yükseklik, 38 cm derinlik",
+   "renkler": [
+    "Pirinç"
+   ],
+   "usd": 340,
+   "fiyat_tl": 17500,
+   "gw": "bakery-display-case"
+  },
+  {
+   "grup": "vitrin",
+   "slug": "ahsap-teshir-vitrini",
+   "ad": "Ahşap çerçeveli cam vitrin",
+   "olcu": "122 cm genişlik, 62 cm yükseklik, 62 cm derinlik",
+   "renkler": [
+    "Ceviz"
+   ],
+   "usd": 2280,
+   "fiyat_tl": 117200,
+   "gw": "wooden-bakery-display-case"
+  },
+  {
+   "grup": "pano",
+   "slug": "delikli-ahsap-raf-panosu",
+   "ad": "Delikli ahşap raf panosu",
+   "olcu": "80×80 cm pano, 1,8 cm kalınlık",
+   "renkler": [
+    "Doğal ahşap"
+   ],
+   "usd": 320,
+   "fiyat_tl": 16450,
+   "gw": "wooden-pegboard-with-wooden-pegs"
+  },
+  {
+   "grup": "kaldirim",
+   "slug": "kaldirim-tabelasi-agirlik-torbasi",
+   "ad": "Kaldırım tabelası ağırlık torbası — 2’li set",
+   "olcu": "40×30 cm",
+   "renkler": [
+    "Beyaz"
+   ],
+   "usd": 40,
+   "fiyat_tl": 2050,
+   "gw": "sandbag-for-a-frame-signs"
   }
  ]
 }
