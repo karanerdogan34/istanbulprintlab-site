@@ -177,7 +177,7 @@ def _hazir_basliklar(C, dil):
     if not os.path.exists('siparis/src/fiyatlar.json'):
         return
     for u in json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler'].values():
-        ad = C.get(u.get('ad')) if u.get('tur') == 'hazir' else None
+        ad = C.get(u.get('ad')) if u.get('tur') == 'hazir' and not u.get('kendi_sayfasi') else None
         if not ad:
             continue
         nokta = '۔ ' if dil == 'ur' else '. '
