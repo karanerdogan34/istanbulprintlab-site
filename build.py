@@ -1551,6 +1551,8 @@ def main():
             h2 = h.replace('class="main" data-ipl="yazi|[&quot;Fiyatı hesapla&quot;]">Fiyatı hesapla</a>', 'class="main" data-ipl="yazi|[&quot;Sipariş ver&quot;]">Sipariş ver</a>')
             if h2 != h:
                 open(yol, 'w', encoding='utf-8').write(h2)
+    import set_birim
+    print('Fiyatı "/ set" yazılan sayfa:', set_birim.uygula(DIST, js('siparis/src/fiyatlar.json')['urunler']))
     import meta_kirp
     print('Arama motoru sınırına kırpılan (başlık, açıklama):', meta_kirp.uygula(DIST))
     print('Paylaşım görseli (logo):', paylasim_gorseli())
