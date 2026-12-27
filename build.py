@@ -299,8 +299,8 @@ def tum_urunler():
     return len(kartlar)
 
 
-HAZIR_GRUP = {'yonlendirme': 'Yönlendirme levhaları', 'bayrak': 'Bayrak tabelalar', 'isikli': 'Işıklı bayrak tabelalar', 'kaldirim': 'Kaldırım tabelaları', 'vitrin': 'Teşhir vitrinleri', 'masa': 'Masaüstü ve kapı tabelaları', 'pano': 'Harf ve afiş panoları', 'takvim': 'Takvim'}
-HAZIR_GRUP_TEKIL = {'yonlendirme': 'Yönlendirme levhası', 'bayrak': 'Bayrak tabela', 'isikli': 'Işıklı bayrak tabela', 'kaldirim': 'Kaldırım tabelası', 'vitrin': 'Teşhir vitrini', 'masa': 'Masaüstü tabela', 'pano': 'Duvar panosu'}
+HAZIR_GRUP = {'yonlendirme': 'Yönlendirme levhaları', 'bayrak': 'Bayrak tabelalar', 'isikli': 'Işıklı bayrak tabelalar', 'kaldirim': 'Kaldırım tabelaları', 'vitrin': 'Teşhir vitrinleri', 'masa': 'Masaüstü ve kapı tabelaları', 'pano': 'Harf ve afiş panoları', 'mobilya': 'Kafe ve ev mobilyaları', 'yedek': 'Yedek parça ve aksesuarlar', 'takvim': 'Takvim'}
+HAZIR_GRUP_TEKIL = {'yonlendirme': 'Yönlendirme levhası', 'bayrak': 'Bayrak tabela', 'isikli': 'Işıklı bayrak tabela', 'kaldirim': 'Kaldırım tabelası', 'vitrin': 'Teşhir vitrini', 'masa': 'Masaüstü tabela', 'pano': 'Duvar panosu', 'mobilya': 'Kafe ve ev mobilyası', 'yedek': 'Yedek parça'}
 
 
 def hazir_sure(u, nerede):
@@ -406,11 +406,11 @@ def hazir_koleksiyon():
         kartlar.append(K.kart(*x[:8], et, baslayan=False))
     filtre = [('grup', 'Ürün', [(k, v) for k, v in HAZIR_GRUP.items()]), ('renk', 'Renk', sorted(renkler.items(), key=lambda x: x[1]))]
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Hazır ürünler</div>\n' + K.sayfa(
-        'Hazır ürünler', 'Yönlendirme levhaları, bayrak ve kaldırım tabelaları, masaüstü ürünler, menü panoları, teşhir vitrinleri ve 2027 takvimi. Rengi seçin, kartla ödeyin; çoğu ürün 3 iş günü içinde kargoda.',
+        'Hazır ürünler', 'Yönlendirme levhaları, bayrak ve kaldırım tabelaları, masaüstü ürünler, menü panoları, teşhir vitrinleri, kafe mobilyaları ve 2027 takvimi. Rengi seçin, kartla ödeyin; çoğu ürün 3 iş günü içinde kargoda.',
         kartlar, '', [('Hazır ürünlerde fiyatlara KDV dahil mi?', 'Fiyatlar KDV hariçtir; KDV sepette eklenir.'),
                       ('Üzerine kendi logomuzu bastırabilir miyiz?', 'Evet. Sipariş sırasında “Kendi logonuz / tasarımınız” seçeneğini seçip logonuzu yükleyin. Baskıdan önce kontrol ederiz.'),
-                      ('Ne zaman kargoya verilir?', 'Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir; delikli raf panosu ve ağırlık torbasında süre 7 iş günüdür. Türkiye içinde kargo ücretsizdir; takvimde KDV dahil 3.000 ₺ altındaki siparişlerde 200 ₺ kargo eklenir.'),
-                      ('Teşhir vitrinleri nasıl teslim edilir?', 'Vitrinler 7 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy\'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir.')],
+                      ('Ne zaman kargoya verilir?', 'Siparişiniz onaylandıktan sonra çoğu ürün 3 iş günü içinde kargoya verilir; raf panosu, ağırlık torbası, kurutmalık ve yedek parçalarda süre 7 iş günüdür. Türkiye içinde kargo ücretsizdir; takvimde KDV dahil 3.000 ₺ altındaki siparişlerde 200 ₺ kargo eklenir.'),
+                      ('Teşhir vitrinleri ve mobilyalar nasıl teslim edilir?', 'Vitrinler 7, mobilyalar 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy\'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir.')],
         K.filtre_paneli(filtre, etiketler))
     yaz('%s/hazir-urunler/index.html' % DIST, kabuk(oku('site/afis-baski/index.html'), '/hazir-urunler/', 'Hazır Ürünler: Levha ve Bayrak Tabela | IstanbulPrintLab',
         'Yönlendirme levhaları, bayrak tabelalar ve ışıklı bayrak tabelalar. Rengi ve yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.', 'Hazır ürünler', ana))
@@ -1119,7 +1119,7 @@ def llms_txt():
         '## Fiyat kuralları',
         '- Tüm fiyatlar KDV dahildir (ürün sayfaları, hesaplayıcı, sepet ve ödeme).',
         '- En az sipariş tutarı KDV dahil %s.' % tl(round(G['asgari_baski'] * 1.2, 2)),
-        '- Kargo: KDV dahil %s altındaki siparişlerde %s; %s ve üzerinde ücretsiz (%s m²\'ye kadar). Kartvizitte kargo her zaman ücretsiz. Foreks, fotoblok ve teşhir vitrinleri kargoyla gönderilmez; atölyeden teslim veya nakliye.' % (tl(G['kargo_ucretsiz_esik']), tl(G['kargo_ucreti']), tl(G['kargo_ucretsiz_esik']), G['kargo_max_m2']),
+        '- Kargo: KDV dahil %s altındaki siparişlerde %s; %s ve üzerinde ücretsiz (%s m²\'ye kadar). Kartvizitte kargo her zaman ücretsiz. Foreks, fotoblok, teşhir vitrinleri ve mobilyalar kargoyla gönderilmez; atölyeden teslim veya nakliye.' % (tl(G['kargo_ucretsiz_esik']), tl(G['kargo_ucreti']), tl(G['kargo_ucretsiz_esik']), G['kargo_max_m2']),
         "- Tüm Mimaki baskılarda Japonya'dan orijinal Mimaki CS250 mürekkep kullanılır; GREENGUARD Gold sertifikalı (no. 187835-420, 27 Mart 2027'ye kadar geçerli). UV DTF bu sertifikanın kapsamında değildir.",
         '- Makineler: Mimaki CJV200-160B baskı-kesim makinesi ve profesyonel Mimaki UV DTF makinesi. Folyolar: Oracal ve 3M. Laminasyon filmleri: Oracal Oraguard 290 (dökme) ve Oraguard 215.',
         '- Büyük ölçekli tabela ve cephe işleri kardeş markamız Reklamİstanbul tarafından yapılır: https://www.reklamistanbul.com.tr/',
@@ -1977,6 +1977,8 @@ def calistir():
         main()
         import gorsel_surum
         print('Yeni sürüm adresi verilen görsel / sayfa: %s / %s' % gorsel_surum.uygula(DIST))
+        import gorsel_ad
+        print('Markalı adla yayınlanan ürün fotoğrafı / güncellenen sayfa: %s / %s' % gorsel_ad.uygula(DIST))
     except (S.IcerikHatasi, FiyatHatasi) as e:
         print('\nYAYIN DURDURULDU — site değişmedi.\nSebep: %s\n' % e)
         YB.bildir(SITE, False, str(e))

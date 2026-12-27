@@ -710,6 +710,247 @@
    "usd": 40,
    "fiyat_tl": 2050,
    "gw": "sandbag-for-a-frame-signs"
+  },
+  {
+   "grup": "vitrin",
+   "slug": "buyuk-cam-vitrin",
+   "ad": "Büyük boy cam vitrin",
+   "olcu": "122 cm genişlik, 60 cm yükseklik, 60 cm derinlik",
+   "renkler": [
+    "Beyaz"
+   ],
+   "usd": 1840,
+   "fiyat_tl": 94600,
+   "gw": "bakery-display-case-pro"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "kafe-sandalyesi",
+   "ad": "Kafe sandalyesi — 2’li set",
+   "olcu": "51 cm genişlik, 55 cm derinlik, 77 cm yükseklik; oturma yüksekliği 45 cm",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 680,
+   "fiyat_tl": 34950,
+   "gw": "cafe-chair-set-of-2"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "kafe-masasi",
+   "ad": "Kafe masası",
+   "olcu": "80×60 cm tabla, 75 cm yükseklik",
+   "renkler": [
+    "Beyaz"
+   ],
+   "usd": 680,
+   "fiyat_tl": 34950,
+   "gw": "cafe-table"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "bar-taburesi",
+   "ad": "Bar taburesi — 2’li set",
+   "olcu": "32×32 cm oturak, 65 cm yükseklik",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 580,
+   "fiyat_tl": 29800,
+   "gw": "bar-stool-set-of-2"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "alcak-tabure",
+   "ad": "Alçak tabure — 2’li set",
+   "olcu": "32×32 cm oturak, 45 cm yükseklik",
+   "renkler": [
+    "Mavi gri"
+   ],
+   "usd": 480,
+   "fiyat_tl": 24650,
+   "gw": "stool-set-of-2"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "sirtlikli-bank",
+   "ad": "Sırtlıklı bank",
+   "olcu": "120 cm uzunluk, 50 cm derinlik, 83,5 cm yükseklik; oturma yüksekliği 44 cm",
+   "renkler": [
+    "Siyah ve bronz"
+   ],
+   "usd": 960,
+   "fiyat_tl": 49350,
+   "gw": "booth-seat"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "duvara-sabit-masa",
+   "ad": "Duvara sabit tek ayaklı masa",
+   "olcu": "120×70 cm tabla; 75 ya da 110 cm yükseklik",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 680,
+   "fiyat_tl": 34950,
+   "gw": "booth-table"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "sokulebilir-duvar-banki",
+   "ad": "Sökülebilir duvar bankı",
+   "olcu": "120 cm uzunluk, 44 cm derinlik; oturma yüksekliği 45 cm",
+   "renkler": [
+    "Beyaz"
+   ],
+   "usd": 440,
+   "fiyat_tl": 22600,
+   "gw": "removable-bench-seat"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "bank-ve-masa-seti",
+   "ad": "Bank ve masa seti",
+   "olcu": "Bank 120×50×83,5 cm; masa Ø40 cm",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 1340,
+   "fiyat_tl": 68900,
+   "gw": "2-piece-bench-seat-set"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "kafe-oturma-seti",
+   "ad": "Üç parçalı kafe oturma seti",
+   "olcu": "160 cm genişlik, 120 cm derinlik; masa 75 cm yükseklik",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 2600,
+   "fiyat_tl": 133650,
+   "gw": "3-piece-booth-seat-set"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "duvara-monte-yuvarlak-masa",
+   "ad": "Duvara monte yuvarlak masa",
+   "olcu": "Ø40 ya da Ø60 cm tabla",
+   "renkler": [
+    "Beyaz"
+   ],
+   "usd": 380,
+   "fiyat_tl": 19550,
+   "gw": "wall-mounted-table"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "duvar-kurutmalik",
+   "ad": "Duvar tipi çamaşır kurutmalığı",
+   "olcu": "64 cm genişlik; açıkken duvardan 60 cm, kapalıyken 18 cm",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 320,
+   "fiyat_tl": 16450,
+   "gw": "wall-mounted-drying-rack"
+  },
+  {
+   "grup": "mobilya",
+   "slug": "tavan-kurutmalik",
+   "ad": "Tavan tipi çamaşır kurutmalığı",
+   "olcu": "115×58,5 cm, 12 çubuk",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 360,
+   "fiyat_tl": 18500,
+   "gw": "ceiling-hanging-drying-rack"
+  },
+  {
+   "grup": "yedek",
+   "slug": "masa-baglanti-aparati",
+   "ad": "Masa bağlantı aparatı",
+   "olcu": "10×13,8 cm",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 100,
+   "fiyat_tl": 5150,
+   "gw": "tablebracket"
+  },
+  {
+   "grup": "yedek",
+   "slug": "ek-raf-seti",
+   "ad": "Raf panosu için ek raf seti",
+   "olcu": "2 raf ve 8 çubuk",
+   "renkler": [
+    "Doğal ahşap"
+   ],
+   "usd": 80,
+   "fiyat_tl": 4100,
+   "gw": "peg-board-extras"
+  },
+  {
+   "grup": "yedek",
+   "slug": "kucuk-kraft-kagit-rulo",
+   "ad": "Küçük kraft kâğıt rulo — 3’lü set",
+   "olcu": "21 cm en, 7,5 cm çap",
+   "renkler": [
+    "Kraft"
+   ],
+   "usd": 40,
+   "fiyat_tl": 2050,
+   "gw": "daily-roller-rolls"
+  },
+  {
+   "grup": "yedek",
+   "slug": "kraft-kagit-rulo",
+   "ad": "Kraft kâğıt rulo",
+   "olcu": "45, 60 ya da 90 cm en; 75 m uzunluk, 14,5 cm çap",
+   "renkler": [
+    "Kraft"
+   ],
+   "usd": 80,
+   "fiyat_tl": 4100,
+   "gw": "kraft-paper-roll"
+  },
+  {
+   "grup": "yedek",
+   "slug": "miknatisli-harf-seti",
+   "ad": "Mıknatıslı yedek harf seti",
+   "olcu": "1,5 / 2,5 / 3,7 cm harf yüksekliği",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 100,
+   "fiyat_tl": 5150,
+   "gw": "magnet-letters"
+  },
+  {
+   "grup": "yedek",
+   "slug": "pimli-harf-seti",
+   "ad": "Pimli yedek harf seti",
+   "olcu": "2,1 ve 3,4 cm harf yüksekliği",
+   "renkler": [
+    "Beyaz"
+   ],
+   "usd": 80,
+   "fiyat_tl": 4100,
+   "gw": "peg-letters"
+  },
+  {
+   "grup": "yedek",
+   "slug": "ahsap-harf-taslari",
+   "ad": "Ahşap harf taşları — 400’lü set",
+   "olcu": "Her taş 3,5×4,6 cm",
+   "renkler": [
+    "Doğal ahşap"
+   ],
+   "usd": 120,
+   "fiyat_tl": 6150,
+   "gw": "wooden-tiles"
   }
  ]
 }

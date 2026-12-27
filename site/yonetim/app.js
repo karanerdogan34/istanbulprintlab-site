@@ -750,7 +750,7 @@ function yeniHizmetEkrani() {
     if (hata) { $('#huy', p).innerHTML = `<div class="hata-kutu bosluksuz">${kacir(hata)}</div>`; return; }
     // Adres sitede başka bir sayfaya ait olabilir (paneldeki listede olmayan sayfalar): canlı sitede kontrol edilir.
     try { const r = await fetch('/' + sl + '/', { method: 'HEAD', cache: 'no-store', redirect: 'manual' }); if (r.status === 200 || r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400)) { $('#huy', p).innerHTML = '<div class="hata-kutu bosluksuz">Bu adreste sitede zaten bir sayfa var; başka bir adres yazın.</div>'; return; } } catch (_) {}
-    const g = `/img/yuklenen/urunler/${sl}-${Date.now().toString(36)}.jpg`;
+    const g = `/img/yuklenen/urunler/istanbulprintlab-${sl}-${Date.now().toString(36)}.jpg`;
     const veri = { yol: sl, seo_baslik: '', seo_aciklama: '', etiket: '', baslik, giris, neden: [], fotolar: [{ gorsel: g, aciklama: ac }], ozellikler: [], sss: [] };
     const id = 'content/hizmetler/' + sl + '.json';
     try { await taslakYaz([...D.islemler, { tur: 'yeniSayfa', album: id, veri, dosya: g }], { dosyaEkle: [[g, foto.blob]] }); } catch (e) { return hataPenceresi('Kaydedilemedi', e.message); }
@@ -860,7 +860,7 @@ function yeniHesapEkrani() {
     if (hata) { $('#kuy', p).innerHTML = `<div class="hata-kutu bosluksuz">${kacir(hata)}</div>`; return; }
     try { const r = await fetch('/' + sl + '/', { method: 'HEAD', cache: 'no-store', redirect: 'manual' }); if (r.status === 200) { $('#kuy', p).innerHTML = '<div class="hata-kutu bosluksuz">Bu adreste sitede zaten bir sayfa var; başka bir adres yazın.</div>'; return; } } catch (_) {}
     const kod = sl;
-    const g = `/img/yuklenen/urunler/${sl}-${Date.now().toString(36)}.jpg`, kg = `/img/yuklenen/anasayfa/kart-${sl}-${Date.now().toString(36)}.jpg`;
+    const g = `/img/yuklenen/urunler/istanbulprintlab-${sl}-${Date.now().toString(36)}.jpg`, kg = `/img/yuklenen/anasayfa/kart-${sl}-${Date.now().toString(36)}.jpg`;
     try {
       // 1) hesaplayıcı: kaynak ürünün kopyası, yeni adla
       const yeniUrun = { ...kopya(U[kaynak]), ad };
@@ -1274,7 +1274,7 @@ const hazirlar = () => {
   return Object.entries(V.urunler || {}).filter(([, u]) => u.tur === 'hazir').map((x, n) => [x, n]).sort((a, b) => no(a[0][0]) - no(b[0][0]) || a[1] - b[1]).map(([x]) => x);
 };
 const HAZIR_SIRA = { yol: ['hazir_sira'], ad: 'Hazır ürünlerin sırası', tip: 'yapi' };
-const HAZIR_GRUPLAR = { yonlendirme: ['Yönlendirme levhaları', 'Yönlendirme levhası'], bayrak: ['Bayrak tabelalar', 'Bayrak tabela'], isikli: ['Işıklı bayrak tabelalar', 'Işıklı bayrak tabela'], kaldirim: ['Kaldırım tabelaları', 'Kaldırım tabelası'], vitrin: ['Teşhir vitrinleri', 'Teşhir vitrini'], masa: ['Masaüstü ve kapı tabelaları', 'Masaüstü tabela'], pano: ['Harf ve afiş panoları', 'Duvar panosu'] }; // build.py HAZIR_GRUP ile aynı
+const HAZIR_GRUPLAR = { yonlendirme: ['Yönlendirme levhaları', 'Yönlendirme levhası'], bayrak: ['Bayrak tabelalar', 'Bayrak tabela'], isikli: ['Işıklı bayrak tabelalar', 'Işıklı bayrak tabela'], kaldirim: ['Kaldırım tabelaları', 'Kaldırım tabelası'], vitrin: ['Teşhir vitrinleri', 'Teşhir vitrini'], masa: ['Masaüstü ve kapı tabelaları', 'Masaüstü tabela'], pano: ['Harf ve afiş panoları', 'Duvar panosu'], mobilya: ['Kafe ve ev mobilyaları', 'Kafe ve ev mobilyası'], yedek: ['Yedek parça ve aksesuarlar', 'Yedek parça'] }; // build.py HAZIR_GRUP ile aynı
 const grupAdi = (g) => (HAZIR_GRUPLAR[g] || [g === 'takvim' ? 'Takvim' : 'Grup yok'])[0];
 // Müşteriye baskı için ne sorulsun? (siparis/src/icerik.py → TIP)
 const HAZIR_BASKI = [['', 'Baskı yok (müşteri yalnız renk ve ölçü seçer)'], ['magaza', 'Logo ve işletme adı'], ['yon-kare', 'Yönlendirme yazısı ya da sembol (WC, çıkış, oda no…)'], ['magaza-dikey', 'Logo ya da dikey yazı'], ['kaldirim', 'İki yüzüne tasarım, logo ya da yazı']];
@@ -1405,7 +1405,7 @@ function yeniHazirUrunEkrani() {
     const nokta = (t) => (/[.!?]$/.test(t) ? t : t + '.');
     const bilgi = [{ b: 'Malzeme ve üretim', m: nokta(mz) + ' ' + HAZIR_SOZ.atolye }, { b: 'Ne zaman kargoda?', m: HAZIR_SOZ.kargo }, ...(tip ? [{ b: 'Kendi logonuzu basabilir miyiz?', m: HAZIR_SOZ.logo }] : []), { b: 'Farklı ölçü ve çok adet', m: HAZIR_SOZ.cok }];
     const u = { ad, tur: 'hazir', grup, birim: f, olcu, renkler: R, ...(tip ? { icerik_tip: tip } : { icerik: false }), max_adet: 20, aciklama: ac, chips: [olcu.split(/[;(]|,(?!\d)/)[0].trim(), HAZIR_GRUPLAR[grup][1], '3 iş günü içinde kargoda'], bilgi };
-    const g = `/img/yuklenen/urunler/${kod}-${Date.now().toString(36)}.jpg`, id = 'content/sayfalar/' + kod + '.json';
+    const g = `/img/yuklenen/urunler/istanbulprintlab-${kod}-${Date.now().toString(36)}.jpg`, id = 'content/sayfalar/' + kod + '.json';
     const veri = { yol: kod, seo_baslik: '', seo_aciklama: '', etiket: HAZIR_GRUPLAR[grup][1], baslik: ad, giris: ac, neden: [], fotolar: [{ gorsel: g, aciklama: ad, ...(fr ? { renk: fr } : {}) }], ozellikler: [], sss: bilgi.map((x) => ({ soru: x.b, cevap: x.m })) };
     try {
       await alanKaydet(sf, { yol: ['urunler', kod], ad: 'Yeni hazır ürün: ' + ad, tip: 'yapi' }, u);
