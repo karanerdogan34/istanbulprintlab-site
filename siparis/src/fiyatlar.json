@@ -2459,7 +2459,7 @@
      "kod": "d50h",
      "ad": "50×70 cm",
      "boy_ad": "Dikey, harf takımıyla",
-     "birim": 23800
+     "birim": 25700
     },
     {
      "kod": "d71",
@@ -2471,7 +2471,7 @@
      "kod": "d71h",
      "ad": "71×100 cm",
      "boy_ad": "Dikey, harf takımıyla",
-     "birim": 37300
+     "birim": 41100
     },
     {
      "kod": "y80",
@@ -2483,7 +2483,7 @@
      "kod": "y80h",
      "ad": "80×43 cm",
      "boy_ad": "Yatay, harf takımıyla",
-     "birim": 23800
+     "birim": 25700
     },
     {
      "kod": "y100",
@@ -2495,7 +2495,7 @@
      "kod": "y100h",
      "ad": "100×71 cm",
      "boy_ad": "Yatay, harf takımıyla",
-     "birim": 37300
+     "birim": 41100
     }
    ]
   },
@@ -2503,7 +2503,7 @@
    "ad": "Kâğıt rulo askısı",
    "tur": "hazir",
    "grup": "pano",
-   "birim": 7000,
+   "birim": 8750,
    "olcu": "45, 60 ya da 90 cm genişlik; duvara monte, kesme çıtalı",
    "renkler": [
     "Siyah",
@@ -2534,17 +2534,17 @@
     {
      "kod": "o45",
      "ad": "45 cm",
-     "birim": 7000
+     "birim": 8750
     },
     {
      "kod": "o60",
      "ad": "60 cm",
-     "birim": 8000
+     "birim": 10000
     },
     {
      "kod": "o90",
      "ad": "90 cm",
-     "birim": 10100
+     "birim": 12600
     }
    ],
    "icerik": false
@@ -2553,7 +2553,7 @@
    "ad": "Küçük kâğıt rulo askısı",
    "tur": "hazir",
    "grup": "pano",
-   "birim": 3700,
+   "birim": 4650,
    "olcu": "21,8 cm genişlik",
    "renkler": [
     "Siyah",
