@@ -101,7 +101,7 @@ def baslangic_fiyati(u):
     if t == 'hazir':  # hazır ürün (yönlendirme levhası, bayrak tabela): adet fiyatı
         ol = [o.get('birim') for o in (u.get('olculer') or []) if o.get('birim')]
         if ol:  # tek sayfada birden çok ölçü: en küçük fiyattan başlar
-            return "%s'den + KDV / adet" % _tl_k(min(ol))
+            return "%s%s + KDV / adet" % (_tl_k(min(ol)), "'den" if len(set(ol)) > 1 else '')  # boyların fiyatı aynıysa "'den" yazılmaz
         return '%s + KDV / adet' % _tl_k(u.get('birim') or 0)
     if t == 'sabit':  # roll-up: birim fiyat content/fiyatlar.json'dan (telefondan değişir)
         return '%s + KDV / adet' % _tl(js('content/fiyatlar.json').get(u.get('fiyat_anahtar'), u.get('birim') or 0))

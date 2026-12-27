@@ -2575,7 +2575,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı çelik askı, kesme çıtası ve vidalar. Kâğıt yatay asılı durur, çıtanın altından koparılır. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Toz boyalı çelik askı, kesme çıtası ve vidalar. Rulo yatay takılır; kâğıt aşağı doğru çekilir, çıtanın altından koparılır. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Kâğıt rulo dahil mi?",
@@ -3327,7 +3327,7 @@
    "max_adet": 20,
    "sure": 7,
    "kargo_hep_ucretsiz": true,
-   "aciklama": "Rüzgârlı günde kaldırım tabelasını yerinde tutan torba. İçine kum doldurur, tabelanın alt çubuğuna oturtursunuz.",
+   "aciklama": "Rüzgârlı günde kaldırım tabelasının dengede kalmasına yardımcı olan torba. İçine kum doldurur, tabelanın alt çubuğuna oturtursunuz.",
    "fiyat_notu": "2 boş torba gönderilir. Kum ve tabela fiyata dahil değildir.",
    "chips": [
     "40×30 cm",
@@ -3689,7 +3689,7 @@
     },
     {
      "b": "Kaç kişi oturur?",
-     "m": "75 cm yükseklikte dört kişi oturur; 110 cm yükseklikte ayakta kullanılır."
+     "m": "75 cm yükseklikte dört kişi oturur; 110 cm yükseklikte ayakta ya da bar taburesiyle kullanılır."
     },
     {
      "b": "Montaj gerekir mi?",
@@ -3890,7 +3890,7 @@
    "kargo_yok": true,
    "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
    "aciklama": "Ayağı yere değmeyen, duvara takılan küçük kahve masası. Dar kafe, balkon ve teras için yer kazandırır.",
-   "fiyat_notu": "İlk fotoğrafta Ø60 cm boyu görünüyor. Nakliye bedeli alıcıya aittir.",
+   "fiyat_notu": "İlk fotoğrafta Ø60 cm boyu görünüyor. Tabureler fiyata dahil değildir. Nakliye bedeli alıcıya aittir.",
    "chips": [
     "Ø40 ve Ø60 cm",
     "Kafe ve ev mobilyası",
@@ -3994,7 +3994,7 @@
     },
     {
      "b": "Montaj gerekir mi?",
-     "m": "Evet, makaralar taşıyıcı tavana ya da kirişe vidalanır. Beton, tuğla ya da ahşap dikme gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz. Soba, şömine ve açık alevin üstüne takılmaz."
+     "m": "Evet, makaralar taşıyıcı tavana ya da kirişe vidalanır. Beton, tuğla ya da ahşap kiriş gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz. Soba, şömine ve açık alevin üstüne takılmaz."
     },
     {
      "b": "Güvenli kullanım",
@@ -4065,7 +4065,7 @@
    "max_adet": 20,
    "sure": 7,
    "aciklama": "Delikli ahşap raf panonuza sonradan raf eklemek için iki raf ve sekiz çubuk.",
-   "fiyat_notu": "2 raf ve 8 çubuk gelir. Pano fiyata dahil değildir.",
+   "fiyat_notu": "1 küçük raf, 1 büyük raf ve 8 çubuk gelir. Pano fiyata dahil değildir.",
    "chips": [
     "2 raf ve 8 çubuk",
     "Yedek parça",
