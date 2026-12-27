@@ -1627,7 +1627,8 @@
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
    ],
-   "icerik_tip": "magaza"
+   "icerik_tip": "magaza",
+   "fiyat_notu": "Fotoğrafta beyaz kasalı tabela görünüyor; siyah seçerseniz kasa ve duvar bağlantıları siyah olur."
   },
   "sallanir-kaldirim-tabelasi": {
    "ad": "Sallanır kaldırım tabelası",
