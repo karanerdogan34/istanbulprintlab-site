@@ -657,7 +657,8 @@
    "ad": "Üç katlı teşhir vitrini",
    "olcu": "42, 68 ya da 98 cm genişlik; 60 cm yükseklik, 38 cm derinlik",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Pirinç"
    ],
    "usd": 840,
    "fiyat_tl": 43200,
@@ -669,7 +670,8 @@
    "ad": "Tek katlı teşhir vitrini",
    "olcu": "42, 68 ya da 98 cm genişlik; 26 cm yükseklik, 38 cm derinlik",
    "renkler": [
-    "Pirinç"
+    "Pirinç",
+    "Siyah"
    ],
    "usd": 340,
    "fiyat_tl": 17500,
@@ -681,7 +683,8 @@
    "ad": "Ahşap çerçeveli cam vitrin",
    "olcu": "122 cm genişlik, 62 cm yükseklik, 62 cm derinlik",
    "renkler": [
-    "Ceviz"
+    "Ceviz",
+    "Meşe"
    ],
    "usd": 2280,
    "fiyat_tl": 117200,
@@ -705,7 +708,8 @@
    "ad": "Kaldırım tabelası ağırlık torbası — 2’li set",
    "olcu": "40×30 cm",
    "renkler": [
-    "Beyaz"
+    "Beyaz",
+    "Siyah"
    ],
    "usd": 40,
    "fiyat_tl": 2050,
@@ -717,7 +721,8 @@
    "ad": "Büyük boy cam vitrin",
    "olcu": "122 cm genişlik, 60 cm yükseklik, 60 cm derinlik",
    "renkler": [
-    "Beyaz"
+    "Beyaz",
+    "Siyah"
    ],
    "usd": 1840,
    "fiyat_tl": 94600,
@@ -729,7 +734,8 @@
    "ad": "Kafe sandalyesi — 2’li set",
    "olcu": "51 cm genişlik, 55 cm derinlik, 77 cm yükseklik; oturma yüksekliği 45 cm",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Metalik gri"
    ],
    "usd": 680,
    "fiyat_tl": 34950,
@@ -753,7 +759,8 @@
    "ad": "Bar taburesi — 2’li set",
    "olcu": "32×32 cm oturak, 65 cm yükseklik",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Metalik gri"
    ],
    "usd": 580,
    "fiyat_tl": 29800,
@@ -765,7 +772,8 @@
    "ad": "Alçak tabure — 2’li set",
    "olcu": "32×32 cm oturak, 45 cm yükseklik",
    "renkler": [
-    "Mavi gri"
+    "Mavi gri",
+    "Beyaz"
    ],
    "usd": 480,
    "fiyat_tl": 24650,
@@ -813,7 +821,8 @@
    "ad": "Bank ve masa seti",
    "olcu": "Bank 120×50×83,5 cm; masa Ø40 cm",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Antrasit"
    ],
    "usd": 1340,
    "fiyat_tl": 68900,
@@ -825,7 +834,8 @@
    "ad": "Üç parçalı kafe oturma seti",
    "olcu": "160 cm genişlik, 120 cm derinlik; masa 75 cm yükseklik",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Beyaz"
    ],
    "usd": 2600,
    "fiyat_tl": 133650,

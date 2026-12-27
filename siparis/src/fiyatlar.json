@@ -3085,7 +3085,8 @@
    "birim": 43200,
    "olcu": "42, 68 ya da 98 cm genişlik; 60 cm yükseklik, 38 cm derinlik",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Pirinç"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3150,7 +3151,8 @@
    "birim": 17500,
    "olcu": "42, 68 ya da 98 cm genişlik; 26 cm yükseklik, 38 cm derinlik",
    "renkler": [
-    "Pirinç"
+    "Pirinç",
+    "Siyah"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3184,7 +3186,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Pirinç renkli alüminyum çerçeve, şeffaf akrilik paneller. 42 cm’lik modelin kapağı yukarı açılır; 68 ve 98 cm’lik modellerin kapağı sürgülüdür. En fazla 8 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Alüminyum çerçeve, şeffaf akrilik paneller. 42 cm’lik modelin kapağı yukarı açılır; 68 ve 98 cm’lik modellerin kapağı sürgülüdür. En fazla 8 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Soğutmalı mı?",
@@ -3215,7 +3217,8 @@
    "birim": 117200,
    "olcu": "122 cm genişlik, 62 cm yükseklik, 62 cm derinlik",
    "renkler": [
-    "Ceviz"
+    "Ceviz",
+    "Meşe"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3223,7 +3226,7 @@
    "kargo_yok": true,
    "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
    "aciklama": "Fırın, kafe ve pastaneler için büyük boy tezgâh üstü cam vitrin. Ahşap çerçevesi sıcak bir görünüm verir, raflarının yüksekliğini siz ayarlarsınız.",
-   "fiyat_notu": "İki cam raf birlikte gelir; fotoğrafta tek raf takılıdır. Nakliye bedeli alıcıya aittir.",
+   "fiyat_notu": "İki cam raf birlikte gelir; ceviz vitrinin fotoğrafında tek raf takılıdır. Nakliye bedeli alıcıya aittir.",
    "chips": [
     "122×62×62 cm",
     "Teşhir vitrini",
@@ -3232,11 +3235,11 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Ceviz renkli meşe çerçeve, temperli cam paneller ve cam raflar. Rafların yüksekliği 7 kademede ayarlanır; her raf en fazla 12 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Meşe ahşap çerçeve, temperli cam paneller ve cam raflar. Rafların yüksekliği 7 kademede ayarlanır; her raf en fazla 12 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Kaç rafı var?",
-     "m": "İki cam raf birlikte gelir; tabanla birlikte üç kat kullanırsınız. Fotoğraftaki vitrinde tek raf takılıdır."
+     "m": "İki cam raf birlikte gelir; tabanla birlikte üç kat kullanırsınız. Ceviz vitrinin fotoğrafında tek raf takılıdır."
     },
     {
      "b": "Soğutmalı mı?",
@@ -3317,7 +3320,8 @@
    "birim": 2050,
    "olcu": "40×30 cm",
    "renkler": [
-    "Beyaz"
+    "Beyaz",
+    "Siyah"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3360,7 +3364,8 @@
    "birim": 94600,
    "olcu": "122 cm genişlik, 60 cm yükseklik, 60 cm derinlik",
    "renkler": [
-    "Beyaz"
+    "Beyaz",
+    "Siyah"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3408,7 +3413,8 @@
    "birim": 34950,
    "olcu": "51 cm genişlik, 55 cm derinlik, 77 cm yükseklik; oturma yüksekliği 45 cm",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Metalik gri"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3430,6 +3436,10 @@
     {
      "b": "Kaç sandalye geliyor?",
      "m": "Fiyat 2 sandalye içindir; fotoğrafta bir tanesi görünüyor."
+    },
+    {
+     "b": "Oturağı delikli mi?",
+     "m": "Metalik gri sandalyenin oturağı ve arkalığı deliklidir, siyah sandalyeninki düzdür."
     },
     {
      "b": "Hangi masayla kullanılır?",
@@ -3464,7 +3474,7 @@
    "kargo_yok": true,
    "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
    "aciklama": "Yere sabitlenmeden duran, iki kişilik kafe masası. Ağır tabanı dengede tutar; yerini istediğiniz zaman değiştirirsiniz.",
-   "fiyat_notu": "Nakliye bedeli alıcıya aittir.",
+   "fiyat_notu": "Fotoğraftaki tabureler fiyata dahil değildir. Nakliye bedeli alıcıya aittir.",
    "chips": [
     "80×60 cm",
     "Kafe ve ev mobilyası",
@@ -3500,7 +3510,8 @@
    "birim": 29800,
    "olcu": "32×32 cm oturak, 65 cm yükseklik",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Metalik gri"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3548,7 +3559,8 @@
    "birim": 24650,
    "olcu": "32×32 cm oturak, 45 cm yükseklik",
    "renkler": [
-    "Mavi gri"
+    "Mavi gri",
+    "Beyaz"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3664,7 +3676,7 @@
    "kargo_yok": true,
    "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
    "aciklama": "Bir ucu duvara, diğer ucu tek ayağa oturan masa. Dört ayak olmadığı için dar alanda yer açar, altı kolay temizlenir.",
-   "fiyat_notu": "Nakliye bedeli alıcıya aittir.",
+   "fiyat_notu": "Fotoğraftaki tabureler fiyata dahil değildir. Nakliye bedeli alıcıya aittir.",
    "chips": [
     "120×70 cm",
     "Kafe ve ev mobilyası",
@@ -3712,7 +3724,7 @@
    "kargo_yok": true,
    "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
    "aciklama": "Duvardaki braketlere takılan, akşam çıkarıp içeri alabileceğiniz bank. Kapı önünde ve dar alanda oturacak yer açar.",
-   "fiyat_notu": "Nakliye bedeli alıcıya aittir.",
+   "fiyat_notu": "Fotoğraftaki yuvarlak masa ayrıca satılır. Nakliye bedeli alıcıya aittir.",
    "chips": [
     "120 cm uzunluk",
     "Kafe ve ev mobilyası",
@@ -3756,7 +3768,8 @@
    "birim": 68900,
    "olcu": "Bank 120×50×83,5 cm; masa Ø40 cm",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Antrasit"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3804,7 +3817,8 @@
    "birim": 133650,
    "olcu": "160 cm genişlik, 120 cm derinlik; masa 75 cm yükseklik",
    "renkler": [
-    "Siyah"
+    "Siyah",
+    "Beyaz"
    ],
    "icerik": false,
    "max_adet": 20,
@@ -3876,7 +3890,7 @@
    "kargo_yok": true,
    "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
    "aciklama": "Ayağı yere değmeyen, duvara takılan küçük kahve masası. Dar kafe, balkon ve teras için yer kazandırır.",
-   "fiyat_notu": "Fotoğrafta Ø60 cm boyu görünüyor. Nakliye bedeli alıcıya aittir.",
+   "fiyat_notu": "İlk fotoğrafta Ø60 cm boyu görünüyor. Nakliye bedeli alıcıya aittir.",
    "chips": [
     "Ø40 ve Ø60 cm",
     "Kafe ve ev mobilyası",
@@ -3926,7 +3940,7 @@
    "max_adet": 20,
    "sure": 7,
    "aciklama": "Kullanırken açılan, işi bitince duvara katlanan çamaşır kurutmalığı. Küçük ev, banyo ve çamaşır odası için.",
-   "fiyat_notu": "Fotoğrafta duvara katlanmış hâli görünüyor.",
+   "fiyat_notu": "Fotoğraflarda kapalı ve açık hâli görünüyor.",
    "chips": [
     "64 cm genişlik",
     "Kafe ve ev mobilyası",
@@ -4051,7 +4065,7 @@
    "max_adet": 20,
    "sure": 7,
    "aciklama": "Delikli ahşap raf panonuza sonradan raf eklemek için iki raf ve sekiz çubuk.",
-   "fiyat_notu": "2 raf ve 8 çubuk gelir; fotoğrafta yalnız çubuklar görünüyor. Pano fiyata dahil değildir.",
+   "fiyat_notu": "2 raf ve 8 çubuk gelir. Pano fiyata dahil değildir.",
    "chips": [
     "2 raf ve 8 çubuk",
     "Yedek parça",

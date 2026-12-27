@@ -11,6 +11,11 @@
    "gorsel": "/img/urun/hazir/kafe-sandalyesi-1200.webp",
    "aciklama": "Kafe sandalyesi — 2’li set",
    "renk": "Siyah"
+  },
+  {
+   "gorsel": "/img/urun/hazir/kafe-sandalyesi-2-1200.webp",
+   "aciklama": "Kafe sandalyesi — 2’li set",
+   "renk": "Metalik gri"
   }
  ],
  "ozellikler": [],
@@ -22,6 +27,10 @@
   {
    "soru": "Kaç sandalye geliyor?",
    "cevap": "Fiyat 2 sandalye içindir; fotoğrafta bir tanesi görünüyor."
+  },
+  {
+   "soru": "Oturağı delikli mi?",
+   "cevap": "Metalik gri sandalyenin oturağı ve arkalığı deliklidir, siyah sandalyeninki düzdür."
   },
   {
    "soru": "Hangi masayla kullanılır?",

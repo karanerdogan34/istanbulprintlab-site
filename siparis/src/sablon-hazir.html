@@ -168,7 +168,7 @@ $('f').addEventListener('change', function(e){
   var t = e.target, f = t && (t.name === 'renk' ? (FOTO.renk||{})[(C.renkler||[]).indexOf(t.value)] : t.name === 'olcuSec' ? (FOTO.olcu||{})[t.value] : null);
   if (!f || window.parent === window) return;
   try {
-    var b = window.parent.document.querySelectorAll('section.pdp .thumbs button'), i, y = function(x){ return String(x.getAttribute('data-src')||'').split('?')[0].split('/').pop(); };
+    var b = window.parent.document.querySelectorAll('section.pdp .thumbs button'), i, y = function(x){ return String(x.getAttribute('data-src')||'').split('?')[0].split('/').pop().replace(/^istanbulprintlab-/, ''); }; // yayında dosya adının başına marka eklenir (src/gorsel_ad.py)
     for (i = 0; i < b.length; i++) if (b[i].getAttribute('aria-pressed') === 'true' && f.indexOf(y(b[i])) >= 0) return; // açık fotoğraf zaten o renkte
     for (i = 0; i < b.length; i++) if (f.indexOf(y(b[i])) >= 0) { b[i].click(); return; }
   } catch (x) {}
