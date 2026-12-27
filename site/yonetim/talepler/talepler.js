@@ -21,12 +21,13 @@
   }
   // Sipariş akışı: ödenen siparişler mail ile gelir; ödenmeyenler burada "yarım kalan" olarak durur (mail gitmez).
   var DURUM = { odendi: ['ÖDENDİ', '#3E5843'], yarim: ['YARIM KALAN — ödenmedi (mail gitmedi)', '#B5651D'], sorunlu: ['Ödeme açılamadı — bize düştü, dönüş yapın', '#B61D0F'], talep: ['Teklif / sipariş talebi', '#6F8572'] };
-  var FILTRE = [['hepsi', 'Hepsi'], ['odendi', 'Ödenen'], ['yarim', 'Yarım kalan'], ['talep', 'Teklif / talep']], secili = 'hepsi', TUM = [], fk = null;
+  var FILTRE = [['hepsi', 'Hepsi'], ['odendi', 'Ödenen'], ['yarim', 'Yarım kalan'], ['talep', 'Teklif / talep'], ['bekleyen', 'Teslim edilmemiş ödenenler']], secili = 'hepsi', TUM = [], fk = null;
+  function uyar(k, f) { return f === 'hepsi' || (f === 'talep' ? k.durum === 'talep' || k.durum === 'sorunlu' : f === 'bekleyen' ? k.durum === 'odendi' && !k.test && !(k.asama && k.asama.ad === 'teslim') : k.durum === f); }
   function filtreCiz() {
     if (!fk) { fk = el('div', null, 'margin:10px 0 12px;padding:0 16px;display:flex;flex-wrap:wrap;gap:6px'); liste.parentNode.insertBefore(fk, liste); }
     fk.textContent = '';
     FILTRE.forEach(function (f) {
-      var n = f[0] === 'hepsi' ? TUM.length : TUM.filter(function (k) { return f[0] === 'talep' ? (k.durum === 'talep' || k.durum === 'sorunlu') : k.durum === f[0]; }).length;
+      var n = TUM.filter(function (k) { return uyar(k, f[0]); }).length;
       var b = el('button', f[1] + ' (' + n + ')', 'padding:7px 12px;border-radius:999px;border:1px solid #3E5843;font-size:14px;cursor:pointer;' + (secili === f[0] ? 'background:#3E5843;color:#fff' : 'background:#fff;color:#3E5843'));
       b.type = 'button'; b.onclick = function () { secili = f[0]; filtreCiz(); listeCiz(); }; fk.appendChild(b);
     });
@@ -51,8 +52,33 @@
     };
     kap.appendChild(b); return kap;
   }
+  // Siparişin aşaması: yalnız sizin takibiniz içindir, müşteriye mesaj gitmez. Aynı düğmeye tekrar basmak işareti kaldırır.
+  var ASAMA = [['hazirlaniyor', 'Hazırlanıyor'], ['kargoda', 'Kargoda'], ['teslim', 'Teslim edildi']];
+  function asamaKutusu(k) {
+    var kap = el('div', null, 'margin-top:10px;border-top:1px solid #E4E6DF;padding-top:8px'), a = k.asama;
+    var ad = a && ASAMA.filter(function (x) { return x[0] === a.ad; })[0];
+    kap.appendChild(el('div', ad ? 'Aşama: ' + ad[1] + ' · ' + new Date(a.zaman).toLocaleString('tr-TR') : 'Aşama: işaretlenmedi', 'font-size:13px;font-weight:600;margin-bottom:6px'));
+    function yaz(asama, kargo, b) {
+      kap.querySelectorAll('button').forEach(function (x) { x.disabled = true; }); if (b) b.textContent = 'Kaydediliyor…';
+      var g = { no: k.no, asama: asama }; if (kargo !== undefined) g.kargo = kargo;
+      fetch('/.netlify/functions/talep-asama', { method: 'POST', credentials: 'same-origin', headers: { 'x-yonetim': '1', 'content-type': 'application/json' }, body: JSON.stringify(g) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Kaydedilemedi.'); return j; }); })
+        .then(function (j) { k.asama = j.asama; filtreCiz(); listeCiz(); })
+        .catch(function (x) { var y = asamaKutusu(k); y.appendChild(el('div', x.message, 'font-size:13px;color:#B61D0F;margin-top:6px')); kap.replaceWith(y); });
+    }
+    ASAMA.forEach(function (x) {
+      var s = ad && ad[0] === x[0], b = el('button', x[1], 'padding:8px 12px;border-radius:999px;font-size:14px;cursor:pointer;margin:0 6px 6px 0;border:1px solid #3E5843;' + (s ? 'background:#3E5843;color:#fff' : 'background:#fff;color:#3E5843'));
+      b.type = 'button'; b.setAttribute('aria-pressed', s ? 'true' : 'false'); b.onclick = function () { yaz(s ? '' : x[0], undefined, b); }; kap.appendChild(b);
+    });
+    if (ad && ad[0] !== 'hazirlaniyor') {
+      var f = el('form', null, 'display:flex;gap:6px;flex-wrap:wrap'), i = el('input', null, 'flex:1 1 180px;min-width:0;padding:8px 10px;border:1px solid #CED2C8;border-radius:8px;font-size:16px'), t = el('button', 'Kaydet', 'padding:8px 12px;border-radius:999px;font-size:14px;cursor:pointer;border:1px solid #3E5843;background:#fff;color:#3E5843');
+      i.value = a.kargo || ''; i.maxLength = 80; i.placeholder = 'Kargo firması ve takip no'; i.setAttribute('aria-label', 'Kargo firması ve takip numarası'); t.type = 'submit';
+      f.onsubmit = function (e) { e.preventDefault(); yaz(a.ad, i.value, t); }; f.appendChild(i); f.appendChild(t); kap.appendChild(f);
+    }
+    return kap;
+  }
   function listeCiz() {
-    var L = TUM.filter(function (k) { return secili === 'hepsi' || (secili === 'talep' ? (k.durum === 'talep' || k.durum === 'sorunlu') : k.durum === secili); });
+    var L = TUM.filter(function (k) { return uyar(k, secili); });
     liste.textContent = '';
     m.textContent = L.length ? L.length + ' kayıt' : 'Bu bölümde kayıt yok.';
     L.forEach(function (k) {
@@ -72,6 +98,7 @@
       if (k.durum !== 'yarim' || k.hatirlatma) kart.appendChild(bag('Ara', 'tel:+' + k.tel));
       if (k.durum !== 'yarim') kart.appendChild(bag('WhatsApp', 'https://wa.me/' + k.tel + '?text=' + encodeURIComponent('Merhaba, istanbulprintlab.com üzerinden gönderdiğiniz ' + k.no + ' numaralı sipariş talebiniz hakkında yazıyoruz.')));
       if (d.link) kart.appendChild(bag('Dosyayı aç', d.link));
+      if (k.durum !== 'yarim') kart.appendChild(asamaKutusu(k));
       if (k.durum !== 'odendi') kart.appendChild(silDugmesi(k));
       liste.appendChild(kart);
     });

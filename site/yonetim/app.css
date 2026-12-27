@@ -3,7 +3,7 @@
 html,body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 input,textarea{font:inherit;font-size:16px}
-#uygulama{min-height:100vh;padding-bottom:calc(96px + var(--alt))}
+#uygulama{min-height:100vh;padding-bottom:calc(96px + var(--alt) + var(--cubuk,0px))}
 .ust{position:sticky;top:0;z-index:5;background:rgba(254,251,244,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--cizgi);padding:calc(10px + var(--ust)) 16px 10px;display:flex;align-items:center;gap:10px;min-height:56px}
 .ust h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .geri{font-size:28px;line-height:1;width:36px;height:36px;display:flex;align-items:center;justify-content:center;margin-left:-8px}
@@ -26,7 +26,7 @@ input,textarea{font:inherit;font-size:16px}
 .kare .etiket.yeni{background:var(--sari)}.kare .etiket.gizli{background:#5A6E5D}
 .kare.soluk img{opacity:.4}
 .aciklama-not{padding:10px 16px;color:var(--soluk);font-size:14px}
-.fab{position:fixed;right:18px;bottom:calc(88px + var(--alt));width:62px;height:62px;border-radius:50%;background:var(--vurgu);color:#fff;font-size:34px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:6}
+.fab{position:fixed;right:18px;bottom:max(calc(24px + var(--alt)),calc(var(--cubuk,0px) + 16px));height:54px;padding:0 22px;border-radius:27px;background:var(--vurgu);color:#fff;font-size:17px;font-weight:600;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:6}
 .yayin-cubugu{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#fff;border-top:1px solid var(--cizgi);padding:10px 12px calc(10px + var(--alt));display:flex;gap:10px;align-items:center}
 .yayin-cubugu .bilgi{flex:1;font-size:14px}.yayin-cubugu .bilgi b{display:block;font-size:16px}
 .dugme{height:48px;padding:0 18px;border-radius:4px;font-weight:600;background:var(--kart)}
@@ -224,3 +224,10 @@ html,body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
 :root{--vurgu:#3E5843}
 .buyuk-ekle{text-transform:uppercase;letter-spacing:.08em;font-weight:500;font-size:15px}
 .kare .renk-etiket{left:auto;right:6px;top:auto;bottom:6px}
+/* Hazır ürün listesi: sıra numarası; ölçü düzenleme */
+.oge-ok .sira-no{font-size:15px;font-weight:600;border:1px solid var(--cizgi);background:#fff}
+#hzl .satir img{height:48px;object-fit:cover}
+.olcu-bas{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.soluk-yazi{opacity:.7}
+@media (max-width:420px){#hzl .kart-satir .oge-ok{gap:2px;padding-right:6px}#hzl .oge-ok button{width:34px}}
+#hzl .ad b{white-space:normal;overflow:visible;line-height:1.25}

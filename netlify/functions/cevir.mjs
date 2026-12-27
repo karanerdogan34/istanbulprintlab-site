@@ -44,13 +44,14 @@ const uygun = (kaynak, ceviri) => {
   return a.s === b.s && a.e === b.e && a.b === b.b && a.k === b.k && a.y === b.y && !ceviri.includes('₺') === !String(kaynak).includes('₺');
 };
 
+// Sonnet 5.5 temperature/top_p kabul etmez (400 döner). between_tools: ön düşünme kapalı; kısa çeviri hızlı biter (27 Ara 2026).
 async function claude(anahtar, dil, metinler) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'x-api-key': anahtar, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 8000, temperature: 0, system: KURALLAR.replaceAll('{DIL}', DILLER[dil]), messages: [{ role: 'user', content: JSON.stringify(metinler) }] }),
+    body: JSON.stringify({ model: MODEL, max_tokens: 8000, thinking: { type: 'between_tools' }, system: KURALLAR.replaceAll('{DIL}', DILLER[dil]), messages: [{ role: 'user', content: JSON.stringify(metinler) }] }),
   });
-  if (!r.ok) { const t = await r.text(); throw Object.assign(new Error('Claude API ' + r.status), { ayrinti: t.slice(0, 300), durum: r.status }); }
+  if (!r.ok) { const t = await r.text(); let n = ''; try { n = JSON.parse(t).error.message || ''; } catch (_) {} throw Object.assign(new Error('Claude API ' + r.status + (/credit balance/i.test(n) ? ': API hesabında kredi kalmamış (console.anthropic.com → Billing).' : n ? ': ' + n.slice(0, 200) : '')), { durum: r.status }); }
   const j = await r.json();
   const metin = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('').trim();
   const m = metin.match(/\[[\s\S]*\]/);

@@ -44,6 +44,8 @@
   "miknatisli-menu-panosu": "magnetic-rail-menu-board",
   "dikdortgen-harf-panosu": "rectangle-letter-board",
   "buyuk-masaustu-bilgi-tenti": "large-table-talker-tents",
-  "fiyat-etiketi-seti": "pricing-sign-set"
+  "fiyat-etiketi-seti": "pricing-sign-set",
+  "urun-etiketi-seti": "magnetic-counter-signs",
+  "kucuk-kagit-rulo-askisi": "small-paper-roll-holder"
  }
 }
