@@ -1512,7 +1512,7 @@ function albumEkrani(id) {
         ${x.renk ? `<span class="etiket renk-etiket">${kacir(x.renk)}</span>` : ''}
       </button>`).join('')}</div>
     ${L.length ? '' : '<div class="aciklama-not">Bu sayfada henüz fotoğraf yok. + düğmesiyle ekleyin.</div>'}
-    <button class="fab" id="fab" aria-label="Bu sayfaya fotoğraf ekle">+</button>`;
+    <button class="fab" id="fab" aria-label="Bu sayfaya fotoğraf ekle">+ Fotoğraf ekle</button>`;
   } else if (sekme === 'metin') {
     const bu = D.islemler.filter((i) => i.album === id && (i.tur === 'alan' || i.tur === 'liste'));
     govde = (bu.length ? `<div class="degisiklik-kutu"><b>Bu sayfada ${bu.length} yazı değişikliği yayın bekliyor</b><ul class="metin-ozet">${bu.map((i) => `<li>${metinDegisikligiOzeti(i)}</li>`).join('')}</ul></div>` : '')
@@ -1561,12 +1561,14 @@ function yayinCubugu() {
   const n = bekleyenSayisi();
   const eski = $('.yayin-cubugu'); if (eski) eski.remove();
   const gvk0 = $('#gv-kok'); if (gvk0) gvk0.style.bottom = '0px';
+  document.documentElement.style.setProperty('--cubuk', '0px');
   if (!n) return;
   const c = document.createElement('div'); c.className = 'yayin-cubugu';
   c.innerHTML = (yayinKilitli() ? `<div class="bilgi"><b>${n} değişiklik bekliyor</b>Önceki yayın kontrol ediliyor</div>` : `<div class="bilgi"><b>${n} değişiklik hazır</b>Kaydedildi, henüz yayında değil</div>`) + `
     <button class="dugme yesil" id="yayinla">Gözden geçir ve yayınla</button>`;
   kok.appendChild(c);
   const gvk = $('#gv-kok'); if (gvk) gvk.style.bottom = c.offsetHeight + 'px';
+  document.documentElement.style.setProperty('--cubuk', c.offsetHeight + 'px'); // “Fotoğraf ekle” düğmesi çubuğun altında kalmasın
   $('#yayinla').onclick = () => yayinKilitli() ? yayinla() : yayinOnay();
 }
 
