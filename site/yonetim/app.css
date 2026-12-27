@@ -224,3 +224,10 @@ html,body{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
 :root{--vurgu:#3E5843}
 .buyuk-ekle{text-transform:uppercase;letter-spacing:.08em;font-weight:500;font-size:15px}
 .kare .renk-etiket{left:auto;right:6px;top:auto;bottom:6px}
+/* Hazır ürün listesi: sıra numarası; ölçü düzenleme */
+.oge-ok .sira-no{font-size:15px;font-weight:600;border:1px solid var(--cizgi);background:#fff}
+#hzl .satir img{height:48px;object-fit:cover}
+.olcu-bas{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.soluk-yazi{opacity:.7}
+@media (max-width:420px){#hzl .kart-satir .oge-ok{gap:2px;padding-right:6px}#hzl .oge-ok button{width:34px}}
+#hzl .ad b{white-space:normal;overflow:visible;line-height:1.25}

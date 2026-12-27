@@ -65,7 +65,12 @@ def _denetle():
                 if y in m: bak(m[y], '%s.paketler.%d.%s' % (kod, i, y))
         if 'metre_fiyat' in u: bak(u['metre_fiyat'], kod + '.metre_fiyat')
         if u['tur'] == 'sabit': bak(u.get('birim'), kod + '.birim', 500, 50000)
-        if u['tur'] == 'hazir': bak(u.get('birim'), kod + '.birim', 500, 200000)
+        if u['tur'] == 'hazir':
+            bak(u.get('birim'), kod + '.birim', 500, 200000)
+            for i, o in enumerate(u.get('olculer') or []):
+                bak(o.get('birim'), '%s.olculer.%d.birim' % (kod, i), 500, 200000)
+            if len({o.get('kod') for o in u.get('olculer') or []}) != len(u.get('olculer') or []):
+                hata.append('%s: aynı kodlu iki ölçü' % kod)
         if 'tabaka' in u: bak(u['tabaka']['fiyat'], kod + '.tabaka.fiyat')
         if 'kusgozu' in u: bak(u['kusgozu']['fiyat'], kod + '.kusgozu.fiyat')
         if 'laminasyon' in u: bak(u['laminasyon']['carpan'], kod + '.laminasyon.carpan', 1, 4)

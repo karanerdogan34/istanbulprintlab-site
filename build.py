@@ -369,7 +369,8 @@ def hazir_koleksiyon():
     renk_k = lambda r: re.sub(r'[^a-z]', '', r.lower().replace('ı', 'i').replace('ç', 'c').replace('ş', 's').replace('ğ', 'g').replace('ü', 'u').replace('ö', 'o'))
     renkler = {}
     KMP = kampanya.kampanyalar()
-    for i, (kod, u) in enumerate(sorted(((k, v) for k, v in F.items() if v.get('tur') == 'hazir'), key=lambda x: x[0] not in KMP)):  # indirimli ürün listenin başında
+    SIRA = {k: n for n, k in enumerate(js('siparis/src/fiyatlar.json').get('hazir_sira') or [])}  # panelden verilen sıra; yazılmayan ürün sonda
+    for i, (kod, u) in enumerate(sorted(((k, v) for k, v in F.items() if v.get('tur') == 'hazir'), key=lambda x: (x[0] not in KMP, SIRA.get(x[0], 10**6)))):  # indirimli ürün listenin başında
         yol = '/%s/' % kod
         g = K.sayfa_gorselleri(DIST, yol, '')
         if g and g[0] == '/img/urun/hazir/%s-1200.webp' % kod:

@@ -141,6 +141,7 @@ def sozluk(dil, kok='ceviri_tr'):
         import ceviriler  # panelden gelen çeviriler (otomatik ya da elle) en son uygulanır
         for a, b in ceviriler.ciftler(dil, metinler):
             C[a] = b
+        _hazir_basliklar(C, dil)
     return C
 
 
@@ -151,7 +152,42 @@ SITE = 'https://www.istanbulprintlab.com'
 def hazir_yollar(kok='content'):
     """Türkçe hazır ürün kodu -> yabancı dil adresi (tüm dillerde aynı)"""
     y = os.path.join(kok, 'hazir_yabanci_yol.json')
-    return json.load(open(y, encoding='utf-8'))['yollar'] if os.path.exists(y) else {}
+    Y = json.load(open(y, encoding='utf-8'))['yollar'] if os.path.exists(y) else {}
+    # Panelden eklenen hazır ürün: adı bütün dillere çevrildiyse yabancı sayfası kendi Türkçe adresiyle açılır.
+    for kod, u, c in _panel_hazir(kok):
+        if kod not in Y and all(c.get(d) for d in diller.DILLER if d != 'tr'):
+            Y[kod] = kod
+    return Y
+
+
+def _panel_hazir(kok='content'):
+    """(kod, ürün, adının çevirileri) — çevirisi panelden (content/ceviriler.json) gelen hazır ürünler"""
+    c, f = os.path.join(kok, 'ceviriler.json'), os.path.join(os.path.dirname(os.path.abspath(kok)), 'siparis', 'src', 'fiyatlar.json')
+    if not (os.path.exists(c) and os.path.exists(f)):
+        return []
+    C = json.load(open(c, encoding='utf-8'))
+    return [(k, u, C[u['ad']]) for k, u in json.load(open(f, encoding='utf-8'))['urunler'].items()
+            if u.get('tur') == 'hazir' and isinstance(C.get(u.get('ad')), dict)]
+
+
+def _hazir_basliklar(C, dil):
+    """Hazır ürünün (yeni ya da adı/ölçüsü panelden değişen) sayfa/sipariş başlığı ve Google açıklaması, adının ve ölçüsünün çevirisinden kurulur."""
+    ornek, on_ad = 'Masaüstü sipariş panosu — Sipariş | IstanbulPrintLab', 'Masaüstü sipariş panosu'
+    kuyruk = C[ornek][len(C[on_ad]):] if C.get(ornek) and C.get(on_ad) and C[ornek].startswith(C[on_ad]) else ' | IstanbulPrintLab'
+    if not os.path.exists('siparis/src/fiyatlar.json'):
+        return
+    for u in json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler'].values():
+        ad = C.get(u.get('ad')) if u.get('tur') == 'hazir' else None
+        if not ad:
+            continue
+        nokta = '۔ ' if dil == 'ur' else '. '
+        C.setdefault(u['ad'] + ' | IstanbulPrintLab', ad + ' | IstanbulPrintLab')
+        C.setdefault(u['ad'] + ' — Sipariş | IstanbulPrintLab', ad + kuyruk)
+        for son in ('Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.', 'Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.'):
+            if C.get(son):
+                C.setdefault('%s. %s' % (u['ad'], son), ad + nokta + C[son])
+                olcu = u.get('olcu', '')
+                C.setdefault('%s: %s. %s' % (u['ad'], olcu, son), '%s: %s%s%s' % (ad, C.get(olcu) or olcu, nokta, C[son]))
 
 
 def _tr_en_haritasi(dist):
