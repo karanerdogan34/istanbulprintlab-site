@@ -24,6 +24,10 @@
    "cevap": "Ahşap harf panomuza uyar. Pano fiyata dahil değildir."
   },
   {
+   "soru": "Türkçe harfler var mı?",
+   "cevap": "Evet, Ç, Ğ, İ, Ö, Ş ve Ü harfleri sette vardır."
+  },
+  {
    "soru": "Güvenli kullanım",
    "cevap": "Küçük parçalar içerir; yutma tehlikesi nedeniyle 3 yaşından küçük çocuklardan uzak tutun."
   },

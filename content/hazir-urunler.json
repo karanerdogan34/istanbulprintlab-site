@@ -893,30 +893,6 @@
   },
   {
    "grup": "yedek",
-   "slug": "kucuk-kraft-kagit-rulo",
-   "ad": "Küçük kraft kâğıt rulo — 3’lü set",
-   "olcu": "21 cm en, 7,5 cm çap",
-   "renkler": [
-    "Kraft"
-   ],
-   "usd": 40,
-   "fiyat_tl": 2050,
-   "gw": "daily-roller-rolls"
-  },
-  {
-   "grup": "yedek",
-   "slug": "kraft-kagit-rulo",
-   "ad": "Kraft kâğıt rulo",
-   "olcu": "45, 60 ya da 90 cm en; 75 m uzunluk, 14,5 cm çap",
-   "renkler": [
-    "Kraft"
-   ],
-   "usd": 80,
-   "fiyat_tl": 4100,
-   "gw": "kraft-paper-roll"
-  },
-  {
-   "grup": "yedek",
    "slug": "miknatisli-harf-seti",
    "ad": "Mıknatıslı yedek harf seti",
    "olcu": "1,5 / 2,5 / 3,7 cm harf yüksekliği",

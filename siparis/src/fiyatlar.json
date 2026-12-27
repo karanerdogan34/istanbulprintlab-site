@@ -2519,7 +2519,11 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı çelik braketler ve kesme çıtası. Kâğıt rulo dahil değildir; baskılı kraft rulo için WhatsApp'tan yazın. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Toz boyalı çelik braketler ve kesme çıtası. Kâğıt rulo fiyata dahil değildir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kâğıt rulo dahil mi?",
+     "m": "Hayır, yalnız askı gönderilir. Askıya, askıyla aynı genişlikte kraft kâğıt rulo takılır."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2547,7 +2551,8 @@
      "birim": 12600
     }
    ],
-   "icerik": false
+   "icerik": false,
+   "fiyat_notu": "Kâğıt rulo fiyata dahil değildir."
   },
   "kucuk-kagit-rulo-askisi": {
    "ad": "Küçük kâğıt rulo askısı",
@@ -2574,7 +2579,7 @@
     },
     {
      "b": "Kâğıt rulo dahil mi?",
-     "m": "Evet, 1 adet kraft kâğıt rulo dahildir. Askıya 21 cm eninde, çapı en fazla 7,5 cm olan rulolar takılır."
+     "m": "Hayır, yalnız askı gönderilir. Askıya 21 cm eninde, çapı en fazla 7,5 cm olan rulolar takılır."
     },
     {
      "b": "Montaj gerekir mi?",
@@ -2588,7 +2593,8 @@
      "b": "Farklı ölçü ve çok adet",
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
-   ]
+   ],
+   "fiyat_notu": "Kâğıt rulo fiyata dahil değildir."
   },
   "ayakli-menu-standi": {
    "ad": "Ayaklı menü standı",
@@ -4070,101 +4076,6 @@
     }
    ]
   },
-  "kucuk-kraft-kagit-rulo": {
-   "ad": "Küçük kraft kâğıt rulo — 3’lü set",
-   "tur": "hazir",
-   "grup": "yedek",
-   "birim": 2050,
-   "olcu": "21 cm en, 7,5 cm çap",
-   "renkler": [
-    "Kraft"
-   ],
-   "icerik": false,
-   "max_adet": 20,
-   "sure": 7,
-   "kargo_hep_ucretsiz": true,
-   "aciklama": "Küçük kâğıt rulo askınız için yedek kâğıt. Kâğıt bitince ruloyu değiştirir, yazmaya devam edersiniz.",
-   "fiyat_notu": "Askı fiyata dahil değildir.",
-   "chips": [
-    "21 cm en",
-    "Yedek parça",
-    "7 iş günü içinde kargoda"
-   ],
-   "bilgi": [
-    {
-     "b": "Malzeme ve üretim",
-     "m": "120 g/m² kraft kâğıt. Rulonun eni 21 cm, çapı 7,5 cm'dir. Kadıköy'deki atölyemizde hazırlanır."
-    },
-    {
-     "b": "Hangi askıya uyar?",
-     "m": "Küçük kâğıt rulo askımıza uyar. Askı fiyata dahil değildir."
-    },
-    {
-     "b": "Ne zaman kargoda?",
-     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-    },
-    {
-     "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
-    }
-   ]
-  },
-  "kraft-kagit-rulo": {
-   "ad": "Kraft kâğıt rulo",
-   "tur": "hazir",
-   "grup": "yedek",
-   "birim": 4100,
-   "olcu": "45, 60 ya da 90 cm en; 75 m uzunluk, 14,5 cm çap",
-   "renkler": [
-    "Kraft"
-   ],
-   "icerik": false,
-   "max_adet": 20,
-   "sure": 7,
-   "olculer": [
-    {
-     "kod": "o45",
-     "ad": "45 cm",
-     "birim": 4100
-    },
-    {
-     "kod": "o60",
-     "ad": "60 cm",
-     "birim": 4650
-    },
-    {
-     "kod": "o90",
-     "ad": "90 cm",
-     "birim": 5150
-    }
-   ],
-   "kargo_hep_ucretsiz": true,
-   "aciklama": "Duvardaki kâğıt rulo askınız için yedek kraft kâğıt. Menü, günün listesi ya da çocukların çizimi için 75 metre kâğıt.",
-   "fiyat_notu": "Askı fiyata dahil değildir.",
-   "chips": [
-    "45, 60 ve 90 cm",
-    "Yedek parça",
-    "7 iş günü içinde kargoda"
-   ],
-   "bilgi": [
-    {
-     "b": "Malzeme ve üretim",
-     "m": "100 g/m² kraft kâğıt. Rulo 75 metre uzunluğunda, 14,5 cm çapındadır. Kadıköy'deki atölyemizde hazırlanır."
-    },
-    {
-     "b": "Hangi askıya uyar?",
-     "m": "Kâğıt rulo askımızın 45, 60 ve 90 cm boylarına uyar; askınızla aynı boyu seçin. Askı fiyata dahil değildir."
-    },
-    {
-     "b": "Ne zaman kargoda?",
-     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-    },
-    {
-     "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
-    }
-   ]
-  },
   "miknatisli-harf-seti": {
    "ad": "Mıknatıslı yedek harf seti",
    "tur": "hazir",
@@ -4212,6 +4123,10 @@
      "m": "Mıknatıslı raylı menü panomuzda, oval ve dikdörtgen harf panolarımızda ve mıknatıs tutan çelik yüzeylerde kullanılır. Pano fiyata dahil değildir."
     },
     {
+     "b": "Türkçe harfler var mı?",
+     "m": "Evet, Ç, Ğ, İ, Ö, Ş ve Ü harfleri sette vardır."
+    },
+    {
      "b": "Güvenli kullanım",
      "m": "Küçük parçalar içerir; yutma tehlikesi nedeniyle 3 yaşından küçük çocuklardan uzak tutun."
     },
@@ -4254,6 +4169,10 @@
      "m": "Delikli ahşap harf panomuza uyar. Pano fiyata dahil değildir."
     },
     {
+     "b": "Türkçe harfler var mı?",
+     "m": "Evet, Ç, Ğ, İ, Ö, Ş ve Ü harfleri sette vardır."
+    },
+    {
      "b": "Güvenli kullanım",
      "m": "Küçük parçalar içerir; yutma tehlikesi nedeniyle 3 yaşından küçük çocuklardan uzak tutun."
     },
@@ -4294,6 +4213,10 @@
     {
      "b": "Hangi panoya uyar?",
      "m": "Ahşap harf panomuza uyar. Pano fiyata dahil değildir."
+    },
+    {
+     "b": "Türkçe harfler var mı?",
+     "m": "Evet, Ç, Ğ, İ, Ö, Ş ve Ü harfleri sette vardır."
     },
     {
      "b": "Güvenli kullanım",
