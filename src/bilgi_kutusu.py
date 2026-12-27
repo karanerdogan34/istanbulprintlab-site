@@ -45,7 +45,7 @@ def _satirlar(k, u, G):
         kargo = 'Onaydan sonra 1–2 iş gününde kargoda · Türkiye içi kargo ücretsiz'
     elif t == 'hazir':  # hazır tabelalar 3 iş gününde kargoda; genel baskı süresi geçerli değil
         olcu = u.get('olcu')
-        kargo = 'Onaydan sonra 3 iş gününde kargoda'
+        kargo = 'Onaydan sonra %d iş gününde %s' % (u.get('sure') or 3, 'hazır' if u.get('kargo_yok') else 'kargoda')
     elif t == 'davetiye':
         malz = ['350 gr mat kuşe, selefonlu']
         olcu = '13 × 18 cm'
@@ -82,7 +82,7 @@ def ekle(dist):
             sat.append((ETIKET[1], ''.join('<span>%s</span>' % E(m) + (', ' if i < len(malz) - 1 else '') for i, m in enumerate(malz))))
         if olcu:
             sat.append((ETIKET[2], '<span>%s</span>' % E(olcu)))
-        sat.append((ETIKET[3], '<span>%s</span>' % E(kargo)))
+        sat.append(('Teslim' if u['tur'] == 'hazir' and u.get('kargo_yok') else ETIKET[3], '<span>%s</span>' % E(kargo)))
         sat.append((ETIKET[4], '<span>%s</span>' % ('KDV dahil' if u['tur'] == 'hazir' else 'KDV hariç')))  # hazır ürün fiyatları sayfada KDV dahil yazıyor
         if u['tur'] == 'kartvizit':  # kartvizitte asgari tutar değil, en az paket adedi geçerli
             sat.append((ETIKET[5], '<span>%d adet</span>' % min(x['adet'] for x in u['paketler'])))

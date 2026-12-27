@@ -8,7 +8,7 @@ import os
 import re
 
 YABANCI = re.compile(r'^(en|ru|ar|de|fr|es|it|ur|fa|yonetim|admin)(/|$)')
-ADRES = re.compile(r'^(/[A-Za-z0-9._~/\-]*(#[A-Za-z0-9_-]+)?|#[A-Za-z0-9_-]+|https://[^\s"<>]+|tel:\+?[0-9]+|mailto:[^\s"<>]+)$')
+ADRES = re.compile(r'^(/[A-Za-z0-9._~/\-]*(\?[A-Za-z0-9=&_-]+)?(#[A-Za-z0-9_-]+)?|#[A-Za-z0-9_-]+|https://[^\s"<>]+|tel:\+?[0-9]+|mailto:[^\s"<>]+)$')
 
 
 class MenuHatasi(Exception):
@@ -36,6 +36,13 @@ def _dogrula(M):
         if not str(g.get('baslik') or '').strip():
             raise MenuHatasi('Alt kısım: başlıksız liste')
         b(g.get('baglantilar'), 'Alt kısım / ' + g['baslik'])
+    for ad, P in (M.get('paneller') or {}).items():
+        if isinstance(P, dict):
+            b(P.get('liste') or [], 'Açılır menü / ' + ad)
+            b(P.get('kartlar') or [], 'Açılır menü fotoğrafları / ' + ad)
+            for x in P.get('kartlar') or []:
+                if not str(x.get('gorsel') or '').startswith('/img/'):
+                    x['_atla'] = True
 
 
 def _adres(h, sayfa, kaynak=''):
@@ -168,6 +175,8 @@ def uygula(dist, kaynak='content/menu.json', kapali=(), gizli=()):
     M = json.load(open(kaynak, encoding='utf-8'))
     _dogrula(M)
     PAN = {k: v for k, v in (M.get('paneller') or {}).items() if isinstance(v, dict)}
+    PAN_ADRES = {v['adres']: v for v in PAN.values() if v.get('adres')}
+    pan = lambda x: PAN_ADRES.get(x['adres']) or PAN.get(x['ad'])  # başlığın yazısı panelden değişse de açılır menüsü kalır
     for L in [M.get('ust_menu') or [], M.get('mobil_ek') or []] + [g.get('baglantilar') or [] for g in M.get('alt_menu', [])] + [P.get('liste') or [] for P in PAN.values()] + [P.get('kartlar') or [] for P in PAN.values()]:
         for x in L:  # kapatılan hizmete giden bağlantı menüden çıkar
             if str(x.get('adres') or '').split('#', 1)[0] in kapali:
@@ -193,10 +202,10 @@ def uygula(dist, kaynak='content/menu.json', kapali=(), gizli=()):
                 sayfa = sayfa + f
             s = open(yol, encoding='utf-8').read()
             s2 = s
-            ust = '\n'.join(_panel(x, PAN[x['ad']], sayfa, s, i) if x['ad'] in PAN else _a(x, sayfa, '', s) for i, x in enumerate(M['ust_menu']))
+            ust = '\n'.join(_panel(x, pan(x), sayfa, s, i) if pan(x) else _a(x, sayfa, '', s) for i, x in enumerate(M['ust_menu']))
             s2 = re.sub(r'(<nav class="nav hide-sm" aria-label="Ana menü">\n).*?(\n</nav>)', lambda m: m.group(1) + ust + m.group(2), s2, count=1, flags=re.S)
             ek = [_a(x, sayfa, 'sub sub1' if i == 0 else 'sub', s) for i, x in enumerate(M.get('mobil_ek', []))]
-            mob = '\n'.join([_mobil(x, PAN[x['ad']], sayfa, s) if x['ad'] in PAN else _a(x, sayfa, '', s) for x in M['ust_menu']] + ek)
+            mob = '\n'.join([_mobil(x, pan(x), sayfa, s) if pan(x) else _a(x, sayfa, '', s) for x in M['ust_menu']] + ek)
             s2 = re.sub(r'(<nav id="mobileNav" aria-label="Mobil menü" hidden>\n).*?(\n</nav>)', lambda m: m.group(1) + mob + m.group(2), s2, count=1, flags=re.S)
             for g in M.get('alt_menu', []):
                 ic = ''.join(_a(x, sayfa, '', s) for x in g['baglantilar'])

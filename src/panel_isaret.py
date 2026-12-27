@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 
 YABANCI = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur', 'yonetim', 'odeme', 'img', 'fonts', 'api', 'siparis')
 TOK = re.compile(r'\{\{[a-z0-9_]+(?:\*[\d.]+)?(?:\+kdv|:ham)?\}\}')
+LOGO = re.compile(r'^/img/(logo-ipl-black\.png|yuklenen/logo/[a-z0-9-]+\.png)$')
 GORSEL = re.compile(r'^/img/[^\s"<>]+\.(?:webp|jpe?g|png|avif|svg|mp4)$', re.I)
 METINSIZ = {'script', 'style', 'noscript', 'template', 'svg', 'head', 'title', 'select', 'option', 'textarea'}
 BOS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
@@ -49,6 +50,8 @@ def adaylar(album, veri, yol=()):
         for k, x in veri.items():
             if k in ('seo_baslik', 'seo_aciklama', 'yol', 'slug', 'kod', 'sira', 'goster', 'href', 'id'):
                 continue
+            if (k == 'renk' and 'gorsel' in veri) or (k == 'etiket' and album == 'menu'):
+                continue  # sitede görünmeyen eşleştirme bilgisi: aynı yazıyı taşıyan asıl alan bulunur
             yield from adaylar(album, x, yol + (k,))
 
 
@@ -82,10 +85,10 @@ class Tarayici(HTMLParser):
             self.govde = True
         A = dict(attrs)
         if tag in ('img', 'source') and self.govde and not self.atla:
-            for k in ('src', 'srcset'):
+            for k in ('data-src', 'src', 'srcset'):  # data-src: açılır menü fotoğrafları sonradan yüklenir
                 v = A.get(k)
                 if v:
-                    self.gorseller.append((self._uc(bas), v.split(',')[0].split()[0], tag, 'data-ipl' in A))
+                    self.gorseller.append((self._uc(bas), v.split(',')[0].split()[0], tag, 'data-ipl' in A or 'data-g' in A, any(y[0] == 'main' for y in self.yigin)))
                     break
         if tag in BOS:
             if self.yigin and tag != 'br':
@@ -194,12 +197,16 @@ def isaretle(kaynak, aday_listesi, geri=None, serbest=True):
             continue  # içteki öğe zaten bu yazıyla işaretli
         eklenecek[uc] = b
         isaretli_metin.append((metin, uc))
-    for uc, src, tag, var in T.gorseller:
+    for uc, src, tag, var, ana in T.gorseller:
         if var:
             continue
         b = gorsel.get(src)
         if b:
             eklenecek[uc] = b
+        elif tag == 'img' and LOGO.match(src):
+            eklenecek[uc] = ('gorunum', ['logo'])
+        elif tag == 'img' and serbest and ana and GORSEL.match(src):
+            eklenecek[uc] = ('foto', [src])  # kendi alanı olmayan fotoğraf: content/yazilar.json > gorseller
 
     bagli_uclar = set(eklenecek)
     mevcut = {o[1] for o in T.ogeler if 'data-ipl' in o[3] or 'data-y' in o[3]}
@@ -271,6 +278,36 @@ def yazilar(kok='.'):
     return D
 
 
+def foto_degisiklikleri(kok='.'):
+    """content/yazilar.json > gorseller: kendi alanı olmayan fotoğraflar → [(eski, yeni, Türkçe sayfa)]"""
+    y = os.path.join(kok, 'content', 'yazilar.json')
+    L = (_js(y).get('gorseller') or []) if os.path.exists(y) else []
+    D = []
+    for x in L:
+        e, yn, sf = str(x.get('eski') or ''), str(x.get('yeni') or ''), str(x.get('sayfa') or '')
+        if GORSEL.match(e) and GORSEL.match(yn) and e != yn and sf.startswith('/') and os.path.exists(os.path.join(kok, 'site') + yn):
+            D.append((e.replace('/istanbulprintlab-', '/'), yn, sf))  # markalı ad derlemenin sonunda verilir
+    return D
+
+
+def foto_degistir(s, C, isaret=True):
+    """<main> içindeki, başka alana bağlı olmayan fotoğrafın adresi değişir; açıklaması ve yeri aynı kalır."""
+    a, b = s.find('<main'), s.rfind('</main>')
+    if a < 0 or b < 0:
+        return s
+    def r(m):
+        t = m.group(0)
+        k = re.search(r'\ssrc="([^"?]+)[^"]*"', t)
+        if not k or k.group(1) not in C or 'data-g=' in t:
+            return t
+        y = t.replace(k.group(0), ' src="%s"' % C[k.group(1)], 1)
+        y = re.sub(r'\s(?:srcset|sizes)="[^"]*"', '', y)
+        if isaret:
+            y = '<img data-ipl="%s"' % html.escape('foto|' + json.dumps([k.group(1)], ensure_ascii=False), quote=True) + y[4:]
+        return y
+    return s[:a] + re.sub(r'<img\b[^>]*>', r, s[a:b]) + s[b:]
+
+
 def turkce_sayfalar(dist):
     for p in sorted(glob.glob(os.path.join(dist, '**', 'index.html'), recursive=True)):
         rel = os.path.relpath(p, dist).replace(os.sep, '/')
@@ -337,6 +374,7 @@ def uygula(dist, kok='.'):
             ekle('/galeri/' + v['slug'] + '/', 'content/galeri/' + os.path.basename(f), v)
 
     D = yazilar(kok)
+    FD = foto_degisiklikleri(kok)
     kapsam = {}
     yazi_sayfa = {}
     for p in sorted(glob.glob(os.path.join(dist, '**', 'index.html'), recursive=True)):
@@ -352,6 +390,16 @@ def uygula(dist, kok='.'):
         if C:
             s = yazi_degistir(s, C)
         geri = {y: e for e, y in C.items()}
+        FC = {e: y for e, y, sf in FD if sf == sayfa}
+        if FC:
+            for h in re.findall(r'<link rel="alternate" hreflang="[a-z]{2}" href="https?://[^/"]+(/[a-z]{2}/[^"]*)"', s):
+                q = os.path.join(dist, h.strip('/'), 'index.html')
+                if h.strip('/').split('/')[0] in YABANCI and os.path.exists(q):
+                    with open(q, encoding='utf-8') as f:
+                        sy = f.read()
+                    with open(q, 'w', encoding='utf-8') as f:
+                        f.write(foto_degistir(sy, FC, isaret=False))
+            s = foto_degistir(s, FC)
         if KORUMA not in s and '<head>' in s:
             s = s.replace('<head>', '<head>' + KORUMA, 1)
         yeni, bagli, toplam, eksik = isaretle(s, sayfaya.get(sayfa, []) + ortak, geri)
@@ -464,6 +512,8 @@ def yabanci_uygula(dist, kok='.'):
     kapsam = {}
     kullanilan = set()
     kullanilan_en = set()
+    YD = yazilar(kok)
+    yazi_sayfa = {}
     SAYI = {}  # yazı kimliği -> {dil: geçtiği sayfa sayısı} (panel "N sayfada değişir" diye gösterir)
     for dil in DILLER:
         ters = {}
@@ -487,6 +537,11 @@ def yabanci_uygula(dist, kok='.'):
                 s = f.read()
             if '<body' not in s:
                 continue
+            ilk = s
+            YC = {e: y for e, y, sf in YD if sf in (rel, '/%s/*' % dil)}  # yalnız bu dilde değiştirilen yazılar
+            if YC:
+                s = yazi_degistir(s, YC)
+            geri = {y: e for e, y in YC.items()}
             T = Tarayici(s)
             T.feed(s)
             T.close()
@@ -498,7 +553,7 @@ def yabanci_uygula(dist, kok='.'):
             for o in T.ogeler:
                 if 'data-ipl' in o[3]:
                     continue
-                k = ters.get(o[2])
+                k = ters.get(o[2]) if not any(x in geri for x in o[5]) else ('yazi', [geri.get(x, x) for x in o[5]])
                 if k is None and o[5] and len(o[5]) == 1:
                     k = ters.get(o[5][0])
                 if k is None and o[6] and o[2] in EN_METIN and not FIYAT.search(o[2]):
@@ -513,6 +568,14 @@ def yabanci_uygula(dist, kok='.'):
                     continue
                 if k is not None and (o[6] or o[1] not in ekle):
                     ekle[o[1]] = k
+            for o in yaprak:  # çeviri kaydı bulunmayan yazı: bu dilde doğrudan değiştirilir (content/yazilar.json, sayfa: /<dil>/…)
+                if o[1] in ekle or o[1] in mevcut or o[1] in fiyat or not o[5] or len(o[5]) > 6:
+                    continue
+                ekle[o[1]] = ('yazi', [geri.get(x, x) for x in o[5]])
+            for v in ekle.values():
+                if not isinstance(v, str) and v[0] == 'yazi':
+                    for x in v[1]:
+                        yazi_sayfa.setdefault(dil + '|' + x, set()).add(rel)
             # aynı yazı iç içe öğelerde: yalnız en içteki
             yeni = s
             kullanilan.update(v for v in ekle.values() if isinstance(v, str) and not v.startswith('en:'))
@@ -527,9 +590,14 @@ def yabanci_uygula(dist, kok='.'):
             bagli = sum(1 for o in yaprak if o[1] in ekle or o[1] in mevcut or o[1] in fiyat)
             kapsam[rel] = {'bagli': bagli, 'toplam': len(yaprak), 'fiyat': sum(1 for o in yaprak if o[1] in fiyat),
                            'eksik': [o[2][:80] for o in yaprak if o[1] not in ekle and o[1] not in mevcut and o[1] not in fiyat][:40]}
-            if yeni != s:
+            if yeni != ilk:
                 with open(p, 'w', encoding='utf-8') as f:
                     f.write(yeni)
+    ys = os.path.join(dist, 'yonetim', 'yazi-sayfa.json')
+    YS = _js(ys) if os.path.exists(ys) else {}
+    YS.update({k: len(v) for k, v in yazi_sayfa.items()})
+    with open(ys, 'w', encoding='utf-8') as f:
+        json.dump(YS, f, ensure_ascii=False, separators=(',', ':'))
     # Panelde çeviri düzenleyicisi her yazının bugünkü çevirilerini gösterebilsin
     sozluk = {k: {d: S[d][k] for d in DILLER if isinstance(S[d].get(k), str)} for k in sorted(kullanilan)}
     for k in sorted(kullanilan_en):

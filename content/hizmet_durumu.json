@@ -1,9 +1,11 @@
 {
  "_aciklama": "Kapatılan hizmetler (yönetim panelinden). Listedeki sayfalar sitede görünmez, adresleri ana sayfaya yönlenir; listeden çıkarınca geri gelir.",
  "kapali": [
-  "/yilbasi-ayakli-fotoblok/"
+  "/yilbasi-ayakli-fotoblok/",
+  "/sokulebilir-duvar-banki/"
  ],
  "hedef": {
-  "/yilbasi-ayakli-fotoblok/": "/fotoblok-baski/"
+  "/yilbasi-ayakli-fotoblok/": "/fotoblok-baski/",
+  "/sokulebilir-duvar-banki/": "/hazir-urunler/"
  }
 }

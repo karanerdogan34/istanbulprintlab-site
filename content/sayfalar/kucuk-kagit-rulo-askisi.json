@@ -27,11 +27,11 @@
  "sss": [
   {
    "soru": "Malzeme ve üretim",
-   "cevap": "Toz boyalı çelik askı, kesme çıtası ve vidalar. Kâğıt yatay asılı durur, çıtanın altından koparılır. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+   "cevap": "Toz boyalı çelik askı, kesme çıtası ve vidalar. Rulo yatay takılır; kâğıt aşağı doğru çekilir, çıtanın altından koparılır. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
   },
   {
    "soru": "Kâğıt rulo dahil mi?",
-   "cevap": "Evet, 1 adet kraft kâğıt rulo dahildir. Askıya 21 cm eninde, çapı en fazla 7,5 cm olan rulolar takılır."
+   "cevap": "Hayır, yalnız askı gönderilir. Askıya 21 cm eninde, çapı en fazla 7,5 cm olan rulolar takılır."
   },
   {
    "soru": "Montaj gerekir mi?",

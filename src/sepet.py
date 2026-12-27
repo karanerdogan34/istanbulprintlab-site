@@ -19,7 +19,7 @@ SSS = [
     ]),
     ('Kargo', [
         ('Kargo ücreti ne kadar?', 'Sepetinizdeki kargoyla gönderilen ürünlerin toplamı KDV dahil 3.000 ₺ ve üzerindeyse kargo ücretsizdir; altındaysa tek bir kargo ücreti (200 ₺) alınır.'),
-        ('Hangi ürünler kargoyla gönderilmez?', 'Foreks ve fotoblok kargoda zarar görebileceği için kargoyla gönderilmez. Kadıköy\'deki atölyemizden teslim alabilir ya da nakliyeyle isteyebilirsiniz; nakliye bedeli önceden bildirilir.'),
+        ('Hangi ürünler kargoyla gönderilmez?', 'Foreks, fotoblok, teşhir vitrinleri ve mobilyalar kargoda zarar görebileceği için kargoyla gönderilmez. Kadıköy\'deki atölyemizden teslim alabilir ya da nakliyeyle isteyebilirsiniz; nakliye bedeli önceden bildirilir.'),
     ]),
     ('İade ve Değişim', [
         ('İade edebilir miyim?', 'Ürünlerimiz ölçünüze ve tasarımınıza göre üretildiği için cayma hakkı kapsamı dışındadır. Üretim ya da teslimat kaynaklı her hatayı ücretsiz düzeltiriz.'),

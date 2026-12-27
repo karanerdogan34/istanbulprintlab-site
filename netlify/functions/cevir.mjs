@@ -13,11 +13,15 @@ branda = PVC banner; mesh / mesh branda = mesh banner; kuşgözü = grommets (ey
 dekupe = die-cut / contour-cut; ayaklı = freestanding; roll-up = roll-up banner; afiş = poster (paper poster for walls/streets); poster = poster (decor);
 selefon / laminasyon = lamination; mat = matte; parlak = gloss; şeffaf = clear (transparent); kartvizit = business cards; davetiye = invitations;
 duvar kağıdı = wallpaper; tabela = sign / signage; pirinç tabela = brass sign; yönlendirme tabelası = wayfinding sign; vitrin giydirme = shop window graphics;
-şantiye paravanı = construction hoarding; fuar = trade fair / exhibition; DTF / UV DTF / sıcak DTF = keep "DTF", "UV DTF", "DTF heat transfer"; KDV = Turkish VAT; atölye = workshop.`;
+şantiye paravanı = construction hoarding; fuar = trade fair / exhibition; DTF / UV DTF / sıcak DTF = keep "DTF", "UV DTF", "DTF heat transfer"; KDV = Turkish VAT; atölye = workshop;
+Ready-made sign products: askı = holder / hanger fixed to a wall, NEVER a clothes hanger (kâğıt rulo askısı = wall paper roll holder; poster askısı = poster hanger); levha = sign plate;
+yönlendirme levhası = directional sign; bayrak tabela = blade sign (projecting sign fixed to the facade, not a flag); ışıklı tabela = illuminated sign; asma tabela = hanging sign;
+kaldırım tabelası = sidewalk sign; afiş standı = poster stand; pano = board (menu board, letter board); masaüstü = tabletop; masaüstü bilgi tenti = table talker tent; kart tutucu = card holder;
+ürün etiketi (mıknatıslı) = magnetic counter sign; fiyat etiketi = pricing sign; set = set; toz boyalı = powder-coated.`;
 const KURALLAR = `You translate short website texts of IstanbulPrintLab, a print shop in Kadıköy, Istanbul, from Turkish into {DIL}.
 Rules:
 - Natural, simple, polite business language a customer understands at once. Same meaning, no additions, no omissions, no marketing exaggeration.
-- Keep EXACTLY as in the source: all digits and numbers, ₺, %, ×, units (cm, m, m², mm, gr), dates, phone numbers, e-mail and web addresses.
+- Keep EXACTLY as in the source: all digits and numbers, ₺, %, ×, units (cm, m, m², mm, gr), dates, phone numbers, e-mail and web addresses. Always write digits as 0-9, also in Arabic, Persian and Urdu; never spell a number out in words.
 - Keep markup exactly: **bold** markers, [link text](address) — translate only the link text, never the address — and any HTML tags with their attributes.
 - Keep bold parts, links and tags in the SAME ORDER as in the source, with text before/between/after them exactly where the source has text, so the translation splits into the same pieces as the source (rephrase the sentence if needed).
 - Never translate brand and product names: IstanbulPrintLab, Oracal, 3M, Mimaki, GREENGUARD, WhatsApp, Google, Trendyol, Etsy, Instagram. Write place names (Kadıköy, İstanbul) as is customary in {DIL}.
@@ -28,6 +32,8 @@ Answer ONLY with a JSON array of strings: the translations in the same order and
 const SAYI = /\d+(?:[.,]\d+)*/g;
 const ETIKET = /<\/?[a-z][^>]*>/gi;
 const BAG = /\]\(([^)\s]+)\)/g;
+// Farsça/Arapça/Urduca çeviride rakamlar yerel yazılırsa (۱۲, ١٢) 0-9'a çevrilir: sitedeki yazım budur ve sayı denetimi doğru çalışır.
+const rakam = (t) => (typeof t === 'string' ? t.replace(/[\u06F0-\u06F9]/g, (c) => c.charCodeAt(0) - 0x06F0).replace(/[\u0660-\u0669]/g, (c) => c.charCodeAt(0) - 0x0660).replace(/(\d)\u066B(?=\d)/g, '$1,').replace(/(\d)\u066C(?=\d)/g, '$1.') : t);
 const imza = (t) => ({
   s: (String(t).match(SAYI) || []).map((x) => x.replace(/[.,]/g, '')).sort().join('|'),
   e: (String(t).match(ETIKET) || []).map((x) => x.replace(/>.*$/, '').toLowerCase()).join('|'),
@@ -57,7 +63,7 @@ async function claude(anahtar, dil, metinler) {
   const m = metin.match(/\[[\s\S]*\]/);
   const L = m ? JSON.parse(m[0]) : null;
   if (!Array.isArray(L) || L.length !== metinler.length) throw new Error('Çeviri biçimi beklenen gibi değil');
-  return L;
+  return L.map(rakam);
 }
 
 export default async (req) => {

@@ -1,4 +1,5 @@
 {
-  "_aciklama": "Görsel panelden değiştirilen sabit yazılar (düğmeler, form etiketleri, alt kısım yazıları gibi kendi alanı olmayanlar). sayfa: \"*\" bütün Türkçe sayfalar, \"/yol/\" yalnız o sayfa.",
-  "degisiklikler": []
+  "_aciklama": "Görsel panelden değiştirilen sabit yazılar (düğmeler, form etiketleri, alt kısım yazıları gibi kendi alanı olmayanlar). sayfa: \"*\" bütün Türkçe sayfalar, \"/yol/\" yalnız o sayfa, \"/de/*\" bütün Almanca sayfalar. gorseller: kendi alanı olmayan fotoğraflar (eski adres → yeni adres, sayfa).",
+  "degisiklikler": [],
+  "gorseller": []
 }

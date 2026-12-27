@@ -211,6 +211,7 @@
   "paneller": {
     "_aciklama": "Üst menüde fareyle açılan paneller. Anahtar, üst menüdeki bağlantının adıdır. Solda liste, sağda 4 fotoğraflı kart.",
     "Baskı": {
+      "adres": "/baski/",
       "liste": [
         {
           "ad": "Folyo baskı",
@@ -297,6 +298,7 @@
       ]
     },
     "Hazır Ürünler": {
+      "adres": "/hazir-urunler/",
       "liste": [
         {
           "ad": "Yönlendirme levhaları",
@@ -363,6 +365,7 @@
       ]
     },
     "Uygulama ve Projeler": {
+      "adres": "/galeri/",
       "liste": [
         {
           "ad": "Ofis cam filmi ve kumlama",

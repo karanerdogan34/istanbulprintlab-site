@@ -1983,7 +1983,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Çelik gövde, ahşap ayak, EVA köpük mıknatıslı harfler. Küçük ve normal boy harf takımı birlikte gelir. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Çelik gövde, ahşap ayak, EVA köpük mıknatıslı harfler. Küçük ve normal boy harf takımı birlikte gelir. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2160,7 +2160,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Çelik levha; mıknatıslı kelime, harf ve rakam takımı dahildir. Cama 3M Dual Lock pedleriyle takılır; levhayı çıkarıp yazıyı değiştirir, aynı yere geri takarsınız. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Çelik levha; mıknatıslı kelime, harf ve rakam takımı dahildir. Cama 3M Dual Lock pedleriyle takılır; levhayı çıkarıp yazıyı değiştirir, aynı yere geri takarsınız. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2233,11 +2233,11 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Ceviz ya da meşe kaplama veya siyah yüzey. 2,1 cm ve 3,4 cm yüksekliğinde iki boy beyaz harf takımı ve vidalar dahildir. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Ceviz ya da meşe kaplama veya siyah yüzey. 2,1 cm ve 3,4 cm yüksekliğinde iki boy beyaz harf takımı ve vidalar dahildir. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Nerede kullanılır?",
-     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekan içindir."
+     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekân içindir."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2293,7 +2293,7 @@
     },
     {
      "b": "Nerede kullanılır?",
-     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekan içindir."
+     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekân içindir."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2330,11 +2330,11 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı çelik ray, EVA köpük mıknatıslı harfler. Ray 80 cm uzunluğunda, harf 2,5 cm yüksekliğindedir. Harf takımı ve vidalar dahildir. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Toz boyalı çelik ray, EVA köpük mıknatıslı harfler. Ray 80 cm uzunluğunda, harf 2,5 cm yüksekliğindedir. Harf takımı ve vidalar dahildir. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Nerede kullanılır?",
-     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekan içindir."
+     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekân içindir."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2437,7 +2437,7 @@
     },
     {
      "b": "Nerede kullanılır?",
-     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekan içindir."
+     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekân içindir."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2519,7 +2519,11 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı çelik braketler ve kesme çıtası. Kâğıt rulo dahil değildir; baskılı kraft rulo için WhatsApp'tan yazın. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Toz boyalı çelik braketler ve kesme çıtası. Kâğıt rulo fiyata dahil değildir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kâğıt rulo dahil mi?",
+     "m": "Hayır, yalnız askı gönderilir. Askıya, askıyla aynı genişlikte kraft kâğıt rulo takılır."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2547,7 +2551,8 @@
      "birim": 12600
     }
    ],
-   "icerik": false
+   "icerik": false,
+   "fiyat_notu": "Kâğıt rulo fiyata dahil değildir."
   },
   "kucuk-kagit-rulo-askisi": {
    "ad": "Küçük kâğıt rulo askısı",
@@ -2570,11 +2575,11 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı çelik askı, kesme çıtası ve vidalar. Kâğıt yatay asılı durur, çıtanın altından koparılır. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Toz boyalı çelik askı, kesme çıtası ve vidalar. Rulo yatay takılır; kâğıt aşağı doğru çekilir, çıtanın altından koparılır. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Kâğıt rulo dahil mi?",
-     "m": "Evet, 1 adet kraft kâğıt rulo dahildir. Askıya 21 cm eninde, çapı en fazla 7,5 cm olan rulolar takılır."
+     "m": "Hayır, yalnız askı gönderilir. Askıya 21 cm eninde, çapı en fazla 7,5 cm olan rulolar takılır."
     },
     {
      "b": "Montaj gerekir mi?",
@@ -2588,7 +2593,8 @@
      "b": "Farklı ölçü ve çok adet",
      "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
-   ]
+   ],
+   "fiyat_notu": "Kâğıt rulo fiyata dahil değildir."
   },
   "ayakli-menu-standi": {
    "ad": "Ayaklı menü standı",
@@ -2615,7 +2621,7 @@
     },
     {
      "b": "Nerede kullanılır?",
-     "m": "İç mekanda; giriş, kasa önü, fuar standı ve etkinlik alanları için. Dış mekanda sürekli yağmur alan yerlerde kullanılmaz."
+     "m": "İç mekânda; giriş, kasa önü, fuar standı ve etkinlik alanları için. Dış mekânda sürekli yağmur alan yerlerde kullanılmaz."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2658,7 +2664,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı alüminyum, akrilik ön kapak. Boyu 115,5 cm, tabanı Ø40 cm, ağırlığı 7,1 kg. Kapağı açıp yeni menüyü takarsınız. İç mekanda ve üstü kapalı girişlerde kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Toz boyalı alüminyum, akrilik ön kapak. Boyu 115,5 cm, tabanı Ø40 cm, ağırlığı 7,1 kg. Kapağı açıp yeni menüyü takarsınız. İç mekânda ve üstü kapalı girişlerde kullanılır. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2728,7 +2734,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Çelik etiket, mıknatıslı rakam ve semboller. Sette 20 etiket vardır; yalnız fiyat yazmak içindir, harf bulunmaz. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Çelik etiket, mıknatıslı rakam ve semboller. Sette 20 etiket vardır; yalnız fiyat yazmak içindir, harf bulunmaz. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2736,7 +2742,7 @@
     },
     {
      "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
    ]
   },
@@ -2760,7 +2766,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı çelik etiket, mıknatıslı harf, rakam ve semboller. Yüzündeki ince çizgiler harflerin düz durmasını sağlar. Sette 12 etiket ve bir harf takımı vardır. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Toz boyalı çelik etiket, mıknatıslı harf, rakam ve semboller. Yüzündeki ince çizgiler harflerin düz durmasını sağlar. Sette 12 etiket ve bir harf takımı vardır. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2768,7 +2774,7 @@
     },
     {
      "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
    ]
   },
@@ -2881,7 +2887,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Çelik yüz, kayın ağacı ayak. Sette 2 tent ve 16 mıknatıs vardır. Kâğıt dahil değildir; isterseniz menünüzü de biz basarız. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Çelik yüz, kayın ağacı ayak. Sette 2 tent ve 16 mıknatıs vardır. Kâğıt dahil değildir; isterseniz menünüzü de biz basarız. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2889,7 +2895,7 @@
     },
     {
      "b": "Farklı ölçü ve çok adet",
-     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
     }
    ]
   },
@@ -2918,7 +2924,7 @@
     },
     {
      "b": "Nerede kullanılır?",
-     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekan içindir."
+     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekân içindir."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2948,11 +2954,11 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Çelik gövde, EVA köpük mıknatıslı harfler. Küçük ve normal boy harf takımı, duvar askısı ve vidalar dahildir. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Çelik gövde, EVA köpük mıknatıslı harfler. Küçük ve normal boy harf takımı, duvar askısı ve vidalar dahildir. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Nerede kullanılır?",
-     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekan içindir."
+     "m": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekân içindir."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -3071,6 +3077,1174 @@
     "baslangic": "2026-12-25",
     "bitis": "2026-12-31"
    }
+  },
+  "uc-katli-teshir-vitrini": {
+   "ad": "Üç katlı teşhir vitrini",
+   "tur": "hazir",
+   "grup": "vitrin",
+   "birim": 43200,
+   "olcu": "42, 68 ya da 98 cm genişlik; 60 cm yükseklik, 38 cm derinlik",
+   "renkler": [
+    "Siyah",
+    "Pirinç"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "olculer": [
+    {
+     "kod": "g42",
+     "ad": "42 cm genişlik",
+     "birim": 43200
+    },
+    {
+     "kod": "g68",
+     "ad": "68 cm genişlik",
+     "birim": 48300
+    },
+    {
+     "kod": "g98",
+     "ad": "98 cm genişlik",
+     "birim": 56550
+    }
+   ],
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Kurabiye, kek ve ekmeği üç katta gösteren tezgâh üstü vitrin. Şeffaf yüzleri ürünü tozdan korur, müşteri içindekini rahatça görür.",
+   "fiyat_notu": "Fotoğraf örnek boyu gösterir; vitrin seçtiğiniz genişlikte hazırlanır. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "42, 68 ve 98 cm",
+    "Teşhir vitrini",
+    "7 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum çerçeve, şeffaf akrilik paneller, pirinç renkli kulplar. Katların arası 17 cm; her kat en fazla 8 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Soğutmalı mı?",
+     "m": "Hayır. Oda sıcaklığında bekleyen kek, kurabiye ve ekmek gibi ürünler içindir; soğutma ya da ısıtma yapmaz."
+    },
+    {
+     "b": "İçine sıcak ürün konur mu?",
+     "m": "Hayır. Akrilik paneller ısıdan etkilenebilir; ürünü soğuduktan sonra yerleştirin."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Yumuşak mikrofiber bezle silin. Akriliği çizebilecek sert bez ve aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "tek-katli-teshir-vitrini": {
+   "ad": "Tek katlı teşhir vitrini",
+   "tur": "hazir",
+   "grup": "vitrin",
+   "birim": 17500,
+   "olcu": "42, 68 ya da 98 cm genişlik; 26 cm yükseklik, 38 cm derinlik",
+   "renkler": [
+    "Pirinç",
+    "Siyah"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "olculer": [
+    {
+     "kod": "g42",
+     "ad": "42 cm genişlik",
+     "birim": 17500
+    },
+    {
+     "kod": "g68",
+     "ad": "68 cm genişlik",
+     "birim": 21600
+    },
+    {
+     "kod": "g98",
+     "ad": "98 cm genişlik",
+     "birim": 26750
+    }
+   ],
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Kek, kurabiye ve kruvasanı tezgâhta düzenli gösteren alçak vitrin. Şeffaf yüzleri ürünü tozdan korur, arka kapağından kolayca servis yaparsınız.",
+   "fiyat_notu": "Fotoğraf örnek boyu gösterir; vitrin seçtiğiniz genişlikte hazırlanır. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "42, 68 ve 98 cm",
+    "Teşhir vitrini",
+    "7 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum çerçeve, şeffaf akrilik paneller. 42 cm’lik modelin kapağı yukarı açılır; 68 ve 98 cm’lik modellerin kapağı sürgülüdür. En fazla 8 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Soğutmalı mı?",
+     "m": "Hayır. Oda sıcaklığında bekleyen kek, kurabiye ve ekmek gibi ürünler içindir; soğutma ya da ısıtma yapmaz."
+    },
+    {
+     "b": "İçine sıcak ürün konur mu?",
+     "m": "Hayır. Akrilik paneller ısıdan etkilenebilir; ürünü soğuduktan sonra yerleştirin."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Yumuşak mikrofiber bezle silin. Akriliği çizebilecek sert bez ve aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "ahsap-teshir-vitrini": {
+   "ad": "Ahşap çerçeveli cam vitrin",
+   "tur": "hazir",
+   "grup": "vitrin",
+   "birim": 117200,
+   "olcu": "122 cm genişlik, 62 cm yükseklik, 62 cm derinlik",
+   "renkler": [
+    "Ceviz",
+    "Meşe"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Fırın, kafe ve pastaneler için büyük boy tezgâh üstü cam vitrin. Ahşap çerçevesi sıcak bir görünüm verir, raflarının yüksekliğini siz ayarlarsınız.",
+   "fiyat_notu": "İki cam raf birlikte gelir; ceviz renkli vitrinin fotoğrafında tek raf takılıdır. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "122×62×62 cm",
+    "Teşhir vitrini",
+    "7 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Meşe ahşap çerçeve, temperli cam paneller ve cam raflar. Rafların yüksekliği 7 kademede ayarlanır; her raf en fazla 12 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kaç rafı var?",
+     "m": "İki cam raf birlikte gelir; tabanla birlikte üç kat kullanırsınız. Ceviz renkli vitrinin fotoğrafında tek raf takılıdır."
+    },
+    {
+     "b": "Soğutmalı mı?",
+     "m": "Hayır. Oda sıcaklığında bekleyen kek, kurabiye ve ekmek gibi ürünler içindir; soğutma ya da ısıtma yapmaz."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Camları normal cam temizleyiciyle silebilirsiniz. Kapaklar yerinden çıkar, içini rahatça temizlersiniz."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "delikli-ahsap-raf-panosu": {
+   "ad": "Delikli ahşap raf panosu",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 16450,
+   "olcu": "80×80 cm pano, 1,8 cm kalınlık",
+   "renkler": [
+    "Doğal ahşap"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "olculer": [
+    {
+     "kod": "std",
+     "ad": "2 raf, 8 çubuk",
+     "birim": 16450
+    },
+    {
+     "kod": "cift",
+     "ad": "4 raf, 16 çubuk",
+     "birim": 20550
+    }
+   ],
+   "aciklama": "Raflarının yerini istediğiniz zaman değiştirdiğiniz ahşap duvar panosu. Çubukları deliklere takar, rafları üstüne koyarsınız; mağaza, kafe ve ev için.",
+   "fiyat_notu": "Fiyat bir pano ve seçtiğiniz raf takımı içindir; fotoğrafta iki pano yan yana asılıdır.",
+   "chips": [
+    "80×80 cm",
+    "Duvar panosu",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Huş kontrplak pano ve raflar, ahşap çubuklar. Küçük raf 33,6×18 cm, büyük raf 60,3×18 cm, çubuk 20 cm; her raf en fazla 5 kg taşır. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kutudan ne çıkar?",
+     "m": "2 raflı takımda 1 pano, 1 küçük raf, 1 büyük raf ve 8 çubuk; 4 raflı takımda 1 pano, 2 küçük raf, 2 büyük raf ve 16 çubuk vardır. Fotoğrafta iki pano yan yana asılıdır."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Evet, duvara vidalanır. Vida ve dübel yerinizin duvar tipine göre seçilmelidir; alçıpan duvarda uygun dübel kullanın."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kaldirim-tabelasi-agirlik-torbasi": {
+   "ad": "Kaldırım tabelası ağırlık torbası — 2’li set",
+   "tur": "hazir",
+   "grup": "kaldirim",
+   "birim": 2050,
+   "olcu": "40×30 cm",
+   "renkler": [
+    "Beyaz",
+    "Siyah"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "kargo_hep_ucretsiz": true,
+   "aciklama": "Rüzgârlı günde kaldırım tabelasının dengede kalmasına yardımcı olan torba. İçine kum doldurur, tabelanın alt çubuğuna oturtursunuz.",
+   "fiyat_notu": "2 boş torba gönderilir. Kum ve tabela fiyata dahil değildir.",
+   "chips": [
+    "40×30 cm",
+    "Kaldırım tabelası",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Kalın kumaştan dikilmiş 2 torba. Dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Torbalar dolu mu gelir?",
+     "m": "Hayır, boş gelir; kumu siz doldurursunuz. Tabela fiyata dahil değildir."
+    },
+    {
+     "b": "Hangi tabelalarla kullanılır?",
+     "m": "Alt çubuğu olan A tipi kaldırım tabelalarıyla kullanılır. Emin değilseniz tabelanızın fotoğrafını WhatsApp’tan gönderin."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "buyuk-cam-vitrin": {
+   "ad": "Büyük boy cam vitrin",
+   "tur": "hazir",
+   "grup": "vitrin",
+   "birim": 94600,
+   "olcu": "122 cm genişlik, 60 cm yükseklik, 60 cm derinlik",
+   "renkler": [
+    "Beyaz",
+    "Siyah"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Fırın, kafe ve pastaneler için büyük boy tezgâh üstü cam vitrin. Alüminyum çerçevesi yoğun günlük kullanıma uygundur, raflarının yüksekliğini siz ayarlarsınız.",
+   "fiyat_notu": "İki cam raf birlikte gelir; fotoğrafta tek raf takılıdır. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "122×60×60 cm",
+    "Teşhir vitrini",
+    "7 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Alüminyum çerçeve, temperli cam paneller ve cam raflar. Rafların yüksekliği 7 kademede ayarlanır; her raf en fazla 12 kg taşır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kaç rafı var?",
+     "m": "İki cam raf birlikte gelir; tabanla birlikte üç kat kullanırsınız. Fotoğraftaki vitrinde tek raf takılıdır."
+    },
+    {
+     "b": "Soğutmalı mı?",
+     "m": "Hayır. Oda sıcaklığında bekleyen kek, kurabiye ve ekmek gibi ürünler içindir; soğutma ya da ısıtma yapmaz."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Camları normal cam temizleyiciyle silebilirsiniz. Kapaklar yerinden çıkar, içini rahatça temizlersiniz."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kafe-sandalyesi": {
+   "ad": "Kafe sandalyesi — 2’li set",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 34950,
+   "olcu": "51 cm genişlik, 55 cm derinlik, 77 cm yükseklik; oturma yüksekliği 45 cm",
+   "renkler": [
+    "Siyah",
+    "Metalik gri"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Kafe, restoran ve bahçe için hafif, sade sandalye. Kurulu gelir, hemen kullanırsınız.",
+   "fiyat_notu": "Fiyat 2 sandalye içindir; fotoğrafta bir tanesi görünüyor. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "Oturma yüksekliği 45 cm",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Bir sandalye 2 kg gelir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kaç sandalye geliyor?",
+     "m": "Fiyat 2 sandalye içindir; fotoğrafta bir tanesi görünüyor."
+    },
+    {
+     "b": "Oturağı delikli mi?",
+     "m": "Metalik gri sandalyenin oturağı ve arkalığı deliklidir, siyah sandalyeninki düzdür."
+    },
+    {
+     "b": "Hangi masayla kullanılır?",
+     "m": "75 cm yüksekliğindeki masalarla kullanılır; kafe masamız bu yüksekliktedir."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kafe-masasi": {
+   "ad": "Kafe masası",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 34950,
+   "olcu": "80×60 cm tabla, 75 cm yükseklik",
+   "renkler": [
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Yere sabitlenmeden duran, iki kişilik kafe masası. Ağır tabanı dengede tutar; yerini istediğiniz zaman değiştirirsiniz.",
+   "fiyat_notu": "Fotoğraftaki tabureler fiyata dahil değildir. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "80×60 cm",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Masa 19,5 kg gelir, tabanının çapı 52,5 cm'dir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Tabla ve ayak kolayca birleştirilir, gereken parçalar birlikte gelir. Yere ya da duvara vidalanmaz."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "bar-taburesi": {
+   "ad": "Bar taburesi — 2’li set",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 29800,
+   "olcu": "32×32 cm oturak, 65 cm yükseklik",
+   "renkler": [
+    "Siyah",
+    "Metalik gri"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Tezgâh ve yüksek masalar için hafif, arkalıksız tabure. Kurulu gelir, hemen kullanırsınız.",
+   "fiyat_notu": "Fiyat 2 tabure içindir; fotoğrafta bir tanesi görünüyor. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "65 cm yükseklik",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Bir tabure 2 kg gelir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kaç tabure geliyor?",
+     "m": "Fiyat 2 tabure içindir; fotoğrafta bir tanesi görünüyor."
+    },
+    {
+     "b": "Hangi tezgâha uyar?",
+     "m": "Yaklaşık 90–95 cm yüksekliğindeki tezgâh ve masalara uyar."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "alcak-tabure": {
+   "ad": "Alçak tabure — 2’li set",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 24650,
+   "olcu": "32×32 cm oturak, 45 cm yükseklik",
+   "renkler": [
+    "Mavi gri",
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Kafe, bahçe ve balkon için hafif, arkalıksız tabure. Kurulu gelir, hemen kullanırsınız.",
+   "fiyat_notu": "Fiyat 2 tabure içindir; fotoğrafta bir tanesi görünüyor. Duvardaki masa fiyata dahil değildir. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "45 cm yükseklik",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Bir tabure 2 kg gelir. Oturağı deliklidir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kaç tabure geliyor?",
+     "m": "Fiyat 2 tabure içindir; fotoğrafta bir tanesi görünüyor. Duvardaki masa fiyata dahil değildir."
+    },
+    {
+     "b": "Hangi masayla kullanılır?",
+     "m": "75 cm yüksekliğindeki masalarla kullanılır; kafe masamız bu yüksekliktedir."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "sirtlikli-bank": {
+   "ad": "Sırtlıklı bank",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 49350,
+   "olcu": "120 cm uzunluk, 50 cm derinlik, 83,5 cm yükseklik; oturma yüksekliği 44 cm",
+   "renkler": [
+    "Siyah ve bronz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Kafe, restoran ve bahçe için iki kişilik sırtlıklı bank. Tek başına kullanılır ya da karşılıklı dizilip oturma köşesi kurulur.",
+   "fiyat_notu": "Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "120 cm uzunluk",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Bank 28 kg gelir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kaç kişi oturur?",
+     "m": "İki yetişkin rahatça oturur."
+    },
+    {
+     "b": "Sabitlemek gerekir mi?",
+     "m": "Hayır, kendi ağırlığıyla durur. İsterseniz yere vidalayabilirsiniz; vida ve dübel zemininize göre seçilmelidir."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "duvara-sabit-masa": {
+   "ad": "Duvara sabit tek ayaklı masa",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 34950,
+   "olcu": "120×70 cm tabla; 75 ya da 110 cm yükseklik",
+   "renkler": [
+    "Siyah"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "olculer": [
+    {
+     "kod": "y75",
+     "ad": "75 cm yükseklik",
+     "birim": 34950
+    },
+    {
+     "kod": "y110",
+     "ad": "110 cm yükseklik",
+     "birim": 34950
+    }
+   ],
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Bir ucu duvara, diğer ucu tek ayağa oturan masa. Dört ayak olmadığı için dar alanda yer açar, altı kolay temizlenir.",
+   "fiyat_notu": "Fotoğraftaki tabureler fiyata dahil değildir. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "120×70 cm",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Masa 20 kg gelir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kaç kişi oturur?",
+     "m": "75 cm yükseklikte dört kişi oturur; 110 cm yükseklikte ayakta ya da bar taburesiyle kullanılır."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Evet, duvara vidalanır. Beton, tuğla ya da ahşap dikme gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "sokulebilir-duvar-banki": {
+   "ad": "Sökülebilir duvar bankı",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 22600,
+   "olcu": "120 cm uzunluk, 44 cm derinlik; oturma yüksekliği 45 cm",
+   "renkler": [
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Duvardaki braketlere takılan, akşam çıkarıp içeri alabileceğiniz bank. Kapı önünde ve dar alanda oturacak yer açar.",
+   "fiyat_notu": "Fotoğraftaki yuvarlak masa ayrıca satılır. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "120 cm uzunluk",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kaç kişi oturur?",
+     "m": "İki kişi rahat oturur."
+    },
+    {
+     "b": "Nasıl sökülür?",
+     "m": "Braketler duvarda kalır; oturağı kaldırıp çıkarır, sabah yeniden takarsınız."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Evet, duvara vidalanır. Beton, tuğla ya da ahşap dikme gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz. Güvenle taşıyacağı ağırlık duvarın sağlamlığına ve doğru montaja bağlıdır."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "bank-ve-masa-seti": {
+   "ad": "Bank ve masa seti",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 68900,
+   "olcu": "Bank 120×50×83,5 cm; masa Ø40 cm",
+   "renkler": [
+    "Siyah",
+    "Antrasit"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Sırtlıklı bank ve önüne takılan küçük yuvarlak masa. Pencere önünde ya da duvar dibinde iki kişilik kahve köşesi olur.",
+   "fiyat_notu": "Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "2 parça",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Bank 28 kg, masa 3,8 kg gelir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Sette neler var?",
+     "m": "1 sırtlıklı bank ve 40 cm çapında 1 masa. Masa bankın önüne vidalanır ve en fazla 8 kg taşır."
+    },
+    {
+     "b": "Sabitlemek gerekir mi?",
+     "m": "Hayır, kendi ağırlığıyla durur. İsterseniz yere vidalayabilirsiniz; vida ve dübel zemininize göre seçilmelidir."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "kafe-oturma-seti": {
+   "ad": "Üç parçalı kafe oturma seti",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 133650,
+   "olcu": "160 cm genişlik, 120 cm derinlik; masa 75 cm yükseklik",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Karşılıklı iki bank ve ortada bir masa. Kafe ve restoranda dört kişilik oturma köşesi kurar.",
+   "fiyat_notu": "Sette 2 bank ve 1 masa vardır; fotoğrafın iki yanındaki diğer banklar dahil değildir. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "4 kişilik",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Her bank 28 kg, masa 20 kg gelir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Sette neler var?",
+     "m": "Sette 2 bank ve 1 masa vardır; fotoğrafın iki yanındaki diğer banklar dahil değildir."
+    },
+    {
+     "b": "Ne kadar yer kaplar?",
+     "m": "Duvar boyunca 160 cm, duvardan öne doğru 120 cm yer ayırın."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Banklar yerde kendi ağırlığıyla durur; masa duvara ve yere vidalanır. Beton, tuğla ya da ahşap dikme gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "duvara-monte-yuvarlak-masa": {
+   "ad": "Duvara monte yuvarlak masa",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 19550,
+   "olcu": "Ø40 ya da Ø60 cm tabla",
+   "renkler": [
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 10,
+   "olculer": [
+    {
+     "kod": "d40",
+     "ad": "Ø40 cm",
+     "birim": 19550
+    },
+    {
+     "kod": "d60",
+     "ad": "Ø60 cm",
+     "birim": 24650
+    }
+   ],
+   "kargo_yok": true,
+   "kargo_metni": "Bu ürün kargoda zarar görebileceği için kargo ile gönderilmez. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye ile teslim isteyebilirsiniz; nakliye bedeli sipariş öncesinde bildirilir ve alıcıya aittir.",
+   "aciklama": "Ayağı yere değmeyen, duvara takılan küçük kahve masası. Dar kafe, balkon ve teras için yer kazandırır.",
+   "fiyat_notu": "İlk fotoğrafta Ø60 cm boyu görünüyor. Tabureler fiyata dahil değildir. Nakliye bedeli alıcıya aittir.",
+   "chips": [
+    "Ø40 ve Ø60 cm",
+    "Kafe ve ev mobilyası",
+    "10 iş gününde hazır"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. En fazla 8 kg taşır. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Duvardan ne kadar çıkar?",
+     "m": "Ø40 cm masa duvardan en çok 64 cm, Ø60 cm masa en çok 74 cm öne çıkar."
+    },
+    {
+     "b": "Akşam içeri alabilir miyim?",
+     "m": "Evet, masa bağlantı aparatıyla. Aparat duvarda kalır, masayı kaydırıp çıkarırsınız; aparat ayrıca satılır."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Evet, duvara vidalanır. Beton, tuğla ya da ahşap dikme gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz."
+    },
+    {
+     "b": "Nasıl temizlenir?",
+     "m": "Nemli bezle silip kurulayın. Aşındırıcı temizleyici kullanmayın."
+    },
+    {
+     "b": "Nasıl teslim edilir?",
+     "m": "Siparişiniz onaylandıktan sonra 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "duvar-kurutmalik": {
+   "ad": "Duvar tipi çamaşır kurutmalığı",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 16450,
+   "olcu": "64 cm genişlik; açıkken duvardan 60 cm, kapalıyken 18 cm",
+   "renkler": [
+    "Siyah"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "aciklama": "Kullanırken açılan, işi bitince duvara katlanan çamaşır kurutmalığı. Küçük ev, banyo ve çamaşır odası için.",
+   "fiyat_notu": "Fotoğraflarda kapalı ve açık hâli görünüyor.",
+   "chips": [
+    "64 cm genişlik",
+    "Kafe ve ev mobilyası",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Dişbudak ahşap çubuklar, toz boyalı alüminyum gövde. 3 kg gelir, en fazla 6 kg çamaşır taşır. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Evet, duvara vidalanır. Beton, tuğla ya da ahşap dikme gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "tavan-kurutmalik": {
+   "ad": "Tavan tipi çamaşır kurutmalığı",
+   "tur": "hazir",
+   "grup": "mobilya",
+   "birim": 18500,
+   "olcu": "115×58,5 cm, 12 çubuk",
+   "renkler": [
+    "Siyah"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "aciklama": "İple indirip çamaşırı asar, sonra tavana çekersiniz. Çamaşır yer kaplamadan, yukarıda toplanan sıcak havada kurur.",
+   "chips": [
+    "115×58,5 cm",
+    "Kafe ve ev mobilyası",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Dişbudak ahşap çubuklar, toz boyalı alüminyum gövde. 4,7 kg gelir, en fazla 10 kg çamaşır taşır. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kutudan ne çıkar?",
+     "m": "12 çubuklu askı, 2 adet 8 metrelik ip, 3 makara ve ipi bağlamak için 1 duvar kancası."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Evet, makaralar taşıyıcı tavana ya da kirişe vidalanır. Beton, tuğla ya da ahşap kiriş gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz. Soba, şömine ve açık alevin üstüne takılmaz."
+    },
+    {
+     "b": "Güvenli kullanım",
+     "m": "İpi her kullanımda duvardaki kancaya sıkıca bağlayın ve çocukların ulaşamayacağı yükseklikte tutun. Askı inerken altında kimse durmasın."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "masa-baglanti-aparati": {
+   "ad": "Masa bağlantı aparatı",
+   "tur": "hazir",
+   "grup": "yedek",
+   "birim": 5150,
+   "olcu": "10×13,8 cm",
+   "renkler": [
+    "Siyah"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "aciklama": "Duvara monte yuvarlak masayı akşam çıkarıp içeri almanızı sağlayan iki parçalı bağlantı. Masa kaydırılarak takılır ve çıkarılır.",
+   "fiyat_notu": "Masa fiyata dahil değildir.",
+   "chips": [
+    "10×13,8 cm",
+    "Yedek parça",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı alüminyum. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Hangi masaya uyar?",
+     "m": "Yalnız duvara monte yuvarlak masamızla kullanılır. Bank ve masa setindeki masada kullanılmaz."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Evet, duvara vidalanır. Beton, tuğla ya da ahşap dikme gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "ek-raf-seti": {
+   "ad": "Raf panosu için ek raf seti",
+   "tur": "hazir",
+   "grup": "yedek",
+   "birim": 4100,
+   "olcu": "2 raf ve 8 çubuk",
+   "renkler": [
+    "Doğal ahşap"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "aciklama": "Delikli ahşap raf panonuza sonradan raf eklemek için iki raf ve sekiz çubuk.",
+   "fiyat_notu": "1 küçük raf, 1 büyük raf ve 8 çubuk gelir. Pano fiyata dahil değildir.",
+   "chips": [
+    "2 raf ve 8 çubuk",
+    "Yedek parça",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Huş kontrplak raflar, ahşap çubuklar. Küçük raf 33,6×18 cm, büyük raf 60,3×18 cm; çubuk 20 cm uzunluğunda, 3 cm çapındadır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Hangi panoya uyar?",
+     "m": "Delikli ahşap raf panomuza uyar. Pano fiyata dahil değildir."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "miknatisli-harf-seti": {
+   "ad": "Mıknatıslı yedek harf seti",
+   "tur": "hazir",
+   "grup": "yedek",
+   "birim": 5150,
+   "olcu": "1,5 / 2,5 / 3,7 cm harf yüksekliği",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "olculer": [
+    {
+     "kod": "h15",
+     "ad": "1,5 cm harf, 440 parça",
+     "birim": 5150
+    },
+    {
+     "kod": "h25",
+     "ad": "2,5 cm harf, 534 parça",
+     "birim": 6150
+    },
+    {
+     "kod": "h37",
+     "ad": "3,7 cm harf, 194 parça",
+     "birim": 6150
+    }
+   ],
+   "aciklama": "Mıknatıslı panonuz için yedek harf, rakam ve işaretler.",
+   "fiyat_notu": "Fiyat, seçtiğiniz renk ve boydaki bir set içindir.",
+   "chips": [
+    "Üç harf boyu",
+    "Yedek parça",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "EVA köpük, arkası mıknatıslı. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Hangi panoya uyar?",
+     "m": "Mıknatıslı raylı menü panomuzda, oval ve dikdörtgen harf panolarımızda ve mıknatıs tutan çelik yüzeylerde kullanılır. Pano fiyata dahil değildir."
+    },
+    {
+     "b": "Türkçe harfler var mı?",
+     "m": "Evet, Ç, Ğ, İ, Ö, Ş ve Ü harfleri sette vardır."
+    },
+    {
+     "b": "Güvenli kullanım",
+     "m": "Küçük parçalar içerir; yutma tehlikesi nedeniyle 3 yaşından küçük çocuklardan uzak tutun."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "pimli-harf-seti": {
+   "ad": "Pimli yedek harf seti",
+   "tur": "hazir",
+   "grup": "yedek",
+   "birim": 4100,
+   "olcu": "2,1 ve 3,4 cm harf yüksekliği",
+   "renkler": [
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "aciklama": "Delikli ahşap harf panonuz için yedek harf ve rakamlar. Arkasındaki pim deliğe oturur, yazıyı istediğiniz zaman değiştirirsiniz.",
+   "fiyat_notu": "Pano fiyata dahil değildir.",
+   "chips": [
+    "İki harf boyu",
+    "Yedek parça",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Plastik. Sette 2,1 cm yüksekliğinde 864, 3,4 cm yüksekliğinde 540 harf ve rakam vardır. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Hangi panoya uyar?",
+     "m": "Delikli ahşap harf panomuza uyar. Pano fiyata dahil değildir."
+    },
+    {
+     "b": "Türkçe harfler var mı?",
+     "m": "Evet, Ç, Ğ, İ, Ö, Ş ve Ü harfleri sette vardır."
+    },
+    {
+     "b": "Güvenli kullanım",
+     "m": "Küçük parçalar içerir; yutma tehlikesi nedeniyle 3 yaşından küçük çocuklardan uzak tutun."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "ahsap-harf-taslari": {
+   "ad": "Ahşap harf taşları — 400’lü set",
+   "tur": "hazir",
+   "grup": "yedek",
+   "birim": 6150,
+   "olcu": "Her taş 3,5×4,6 cm",
+   "renkler": [
+    "Doğal ahşap"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "sure": 7,
+   "aciklama": "Ahşap harf panonuz için yedek harf, rakam ve işaretler. Raya dizer, yazıyı istediğiniz zaman değiştirirsiniz.",
+   "fiyat_notu": "Pano fiyata dahil değildir.",
+   "chips": [
+    "400 parça",
+    "Yedek parça",
+    "7 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Çam harf taşları. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Hangi panoya uyar?",
+     "m": "Ahşap harf panomuza uyar. Pano fiyata dahil değildir."
+    },
+    {
+     "b": "Türkçe harfler var mı?",
+     "m": "Evet, Ç, Ğ, İ, Ö, Ş ve Ü harfleri sette vardır."
+    },
+    {
+     "b": "Güvenli kullanım",
+     "m": "Küçük parçalar içerir; yutma tehlikesi nedeniyle 3 yaşından küçük çocuklardan uzak tutun."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 setten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
   }
  }
 }

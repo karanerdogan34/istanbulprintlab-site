@@ -170,8 +170,25 @@ def _panel_hazir(kok='content'):
             if u.get('tur') == 'hazir' and isinstance(C.get(u.get('ad')), dict)]
 
 
+SURE_KALIP = ('%d iş günü içinde kargoda', '%d iş günü içinde kargoda · Türkiye içi kargo ücretsiz', 'Onaydan sonra %d iş günü içinde kargoda; Türkiye içi kargo ücretsiz', 'Onaydan sonra %d iş gününde kargoda',
+              'Siparişiniz onaylandıktan sonra %d iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir.', '%d iş gününde hazır', '%d iş gününde hazır · atölyeden teslim veya nakliye',
+              "%d iş gününde hazır; Kadıköy'deki atölyemizden teslim ya da nakliye (kargoyla gönderilmez)", 'Onaydan sonra %d iş gününde hazır',
+              'Rengi seçin, kartla ödeyin; %d iş günü içinde kargoda.', 'Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; %d iş günü içinde kargoda.', 'Rengi seçin, kartla ödeyin; %d iş gününde hazır.')
+SURE_SON = [k % n for k in SURE_KALIP[-3:] for n in range(3, 31)]
+
+
+def _sureler(C):
+    """Hazırlanma süresi panelden değişince (5–20 iş günü) teslim yazıları 7 günlük çeviriden türetilir; çeviri beklemez."""
+    for k in SURE_KALIP:
+        v = C.get(k % 7)
+        for n in range(5, 21):
+            if v and v.count('7') == 1:
+                C.setdefault(k % n, v.replace('7', str(n)))
+
+
 def _hazir_basliklar(C, dil):
     """Hazır ürünün (yeni ya da adı/ölçüsü panelden değişen) sayfa/sipariş başlığı ve Google açıklaması, adının ve ölçüsünün çevirisinden kurulur."""
+    _sureler(C)
     ornek, on_ad = 'Masaüstü sipariş panosu — Sipariş | IstanbulPrintLab', 'Masaüstü sipariş panosu'
     kuyruk = C[ornek][len(C[on_ad]):] if C.get(ornek) and C.get(on_ad) and C[ornek].startswith(C[on_ad]) else ' | IstanbulPrintLab'
     if not os.path.exists('siparis/src/fiyatlar.json'):
@@ -183,7 +200,7 @@ def _hazir_basliklar(C, dil):
         nokta = '۔ ' if dil == 'ur' else '. '
         C.setdefault(u['ad'] + ' | IstanbulPrintLab', ad + ' | IstanbulPrintLab')
         C.setdefault(u['ad'] + ' — Sipariş | IstanbulPrintLab', ad + kuyruk)
-        for son in ('Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.', 'Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.'):
+        for son in SURE_SON:
             if C.get(son):
                 C.setdefault('%s. %s' % (u['ad'], son), ad + nokta + C[son])
                 olcu = u.get('olcu', '')

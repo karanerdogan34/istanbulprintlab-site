@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 import sayfalar as S  # noqa: E402
+import hizmetler  # noqa: E402
 import yayin_bildirim as YB  # noqa: E402
 
 E = html.escape
@@ -29,6 +30,8 @@ def yaz(p, s):
 def js(p):
     d = json.load(open(p, encoding='utf-8'))
     if p == 'siparis/src/fiyatlar.json':  # takvim fiyatı telefondaki KDV dahil fiyattan gelir (siparis/build.py ile aynı kural)
+        for k in hizmetler.kapali_hazir(d['urunler']):  # panelden kapatılan hazır ürün hiçbir listede, aramada görünmez
+            del d['urunler'][k]
         for u in d['urunler'].values():
             ol = u.get('olculer') or []
             for o in ol:
@@ -98,7 +101,7 @@ def baslangic_fiyati(u):
     if t == 'hazir':  # hazır ürün (yönlendirme levhası, bayrak tabela): adet fiyatı
         ol = [o.get('birim') for o in (u.get('olculer') or []) if o.get('birim')]
         if ol:  # tek sayfada birden çok ölçü: en küçük fiyattan başlar
-            return "%s'den + KDV / adet" % _tl_k(min(ol))
+            return "%s%s + KDV / adet" % (_tl_k(min(ol)), "'den" if len(set(ol)) > 1 else '')  # boyların fiyatı aynıysa "'den" yazılmaz
         return '%s + KDV / adet' % _tl_k(u.get('birim') or 0)
     if t == 'sabit':  # roll-up: birim fiyat content/fiyatlar.json'dan (telefondan değişir)
         return '%s + KDV / adet' % _tl(js('content/fiyatlar.json').get(u.get('fiyat_anahtar'), u.get('birim') or 0))
@@ -130,6 +133,7 @@ def sayfa_var(adres):
 
 
 KAPALI = set()  # main() başında content/hizmet_durumu.json'dan dolar
+KAPALI_HAZIR = set()  # panelden kapatılan hazır ürünlerin kodları
 
 
 def urun_dugmeleri_html(A):
@@ -299,8 +303,20 @@ def tum_urunler():
     return len(kartlar)
 
 
-HAZIR_GRUP = {'yonlendirme': 'Yönlendirme levhaları', 'bayrak': 'Bayrak tabelalar', 'isikli': 'Işıklı bayrak tabelalar', 'kaldirim': 'Kaldırım tabelaları', 'masa': 'Masaüstü ve kapı tabelaları', 'pano': 'Harf ve afiş panoları', 'takvim': 'Takvim'}
-HAZIR_GRUP_TEKIL = {'yonlendirme': 'Yönlendirme levhası', 'bayrak': 'Bayrak tabela', 'isikli': 'Işıklı bayrak tabela', 'kaldirim': 'Kaldırım tabelası', 'masa': 'Masaüstü tabela', 'pano': 'Duvar panosu'}
+HAZIR_GRUP = {'yonlendirme': 'Yönlendirme levhaları', 'bayrak': 'Bayrak tabelalar', 'isikli': 'Işıklı bayrak tabelalar', 'kaldirim': 'Kaldırım tabelaları', 'vitrin': 'Teşhir vitrinleri', 'masa': 'Masaüstü ve kapı tabelaları', 'pano': 'Harf ve afiş panoları', 'mobilya': 'Kafe ve ev mobilyaları', 'yedek': 'Yedek parça ve aksesuarlar', 'takvim': 'Takvim'}
+HAZIR_GRUP_TEKIL = {'yonlendirme': 'Yönlendirme levhası', 'bayrak': 'Bayrak tabela', 'isikli': 'Işıklı bayrak tabela', 'kaldirim': 'Kaldırım tabelası', 'vitrin': 'Teşhir vitrini', 'masa': 'Masaüstü tabela', 'pano': 'Duvar panosu', 'mobilya': 'Kafe ve ev mobilyası', 'yedek': 'Yedek parça'}
+
+
+def hazir_sure(u, nerede):
+    """Hazır üründe teslim yazısı: "sure" iş günü (yazılmadıysa 3); kargo_yok ürün (vitrin) kargoya verilmez, atölyeden ya da nakliyeyle teslim edilir."""
+    n = int(u.get('sure') or 3)
+    if u.get('kargo_yok'):
+        return {'serit': '%d iş gününde hazır · atölyeden teslim veya nakliye',
+                'tablo': "%d iş gününde hazır; Kadıköy'deki atölyemizden teslim ya da nakliye (kargoyla gönderilmez)",
+                'google': '%d iş gününde hazır.'}[nerede] % n
+    return {'serit': '%d iş günü içinde kargoda · Türkiye içi kargo ücretsiz',
+            'tablo': 'Onaydan sonra %d iş günü içinde kargoda; Türkiye içi kargo ücretsiz',
+            'google': '%d iş günü içinde kargoda.'}[nerede] % n
 HAZIR_CSS = ('<style>.pdp[data-siparisli]{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}@media (max-width:900px){.pdp[data-siparisli]{grid-template-columns:1fr}}'
              '.sp-cerceve{margin-top:22px}.sp-cerceve iframe{width:100%;border:0;display:block;height:900px;background:transparent}</style>')
 
@@ -355,7 +371,7 @@ def hazir_urunler():
                     % ''.join('<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>'
                               % (E(x['soru']), E(x['cevap'])) for x in _sss))
         # Baskısız ürünlerde (icerik: False) müşteri yazı seçmez; Google açıklaması da öyle demez (26 Ara 2026)
-        SEC = 'Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.' if u.get('icerik') is False else 'Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.'
+        SEC = ('Rengi seçin, kartla ödeyin; ' if u.get('icerik') is False else 'Rengi ve üzerindeki yazıyı seçin, kartla ödeyin; ') + hazir_sure(u, 'google')
         yaz('%s/%s/index.html' % (DIST, kod), kabuk(sablon, '/%s/' % kod, '%s | IstanbulPrintLab' % u['ad'],
             (lambda d: d if len(d) <= 160 else '%s. %s' % (u['ad'], SEC))('%s: %s. %s' % (u['ad'], u.get('olcu', ''), SEC)), u['ad'], ana))
         n += 1
@@ -394,10 +410,11 @@ def hazir_koleksiyon():
         kartlar.append(K.kart(*x[:8], et, baslayan=False))
     filtre = [('grup', 'Ürün', [(k, v) for k, v in HAZIR_GRUP.items()]), ('renk', 'Renk', sorted(renkler.items(), key=lambda x: x[1]))]
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Hazır ürünler</div>\n' + K.sayfa(
-        'Hazır ürünler', 'Yönlendirme levhaları, bayrak ve kaldırım tabelaları, masaüstü ürünler, menü panoları ve 2027 takvimi. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.',
+        'Hazır ürünler', 'Yönlendirme levhaları, bayrak ve kaldırım tabelaları, masaüstü ürünler, menü panoları, teşhir vitrinleri, kafe mobilyaları ve 2027 takvimi. Rengi seçin, kartla ödeyin; çoğu ürün 3 iş günü içinde kargoda.',
         kartlar, '', [('Hazır ürünlerde fiyatlara KDV dahil mi?', 'Fiyatlar KDV hariçtir; KDV sepette eklenir.'),
                       ('Üzerine kendi logomuzu bastırabilir miyiz?', 'Evet. Sipariş sırasında “Kendi logonuz / tasarımınız” seçeneğini seçip logonuzu yükleyin. Baskıdan önce kontrol ederiz.'),
-                      ('Ne zaman kargoya verilir?', 'Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir; takvimde KDV dahil 3.000 ₺ altındaki siparişlerde 200 ₺ kargo eklenir.')],
+                      ('Ne zaman kargoya verilir?', 'Siparişiniz onaylandıktan sonra çoğu ürün 3 iş günü içinde kargoya verilir; raf panosu, ağırlık torbası, kurutmalık ve yedek parçalarda süre 7 iş günüdür. Türkiye içinde kargo ücretsizdir; takvimde KDV dahil 3.000 ₺ altındaki siparişlerde 200 ₺ kargo eklenir.'),
+                      ('Teşhir vitrinleri ve mobilyalar nasıl teslim edilir?', 'Vitrinler 7, mobilyalar 10 iş gününde hazır olur. Kargoda zarar görebileceği için kargoyla gönderilmez; Kadıköy\'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz. Nakliye bedeli önceden bildirilir ve alıcıya aittir.')],
         K.filtre_paneli(filtre, etiketler))
     yaz('%s/hazir-urunler/index.html' % DIST, kabuk(oku('site/afis-baski/index.html'), '/hazir-urunler/', 'Hazır Ürünler: Levha ve Bayrak Tabela | IstanbulPrintLab',
         'Yönlendirme levhaları, bayrak tabelalar ve ışıklı bayrak tabelalar. Rengi ve yazıyı seçin, kartla ödeyin; 3 iş günü içinde kargoda.', 'Hazır ürünler', ana))
@@ -734,7 +751,7 @@ URUN_SEMA = {  # sayfa yolu -> hesaplayıcı kodu (None: sabit fiyat content/fiy
     'foreks-baski': 'foreks-baski', 'fotoblok-baski': 'fotoblok-baski', 'afis-baski': 'afis-baski', 'kartvizit-baski': 'kartvizit-baski',
     'poster-baski': 'poster-baski', 'mesh-branda': 'mesh-baski', 'soguk-dtf-baski': 'soguk-dtf-baski', 'sicak-dtf-baski': 'sicak-dtf-baski',
     'duvar-kagidi-baski': 'duvar-kagidi-baski', 'davetiye-baski': 'davetiye-baski', 'roll-up-baski': None, 'dekupe-figur': None}
-URUN_SEMA.update({k: k for k, u in json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler'].items() if u.get('tur') == 'hazir'})
+URUN_SEMA.update({k: k for k, u in json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler'].items() if u.get('tur') == 'hazir' and '/%s/' % k not in hizmetler.kapali_oku()})
 
 
 def urun_fiyat_sayi(u):
@@ -787,7 +804,7 @@ def kisaca_satirlari(yol, kod, F, C, G):
             satir.append(('Malzeme', 'Toz boyalı alüminyum'))
         if baskili:
             satir.append(('Baskı', 'Yazı, sembol veya logo UV DTF ile basılır'))
-        return satir + [('Teslim', 'Onaydan sonra 3 iş günü içinde kargoda; Türkiye içi kargo ücretsiz')]
+        return satir + [('Teslim', hazir_sure(u, 'tablo'))]
     bf = baslangic_fiyati(u).replace("'den", "'den başlar")
     satir = [('Birim fiyat' if t in ('rulo', 'yazi', 'dtf', 'duvar') else 'Fiyat', bf)]
     if t in ('kartvizit', 'davetiye'):
@@ -931,14 +948,15 @@ def tr_kargo_iade(urun, G):
     if urun is not None and urun.get('kargo_yok'):
         return ek
     gun = lambda a, b: {'@type': 'QuantitativeValue', 'minValue': a, 'maxValue': b, 'unitCode': 'DAY'}
+    hz = gun(1, int(urun['sure'])) if urun is not None and urun.get('sure') else gun(1, 2)
     if urun is not None and urun.get('kargo_hep_ucretsiz'):  # kartvizit ve roll-up: hesaplayıcıda kargo her tutarda ücretsiz (motor.js ile aynı kural)
         return dict(ek, shippingDetails={'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00', 'currency': 'TRY'},
                                          'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
-                                         'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': gun(1, 2), 'transitTime': gun(1, 3)}})
+                                         'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': hz, 'transitTime': gun(1, 3)}})
     ek['shippingDetails'] = {'@type': 'OfferShippingDetails',
                              'shippingRate': {'@type': 'MonetaryAmount', 'value': '%.2f' % G.get('kargo_ucreti', 200), 'currency': 'TRY'},
                              'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
-                             'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': gun(1, 2), 'transitTime': gun(1, 3)},
+                             'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': hz, 'transitTime': gun(1, 3)},
                              'description': 'Türkiye içi: KDV dahil %s ₺ ve üzeri siparişlerde kargo ücretsiz, altında %s ₺.' % (
                                  format(int(G.get('kargo_ucretsiz_esik', 3000)), ',').replace(',', '.'), int(G.get('kargo_ucreti', 200)))}
     return ek
@@ -1105,7 +1123,7 @@ def llms_txt():
         '## Fiyat kuralları',
         '- Tüm fiyatlar KDV dahildir (ürün sayfaları, hesaplayıcı, sepet ve ödeme).',
         '- En az sipariş tutarı KDV dahil %s.' % tl(round(G['asgari_baski'] * 1.2, 2)),
-        '- Kargo: KDV dahil %s altındaki siparişlerde %s; %s ve üzerinde ücretsiz (%s m²\'ye kadar). Kartvizitte kargo her zaman ücretsiz. Foreks ve fotoblok kargoyla gönderilmez; atölyeden teslim veya nakliye.' % (tl(G['kargo_ucretsiz_esik']), tl(G['kargo_ucreti']), tl(G['kargo_ucretsiz_esik']), G['kargo_max_m2']),
+        '- Kargo: KDV dahil %s altındaki siparişlerde %s; %s ve üzerinde ücretsiz (%s m²\'ye kadar). Kartvizitte kargo her zaman ücretsiz. Foreks, fotoblok, teşhir vitrinleri ve mobilyalar kargoyla gönderilmez; atölyeden teslim veya nakliye.' % (tl(G['kargo_ucretsiz_esik']), tl(G['kargo_ucreti']), tl(G['kargo_ucretsiz_esik']), G['kargo_max_m2']),
         "- Tüm Mimaki baskılarda Japonya'dan orijinal Mimaki CS250 mürekkep kullanılır; GREENGUARD Gold sertifikalı (no. 187835-420, 27 Mart 2027'ye kadar geçerli). UV DTF bu sertifikanın kapsamında değildir.",
         '- Makineler: Mimaki CJV200-160B baskı-kesim makinesi ve profesyonel Mimaki UV DTF makinesi. Folyolar: Oracal ve 3M. Laminasyon filmleri: Oracal Oraguard 290 (dökme) ve Oraguard 215.',
         '- Büyük ölçekli tabela ve cephe işleri kardeş markamız Reklamİstanbul tarafından yapılır: https://www.reklamistanbul.com.tr/',
@@ -1376,6 +1394,7 @@ def en_alt_bilgi():
 
 def main():
     KAPALI.update(hizmetler.kapali_oku())
+    KAPALI_HAZIR.update(hizmetler.kapali_hazir(json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler']))
     shutil.rmtree(DIST, ignore_errors=True)
     shutil.copytree('site', DIST)
     # web-to-print sipariş sayfaları (siparis/): /siparis/<ürün>/ altına derlenir, ürün sayfalarına çerçeveyle gömülür
@@ -1388,6 +1407,8 @@ def main():
     for f in glob.glob('content/sayfalar/*.json'):
         d = js(f)
         p = '%s/%s/index.html' % (DIST, d['yol'])
+        if '/%s/' % d['yol'] in KAPALI and d['yol'] in KAPALI_HAZIR:  # panelden kapatılan hazır ürün hiç üretilmez
+            continue
         if not os.path.exists(p):
             raise S.IcerikHatasi('Ürün sayfası bulunamadı: /%s/ (%s)' % (d['yol'], f))
         try:
@@ -1486,6 +1507,9 @@ def main():
     print('Yabancı sayfa kalite satırı:', kalite_yabanci.ekle(DIST))
     print('Yabancı ürün sayfalarına yeni bölümler (dil: sayfa, eksik metin):', yabanci_urun.uygula(DIST, os.path.dirname(os.path.abspath(__file__))))
     print('Kapatılan hizmetler:', hizmetler.kapat(DIST, KAPALI, hizmetler.hedef_oku()))
+    for k in KAPALI_HAZIR:  # kapalı ürünün sipariş ekranı da kalkar
+        for q in glob.glob('%s/siparis/%s' % (DIST, k)) + glob.glob('%s/*/siparis/%s' % (DIST, k)):
+            shutil.rmtree(q)
     print('Ana sayfa bölüm sırası:', gorunum.bolumler(DIST))
     print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST, kapali=KAPALI, gizli=gorunum.gizli()))
     print('Teklif bölümü ana sayfayla aynı:', menu.teklif_esitle(DIST))
@@ -1834,6 +1858,7 @@ def site_haritasi_temizle():
 # ---------- Ürün sayfası üst şeridi: başlangıç fiyatı + "Fiyatı hesapla" / WhatsApp (reklamdan gelen mobil ziyaretçi ilk ekranda görsün) ----------
 SERIT_CSS = ('<style>.hs{margin-top:16px;display:grid;gap:12px}.hs-fiyat{margin:0;font-size:17px}.hs-fiyat b{font-size:22px;font-weight:600}'
              '.hs-fiyat small{display:block;font-size:14px;color:#5A6E5D;margin-top:2px}'
+             '.hs-not{margin:0;padding:8px 12px;border-left:3px solid #3E5843;background:#F1F3EC;color:#2F4433;font-size:14px;line-height:1.45}'
              '.hs-kalite{margin:0;font-size:14px;line-height:1.45;padding:8px 12px;border-left:3px solid #3E5843;background:#FAF2E6}.hs-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}.hs-btn a{min-height:50px;display:flex;align-items:center;justify-content:center;'
              'border-radius:999px;border:1px solid #3E5843;text-decoration:none;font-weight:500;font-size:16px;white-space:nowrap;padding:0 12px;text-align:center}'
              '.hs-btn a.ana{background:#3E5843;color:#fff}.hs-btn a.ikinci{background:#fff;color:#3E5843}#hesapla{scroll-margin-top:84px}'
@@ -1860,7 +1885,7 @@ def hesap_seridi():
         u = F[m.group(1)]
         fy = baslangic_fiyati(u).split(' + ', 1)
         fiyat = ('<b>%s</b> + %s' % (E(fy[0]), E(fy[1]))) if len(fy) > 1 else ''
-        asgari = u.get('serit_not') or '3 iş günü içinde kargoda · Türkiye içi kargo ücretsiz' if u['tur'] == 'hazir' else 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else 'En az %d adet · Zarf dahil değildir' % min(p['adet'] for p in u['paketler']) if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV · Montaj ve kargo hariç · Dosyanız yoksa tasarım desteği WhatsApp\'ta' % _tl_k(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
+        asgari = u.get('serit_not') or hazir_sure(u, 'serit') if u['tur'] == 'hazir' else 'Baskı, mekanizma ve taşıma çantası dahil · Türkiye içi kargo ücretsiz' if u['tur'] == 'sabit' else 'En az %d adet · Zarf dahil değildir' % min(p['adet'] for p in u['paketler']) if u['tur'] == 'davetiye' else ('En az %d adet · Türkiye içi kargo ücretsiz' % min(p['adet'] for p in u['paketler'])) if u['tur'] == 'kartvizit' else 'Asgari sipariş tutarı %s + KDV · Montaj ve kargo hariç · Dosyanız yoksa tasarım desteği WhatsApp\'ta' % _tl_k(js('siparis/src/fiyatlar.json')['genel']['asgari_baski'])
         # kalite notu: Mimaki'de basılan ürünlerde mürekkep + malzeme + geçiş; yazı kesimde malzeme
         # her ürüne kendi alıcısının derdine göre kalite farkı (garanti yılı yok: belgeyle doğrulanınca eklenecek)
         MUR = "Japonya'dan orijinal Mimaki mürekkep"
@@ -1881,6 +1906,7 @@ def hesap_seridi():
         }.get(m.group(1), '')
         wa = 'https://wa.me/905325237364?text=' + urllib.parse.quote('Merhaba, %s için fiyat bilgisi almak istiyorum.' % u['ad'])
         serit = ('<div class="hs">' + ('<p class="hs-fiyat">%s%s</p>' % (fiyat, '<small>%s</small>' % asgari if asgari else '') if fiyat else '')
+                 + ('<p class="hs-not">%s</p>' % E(u['fiyat_notu']) if u.get('fiyat_notu') else '')
                  + ('<p class="hs-kalite">%s%s</p>' % (E(kalite), (' · <a href="%s">Neden önemli?</a>' % REHBER_LINK[m.group(1)]) if m.group(1) in REHBER_LINK else '') if kalite else '')
                  + '<div class="hs-btn"><a class="ana" href="#hesapla">%s</a>' % ('Sipariş ver' if u['tur'] in ('sabit', 'hazir') else 'Fiyatı hesapla') + '<a class="ikinci" href="%s" target="_blank" rel="noopener">WhatsApp\'tan sor</a></div></div>' % E(wa))
         # başlık açıklamasının hemen altına
@@ -1961,6 +1987,8 @@ def calistir():
         main()
         import gorsel_surum
         print('Yeni sürüm adresi verilen görsel / sayfa: %s / %s' % gorsel_surum.uygula(DIST))
+        import gorsel_ad
+        print('Markalı adla yayınlanan ürün fotoğrafı / güncellenen sayfa: %s / %s' % gorsel_ad.uygula(DIST))
     except (S.IcerikHatasi, FiyatHatasi) as e:
         print('\nYAYIN DURDURULDU — site değişmedi.\nSebep: %s\n' % e)
         YB.bildir(SITE, False, str(e))

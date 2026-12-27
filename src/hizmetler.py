@@ -43,6 +43,12 @@ def kapali_oku(kaynak='content/hizmet_durumu.json'):
     return {y for y in d.get('kapali') or [] if isinstance(y, str) and re.fullmatch(r'/(?:(?:rehber|istanbul)/)?[a-z0-9]+(?:-[a-z0-9]+)*/', y)}
 
 
+def kapali_hazir(urunler, kaynak='content/hizmet_durumu.json'):
+    """Panelden kapatılan hazır ürünlerin kodları (sayfa adresi = ürün kodu)."""
+    k = kapali_oku(kaynak)
+    return [kod for kod, u in urunler.items() if u.get('tur') == 'hazir' and '/%s/' % kod in k]
+
+
 def hedef_oku(kaynak='content/hizmet_durumu.json'):
     """Panelde seçilen yönlendirme hedefleri: {kapatılan yol: gideceği yol}. Geçersiz olanlar atlanır."""
     if not os.path.exists(kaynak):
@@ -206,6 +212,11 @@ def kapat(dist, kapali, hedefler=None):
     for yol in sorted(kapali):
         p = os.path.join(dist, yol.strip('/'), 'index.html')
         if not os.path.exists(p):
+            yy = json.load(open('content/hazir_yabanci_yol.json', encoding='utf-8'))['yollar'].get(yol.strip('/'))
+            if yy:  # kapalı hazır ürün hiç üretilmedi (build.py); eski adresleri listeye yönlensin
+                h = hedefler.get(yol)
+                giden.append((yol, h if h and h not in kapali and os.path.exists(os.path.join(dist, h.strip('/'), 'index.html')) else '/hazir-urunler/'))
+                giden += [('/%s/%s/' % (dil, yy), '/%s/ready-made-signs/' % dil) for dil in DILLER]
             continue
         s = open(p, encoding='utf-8').read()
         m = re.search(r' data-en="en-([a-z0-9-]+)"', s)
