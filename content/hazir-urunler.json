@@ -506,6 +506,19 @@
   },
   {
    "grup": "pano",
+   "slug": "kucuk-kagit-rulo-askisi",
+   "ad": "Küçük kâğıt rulo askısı",
+   "olcu": "21,8 cm genişlik",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "usd": 72,
+   "fiyat_tl": 3700,
+   "gw": "daily-roller"
+  },
+  {
+   "grup": "pano",
    "slug": "ayakli-menu-standi",
    "ad": "Ayaklı menü standı",
    "olcu": "Tabela yüzü 22×30 cm (A4), toplam yükseklik 115 cm; büyük boy 31×43 cm (A3), 128 cm",
@@ -555,6 +568,18 @@
    "usd": 120,
    "fiyat_tl": 6150,
    "gw": "pricing-signs"
+  },
+  {
+   "grup": "masa",
+   "slug": "urun-etiketi-seti",
+   "ad": "Mıknatıslı ürün etiketi — 12’li set",
+   "olcu": "9×4,3 cm",
+   "renkler": [
+    "Siyah"
+   ],
+   "usd": 180,
+   "fiyat_tl": 9250,
+   "gw": "counter-signs"
   },
   {
    "grup": "masa",

@@ -2549,6 +2549,47 @@
    ],
    "icerik": false
   },
+  "kucuk-kagit-rulo-askisi": {
+   "ad": "Küçük kâğıt rulo askısı",
+   "tur": "hazir",
+   "grup": "pano",
+   "birim": 3700,
+   "olcu": "21,8 cm genişlik",
+   "renkler": [
+    "Siyah",
+    "Beyaz"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "aciklama": "Masa başına, mutfağa ya da kasanın yanına asılan küçük kâğıt rulo askısı. Günün listesini kâğıda yazar, işi bitince koparırsınız.",
+   "chips": [
+    "21,8 cm genişlik",
+    "Duvar panosu",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı çelik askı, kesme çıtası ve vidalar. Kâğıt yatay asılı durur, çıtanın altından koparılır. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Kâğıt rulo dahil mi?",
+     "m": "Evet, 1 adet kraft kâğıt rulo dahildir. Askıya 21 cm eninde, çapı en fazla 7,5 cm olan rulolar takılır."
+    },
+    {
+     "b": "Montaj gerekir mi?",
+     "m": "Evet, duvara vidalanır. Vida ve dübel yerinizin duvar tipine göre seçilmelidir; alçıpan duvarda uygun dübel kullanın."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
   "ayakli-menu-standi": {
    "ad": "Ayaklı menü standı",
    "tur": "hazir",
@@ -2688,6 +2729,38 @@
     {
      "b": "Malzeme ve üretim",
      "m": "Çelik etiket, mıknatıslı rakam ve semboller. Sette 20 etiket vardır; yalnız fiyat yazmak içindir, harf bulunmaz. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+     "b": "Ne zaman kargoda?",
+     "m": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+     "b": "Farklı ölçü ve çok adet",
+     "m": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+   ]
+  },
+  "urun-etiketi-seti": {
+   "ad": "Mıknatıslı ürün etiketi — 12’li set",
+   "tur": "hazir",
+   "grup": "masa",
+   "birim": 9250,
+   "olcu": "9×4,3 cm",
+   "renkler": [
+    "Siyah"
+   ],
+   "icerik": false,
+   "max_adet": 20,
+   "aciklama": "Tezgâhta ya da rafta ürün adını ve fiyatı gösteren küçük mıknatıslı etiketler. Yazıyı harfleri dizerek siz kurar, ürün değişince yeniden bastırmadan değiştirirsiniz.",
+   "chips": [
+    "9×4,3 cm",
+    "Masaüstü tabela",
+    "3 iş günü içinde kargoda"
+   ],
+   "bilgi": [
+    {
+     "b": "Malzeme ve üretim",
+     "m": "Toz boyalı çelik etiket, mıknatıslı harf, rakam ve semboller. Yüzündeki ince çizgiler harflerin düz durmasını sağlar. Sette 12 etiket ve bir harf takımı vardır. İç mekan içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Ne zaman kargoda?",
