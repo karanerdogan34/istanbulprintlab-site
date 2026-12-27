@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 import sayfalar as S  # noqa: E402
+import hizmetler  # noqa: E402
 import yayin_bildirim as YB  # noqa: E402
 
 E = html.escape
@@ -29,6 +30,8 @@ def yaz(p, s):
 def js(p):
     d = json.load(open(p, encoding='utf-8'))
     if p == 'siparis/src/fiyatlar.json':  # takvim fiyatı telefondaki KDV dahil fiyattan gelir (siparis/build.py ile aynı kural)
+        for k in hizmetler.kapali_hazir(d['urunler']):  # panelden kapatılan hazır ürün hiçbir listede, aramada görünmez
+            del d['urunler'][k]
         for u in d['urunler'].values():
             ol = u.get('olculer') or []
             for o in ol:
@@ -130,6 +133,7 @@ def sayfa_var(adres):
 
 
 KAPALI = set()  # main() başında content/hizmet_durumu.json'dan dolar
+KAPALI_HAZIR = set()  # panelden kapatılan hazır ürünlerin kodları
 
 
 def urun_dugmeleri_html(A):
@@ -747,7 +751,7 @@ URUN_SEMA = {  # sayfa yolu -> hesaplayıcı kodu (None: sabit fiyat content/fiy
     'foreks-baski': 'foreks-baski', 'fotoblok-baski': 'fotoblok-baski', 'afis-baski': 'afis-baski', 'kartvizit-baski': 'kartvizit-baski',
     'poster-baski': 'poster-baski', 'mesh-branda': 'mesh-baski', 'soguk-dtf-baski': 'soguk-dtf-baski', 'sicak-dtf-baski': 'sicak-dtf-baski',
     'duvar-kagidi-baski': 'duvar-kagidi-baski', 'davetiye-baski': 'davetiye-baski', 'roll-up-baski': None, 'dekupe-figur': None}
-URUN_SEMA.update({k: k for k, u in json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler'].items() if u.get('tur') == 'hazir'})
+URUN_SEMA.update({k: k for k, u in json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler'].items() if u.get('tur') == 'hazir' and '/%s/' % k not in hizmetler.kapali_oku()})
 
 
 def urun_fiyat_sayi(u):
@@ -1390,6 +1394,7 @@ def en_alt_bilgi():
 
 def main():
     KAPALI.update(hizmetler.kapali_oku())
+    KAPALI_HAZIR.update(hizmetler.kapali_hazir(json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler']))
     shutil.rmtree(DIST, ignore_errors=True)
     shutil.copytree('site', DIST)
     # web-to-print sipariş sayfaları (siparis/): /siparis/<ürün>/ altına derlenir, ürün sayfalarına çerçeveyle gömülür
@@ -1402,6 +1407,8 @@ def main():
     for f in glob.glob('content/sayfalar/*.json'):
         d = js(f)
         p = '%s/%s/index.html' % (DIST, d['yol'])
+        if '/%s/' % d['yol'] in KAPALI and d['yol'] in KAPALI_HAZIR:  # panelden kapatılan hazır ürün hiç üretilmez
+            continue
         if not os.path.exists(p):
             raise S.IcerikHatasi('Ürün sayfası bulunamadı: /%s/ (%s)' % (d['yol'], f))
         try:
@@ -1500,6 +1507,9 @@ def main():
     print('Yabancı sayfa kalite satırı:', kalite_yabanci.ekle(DIST))
     print('Yabancı ürün sayfalarına yeni bölümler (dil: sayfa, eksik metin):', yabanci_urun.uygula(DIST, os.path.dirname(os.path.abspath(__file__))))
     print('Kapatılan hizmetler:', hizmetler.kapat(DIST, KAPALI, hizmetler.hedef_oku()))
+    for k in KAPALI_HAZIR:  # kapalı ürünün sipariş ekranı da kalkar
+        for q in glob.glob('%s/siparis/%s' % (DIST, k)) + glob.glob('%s/*/siparis/%s' % (DIST, k)):
+            shutil.rmtree(q)
     print('Ana sayfa bölüm sırası:', gorunum.bolumler(DIST))
     print('Türkçe menü ve alt bağlantılar:', menu.uygula(DIST, kapali=KAPALI, gizli=gorunum.gizli()))
     print('Teklif bölümü ana sayfayla aynı:', menu.teklif_esitle(DIST))
