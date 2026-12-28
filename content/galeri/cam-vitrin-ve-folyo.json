@@ -5,8 +5,8 @@
   "giris": "AVM cepheleri, mağaza vitrinleri ve cam yüzeylerde baskılı folyo, kesim yazı ve kaplama uygulamalarımız.",
   "isler": [
     {
-      "gorsel": "/img/gercek-folyo-olivium.webp",
-      "aciklama": "Olivium AVM: kartonet üzerine vinil baskı ve montaj"
+      "gorsel": "/img/is-folyo-istanbul-shopping-fest.webp",
+      "aciklama": "İstanbul Shopping Fest: AVM cephesinde baskılı folyo"
     },
     {
       "gorsel": "/img/is-folyo-aytemiz-kapi.webp",
@@ -21,16 +21,16 @@
       "aciklama": "Ozan Aslan Coiffeur: camda buzlu folyo şerit ve logo"
     },
     {
-      "gorsel": "/img/gercek-folyo-avm-cephe.webp",
-      "aciklama": "AVM cephesinde baskılı folyo kaplama"
-    },
-    {
-      "gorsel": "/img/gercek-folyo-baydoner.webp",
-      "aciklama": "AVM içinde mağaza açılış giydirmesi"
-    },
-    {
       "gorsel": "/img/gercek-cam-magaza.webp",
       "aciklama": "Mağaza camında logo ve yazı uygulaması"
+    },
+    {
+      "gorsel": "/img/proje-aytemiz-kapi-2.webp",
+      "aciklama": "Aytemiz istasyonu: kapıya baskılı folyo kaplama"
+    },
+    {
+      "gorsel": "/img/proje-airport24-duvar.webp",
+      "aciklama": "Airport24 satış ofisi: baskılı duvar kaplaması"
     }
   ]
 }

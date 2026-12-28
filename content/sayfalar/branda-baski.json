@@ -12,11 +12,6 @@
   ],
   "fotolar": [
     {
-      "gorsel": "/img/gercek-branda-renev.webp",
-      "aciklama": "Şantiye çevresine montajı yapılmış baskılı branda",
-      "kucuk_aciklama": "Renev inşaat projesi için şantiye çevresi branda baskı"
-    },
-    {
       "gorsel": "/img/is-branda-viaport-otopark.webp",
       "aciklama": "Viaport Venezia otoparkı: duvar boyunca baskılı branda",
       "kucuk_aciklama": "Otopark duvarında baskılı branda"
@@ -25,6 +20,11 @@
       "gorsel": "/img/is-branda-istasyon24-montaj.webp",
       "aciklama": "İstasyon24 projesi: baskılı brandanın montajı",
       "kucuk_aciklama": "Baskılı branda montajı"
+    },
+    {
+      "gorsel": "/img/is-branda-olivium-avm.webp",
+      "aciklama": "Olivium AVM: karkaslı branda (vinil) baskı ve montaj",
+      "kucuk_aciklama": "AVM cephesinde karkaslı branda baskı"
     },
     {
       "gorsel": "/img/is-branda-birgen-cadde.webp",
@@ -40,6 +40,11 @@
       "gorsel": "/img/gercek-branda-ozakkaya.webp",
       "aciklama": "Özakkaya şantiye brandası, akşam",
       "kucuk_aciklama": "Özakkaya cephesi için dış mekan branda afiş"
+    },
+    {
+      "gorsel": "/img/gercek-branda-renev.webp",
+      "aciklama": "Şantiye çevresine montajı yapılmış baskılı branda",
+      "kucuk_aciklama": "Renev inşaat projesi için şantiye çevresi branda baskı"
     },
     {
       "gorsel": "/img/gercek-branda-rulo.webp",

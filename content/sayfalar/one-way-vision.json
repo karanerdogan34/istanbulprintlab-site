@@ -12,6 +12,21 @@
   ],
   "fotolar": [
     {
+      "gorsel": "/img/is-owv-hospitadent.webp",
+      "aciklama": "Hospitadent: bina cam cephesinde one way vision kaplama",
+      "kucuk_aciklama": "Bina cephesinde one way vision"
+    },
+    {
+      "gorsel": "/img/is-owv-doga-koleji.webp",
+      "aciklama": "Doğa Koleji: cam cepheye one way vision uygulaması, montaj sırasında",
+      "kucuk_aciklama": "Cam cepheye one way vision montajı"
+    },
+    {
+      "gorsel": "/img/is-owv-mango.webp",
+      "aciklama": "Mango: mağaza cam cephesinde one way vision kaplama",
+      "kucuk_aciklama": "Mağaza cephesinde one way vision"
+    },
+    {
       "gorsel": "/img/one-way.webp",
       "aciklama": "Delikli one way vision cam folyosu"
     },

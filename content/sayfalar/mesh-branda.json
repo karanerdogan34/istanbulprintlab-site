@@ -12,6 +12,16 @@
   ],
   "fotolar": [
     {
+      "gorsel": "/img/is-mesh-turk-telekom.webp",
+      "aciklama": "Türk Telekom: bina cephesini saran mesh branda",
+      "kucuk_aciklama": "Bina cephesinde mesh branda"
+    },
+    {
+      "gorsel": "/img/is-mesh-istasyon24.webp",
+      "aciklama": "İstasyon24: inşaat cephesinde 8 × 6 m mesh branda",
+      "kucuk_aciklama": "İnşaat cephesinde mesh branda"
+    },
+    {
       "gorsel": "/img/mesh-biekspert-cit.webp",
       "aciklama": "Tel çite gerilmiş baskılı mesh branda",
       "kucuk_aciklama": "Tel çit üzerine gerilmiş baskılı mesh branda"

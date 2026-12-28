@@ -12,24 +12,14 @@
   ],
   "fotolar": [
     {
-      "gorsel": "/img/gercek-folyo-olivium.webp",
-      "aciklama": "Olivium mall: printed vinyl, produced and installed",
-      "kucuk_aciklama": "Framed vinyl print installed on the Olivium mall facade"
-    },
-    {
-      "gorsel": "/img/gercek-folyo-baydoner.webp",
-      "aciklama": "Shopfront vinyl wrap in a shopping mall",
-      "kucuk_aciklama": "Printed vinyl hoarding for Baydöner inside a mall"
-    },
-    {
-      "gorsel": "/img/gercek-folyo-avm-cephe.webp",
-      "aciklama": "Large-format vinyl on a mall facade",
-      "kucuk_aciklama": "Printed window vinyl on a shopping centre glass facade"
-    },
-    {
       "gorsel": "/img/folyo-baski.webp",
-      "aciklama": "Printed self-adhesive vinyl example",
-      "kucuk_aciklama": "Printed self-adhesive vinyl on a shopfront window"
+      "aciklama": "Printed self-adhesive vinyl on shop windows",
+      "kucuk_aciklama": "Printed vinyl on a shopfront window"
+    },
+    {
+      "gorsel": "/img/is-folyo-istanbul-shopping-fest.webp",
+      "aciklama": "Istanbul Shopping Fest: printed vinyl on a mall facade",
+      "kucuk_aciklama": "Printed vinyl on a mall glass facade"
     }
   ],
   "ozellikler": [

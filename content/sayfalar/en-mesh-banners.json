@@ -12,6 +12,16 @@
   ],
   "fotolar": [
     {
+      "gorsel": "/img/is-mesh-turk-telekom.webp",
+      "aciklama": "Türk Telekom: mesh banner wrapped around a building",
+      "kucuk_aciklama": "Mesh banner on a building facade"
+    },
+    {
+      "gorsel": "/img/is-mesh-istasyon24.webp",
+      "aciklama": "İstasyon24: 8 × 6 m mesh banner on a construction facade",
+      "kucuk_aciklama": "Mesh banner on a construction facade"
+    },
+    {
       "gorsel": "/img/mesh.webp",
       "aciklama": "Mesh banner on a building facade"
     }
