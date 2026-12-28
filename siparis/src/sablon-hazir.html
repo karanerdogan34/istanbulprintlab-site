@@ -145,6 +145,10 @@ if (OLCULER.length) {
   $('olculer').innerHTML = OLCULER.map(function(o,i){return '<label class="opt"><input type="radio" name="olcuSec" value="'+esc(o.kod)+'"'+(i===0?' checked':'')+'><b>'+esc(o.boy_ad||o.ad)+'</b><small>'+(o.boy_ad?esc(o.ad)+' · ':'')+(o.eskiBirim ? '<s>'+esc(P0(o.eskiBirim)).replace(' ₺','\u00a0₺')+'</s> ' : '')+esc(P0(o.birim)).replace(' ₺','\u00a0₺')+'</small></label>';}).join('');
 } else {  // tek ölçülü üründe ölçü adımı yok
   var ad1 = $('olculer').closest('.step'); if (ad1) ad1.style.display = 'none';
+  if (document.documentElement.classList.contains('gw') && C.olcu) { // sade sayfada tek ölçü de seçimlerin üstünde yazar
+    var oP = String(C.olcu).split(';')[0].split(/, | \(/), oK = /[×x]|Ø/.test(oP[0]) ? oP.slice(0, 1) : oP.filter(function(x){return /cm|\d ray/.test(x) && x.indexOf(')') < 0;}).slice(0, 3);
+    if (oK.length) { var oS = document.createElement('p'); oS.id = 'tekOlcu'; oS.innerHTML = '<b>Ölçü</b> '+esc(oK.join(', ')); $('f').insertBefore(oS, $('f').firstChild); }
+  }
 }
 // Üzerine baskı yapılmayan ürünlerde (kart tutucu, masa numarası, menü standı gibi) "Üzerinde ne
 // yazsın?" adımı gösterilmez; fiyatlar.json'da "icerik": false ile kapatılır.

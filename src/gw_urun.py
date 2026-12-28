@@ -205,7 +205,7 @@ def _donustur2(s, F, sss):
     if re.search(r'1[–-]2 iş gün', tablolar):
         lam = ' (laminasyonsuz işlerde)' if 'Laminasyonlu' in tablolar else ''
         ne = 'atölyemizde tahmini hazır olma' if re.search(r'gönderilmez|teslim ya da nakliye', tablolar) else 'tahmini kargoya veriliş'
-        teslim = ('<p class="gwu-teslim" hidden>%s<span>Bugün sipariş verirseniz %s: '
+        teslim = ('<p class="gwu-teslim" hidden>%s<span>Dosyanız ve ödemeniz bugün onaylanırsa %s: '
                   '<b data-tarih></b>%s</span></p>' % (KAMYON, ne, lam))
     acik = '<div class="gwu-acik">'
     if tablolar:
@@ -222,7 +222,8 @@ def _donustur2(s, F, sss):
                 v = v.get(p) if isinstance(v, dict) else None
             return ('{:,}'.format(v).replace(',', '.') if isinstance(v, int) else str(v).replace('.', ',')) if isinstance(v, (int, float)) else m.group(0)
         ic = ''.join('<h3>%s</h3><p>%s</p>' % (_E(b['b']), re.sub(r'\{\{([a-z_.]+)\}\}', tok, b['m'])) for b in bilgi)
-        acik += '<details><summary>%s Baskı kalitesi ve dosya%s</summary><div class="icerik gwu-bilgi">%s</div></details>' % (KALITE, ARTI, ic)
+        acik += '<details><summary>%s Baskı kalitesi ve dosya%s</summary><div class="icerik gwu-bilgi">%s</div></details>' % (KALITE, ARTI, kalite + ic)
+        kalite = ''  # malzeme ve makine satırı da bu açılır satırın içinde
     for sad, sic in sss:  # sık sorulanlar da G&W'deki gibi açılır tek satır
         acik += '<details class="gwu-sss"><summary>%s %s%s</summary><div class="icerik">%s</div></details>' % (SORU, sad, ARTI, sic)
     acik += '</div>'

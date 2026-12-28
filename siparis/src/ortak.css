@@ -231,3 +231,4 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .sade #ozet:not(.acik) #ozetIc:not(:has(.msg)){display:none}
 .sade .fields:has(>label:nth-child(2):last-child)>label:last-child{grid-column:auto}
 .sade .fields:has(>label:nth-child(2):last-child)>label{width:auto}
+#tekOlcu{margin:0 0 20px;font-size:15px}#tekOlcu b{font-weight:600}
