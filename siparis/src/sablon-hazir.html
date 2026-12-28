@@ -32,7 +32,7 @@ __CSS__
    </section>
 
    <section class="step" id="renkAdimi">
-    <h2><span class="n">02</span><span id="renkBas">Renk</span></h2>
+    <h2><span class="n">02</span><span id="renkBas">Renk</span><span class="n sec" id="renkSec"></span></h2>
     <div class="opts" id="renkler"></div>
    </section>
 
@@ -158,11 +158,15 @@ if (!ICERIK) { var ad3 = $('icerikler').closest('.step'); if (ad3) ad3.style.dis
 // bazı renkler yalnız bir ölçüde var: ölçü değişince o ölçünün renkleri gösterilir, seçili renk varsa korunur
 var FOTO = __FOTOLAR__, ILK_RENK = (C.renkler||[])[FOTO.ilk] || ''; // açılışta kapak fotoğrafındaki renk seçilidir
 var _renkSon = null;
+var TON = {'Siyah':'#151515','Beyaz':'#FFFFFF','Adaçayı':'#A9B8A0','Pembe':'#EBC9C9','Mavi':'#7F9DB9','Mavi gri':'#8797A5','Pirinç':'#B9975B','Metalik gri':'#A5A9AC','Antrasit':'#3C4043','Ceviz':'#6B4630','Meşe':'#CDA878','Doğal ahşap':'#DDBE93'};
+function ton(r){ return (C.renk_ton && C.renk_ton[r]) || TON[r] || ''; }
 function renkCiz(){
   var o = OLCULER.filter(function(x){return x.kod===secili('olcuSec');})[0], L = (o && o.renkler) || C.renkler || [], a = L.join('|');
   if (a === _renkSon) return; _renkSon = a;
   var s = secili('renk') || ILK_RENK, n = L.indexOf(s) < 0 ? 0 : L.indexOf(s);
-  $('renkler').innerHTML = L.map(function(r,i){return '<label class="opt"><input type="radio" name="renk" value="'+esc(r)+'"'+(i===n?' checked':'')+'><b>'+(C.renk_ton && C.renk_ton[r] ? '<i aria-hidden="true" style="display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;border:1px solid rgba(0,0,0,.18);background:'+esc(C.renk_ton[r])+'"></i>' : '')+esc(r)+'</b></label>';}).join('');
+  var YUV = document.documentElement.classList.contains('gw') && L.every(ton); // sade sayfada renkler G&W'deki gibi yuvarlak düğme
+  $('renkler').classList.toggle('tonlar', YUV);
+  $('renkler').innerHTML = L.map(function(r,i){return '<label class="opt"'+(YUV?' title="'+esc(r)+'"':'')+'><input type="radio" name="renk" value="'+esc(r)+'"'+(i===n?' checked':'')+'><b>'+(YUV ? '<i class="ton" aria-hidden="true" style="background:'+esc(ton(r))+'"></i>' : C.renk_ton && C.renk_ton[r] ? '<i aria-hidden="true" style="display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;border:1px solid rgba(0,0,0,.18);background:'+esc(C.renk_ton[r])+'"></i>' : '')+esc(r)+'</b></label>';}).join('');
 }
 // Renk (takvimde çerçeve) seçilince ürün sayfasındaki büyük fotoğraf o rengin ilk fotoğrafına geçer; o renkte fotoğraf yoksa değişmez.
 $('f').addEventListener('change', function(e){
@@ -193,7 +197,7 @@ function ciz(){
   if (yz) { $('yaziEtiket').textContent = sk.querySelector('.yz-et').textContent; $('yazi').placeholder = sk.querySelector('.yz-or').textContent; }
   $('okAlan').style.display = icVar('ok') ? '' : 'none';
   $('logoAlan').style.display = icVar('dosya') ? '' : 'none';
-  $('adet').removeAttribute('aria-invalid');
+  $('adet').removeAttribute('aria-invalid'); $('renkSec').textContent = g.renk || '';
   $('olcuErr').textContent = '';
   var h = '';
   if (r.durum==='hata') {

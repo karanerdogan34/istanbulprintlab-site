@@ -229,7 +229,7 @@ function ciz(){
   var mz = C.malzemeler.filter(function(m){return m.kod===g.malzeme;})[0];
   var uyg = mz && mz.uygulama && C.uygulamalar[mz.uygulama];
   $('malzNot').innerHTML = (mz && mz.not ? '<p class="hint">'+esc(mz.not)+'</p>' : '')
-    + (uyg ? '<details class="uyg" open><summary>Nasıl uygulanır?</summary><ol>'+uyg.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></details>' : (mz && mz.teklif ? '<p class="hint">Uygulama bilgisi teklifle birlikte iletilir.</p>' : ''));
+    + (uyg ? '<details class="uyg"'+(document.documentElement.classList.contains('gw')?'':' open')+'><summary>Nasıl uygulanır?</summary><ol>'+uyg.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol></details>' : (mz && mz.teklif ? '<p class="hint">Uygulama bilgisi teklifle birlikte iletilir.</p>' : ''));
   ['en','boy'].forEach(function(a){$(a).removeAttribute('aria-invalid');});
   parcalar.forEach(function(pp){ pp.en.removeAttribute('aria-invalid'); pp.boy.removeAttribute('aria-invalid'); });
   $('s-parca').style.display = dosyaModu() ? '' : 'none';

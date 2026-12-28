@@ -59,7 +59,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     }
     var dk = document.getElementById('dosyaZaman'), n = temiz((document.getElementById('devamNot') || {}).textContent), o = document.getElementById('onay');
     if (dk && g(dk) && /dosyanızı yükleyin/i.test(n)) return { el: dk, metin: 'Dosyanızı yükleyin ya da ödemeden sonra göndermeyi seçin.' };
-    if (btn.disabled && o && !o.checked && (HAZIR || /onay kutusunu işaretleyin/i.test(n) || !n)) return { el: o.closest('label') || o, metin: 'Son adım: “Onay” bölümündeki kutuyu işaretleyin.' };
+    if (btn.disabled && o && !o.checked && (HAZIR || /onay kutusunu işaretleyin/i.test(n) || !n)) return { el: o.closest('label') || o, metin: 'Son adım: Onay kutusunu işaretleyin.' };
     return btn.disabled ? { el: n && /dosya|parça/i.test(n) ? (document.getElementById('dosyaSonuc') || document.getElementById('pdfSonuc') || form) : form, metin: n || 'Seçimlerinizi tamamlayın.' } : null;
   }
   function kaydir(el) { // form sayfaya gömülü: kaydırmayı üst sayfa yapar
@@ -69,9 +69,55 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   }
   function eksigeGit() {
     var x = eksikNe(); if (!x) return false;
+    document.documentElement.classList.add('eksik-goster'); // eksik notu yalnız düğmeye basınca görünür
     kaydir(x.el); x.el.classList.add('eksik'); setTimeout(function () { x.el.classList.remove('eksik'); }, 4000);
     if (/^(text|tel|number)$/.test(x.el.type || '') ) try { x.el.focus({ preventScroll: true }); } catch (y) {}
     return true;
+  }
+  // Sade ürün sayfası (Karan Bey, 28 Ara 2026: G&W'deki gibi basit, yormayan sayfa). Numara, etiket ve uzun yazılar kalkar;
+  // açıklamalar isteyene açılır, seçim ve fiyat davranışı değişmez.
+  function katla(el, baslik) { // uzun açıklama "Bilgi" satırının içine girer; metni sonradan değişse de yerinde kalır
+    if (!el || el.closest('details.bilgi')) return;
+    var d = document.createElement('details'), sm = document.createElement('summary'); d.className = 'bilgi'; sm.textContent = baslik; d.appendChild(sm);
+    el.parentNode.insertBefore(d, el); d.appendChild(el);
+  }
+  function sadelestir() {
+    document.documentElement.classList.add('sade');
+    var $i = function (x) { return document.getElementById(x); }, onay = $i('onay'), oAd = onay && onay.closest('.step');
+    if (oAd) oAd.id = oAd.id || 's-onay';
+    if (HAZIR && onay) { // G&W'deki gibi ayrı onay adımı yok: onay cümlesi düğmenin altında
+      onay.checked = true; oAd.style.display = 'none';
+      form.dispatchEvent(new Event('change', { bubbles: true }));
+      var oy = document.createElement('p'); oy.id = 'onayCumle'; oy.className = 'small';
+      oy.textContent = (yalnizRenk() ? 'Sepete ekleyerek seçiminizi onaylarsınız.' : 'Sepete ekleyerek seçiminizi ve yazınızı onaylarsınız.') + ' Ekranda renk biraz farklı görünebilir. Montaj dahil değildir.';
+      var kn = $i('kargoNot'); kn.parentNode.insertBefore(oy, kn);
+      if (/kurye/i.test(kn.textContent)) { kn.textContent = temiz(kn.textContent.replace('Fiyatlara montaj dahil değildir.', '')); katla(kn, 'Teslimat nasıl olur?'); } // kargoyla gitmeyen ürün
+    }
+    if (HAZIR) { // adet: eksi, sayı, artı
+      var a = $i('adet'), k = document.createElement('div'); k.className = 'sayac'; a.parentNode.insertBefore(k, a);
+      var dg = function (yazi, etiket, f) { var b = document.createElement('button'); b.type = 'button'; b.textContent = yazi; b.setAttribute('aria-label', etiket); b.addEventListener('click', function (e) { e.preventDefault(); dokundu = true; a.value = Math.max(1, (parseInt(a.value, 10) || 1) + f); a.dispatchEvent(new Event('input', { bubbles: true })); }); return b; };
+      k.appendChild(dg('−', 'Azalt', -1)); k.appendChild(a); k.appendChild(dg('+', 'Artır', 1));
+    } else {
+      var ah = $i('adet') && $i('adet').closest('.step').querySelector('h2'); if (ah && /^\d*\s*Adet$/.test(temiz(ah.textContent))) ah.style.display = 'none'; // başlık ve kutu aynı şeyi söylüyor
+      katla($i('lamNot'), 'Laminasyon nedir?'); katla($i('olcuNot'), 'Ölçü bilgisi');
+      var pk = $i('s-parca'), pb = $i('parcaEkle');
+      if (pk && pb) { var pd = [].slice.call(pk.querySelectorAll(':scope > .hint')), dv = pk.querySelector('h2'), ad = temiz((dv ? dv.textContent : '').replace(/^\+/, '').replace(/\(isteğe bağlı\)/, ''));
+        pb.textContent = '+ ' + ad.replace(/ ekle$/, '') + ' ekle';
+        var ilk = pd.shift(); if (ilk) { katla(ilk, 'Nasıl çalışır?'); pd.forEach(function (h) { ilk.parentNode.appendChild(h); }); pk.appendChild(ilk.parentNode); } }
+      var os = onay && onay.parentNode.querySelector('span'); // kartvizit, davetiye ve yazı kesimde ne kontrol edileceği ayrıca yazar, onlar kısalmaz
+      if (os && !$i('tpls') && !$i('metin')) os.textContent = 'Seçtiğim ölçüyü ve tasarımımı kontrol ettim, onaylıyorum. Ekran ile baskı arasında küçük renk farkı olabilir.';
+      [].forEach.call(document.querySelectorAll('.drop .small'), function (x) { // dosya kutusunda kısa liste, ayrıntı altında
+        if (x.textContent.length < 70) return; var dr = x.closest('.drop'), y = document.createElement('p'); y.className = 'small'; y.textContent = x.textContent; x.textContent = 'PDF, AI, CDR, JPG, PNG ve diğer türler'; dr.parentNode.insertBefore(y, dr.nextSibling); katla(y, 'Dosya nasıl olmalı?'); });
+      var ss = $i('s-sablon'), tp = $i('tpls'); // kartvizit ve davetiye: yazı tipi ve renkler hazır seçili gelir, isteyen açar
+      if (ss && tp) { var dt = document.createElement('details'), sm = document.createElement('summary'), n = tp.nextSibling, L = [];
+        while (n && !(n.classList && n.classList.contains('bilgiler'))) { L.push(n); n = n.nextSibling; }
+        dt.className = 'bilgi buyuk'; sm.textContent = 'Yazı tipi ve renkleri değiştir'; dt.appendChild(sm); L.forEach(function (x) { dt.appendChild(x); }); ss.insertBefore(dt, tp.nextSibling); }
+      [].forEach.call(form.querySelectorAll('.step > p.hint, .step > p.small'), function (x) { if (!x.id && x.textContent.length > 90) katla(x, 'Bilgi'); });
+      katla($i('kargoNot'), /kurye/i.test($i('kargoNot').textContent) ? 'Teslimat ve fiyata dahil olanlar' : 'Fiyata neler dahil?');
+      var oz = $i('ozetIc'), ay = document.createElement('button'); ay.type = 'button'; ay.id = 'ozetAc'; ay.textContent = 'Hesabın ayrıntısı'; ay.setAttribute('aria-expanded', 'false');
+      ay.addEventListener('click', function () { var ac = $i('ozet').classList.toggle('acik'); ay.setAttribute('aria-expanded', String(ac)); ay.textContent = ac ? 'Ayrıntıyı gizle' : 'Hesabın ayrıntısı'; });
+      oz.parentNode.insertBefore(ay, oz.nextSibling);
+    }
   }
   function sepetOku() { try { var v = JSON.parse(localStorage.getItem(SEPET_ANAHTAR) || '[]'); return Array.isArray(v) ? v : []; } catch (x) { return []; } }
   function sepeteEkle(t) {
@@ -106,7 +152,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   if (SEPET) {
     // telefon ödeme sayfasında istenir; hata ve dosya notu telefon alanından bağımsız görünür
     ['tHata', 'tDosyaPolitika'].forEach(function (id) { btn.parentNode.insertBefore(document.getElementById(id), btn); });
-    document.getElementById('tDosyaPolitika').textContent = 'Dosyanızı baskıdan önce bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) başlamadan sizi arar, düzeltilmiş dosyayı isteriz.'; // ürün sayfasında iade bilgisi yer almaz (Karan Bey, 28 Ara 2026)
+    document.getElementById('tDosyaPolitika').textContent = 'Dosyanızı baskıdan önce biz de kontrol ederiz. Sorun görürsek başlamadan sizi ararız.'; // ürün sayfasında iade bilgisi yer almaz (Karan Bey, 28 Ara 2026)
     // kapalı düğmeye dokununca sayfa eksik olan yere gider
     var ort = document.createElement('div'); ort.id = 'dugmeOrt'; btn.parentNode.insertBefore(ort, btn); ort.appendChild(btn);
     var kap = document.createElement('button'); kap.type = 'button'; kap.id = 'eksikTik'; kap.tabIndex = -1; kap.setAttribute('aria-hidden', 'true'); ort.appendChild(kap);
@@ -124,20 +170,21 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var ilkDosya = HAZIR ? null : document.querySelector('#drop');
     if (ilkDosya) {
       var dz = document.createElement('div'); dz.id = 'dosyaZaman'; dz.className = 'opts';
-      dz.innerHTML = '<label class="opt"><input type="radio" name="dosyaZaman" value="simdi" checked><b>Dosyamı şimdi yükleyeyim</b><small>Dosyanız hemen kontrol edilir</small></label>'
-        + '<label class="opt"><input type="radio" name="dosyaZaman" value="sonra"><b>Dosyamı ödemeden sonra göndereceğim</b><small>Size bir gönderme bağlantısı veririz</small></label>';
+      dz.innerHTML = '<label class="opt"><input type="radio" name="dosyaZaman" value="simdi" checked><b>Şimdi yükle</b></label>'
+        + '<label class="opt"><input type="radio" name="dosyaZaman" value="sonra"><b>Ödemeden sonra gönder</b></label>';
       ilkDosya.parentNode.insertBefore(dz, ilkDosya);
       var dn = document.createElement('p'); dn.className = 'hint'; dn.id = 'dosyaSonraNot'; dn.hidden = true;
-      dn.textContent = 'Ödemenizden sonra dosyanızı yükleyeceğiniz bağlantı ekranda çıkar ve e-postanıza gelir. Dosyanız yoksa birlikte hazırlarız. Üretime, dosyanız gelip kontrol edildikten sonra başlarız.';
+      dn.textContent = 'Ödemeden sonra yükleme bağlantısı ekranda çıkar ve e-postanıza gelir. Üretime dosyanız gelince başlarız.';
       dz.parentNode.insertBefore(dn, dz.nextSibling);
       var sec = function (e) { var t = e.target; if (!t || t.name !== 'dosyaZaman' || !t.checked) return; dosyaZaman = t.value; var s = dosyaZaman === 'sonra'; document.documentElement.classList.toggle('dosya-sonra', s); dn.hidden = !s; };
       document.addEventListener('input', sec, true); document.addEventListener('change', sec, true); // formun kendi dinleyicisinden önce
     }
+    sadelestir();
     // güven satırı: düğmenin hemen altında (Karan Bey, 28 Ara 2026: fatura ve güvenli ödeme var, iade bilgisi yok)
     var gv = document.createElement('p'); gv.id = 'guvenSatiri'; gv.className = 'small'; gv.textContent = 'PayTR ile güvenli ödeme · Faturanız kesilir · 12 aya kadar taksit';
     ort.parentNode.insertBefore(gv, ort.nextSibling);
     var lg = HAZIR && document.querySelector('#logoAlan .drop .small');
-    if (lg) lg.textContent = 'İsteğe bağlı: logonuzu şimdi yükleyebilir ya da ödemeden sonra gönderebilirsiniz. PDF, AI, EPS, SVG ya da PNG. Baskıdan önce kontrol eder, gerekirse sizi ararız.';
+    if (lg) lg.textContent = 'İsteğe bağlı, ödemeden sonra da gönderebilirsiniz. PDF, AI, EPS, SVG ya da PNG.';
   }
   var tTel = document.getElementById('tTel'), tAd = document.getElementById('tAd'), tHata = document.getElementById('tHata'), tIzin = document.getElementById('tIzin'), tPol = document.getElementById('tDosyaPolitika');
   if (hafiza.tel) tTel.value = hafiza.tel;
@@ -239,14 +286,16 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' || (SEPET && (btn.disabled || (window.IPLSiparis || {}).odenebilir)) ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }
     // baskıya hazır işte düğme "öde" adımını haber verir (gönderdikten sonra kartla ödeme açılır)
     if (!gonderiliyor && !document.getElementById('talepSonuc')) { // sepetli sayfada düğme baştan "Sepete ekle" yazar (seçimler bitene kadar kapalıdır); yalnız ekibimizin bakması gereken işte talep gönderilir
-      var y = (window.IPLSiparis || {}).odenebilir ? (SEPET ? 'Sepete ekle' : 'Siparişi tamamla ve öde') : (SEPET && btn.disabled ? 'Sepete ekle' : 'Sipariş talebini gönder'); if (btn.textContent !== y) btn.textContent = y; }
+      var y = (window.IPLSiparis || {}).odenebilir ? (SEPET ? sepetYazi() : 'Siparişi tamamla ve öde') : (SEPET && btn.disabled ? sepetYazi() : 'Sipariş talebini gönder'); if (btn.textContent !== y) btn.textContent = y; }
     if (tPol) { var pg = (window.IPLSiparis || {}).odenebilir && !document.getElementById('talepSonuc') && (!HAZIR || hazirLogo()) ? '' : 'none'; if (tPol.style.display !== pg) tPol.style.display = pg; }
     if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, ek = SEPET && btn.disabled ? eksikNe() : null, nt = ek ? ek.metin : SEPET && !od ? 'Dosyanıza bizim bakmamız gerekiyor. Telefonunuzu yazıp gönderin; kontrol edip ödeme bağlantınızı iletelim.' : notMetni(od), nc = od ? 'msg ok' : 'msg';
       // dosya yüklendiyse durumu dosya kutusu söyler; genel "dosyanızı yükleyin" notu gizlenir
       var dosyaVar = [].some.call(document.querySelectorAll('input[type=file]'), function (i) { return i.files && i.files.length; });
       if (not.textContent !== nt) not.textContent = nt; if (not.className !== nc) not.className = nc; not.style.display = (btn.style.display === 'none' || (!od && dosyaVar && !SEPET)) ? 'none' : '';
-      if (SEPET) canli(); }
+      if (SEPET) { canli(); var hk = document.documentElement.classList; if (!btn.disabled) hk.remove('eksik-goster'); hk.toggle('not-goster', !btn.disabled && !od); hk.toggle('ozet-teklif', !!window.IPLSonTutar && window.IPLSonTutar.durum === 'teklif'); } }
   };
+  // Seçilen ölçü ve adedin fiyatı düğmenin üstünde yazar (ayrı özet kutusu yok)
+  function sepetYazi() { var r = window.IPLSonTutar; return 'Sepete ekle' + (r && r.durum === 'tamam' && r.toplam ? ' · ' + Number(r.toplam).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/,00$/, '') + ' ₺' : ''); }
   // Canlı fiyat: ölçü kutularının altında ve üst sayfanın telefondaki sabit şeridinde
   var sonCanli = '';
   function canli() {
