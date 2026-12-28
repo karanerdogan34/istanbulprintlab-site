@@ -26,7 +26,7 @@ KAMYON = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fil
 CSS = """<style id="gwu-css">
 @media (min-width:1000px){
  body.uf section.pdp{display:grid;grid-template-columns:57fr 43fr;gap:0 50px;align-items:start}
- body.uf section.pdp>div{position:sticky;top:20px}}  /* iki sütun da yapışkan: kısa olan sütun ekranda kalır */
+ body.uf section.pdp>div{position:sticky;top:var(--ust,20px)}}  /* sütunlar birlikte kayar; kısa olan sonuna gelince bekler (--ust: betik, sütun ekrandan uzunsa eksi) */
 body.uf section.pdp .crop,body.uf section.pdp .crop img,body.uf section.pdp .gal-main{border-radius:0}
 body.uf section.pdp .crop,body.uf section.pdp .gwu-gal{position:relative}
 body.uf .gwu-ok{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;display:grid;place-items:center;border:0;background:#FEFBF4;color:#3E5843;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -62,14 +62,20 @@ body.uf .gwu-acik table.spec caption{text-align:left;font-weight:600;padding:4px
 body.uf .gwu-acik .checks{margin:0;padding:0}
 body.uf .gwu-bilgi h3{font-size:16px;font-family:Archivo,sans-serif;font-weight:600;margin:14px 0 4px}body.uf .gwu-bilgi h3:first-child{margin-top:0}body.uf .gwu-bilgi p{margin:0;font-size:15px;line-height:1.6}body.uf .gwu-bilgi a{color:#3E5843;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:999.98px){body.uf .crumbs{display:none}
- body.uf section.pdp[data-siparisli]>div:first-child{order:-2;margin-bottom:18px}
+ body.uf section.pdp .gwu-sol{display:contents}
+ body.uf section.pdp[data-siparisli] .gwu-sol>div:first-child{order:-2;margin-bottom:18px}
  body.uf section.pdp[data-siparisli] .gwu-sonra{order:2}
  body.uf section.pdp[data-siparisli] .gwu-cizgi{order:0}}
 @media (max-width:767.98px){body.uf section.pdp[data-siparisli]{padding-top:0;gap:20px}
- body.uf section.pdp[data-siparisli]>div:first-child{margin-left:-20px;margin-right:-20px}
+ body.uf section.pdp[data-siparisli] .gwu-sol>div:first-child{margin-left:-20px;margin-right:-20px}
  body.uf section.pdp .thumbs{padding:0 20px}
- body.uf section.pdp[data-siparisli]>div:first-child{margin-bottom:8px}}
+ body.uf section.pdp[data-siparisli] .gwu-sol>div:first-child{margin-bottom:8px}}
 body.uf section.pdp .hs-btn{margin-top:10px}
+@media (min-width:1000px){body.uf .gwu-sol>.gwu-sonra{margin-top:28px}}
+body.uf .gwu-kardes{margin:18px 0 4px}body.uf .gwu-kardes p{margin:0 0 8px;font-size:15px}body.uf .gwu-kardes div{display:flex;flex-wrap:wrap;gap:8px}
+body.uf .gwu-kardes a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #ACB8AA;border-radius:3px;color:#3E5843;text-decoration:none;font-size:15px}
+body.uf .gwu-kardes a:hover{border-color:#3E5843}body.uf .gwu-kardes a[aria-current]{border-color:#3E5843;box-shadow:inset 0 0 0 1px #3E5843;font-weight:600}
+body.uf .gwu-kardes a:focus-visible{outline:2px solid #3E5843;outline-offset:2px}
 body.uf .gwu-kural{margin:8px 0 0;font-size:15px;line-height:1.5}
 @media (max-width:767.98px){body.uf section.pdp .thumbs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
  body.uf section.pdp .thumbs::-webkit-scrollbar{display:none}}
@@ -93,6 +99,8 @@ if(crop&&ana&&tb.length>1){crop.classList.add('gwu-gal');
  var x0=null;crop.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
  crop.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)git(d<0?1:-1)});
 }
+// Sütunlar birlikte kayar. Boyları yakınsa hiç beklemez; form çok uzunsa (baskı ürünleri) sol sütun sonuna gelince bekler ki yanı boş kalmasın
+if(window.ResizeObserver){var sut=[].slice.call(sec.children).filter(function(e){return e.tagName==='DIV'}),olc=function(){var by=sut.map(function(e){return e.offsetHeight}),uz=Math.max.apply(0,by);sut.forEach(function(e,i){e.style.setProperty('--ust',(uz-by[i]<1100?-9999:Math.min(20,innerHeight-by[i]-20))+'px')})},ro=new ResizeObserver(olc);sut.forEach(function(e){ro.observe(e)});addEventListener('resize',olc);olc()}
 // Sipariş formu (iframe) ile konuşma: telefonda sabit şeritte canlı fiyat, eksik alana kaydırma
 var fr=sec.querySelector('iframe[data-sp]'),qb=document.querySelector('.quickbar'),qm=qb&&qb.querySelector('.main'),cl=null;
 if(fr){
@@ -193,8 +201,31 @@ def _donustur(s, F=None):
         conf = re.sub(r'(<iframe data-sp src="[^"?]+\?gomulu=1)(")', r'\1&amp;gw=1\2', conf, 1)
     k = conf.find('<div class="sp-cerceve"')
     k2 = conf.find('</div>', conf.find('</noscript>', k)) + len('</div>') if '</noscript>' in conf[k:] else conf.find('</iframe>', k)
-    conf = conf[:k2] + ek + conf[k2:]
+    # Açıklama ve özellikler fotoğrafın altında durur: iki sütunun boyu yaklaşır, sayfa kayarken ikisi birlikte iner (Karan Bey, 28 Ara 2026)
+    f = on.find('<div', on.find('>') + 1)
+    on = on[:f] + '<div class="gwu-sol">' + on[f:].rstrip() + ek + '</div>\n'
     return s[:a] + on + conf + s[b:], True
+
+
+# Aynı ürünün boyu/şekli: G&W'de ayrı kart, ürün sayfasında birbirine bağlı seçim düğmeleri ("Shape: Tall / Short"). Bizde de aynı.
+KARDES = [
+    ('Şekil', [('yuvarlak-yonlendirme-levhasi', 'Yuvarlak'), ('yarim-yuvarlak-yonlendirme-levhasi', 'Yarım yuvarlak'), ('dikdortgen-yonlendirme-levhasi', 'Dikdörtgen'), ('kare-yonlendirme-levhasi-kucuk', 'Kare'), ('dikey-yonlendirme-levhasi', 'Dikey')]),
+    ('Boy', [('uzun-afis-standi', 'Uzun'), ('afis-standi', 'Kısa')]),
+    ('Çerçeve', [('buyuk-cam-vitrin', 'Alüminyum'), ('ahsap-teshir-vitrini', 'Ahşap')]),
+]
+
+
+def _kardes(s, slug, dist):
+    for ad, L in KARDES:
+        if slug not in [x[0] for x in L]:
+            continue
+        L = [x for x in L if os.path.exists(os.path.join(dist, x[0], 'index.html'))]  # panelden kapatılan ürüne bağlantı verilmez
+        if len(L) < 2:
+            return s
+        h = '<nav class="gwu-kardes" aria-label="%s seçin"><p><b>%s:</b> %s</p><div>%s</div></nav>' % (ad, ad, dict(L)[slug], ''.join(
+            '<a href="/%s/"%s>%s</a>' % (k, ' aria-current="page"' if k == slug else '', a) for k, a in L))
+        return s.replace('<hr class="gwu-cizgi"><div class="sp-cerceve"', '<hr class="gwu-cizgi">' + h + '<div class="sp-cerceve"', 1)
+    return s
 
 
 def _kural(kod, u, G):
@@ -222,6 +253,7 @@ def uygula(dist, F=None, adlar=None):
         if '<body class="uf"' not in s or 'class="wrap pdp' not in s or 'id="gwu-css"' in s:
             continue
         s, _ = _donustur(s, F)
+        s = _kardes(s, rel[0], dist) if len(rel) == 2 else s
         s = re.sub(r'href="/#hizmetler"( data-ipl="[^"]*")?>Baskı hizmetleri</a>', lambda m: 'href="/baski/"' + (m.group(1) or '') + '>Baskı hizmetleri</a>', s)
         adres = '/' + '/'.join(rel[:-1]) + '/'
         if adlar and adres in adlar:
