@@ -927,19 +927,22 @@ def urun_semalari():
                   'availability': 'https://schema.org/InStock', 'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps}
         if kmp_bitis:
             teklif['priceValidUntil'] = kmp_bitis
-        teklif.update(tr_kargo_iade(F.get(kod) if kod else ({'kargo_yok': True} if 'dekupe' in yol else F.get('roll-up-baski') if yol == 'roll-up-baski' else None), F_genel))
+        teklif.update(tr_kargo_iade(F.get(kod) if kod else ({'kargo_yok': True} if 'dekupe' in yol else F.get('roll-up-baski') if yol == 'roll-up-baski' else None), F_genel, fiyat_kdvli if birim not in ('MTK', 'MTR') else 0))
         if kod and birim in ('MTK', 'MTR', 'tabaka'):
             teklif['eligibleTransactionVolume'] = {'@type': 'PriceSpecification', 'minPrice': '%.2f' % round(F_genel['asgari_baski'] * kdv, 2),
                                                    'priceCurrency': 'TRY', 'valueAddedTaxIncluded': True}
         sema = {'@context': 'https://schema.org', '@type': 'Product', 'name': html.unescape(ad), 'brand': {'@type': 'Brand', 'name': 'IstanbulPrintLab'},
                 'url': '%s/%s/' % (taban, yol), 'offers': teklif}
+        if kod:
+            sema['sku'] = kod
         if ac:
             sema['description'] = html.unescape(ac.group(1))
-        gi = urun_gorseli(s, kod)
-        if gi:
-            sema['image'] = gi
-        elif gr:
-            sema['image'] = gr.group(1)
+        gi = urun_gorseli(s, kod) or (gr.group(1) if gr else None)
+        tb = re.search(r'<div class="thumbs".*?</div>', s, re.S)
+        ek_g = [x if x.startswith('http') else taban + x for x in re.findall(r'data-src="([^"]+)"', tb.group(0))] if tb else []
+        gl = list(dict.fromkeys(([gi] if gi else []) + ek_g))[:6]  # Google: ürünün en az üç fotoğrafı
+        if gl:
+            sema['image'] = gl if len(gl) > 1 else gl[0]
         # sayfada elle yazılmış (eski fiyatlı) Product bloğu varsa kaldır, güncelini ekle
         s = re.sub(r'<script type="application/ld\+json">\s*\{[^<]*?"@type":\s*"Product"[^<]*?</script>\n?', '', s)
         s = s.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(sema, ensure_ascii=False), 1)
@@ -948,7 +951,7 @@ def urun_semalari():
         open(f, 'w', encoding='utf-8').write(s)
 
 
-def tr_kargo_iade(urun, G):
+def tr_kargo_iade(urun, G, fiyat=0):
     """Türkiye ürün teklifine kargo bilgisi (teslimat-ve-kargo ve iade-ve-degisim sayfalarıyla aynı kurallar).
     Kargoyla gönderilmeyen ürünlerde (foreks, fotoblok) kargo satırı yazılmaz."""
     # İade politikası bilerek eklenmedi: Google'da "iade yok" etiketi güveni düşürür (ChatGPT ve Gemini danışması, 15 Ara 2026)
@@ -956,8 +959,8 @@ def tr_kargo_iade(urun, G):
     if urun is not None and urun.get('kargo_yok'):
         return ek
     gun = lambda a, b: {'@type': 'QuantitativeValue', 'minValue': a, 'maxValue': b, 'unitCode': 'DAY'}
-    hz = gun(1, int(urun['sure'])) if urun is not None and urun.get('sure') else gun(1, 2)
-    if urun is not None and urun.get('kargo_hep_ucretsiz'):  # kartvizit ve roll-up: hesaplayıcıda kargo her tutarda ücretsiz (motor.js ile aynı kural)
+    hz = gun(1, int(urun.get('sure') or 3)) if urun is not None and (urun.get('sure') or urun.get('tur') == 'hazir') else gun(1, 2)  # hazır üründe sayfada yazan süre
+    if urun is not None and (urun.get('kargo_hep_ucretsiz') or fiyat >= G.get('kargo_ucretsiz_esik', 3000)):  # tek adedi eşiği geçen ürün de ücretsiz gider  # kartvizit ve roll-up: hesaplayıcıda kargo her tutarda ücretsiz (motor.js ile aynı kural)
         return dict(ek, shippingDetails={'@type': 'OfferShippingDetails', 'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00', 'currency': 'TRY'},
                                          'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'TR'},
                                          'deliveryTime': {'@type': 'ShippingDeliveryTime', 'handlingTime': hz, 'transitTime': gun(1, 3)}})

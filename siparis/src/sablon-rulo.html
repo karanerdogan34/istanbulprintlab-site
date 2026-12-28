@@ -422,9 +422,9 @@ function ciz(){
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
     if (r.kargoYurtdisi) h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>';
-    else if (r.kargoAyrica) h += '<p class="small">'+k.m2.toLocaleString(SAYI_YEREL)+' m² ile '+r.kargoMaxM2+' m² sınırının üzerinde olduğu için ücretsiz kargo uygulanmaz; kargo ücreti alıcıya aittir. Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.</p>';
+    else if (r.kargoAyrica) h += '<p class="small">'+k.m2.toLocaleString(SAYI_YEREL)+' m² ile '+r.kargoMaxM2+' m² sınırının üzerinde olduğu için ücretsiz kargo uygulanmaz; kargo ücreti alıcıya aittir.</p>';
     h += alanNot;
-    if (k.asgariFarki > 0) h += '<p class="small">En az sipariş tutarı '+PA()+'; siparişiniz bunun altındaysa aradaki fark eklenir.</p>';
+    if (k.asgariFarki > 0) h += '<p class="small">En az sipariş tutarı '+PA()+'; siparişiniz bunun altındaysa aradaki fark eklenir'+'.</p>';
     $('mTop').textContent = tl(r.genelToplam || r.toplam); $('mKdv').textContent = DAHIL();
     if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }

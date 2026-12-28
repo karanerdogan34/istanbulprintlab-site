@@ -99,8 +99,14 @@ for kod, u in F['urunler'].items():
             s = s.replace(a, b)
     esik = F['genel']['kargo_ucretsiz_esik']
     kargo = u.get('kargo_metni') or ('Türkiye içinde kargo ücretsizdir. Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.' if u['tur'] == 'hazir' else None) or ('KDV dahil %s ₺ altındaki siparişlerde kargo ücreti %s ₺, %s ₺ ve üzeri siparişlerde kargo ücretsizdir.%s Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.' % (format(esik, ',').replace(',', '.'), format(F['genel']['kargo_ucreti'], ',').replace(',', '.'), format(esik, ',').replace(',', '.'), '' if u['tur'] in ('kartvizit', 'davetiye') else ' %s m²\'nin üzerindeki siparişlerde kargo ücreti ayrıca bildirilir.' % F['genel']['kargo_max_m2']))
+    # Atölyeden teslim ürün ayarı (Karan Bey, 28 Ara 2026): "atolye_teslim": true/false. Yazılmadıysa kargoyla gitmeyen üründe açık, diğerlerinde kapalı.
+    ATOLYE = " Dilerseniz Kadıköy'deki atölyemizden teslim alabilirsiniz."
+    if not u.get('atolye_teslim', bool(u.get('kargo_yok'))):
+        kargo = kargo.replace(ATOLYE, '')
+    elif 'kurye' not in kargo:
+        kargo = (kargo if 'atölyemizden teslim al' in kargo else kargo + ATOLYE) + ' Dilerseniz kendi kuryenizi gönderip aldırabilirsiniz.'
     # sayfaya yalnızca kendi ürününün fiyatları gömülür (daha hafif sayfa, daha hızlı açılış)
-    for a, b in [('__CSS__', css), ('__MOTOR__', motor + '\n' + dosya_js), ('__FIYATLAR__', json.dumps(dict(F, urunler={kod: u}), ensure_ascii=False)), ('__URUN__', kod),
+    for a, b in [('__CSS__', css), ('__MOTOR__', motor + '\n' + dosya_js), ('__FIYATLAR__', json.dumps({k: v for k, v in dict(F, urunler={kod: u}).items() if not k.startswith('_')}, ensure_ascii=False)), ('__URUN__', kod),
                  ('__BASLIK__', u['ad']), ('__ACIKLAMA__', u.get('aciklama', '')), ('__KARGO_METNI__', kargo), ('__KPDF__', kpdf), ('__QR__', qr), ('__WA__', wa), ('__TASARIM__', ('window.IPL_URUN_KODU=%s;\n' % json.dumps(kod)) + ('' if '__KPDF__' in s else kpdf + '\n') + tasarim)]:
         s = s.replace(a, b)
     if '__FOTOLAR__' in s:  # panelde/içerikte fotoğrafa yazılan "renk" ve "olcu" bilgisi: seçim → fotoğraf dosyaları

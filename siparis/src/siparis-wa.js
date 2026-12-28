@@ -84,7 +84,8 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     s.push({ no: t.no, anahtar: t.anahtar, ad: ustBaslik || temiz((document.querySelector('h1') || {}).textContent), kod: (window.IPLSiparis || {}).kod || '',
       secim: secimler().satir.slice(0, 24), toplam: mTop ? temiz(mTop.textContent) + (/\+ KDV/.test((document.getElementById('mKdv') || {}).textContent || '') ? ' + KDV' : '') : '', sayfa: sayfa, gorsel: gorsel, zaman: Date.now() });
     try { localStorage.setItem(SEPET_ANAHTAR, JSON.stringify(s)); } catch (x) { return false; }
-    try { window.parent.postMessage({ ipl: 'sepet' }, location.origin); } catch (x) {}
+    var st = window.IPLSonTutar || {};
+    try { window.parent.postMessage({ ipl: 'sepet', kod: (window.IPLSiparis || {}).kod || '', ad: s[s.length - 1].ad, tutar: st.toplam || 0, adet: ((window.IPLSiparis || {}).girdi || {}).adet || 1 }, location.origin); } catch (x) {}
     return true;
   }
   not.textContent = HAZIR ? notMetni(false) : NOT_GENEL; not.id = 'yonNot';
@@ -105,6 +106,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   if (SEPET) {
     // telefon ödeme sayfasında istenir; hata ve dosya notu telefon alanından bağımsız görünür
     ['tHata', 'tDosyaPolitika'].forEach(function (id) { btn.parentNode.insertBefore(document.getElementById(id), btn); });
+    document.getElementById('tDosyaPolitika').textContent = 'Dosyanızı baskıdan önce bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) başlamadan sizi arar, düzeltilmiş dosyayı isteriz.'; // ürün sayfasında iade bilgisi yer almaz (Karan Bey, 28 Ara 2026)
     // kapalı düğmeye dokununca sayfa eksik olan yere gider
     var ort = document.createElement('div'); ort.id = 'dugmeOrt'; btn.parentNode.insertBefore(ort, btn); ort.appendChild(btn);
     var kap = document.createElement('button'); kap.type = 'button'; kap.id = 'eksikTik'; kap.tabIndex = -1; kap.setAttribute('aria-hidden', 'true'); ort.appendChild(kap);
@@ -227,8 +229,11 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     try { if (window.__phOlay) window.__phOlay(ad, Object.assign({ urun: location.pathname }, ek || {})); } catch (x) {}
   }
   var mTop = document.getElementById('mTop');
+  // Fiyat kaydı yalnız müşteri bir seçim yapınca düşer (hazır ürünlerde fiyat sayfa açılınca zaten yazılıdır)
+  var dokundu = false;
+  ['input', 'change', 'click'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.isTrusted && (t !== 'click' || (e.target.closest && e.target.closest('[data-ornek]')))) dokundu = true; }, true); });
   var izle = function () {
-    if (mTop && /\d/.test(mTop.textContent)) olay('hesaplayici_fiyat', { tutar: temiz(mTop.textContent) });
+    if (dokundu && mTop && /\d/.test(mTop.textContent)) olay('hesaplayici_fiyat', { tutar: temiz(mTop.textContent) });
     if (document.querySelector('.filecard')) olay('hesaplayici_dosya');
     // fiyat "teklif" durumuna düşüp sipariş düğmesi gizlenince telefon alanı da gizlensin
     if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' || (SEPET && (btn.disabled || (window.IPLSiparis || {}).odenebilir)) ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }

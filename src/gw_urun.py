@@ -98,12 +98,14 @@ var fr=sec.querySelector('iframe[data-sp]'),qb=document.querySelector('.quickbar
 if(fr){
  var ust=function(){var h=document.querySelector('header.site'),r=h&&getComputedStyle(h).position;return h&&/sticky|fixed/.test(r)?h.offsetHeight:0};
  var git2=function(y,ort){var t=fr.getBoundingClientRect().top+scrollY+y-ust()-(ort?innerHeight*.28:16);scrollTo({top:Math.max(0,t),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ if(typeof gtag==='function')try{var hk=/siparis\/([a-z0-9-]+)\//.exec(fr.getAttribute('src')||''),h1=sec.querySelector('h1');gtag('event','view_item',{currency:'TRY',items:[{item_id:hk?hk[1]:location.pathname,item_name:sec.getAttribute('data-urun-ad')||(h1?h1.textContent.trim():''),quantity:1}]})}catch(x){}
  var qf=null;if(qb&&qm){qf=document.createElement('div');qf.className='qb-f';qf.setAttribute('aria-live','polite');qb.insertBefore(qf,qm)}
  var ozetGor=function(){if(!cl)return false;var y=fr.getBoundingClientRect().top+(cl.dugme||cl.ozet);return y<innerHeight-60&&y>-200};
  var serit=function(){if(!qf)return;var v=cl&&cl.urun&&cl.satilir;qb.classList.toggle('canli',!!v);if(!v){if(cl)qm.textContent=cl.tur==='hazir'?'Sipariş ver':'Fiyatı hesapla';return}
   var h='<b>'+cl.urun+'</b>'+(cl.tek||'KDV dahil');if(qf.getAttribute('data-h')!==h){qf.setAttribute('data-h',h);qf.innerHTML=h}
   var y=ozetGor()?'Sepete ekle':(cl.tur==='hazir'&&fr.getBoundingClientRect().top>innerHeight*.6?'Sipariş ver':'Özeti gör');if(qm.textContent!==y)qm.textContent=y};
  addEventListener('message',function(e){if(e.origin!==location.origin||e.source!==fr.contentWindow||!e.data)return;
+  if(e.data.ipl==='sepet'&&typeof gtag==='function'&&e.data.tutar)try{var ad=+e.data.adet||1,tt=Math.round(e.data.tutar/1.2*100)/100;gtag('event','add_to_cart',{currency:'TRY',value:tt,items:[{item_id:e.data.kod,item_name:e.data.ad,quantity:ad,price:Math.round(tt/ad*100)/100}]})}catch(x){}
   if(e.data.ipl==='canli'){cl=e.data;serit()}else if(e.data.ipl==='git')git2(+e.data.y||0,true)});
  addEventListener('scroll',serit,{passive:true});addEventListener('resize',serit);
  var sor=function(){try{fr.contentWindow.postMessage({ipl:'canliSor'},location.origin)}catch(x){}};fr.addEventListener('load',function(){setTimeout(sor,300)});setTimeout(sor,1500);
@@ -180,13 +182,13 @@ def _donustur(s, F=None):
         ic = ''.join('<h3>%s</h3><p>%s</p>' % (_E(b['b']), re.sub(r'\{\{([a-z_.]+)\}\}', tok, b['m'])) for b in bilgi)
         acik += '<details><summary>%s Baskı kalitesi ve dosya%s</summary><div class="icerik gwu-bilgi">%s</div></details>' % (KALITE, ARTI, ic)
     acik += '</div>'
-    ek = '<div class="gwu-sonra">' + teslim + aciklama + kalite + acik + '</div>'
+    ek = '<div class="gwu-sonra">' + aciklama + kalite + acik + '</div>'
     kural = _kural(km.group(1), (F or {}).get(km.group(1)), GENEL) if km else ''
     if kural:
         conf = re.sub(r' ?Asgari sipariş tutarı [\d.,]+ ₺(?: \+ KDV)?(?: ?· ?| <span class="ayrk"><span class="ayr" aria-hidden="true"></span></span>)?(?=[^"]*</small>)', '', conf, 1)
         conf = re.sub(r'(<p class="hs-fiyat">.*?</p>)', lambda x: x.group(1) + '<p class="gwu-kural">%s</p>' % kural, conf, 1, re.S)
     # Fiyat bloğundan sonra çizgi, sipariş çerçevesinden sonra kalan bilgiler
-    conf = conf.replace('<div class="sp-cerceve"', '<hr class="gwu-cizgi"><div class="sp-cerceve"', 1)
+    conf = conf.replace('<div class="sp-cerceve"', teslim + '<hr class="gwu-cizgi"><div class="sp-cerceve"', 1)  # tahmini tarih fiyatın hemen altında
     if bilgi:
         conf = re.sub(r'(<iframe data-sp src="[^"?]+\?gomulu=1)(")', r'\1&amp;gw=1\2', conf, 1)
     k = conf.find('<div class="sp-cerceve"')

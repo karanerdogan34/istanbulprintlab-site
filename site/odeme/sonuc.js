@@ -3,10 +3,14 @@
   var oid = ''; try { oid = sessionStorage.getItem('ipl_odeme_oid') || ''; } catch (e) {}
   var b = document.getElementById('sBaslik'), m = document.getElementById('sMetin'), deneme = 0;
   var tl = function (k, p) { return (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (p === 'USD' ? 'USD' : p === 'EUR' ? 'EUR' : 'TL'); };
+  function sepettenDus(d) {
+    if (!d.odenen || !d.odenen.length) return;
+    try { var v = JSON.parse(localStorage.getItem('ipl_sepet') || '[]'); localStorage.setItem('ipl_sepet', JSON.stringify(v.filter(function (x) { return d.odenen.indexOf(x.no) < 0; }))); window.dispatchEvent(new Event('ipl-sepet')); } catch (e) {}
+  }
   // Dosyasını ödemeden sonra gönderecek müşteri: her ürün için dosya gönderme düğmesi
   function dosyaIste(d) {
     bitir('Ödemeniz alındı, şimdi dosyanızı gönderin', d.siparisNo + ' numaralı siparişinizin ödemesi alındı' + (d.toplam ? ' (' + tl(d.toplam, d.para) + ')' : '') + '. Üretime başlamamız için baskı dosyanızı bekliyoruz. Aynı bağlantı e-postanıza da gelir; dosyanızı sonra da gönderebilirsiniz.');
-    var k = document.createElement('div'); k.id = 'sDosyalar'; k.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:0 0 24px';
+    var k = document.createElement('div'); k.id = 'sDosyalar'; k.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:20px 0 28px';
     d.dosyalar.forEach(function (x) { var a = document.createElement('a'); a.className = 'btn'; a.href = x.link.replace(/^https:\/\/www\.istanbulprintlab\.com/, ''); a.textContent = x.ad + ' dosyasını gönder'; k.appendChild(a); });
     m.parentNode.insertBefore(k, m.nextSibling);
   }
@@ -29,7 +33,7 @@
   if (!oid) { bitir('Ödeme işleminiz tamamlandı', 'Ödemeniz onaylandığında size WhatsApp veya telefonla bilgi vereceğiz. Sorunuz olursa WhatsApp\'tan yazabilirsiniz.'); return; }
   (function sor() {
     fetch('/.netlify/functions/odeme-durum?oid=' + encodeURIComponent(oid)).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.durum === 'basarili') { try { sessionStorage.removeItem('ipl_odeme_oid'); } catch (e) {} satinAlma(d); if (d.dosyalar && d.dosyalar.length) return dosyaIste(d); return bitir('Ödemeniz alındı', d.siparisNo + ' numaralı siparişinizin ödemesi alındı' + (d.toplam ? ' (' + tl(d.toplam, d.para) + ')' : '') + '. Teşekkür ederiz; siparişiniz üretime alınıyor, süreçle ilgili sizi WhatsApp veya telefonla bilgilendireceğiz.'); }
+      if (d.durum === 'basarili') { try { sessionStorage.removeItem('ipl_odeme_oid'); } catch (e) {} satinAlma(d); sepettenDus(d); if (d.dosyalar && d.dosyalar.length) return dosyaIste(d); return bitir('Ödemeniz alındı', d.siparisNo + ' numaralı siparişinizin ödemesi alındı' + (d.toplam ? ' (' + tl(d.toplam, d.para) + ')' : '') + '. Teşekkür ederiz; siparişiniz üretime alınıyor, süreçle ilgili sizi WhatsApp veya telefonla bilgilendireceğiz.'); }
       if (d.durum === 'basarisiz') return bitir('Ödeme tamamlanamadı', 'Kartınızdan tutar çekilmedi. Ödeme bağlantınıza dönüp tekrar deneyebilirsiniz.');
       if (++deneme < 10) return setTimeout(sor, 3000);
       bitir('Ödemeniz kontrol ediliyor', 'Bankanızın onayı henüz bize ulaşmadı. Onay gelince sizi bilgilendireceğiz; kartınızdan çekim yapıldıysa ödemeniz güvendedir. Sorunuz olursa WhatsApp\'tan yazın.');

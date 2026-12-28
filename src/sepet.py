@@ -130,6 +130,7 @@ function hesapla(uyari){var s=oku();if(!s.length){ciz();return}
  },function(){ciz();var m=document.getElementById('spMesaj');if(m)m.textContent='Bağlantı hatası. Sayfayı yenileyin.'})}
 function ode(){var b=document.getElementById('spOde'),m=document.getElementById('spMesaj');b.disabled=true;b.textContent='Ödeme sayfası hazırlanıyor…';m.textContent='';
  try{if(window.__phOlay)window.__phOlay('sepet_odeme',{adet:oku().length})}catch(e){}
+ try{if(son&&typeof gtag==='function')gtag('event','begin_checkout',{currency:'TRY',value:Math.round((son.toplamKurus-son.kargoKurus)/1.2)/100,items:oku().map(function(x){var k=son.kalemler.filter(function(z){return z.no===x.no})[0]||{};return{item_id:x.kod||x.no,item_name:x.ad,quantity:+k.adet||1,price:Math.round((k.kurus||0)/1.2/(+k.adet||1))/100}})})}catch(e){}
  post({kalemler:oku().map(function(x){return{no:x.no,anahtar:x.anahtar}})}).then(function(j){
   if(j.link){location.href=j.link;return}
   b.disabled=false;b.textContent='Ödemeye geç';m.textContent=j.message||'Ödeme sayfası açılamadı. Lütfen tekrar deneyin ya da WhatsApp\'tan yazın.';
