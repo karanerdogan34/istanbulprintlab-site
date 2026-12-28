@@ -9,10 +9,12 @@ teslim tahmini tarihleri (yalnız "1–2 iş günü" yazan ürünlerde).
 Yıldız / yorum sayısı yok: sitede doğrulanmış yorum verisi yok, uydurulmaz.
 """
 import glob
+import json
 import os
 import re
 from html import escape as _E
 
+GENEL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'siparis', 'src', 'fiyatlar.json'), encoding='utf-8'))['genel']
 DILLER = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur')
 
 ARTI = '<span class="gwu-arti" aria-hidden="true"></span>'
@@ -68,6 +70,15 @@ body.uf .gwu-bilgi h3{font-size:16px;font-family:Archivo,sans-serif;font-weight:
  body.uf section.pdp .thumbs{padding:0 20px}
  body.uf section.pdp[data-siparisli]>div:first-child{margin-bottom:8px}}
 body.uf section.pdp .hs-btn{margin-top:10px}
+body.uf .gwu-kural{margin:8px 0 0;font-size:15px;line-height:1.5}
+@media (max-width:767.98px){body.uf section.pdp .thumbs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+ body.uf section.pdp .thumbs::-webkit-scrollbar{display:none}}
+body.uf .quickbar.canli{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+body.uf .quickbar.canli .ic{display:none}
+body.uf .quickbar .qb-f{display:none}
+body.uf .quickbar.canli .qb-f{display:block;line-height:1.25;font-size:13px;color:#3E5843;min-width:0}
+body.uf .quickbar.canli .qb-f b{display:block;font-size:19px;font-weight:700}
+body.uf .quickbar.canli .main{padding:0 20px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){body.uf .gwu-arti::before,body.uf .gwu-arti::after{transition:none}}
 </style>"""
 
@@ -82,6 +93,22 @@ if(crop&&ana&&tb.length>1){crop.classList.add('gwu-gal');
  var x0=null;crop.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
  crop.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)git(d<0?1:-1)});
 }
+// Sipariş formu (iframe) ile konuşma: telefonda sabit şeritte canlı fiyat, eksik alana kaydırma
+var fr=sec.querySelector('iframe[data-sp]'),qb=document.querySelector('.quickbar'),qm=qb&&qb.querySelector('.main'),cl=null;
+if(fr){
+ var ust=function(){var h=document.querySelector('header.site'),r=h&&getComputedStyle(h).position;return h&&/sticky|fixed/.test(r)?h.offsetHeight:0};
+ var git2=function(y,ort){var t=fr.getBoundingClientRect().top+scrollY+y-ust()-(ort?innerHeight*.28:16);scrollTo({top:Math.max(0,t),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ var qf=null;if(qb&&qm){qf=document.createElement('div');qf.className='qb-f';qf.setAttribute('aria-live','polite');qb.insertBefore(qf,qm)}
+ var ozetGor=function(){if(!cl)return false;var y=fr.getBoundingClientRect().top+(cl.dugme||cl.ozet);return y<innerHeight-60&&y>-200};
+ var serit=function(){if(!qf)return;var v=cl&&cl.urun&&cl.satilir;qb.classList.toggle('canli',!!v);if(!v){if(cl)qm.textContent=cl.tur==='hazir'?'Sipariş ver':'Fiyatı hesapla';return}
+  var h='<b>'+cl.urun+'</b>'+(cl.tek||'KDV dahil');if(qf.getAttribute('data-h')!==h){qf.setAttribute('data-h',h);qf.innerHTML=h}
+  var y=ozetGor()?'Sepete ekle':(cl.tur==='hazir'&&fr.getBoundingClientRect().top>innerHeight*.6?'Sipariş ver':'Özeti gör');if(qm.textContent!==y)qm.textContent=y};
+ addEventListener('message',function(e){if(e.origin!==location.origin||e.source!==fr.contentWindow||!e.data)return;
+  if(e.data.ipl==='canli'){cl=e.data;serit()}else if(e.data.ipl==='git')git2(+e.data.y||0,true)});
+ addEventListener('scroll',serit,{passive:true});addEventListener('resize',serit);
+ var sor=function(){try{fr.contentWindow.postMessage({ipl:'canliSor'},location.origin)}catch(x){}};fr.addEventListener('load',function(){setTimeout(sor,300)});setTimeout(sor,1500);
+ if(qm)qm.addEventListener('click',function(e){if(!cl||!cl.urun||!cl.satilir)return;var y=qm.textContent;if(y==='Sipariş ver')return;e.preventDefault();e.stopPropagation();
+  if(y==='Sepete ekle')fr.contentWindow.postMessage({ipl:'sepeteEkle'},location.origin);else git2(cl.ozet,false)},true)}
 var t=document.querySelector('.gwu-teslim [data-tarih]');if(t){
  var tatil=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'];
  function isg(d){var g=d.getDay(),k=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);return g!==0&&g!==6&&tatil.indexOf(k)<0}
@@ -154,6 +181,10 @@ def _donustur(s, F=None):
         acik += '<details><summary>%s Baskı kalitesi ve dosya%s</summary><div class="icerik gwu-bilgi">%s</div></details>' % (KALITE, ARTI, ic)
     acik += '</div>'
     ek = '<div class="gwu-sonra">' + teslim + aciklama + kalite + acik + '</div>'
+    kural = _kural(km.group(1), (F or {}).get(km.group(1)), GENEL) if km else ''
+    if kural:
+        conf = re.sub(r' ?Asgari sipariş tutarı [\d.,]+ ₺(?: \+ KDV)?(?: ?· ?| <span class="ayrk"><span class="ayr" aria-hidden="true"></span></span>)?(?=[^"]*</small>)', '', conf, 1)
+        conf = re.sub(r'(<p class="hs-fiyat">.*?</p>)', lambda x: x.group(1) + '<p class="gwu-kural">%s</p>' % kural, conf, 1, re.S)
     # Fiyat bloğundan sonra çizgi, sipariş çerçevesinden sonra kalan bilgiler
     conf = conf.replace('<div class="sp-cerceve"', '<hr class="gwu-cizgi"><div class="sp-cerceve"', 1)
     if bilgi:
@@ -162,6 +193,21 @@ def _donustur(s, F=None):
     k2 = conf.find('</div>', conf.find('</noscript>', k)) + len('</div>') if '</noscript>' in conf[k:] else conf.find('</iframe>', k)
     conf = conf[:k2] + ek + conf[k2:]
     return s[:a] + on + conf + s[b:], True
+
+
+def _kural(kod, u, G):
+    """Fiyatın yanındaki tek cümle: en az sipariş (sepet toplamına) ve kargo kuralı. Karan Bey, 28 Ara 2026."""
+    if not u or u.get('kargo_hep_ucretsiz') or u.get('asgari_yok'):
+        return ''
+    tl = lambda x: '{:,}'.format(int(round(x))).replace(',', '.') + ' ₺'
+    asg = 'En az sipariş %s, sepetinizin toplamına uygulanır.' % tl(G['asgari_baski'] * (1 + G['kdv_orani']))
+    kar = 'Kargo %s, %s ve üzeri ücretsiz.' % (tl(G['kargo_ucreti']), tl(G['kargo_ucretsiz_esik']))
+    if u['tur'] == 'hazir':
+        f = min([o['birim'] for o in u.get('olculer') or []] or [u.get('birim') or 0]) * (1 + G['kdv_orani'])
+        L = ([asg] if f < G['asgari_baski'] * (1 + G['kdv_orani']) else []) + ([kar] if f < G['kargo_ucretsiz_esik'] and not u.get('kargo_yok') else [])
+    else:
+        L = [asg] + ([] if u.get('kargo_yok') else [kar])
+    return ' '.join(L)
 
 
 def uygula(dist, F=None, adlar=None):

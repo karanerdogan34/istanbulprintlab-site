@@ -183,11 +183,11 @@ function icVar(ne){ var e = icSec(); return !!(e && e.getAttribute('data-'+ne));
 function secili(ad){ var e = document.querySelector('input[name='+ad+']:checked'); return e ? e.value : ''; }
 function girdi(){ return {adet: $('adet').value, olcuSec: OLCULER.length ? secili('olcuSec') : '', renk: secili('renk'), icerik: secili('icerik'), yazi: icVar('yazi') ? $('yazi').value.trim() : '', ok: icVar('ok') ? secili('okyon') : ''}; }
 // içerik hazır mı: sembolde hemen, numara/yazıda yazı girilince, logoda dosya okununca
-function icerikHazir(g){ if (!ICERIK) return true; if (!g.icerik) return false; return (!icVar('yazi') || g.yazi.length>0) && (!icVar('ok') || !!g.ok) && (!icVar('dosya') || !!(ctl.bilgi && !ctl.bekliyor)); }
+function icerikHazir(g){ if (!ICERIK) return true; if (!g.icerik) return false; return (!icVar('yazi') || g.yazi.length>0) && (!icVar('ok') || !!g.ok) && (!icVar('dosya') || (IPLDosya.sepetMi() ? !ctl.bekliyor : !!(ctl.bilgi && !ctl.bekliyor))); }
 
 function ciz(){
   renkCiz();
-  var g = girdi(), r = IPLMotor.hesapla(F, KOD, g);
+  var g = girdi(), r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, g));
   var yz = icVar('yazi'), sk = icSec() && icSec().closest('label');
   $('yaziAlan').style.display = yz ? '' : 'none';
   if (yz) { $('yaziEtiket').textContent = sk.querySelector('.yz-et').textContent; $('yazi').placeholder = sk.querySelector('.yz-or').textContent; }
@@ -216,7 +216,7 @@ function ciz(){
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
-  $('ozetIc').innerHTML = h;
+  $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
   if (icVar('dosya')) IPLDosya.yaz($('dosyaSonuc'), ctl.html(ctl.durum()));
 
   var icOk = icerikHazir(g);
@@ -226,7 +226,7 @@ function ciz(){
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
   $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
-  var neden = r.durum!=='tamam' ? 'Adedi girin.' : (ICERIK && !g.icerik) ? 'Yukarıdaki seçeneklerden birini seçin.' : !icOk ? (icVar('dosya') && ctl.bekliyor ? 'Dosyanız kontrol ediliyor, lütfen bekleyin.' : icVar('dosya') && !ctl.bilgi ? 'Dosyanızı yükleyin.' : icVar('yazi') && !g.yazi ? 'Yazınızı yazın.' : 'Okun yönünü seçin.') : (!$('onay').checked ? 'Onay kutusunu işaretleyin.' : '');
+  var neden = r.durum!=='tamam' ? 'Adedi girin.' : (ICERIK && !g.icerik) ? 'Yukarıdaki seçeneklerden birini seçin.' : !icOk ? (icVar('dosya') && ctl.bekliyor ? 'Dosyanız kontrol ediliyor, lütfen bekleyin.' : icVar('dosya') && !ctl.bilgi && !IPLDosya.sepetMi() ? 'Dosyanızı yükleyin.' : icVar('yazi') && !g.yazi ? 'Yazınızı yazın.' : 'Okun yönünü seçin.') : (!$('onay').checked ? 'Onay kutusunu işaretleyin.' : '');
   $('devamNot').textContent = hazir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' : neden;
 }
 

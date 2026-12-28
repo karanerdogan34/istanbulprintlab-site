@@ -344,7 +344,7 @@ function ornekUygula(){
 function ornekFiyat(g){
   var gg = {}; for (var k in g) gg[k] = g[k];
   gg.en = ORNEK.en; gg.boy = ORNEK.boy; gg.adet = ORNEK.adet; delete gg.cerceve; delete gg.cerceveRenk; if (gg.sekil && gg.sekil!=='dikdortgen') gg.sekil = 'dikdortgen';
-  try { var r = IPLMotor.hesapla(F, KOD, gg); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; }
+  try { var r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, gg), true); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; }
 }
 document.addEventListener('click', function(e){ if (e.target && e.target.closest && e.target.closest('[data-ornek]')) { e.preventDefault(); ornekUygula(); } });
 function girdi(){
@@ -370,7 +370,7 @@ function girdi(){
 function ciz(){
   dosya = ctl ? ctl.ozet() : null;
   var g = girdi();
-  var r = IPLMotor.hesapla(F, KOD, g);
+  var r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, g));
   son = r;
   // malzeme uyarısı
   var mz = C.malzemeler.filter(function(m){return m.kod===g.malzeme;})[0];
@@ -424,9 +424,7 @@ function ciz(){
     if (r.kargoYurtdisi) h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>';
     else if (r.kargoAyrica) h += '<p class="small">'+k.m2.toLocaleString(SAYI_YEREL)+' m² ile '+r.kargoMaxM2+' m² sınırının üzerinde olduğu için ücretsiz kargo uygulanmaz; kargo ücreti alıcıya aittir. Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.</p>';
     h += alanNot;
-    if (k.asgariFarki > 0 && k.cerceve > 0) h += '<p class="small">En az sipariş tutarı '+PA()+'; çerçeveli siparişlerde baskı ile çerçeve birlikte sayılır, altındaysa aradaki fark eklenir.</p>';
-    else if (k.asgariFarki > 0) { var ek=[]; if (C.laminasyon) ek.push('Laminasyon'); if (C.kusgozu) ek.push('kuşgözü');
-      h += '<p class="small">En az sipariş tutarı '+PA()+'; siparişiniz bunun altındaysa aradaki fark eklenir'+(ek.length?'. '+ek.join(' ve ').replace(/^./,function(c){return c.toUpperCase()})+' ücreti bunun üstüne ayrıca eklenir':'')+'.</p>'; }
+    if (k.asgariFarki > 0) h += '<p class="small">En az sipariş tutarı '+PA()+'; siparişiniz bunun altındaysa aradaki fark eklenir.</p>';
     $('mTop').textContent = tl(r.genelToplam || r.toplam); $('mKdv').textContent = DAHIL();
     if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
@@ -434,7 +432,7 @@ function ciz(){
   var hz = !dolu && !cerVarMi && ornekFiyat(g);
   $('hizli').hidden = !hz;
   if (hz) $('hizli').innerHTML = '<button type="button" class="chip-btn" data-ornek>Örnek ölçüyü uygula: '+esc(ornekMetni())+' · '+tl(hz)+' '+DAHIL()+'</button>';
-  $('ozetIc').innerHTML = h;
+  $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
 
   // dosya
   var d = ctl.durum(), dh = ctl.html(d);

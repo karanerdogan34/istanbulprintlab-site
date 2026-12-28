@@ -157,3 +157,16 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .btn[disabled],.btn:disabled{background:#CED2C8;border-color:#CED2C8;color:#5A6E5D}
 .opt,.panel .opt,.panel .opt:has(input:checked),.chip,.chip-btn,aside.sum,.panel aside.sum,.mbar,label.f input{background:var(--paper)}
 .panel .line.big,.line.kmp{color:var(--ink)}
+
+/* Sepetli ürün sayfası (28 Ara 2026): canlı fiyat, dosya zamanı, eksik alan */
+#canliFiyat{margin-top:14px;padding:12px 14px;background:#EEF1EA;border-left:3px solid #3E5843;font-size:15px;line-height:1.45}
+#canliFiyat b{font-size:21px;font-weight:700}
+#canliFiyat small{display:block;font-size:14px;color:var(--soft)}
+#dosyaZaman{margin-bottom:12px}
+.dosya-sonra .drop,.dosya-sonra #dosyaSonuc,.dosya-sonra #pdfSonuc,.dosya-sonra [data-sonuc]{display:none!important}
+.sepet-not{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+#dugmeOrt{position:relative}
+#eksikTik{position:absolute;inset:0;opacity:0;border:0;padding:0;cursor:pointer;display:none}
+#dugmeOrt .btn:disabled+#eksikTik{display:block}
+.eksik{outline:3px solid #B0272A!important;outline-offset:4px;border-radius:3px}
+#guvenSatiri{margin:12px 0 0;text-align:center;font-size:14px}

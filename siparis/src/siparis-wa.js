@@ -33,15 +33,46 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   }
   // Yeni düzenli Türkçe ürün sayfasında (?gw=1) baskıya hazır ürün sepete eklenir; ödeme /sepet/ sayfasında, tek seferde yapılır.
   var SEPET = document.documentElement.classList.contains('gw') && window.parent !== window && !(window.IPL_DIL && window.IPL_DIL !== 'tr');
-  var NOT_SEPET = 'Dosyanız baskıya uygun. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.';
+  var NOT_SEPET = 'Siparişiniz hazır. Sepete ekleyip diğer ürünlerinizle birlikte tek seferde ödeyebilirsiniz.';
   var SEPET_ANAHTAR = 'ipl_sepet', SEPET_EN_FAZLA = 8;
+  // Önce ödeme, sonra dosya (Karan Bey, 28 Ara 2026): baskı ürünlerinde müşteri dosyasını ödemeden sonra göndermeyi seçebilir.
+  // Sitede tasarlanan (yapay zekâ, şablon, yazı) işlerde ve hazır ürünlerde bu seçim yoktur; hazır üründe logo zaten isteğe bağlıdır.
+  var dosyaZaman = 'simdi';
+  window.IPLDosyaSonra = function () { return SEPET && !HAZIR && dosyaZaman === 'sonra' && !tasarimModu() && !yazarak(); };
   // Sepet modunda düğmenin altındaki not ödeme sayfasından değil sepetten söz eder.
   if (SEPET) (function () {
-    var ESKI = 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.', YENI = 'Telefon numaranızı yazıp "Sepete ekle"ye basın; ürün sepetinize eklenir, ödemeyi sepetten yaparsınız.';
-    function duzelt() { var n = document.getElementById('devamNot'); if (n && n.textContent.indexOf(ESKI) === 0) n.textContent = YENI + n.textContent.slice(ESKI.length); }
-    function kur() { var n = document.getElementById('devamNot'); if (!n) return; duzelt(); try { new MutationObserver(duzelt).observe(n, { childList: true, characterData: true, subtree: true }); } catch (x) {} }
+    // Düğmenin altındaki ikinci not gizlenir: ne eksikse düğmenin üstünde tek cümleyle yazar (eksikNe)
+    function kur() { var n = document.getElementById('devamNot'); if (n) n.hidden = true; }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
   })();
+  // Sepete eklemek için eksik olan İLK şey: { el: gidilecek yer, metin }. Yoksa null.
+  function eksikNe() {
+    var g = function (e) { return e && (e.offsetParent || e.getClientRects().length); }, L = form.querySelectorAll('input'), ad = {}, i, e, s;
+    for (i = 0; i < L.length; i++) {
+      e = L[i]; if (!g(e.closest('label') || e)) continue;
+      if (e.type === 'radio' && HAZIR && !ad[e.name]) { ad[e.name] = 1;
+        if (!form.querySelector('input[name="' + e.name + '"]:checked')) return { el: e.closest('.opts') || e, metin: e.name === 'okyon' ? 'Devam etmek için okun yönünü seçin.' : e.name === 'icerik' ? 'Devam etmek için üzerinde ne yazacağını seçin.' : 'Devam etmek için “' + grupBasligi(e) + '” bölümünden seçim yapın.' }; }
+      if (/^(en|boy|adet|yazi|pEn\d+|pBoy\d+|pAdet\d+)$/.test(e.id) && !String(e.value).trim()) {
+        s = etiketMetni(e.closest('label')).replace(/\s*\(cm\)/, '');
+        return { el: e, metin: 'Devam etmek için “' + s + '” kutusunu doldurun.' }; }
+      if (e.getAttribute('aria-invalid') === 'true') return { el: e, metin: 'İşaretli kutudaki değeri kontrol edin.' };
+    }
+    var dk = document.getElementById('dosyaZaman'), n = temiz((document.getElementById('devamNot') || {}).textContent), o = document.getElementById('onay');
+    if (dk && g(dk) && /dosyanızı yükleyin/i.test(n)) return { el: dk, metin: 'Dosyanızı yükleyin ya da ödemeden sonra göndermeyi seçin.' };
+    if (btn.disabled && o && !o.checked && (HAZIR || /onay kutusunu işaretleyin/i.test(n) || !n)) return { el: o.closest('label') || o, metin: 'Son adım: “Onay” bölümündeki kutuyu işaretleyin.' };
+    return btn.disabled ? { el: n && /dosya|parça/i.test(n) ? (document.getElementById('dosyaSonuc') || document.getElementById('pdfSonuc') || form) : form, metin: n || 'Seçimlerinizi tamamlayın.' } : null;
+  }
+  function kaydir(el) { // form sayfaya gömülü: kaydırmayı üst sayfa yapar
+    if (!el) return;
+    if (window.parent !== window) { try { window.parent.postMessage({ ipl: 'git', y: Math.round(el.getBoundingClientRect().top + window.scrollY) }, location.origin); } catch (x) {} }
+    else el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function eksigeGit() {
+    var x = eksikNe(); if (!x) return false;
+    kaydir(x.el); x.el.classList.add('eksik'); setTimeout(function () { x.el.classList.remove('eksik'); }, 4000);
+    if (/^(text|tel|number)$/.test(x.el.type || '') ) try { x.el.focus({ preventScroll: true }); } catch (y) {}
+    return true;
+  }
   function sepetOku() { try { var v = JSON.parse(localStorage.getItem(SEPET_ANAHTAR) || '[]'); return Array.isArray(v) ? v : []; } catch (x) { return []; } }
   function sepeteEkle(t) {
     var s = sepetOku().filter(function (x) { return x && x.no !== t.no; });
@@ -56,7 +87,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     try { window.parent.postMessage({ ipl: 'sepet' }, location.origin); } catch (x) {}
     return true;
   }
-  not.textContent = HAZIR ? notMetni(false) : NOT_GENEL;
+  not.textContent = HAZIR ? notMetni(false) : NOT_GENEL; not.id = 'yonNot';
   btn.parentNode.insertBefore(not, btn);
 
   // Talep alanı: tek zorunlu bilgi telefon. Daha önce bu tarayıcıdan talep gönderildiyse numara ve ad hazır gelir.
@@ -71,6 +102,41 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     + '<p class="small" id="tDosyaPolitika" style="margin-top:8px;display:none">Ödemenizden sonra dosyanızı baskıdan önce bir kez de biz kontrol ederiz. Baskıyı bozacak bir sorun görürsek (bulanık görsel, yanlış ölçü) baskıya başlamadan sizi arar, düzeltilmiş dosyayı isteriz. Bu durumda düzeltilmiş dosyayı gönderemezseniz ya da baskı başlamadan siparişten vazgeçerseniz ödemenizin tamamını iade ederiz. Yasal haklarınız saklıdır.</p>'
     + '<div id="tHata" class="msg bad" style="display:none" role="alert"></div>';
   btn.parentNode.insertBefore(alan, btn);
+  if (SEPET) {
+    // telefon ödeme sayfasında istenir; hata ve dosya notu telefon alanından bağımsız görünür
+    ['tHata', 'tDosyaPolitika'].forEach(function (id) { btn.parentNode.insertBefore(document.getElementById(id), btn); });
+    // kapalı düğmeye dokununca sayfa eksik olan yere gider
+    var ort = document.createElement('div'); ort.id = 'dugmeOrt'; btn.parentNode.insertBefore(ort, btn); ort.appendChild(btn);
+    var kap = document.createElement('button'); kap.type = 'button'; kap.id = 'eksikTik'; kap.tabIndex = -1; kap.setAttribute('aria-hidden', 'true'); ort.appendChild(kap);
+    kap.addEventListener('click', eksigeGit);
+    not.style.cursor = 'pointer'; not.addEventListener('click', function () { if (btn.disabled) eksigeGit(); });
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || !e.data) return;
+      if (e.data.ipl === 'sepeteEkle') { if (btn.disabled) eksigeGit(); else btn.click(); }
+      else if (e.data.ipl === 'ozeteGit') kaydir(document.getElementById('ozet'));
+    });
+    // ölçü yazılır yazılmaz fiyat, kutuların hemen altında
+    var alanlar = document.getElementById('adet') && document.getElementById('adet').closest('.fields');
+    if (alanlar && !HAZIR) { var cf = document.createElement('div'); cf.id = 'canliFiyat'; cf.setAttribute('aria-live', 'polite'); cf.hidden = true; alanlar.parentNode.insertBefore(cf, alanlar.nextSibling); }
+    // dosya: şimdi ya da ödemeden sonra
+    var ilkDosya = HAZIR ? null : document.querySelector('#drop');
+    if (ilkDosya) {
+      var dz = document.createElement('div'); dz.id = 'dosyaZaman'; dz.className = 'opts';
+      dz.innerHTML = '<label class="opt"><input type="radio" name="dosyaZaman" value="simdi" checked><b>Dosyamı şimdi yükleyeyim</b><small>Hemen kontrol edilir</small></label>'
+        + '<label class="opt"><input type="radio" name="dosyaZaman" value="sonra"><b>Dosyamı ödemeden sonra göndereceğim</b><small>Size bir gönderme bağlantısı veririz</small></label>';
+      ilkDosya.parentNode.insertBefore(dz, ilkDosya);
+      var dn = document.createElement('p'); dn.className = 'hint'; dn.id = 'dosyaSonraNot'; dn.hidden = true;
+      dn.textContent = 'Ödemenizden sonra dosyanızı göndereceğiniz bağlantı ekranda çıkar ve e-postanıza gelir. Dosyanız gelip kontrol edildikten sonra üretime başlarız.';
+      dz.parentNode.insertBefore(dn, dz.nextSibling);
+      var sec = function (e) { var t = e.target; if (!t || t.name !== 'dosyaZaman' || !t.checked) return; dosyaZaman = t.value; var s = dosyaZaman === 'sonra'; document.documentElement.classList.toggle('dosya-sonra', s); dn.hidden = !s; };
+      document.addEventListener('input', sec, true); document.addEventListener('change', sec, true); // formun kendi dinleyicisinden önce
+    }
+    // güven satırı: düğmenin hemen altında (Karan Bey, 28 Ara 2026: fatura ve güvenli ödeme var, iade bilgisi yok)
+    var gv = document.createElement('p'); gv.id = 'guvenSatiri'; gv.className = 'small'; gv.textContent = 'PayTR ile güvenli ödeme · Faturanız kesilir · 12 aya kadar taksit';
+    ort.parentNode.insertBefore(gv, ort.nextSibling);
+    var lg = HAZIR && document.querySelector('#logoAlan .drop .small');
+    if (lg) lg.textContent = 'İsteğe bağlı: logonuzu şimdi yükleyebilir ya da ödemeden sonra gönderebilirsiniz. PDF, AI, EPS, SVG ya da PNG. Baskıdan önce kontrol eder, gerekirse sizi ararız.';
+  }
   var tTel = document.getElementById('tTel'), tAd = document.getElementById('tAd'), tHata = document.getElementById('tHata'), tIzin = document.getElementById('tIzin'), tPol = document.getElementById('tDosyaPolitika');
   if (hafiza.tel) tTel.value = hafiza.tel;
   if (hafiza.ad) tAd.value = hafiza.ad;
@@ -109,6 +175,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
       if (el.type === 'file') { if (el.files && el.files[0]) dosyalar.push(el.files[0].name); return; }
       if (el.type === 'radio') {
         if (!el.checked) return;
+        if (el.name === 'dosyaZaman') { if (window.IPLDosyaSonra()) satir.push('Baskı dosyası: ödemeden sonra gönderilecek'); return; }
         var lab = el.closest('label'), deger = '';
         if (lab) { var b = lab.querySelector('b'), sm = lab.querySelector('small');
           // yazı tipi seçeneklerinde kalın metin örnek yazıdır; yazı tipinin adı alttaki küçük satırdadır
@@ -164,16 +231,30 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     if (mTop && /\d/.test(mTop.textContent)) olay('hesaplayici_fiyat', { tutar: temiz(mTop.textContent) });
     if (document.querySelector('.filecard')) olay('hesaplayici_dosya');
     // fiyat "teklif" durumuna düşüp sipariş düğmesi gizlenince telefon alanı da gizlensin
-    if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }
+    if (typeof alan !== 'undefined' && !document.getElementById('talepSonuc')) { var g = btn.style.display === 'none' || (SEPET && (btn.disabled || (window.IPLSiparis || {}).odenebilir)) ? 'none' : ''; if (alan.style.display !== g) alan.style.display = g; }
     // baskıya hazır işte düğme "öde" adımını haber verir (gönderdikten sonra kartla ödeme açılır)
     if (!gonderiliyor && !document.getElementById('talepSonuc')) { // sepetli sayfada düğme baştan "Sepete ekle" yazar (seçimler bitene kadar kapalıdır); yalnız ekibimizin bakması gereken işte talep gönderilir
       var y = (window.IPLSiparis || {}).odenebilir ? (SEPET ? 'Sepete ekle' : 'Siparişi tamamla ve öde') : (SEPET && btn.disabled ? 'Sepete ekle' : 'Sipariş talebini gönder'); if (btn.textContent !== y) btn.textContent = y; }
     if (tPol) { var pg = (window.IPLSiparis || {}).odenebilir && !document.getElementById('talepSonuc') && (!HAZIR || hazirLogo()) ? '' : 'none'; if (tPol.style.display !== pg) tPol.style.display = pg; }
-    if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, nt = notMetni(od), nc = od ? 'msg ok' : 'msg';
+    if (!document.getElementById('talepSonuc')) { var od = !!(window.IPLSiparis || {}).odenebilir, ek = SEPET && btn.disabled ? eksikNe() : null, nt = ek ? ek.metin : SEPET && !od ? 'Dosyanıza bizim bakmamız gerekiyor. Telefonunuzu yazıp gönderin; kontrol edip ödeme bağlantınızı iletelim.' : notMetni(od), nc = od ? 'msg ok' : 'msg';
       // dosya yüklendiyse durumu dosya kutusu söyler; genel "dosyanızı yükleyin" notu gizlenir
       var dosyaVar = [].some.call(document.querySelectorAll('input[type=file]'), function (i) { return i.files && i.files.length; });
-      if (not.textContent !== nt) not.textContent = nt; if (not.className !== nc) not.className = nc; not.style.display = (btn.style.display === 'none' || (!od && dosyaVar)) ? 'none' : ''; }
+      if (not.textContent !== nt) not.textContent = nt; if (not.className !== nc) not.className = nc; not.style.display = (btn.style.display === 'none' || (!od && dosyaVar && !SEPET)) ? 'none' : '';
+      if (SEPET) canli(); }
   };
+  // Canlı fiyat: ölçü kutularının altında ve üst sayfanın telefondaki sabit şeridinde
+  var sonCanli = '';
+  function canli() {
+    var r = window.IPLSonTutar, var_ = r && r.durum === 'tamam', cf = document.getElementById('canliFiyat');
+    var tl = function (x) { return Number(x).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺'; };
+    var urun = var_ ? tl(r.toplam) : '', tek = var_ && r.tekBasina > r.toplam ? tl(r.tekBasina) : '', kr = var_ && r.tekKargo > 0;
+    var tekYazi = tek ? 'Yalnız bu ürünü alırsanız' + (kr ? ' kargo dahil ' : ' ') + tek : '';
+    if (cf) { if (cf.hidden === !!urun) cf.hidden = !urun; var h = urun ? '<b>' + urun + '</b> <span>KDV dahil</span>' + (tekYazi ? '<small>' + tekYazi + '</small>' : '') : ''; if (cf.getAttribute('data-h') !== h) { cf.setAttribute('data-h', h); cf.innerHTML = h; } }
+    var o = document.getElementById('ozet'), m = { ipl: 'canli', urun: urun, tek: tekYazi, hazir: !btn.disabled && btn.style.display !== 'none', satilir: btn.style.display !== 'none' && !document.getElementById('talepSonuc'), ozet: o ? Math.round(o.getBoundingClientRect().top + window.scrollY) : 0, dugme: Math.round(btn.getBoundingClientRect().top + window.scrollY), tur: HAZIR ? 'hazir' : 'baski' };
+    var k = JSON.stringify(m); if (k === sonCanli) return; sonCanli = k;
+    try { window.parent.postMessage(m, location.origin); } catch (x) {}
+  }
+  if (SEPET) { setInterval(canli, 700); window.addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.ipl === 'canliSor') { sonCanli = ''; canli(); } }); }
   if (window.MutationObserver) new MutationObserver(izle).observe(document.body, { childList: true, subtree: true, characterData: true });
   // ── Sipariş talebi akışı ──────────────────────────────────────────────────────────────
   // 1) Talep (seçimler + ön fiyat + telefon) hemen sunucuya kaydedilir ve info@ adresine mail gider.
@@ -189,6 +270,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   });
   function sitedeKartvizit() { var p = document.getElementById('pdfIndir'); return !!(p && p.style.display !== 'none'); } // müşteriye indirme düğmesi gösterilmez; yalnızca durum için okunur
   function seciliDosya() {
+    if (window.IPLDosyaSonra()) return Promise.resolve(null);
     var td = typeof window.IPLTasarimDosya === 'function' ? window.IPLTasarimDosya() : null; // yapay zekâ / hazır şablon tasarımı: filigransız baskı PDF'i
     if (td) return td;
     // parçalı duvar kağıdı: her parçanın dosyası tek sıkıştırmasız ZIP'te
@@ -239,7 +321,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var kutu = document.getElementById('talepSonuc'); if (!kutu || document.getElementById('tOde')) return;
     if (SEPET) {
       var mm = kutu.querySelector('.msg.ok');
-      if (!sepeteEkle(t)) { if (mm) mm.innerHTML = '<b style="font-weight:600">Sepetiniz dolu.</b><br>Bir ödemede en fazla ' + SEPET_EN_FAZLA + ' ürün olabilir. Sipariş numaranız: <b style="font-weight:600">' + t.no + '</b>. Sepetinizdekileri ödedikten sonra bu ürünü yeniden ekleyin ya da WhatsApp\'tan yazın.'; return; }
+      if (!sepeteEkle(t)) { if (mm) mm.innerHTML = '<b style="font-weight:600">Sepetiniz dolu.</b><br>Bir ödemede en fazla ' + SEPET_EN_FAZLA + ' ürün olabilir. Sepetinizdekileri ödedikten sonra bu ürünü yeniden ekleyin ya da WhatsApp\'tan yazın.'; return; }
       if (mm) mm.innerHTML = '<b style="font-weight:600">Ürün sepetinize eklendi.</b><br>Sepetinize geçiliyor…';
       olay('sepete_eklendi', { talep: t.no });
       var git = document.createElement('a'); git.className = 'btn'; git.id = 'tOde'; git.href = '/sepet/'; git.target = '_top'; git.style.marginTop = '12px'; git.style.width = '100%'; git.textContent = 'Sepete git';
@@ -323,16 +405,19 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   btn.addEventListener('click', function () {
     if (btn.disabled || gonderiliyor) return;
     var tel = tTel.value.trim(), rakam = tel.replace(/\D/g, '');
-    if (rakam.length < 10) { tTel.setAttribute('aria-invalid', 'true'); hata('Size ulaşabilmemiz için telefon numaranızı yazın.'); tTel.focus(); return; }
+    var sip0 = window.IPLSiparis || {}, telsiz = SEPET && !!sip0.odenebilir; // sepete eklenen üründe telefon ödeme sayfasında istenir
+    if (!telsiz && rakam.length < 10) { tTel.setAttribute('aria-invalid', 'true'); hata('Size ulaşabilmemiz için telefon numaranızı yazın.'); tTel.focus(); return; }
     hata(''); gonderiliyor = true; btn.disabled = true; btn.textContent = 'Gönderiliyor…';
     olay('hesaplayici_siparis', { tutar: mTop ? temiz(mTop.textContent) : '' });
-    try { localStorage.setItem('ipl_talep_kisi', JSON.stringify({ tel: tel, ad: tAd.value.trim() })); } catch (x) {}
+    if (!telsiz) try { localStorage.setItem('ipl_talep_kisi', JSON.stringify({ tel: tel, ad: tAd.value.trim() })); } catch (x) {}
     istemci = istemci || rastgele();
     // Doğrudan ödeme: hesaplayıcı bu an "baskıya hazır" diyorsa (fiyat tamam, dosya ön kontrolden geçti) kartla ödeme düğmesi açılır
     var sip = window.IPLSiparis || {}, odenebilir = !!sip.odenebilir;
     seciliDosya().then(function (d) {
       var buyuk = d && d.blob.size > AZAMI;
-      var veri = { istemci: istemci, telefon: tel, ad: tAd.value.trim(), web: document.getElementById('tWeb').value, urunAd: temiz((document.querySelector('h1') || {}).textContent),
+      var sonraki = window.IPLDosyaSonra() || (SEPET && hazirLogo() && !d), sg = '';
+      try { var im = SEPET && window.parent.document.querySelector('.gal-main'); sg = im ? new URL(im.getAttribute('src'), location.origin).pathname : ''; } catch (x) {}
+      var veri = { sepet: SEPET, dosyaSonra: sonraki, secim: secimler().satir.slice(0, 24), gorsel: sg, istemci: istemci, telefon: telsiz ? '' : tel, ad: telsiz ? '' : tAd.value.trim(), web: document.getElementById('tWeb').value, urunAd: temiz((document.querySelector('h1') || {}).textContent),
         ozet: mesaj({ sunucu: true }), toplam: mTop ? temiz(mTop.textContent) + (/\+ KDV/.test((document.getElementById('mKdv') || {}).textContent || '') ? ' + KDV' : '') : '', sayfa: location.href,
         not: buyuk ? 'Dosya 300 MB\'tan büyük (' + d.ad + ', ' + Math.round(d.blob.size / 1048576) + ' MB); WhatsApp/WeTransfer ile gönderecek.' : [d && d.not ? d.not + (d.parcali ? '' : ' — ZIP içinde baskı dosyası ve müşterinin asıl dosyası var.') : '', typeof window.IPLDosyaNot === 'function' ? window.IPLDosyaNot() : ''].filter(Boolean).join(' · '),
         dosya: d && !buyuk ? { ad: d.ad, boyut: d.blob.size, tur: d.tur } : null,
@@ -348,7 +433,8 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
         olay('talep_kaydedildi', { talep: j.no, dosya: d ? (buyuk ? 'buyuk' : 'var') : 'yok' });
         try { if (window.parent !== window) window.parent.postMessage({ ipl: 'olay', ad: 'talep_gonderildi', urun: location.pathname }, location.origin); } catch (x) {}
         sonucKutusu(j.no, !!(d && !buyuk));
-        if (odenebilir && !buyuk) { var ok = document.querySelector('#talepSonuc .msg.ok'); if (ok) ok.innerHTML = '<b style="font-weight:600">Siparişiniz alındı.</b><br>Sipariş numaranız: <b style="font-weight:600">' + j.no + '</b><br>' + (d ? (SEPET ? 'Dosyanız yüklendikten sonra ürün sepetinize eklenecek.' : 'Dosyanız yüklendikten sonra ödeme sayfasına geçeceksiniz.') : (SEPET ? 'Ürün sepetinize ekleniyor…' : 'Ödeme sayfasına geçiliyor…')); }
+        if (SEPET && odenebilir && !buyuk) { var ok2 = document.querySelector('#talepSonuc .msg.ok'); if (ok2) ok2.innerHTML = '<b style="font-weight:600">' + (d ? 'Dosyanız yükleniyor.' : 'Ürün sepetinize ekleniyor…') + '</b>' + (d ? '<br>Yükleme bitince ürün sepetinize eklenecek.' : ''); }
+        else if (odenebilir && !buyuk) { var ok = document.querySelector('#talepSonuc .msg.ok'); if (ok) ok.innerHTML = '<b style="font-weight:600">Siparişiniz alındı.</b><br>Sipariş numaranız: <b style="font-weight:600">' + j.no + '</b><br>' + (d ? (SEPET ? 'Dosyanız yüklendikten sonra ürün sepetinize eklenecek.' : 'Dosyanız yüklendikten sonra ödeme sayfasına geçeceksiniz.') : (SEPET ? 'Ürün sepetinize ekleniyor…' : 'Ödeme sayfasına geçiliyor…')); }
         if (buyuk) { var m = document.createElement('div'); m.className = 'msg warn'; m.textContent = 'Dosyanız 300 MB\'tan büyük olduğu için siteden yüklenemedi. Lütfen dosyanızı WhatsApp\'tan ya da WeTransfer ile gönderin; talebiniz bize ulaştı.'; document.getElementById('talepSonuc').insertBefore(m, document.getElementById('tWa')); return; }
         if (!d) { if (odenebilir) odemeDugmesi(j, true); return; }
         // Drive o an yanıt vermediyse aynı talep için iki kez daha yükleme adresi istenir (yeni talep açılmaz)
@@ -393,6 +479,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
   function durumYaz() {
     if (gonderiliyor || btn.style.display === 'none') return;
     var o = !!((window.IPLSiparis || {}).odenebilir);
+    if (SEPET) return; // sepetli sayfada notu izle() yazar
     var d = o + '|' + tasarimModu() + '|' + yazarak(); if (d === sonDurum) return; sonDurum = d;
     not.textContent = o || tasarimModu() || HAZIR || yazarak() ? notMetni(o) : notOnay;
   }

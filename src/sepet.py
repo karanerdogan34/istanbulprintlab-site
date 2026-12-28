@@ -10,7 +10,7 @@ from html import escape as E
 SSS = [
     ('Ürünler', [
         ('Sepetteki ürünü nasıl değiştiririm?', 'Adedi sepette artırıp azaltabilirsiniz. Ölçü, renk ya da dosya değişecekse ürünü sepetten çıkarın, ürün sayfasında yeniden seçip tekrar sepete ekleyin.'),
-        ('Dosyam baskıdan önce kontrol ediliyor mu?', 'Evet. Ödemesi alınan her dosya üretimden önce teknik kontrolden geçer. Baskıya engel bir durum olursa sizinle iletişime geçeriz; sipariş üretilemezse ödediğiniz bedelin tamamı iade edilir.'),
+        ('Dosyam baskıdan önce kontrol ediliyor mu?', 'Evet. Her dosya üretimden önce teknik kontrolden geçer. Dosyanızı ürün sayfasında yükleyebilir ya da ödemeden sonra gönderebilirsiniz. Baskıya engel bir durum olursa sizinle iletişime geçeriz; sipariş üretilemezse ödediğiniz bedelin tamamı iade edilir.'),
     ]),
     ('Ödeme ve Siparişler', [
         ('Nasıl ödeyebilirim?', 'Kredi kartı ya da banka kartıyla, güvenli PayTR ödeme sayfasında ödersiniz. Kredi kartına taksit seçenekleri ödeme sayfasında görünür.'),
@@ -18,6 +18,7 @@ SSS = [
         ('Üretim ne zaman başlar?', 'Ödemeniz alındıktan ve dosyanız kontrol edildikten sonra. Standart baskı işleri 1–2 iş gününde kargoya verilir.'),
     ]),
     ('Kargo', [
+        ('En az sipariş tutarı var mı?', 'Evet, KDV dahil 999 ₺. Ürün ürün değil, sepetinizin toplamına uygulanır ve laminasyon dahildir. Toplam 999 ₺’nin altındaysa 999 ₺’ye tamamlanır; üzerindeyse ek tutar yoktur. Kargo ayrıca eklenir.'),
         ('Kargo ücreti ne kadar?', 'Sepetinizdeki kargoyla gönderilen ürünlerin toplamı KDV dahil 3.000 ₺ ve üzerindeyse kargo ücretsizdir; altındaysa tek bir kargo ücreti (200 ₺) alınır.'),
         ('Hangi ürünler kargoyla gönderilmez?', 'Foreks, fotoblok, teşhir vitrinleri ve mobilyalar kargoda zarar görebileceği için kargoyla gönderilmez. Kadıköy\'deki atölyemizden teslim alabilir ya da nakliyeyle isteyebilirsiniz; nakliye bedeli önceden bildirilir.'),
     ]),
@@ -108,15 +109,15 @@ function ciz(){var s=oku();if(!s.length){bos();return}
  var satir=s.map(function(x){var o=d[x.no],tut=o&&o.kurus!=null?tl(o.kurus):esc(String(x.toplam||'…').replace(/\s*\+ KDV$/,''));
   return '<tr data-no="'+esc(x.no)+'"><td><div class="sp-urun">'+(x.gorsel?'<img src="'+esc(x.gorsel)+'" alt="" width="100" height="100" loading="lazy">':'')
   +'<div><a class="ad" href="'+esc(x.sayfa||'/baski/')+'">'+esc(x.ad||'Ürün')+'</a><ul>'+(x.secim||[]).filter(function(t){return !/^Adet\b/i.test(t)}).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'<li class="sp-adet-m">Adet: '+adk(x,o)+'</li></ul>'
-  +'<div class="no">Sipariş no: '+esc(x.no)+'</div>'+(o&&o.hata?'<div class="sp-hata">'+esc(o.hata)+(o.odendi?'':' <a href="'+esc(x.sayfa||'/baski/')+'">Ürün sayfasına git</a>')+'</div>':'')
+  +(o&&o.dosyaSonra?'<div class="no">Dosyanızı ödemeden sonra göndereceksiniz.</div>':'')+(o&&o.hata?'<div class="sp-hata">'+esc(o.hata)+(o.odendi?'':' <a href="'+esc(x.sayfa||'/baski/')+'">Ürün sayfasına git</a>')+'</div>':'')
   +'<button type="button" class="sp-kaldir">Kaldır</button></div></div></td><td class="adet">'+adk(x,o)+'</td><td class="sag sp-tutar">'+tut+'</td></tr>'}).join('');
  var notlar=[];if(son){if(son.kargoKurus&&son.ucretsizKargoyaKalanKurus>0)notlar.push('Ücretsiz kargoya '+tl(son.ucretsizKargoyaKalanKurus)+' kaldı (kargoyla gönderilen ürünlerde KDV dahil 3.000 ₺ ve üzeri).');if(son.nakliye)notlar.push('Foreks, fotoblok ve çerçeveli takvim kargoyla gönderilmez: Kadıköy atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz (bedeli önceden bildirilir).');
+  if(son.asgariFarkKurus>0)notlar.unshift('Ürünleriniz '+tl(son.urunlerKurus)+' tutuyor, en az sipariş '+tl(son.urunlerKurus+son.asgariFarkKurus)+'. '+tl(son.asgariFarkKurus)+' tutarında ürün daha eklerseniz ek tutar ödemezsiniz.');
   if(son.kargoAyrica)notlar.push('Büyük ölçülü ürünün kargo ücreti ayrıca bildirilir.');if(son.yurtdisi)notlar.push('Yurt dışı kargo ücreti ayrıca bildirilir.')}
  var hata=son&&son.kalemler.some(function(k){return k.hata});
  kok.innerHTML='<table class="sp-tablo"><thead><tr><th>Ürün</th><th class="adet">Adet</th><th class="sag">Tutar</th></tr></thead><tbody>'+satir+'</tbody></table>'
-  +'<div class="sp-alt">'+(son?'<div class="sp-satir">Kargo: '+(son.kargoKurus?tl(son.kargoKurus):(son.kalemler.filter(function(k){return !k.hata}).every(function(k){return k.nakliye})?'Atölyeden teslim veya nakliye':'Ücretsiz'))+'</div>'+'<div class="sp-toplam">Toplam: '+tl(son.toplamKurus)+'</div><div class="sp-satir">KDV dahil</div>':'<div class="sp-satir">Tutarlar hesaplanıyor…</div>')
-  +notlar.map(function(n){return '<p class="sp-not">'+esc(n)+'</p>'}).join('')+'<p class="sp-not">Her ürün ayrı üretildiği için asgari tutar (KDV dahil 999 ₺) her ürüne ayrı uygulanır; 2027 takviminde asgari tutar yoktur.</p>'
-  +'<p class="sp-mesaj" id="spMesaj" role="alert"></p><button type="button" class="btn sp-ode" id="spOde"'+(!son||hata?' disabled':'')+'>Ödemeye geç</button><a class="sp-devam" href="/baski/">Alışverişe devam et</a></div>';
+  +'<div class="sp-alt">'+(son&&son.asgariFarkKurus>0?'<div class="sp-satir">Ürünler: '+tl(son.urunlerKurus)+'</div><div class="sp-satir">En az siparişe tamamlama: '+tl(son.asgariFarkKurus)+'</div>':'')+(son?'<div class="sp-satir">Kargo: '+(son.kargoKurus?tl(son.kargoKurus):(son.kalemler.filter(function(k){return !k.hata}).every(function(k){return k.nakliye})?'Atölyeden teslim veya nakliye':'Ücretsiz'))+'</div>'+'<div class="sp-toplam">Toplam: '+tl(son.toplamKurus)+'</div><div class="sp-satir">KDV dahil</div>':'<div class="sp-satir">Tutarlar hesaplanıyor…</div>')
+  +notlar.map(function(n){return '<p class="sp-not">'+esc(n)+'</p>'}).join('')  +'<p class="sp-mesaj" id="spMesaj" role="alert"></p><button type="button" class="btn sp-ode" id="spOde"'+(!son||hata?' disabled':'')+'>Ödemeye geç</button><a class="sp-devam" href="/baski/">Alışverişe devam et</a></div>';
  kok.querySelectorAll('.sp-kaldir').forEach(function(b){b.addEventListener('click',function(){var no=b.closest('tr').dataset.no;yaz(oku().filter(function(x){return x.no!==no}));son=null;ciz();hesapla()})});
  kok.querySelectorAll('.sp-adk').forEach(function(e){var no=e.closest('tr').dataset.no,i=e.querySelector('input');e.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){adetYaz(no,(+i.dataset.eski||1)+(+b.dataset.d))})});
   i.addEventListener('change',function(){if(i.value!==i.dataset.eski)adetYaz(no,i.value)})});

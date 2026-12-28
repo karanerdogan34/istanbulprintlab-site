@@ -483,6 +483,14 @@ def arama_sayfasi():
     return True
 
 
+def dosya_gonder_sayfasi():
+    import dosya_gonder as DG
+    s = kabuk(oku('site/afis-baski/index.html'), '/dosya-gonder/', 'Baskı dosyanızı gönderin | IstanbulPrintLab', 'Siparişinizin baskı dosyasını gönderin.', 'Dosya gönder', DG.ana_html())
+    s = s.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
+    yaz('%s/dosya-gonder/index.html' % DIST, s)
+    return 1
+
+
 def sepet_sayfasi():
     import sepet as SP
     ana = '<div class="wrap crumbs"><a href="/">Ana sayfa</a> / Sepet</div>\n' + SP.ana_html()
@@ -1424,6 +1432,7 @@ def main():
     print('Hazır ürünler kartı:', hazir_koleksiyon())
     print('Tüm ürünler kartı:', tum_urunler())
     print('Sepet sayfası (noindex):', sepet_sayfasi())
+    print('Dosya gönderme sayfası (noindex):', dosya_gonder_sayfasi())
     print('Arama sayfası (noindex):', arama_sayfasi())
     s = re.sub(r'<!--GALERI_KARTLARI-->.*?<!--/GALERI_KARTLARI-->', lambda m: '<!--GALERI_KARTLARI-->\n' + gk + '<!--/GALERI_KARTLARI-->', s, flags=re.S)
     s = re.sub(r'<!--REFERANSLAR-->.*?<!--/REFERANSLAR-->', lambda m: '<!--REFERANSLAR-->' + grefs + '<!--/REFERANSLAR-->', s, flags=re.S)
