@@ -3,7 +3,7 @@
 import crypto from 'node:crypto';
 import { json } from '../lib/ortak.mjs';
 import { ayarlar, linkCoz, iframeBelirteci } from '../lib/paytr.mjs';
-import { linkOku, linkAtomik, denemeYaz } from '../lib/kayit.mjs';
+import { linkOku, linkAtomik, denemeYaz, sonDenemeBasarisiz } from '../lib/kayit.mjs';
 import { kurOku, dovizKurus, PARALAR } from '../lib/kur.mjs';
 
 const temiz = (s, n) => String(s || '').replace(/[<>\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -83,9 +83,10 @@ export default async (req) => {
   // 1) Bağlantıyı atomik olarak bu denemeye ayır: başka bir pencere az önce ödeme başlattıysa ikinci ödeme penceresi açılmaz.
   let kilit;
   try {
+    const bitti = await sonDenemeBasarisiz(k) ? k.sonDeneme : null;
     kilit = await linkAtomik(v.i, (eski) => {
       if (eski.durum !== 'bekliyor') return null;
-      if (eski.sonDenemeZaman && Date.now() - Date.parse(eski.sonDenemeZaman) < KILIT_MS) return null;
+      if (eski.sonDenemeZaman && eski.sonDeneme !== bitti && Date.now() - Date.parse(eski.sonDenemeZaman) < KILIT_MS) return null;
       return { ...eski, sonDeneme: oid, sonDenemeZaman: simdi };
     });
   } catch (e) {

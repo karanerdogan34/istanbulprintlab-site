@@ -9,10 +9,12 @@
   }
   // Dosyasını ödemeden sonra gönderecek müşteri: her ürün için dosya gönderme düğmesi
   function dosyaIste(d) {
-    bitir('Ödemeniz alındı, şimdi dosyanızı gönderin', d.siparisNo + ' numaralı siparişinizin ödemesi alındı' + (d.toplam ? ' (' + tl(d.toplam, d.para) + ')' : '') + '. Üretime başlamamız için baskı dosyanızı bekliyoruz. Aynı bağlantı e-postanıza da gelir; dosyanızı sonra da gönderebilirsiniz.');
+    bitir('Ödemeniz alındı, lütfen baskı dosyanızı yükleyin', d.siparisNo + ' numaralı siparişinizin ödemesi alındı' + (d.toplam ? ' (' + tl(d.toplam, d.para) + ')' : '') + '. Üretime başlamamız için baskı dosyanızı yükleyin ya da dosyanızı oluşturmak için bizimle iletişime geçin. Aynı bağlantı e-postanıza da gelir.');
     var k = document.createElement('div'); k.id = 'sDosyalar'; k.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin:20px 0 28px';
-    d.dosyalar.forEach(function (x) { var a = document.createElement('a'); a.className = 'btn'; a.href = x.link.replace(/^https:\/\/www\.istanbulprintlab\.com/, ''); a.textContent = x.ad + ' dosyasını gönder'; k.appendChild(a); });
+    d.dosyalar.forEach(function (x) { var a = document.createElement('a'); a.className = 'btn'; a.href = x.link.replace(/^https:\/\/www\.istanbulprintlab\.com/, ''); a.textContent = x.ad + ': dosyamı yükle'; k.appendChild(a); });
+    var w = document.createElement('a'); w.className = 'btn ghost'; w.target = '_blank'; w.rel = 'noopener'; w.href = 'https://wa.me/905325237364?text=' + encodeURIComponent('Merhaba, ' + d.siparisNo + ' numaralı siparişim için baskı dosyası hazırlatmak istiyorum.'); w.textContent = 'Dosyam yok, birlikte hazırlayalım'; k.appendChild(w);
     m.parentNode.insertBefore(k, m.nextSibling);
+    m.style.marginTop = '14px'; if (k.nextElementSibling && k.nextElementSibling.tagName === 'P') k.nextElementSibling.hidden = true; // tek iş: dosya
   }
   function bitir(baslik, metin) { b.textContent = baslik; m.textContent = metin; }
   // Analytics satın alma etkinliği (GA4 + PostHog): yalnızca sunucu ödemeyi "basarili" dediğinde, her sipariş için bir kez

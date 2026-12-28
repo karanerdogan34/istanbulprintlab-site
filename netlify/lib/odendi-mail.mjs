@@ -22,13 +22,13 @@ export async function musteriDosyaMaili(linkId, l, d) {
   const eposta = d && d.musteri && d.musteri.eposta, L = eposta ? await bekleyenDosyalar(l) : [];
   if (!L.length) return;
   const no = (l.siparis || {}).sepet || d.siparisNo;
-  await mailGonder({ kime: eposta, konu: 'Baskı dosyanızı bekliyoruz (sipariş ' + no + ')', metin: [
+  await mailGonder({ kime: eposta, konu: 'Lütfen baskı dosyanızı yükleyin (sipariş ' + no + ')', metin: [
     'Merhaba ' + (d.musteri.ad || '') + ',', '',
     'Ödemeniz bize ulaştı, teşekkür ederiz. Sipariş numaranız: ' + no, '',
-    'Üretime başlayabilmemiz için baskı dosyanıza ihtiyacımız var. Dosyanızı aşağıdaki bağlantıdan telefonunuzdan ya da bilgisayarınızdan gönderebilirsiniz:', '',
+    'Siparişinizin baskı dosyası henüz bize ulaşmadı. Lütfen baskı dosyanızı aşağıdaki bağlantıdan, telefonunuzdan ya da bilgisayarınızdan yükleyin:', '',
     ...L.map((x) => x.ad + ':\n' + x.link + '\n'),
     'Dosyanızı baskıdan önce kontrol ediyoruz. Baskıyı etkileyecek bir sorun görürsek başlamadan önce sizi ararız.', '',
-    'Takıldığınız bir yer olursa WhatsApp\'tan yazabilir ya da bizi arayabilirsiniz: +90 532 523 73 64', '', 'IstanbulPrintLab', 'www.istanbulprintlab.com'].join('\n') });
+    'Hazır bir dosyanız yoksa, dosyanızı oluşturmak için bizimle iletişime geçin. WhatsApp\'tan yazabilir ya da arayabilirsiniz: +90 532 523 73 64', 'https://wa.me/905325237364?text=' + encodeURIComponent('Merhaba, ' + no + ' numaralı siparişim için baskı dosyası hazırlatmak istiyorum.'), '', 'IstanbulPrintLab', 'www.istanbulprintlab.com'].join('\n') });
 }
 
 // Ödenen bağlantının taleplerini "ödendi" olarak işaretler (panelde "yarım kalan"dan çıkar)

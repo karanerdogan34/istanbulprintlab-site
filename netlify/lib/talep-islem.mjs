@@ -43,6 +43,8 @@ export async function dosyaSonucla(no, sonuc) {
   const d = k.dosya;
   // Ödenebilir siparişte dosyanın gelmesi mail sebebi değildir (mail ödeme alınınca gelir); yüklenemediyse mail gider.
   if (d.durum === 'tamam' && sessiz(k) && !k.odendi) return talepGuncelle(no, (e) => ({ ...e, mail: { ...e.mail, dosya: 'sessiz' } }));
+  // Sepetli siparişte telefon henüz yok ve dosya ödemeden sonra istenecek: aranacak kimse olmadığı için mail atılmaz
+  if (d.durum === 'hata' && !k.telefon && !k.odendi && k.hesap && k.hesap.odenebilir) return talepGuncelle(no, (e) => ({ ...e, mail: { ...e.mail, dosya: 'sessiz' } }));
   const tel = k.telefon || (k.odendi && k.odendi.telefon) || '';
   const konu = (k.odendi ? 'ÖDENMİŞ SİPARİŞ ' + (k.odendi.siparisNo || '') + ' — ' : '') + (d.durum === 'tamam' ? 'Dosya geldi ' : 'DOSYA YÜKLENEMEDİ ') + no + ' — ' + k.urunAd + (tel ? ' — ' + tel : '');
   const metin = (k.odendi && d.durum === 'tamam' ? 'Ödemesi alınmış siparişin dosyası geldi. Dosyayı kontrol edip baskıya hazırlayabilirsiniz.\n\n' : '') + mailMetni(k, tel);
@@ -65,11 +67,11 @@ export async function dosyaDogrula(k, id) {
 
 // Tarayıcının bildirdiği dosya (ad, boyut, tür) kabul edilebilir mi? { dosya } ya da { hata, kod }
 export const AZAMI_DOSYA = 300 * 1048576; // 300 MB
-const UZANTILAR = ['pdf', 'ai', 'eps', 'svg', 'dxf', 'dwg', 'cdr', 'png', 'jpg', 'jpeg', 'tif', 'tiff', 'psd', 'zip'];
+const UZANTILAR = ['pdf', 'ai', 'eps', 'svg', 'dxf', 'dwg', 'cdr', 'png', 'jpg', 'jpeg', 'tif', 'tiff', 'psd', 'zip', 'heic', 'heif', 'webp', 'gif', 'bmp', 'avif', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'odt', 'odp', 'indd', 'idml', 'pub', 'key', 'pages', 'plt', 'skp', 'rar', '7z'];
 export function dosyaBilgisiCoz(x) {
   if (!x || !x.ad) return { dosya: { durum: 'yok' } };
   const ad = temiz(x.ad, 150).replace(/[\\/:*?"|]/g, '_'), uz = (ad.split('.').pop() || '').toLowerCase(), boyut = Math.floor(Number(x.boyut));
-  if (!UZANTILAR.includes(uz)) return { hata: 'Bu dosya türü kabul edilmiyor. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG, TIFF ya da ZIP gönderin.', kod: 400 };
+  if (!UZANTILAR.includes(uz)) return { hata: 'Bu dosya türü baskıda kullanılamıyor. Tasarımınızı PDF, resim ya da ZIP olarak gönderin.', kod: 400 };
   if (!(boyut > 0)) return { hata: 'Dosya okunamadı, tekrar seçin.', kod: 400 };
   if (boyut > AZAMI_DOSYA) return { hata: 'Dosya 300 MB\'tan büyük. Lütfen dosyayı WhatsApp\'tan ya da WeTransfer ile gönderin.', kod: 413 };
   return { dosya: { ad, boyut, tur: temiz(x.tur, 100) || 'application/octet-stream', durum: 'yukleniyor' } };

@@ -10,7 +10,7 @@
 import crypto from 'node:crypto';
 import { json } from '../lib/ortak.mjs';
 import { ayarlar, linkImzala, SITE } from '../lib/paytr.mjs';
-import { linkOku, linkYaz, linkAtomik } from '../lib/kayit.mjs';
+import { linkOku, linkYaz, linkAtomik, sonDenemeBasarisiz } from '../lib/kayit.mjs';
 import { talepOku, talepGuncelle, anahtarDogru, NO_DESENI, yeniNo } from '../lib/talep.mjs';
 import { fiyatlar } from '../lib/uretilen/siparis-motor.mjs';
 import { tutarHesapla, odemeAcilamadi } from './talep-odeme.mjs';
@@ -150,9 +150,10 @@ export default async (req) => {
     // 3) Kalemlerin eski, ödenmemiş bağlantıları iptal edilir: aynı ürün iki ayrı bağlantıyla ödenemesin
     for (const x of iyi) {
       if (!x.bekleyen) continue;
+      const bitti = await sonDenemeBasarisiz(x.bekleyen.kayit) ? x.bekleyen.kayit.sonDeneme : null;
       const r = await linkAtomik(x.bekleyen.id, (l) => {
         if (l.durum !== 'bekliyor') return null;
-        if (l.sonDenemeZaman && Date.now() - Date.parse(l.sonDenemeZaman) < KILIT_MS) return null;
+        if (l.sonDenemeZaman && l.sonDeneme !== bitti && Date.now() - Date.parse(l.sonDenemeZaman) < KILIT_MS) return null;
         return { ...l, durum: 'iptal', iptal: { zaman: new Date().toISOString(), neden: 'sepet' } };
       });
       if (!r.tamam && r.kayit) {

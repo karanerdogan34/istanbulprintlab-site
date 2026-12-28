@@ -124,11 +124,11 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var ilkDosya = HAZIR ? null : document.querySelector('#drop');
     if (ilkDosya) {
       var dz = document.createElement('div'); dz.id = 'dosyaZaman'; dz.className = 'opts';
-      dz.innerHTML = '<label class="opt"><input type="radio" name="dosyaZaman" value="simdi" checked><b>Dosyamı şimdi yükleyeyim</b><small>Hemen kontrol edilir</small></label>'
+      dz.innerHTML = '<label class="opt"><input type="radio" name="dosyaZaman" value="simdi" checked><b>Dosyamı şimdi yükleyeyim</b><small>Her tür dosya olur, hemen kontrol edilir</small></label>'
         + '<label class="opt"><input type="radio" name="dosyaZaman" value="sonra"><b>Dosyamı ödemeden sonra göndereceğim</b><small>Size bir gönderme bağlantısı veririz</small></label>';
       ilkDosya.parentNode.insertBefore(dz, ilkDosya);
       var dn = document.createElement('p'); dn.className = 'hint'; dn.id = 'dosyaSonraNot'; dn.hidden = true;
-      dn.textContent = 'Ödemenizden sonra dosyanızı göndereceğiniz bağlantı ekranda çıkar ve e-postanıza gelir. Dosyanız gelip kontrol edildikten sonra üretime başlarız.';
+      dn.textContent = 'Ödemenizden sonra dosyanızı yükleyeceğiniz bağlantı ekranda çıkar ve e-postanıza gelir. Dosyanız yoksa birlikte hazırlarız. Üretime, dosyanız gelip kontrol edildikten sonra başlarız.';
       dz.parentNode.insertBefore(dn, dz.nextSibling);
       var sec = function (e) { var t = e.target; if (!t || t.name !== 'dosyaZaman' || !t.checked) return; dosyaZaman = t.value; var s = dosyaZaman === 'sonra'; document.documentElement.classList.toggle('dosya-sonra', s); dn.hidden = !s; };
       document.addEventListener('input', sec, true); document.addEventListener('change', sec, true); // formun kendi dinleyicisinden önce
@@ -440,6 +440,9 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
         sonucKutusu(j.no, !!(d && !buyuk));
         if (SEPET && odenebilir && !buyuk) { var ok2 = document.querySelector('#talepSonuc .msg.ok'); if (ok2) ok2.innerHTML = '<b style="font-weight:600">' + (d ? 'Dosyanız yükleniyor.' : 'Ürün sepetinize ekleniyor…') + '</b>' + (d ? '<br>Yükleme bitince ürün sepetinize eklenecek.' : ''); }
         else if (odenebilir && !buyuk) { var ok = document.querySelector('#talepSonuc .msg.ok'); if (ok) ok.innerHTML = '<b style="font-weight:600">Siparişiniz alındı.</b><br>Sipariş numaranız: <b style="font-weight:600">' + j.no + '</b><br>' + (d ? (SEPET ? 'Dosyanız yüklendikten sonra ürün sepetinize eklenecek.' : 'Dosyanız yüklendikten sonra ödeme sayfasına geçeceksiniz.') : (SEPET ? 'Ürün sepetinize ekleniyor…' : 'Ödeme sayfasına geçiliyor…')); }
+        // Dosya siteden alınamazsa ürün yine sepete girer; dosya ödemeden sonra istenir
+        var dosyasizEkle = function () { return postJSON('talep-dosya', { no: j.no, anahtar: j.anahtar, sonra: 1 }).then(function (r) { if (r.tamam) odemeDugmesi(j, true); return !!r.tamam; }, function () { return false; }); };
+        if (buyuk && SEPET && odenebilir) { dosyasizEkle(); return; }
         if (buyuk) { var m = document.createElement('div'); m.className = 'msg warn'; m.textContent = 'Dosyanız 300 MB\'tan büyük olduğu için siteden yüklenemedi. Lütfen dosyanızı WhatsApp\'tan ya da WeTransfer ile gönderin; talebiniz bize ulaştı.'; document.getElementById('talepSonuc').insertBefore(m, document.getElementById('tWa')); return; }
         if (!d) { if (odenebilir) odemeDugmesi(j, true); return; }
         // Drive o an yanıt vermediyse aynı talep için iki kez daha yükleme adresi istenir (yeni talep açılmaz)
@@ -449,6 +452,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
           return bekle(2500).then(function () { return postJSON('talep', veri); }).then(function (y) { if (y.yukleme) j.yukleme = y.yukleme; return adresIste(n + 1); }, function () { return adresIste(n + 1); });
         };
         return adresIste(0).then(function (adres) {
+        if (!adres && SEPET && odenebilir) return dosyasizEkle().then(function (ok) { if (!ok) yuklemeDurumu(0, 'Dosyanız şu an siteden alınamadı. Sayfayı yenileyip yeniden deneyin ya da WhatsApp\'tan yazın.', 'bad'); });
         if (!adres) { yuklemeDurumu(0, 'Dosyanız şu an siteden alınamadı. Talebiniz bize ulaştı; lütfen dosyanızı aşağıdaki WhatsApp düğmesinden gönderin.', 'bad'); return; }
         yukleniyor = true;
         return yukle(j, adres, d.blob).then(function () {
@@ -461,6 +465,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
           olay('dosya_yuklenemedi', { talep: j.no });
           return postJSON('talep-dosya', { no: j.no, anahtar: j.anahtar, hata: String(e && e.message || 'hata') }).then(function (r) {
             if (r.tamam) yuklemeDurumu(1, 'Dosyanız da alındı. Teşekkür ederiz.', 'ok'); // Drive'a aslında ulaşmışsa
+            if (SEPET && odenebilir) return r.tamam ? odemeDugmesi(j, true) : dosyasizEkle();
           }, function () {});
         });
         });

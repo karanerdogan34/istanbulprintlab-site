@@ -19,18 +19,20 @@ export default async (req) => {
   const no = String(g.no || '');
   if (!NO_DESENI.test(no) || !(await anahtarDogru(no, g.anahtar))) return json({ message: 'İzin yok' }, 403);
   const k = await talepOku(no);
-  if (k && g.bilgi) return json({ urunAd: k.urunAd, secim: k.secim || [], gorsel: k.gorsel || '', durum: (k.dosya && k.dosya.durum) || 'yok', ad: (k.dosya && k.dosya.ad) || '', dosyaSonra: !!k.dosyaSonra, odendi: !!k.odendi });
+  // Dosyası sipariş sırasında yüklenemeyen müşteri: ürün yine sepete girer, dosya ödemeden sonra istenir
+  if (k && g.sonra) { const v = await talepGuncelle(no, (e) => ((e.dosya || {}).durum === 'tamam' || e.dosyaSonra ? null : { ...e, dosyaSonra: true, dosya: { durum: 'yok', denenen: (e.dosya || {}).ad || '' }, mail: { ...e.mail, dosya: false } })); return json({ tamam: true, dosyaSonra: !!v.dosyaSonra }); }
+  if (k && g.bilgi) return json({ kod: (k.hesap || {}).kod || '', girdi: (k.hesap || {}).girdi || {}, urunAd: k.urunAd, secim: k.secim || [], gorsel: k.gorsel || '', durum: (k.dosya && k.dosya.durum) || 'yok', ad: (k.dosya && k.dosya.ad) || '', dosyaSonra: !!k.dosyaSonra, odendi: !!k.odendi });
   if (k && g.yeniDosya) {
     if (!k.dosyaSonra) return json({ message: 'Bu sipariş için dosya beklenmiyor. Sorunuz varsa WhatsApp\'tan yazın.' }, 409);
     if (k.dosya && k.dosya.durum === 'tamam') return json({ tamam: true, bitti: true });
-    const c = dosyaBilgisiCoz(g.yeniDosya);
+    const c = dosyaBilgisiCoz(g.yeniDosya), uyari = String(g.uyari || '').replace(/[<>\u0000-\u001F]/g, ' ').slice(0, 300);
     if (c.hata) return json({ message: c.hata }, c.kod);
     if (c.dosya.durum !== 'yukleniyor') return json({ message: 'Dosya seçin.' }, 400);
     // Aynı dosya yeniden seçildiyse yarım kalan yükleme sürer; başka dosya seçildiyse yeni oturum açılır
     const ayni = k.dosya && k.dosya.oturum && k.dosya.ad === c.dosya.ad && k.dosya.boyut === c.dosya.boyut && k.dosya.durum === 'yukleniyor';
     if (!ayni && !(await kotaAyir(c.dosya.boyut))) return json({ message: 'Dosyanız şu an siteden alınamıyor. Lütfen WhatsApp\'tan gönderin.', wa: true }, 503);
     try {
-      const v = ayni ? k : await talepGuncelle(no, (e) => (e.dosya && e.dosya.durum === 'tamam' ? null : { ...e, dosya: c.dosya, mail: { ...e.mail, dosya: false, dosyaYedek: false } }));
+      const v = ayni ? k : await talepGuncelle(no, (e) => (e.dosya && e.dosya.durum === 'tamam' ? null : { ...e, dosya: c.dosya, not: uyari ? 'Dosya kontrolü: ' + uyari : e.not, mail: { ...e.mail, dosya: false, dosyaYedek: false } }));
       if (v.dosya.durum === 'tamam') return json({ tamam: true, bitti: true });
       const y = await yuklemeAdresi(v, url.origin);
       if (!y.yukleme) return json({ message: 'Dosyanız şu an siteden alınamıyor. Lütfen tekrar deneyin ya da WhatsApp\'tan gönderin.', wa: true }, 503);
