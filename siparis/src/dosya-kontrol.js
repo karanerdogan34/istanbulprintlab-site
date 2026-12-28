@@ -26,6 +26,13 @@
   }
   var KABUL = ['pdf', 'ai', 'eps', 'svg', 'cdr', 'dwg', 'dxf', 'jpg', 'jpeg', 'png', 'tif', 'tiff'];
   var KABUL_ATTR = '.pdf,.ai,.eps,.svg,.cdr,.dwg,.dxf,.jpg,.jpeg,.png,.tif,.tiff';
+  // Sepetli sayfada müşteri elindeki dosyayı yükler (Karan Bey, 28 Ara 2026). Resimler baskı için çevrilir; sistemin açamadığı türü baskıdan önce biz kontrol ederiz.
+  var RESIM_EK = ['heic', 'heif', 'webp', 'gif', 'bmp', 'avif'];
+  var KABUL_GENIS = KABUL.concat(RESIM_EK, ['psd', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'odt', 'odp', 'indd', 'idml', 'pub', 'key', 'pages', 'plt', 'skp', 'zip', 'rar', '7z']);
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  // iPhone: listede HEIC yazmazsa telefon fotoğrafı kendiliğinden JPG olarak verir
+  var GENIS_ATTR = (IOS ? 'image/jpeg,image/png,' : '') + KABUL_GENIS.filter(function (x) { return !IOS || (x !== 'heic' && x !== 'heif'); }).map(function (x) { return '.' + x; }).join(',');
+  function genis() { return sepetMi() || !!window.IPL_DOSYA_SAYFASI; }
   var WA = 'https://wa.me/905325237364?text=';
   var AZAMI_PIKSEL = 16000000; // iPhone tuvali sınırı (~16,7 MP)
 
@@ -362,6 +369,12 @@
         b.grup = 'ikili'; b.neden = 'cdr'; return cdrSurum(file).then(function (v) { b.surum = v; return b; });
       }
       if (/^AC10\d\d/.test(bas.slice(0, 6))) { b.grup = 'ikili'; b.neden = 'dwg'; b.surum = DWG_SURUM[bas.slice(0, 6)] || null; return b; }
+      if (RESIM_EK.indexOf(uz) >= 0) { // WebP, GIF, BMP, AVIF ve (Safari'de) HEIC: tarayıcı açabiliyorsa baskı için JPG/PNG'ye çevrilir
+        return resimOku(file).then(function (r) {
+          b.grup = 'resim'; b.px = r.px; b.url = r.url; b.seffaf = seffafMi(r.im) === true;
+          return new Promise(function (ok) { var cv = tuval(r.px.w, r.px.h); cv.getContext('2d').drawImage(r.im, 0, 0); cv.toBlob(function (x) { if (x && x.size > 1000) { b.cevrilmis = x; b.cevrilmisAd = b.seffaf ? '.png' : '.jpg'; } ok(b); }, b.seffaf ? 'image/png' : 'image/jpeg', 0.95); });
+        }, function () { b.grup = 'ikili'; b.neden = 'bilinmiyor'; return b; });
+      }
       var t = yazi8(h, 0, 1024);
       if (uz === 'svg' || /<svg[\s>]/i.test(t)) { b.grup = 'vektor'; return svgOku(file).then(function (r) { for (var k in r) b[k] = r[k]; return b; }); }
       if (uz === 'dxf' || /^\s*0\s*\r?\n\s*SECTION/.test(t)) { b.grup = 'vektor'; b.dxf = true; return dxfOku(file).then(function (r) { for (var k in r) b[k] = r[k]; return b; }); }
@@ -381,7 +394,7 @@
     return (C.ppi_kucuk && Math.max(enCm, boyCm) < C.ppi_kucuk.sinir_cm) ? C.ppi_kucuk : p;
   }
   var GW_SEPET = document.documentElement.classList.contains('gw') && !(window.IPL_DIL && window.IPL_DIL !== 'tr'); // Yeni düzeninde ödeme sepette yapılır (yalnız Türkçe; yabancı dilde sepet yok)
-  var M_UYGUN = GW_SEPET ? '✓ Dosyanız baskıya uygun. Sepete ekleyebilirsiniz.' : '✓ Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.';
+  var M_UYGUN = window.IPL_DOSYA_SAYFASI ? '✓ Dosyanız baskıya uygun.' : GW_SEPET ? '✓ Dosyanız baskıya uygun. Sepete ekleyebilirsiniz.' : '✓ Dosyanız baskıya uygun. Ödemenizi hemen yapabilirsiniz.';
   function durum(C, b, enCm, boyCm, o) {
     o = o || {};
     if (!b) return null;
@@ -556,6 +569,17 @@
     });
   }
 
+  // Sepetli Türkçe ürün sayfası mı? (siparis-wa.js aynı koşulu kullanır)
+  function sepetMi() { return document.documentElement.classList.contains('gw') && window.parent !== window && !(window.IPL_DIL && window.IPL_DIL !== 'tr'); }
+  // Sepetli sayfada formda ürünün KENDİ tutarı görünür; en az sipariş tutarı ve kargo sepetin toplamında eklenir.
+  function tutar(r, ornek) { var y = sepetMi() ? window.IPLMotor.urunHali(r) : r; if (!ornek) window.IPLSonTutar = y; return y; }
+  function sepetNotu(r, tl) {
+    var tam = function (x) { return tl(x).replace(/,00(?=\D|$)/, ''); };
+    if (!r || r.durum !== 'tamam' || !(r.tekBasina > r.genelToplam)) return '';
+    return '<div class="sepet-not"><b>' + esc((r.tekAsgari ? 'Yalnız bu ürünü alırsanız' : 'Yalnız bu ürünü alırsanız, kargo dahil') + ': ' + tl(r.tekBasina)) + '</b><br>' +
+      esc((r.tekAsgari ? 'En az sipariş ' + tam(r.asgariToplam) + ', sepetinizin toplamına uygulanır. ' : '') + (r.tekKargo ? 'Kargo ' + tam(r.tekKargo) + ', sepetiniz ' + tam(r.kargoEsik) + ' ve üzerindeyse ücretsiz.' : '')) + '</div>';
+  }
+
   // ---- arayüz denetleyicisi
   function aiSecici() { return document.querySelector('input[name=tmod][value=ai],input[name=mod][data-ai]'); }
   function bekleKutusu(mesaj) { return '<div class="msg" style="display:flex;gap:10px;align-items:center"><span class="ipl-don" aria-hidden="true"></span><span>' + esc(mesaj) + '</span></div>'; }
@@ -563,13 +587,15 @@
     // o: {input, drop, sonuc (kap), C, olcu(): {en, boy} (cm), ciz(), dtf, kesim, sabitMm, ciftSayfa, urunAd}
     var input = o.input, ctl = {bilgi: null, hazirlik: null, ozelOnay: false, bekliyor: null};
     input.setAttribute('accept', KABUL_ATTR);
+    setTimeout(function () { if (genis()) input.setAttribute('accept', GENIS_ATTR); }, 0);
     function yeniDosya(file) {
       if (!file) return;
       var uz = uzanti(file.name);
       // Kabul edilmeyen tür: uyarıyı denetleyici durumuna yazıyoruz; doğrudan DOM'a yazılınca sayfanın bir sonraki çizimi siliyordu.
-      if (KABUL.indexOf(uz) < 0 && !file.iplTasarim) {
+      if ((genis() ? KABUL_GENIS : KABUL).indexOf(uz) < 0 && !file.iplTasarim) {
         ctl.bilgi = null; ctl.asil = null; ctl.baski = null; ctl.bekliyor = null; ctl.bekleyen = null; ctl.ozelOnay = false;
-        ctl.hata = (uz ? '“.' + uz + '” dosyaları' : 'Bu dosya türü') + ' baskıya uygun değil. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF yükleyin. Word, PowerPoint, HEIC ve WEBP dosyalarını önce PDF ya da JPG olarak kaydedin.';
+        if (genis()) ctl.hata = (uz ? '“.' + uz + '” dosyaları' : 'Bu dosya türü') + ' baskıda kullanılamıyor. Tasarımınızı PDF ya da resim olarak yükleyin.';
+        else ctl.hata = (uz ? '“.' + uz + '” dosyaları' : 'Bu dosya türü') + ' baskıya uygun değil. PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF yükleyin. Word, PowerPoint, HEIC ve WEBP dosyalarını önce PDF ya da JPG olarak kaydedin.';
         o.ciz();
         return;
       }
@@ -581,7 +607,8 @@
       oku(file).then(function (b) {
         if (ctl.bekleyen !== bu) return;
         ctl.bilgi = b; ctl.bekliyor = null;
-        if (b.cevrilmis) ctl.baski = {blob: b.cevrilmis, ad: file.name.replace(/\.[^.]+$/, '') + '-baskiya-hazir.pdf', neden: 'EPS/AI dosyası PDF\'e çevrildi, yazılar eğriye çevrildi'};
+        if (b.cevrilmis && b.cevrilmisAd) ctl.baski = {blob: b.cevrilmis, ad: file.name.replace(/\.[^.]+$/, '') + b.cevrilmisAd, neden: b.uz.toUpperCase() + ' resmi baskı için ' + b.cevrilmisAd.slice(1).toUpperCase() + ' olarak kaydedildi'};
+        else if (b.cevrilmis) ctl.baski = {blob: b.cevrilmis, ad: file.name.replace(/\.[^.]+$/, '') + '-baskiya-hazir.pdf', neden: 'EPS/AI dosyası PDF\'e çevrildi, yazılar eğriye çevrildi'};
         o.ciz();
       });
     }
@@ -600,10 +627,14 @@
       d = d || ctl.durum(); if (!d) return '';
       return {bekle: ctl.bekliyor ? 'Dosyanız kontrol ediliyor, lütfen bekleyin.' : 'Önce ölçüyü yazın.', onay: 'Dosya uyarısını okuyup onay kutusunu işaretleyin.', arka: 'Arka planı silin ya da arka planıyla basılmasını onaylayın.', 'uygun-degil': 'Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp\'tan veya e-postayla ulaşın.'}[d.sonuc] || '';
     };
-    ctl.var = function () { return !!(ctl.bilgi || ctl.bekliyor); };
+    // Müşteri dosyayı ödemeden sonra gönderecekse (Karan Bey, 28 Ara 2026) dosya eksik sayılmaz; seçim siparis-wa.js'te
+    ctl.sonra = function () { return typeof window.IPLDosyaSonra === 'function' && window.IPLDosyaSonra(); };
+    ctl.var = function () { return ctl.sonra() || !!(ctl.bilgi || ctl.bekliyor); };
     ctl.durum = function () {
       if (ctl.bekliyor) return {sonuc: 'bekle', metin: ctl.bekliyor};
       if (!ctl.bilgi) return null;
+      // ölçüsü olmayan ürün (hazır levhada logo, çok parçalı sipariş): tür tanınır, kalan kontrolü biz yaparız
+      if (genis() && !o.olcu && !o.sabitMm && ctl.bilgi.grup !== 'ikili' && !ctl.bilgi.bosSvg) return {sonuc: 'uygun', metin: '✓ Dosyanız alındı. Baskıdan önce biz kontrol ederiz, bir sorun olursa sizi ararız.'};
       var x = o.olcu ? o.olcu() : {};
       var anahtar = (x.en || '') + 'x' + (x.boy || '');
       if (ctl.onayOlcu !== anahtar) { ctl.ozelOnay = false; if (ctl.bilgi.arkaOnay && !ctl.baski) ctl.bilgi.arkaOnay = false; ctl.onayOlcu = anahtar; } // ölçü değişince onay yenilenir
@@ -613,22 +644,35 @@
       return d;
     };
     // gönderilebilir: talep olarak gönderilebilir; odenebilir: hemen kartla ödenebilir
-    ctl.gonderilebilir = function (d) { d = d || ctl.durum(); return !!d && (d.sonuc === 'uygun' || d.sonuc === 'iki-secenek' || d.sonuc === 'yazi' || (d.sonuc === 'onay' && ctl.ozelOnay)); };
-    ctl.odenebilir = function (d) { d = d || ctl.durum(); return !!d && (d.sonuc === 'uygun' || (d.sonuc === 'onay' && ctl.ozelOnay)); };
+    ctl.gonderilebilir = function (d) { if (ctl.sonra()) return true; d = d || ctl.durum(); return !!d && !(genis() && kesimResim(d)) && (d.sonuc === 'uygun' || d.sonuc === 'iki-secenek' || d.sonuc === 'yazi' || (d.sonuc === 'onay' && (ctl.ozelOnay || tekOnay(d)))); };
+    ctl.odenebilir = function (d) { if (ctl.sonra()) return true; d = d || ctl.durum(); return !!d && (d.sonuc === 'uygun' || (genis() && !kesimResim(d) && (d.sonuc === 'iki-secenek' || d.sonuc === 'yazi')) || (d.sonuc === 'onay' && (ctl.ozelOnay || tekOnay(d)))); };
+    // Sepetli sayfada kalite/şekil uyarısı için ayrı kutu yok: müşteri uyarıyı okuyup formun sonundaki tek onay kutusunu işaretler
+    function tekOnay(d) { return !d.egri && genis(); }
+    // folyo kesimde resim dosyası kesilemez: çizim dosyası gerekir
+    function kesimResim(d) { return !!(o.kesim && d.sonuc === 'iki-secenek' && ctl.bilgi && (ctl.bilgi.grup === 'resim' || (ctl.bilgi.gorseller && ctl.bilgi.gorseller.length))); }
     ctl.html = function (d) {
+      if (ctl.sonra()) return '';
       d = d || ctl.durum();
       var b = ctl.bilgi, h = '';
       if (ctl.bekliyor) return bekleKutusu(ctl.bekliyor);
-      if (!b) return '';
+      if (!b) return ctl.hata ? '<div class="msg bad">' + esc(ctl.hata) + (sepetMi() ? ' ' + 'Dosyanızı ödemeden sonra da gönderebilirsiniz.' : '') + '</div>' : ''; // desteklenmeyen tür (HEIC, Word): uyarı görünsün
       var ayrinti = b.px ? b.px.w + ' × ' + b.px.h + ' px' : (b.mm ? Math.round(b.mm.w) + ' × ' + Math.round(b.mm.h) + ' mm' : (b.uz || '').toUpperCase());
       if (ctl.baski && ctl.baski.on) ayrinti += ' · ' + ctl.baski.on;
       h += '<div class="filecard">' + (b.url ? '<img alt="" src="' + esc(ctl.baski && ctl.baski.url ? ctl.baski.url : b.url) + '"' + (o.dtf ? ' style="background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/12px 12px"' : '') + '>' : '') + '<div><b style="font-weight:500">' + esc(b.ad) + '</b><div class="small" style="margin:0">' + esc(ayrinti) + '</div></div></div>';
       if (ctl.hata) h += '<div class="msg bad">' + esc(ctl.hata) + '</div>';
       if (!d) return h;
       var sinif = {uygun: 'ok', onay: 'warn', 'uygun-degil': 'bad', yazi: 'warn', 'iki-secenek': 'warn', bekle: 'warn', arka: 'warn'}[d.sonuc] || 'warn';
-      h += '<div class="msg ' + sinif + '">' + esc(d.metin) + '</div>';
+      var tek = d.sonuc === 'onay' && tekOnay(d);
+      h += '<div class="msg ' + sinif + '">' + esc(tek ? 'Dosyanız basılabilir, ama bir uyarımız var. ' + d.metin : d.metin) + '</div>';
       var wa = WA + encodeURIComponent('Merhaba, yüklediğim dosya hakkında yardım istiyorum.' + ' (' + (o.urunAd || '') + ', ' + b.ad + ')');
-      if (d.sonuc === 'uygun-degil') {
+      if (genis() && (kesimResim(d) || d.sonuc === 'uygun-degil')) {
+        h += '<p class="small" style="margin:8px 0 6px">' + esc(kesimResim(d) ? 'Çizim dosyanızı (PDF, AI, SVG, DXF ya da CDR) yükleyin. Yoksa dosyanızı birlikte hazırlayalım.' : 'Fotoğrafın ya da tasarımın küçültülmemiş, ilk hâlini yükleyin. Yoksa dosyanızı birlikte hazırlayalım.') + '</p><div class="ipl-dugmeler"><button type="button" class="btn ghost" data-ipl-dosya="yeni">Yeni dosya yükle</button>' +
+          (aiSecici() && !o.ek ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile sıfırdan yeni tasarım oluştur</button>' : '') + '<a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">Dosya hazırlatmak için WhatsApp\'tan yazın</a></div>';
+      } else if (genis() && d.sonuc === 'iki-secenek') {
+        h += '<p class="small" style="margin:8px 0 0">' + esc('Dosyanızı bu hâliyle gönderebilirsiniz. Baskıdan önce biz kontrol ederiz, bir sorun olursa sizi ararız.') + ' <button type="button" class="linkbtn" data-ipl-dosya="yeni">' + esc('Başka dosya yükle') + '</button></p>';
+      } else if (genis() && d.sonuc === 'yazi') {
+        h += '<div class="ipl-dugmeler"><button type="button" class="btn ghost" data-ipl-dosya="egri">Yazıları otomatik eğriye çevir</button></div><p class="small" style="margin:6px 0 0">' + esc('Dilerseniz bu hâliyle de gönderebilirsiniz. Baskıdan önce biz kontrol ederiz, bir sorun olursa sizi ararız.') + '</p>';
+      } else if (d.sonuc === 'uygun-degil') {
         h += '<p class="small" style="margin:8px 0 6px">Ne yapabilirsiniz?</p><div class="ipl-dugmeler">' +
           '<button type="button" class="btn ghost" data-ipl-dosya="yeni">Yeni dosya yükle</button>' +
           (aiSecici() && !o.ek ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile sıfırdan yeni tasarım oluştur</button>' : '') +
@@ -636,7 +680,8 @@
           '<a class="btn ghost" href="mailto:info@istanbulprintlab.com?subject=' + encodeURIComponent('Dosyam hakkında yardım') + '&body=' + encodeURIComponent('Merhaba, yüklediğim dosya hakkında yardım istiyorum.' + ' (' + (o.urunAd || '') + ', ' + b.ad + ')') + '">' + esc('E-postayla yardım al') + '</a></div>';
       } else if (d.sonuc === 'onay') {
         if (d.egri && b.url) h += '<p class="small" style="margin:6px 0 0"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc('Küçük resmi büyük göster') + '</a></p>';
-        h += '<label class="ipl-onay"><input type="checkbox" data-ipl-dosya="onay"' + (ctl.ozelOnay ? ' checked' : '') + '> <span>' + (d.egri ? 'Yazılarımı kontrol ettim, aynı görünüyor.' : 'Gördüm, bu hâliyle basılmasını onaylıyorum.') + '</span></label>' +
+        if (tek) h += '<p class="small" style="margin:6px 0 0">' + esc('Sizin için uygunsa devam edin; değilse') + ' <button type="button" class="linkbtn" data-ipl-dosya="yeni">' + esc('başka dosya yükleyin') + '</button>.</p>';
+        else h += '<label class="ipl-onay"><input type="checkbox" data-ipl-dosya="onay"' + (ctl.ozelOnay ? ' checked' : '') + '> <span>' + (d.egri ? 'Yazılarımı kontrol ettim, aynı görünüyor.' : 'Gördüm, bu hâliyle basılmasını onaylıyorum.') + '</span></label>' +
           '<p class="small" style="margin:6px 0 0">' + esc('Ya da dosyanızı düzeltip yeniden yükleyin.') + ' <button type="button" class="linkbtn" data-ipl-dosya="yeni">' + esc('Yeni dosya yükle') + '</button></p>';
       } else if (d.sonuc === 'yazi') {
         h += '<div class="ipl-dugmeler"><button type="button" class="btn" data-ipl-dosya="egri">Yazıları otomatik eğriye çevir</button></div>' +
@@ -727,8 +772,9 @@
     window.IPLDosyaNot = function () {
       var b = ctl.bilgi, d = ctl.durum(); if (!b || !d || b.tasarim) return '';
       if (b.arkaOnay && !ctl.baski) return 'Müşteri tasarımın arka planıyla (dikdörtgen) basılmasını seçti.';
-      if (d.sonuc === 'onay' && ctl.ozelOnay) return 'Dosya kontrolü uyarısı: ' + d.metin + ' — Müşteri bu hâliyle basılmasını onayladı.';
-      if (d.sonuc === 'iki-secenek') return 'Dosya otomatik kontrol edilemedi: ' + d.metin + ' — Kontrol edip ödeme bağlantısı gönderin.';
+      if (ctl.sonra()) return '';
+      if (d.sonuc === 'onay' && (ctl.ozelOnay || tekOnay(d))) return 'Dosya kontrolü uyarısı: ' + d.metin + ' — Müşteri bu hâliyle basılmasını onayladı.';
+      if (d.sonuc === 'iki-secenek') return 'Dosya otomatik kontrol edilemedi: ' + d.metin + (genis() ? ' — Baskıdan önce açıp kontrol edin; sorun varsa müşteriyi arayın.' : ' — Kontrol edip ödeme bağlantısı gönderin.');
       if (d.sonuc === 'yazi') return 'Dosyadaki yazılar eğriye çevrilmemiş; kontrol edin.';
       return '';
     };
@@ -784,7 +830,7 @@
       return new Blob(parcalar.concat(merkez, [e.buffer]), {type: 'application/zip'});
     });
   }
-  window.IPLDosya = {kur: kur, yaz: yaz, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, zipAkis: zipAkis, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
+  window.IPLDosya = {sepetMi: sepetMi, tutar: tutar, sepetNotu: sepetNotu, kur: kur, yaz: yaz, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, zipAkis: zipAkis, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
 })();
 
 // Yeni görünümü: uzun bilgi cümleleri (ör. GREENGUARD) küçük etiket kutusu yerine düz not olarak gösterilir.

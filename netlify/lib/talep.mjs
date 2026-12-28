@@ -160,19 +160,20 @@ const DOSYA_DURUMU = {
 };
 
 // Bildirim maili: telefonda ilk bakışta aranacak numara ve ürün görünsün diye en üstte
-export function mailMetni(k) {
-  const tel = telefonDuzelt(k.telefon), d = k.dosya || { durum: 'yok' };
+export function mailMetni(k, musteriTel) {
+  const tel = telefonDuzelt(k.telefon || musteriTel), d = k.dosya || { durum: 'yok' }; // sepetli siparişte telefon ödeme sayfasında alınır
+  const durum = k.dosyaSonra && (d.durum || 'yok') === 'yok' ? 'GELMEDİ — müşteri dosyayı ödemeden sonra göndermeyi seçti. Dosya gelince ayrı mail gelir; dosya gelmeden üretime başlamayın.' : DOSYA_DURUMU[d.durum || 'yok'];
   const waMetni = encodeURIComponent('Merhaba, istanbulprintlab.com üzerinden gönderdiğiniz ' + k.no + ' numaralı sipariş talebiniz hakkında yazıyoruz.');
   return [
     'Talep no: ' + k.no,
     'Zaman: ' + tarih(k.zaman),
-    'Telefon: +' + tel + (k.ad ? '  (' + k.ad + ')' : ''),
-    'Aramak için: tel:+' + tel,
-    'WhatsApp\'tan yazmak için: https://wa.me/' + tel + '?text=' + waMetni,
+    tel ? 'Telefon: +' + tel + (k.ad ? '  (' + k.ad + ')' : '') : 'Telefon: henüz yok (müşteri ödeme sayfasında yazar)',
+    tel ? 'Aramak için: tel:+' + tel : null,
+    tel ? 'WhatsApp\'tan yazmak için: https://wa.me/' + tel + '?text=' + waMetni : null,
     'Ürün: ' + k.urunAd,
     k.toplam ? 'Ön hesaplama toplamı: ' + k.toplam : null,
     '',
-    'DOSYA: ' + (d.ad ? d.ad + ' (' + MB(d.boyut) + ') — ' : '') + DOSYA_DURUMU[d.durum || 'yok'] + (d.link ? '\n' + d.link : ''),
+    'DOSYA: ' + (d.ad ? d.ad + ' (' + MB(d.boyut) + ') — ' : '') + durum + (d.link ? '\n' + d.link : ''),
     '',
     k.not ? 'Not: ' + k.not + '\n' : null,
     '— Müşterinin seçimleri —',

@@ -340,6 +340,6 @@ BASKI_REHBER = """<h2>Hangi baskı ne için?</h2>
 BASKI_SSS = [
     ('Fiyat nasıl hesaplanıyor?', 'Ürüne dokunun, ölçünüzü ve adedinizi yazın; fiyat anında ekranda çıkar. Fiyatlarımıza KDV dahildir.'),
     ('Dosyam yoksa ne yapacağım?', 'WhatsApp\'tan yazın, tasarımı birlikte hazırlayalım. Dosyanız varsa sipariş sırasında yüklersiniz, biz baskıdan önce kontrol ederiz.'),
-    ('Ne zaman elime geçer?', 'Standart baskı işleri dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir. Kadıköy\'deki atölyemizden de teslim alabilirsiniz.'),
+    ('Ne zaman elime geçer?', 'Standart baskı işleri dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir. Bazı ürünleri Kadıköy\'deki atölyemizden de teslim alabilirsiniz.'),
     ('Yurt dışına gönderiyor musunuz?', 'Evet. Bütün baskıları sağlam paketle dünyanın her yerine gönderiyoruz.'),
 ]

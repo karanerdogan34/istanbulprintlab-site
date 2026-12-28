@@ -15,7 +15,7 @@ export function adetHesapla(k, adet) {
   let r;
   try { r = motor.hesapla(fiyatlar, k.hesap.kod, girdi); } catch (_) { r = null; }
   if (!r || r.durum !== 'tamam') return { hata: (r && r.durum === 'teklif' && r.mesaj) || 'Bu adet için fiyat hesaplanamadı.' };
-  const tutar = Number(r.genelToplam || r.toplam);
+  const tutar = Number(r.urunToplam || r.toplam); // ürünün kendi tutarı; en az sipariş tutarı ve kargo sepet toplamında eklenir
   if (!(tutar >= 1) || tutar > 1000000) return { hata: 'Bu adet için bize WhatsApp\'tan yazın.' };
   return { girdi, tutar };
 }

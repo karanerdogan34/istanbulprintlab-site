@@ -144,6 +144,9 @@ def _ld(s):
 NOT = 'Fiyatlarımıza KDV <span class="ayrk">dahildir<span class="ayr" aria-hidden="true"></span></span> '
 
 
+NOT_KISA = 'KDV <span class="ayrk">dahil<span class="ayr" aria-hidden="true"></span></span> '  # sade ürün sayfası (gw_urun.py)
+
+
 def sayfa(html):
     if 'KDV' not in html:
         return html
@@ -154,7 +157,7 @@ def sayfa(html):
     html = html.replace('<div class="gwa-ray" id="gwa-ray1">', '<p class="gwa-kdv" style="margin:-12px 0 16px;font-size:14px;opacity:.75">Fiyatlarımıza KDV dahildir.</p><div class="gwa-ray" id="gwa-ray1">', 1)
     # koleksiyon sayfaları (Baskı, Hazır ürünler, Tüm ürünler): girişin altında bir kez
     html = re.sub(r'(<div class="kol-bas"><h1\b[^>]*>.*?</h1><p class="lead"[^>]*>.*?</p>)', r'\1<p class="kol-kdv" style="margin:8px 0 0;font-size:14px;opacity:.75">Fiyatlarımıza KDV dahildir.</p>', html, count=1, flags=re.S)
-    html = re.sub(r'(<p class="hs-fiyat">.*?<small\b[^>]*>)', lambda m: m.group(1) + NOT, html, count=1, flags=re.S)
+    html = re.sub(r'(<p class="hs-fiyat">.*?<small\b[^>]*>)', lambda m: m.group(1) + (NOT_KISA if 'id="gwu-css"' in html else NOT), html, count=1, flags=re.S)
     parcalar = re.split(r'(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>)', html, flags=re.S | re.I)
     for i, p in enumerate(parcalar):
         if i % 2 == 0:

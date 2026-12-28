@@ -116,7 +116,7 @@ function girdi(){ return {adet: $('adet').value}; }
 
 function ciz(){
   dosya = ctl ? ctl.ozet() : null;
-  var g = girdi(), r = IPLMotor.hesapla(F, KOD, g);
+  var g = girdi(), r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, g));
   $('adet').removeAttribute('aria-invalid');
   $('olcuErr').textContent = '';
   var h = '';
@@ -132,12 +132,12 @@ function ciz(){
     h += '<div class="line"><span>Roll-up ('+C.en+' × '+C.boy+' cm)</span><span>'+esc(g.adet)+' adet</span></div>';
     h += '<div class="line"><span>Baskı ve mekanizma ('+tlK(k.birim)+' / adet'+')</span><span>'+tlK(k.baski)+'</span></div>';
     if (k.asgariFarki > 0) h += '<div class="line"><span>En az sipariş tutarına tamamlama</span><span>'+tlK(k.asgariFarki)+'</span></div>';
-    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
+    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>'+(r.tekBasina!=null?'Ürün tutarı (KDV dahil)':'Toplam (KDV dahil)')+'</span><span>'+tl(r.toplam)+'</span></div>';
     if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
-  $('ozetIc').innerHTML = h;
+  $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
 
   var d = ctl.durum(), dh = ctl.html(d);
   IPLDosya.yaz($('dosyaSonuc'), dh);

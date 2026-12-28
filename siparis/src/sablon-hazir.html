@@ -32,7 +32,7 @@ __CSS__
    </section>
 
    <section class="step" id="renkAdimi">
-    <h2><span class="n">02</span><span id="renkBas">Renk</span></h2>
+    <h2><span class="n">02</span><span id="renkBas">Renk</span><span class="n sec" id="renkSec"></span></h2>
     <div class="opts" id="renkler"></div>
    </section>
 
@@ -145,6 +145,10 @@ if (OLCULER.length) {
   $('olculer').innerHTML = OLCULER.map(function(o,i){return '<label class="opt"><input type="radio" name="olcuSec" value="'+esc(o.kod)+'"'+(i===0?' checked':'')+'><b>'+esc(o.boy_ad||o.ad)+'</b><small>'+(o.boy_ad?esc(o.ad)+' · ':'')+(o.eskiBirim ? '<s>'+esc(P0(o.eskiBirim)).replace(' ₺','\u00a0₺')+'</s> ' : '')+esc(P0(o.birim)).replace(' ₺','\u00a0₺')+'</small></label>';}).join('');
 } else {  // tek ölçülü üründe ölçü adımı yok
   var ad1 = $('olculer').closest('.step'); if (ad1) ad1.style.display = 'none';
+  if (document.documentElement.classList.contains('gw') && C.olcu) { // sade sayfada tek ölçü de seçimlerin üstünde yazar
+    var oP = String(C.olcu).split(';')[0].split(/, | \(/), oK = /[×x]|Ø/.test(oP[0]) ? oP.slice(0, 1) : oP.filter(function(x){return /cm|\d ray/.test(x) && x.indexOf(')') < 0;}).slice(0, 3);
+    if (oK.length) { var oS = document.createElement('p'); oS.id = 'tekOlcu'; oS.innerHTML = '<b>Ölçü</b> '+esc(oK.join(', ')); $('f').insertBefore(oS, $('f').firstChild); }
+  }
 }
 // Üzerine baskı yapılmayan ürünlerde (kart tutucu, masa numarası, menü standı gibi) "Üzerinde ne
 // yazsın?" adımı gösterilmez; fiyatlar.json'da "icerik": false ile kapatılır.
@@ -158,11 +162,15 @@ if (!ICERIK) { var ad3 = $('icerikler').closest('.step'); if (ad3) ad3.style.dis
 // bazı renkler yalnız bir ölçüde var: ölçü değişince o ölçünün renkleri gösterilir, seçili renk varsa korunur
 var FOTO = __FOTOLAR__, ILK_RENK = (C.renkler||[])[FOTO.ilk] || ''; // açılışta kapak fotoğrafındaki renk seçilidir
 var _renkSon = null;
+var TON = {'Siyah':'#151515','Beyaz':'#FFFFFF','Adaçayı':'#A9B8A0','Pembe':'#EBC9C9','Mavi':'#7F9DB9','Mavi gri':'#8797A5','Pirinç':'#B9975B','Metalik gri':'#A5A9AC','Antrasit':'#3C4043','Ceviz':'#6B4630','Meşe':'#CDA878','Doğal ahşap':'#DDBE93'};
+function ton(r){ return (C.renk_ton && C.renk_ton[r]) || TON[r] || ''; }
 function renkCiz(){
   var o = OLCULER.filter(function(x){return x.kod===secili('olcuSec');})[0], L = (o && o.renkler) || C.renkler || [], a = L.join('|');
   if (a === _renkSon) return; _renkSon = a;
   var s = secili('renk') || ILK_RENK, n = L.indexOf(s) < 0 ? 0 : L.indexOf(s);
-  $('renkler').innerHTML = L.map(function(r,i){return '<label class="opt"><input type="radio" name="renk" value="'+esc(r)+'"'+(i===n?' checked':'')+'><b>'+(C.renk_ton && C.renk_ton[r] ? '<i aria-hidden="true" style="display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;border:1px solid rgba(0,0,0,.18);background:'+esc(C.renk_ton[r])+'"></i>' : '')+esc(r)+'</b></label>';}).join('');
+  var YUV = document.documentElement.classList.contains('gw') && L.every(ton); // sade sayfada renkler G&W'deki gibi yuvarlak düğme
+  $('renkler').classList.toggle('tonlar', YUV);
+  $('renkler').innerHTML = L.map(function(r,i){return '<label class="opt"'+(YUV?' title="'+esc(r)+'"':'')+'><input type="radio" name="renk" value="'+esc(r)+'"'+(i===n?' checked':'')+'><b>'+(YUV ? '<i class="ton" aria-hidden="true" style="background:'+esc(ton(r))+'"></i>' : C.renk_ton && C.renk_ton[r] ? '<i aria-hidden="true" style="display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-4px;border:1px solid rgba(0,0,0,.18);background:'+esc(C.renk_ton[r])+'"></i>' : '')+esc(r)+'</b></label>';}).join('');
 }
 // Renk (takvimde çerçeve) seçilince ürün sayfasındaki büyük fotoğraf o rengin ilk fotoğrafına geçer; o renkte fotoğraf yoksa değişmez.
 $('f').addEventListener('change', function(e){
@@ -183,17 +191,17 @@ function icVar(ne){ var e = icSec(); return !!(e && e.getAttribute('data-'+ne));
 function secili(ad){ var e = document.querySelector('input[name='+ad+']:checked'); return e ? e.value : ''; }
 function girdi(){ return {adet: $('adet').value, olcuSec: OLCULER.length ? secili('olcuSec') : '', renk: secili('renk'), icerik: secili('icerik'), yazi: icVar('yazi') ? $('yazi').value.trim() : '', ok: icVar('ok') ? secili('okyon') : ''}; }
 // içerik hazır mı: sembolde hemen, numara/yazıda yazı girilince, logoda dosya okununca
-function icerikHazir(g){ if (!ICERIK) return true; if (!g.icerik) return false; return (!icVar('yazi') || g.yazi.length>0) && (!icVar('ok') || !!g.ok) && (!icVar('dosya') || !!(ctl.bilgi && !ctl.bekliyor)); }
+function icerikHazir(g){ if (!ICERIK) return true; if (!g.icerik) return false; return (!icVar('yazi') || g.yazi.length>0) && (!icVar('ok') || !!g.ok) && (!icVar('dosya') || (IPLDosya.sepetMi() ? !ctl.bekliyor : !!(ctl.bilgi && !ctl.bekliyor))); }
 
 function ciz(){
   renkCiz();
-  var g = girdi(), r = IPLMotor.hesapla(F, KOD, g);
+  var g = girdi(), r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, g));
   var yz = icVar('yazi'), sk = icSec() && icSec().closest('label');
   $('yaziAlan').style.display = yz ? '' : 'none';
   if (yz) { $('yaziEtiket').textContent = sk.querySelector('.yz-et').textContent; $('yazi').placeholder = sk.querySelector('.yz-or').textContent; }
   $('okAlan').style.display = icVar('ok') ? '' : 'none';
   $('logoAlan').style.display = icVar('dosya') ? '' : 'none';
-  $('adet').removeAttribute('aria-invalid');
+  $('adet').removeAttribute('aria-invalid'); $('renkSec').textContent = g.renk || '';
   $('olcuErr').textContent = '';
   var h = '';
   if (r.durum==='hata') {
@@ -211,12 +219,12 @@ function ciz(){
     if (ic) h += '<div class="line"><span>Üzerinde</span><span>'+esc(ic.closest('label').querySelector('b').textContent + (yz && g.yazi ? ': '+g.yazi : '') + (g.ok ? ' · '+document.querySelector('input[name=okyon]:checked').closest('label').textContent.trim() : ''))+'</span></div>';
     h += '<div class="line"><span>Birim fiyat</span><span>'+tlK(k.birim)+'</span></div>';
     h += IPLMotor.kampanyaSatiri(r, tlK);
-    if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
+    if (!r.yurtdisi) h += '<div class="line big"><span>'+(r.tekBasina!=null?'Ürün tutarı (KDV dahil)':'Toplam (KDV dahil)')+'</span><span>'+tl(r.toplam)+'</span></div>';
     if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
-  $('ozetIc').innerHTML = h;
+  $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
   if (icVar('dosya')) IPLDosya.yaz($('dosyaSonuc'), ctl.html(ctl.durum()));
 
   var icOk = icerikHazir(g);
@@ -226,7 +234,7 @@ function ciz(){
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
   $('devamNot').style.display = r.durum==='teklif' ? 'none' : '';
-  var neden = r.durum!=='tamam' ? 'Adedi girin.' : (ICERIK && !g.icerik) ? 'Yukarıdaki seçeneklerden birini seçin.' : !icOk ? (icVar('dosya') && ctl.bekliyor ? 'Dosyanız kontrol ediliyor, lütfen bekleyin.' : icVar('dosya') && !ctl.bilgi ? 'Dosyanızı yükleyin.' : icVar('yazi') && !g.yazi ? 'Yazınızı yazın.' : 'Okun yönünü seçin.') : (!$('onay').checked ? 'Onay kutusunu işaretleyin.' : '');
+  var neden = r.durum!=='tamam' ? 'Adedi girin.' : (ICERIK && !g.icerik) ? 'Yukarıdaki seçeneklerden birini seçin.' : !icOk ? (icVar('dosya') && ctl.bekliyor ? 'Dosyanız kontrol ediliyor, lütfen bekleyin.' : icVar('dosya') && !ctl.bilgi && !IPLDosya.sepetMi() ? 'Dosyanızı yükleyin.' : icVar('yazi') && !g.yazi ? 'Yazınızı yazın.' : 'Okun yönünü seçin.') : (!$('onay').checked ? 'Onay kutusunu işaretleyin.' : '');
   $('devamNot').textContent = hazir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' : neden;
 }
 

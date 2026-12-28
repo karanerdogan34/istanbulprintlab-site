@@ -157,3 +157,78 @@ html:not(.hazir) #chips,html:not(.hazir) .layout,html:not(.hazir) section.info{v
 .btn[disabled],.btn:disabled{background:#CED2C8;border-color:#CED2C8;color:#5A6E5D}
 .opt,.panel .opt,.panel .opt:has(input:checked),.chip,.chip-btn,aside.sum,.panel aside.sum,.mbar,label.f input{background:var(--paper)}
 .panel .line.big,.line.kmp{color:var(--ink)}
+
+/* Sepetli ürün sayfası (28 Ara 2026): canlı fiyat, dosya zamanı, eksik alan */
+#canliFiyat{margin-top:14px;padding:12px 14px;background:#EEF1EA;border-left:3px solid #3E5843;font-size:15px;line-height:1.45}
+#canliFiyat b{font-size:21px;font-weight:700}
+#canliFiyat small{display:block;font-size:14px;color:var(--soft)}
+#dosyaZaman{margin-bottom:12px}
+.dosya-sonra .drop,.dosya-sonra #dosyaSonuc,.dosya-sonra #pdfSonuc,.dosya-sonra [data-sonuc]{display:none!important}
+.sepet-not{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+#dugmeOrt{position:relative}
+#eksikTik{position:absolute;inset:0;opacity:0;border:0;padding:0;cursor:pointer;display:none}
+#dugmeOrt .btn:disabled+#eksikTik{display:block}
+.eksik{outline:3px solid #B0272A!important;outline-offset:4px;border-radius:3px}
+#guvenSatiri{margin:12px 0 0;text-align:center;font-size:14px}
+/* Sade ürün sayfası (Karan Bey, 28 Ara 2026: G&W'deki basit düzen). Yalnız Türkçe, sepetli ürün sayfasında. */
+#renkSec{display:none}
+.sade .hero,.sade #chips{display:none!important}
+.sade .step{border-top:0;padding:0 0 22px}
+.sade .step h2{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.4;gap:6px;margin-bottom:8px}
+.sade .step h2 .n{display:none}
+.sade .step h2 #renkSec{display:inline;font-size:15px;font-weight:400;color:var(--ink)}
+.sade .opts{display:flex!important;flex-wrap:wrap;gap:8px}
+.sade .opt{flex:0 1 auto;min-height:44px;padding:9px 16px;justify-content:center;font-size:15px;line-height:1.35;background:transparent}
+.sade .opt small{font-size:13px}
+.sade #icerikler .opt small{display:none}
+.sade .tonlar{gap:10px}
+.sade .tonlar .opt{width:44px;height:44px;min-height:0;padding:4px;border-radius:50%;border-color:transparent;display:grid;place-items:center}
+.sade .tonlar .opt b{font-size:0;display:block;line-height:0}
+.sade .ton{display:block;width:34px;height:34px;border-radius:50%;border:1px solid rgba(62,88,67,.3)}
+.sade .tonlar .opt:has(input:checked){border-color:#3E5843;box-shadow:inset 0 0 0 1px #3E5843}
+.sade .hint{font-size:14px;margin-top:8px}
+.sade label.f{font-size:14px}.sade label.f input{height:46px;font-size:16px}
+.sade .fields .f:only-child{width:max-content}
+.sade #icerikler~#yaziAlan .f{width:auto}
+.sayac{display:flex;gap:8px}.sayac button{width:46px;height:46px;border:1px solid #ACB8AA;border-radius:3px;background:transparent;color:#3E5843;font:400 22px/1 Archivo,Arial,sans-serif;cursor:pointer}
+.sayac button:hover{border-color:#3E5843}.sayac button:focus-visible{outline:2px solid #3E5843;outline-offset:2px}
+.sayac input{width:58px!important;text-align:center;padding:0!important}
+.sade .drop{padding:20px 16px}
+.sade .chk{font-size:14px;line-height:1.5}
+.sade #s-onay{padding-bottom:14px}.sade #s-onay h2{display:none}
+.sade #s-parca h2{display:none}
+.sade #parcaEkle{margin:0;width:auto;min-height:0;padding:0;border:0;background:none;color:#3E5843;font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;display:inline}
+.sade #parcaEkle:hover{background:none;color:#2E4737}
+.bilgi{margin-top:8px;font-size:14px}.bilgi>summary{cursor:pointer;width:max-content;max-width:100%;color:#3E5843;text-decoration:underline;text-underline-offset:3px;list-style:none;padding:4px 0}
+.bilgi>summary::-webkit-details-marker{display:none}.bilgi>summary:focus-visible{outline:2px solid #3E5843;outline-offset:2px}
+.bilgi .hint,.bilgi .small{margin-top:4px}
+.bilgi.buyuk>summary{font-size:15px;padding:8px 0}
+.sade aside.sum{border:0;padding:0;margin:0;background:none}
+.sade aside.sum h3{display:none}
+.sade #ozet:not(.acik) #ozetIc .line:not(.big):not(.kmp){display:none}
+.sade .line.big{font-size:20px;font-weight:600;padding:4px 0}
+#ozetAc{border:0;background:none;padding:2px 0 6px;font:400 14px/1.4 Archivo,Arial,sans-serif;color:#3E5843;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sade:not(.ozet-teklif):has(#icerikler) #ozetIc{display:none}
+.ozet-teklif #ozetAc{display:none}
+.sade #yonNot{display:none!important}
+.sade.eksik-goster #yonNot,.sade.not-goster #yonNot{display:block!important}
+.sade:has(#icerikler) #ozet>#kargoNot{display:none!important}
+.sade #ozet>.bilgi{text-align:center}.sade #ozet>.bilgi>summary{margin:0 auto;font-size:13px}
+.sade .btn{margin-top:4px}
+.sade #dugmeOrt .btn:disabled{background:#3E5843;border-color:#3E5843;color:#fff}
+.sade #guvenSatiri{font-size:13px;margin-top:10px}
+#onayCumle{text-align:center;margin-top:4px}
+@media (max-width:600px){.sade .opt{padding:9px 13px}}
+.sade:has(#icerikler) .fields .f:has(.sayac)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sade:has(#icerikler) #olcuNot{display:none}
+.sade #ozetIc .ornek,.sade #ozetIc>p.small:only-child,.sade #ozetIc:has(.ornek)>p.small{display:none}
+.sade #ozetIc:not(:has(.line.big))+#ozetAc{display:none}
+.sade #s-parca:not(:has(.parca)) .bilgi{display:none}
+.sade .chip-btn{border:0;border-radius:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px}
+.sade .hizli{margin-top:8px}
+.sade .tpls,.sade .fonts{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:150px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.sade .tpls{grid-template-rows:auto auto}.sade .fonts{grid-template-rows:auto auto}
+.sade #ozet:not(.acik) #ozetIc:not(:has(.msg)){display:none}
+.sade .fields:has(>label:nth-child(2):last-child)>label:last-child{grid-column:auto}
+.sade .fields:has(>label:nth-child(2):last-child)>label{width:auto}
+#tekOlcu{margin:0 0 20px;font-size:15px}#tekOlcu b{font-weight:600}

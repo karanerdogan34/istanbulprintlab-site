@@ -44,7 +44,7 @@ __CSS__
 
    <section class="step">
     <h2><span class="n">02</span>Baskı dosyası</h2>
-    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff"><b>Dosyanızı seçin veya buraya sürükleyin</b><span class="small">Her dosya türü olur; dosyanız yüklenir yüklenmez kontrol edilir. Arka planı varsa sistem silebilir. Tek bir tasarımı yükleyin, adede göre çoğaltma bizde.</span></label>
+    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff"><b>Dosyanızı seçin veya buraya sürükleyin</b><span class="small">Her dosya türü olur; dosyanız yüklenince hemen kontrol edilir. Arka planı varsa sistem silebilir. Tek bir tasarımı yükleyin, adede göre çoğaltma bizde.</span></label>
     <div id="dosyaSonuc"></div>
    </section>
 
@@ -123,7 +123,7 @@ var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc
 // Örnek ölçü: alanlar boşken örneğin tutarı gösterilir, tek dokunuşla uygulanır
 var ORNEK = {en:'5',boy:'5',adet:'100'};
 function ornekMetni(){ return ORNEK.en+' × '+ORNEK.boy+' cm'+(ORNEK.adet?', '+ORNEK.adet+' adet':''); }
-function ornekFiyat(g){ var gg={}; for (var k in g) gg[k]=g[k]; for (var k2 in ORNEK) gg[k2]=ORNEK[k2]; try { var r = IPLMotor.hesapla(F, KOD, gg); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; } }
+function ornekFiyat(g){ var gg={}; for (var k in g) gg[k]=g[k]; for (var k2 in ORNEK) gg[k2]=ORNEK[k2]; try { var r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, gg), true); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; } }
 document.addEventListener('click', function(e){ if (e.target && e.target.closest && e.target.closest('[data-ornek]')) { e.preventDefault(); for (var k in ORNEK) $(k).value = ORNEK[k]; ciz(); try { $('en').scrollIntoView({block:'center'}); } catch(x){} } });
 function girdi(){ return {en: $('en').value, boy: $('boy').value, adet: $('adet').value}; }
 
@@ -151,7 +151,7 @@ function yerlesimCiz(r){
 
 function ciz(){
   dosya = ctl ? ctl.ozet() : null;
-  var g = girdi(), r = IPLMotor.hesapla(F, KOD, g);
+  var g = girdi(), r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, g));
   ['en','boy','adet'].forEach(function(a){$(a).removeAttribute('aria-invalid');});
   $('olcuErr').textContent = '';
   var dolu = g.en.trim()!=='' || g.boy.trim()!=='', h = '';
@@ -170,15 +170,15 @@ function ciz(){
     else { h += '<div class="line"><span>Rulo uzunluğu ('+k.ruloEn+' cm en)</span><span>'+metre(k.uzunluk)+'</span></div>';
       h += '<div class="line"><span>Baskı ('+tl0(k.birimMetre)+' / metre)</span><span>'+tlK(k.baski)+'</span></div>'; }
     if (k.asgariFarki > 0) h += '<div class="line"><span>En az sipariş tutarına tamamlama</span><span>'+tlK(k.asgariFarki)+'</span></div>';
-    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
+    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>'+(r.tekBasina!=null?'Ürün tutarı (KDV dahil)':'Toplam (KDV dahil)')+'</span><span>'+tl(r.toplam)+'</span></div>';
     if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
-    if (r.kargoAyrica) h += '<p class="small">Sipariş alanı '+r.kargoMaxM2+' m² sınırının üzerinde olduğu için ücretsiz kargo uygulanmaz; kargo ücreti alıcıya aittir. Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.</p>';
+    if (r.kargoAyrica) h += '<p class="small">Sipariş alanı '+r.kargoMaxM2+' m² sınırının üzerinde olduğu için ücretsiz kargo uygulanmaz; kargo ücreti alıcıya aittir.</p>';
     if (k.asgariFarki > 0) h += '<p class="small">En az sipariş tutarı '+PA()+'\'dir; siparişiniz bunun altındaysa aradaki fark eklenir.</p>';
     $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
-  $('ozetIc').innerHTML = h;
+  $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
   yerlesimCiz(r);
 
   var d = ctl.durum(), dh = ctl.html(d);

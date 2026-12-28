@@ -66,7 +66,7 @@ textarea.yazi:focus{outline:none;border-color:var(--ink)}
 
    <section class="step" id="s-dosya" style="display:none">
     <h2><span class="n">02</span>Kesim dosyası ve ölçü</h2>
-    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.ai,.eps,.svg,.dxf"><b>Kesim dosyanızı seçin veya buraya sürükleyin</b><span class="small">PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF. Dosyanız yüklenir yüklenmez kontrol edilir.</span></label>
+    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.ai,.eps,.svg,.dxf"><b>Kesim dosyanızı seçin veya buraya sürükleyin</b><span class="small">PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF. Dosyanız yüklenince hemen kontrol edilir.</span></label>
     <div id="dosyaSonuc"></div>
     <div class="fields" style="margin-top:14px">
      <label class="f">Toplam genişlik (cm)<input id="en" inputmode="decimal" autocomplete="off" placeholder="ör. 120"></label>
@@ -262,7 +262,7 @@ function ciz(){
     _olculdu = true;
   }
   $('harf').readOnly = _olculdu; $('harf').style.background = _olculdu ? '#F1EDE3' : '';
-  var g = girdi(), r = IPLMotor.hesapla(F, KOD, g), h = '';
+  var g = girdi(), r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, g)), h = '';
   ['en','boy','harf','harfYaz','adet'].forEach(function(a){$(a).removeAttribute('aria-invalid');});
   $('olcuErr').textContent=''; $('yazErr').textContent='';
   // dosya modunda büyük harf ölçülmüşse fiyat olması gerekenden düşük çıkar: müşteriyi uyar
@@ -309,16 +309,16 @@ function ciz(){
     h += '<div class="line"><span>Alan</span><span>'+k.m2.toLocaleString(SAYI_YEREL)+' m²</span></div>';
     h += '<div class="line"><span>Kesim + transfer ('+tl0(k.birimM2)+' / m²)</span><span>'+tlK(k.baski)+'</span></div>';
     if (k.asgariFarki>0) h += '<div class="line"><span>Asgari tutar farkı</span><span>'+tlK(k.asgariFarki)+'</span></div>';
-    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
+    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>'+(r.tekBasina!=null?'Ürün tutarı (KDV dahil)':'Toplam (KDV dahil)')+'</span><span>'+tl(r.toplam)+'</span></div>';
     if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
-    if (r.kargoAyrica) h += '<p class="small">Sipariş alanı '+r.kargoMaxM2+' m² sınırının üzerinde olduğu için ücretsiz kargo uygulanmaz; kargo ücreti alıcıya aittir. Dilerseniz Kadıköy\'deki atölyemizden teslim alabilirsiniz.</p>';
+    if (r.kargoAyrica) h += '<p class="small">Sipariş alanı '+r.kargoMaxM2+' m² sınırının üzerinde olduğu için ücretsiz kargo uygulanmaz; kargo ücreti alıcıya aittir.</p>';
     if (m==='dosya') h += '<p class="small">Fiyat girdiğiniz ölçülere göre hesaplandı; dosyanız bu ölçüde kesilir.</p>';
     h += '<p class="small">'+esc(k.kademe)+' fiyatı uygulandı. Alan, yazının toplam genişliği × yüksekliği üzerinden hesaplanır.'+(k.asgariFarki>0?' Asgari sipariş tutarı '+PA()+'\'dir.':'')+'</p>';
     $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
-  $('ozetIc').innerHTML = h;
+  $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
   var d = m==='dosya' ? ctl.durum() : null;
   if (m==='dosya') IPLDosya.yaz($('dosyaSonuc'), ctl.html(d));
   var hazir = r.durum==='tamam' && (m==='yaz' || ctl.gonderilebilir(d)) && $('onay').checked;

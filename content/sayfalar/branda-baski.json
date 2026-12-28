@@ -17,6 +17,21 @@
       "kucuk_aciklama": "Renev inşaat projesi için şantiye çevresi branda baskı"
     },
     {
+      "gorsel": "/img/is-branda-viaport-otopark.webp",
+      "aciklama": "Viaport Venezia otoparkı: duvar boyunca baskılı branda",
+      "kucuk_aciklama": "Otopark duvarında baskılı branda"
+    },
+    {
+      "gorsel": "/img/is-branda-istasyon24-montaj.webp",
+      "aciklama": "İstasyon24 projesi: baskılı brandanın montajı",
+      "kucuk_aciklama": "Baskılı branda montajı"
+    },
+    {
+      "gorsel": "/img/is-branda-birgen-cadde.webp",
+      "aciklama": "Birgen İnşaat: cadde kenarında şantiye brandası",
+      "kucuk_aciklama": "Cadde kenarında şantiye brandası"
+    },
+    {
       "gorsel": "/img/gercek-branda-birgen.webp",
       "aciklama": "Birgen İnşaat şantiye brandası, cadde görünümü",
       "kucuk_aciklama": "Birgen İnşaat şantiye çevirme branda uygulaması"

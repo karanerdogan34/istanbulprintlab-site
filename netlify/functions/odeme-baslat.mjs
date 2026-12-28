@@ -3,7 +3,7 @@
 import crypto from 'node:crypto';
 import { json } from '../lib/ortak.mjs';
 import { ayarlar, linkCoz, iframeBelirteci } from '../lib/paytr.mjs';
-import { linkOku, linkAtomik, denemeYaz } from '../lib/kayit.mjs';
+import { linkOku, linkAtomik, denemeYaz, sonDenemeBasarisiz } from '../lib/kayit.mjs';
 import { kurOku, dovizKurus, PARALAR } from '../lib/kur.mjs';
 
 const temiz = (s, n) => String(s || '').replace(/[<>\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -31,7 +31,9 @@ export default async (req) => {
     // Döviz seçenekleri (USD, EUR): günlük kurla hesaplanır, ödeme anında sunucuda yeniden hesaplanır. Kur alınamazsa yalnız TL.
     const kur = await kurOku().catch(() => null);
     const dovizler = kur ? Object.fromEntries(PARALAR.map((p) => [p, { kurus: dovizKurus(d.v.k, kur.satis[p]), kargoKurus: d.v.kg ? dovizKurus(d.v.kg, kur.satis[p]) : 0, kur: kur.satis[p] }])) : null;
-    return json({ siparisNo: d.v.n, aciklama: d.v.a, kurus: d.v.k, kargoKurus: d.v.kg || 0, nakliye: d.v.ny === 1, yurtdisi: d.v.yd === 1, maxTaksit: d.v.t, test: a.test === '1', dovizler, kurTarihi: kur ? kur.tarih : '' });
+    const sp = d.k.siparis || {};
+    const kalemler = (sp.gosterim || []).map((x) => ({ ad: x.ad, secim: x.secim, gorsel: x.gorsel, adet: x.adet, kurus: x.kurus, dosyaSonra: !!x.dosyaSonra }));
+    return json({ kalemler, asgariFarkKurus: sp.asgariFarkKurus || 0, siparisNo: d.v.n, aciklama: d.v.a, kurus: d.v.k, kargoKurus: d.v.kg || 0, nakliye: d.v.ny === 1, yurtdisi: d.v.yd === 1, maxTaksit: d.v.t, test: a.test === '1', dovizler, kurTarihi: kur ? kur.tarih : '' });
   }
 
   const kaynak = req.headers.get('origin');
@@ -42,11 +44,15 @@ export default async (req) => {
   if (d.hata) return d.hata;
   const { v, k } = d;
 
-  const ad = temiz(g.ad, 60), eposta = temiz(g.eposta, 100), telefon = temiz(g.telefon, 20).replace(/[^0-9+ ]/g, ''), adres = temiz(g.adres, 400);
+  const ad = temiz(g.ad, 60), eposta = temiz(g.eposta, 100), telefon = temiz(g.telefon, 20).replace(/[^0-9+ ]/g, '');
+  // Türkçe sayfada açık adres, ilçe ve il ayrı alanlardır; kayıtta tek satırda birleşir
+  const il = temiz(g.il, 40), ilce = temiz(g.ilce, 60), siparisNotu = temiz(g.not, 400);
+  const acikAdres = temiz(g.adres, 400), adres = [acikAdres, [ilce, il].filter(Boolean).join(' / ')].filter(Boolean).join(', ').slice(0, 400);
   if (ad.length < 3) return json({ message: 'Ad soyad yazın.' }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)) return json({ message: 'Geçerli bir e-posta adresi yazın.' }, 400);
   if (telefon.replace(/\D/g, '').length < 10) return json({ message: 'Telefon numaranızı yazın.' }, 400);
-  if (adres.length < 10) return json({ message: 'Fatura / teslimat adresinizi yazın.' }, 400);
+  if ('il' in g && (il.length < 2 || ilce.length < 2)) return json({ message: 'İl ve ilçe yazın.' }, 400);
+  if (acikAdres.length < 10) return json({ message: 'Fatura / teslimat adresinizi yazın.' }, 400);
   let fatura;
   if (g.faturaTuru === 'kurumsal') {
     fatura = { tur: 'kurumsal', unvan: temiz(g.unvan, 150), vergiDairesi: temiz(g.vergiDairesi, 60), vkn: temiz(g.vkn, 11).replace(/\D/g, '') };
@@ -77,9 +83,10 @@ export default async (req) => {
   // 1) Bağlantıyı atomik olarak bu denemeye ayır: başka bir pencere az önce ödeme başlattıysa ikinci ödeme penceresi açılmaz.
   let kilit;
   try {
+    const bitti = await sonDenemeBasarisiz(k) ? k.sonDeneme : null;
     kilit = await linkAtomik(v.i, (eski) => {
       if (eski.durum !== 'bekliyor') return null;
-      if (eski.sonDenemeZaman && Date.now() - Date.parse(eski.sonDenemeZaman) < KILIT_MS) return null;
+      if (eski.sonDenemeZaman && eski.sonDeneme !== bitti && Date.now() - Date.parse(eski.sonDenemeZaman) < KILIT_MS) return null;
       return { ...eski, sonDeneme: oid, sonDenemeZaman: simdi };
     });
   } catch (e) {
@@ -94,7 +101,7 @@ export default async (req) => {
   try {
     await denemeYaz(oid, {
       oid, linkId: v.i, siparisNo: v.n, aciklama: v.a, kurus: tutar, kargoKurus: kargo, para, ...(kurBilgi ? { kur: kurBilgi } : {}), durum: 'baslatildi', zaman: simdi, test: a.test === '1',
-      musteri: { ad, eposta, telefon, adres }, fatura,
+      musteri: { ad, eposta, telefon, adres, ...(siparisNotu ? { not: siparisNotu } : {}) }, fatura,
       sozlesme: { onay: true, zaman: simdi, ip, surum: SOZLESME_SURUMU, belgeler: ['/on-bilgilendirme-formu/', '/mesafeli-satis-sozlesmesi/', '/kvkk/'] },
     });
   } catch (e) {

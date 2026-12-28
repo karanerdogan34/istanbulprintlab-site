@@ -17,6 +17,16 @@
       "kucuk_aciklama": "Baydöner için AVM içi baskılı folyo kaplama"
     },
     {
+      "gorsel": "/img/is-folyo-aytemiz-kapi.webp",
+      "aciklama": "Aytemiz istasyonu: kapılara baskılı folyo kaplama",
+      "kucuk_aciklama": "Kapıya uygulanmış baskılı folyo"
+    },
+    {
+      "gorsel": "/img/is-folyo-aytemiz-kabin.webp",
+      "aciklama": "Aytemiz istasyonu: kabin duvarlarına baskılı folyo kaplama",
+      "kucuk_aciklama": "Kabin duvarına uygulanmış baskılı folyo"
+    },
+    {
       "gorsel": "/img/gercek-folyo-avm-cephe.webp",
       "aciklama": "AVM cephesinde büyük ölçü vinil uygulama",
       "kucuk_aciklama": "AVM cam cephesine baskılı folyo uygulaması"

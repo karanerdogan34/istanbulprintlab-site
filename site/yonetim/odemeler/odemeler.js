@@ -32,6 +32,7 @@
       var mu = d.musteri || {}, f = d.fatura || {};
       k.appendChild(el('div', mu.ad + ' · ' + mu.telefon + ' · ' + mu.eposta, 'font-size:14px;margin-top:8px'));
       k.appendChild(el('div', 'Adres: ' + mu.adres, 'font-size:14px'));
+      if (mu.not) k.appendChild(el('div', 'Müşterinin notu: ' + mu.not, 'font-size:14px;font-weight:600'));
       k.appendChild(el('div', f.tur === 'kurumsal' ? 'Kurumsal fatura: ' + f.unvan + ' · ' + f.vergiDairesi + ' VD · VKN ' + f.vkn : 'Bireysel fatura' + (f.tckn ? ' · TCKN ' + f.tckn : ''), 'font-size:14px;font-weight:600'));
       if (d.sonuc && d.sonuc.not) k.appendChild(el('div', 'DİKKAT: ' + d.sonuc.not + ' — PayTR panelinden kontrol edin.', 'font-size:13px;color:#B61D0F'));
       else if (d.sonuc && d.sonuc.tutarUyumlu === false) k.appendChild(el('div', 'DİKKAT: Ödenen tutar sipariş tutarından düşük görünüyor — PayTR panelinden kontrol edin.', 'font-size:13px;color:#B61D0F'));

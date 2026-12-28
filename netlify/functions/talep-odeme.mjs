@@ -24,7 +24,7 @@ export function tutarHesapla(k) {
   const toplam = Number(r.genelToplam || r.toplam), kargo = Number(r.kargoUcret || 0);
   if (!(toplam >= 1) || toplam > 1000000) return { neden: 'hesap' };
   // araKurus/kdvKurus yalnız gösterim içindir (sepette KDV ayrı satır); ödenen tutar her zaman kurus
-  return { kurus: Math.round(toplam * 100), araKurus: Math.round(Number(r.araToplam || 0) * 100), kdvKurus: Math.round(Number(r.kdv || 0) * 100), kargoKurus: Math.round(kargo * 100), nakliye: !!r.kargoYok, yurtdisi: !!r.kargoYurtdisi, kargoAyrica: !!r.kargoAyrica, aciklama: String(k.urunAd || 'Baskı siparişi').slice(0, 100) };
+  return { kurus: Math.round(toplam * 100), urunKurus: Math.round(Number(r.urunToplam || r.toplam) * 100), urunAra: Number(r.urunAra || 0), urunKdvKurus: Math.round(Number(r.urunKdv || 0) * 100), asgariYok: !!r.asgariYok, araKurus: Math.round(Number(r.araToplam || 0) * 100), kdvKurus: Math.round(Number(r.kdv || 0) * 100), kargoKurus: Math.round(kargo * 100), nakliye: !!r.kargoYok, yurtdisi: !!r.kargoYurtdisi, kargoAyrica: !!r.kargoAyrica, aciklama: String(k.urunAd || 'Baskı siparişi').slice(0, 100) };
 }
 
 // Müşteri "size dönüş yapacağız" mesajını gördüyse talep sessiz kalmamalı: işaretle ve ilk maili gönder
@@ -55,7 +55,7 @@ export default async (req) => {
   }
 
   const dosyaGerekli = !((DOSYASIZ.has(k.hesap && k.hesap.kod) || ((fiyatlar.urunler[k.hesap && k.hesap.kod] || {}).tur === 'hazir')) && k.hesap.girdi && !k.dosya.ad); // hazır üründe logo isteğe bağlı
-  if (dosyaGerekli && (!k.dosya || k.dosya.durum !== 'tamam')) return json({ message: 'Dosyanız henüz tam yüklenmedi. Yükleme bitince ödeme düğmesi açılır.', bekle: true }, 409);
+  if (dosyaGerekli && !(k.dosyaSonra && (k.dosya || {}).durum === 'yok') && (!k.dosya || k.dosya.durum !== 'tamam')) return json({ message: 'Dosyanız henüz tam yüklenmedi. Yükleme bitince ödeme düğmesi açılır.', bekle: true }, 409);
 
   const t = tutarHesapla(k);
   if (!t.kurus) {
@@ -92,7 +92,7 @@ export default async (req) => {
   if (t.nakliye) veri.ny = 1; // kargoyla gönderilmeyen ürün (foreks, fotoblok): ödeme sayfasında teslimat uyarısı gösterilir
   // Ödemeye esas sipariş kaydı (sonradan değişmez): ürün, seçimler, tutar, kargo ve Drive'daki dosya kimliği
   await linkYaz(id, { ...veri, durum: 'bekliyor', olusturma: new Date().toISOString(), test: a.test === '1', kaynak: 'hesaplayici',
-    siparis: { talep: no, urun: k.hesap.kod, girdi: k.hesap.girdi, dosyaId: (k.dosya && k.dosya.id) || null, dosyaAd: (k.dosya && k.dosya.ad) || null, telefon: k.telefon } });
+    siparis: { gosterim: [{ talep: no, ad: k.urunAd, secim: (k.secim || []).filter((s) => !/^(Adet|Quantity)\b/i.test(s)), gorsel: k.gorsel || '', adet: String(k.hesap.girdi.adet || '1'), kurus: t.kurus - (t.kargoKurus || 0), dosyaSonra: !!k.dosyaSonra }], talep: no, urun: k.hesap.kod, girdi: k.hesap.girdi, dosyaId: (k.dosya && k.dosya.id) || null, dosyaAd: (k.dosya && k.dosya.ad) || null, telefon: k.telefon } });
   const link = SITE + '/odeme/?l=' + linkImzala(a, veri);
   await talepGuncelle(no, (e) => ({ ...e, odeme: { linkId: id, link, kurus: t.kurus, zaman: new Date().toISOString() } })).catch((e) => console.error('Talebe ödeme bağlantısı yazılamadı:', no, e && e.message));
   return json({ link, kurus: t.kurus });

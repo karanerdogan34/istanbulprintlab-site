@@ -451,7 +451,7 @@ function ciz(){
     if (tasan && doluMu()) eksik.push('kırmızı görünen yazılar kesim payına taşıyor; metni kısaltın veya başka bir şablon seçin');
     $('sErr').textContent = (eksik.length && doluMu()) ? 'Eksik veya hatalı: '+eksik.join(', ')+'.' : '';
   }
-  var r = IPLMotor.hesapla(F, KOD, g), k = r.kalemler, h = '';
+  var r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, g)), k = r.kalemler, h = '';
   h += '<div class="line"><span>Davetiye</span><span style="font-family:inherit">13 × 18 cm, '+k.paket+' adet, '+(yon==='cift'?'çift yön':'tek yön')+'</span></div>';
   var sel = document.querySelector('input[name=selefon]:checked').value==='parlak' ? 'parlak' : 'mat';
   h += '<div class="line"><span>Kağıt</span><span style="font-family:inherit">350 gr mat kuşe, '+(sel==='parlak' ? 'parlak selefon' : 'mat selefon')+'</span></div>';
@@ -461,11 +461,11 @@ function ciz(){
     if (yon==='cift' && dz.konum) kk.push(['QR bağlantısı',dz.konum]);
     var kh = kk.filter(function(x){return x[1];}).map(function(x){ return '<div class="line"><span>'+x[0]+'</span><span style="font-family:inherit;text-align:right;word-break:break-word;max-width:62%">'+esc(x[1])+'</span></div>'; }).join('');
     if (kh) h += '<div class="small" style="margin:12px 0 4px">Yazım kontrolü</div>'+kh; }
-  h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
+  h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>'+(r.tekBasina!=null?'Ürün tutarı (KDV dahil)':'Toplam (KDV dahil)')+'</span><span>'+tl(r.toplam)+'</span></div>';
   if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; }
   h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';
-  $('ozetIc').innerHTML = h; $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
+  $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl); $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   var dd = m==='sablon' ? null : ctl.durum();
   pdfAd = ctl.var() ? (ctl.bilgi ? ctl.bilgi.ad : '…') : null;
   IPLDosya.yaz($('pdfSonuc'), m==='sablon' ? '' : ctl.html(dd));

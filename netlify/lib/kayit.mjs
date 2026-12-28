@@ -34,6 +34,8 @@ export async function linkAtomik(id, guncelle) {
   return { tamam: !!(r && r.modified), kayit: yeni };
 }
 export const denemeOku = (oid) => depo().get('deneme/' + oid, { type: 'json' });
+// Bağlantının son ödeme denemesi başarısız bittiyse müşteri 2 dakika beklemeden yeniden deneyebilir
+export const sonDenemeBasarisiz = async (l) => { if (!l || !l.sonDeneme) return false; const d = await denemeOku(l.sonDeneme).catch(() => null); return !!d && d.durum === 'basarisiz'; };
 export const denemeYaz = (oid, v) => depo().setJSON('deneme/' + oid, v);
 // Deneme kaydını atomik günceller (aynı ödeme sonucu farklı kaynaklardan eş zamanlı gelirse bir kez işlenir).
 // guncelle(eski) → (async) yeni kayıt ya da null (vazgeç). Dönüş: { tamam, kayit }.

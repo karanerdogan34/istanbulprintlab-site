@@ -86,7 +86,7 @@
     tumP.forEach(function (p) { m2 += p.en * p.boy / 10000 * p.adet; topAdet += p.adet; });
     var baski = yuvarla(m2 * malz.m2);
     var cerOn = cer ? yuvarla(cer.fiyat * adet) : 0; // çerçeveli posterde asgari tutar, baskı + çerçeve toplamına bakar
-    var tamamlama = (baski + cerOn) < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski - cerOn) : 0;
+    var tamamlama = 0; // en az tutar tek yerden: asgariUygula
     var lamBedel = (cfg.laminasyon && lam !== 'yok') ? yuvarla(m2 * malz.m2 * (cfg.laminasyon.carpan - 1)) : 0;
     var kgAdet = 0, kgBedel = 0;
     if (cfg.kusgozu) {
@@ -171,7 +171,7 @@
     if (!kademe) return {durum: 'teklif', mesaj: cfg.kademeler[cfg.kademeler.length - 1].min_harf + ' cm\'den küçük harfler için sitede hazır fiyat yok; bize yazın, size özel fiyat verelim.', uyarilar: []};
     var m2 = en * boy / 10000 * adet;
     var baski = yuvarla(m2 * kademe.m2);
-    var tamamlama = baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0;
+    var tamamlama = 0; // en az tutar tek yerden: asgariUygula
     var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani);
     return {
       durum: 'tamam', uyarilar: [],
@@ -190,7 +190,7 @@
     var kopya = sayi(g.kopya || 1);
     if (!(kopya >= 1) || Math.floor(kopya) !== kopya) return {durum: 'hata', hatalar: [{alan: 'kopya', mesaj: 'Farklı isim/tasarım sayısı 1 veya daha büyük olmalı.'}]};
     var birim = satir[yon], baski = yuvarla(birim * kopya);
-    var tamamlama = baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0;
+    var tamamlama = 0; // en az tutar tek yerden: asgariUygula
     var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani);
     return {durum: 'tamam', uyarilar: [],
       kalemler: {paket: satir.adet, yon: yon, birim: birim, kopya: kopya, baski: baski, asgariFarki: tamamlama, adetBasi: yuvarla(birim / satir.adet)},
@@ -212,7 +212,7 @@
     }
     var baski = yuvarla(birim * adet);
     if (!(birim > 0)) return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Fiyat tanımlı değil.'}]};
-    var tamamlama = !cfg.asgari_yok && baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0; // asgari_yok: takvim tek adet satılır (Karan Bey, 1 Ara 2026)
+    var tamamlama = 0; // en az tutar tek yerden: asgariUygula
     var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani);
     return {durum: 'tamam', uyarilar: [], secimKargoYok: !!(sec && sec.kargo_yok),
       kalemler: {adet: adet, birim: birim, baski: baski, asgariFarki: tamamlama},
@@ -248,7 +248,7 @@
       });
       if (!en2) return {durum: 'teklif', mesaj: 'Sıcak DTF\'de tek parça en fazla ' + T.en + ' × ' + T.boy + ' cm olabilir. Daha büyük tasarımlar için bize yazın, size özel fiyat verelim.', uyarilar: []};
       var tabaka = Math.ceil(adet / en2.kap);
-      var bs = yuvarla(tabaka * T.fiyat), tm = bs < genel.asgari_baski ? yuvarla(genel.asgari_baski - bs) : 0;
+      var bs = yuvarla(tabaka * T.fiyat), tm = 0;
       var at = yuvarla(bs + tm), kd = yuvarla(at * genel.kdv_orani);
       return {durum: 'tamam', uyarilar: [],
         kalemler: {tabaka: tabaka, tabakaEn: T.en, tabakaBoy: T.boy, birimTabaka: T.fiyat, kapasite: en2.kap, sutun: en2.sutun, sira: en2.sira, dondu: en2.dondu, pw: en2.pw, ph: en2.ph, baski: bs, asgariFarki: tm},
@@ -260,7 +260,7 @@
     var uzunluk = Math.ceil(y.uzunluk - 1e-9); // tam santimetreye yukarı
     if (uzunluk > genel.tek_parca_max_boy) return {durum: 'teklif', mesaj: 'Bu sipariş ' + (uzunluk / 100).toLocaleString('tr-TR') + ' metre rulo gerektiriyor. Tek seferde en fazla ' + (genel.tek_parca_max_boy / 100) + ' metre basılabilir; daha uzun işler için bize yazın, size özel fiyat verelim.', uyarilar: []};
     var baski = yuvarla(uzunluk / 100 * cfg.metre_fiyat);
-    var tamamlama = baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0;
+    var tamamlama = 0; // en az tutar tek yerden: asgariUygula
     var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani);
     return {durum: 'tamam', uyarilar: [],
       kalemler: {uzunluk: uzunluk, ruloEn: cfg.rulo_en, birimMetre: cfg.metre_fiyat, sutun: y.sutun, sira: y.sira, dondu: y.dondu, pw: y.pw, ph: y.ph, baski: baski, asgariFarki: tamamlama},
@@ -301,12 +301,35 @@
       m2 += pm2; serit += s;
     }
     var baski = yuvarla(m2 * malz.m2);
-    var tamamlama = baski < genel.asgari_baski ? yuvarla(genel.asgari_baski - baski) : 0;
+    var tamamlama = 0; // en az tutar tek yerden: asgariUygula
     var araToplam = yuvarla(baski + tamamlama), kdv = yuvarla(araToplam * genel.kdv_orani), ilk = parcalar[0];
     return {durum: 'tamam', uyarilar: [],
       kalemler: {m2: yuvarla(m2), birimM2: malz.m2, uretimEn: ilk.uretimEn, uretimBoy: ilk.uretimBoy, serit: serit, seritEn: ilk.seritEn, baski: baski, asgariFarki: tamamlama, parcalar: parcalar},
       araToplam: araToplam, kdv: kdv, toplam: yuvarla(araToplam + kdv),
       kargoUcretsiz: !cfg.kargo_hep_alici && araToplam >= genel.kargo_ucretsiz_esik && !(m2 > genel.kargo_max_m2), kargoAyrica: !cfg.kargo_hep_alici && m2 > genel.kargo_max_m2, kargoMaxM2: genel.kargo_max_m2};
+  }
+
+  // En az sipariş tutarı (Karan Bey, 28 Ara 2026): laminasyon, kuşgözü ve çerçeve DAHİL ürün toplamına bakar; ürün ürün değil SİPARİŞİN toplamına
+  // bir kez uygulanır. hesapla() tek ürünlük siparişin tutarını verir; sepette ürünlerin kendi tutarları (urunAra) toplanıp sunucuda (sepet-odeme) tamamlanır.
+  function asgariUygula(cfg, genel, r) {
+    if (!r || r.durum !== 'tamam') return r;
+    r.urunAra = r.araToplam; r.urunKdv = yuvarla(r.araToplam * genel.kdv_orani); r.urunToplam = yuvarla(r.urunAra + r.urunKdv);
+    r.asgariToplam = yuvarla(genel.asgari_baski * (1 + genel.kdv_orani)); r.kargoEsik = genel.kargo_ucretsiz_esik;
+    r.asgariYok = !!cfg.asgari_yok; // takvim tek adet satılır (Karan Bey, 1 Ara 2026)
+    var fark = !cfg.asgari_yok && r.araToplam < genel.asgari_baski ? yuvarla(genel.asgari_baski - r.araToplam) : 0;
+    r.kalemler.asgariFarki = fark;
+    r.araToplam = yuvarla(r.araToplam + fark); r.kdv = yuvarla(r.araToplam * genel.kdv_orani); r.toplam = yuvarla(r.araToplam + r.kdv);
+    return r;
+  }
+  // Sepetli ürün formunda gösterilen hâl: ürünün kendi tutarı (en az tutar ve kargo sepette eklenir). tekBasina: yalnız bu ürün alınırsa ödenecek tutar.
+  function urunHali(r) {
+    if (!r || r.durum !== 'tamam' || r.yurtdisi || typeof r.urunAra !== 'number') return r;
+    var y = {}, a; for (a in r) y[a] = r[a];
+    y.kalemler = {}; for (a in r.kalemler) y.kalemler[a] = r.kalemler[a];
+    y.tekBasina = r.genelToplam; y.tekAsgari = r.kalemler.asgariFarki > 0; y.tekKargo = r.kargoUcret || 0;
+    y.kalemler.asgariFarki = 0; y.araToplam = r.urunAra; y.kdv = r.urunKdv; y.toplam = r.urunToplam; y.kargoUcret = 0; y.genelToplam = r.urunToplam;
+    if (r.kampanya) { y.kampanya = {}; for (a in r.kampanya) y.kampanya[a] = r.kampanya[a]; y.kampanya.eskiAraToplam = r.kampanya.eskiUrunAra; y.kampanya.indirim = yuvarla(r.kampanya.eskiUrunAra - r.urunAra); }
+    return y;
   }
 
   // Kargo kuralı (tek yerden): KDV dahil toplam eşiğin altındaysa sabit kargo ücreti, eşik ve üzerinde ücretsiz.
@@ -357,7 +380,7 @@
     var r = hesapla1(fiyatlar, urunKod, girdi, indirimli(cfg0, k.oran, fiyatlar.genel.kdv_orani));
     if (r && r.durum === 'tamam') {
       var r0 = hesapla1(fiyatlar, urunKod, girdi, cfg0);
-      if (r0 && r0.durum === 'tamam' && r0.araToplam > r.araToplam) r.kampanya = {oran: k.oran, baslangic: k.baslangic, bitis: k.bitis, eskiAraToplam: r0.araToplam, indirim: yuvarla(r0.araToplam - r.araToplam)};
+      if (r0 && r0.durum === 'tamam' && r0.urunAra > r.urunAra) r.kampanya = {oran: k.oran, baslangic: k.baslangic, bitis: k.bitis, eskiAraToplam: r0.araToplam, indirim: yuvarla(r0.araToplam - r.araToplam), eskiUrunAra: r0.urunAra};
     }
     return r;
   }
@@ -387,6 +410,7 @@
     else if (cfg.tur === 'sabit') r = sabitHesapla(cfg, G, girdi);
     else if (cfg.tur === 'hazir') r = sabitHesapla(cfg, G, girdi); // hazır ürünler (yönlendirme levhası, bayrak tabela): adet × birim fiyat
     else return {durum: 'hata', hatalar: [{alan: 'urun', mesaj: 'Bu ürün türü henüz tanımlı değil.'}]};
+    r = asgariUygula(cfg, G, r);
     if (girdi && girdi.yurtdisi && !cfg.yalniz_tr && r && r.durum === 'tamam') return yurtdisiUygula(G, r);
     return kargoUygula(cfg, G, r);
   }
@@ -405,6 +429,7 @@
 
   function kargoYazi(r) {
     if (r.kargoYurtdisi) return 'Fiyata dahil değil · yurt dışı kargo ücreti ayrıca bildirilir';
+    if (r.tekKargo > 0) return 'Sepette eklenir';
     if (r.kargoYok) return 'Kargoyla gönderilmez · atölyeden ücretsiz teslim veya nakliye (bedeli önceden bildirilir)';
     if (r.kargoUcretsiz) return 'Ücretsiz';
     if (r.kargoAyrica) return 'Ayrıca bildirilir';
@@ -412,6 +437,6 @@
     return 'Alıcı ödemeli';
   }
 
-  var M = {hesapla: hesapla, dosyaKontrol: dosyaKontrol, sayi: sayi, kargoYazi: kargoYazi, kampanyaAktif: kampanyaAktif, indirimli: indirimli, kampanyaSatiri: kampanyaSatiri, bugun: bugun};
+  var M = {hesapla: hesapla, urunHali: urunHali, dosyaKontrol: dosyaKontrol, sayi: sayi, kargoYazi: kargoYazi, kampanyaAktif: kampanyaAktif, indirimli: indirimli, kampanyaSatiri: kampanyaSatiri, bugun: bugun};
   if (typeof module === 'object' && module.exports) module.exports = M; else kok.IPLMotor = M;
 })(typeof self !== 'undefined' ? self : this);
