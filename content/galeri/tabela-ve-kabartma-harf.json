@@ -33,15 +33,11 @@
       "aciklama": "Antre Gourmet amblem uygulaması"
     },
     {
-      "gorsel": "/img/antre-3.webp",
+      "gorsel": "/img/antre-3-dik.webp",
       "aciklama": "Kabartma harf detayı"
     },
     {
-      "gorsel": "/img/antre-4.webp",
-      "aciklama": "Kabartma harf üretim aşaması"
-    },
-    {
-      "gorsel": "/img/antre-5.webp",
+      "gorsel": "/img/antre-5-dik.webp",
       "aciklama": "Antre Gourmet cephe detayı"
     },
     {
@@ -59,10 +55,6 @@
     {
       "gorsel": "/img/proje-melez-isikli.webp",
       "aciklama": "Melez Tea: lazer kesim metal ışıklı tabela"
-    },
-    {
-      "gorsel": "/img/proje-melez-cephe.webp",
-      "aciklama": "Melez Tea: kafe girişinde yuvarlak tabela"
     },
     {
       "gorsel": "/img/proje-colakoglu.webp",
@@ -99,10 +91,6 @@
     {
       "gorsel": "/img/proje-umraniye-belediyesi.webp",
       "aciklama": "Ümraniye Belediyesi: bina cephesinde kutu harf"
-    },
-    {
-      "gorsel": "/img/proje-umraniye-totem.webp",
-      "aciklama": "Ümraniye Belediyesi: giriş totemi"
     },
     {
       "gorsel": "/img/proje-istikbal.webp",
