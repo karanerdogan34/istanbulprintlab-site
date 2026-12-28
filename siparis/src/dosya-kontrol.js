@@ -666,7 +666,7 @@
       h += '<div class="msg ' + sinif + '">' + esc(tek ? 'Dosyanız basılabilir, ama bir uyarımız var. ' + d.metin : d.metin) + '</div>';
       var wa = WA + encodeURIComponent('Merhaba, yüklediğim dosya hakkında yardım istiyorum.' + ' (' + (o.urunAd || '') + ', ' + b.ad + ')');
       if (genis() && (kesimResim(d) || d.sonuc === 'uygun-degil')) {
-        h += '<p class="small" style="margin:8px 0 6px">' + esc(kesimResim(d) ? 'Çizim dosyanızı (PDF, AI, SVG, DXF ya da CDR) yükleyin. Yoksa dosyanızı birlikte hazırlayalım.' : 'Daha büyük ya da daha net bir dosya yükleyin. Yoksa dosyanızı birlikte hazırlayalım.') + '</p><div class="ipl-dugmeler"><button type="button" class="btn ghost" data-ipl-dosya="yeni">Yeni dosya yükle</button>' +
+        h += '<p class="small" style="margin:8px 0 6px">' + esc(kesimResim(d) ? 'Çizim dosyanızı (PDF, AI, SVG, DXF ya da CDR) yükleyin. Yoksa dosyanızı birlikte hazırlayalım.' : 'Fotoğrafın ya da tasarımın küçültülmemiş, ilk hâlini yükleyin. Yoksa dosyanızı birlikte hazırlayalım.') + '</p><div class="ipl-dugmeler"><button type="button" class="btn ghost" data-ipl-dosya="yeni">Yeni dosya yükle</button>' +
           (aiSecici() && !o.ek ? '<button type="button" class="btn ghost" data-ipl-dosya="ai">Yapay zekâ ile sıfırdan yeni tasarım oluştur</button>' : '') + '<a class="btn ghost" href="' + wa + '" target="_blank" rel="noopener">Dosya hazırlatmak için WhatsApp\'tan yazın</a></div>';
       } else if (genis() && d.sonuc === 'iki-secenek') {
         h += '<p class="small" style="margin:8px 0 0">' + esc('Dosyanızı bu hâliyle gönderebilirsiniz. Baskıdan önce biz kontrol ederiz, bir sorun olursa sizi ararız.') + ' <button type="button" class="linkbtn" data-ipl-dosya="yeni">' + esc('Başka dosya yükle') + '</button></p>';

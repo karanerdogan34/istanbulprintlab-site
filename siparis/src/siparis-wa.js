@@ -124,7 +124,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var ilkDosya = HAZIR ? null : document.querySelector('#drop');
     if (ilkDosya) {
       var dz = document.createElement('div'); dz.id = 'dosyaZaman'; dz.className = 'opts';
-      dz.innerHTML = '<label class="opt"><input type="radio" name="dosyaZaman" value="simdi" checked><b>Dosyamı şimdi yükleyeyim</b><small>Her tür dosya olur, hemen kontrol edilir</small></label>'
+      dz.innerHTML = '<label class="opt"><input type="radio" name="dosyaZaman" value="simdi" checked><b>Dosyamı şimdi yükleyeyim</b><small>Dosyanız hemen kontrol edilir</small></label>'
         + '<label class="opt"><input type="radio" name="dosyaZaman" value="sonra"><b>Dosyamı ödemeden sonra göndereceğim</b><small>Size bir gönderme bağlantısı veririz</small></label>';
       ilkDosya.parentNode.insertBefore(dz, ilkDosya);
       var dn = document.createElement('p'); dn.className = 'hint'; dn.id = 'dosyaSonraNot'; dn.hidden = true;
@@ -253,8 +253,9 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var r = window.IPLSonTutar, var_ = r && r.durum === 'tamam', cf = document.getElementById('canliFiyat');
     var tl = function (x) { return Number(x).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺'; };
     var urun = var_ ? tl(r.toplam) : '', tek = var_ && r.tekBasina > r.toplam ? tl(r.tekBasina) : '', kr = var_ && r.tekKargo > 0;
-    var tekYazi = tek ? 'Yalnız bu ürünü alırsanız' + (kr ? ' kargo dahil ' : ' ') + tek : '';
-    if (cf) { if (cf.hidden === !!urun) cf.hidden = !urun; var h = urun ? '<b>' + urun + '</b> <span>KDV dahil</span>' + (tekYazi ? '<small>' + tekYazi + '</small>' : '') : ''; if (cf.getAttribute('data-h') !== h) { cf.setAttribute('data-h', h); cf.innerHTML = h; } }
+    var tekYazi = tek ? 'Yalnız bu ürünü alırsanız' + (kr ? ' kargo dahil ' : ' ') + tek : '', tam = function (x) { return tl(x).replace(',00 ₺', ' ₺'); },
+      uzun = tek && r.tekAsgari ? 'Yalnız bu ürünü alırsanız ' + tek + ' (en az sipariş ' + tam(r.asgariToplam) + (kr ? ' + kargo ' + tam(r.tekKargo) : '') + ')' : tekYazi;
+    if (cf) { if (cf.hidden === !!urun) cf.hidden = !urun; var h = urun ? '<b>' + urun + '</b> <span>KDV dahil</span>' + (uzun ? '<small>' + uzun + '</small>' : '') : ''; if (cf.getAttribute('data-h') !== h) { cf.setAttribute('data-h', h); cf.innerHTML = h; } }
     var o = document.getElementById('ozet'), m = { ipl: 'canli', urun: urun, tek: tekYazi, hazir: !btn.disabled && btn.style.display !== 'none', satilir: btn.style.display !== 'none' && !document.getElementById('talepSonuc'), ozet: o ? Math.round(o.getBoundingClientRect().top + window.scrollY) : 0, dugme: Math.round(btn.getBoundingClientRect().top + window.scrollY), tur: HAZIR ? 'hazir' : 'baski' };
     var k = JSON.stringify(m); if (k === sonCanli) return; sonCanli = k;
     try { window.parent.postMessage(m, location.origin); } catch (x) {}

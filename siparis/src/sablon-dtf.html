@@ -44,7 +44,7 @@ __CSS__
 
    <section class="step">
     <h2><span class="n">02</span>Baskı dosyası</h2>
-    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff"><b>Dosyanızı seçin veya buraya sürükleyin</b><span class="small">Her dosya türü olur; dosyanız yüklenir yüklenmez kontrol edilir. Arka planı varsa sistem silebilir. Tek bir tasarımı yükleyin, adede göre çoğaltma bizde.</span></label>
+    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff"><b>Dosyanızı seçin veya buraya sürükleyin</b><span class="small">Her dosya türü olur; dosyanız yüklenince hemen kontrol edilir. Arka planı varsa sistem silebilir. Tek bir tasarımı yükleyin, adede göre çoğaltma bizde.</span></label>
     <div id="dosyaSonuc"></div>
    </section>
 
@@ -170,7 +170,7 @@ function ciz(){
     else { h += '<div class="line"><span>Rulo uzunluğu ('+k.ruloEn+' cm en)</span><span>'+metre(k.uzunluk)+'</span></div>';
       h += '<div class="line"><span>Baskı ('+tl0(k.birimMetre)+' / metre)</span><span>'+tlK(k.baski)+'</span></div>'; }
     if (k.asgariFarki > 0) h += '<div class="line"><span>En az sipariş tutarına tamamlama</span><span>'+tlK(k.asgariFarki)+'</span></div>';
-    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
+    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>'+(r.tekBasina!=null?'Ürün tutarı (KDV dahil)':'Toplam (KDV dahil)')+'</span><span>'+tl(r.toplam)+'</span></div>';
     if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';

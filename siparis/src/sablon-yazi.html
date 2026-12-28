@@ -66,7 +66,7 @@ textarea.yazi:focus{outline:none;border-color:var(--ink)}
 
    <section class="step" id="s-dosya" style="display:none">
     <h2><span class="n">02</span>Kesim dosyası ve ölçü</h2>
-    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.ai,.eps,.svg,.dxf"><b>Kesim dosyanızı seçin veya buraya sürükleyin</b><span class="small">PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF. Dosyanız yüklenir yüklenmez kontrol edilir.</span></label>
+    <label class="drop" id="drop"><input type="file" id="dosya" accept=".pdf,.ai,.eps,.svg,.dxf"><b>Kesim dosyanızı seçin veya buraya sürükleyin</b><span class="small">PDF, AI, EPS, SVG, CDR, DWG, DXF, JPG, PNG ya da TIFF. Dosyanız yüklenince hemen kontrol edilir.</span></label>
     <div id="dosyaSonuc"></div>
     <div class="fields" style="margin-top:14px">
      <label class="f">Toplam genişlik (cm)<input id="en" inputmode="decimal" autocomplete="off" placeholder="ör. 120"></label>
@@ -309,7 +309,7 @@ function ciz(){
     h += '<div class="line"><span>Alan</span><span>'+k.m2.toLocaleString(SAYI_YEREL)+' m²</span></div>';
     h += '<div class="line"><span>Kesim + transfer ('+tl0(k.birimM2)+' / m²)</span><span>'+tlK(k.baski)+'</span></div>';
     if (k.asgariFarki>0) h += '<div class="line"><span>Asgari tutar farkı</span><span>'+tlK(k.asgariFarki)+'</span></div>';
-    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
+    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>'+(r.tekBasina!=null?'Ürün tutarı (KDV dahil)':'Toplam (KDV dahil)')+'</span><span>'+tl(r.toplam)+'</span></div>';
     if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';

@@ -211,7 +211,7 @@ function ciz(){
     if (ic) h += '<div class="line"><span>Üzerinde</span><span>'+esc(ic.closest('label').querySelector('b').textContent + (yz && g.yazi ? ': '+g.yazi : '') + (g.ok ? ' · '+document.querySelector('input[name=okyon]:checked').closest('label').textContent.trim() : ''))+'</span></div>';
     h += '<div class="line"><span>Birim fiyat</span><span>'+tlK(k.birim)+'</span></div>';
     h += IPLMotor.kampanyaSatiri(r, tlK);
-    if (!r.yurtdisi) h += '<div class="line big"><span>Toplam (KDV dahil)</span><span>'+tl(r.toplam)+'</span></div>';
+    if (!r.yurtdisi) h += '<div class="line big"><span>'+(r.tekBasina!=null?'Ürün tutarı (KDV dahil)':'Toplam (KDV dahil)')+'</span><span>'+tl(r.toplam)+'</span></div>';
     if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
