@@ -32,6 +32,38 @@
       "alt": "Birgen İnşaat şantiye çevre brandası",
       "baglanti": "",
       "gizle": false
+    },
+    {
+      "baslik": "Viaport Venezia",
+      "etiket": "Alışveriş merkezi · Büyük format",
+      "aciklama": "Otopark duvarı boyunca uzanan baskılı branda.",
+      "gorsel": "/img/is-branda-viaport-otopark.webp",
+      "alt": "Viaport Venezia: Otopark duvarı boyunca uzanan baskılı branda",
+      "baglanti": ""
+    },
+    {
+      "baslik": "Milka",
+      "etiket": "Perakende · Mağaza içi",
+      "aciklama": "Market içinde ışıklı harfli marka standı.",
+      "gorsel": "/img/is-isikli-stand-milka.webp",
+      "alt": "Milka: Market içinde ışıklı harfli marka standı",
+      "baglanti": ""
+    },
+    {
+      "baslik": "Aytemiz",
+      "etiket": "Akaryakıt istasyonu · Folyo",
+      "aciklama": "Kapı ve kabin duvarlarına baskılı folyo kaplama.",
+      "gorsel": "/img/is-folyo-aytemiz-kabin.webp",
+      "alt": "Aytemiz: Kapı ve kabin duvarlarına baskılı folyo kaplama",
+      "baglanti": ""
+    },
+    {
+      "baslik": "Tekke Restoran",
+      "etiket": "Restoran · Tabela",
+      "aciklama": "Işıklı yuvarlak tabela ve baskılı menü panoları.",
+      "gorsel": "/img/is-isikli-tabela-tekke.webp",
+      "alt": "Tekke Restoran: Işıklı yuvarlak tabela ve baskılı menü panoları",
+      "baglanti": ""
     }
   ]
 }
