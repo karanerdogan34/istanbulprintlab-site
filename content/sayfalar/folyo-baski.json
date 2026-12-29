@@ -22,14 +22,14 @@
       "kucuk_aciklama": "AVM cam cephesinde baskılı folyo"
     },
     {
-      "gorsel": "/img/is-folyo-aytemiz-kapi.webp",
-      "aciklama": "Aytemiz istasyonu: kapılara baskılı folyo kaplama",
-      "kucuk_aciklama": "Kapıya uygulanmış baskılı folyo"
-    },
-    {
       "gorsel": "/img/is-folyo-aytemiz-kabin.webp",
       "aciklama": "Aytemiz istasyonu: kabin duvarlarına baskılı folyo kaplama",
       "kucuk_aciklama": "Kabin duvarına uygulanmış baskılı folyo"
+    },
+    {
+      "gorsel": "/img/is-folyo-aytemiz-kapi.webp",
+      "aciklama": "Aytemiz istasyonu: kapılara baskılı folyo kaplama",
+      "kucuk_aciklama": "Kapıya uygulanmış baskılı folyo"
     }
   ],
   "ozellikler": [

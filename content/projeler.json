@@ -1,11 +1,19 @@
 {
   "projeler": [
     {
-      "baslik": "50x70 Kişiye Özel Tasarım Baskı",
-      "etiket": "",
-      "aciklama": "240gr. satin poster baskı ve çerçeveleme",
-      "gorsel": "/img/yuklenen/projeler/50x70-kisiye-ozel-tasarim-baski-20261120104916-0oc4.jpg",
-      "alt": "50x70 Kişiye Özel Tasarım Baskı — 240gr. satin poster baskı ve çerçeveleme",
+      "baslik": "Viaport Venezia",
+      "etiket": "Alışveriş merkezi · Büyük format",
+      "aciklama": "Otopark duvarı boyunca uzanan baskılı branda.",
+      "gorsel": "/img/is-branda-viaport-otopark.webp",
+      "alt": "Viaport Venezia: Otopark duvarı boyunca uzanan baskılı branda",
+      "baglanti": ""
+    },
+    {
+      "baslik": "Hospitadent",
+      "etiket": "Sağlık · Cephe",
+      "aciklama": "Bina cam cephesinde one way vision kaplama.",
+      "gorsel": "/img/is-owv-hospitadent.webp",
+      "alt": "Hospitadent: Bina cam cephesinde one way vision kaplama",
       "baglanti": ""
     },
     {
@@ -17,11 +25,43 @@
       "baglanti": "/projeler/antre-gourmet/"
     },
     {
-      "baslik": "Ray Mimarlık",
-      "etiket": "İnşaat · Büyük format",
-      "aciklama": "Şantiye çevresini markanın reklam alanına dönüştüren branda.",
-      "gorsel": "/img/proje-ray.webp",
-      "alt": "Ray Mimarlık şantiye çevre brandası",
+      "baslik": "Tekke Restoran",
+      "etiket": "Restoran · Tabela",
+      "aciklama": "Özel yapım, lazer kesim metal ışıklı tabela ve 10 mm foreks menü panoları.",
+      "gorsel": "/img/is-isikli-tabela-tekke.webp",
+      "alt": "Tekke Restoran: Özel yapım, lazer kesim metal ışıklı tabela ve 10 mm foreks menü panoları",
+      "baglanti": ""
+    },
+    {
+      "baslik": "Milka",
+      "etiket": "Perakende · Mağaza içi",
+      "aciklama": "Market içinde ışıklı kabartma harf ve kalpler.",
+      "gorsel": "/img/proje-milka-kart.webp",
+      "alt": "Milka: ışıklı kabartma harf ve kalpler",
+      "baglanti": ""
+    },
+    {
+      "baslik": "Bee",
+      "etiket": "Kafe · Tabela",
+      "aciklama": "Özel yapım metal harf ve arı figürü.",
+      "gorsel": "/img/proje-bee-harf.webp",
+      "alt": "Bee: Özel yapım metal harf ve arı figürü",
+      "baglanti": ""
+    },
+    {
+      "baslik": "Türk Telekom",
+      "etiket": "Kurumsal · Cephe",
+      "aciklama": "Bina cephesini iki yönden saran mesh branda.",
+      "gorsel": "/img/is-mesh-turk-telekom.webp",
+      "alt": "Türk Telekom: Bina cephesini iki yönden saran mesh branda",
+      "baglanti": ""
+    },
+    {
+      "baslik": "Melez Tea",
+      "etiket": "Kafe · Tabela",
+      "aciklama": "Lazer kesim metal, ışıklı yuvarlak tabela.",
+      "gorsel": "/img/proje-melez-isikli.webp",
+      "alt": "Melez Tea: Lazer kesim metal, ışıklı yuvarlak tabela",
       "baglanti": ""
     },
     {
@@ -34,19 +74,11 @@
       "gizle": false
     },
     {
-      "baslik": "Viaport Venezia",
-      "etiket": "Alışveriş merkezi · Büyük format",
-      "aciklama": "Otopark duvarı boyunca uzanan baskılı branda.",
-      "gorsel": "/img/is-branda-viaport-otopark.webp",
-      "alt": "Viaport Venezia: Otopark duvarı boyunca uzanan baskılı branda",
-      "baglanti": ""
-    },
-    {
-      "baslik": "Milka",
-      "etiket": "Perakende · Mağaza içi",
-      "aciklama": "Market içinde ışıklı harfli marka standı.",
-      "gorsel": "/img/is-isikli-stand-milka.webp",
-      "alt": "Milka: Market içinde ışıklı harfli marka standı",
+      "baslik": "Ray Mimarlık",
+      "etiket": "İnşaat · Büyük format",
+      "aciklama": "Şantiye çevresini markanın reklam alanına dönüştüren branda.",
+      "gorsel": "/img/proje-ray.webp",
+      "alt": "Ray Mimarlık şantiye çevre brandası",
       "baglanti": ""
     },
     {
@@ -58,43 +90,11 @@
       "baglanti": ""
     },
     {
-      "baslik": "Tekke Restoran",
-      "etiket": "Restoran · Tabela",
-      "aciklama": "Özel yapım, lazer kesim metal ışıklı tabela ve 10 mm foreks menü panoları.",
-      "gorsel": "/img/is-isikli-tabela-tekke.webp",
-      "alt": "Tekke Restoran: Özel yapım, lazer kesim metal ışıklı tabela ve 10 mm foreks menü panoları",
-      "baglanti": ""
-    },
-    {
-      "baslik": "Hospitadent",
-      "etiket": "Sağlık · Cephe",
-      "aciklama": "Bina cam cephesinde one way vision kaplama.",
-      "gorsel": "/img/is-owv-hospitadent.webp",
-      "alt": "Hospitadent: Bina cam cephesinde one way vision kaplama",
-      "baglanti": ""
-    },
-    {
-      "baslik": "Türk Telekom",
-      "etiket": "Kurumsal · Cephe",
-      "aciklama": "Bina cephesini iki yönden saran mesh branda.",
-      "gorsel": "/img/is-mesh-turk-telekom.webp",
-      "alt": "Türk Telekom: Bina cephesini iki yönden saran mesh branda",
-      "baglanti": ""
-    },
-    {
-      "baslik": "Bee",
-      "etiket": "Kafe · Tabela",
-      "aciklama": "Özel yapım metal harf ve arı figürü.",
-      "gorsel": "/img/proje-bee-yakin.webp",
-      "alt": "Bee: Özel yapım metal harf ve arı figürü",
-      "baglanti": ""
-    },
-    {
-      "baslik": "Melez Tea",
-      "etiket": "Kafe · Tabela",
-      "aciklama": "Lazer kesim metal, ışıklı yuvarlak tabela.",
-      "gorsel": "/img/proje-melez-isikli.webp",
-      "alt": "Melez Tea: Lazer kesim metal, ışıklı yuvarlak tabela",
+      "baslik": "50x70 Kişiye Özel Tasarım Baskı",
+      "etiket": "",
+      "aciklama": "240gr. satin poster baskı ve çerçeveleme",
+      "gorsel": "/img/yuklenen/projeler/50x70-kisiye-ozel-tasarim-baski-20261120104916-0oc4.jpg",
+      "alt": "50x70 Kişiye Özel Tasarım Baskı — 240gr. satin poster baskı ve çerçeveleme",
       "baglanti": ""
     }
   ]

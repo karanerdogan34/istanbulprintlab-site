@@ -5,100 +5,36 @@
   "giris": "İnşaat çevre paravanları, cephe brandaları ve büyük ölçekli branda baskılarımız.",
   "isler": [
     {
-      "gorsel": "/img/is-branda-viaport-otopark.webp",
-      "aciklama": "Viaport Venezia: otopark duvarında baskılı branda"
+      "gorsel": "/img/gercek-branda-ozakkaya.webp",
+      "aciklama": "Özakkaya cephe uygulaması"
     },
     {
-      "gorsel": "/img/gercek-branda-birgen.webp",
-      "aciklama": "Birgen İnşaat şantiye çevre brandası"
+      "gorsel": "/img/is-branda-viaport-otopark.webp",
+      "aciklama": "Viaport Venezia: otopark duvarında baskılı branda"
     },
     {
       "gorsel": "/img/is-branda-istasyon24-montaj.webp",
       "aciklama": "İstasyon24: baskılı branda montajı"
     },
     {
-      "gorsel": "/img/is-branda-birgen-cadde.webp",
-      "aciklama": "Birgen İnşaat: cadde kenarında şantiye brandası"
+      "gorsel": "/img/proje-lc-waikiki.webp",
+      "aciklama": "LC Waikiki: yol kenarı reklam brandası"
     },
     {
-      "gorsel": "/img/is-branda-birgen-bahce.webp",
-      "aciklama": "Birgen İnşaat: bahçe duvarında baskılı branda"
+      "gorsel": "/img/proje-carte-dor.webp",
+      "aciklama": "Carte d'Or: ışıklandırılmış reklam alanı, gece"
     },
     {
-      "gorsel": "/img/is-branda-acat-yapi.webp",
-      "aciklama": "Acat Yapı A2 Residence: proje görselli şantiye brandası"
-    },
-    {
-      "gorsel": "/img/proje-birgen.webp",
-      "aciklama": "Birgen İnşaat: cadde boyunca logolu çevre brandası"
-    },
-    {
-      "gorsel": "/img/proje-ray.webp",
-      "aciklama": "Ray Mimarlık şantiye çevre brandası"
-    },
-    {
-      "gorsel": "/img/gercek-branda-renev.webp",
-      "aciklama": "Şantiye çevresine montajı yapılmış proje görselli branda"
-    },
-    {
-      "gorsel": "/img/gercek-branda-ozakkaya.webp",
-      "aciklama": "Özakkaya cephe uygulaması"
-    },
-    {
-      "gorsel": "/img/gercek-branda-rulo.webp",
-      "aciklama": "Atölyemizde basılmış rulo branda"
-    },
-    {
-      "gorsel": "/img/proje-temel-insaat-gece.webp",
-      "aciklama": "Temel İnşaat: ışıklandırılmış şantiye brandası, gece"
-    },
-    {
-      "gorsel": "/img/proje-temel-insaat-gunduz.webp",
-      "aciklama": "Temel İnşaat: köşe parselde şantiye brandası"
-    },
-    {
-      "gorsel": "/img/proje-demirland.webp",
-      "aciklama": "Demirland İnşaat: şantiye çevre brandası, gece"
-    },
-    {
-      "gorsel": "/img/proje-gar-cizmeci.webp",
-      "aciklama": "Gar Yapı ve Çizmeci Group: şantiye çevre brandası"
-    },
-    {
-      "gorsel": "/img/proje-yapisan.webp",
-      "aciklama": "Yapısan: ışıklı harfli şantiye brandası"
-    },
-    {
-      "gorsel": "/img/proje-viaport-otopark-2.webp",
-      "aciklama": "Viaport: otopark duvarında baskılı branda"
-    },
-    {
-      "gorsel": "/img/proje-finansbank.webp",
-      "aciklama": "Finansbank: yol kenarı reklam brandası"
-    },
-    {
-      "gorsel": "/img/proje-lenovo-yoga.webp",
-      "aciklama": "Yoga Tablet: yol kenarı reklam brandası"
+      "gorsel": "/img/gercek-branda-birgen.webp",
+      "aciklama": "Birgen İnşaat şantiye çevre brandası"
     },
     {
       "gorsel": "/img/proje-is-bankasi.webp",
       "aciklama": "İş Bankası: yol kenarı reklam brandası"
     },
     {
-      "gorsel": "/img/proje-yenitepe.webp",
-      "aciklama": "Yenitepe: şantiye çevresi proje brandası"
-    },
-    {
-      "gorsel": "/img/proje-bridgestone.webp",
-      "aciklama": "Bridgestone: uzun cephe brandası"
-    },
-    {
-      "gorsel": "/img/proje-bjk-koleji.webp",
-      "aciklama": "BJK Koleji: yol boyunca reklam brandası"
-    },
-    {
-      "gorsel": "/img/proje-carte-dor.webp",
-      "aciklama": "Carte d'Or: ışıklandırılmış reklam alanı, gece"
+      "gorsel": "/img/is-branda-acat-yapi.webp",
+      "aciklama": "Acat Yapı A2 Residence: proje görselli şantiye brandası"
     },
     {
       "gorsel": "/img/proje-vodafone-etiler.webp",
@@ -109,16 +45,72 @@
       "aciklama": "Pegasus: yol boyunca reklam brandası"
     },
     {
+      "gorsel": "/img/proje-ray.webp",
+      "aciklama": "Ray Mimarlık şantiye çevre brandası"
+    },
+    {
+      "gorsel": "/img/proje-yapisan.webp",
+      "aciklama": "Yapısan: ışıklı harfli şantiye brandası"
+    },
+    {
+      "gorsel": "/img/proje-finansbank.webp",
+      "aciklama": "Finansbank: yol kenarı reklam brandası"
+    },
+    {
+      "gorsel": "/img/gercek-branda-renev.webp",
+      "aciklama": "Şantiye çevresine montajı yapılmış proje görselli branda"
+    },
+    {
       "gorsel": "/img/proje-samsung.webp",
       "aciklama": "Samsung: çevre yolunda reklam brandası"
+    },
+    {
+      "gorsel": "/img/proje-temel-insaat-gece.webp",
+      "aciklama": "Temel İnşaat: ışıklandırılmış şantiye brandası, gece"
+    },
+    {
+      "gorsel": "/img/proje-birgen.webp",
+      "aciklama": "Birgen İnşaat: cadde boyunca logolu çevre brandası"
+    },
+    {
+      "gorsel": "/img/proje-bridgestone.webp",
+      "aciklama": "Bridgestone: uzun cephe brandası"
+    },
+    {
+      "gorsel": "/img/proje-bjk-koleji.webp",
+      "aciklama": "BJK Koleji: yol boyunca reklam brandası"
     },
     {
       "gorsel": "/img/proje-ido.webp",
       "aciklama": "İDO: iskele duvarında baskılı branda"
     },
     {
-      "gorsel": "/img/proje-lc-waikiki.webp",
-      "aciklama": "LC Waikiki: yol kenarı reklam brandası"
+      "gorsel": "/img/is-branda-birgen-bahce.webp",
+      "aciklama": "Birgen İnşaat: bahçe duvarında baskılı branda"
+    },
+    {
+      "gorsel": "/img/proje-temel-insaat-gunduz.webp",
+      "aciklama": "Temel İnşaat: köşe parselde şantiye brandası"
+    },
+    {
+      "gorsel": "/img/proje-lenovo-yoga.webp",
+      "aciklama": "Yoga Tablet: yol kenarı reklam brandası"
+    },
+    {
+      "gorsel": "/img/proje-viaport-otopark-2.webp",
+      "aciklama": "Viaport: otopark duvarında baskılı branda"
+    },
+    {
+      "gorsel": "/img/proje-gar-cizmeci.webp",
+      "aciklama": "Gar Yapı ve Çizmeci Group: şantiye çevre brandası"
+    },
+    {
+      "gorsel": "/img/is-branda-birgen-cadde.webp",
+      "aciklama": "Birgen İnşaat: cadde kenarında şantiye brandası"
+    },
+    {
+      "gorsel": "/img/gercek-branda-rulo.webp",
+      "aciklama": "Atölyemizde basılmış rulo branda"
     }
   ]
 }

@@ -207,7 +207,11 @@
     "Uriel Danışmanlık",
     "Melez Tea",
     "Bee",
-    "Mr. Tantuni"
+    "Mr. Tantuni",
+    "Medicana",
+    "Optimum Outlet",
+    "Carte d'Or",
+    "TurkishWIN"
   ],
   "urun_dugmeleri": [
     {
@@ -234,7 +238,8 @@
       "ad": "One way vision",
       "kod": "one-way-vision-baski",
       "yol": "/one-way-vision/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/is-owv-hospitadent.webp"
     },
     {
       "ad": "Folyo yazı kesim",
@@ -276,7 +281,8 @@
       "ad": "Mesh baskı",
       "kod": "mesh-baski",
       "yol": "/mesh-branda/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/is-mesh-turk-telekom.webp"
     },
     {
       "ad": "UV DTF",

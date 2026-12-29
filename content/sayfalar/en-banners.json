@@ -22,9 +22,19 @@
       "kucuk_aciklama": "Printed banner installation"
     },
     {
-      "gorsel": "/img/is-branda-olivium-avm.webp",
-      "aciklama": "Olivium mall: framed printed banner, produced and installed",
-      "kucuk_aciklama": "Framed printed banner on a mall facade"
+      "gorsel": "/img/gercek-branda-ozakkaya.webp",
+      "aciklama": "Özakkaya site hoarding banner at dusk",
+      "kucuk_aciklama": "Outdoor facade banner for Özakkaya in Istanbul"
+    },
+    {
+      "gorsel": "/img/proje-lc-waikiki.webp",
+      "aciklama": "LC Waikiki: roadside advertising banner",
+      "kucuk_aciklama": "Roadside advertising banner"
+    },
+    {
+      "gorsel": "/img/is-branda-acat-yapi.webp",
+      "aciklama": "Acat Yapı A2 Residence: construction hoarding banner with project visual",
+      "kucuk_aciklama": "Hoarding banner with project visual"
     },
     {
       "gorsel": "/img/gercek-branda-birgen.webp",
@@ -32,9 +42,9 @@
       "kucuk_aciklama": "Construction site hoarding banners for Birgen İnşaat"
     },
     {
-      "gorsel": "/img/gercek-branda-ozakkaya.webp",
-      "aciklama": "Özakkaya site hoarding banner at dusk",
-      "kucuk_aciklama": "Outdoor facade banner for Özakkaya in Istanbul"
+      "gorsel": "/img/is-branda-olivium-avm.webp",
+      "aciklama": "Olivium mall: framed printed banner, produced and installed",
+      "kucuk_aciklama": "Framed printed banner on a mall facade"
     },
     {
       "gorsel": "/img/gercek-branda-renev.webp",

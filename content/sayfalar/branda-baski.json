@@ -22,14 +22,19 @@
       "kucuk_aciklama": "Baskılı branda montajı"
     },
     {
-      "gorsel": "/img/is-branda-olivium-avm.webp",
-      "aciklama": "Olivium AVM: karkaslı branda (vinil) baskı ve montaj",
-      "kucuk_aciklama": "AVM cephesinde karkaslı branda baskı"
+      "gorsel": "/img/gercek-branda-ozakkaya.webp",
+      "aciklama": "Özakkaya şantiye brandası, akşam",
+      "kucuk_aciklama": "Özakkaya cephesi için dış mekan branda afiş"
     },
     {
-      "gorsel": "/img/is-branda-birgen-cadde.webp",
-      "aciklama": "Birgen İnşaat: cadde kenarında şantiye brandası",
-      "kucuk_aciklama": "Cadde kenarında şantiye brandası"
+      "gorsel": "/img/proje-lc-waikiki.webp",
+      "aciklama": "LC Waikiki: yol kenarı reklam brandası",
+      "kucuk_aciklama": "Yol kenarı reklam brandası"
+    },
+    {
+      "gorsel": "/img/is-branda-acat-yapi.webp",
+      "aciklama": "Acat Yapı A2 Residence: proje görselli şantiye brandası",
+      "kucuk_aciklama": "Proje görselli şantiye brandası"
     },
     {
       "gorsel": "/img/gercek-branda-birgen.webp",
@@ -37,9 +42,14 @@
       "kucuk_aciklama": "Birgen İnşaat şantiye çevirme branda uygulaması"
     },
     {
-      "gorsel": "/img/gercek-branda-ozakkaya.webp",
-      "aciklama": "Özakkaya şantiye brandası, akşam",
-      "kucuk_aciklama": "Özakkaya cephesi için dış mekan branda afiş"
+      "gorsel": "/img/proje-carte-dor.webp",
+      "aciklama": "Carte d'Or: ışıklandırılmış reklam brandası, gece",
+      "kucuk_aciklama": "Işıklandırılmış reklam brandası"
+    },
+    {
+      "gorsel": "/img/is-branda-olivium-avm.webp",
+      "aciklama": "Olivium AVM: karkaslı branda (vinil) baskı ve montaj",
+      "kucuk_aciklama": "AVM cephesinde karkaslı branda baskı"
     },
     {
       "gorsel": "/img/gercek-branda-renev.webp",

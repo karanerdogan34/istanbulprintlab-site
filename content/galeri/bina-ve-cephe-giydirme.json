@@ -5,44 +5,56 @@
   "giris": "Bina cephelerinde one way vision, mesh ve branda ile yaptığımız büyük ölçülü uygulamalar.",
   "isler": [
     {
-      "gorsel": "/img/is-owv-hospitadent.webp",
-      "aciklama": "Hospitadent: bina cam cephesinde one way vision kaplama"
-    },
-    {
-      "gorsel": "/img/is-owv-doga-koleji.webp",
-      "aciklama": "Doğa Koleji: cam cepheye one way vision uygulaması, montaj sırasında"
-    },
-    {
-      "gorsel": "/img/is-owv-mango.webp",
-      "aciklama": "Mango: mağaza cam cephesinde one way vision kaplama"
+      "gorsel": "/img/proje-medicana-gece.webp",
+      "aciklama": "Medicana: hastane cephesinde baskılı kaplama, gece"
     },
     {
       "gorsel": "/img/is-mesh-turk-telekom.webp",
       "aciklama": "Türk Telekom: bina cephesini saran mesh branda"
     },
     {
-      "gorsel": "/img/is-mesh-istasyon24.webp",
-      "aciklama": "İstasyon24: inşaat cephesinde 8 × 6 m mesh branda"
+      "gorsel": "/img/is-owv-hospitadent.webp",
+      "aciklama": "Hospitadent: bina cam cephesinde one way vision kaplama"
     },
     {
-      "gorsel": "/img/is-branda-olivium-avm.webp",
-      "aciklama": "Olivium AVM: karkaslı branda (vinil) baskı ve montaj"
+      "gorsel": "/img/proje-medicana-aksam.webp",
+      "aciklama": "Medicana: cam cephede baskılı kaplama, akşam"
     },
     {
-      "gorsel": "/img/proje-istasyon24-cephe.webp",
-      "aciklama": "İstasyon24: bina cephesinde dev branda baskı"
+      "gorsel": "/img/proje-vodafone-taksim.webp",
+      "aciklama": "Vodafone: Taksim'de bina cephe giydirme"
     },
     {
-      "gorsel": "/img/proje-pegasus-bina.webp",
-      "aciklama": "Pegasus: bina yan cephesinde dev branda"
+      "gorsel": "/img/proje-optimum-gece.webp",
+      "aciklama": "Optimum Outlet: ışıklı cephe giydirme, gece"
+    },
+    {
+      "gorsel": "/img/proje-bilgeadam.webp",
+      "aciklama": "BilgeAdam: bina cephe giydirme"
     },
     {
       "gorsel": "/img/proje-halkbank-paraf.webp",
       "aciklama": "Halkbank Paraf: köşe bina cephe giydirme"
     },
     {
-      "gorsel": "/img/proje-bilgeadam.webp",
-      "aciklama": "BilgeAdam: bina cephe giydirme"
+      "gorsel": "/img/is-owv-mango.webp",
+      "aciklama": "Mango: mağaza cam cephesinde one way vision kaplama"
+    },
+    {
+      "gorsel": "/img/proje-istasyon24-cephe.webp",
+      "aciklama": "İstasyon24: bina cephesinde dev branda baskı"
+    },
+    {
+      "gorsel": "/img/is-owv-doga-koleji.webp",
+      "aciklama": "Doğa Koleji: cam cepheye one way vision uygulaması, montaj sırasında"
+    },
+    {
+      "gorsel": "/img/proje-pegasus-bina.webp",
+      "aciklama": "Pegasus: bina yan cephesinde dev branda"
+    },
+    {
+      "gorsel": "/img/is-branda-olivium-avm.webp",
+      "aciklama": "Olivium AVM: karkaslı branda (vinil) baskı ve montaj"
     },
     {
       "gorsel": "/img/proje-gaziosmanpasa-hastanesi.webp",
@@ -53,8 +65,8 @@
       "aciklama": "Vartaş: bina cephesinde branda"
     },
     {
-      "gorsel": "/img/proje-vodafone-taksim.webp",
-      "aciklama": "Vodafone: Taksim'de bina cephe giydirme"
+      "gorsel": "/img/is-mesh-istasyon24.webp",
+      "aciklama": "İstasyon24: inşaat cephesinde 8 × 6 m mesh branda"
     }
   ]
 }

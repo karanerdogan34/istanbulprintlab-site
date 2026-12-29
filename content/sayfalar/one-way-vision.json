@@ -17,9 +17,13 @@
       "kucuk_aciklama": "Bina cephesinde one way vision"
     },
     {
-      "gorsel": "/img/is-owv-doga-koleji.webp",
-      "aciklama": "Doğa Koleji: cam cepheye one way vision uygulaması, montaj sırasında",
-      "kucuk_aciklama": "Cam cepheye one way vision montajı"
+      "gorsel": "/img/proje-medicana-aksam.webp",
+      "aciklama": "Medicana: hastane cam cephesinde baskılı kaplama, akşam",
+      "kucuk_aciklama": "Hastane cam cephesinde baskılı kaplama"
+    },
+    {
+      "gorsel": "/img/urun/one-way-vision-baski-720.jpg",
+      "aciklama": "Kafe camında one way vision baskı"
     },
     {
       "gorsel": "/img/is-owv-mango.webp",
@@ -27,12 +31,13 @@
       "kucuk_aciklama": "Mağaza cephesinde one way vision"
     },
     {
-      "gorsel": "/img/one-way.webp",
-      "aciklama": "Delikli one way vision cam folyosu"
+      "gorsel": "/img/is-owv-doga-koleji.webp",
+      "aciklama": "Doğa Koleji: cam cepheye one way vision uygulaması, montaj sırasında",
+      "kucuk_aciklama": "Cam cepheye one way vision montajı"
     },
     {
-      "gorsel": "/img/urun/one-way-vision-baski-720.jpg",
-      "aciklama": "Kafe camında one way vision baskı"
+      "gorsel": "/img/one-way.webp",
+      "aciklama": "Delikli one way vision cam folyosu"
     }
   ],
   "ozellikler": [

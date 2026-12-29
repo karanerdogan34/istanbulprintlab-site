@@ -1,6 +1,6 @@
 {
   "slug": "fotoblok-ve-dekupe",
-  "sira": 5,
+  "sira": 6,
   "baslik": "Fotoblok ve dekupe figür",
   "giris": "AVM ve mağazalar için ayaklı fotoblok panolar, dekupe figürler ve sezon süslemeleri.",
   "isler": [
@@ -9,12 +9,20 @@
       "aciklama": "AVM girişinde dekupe kesim fotoblok figür"
     },
     {
-      "gorsel": "/img/gercek-fotoblok-avm2.webp",
-      "aciklama": "AVM koridorunda yılbaşı mesajlı ayaklı fotoblok figür"
+      "gorsel": "/img/figur-hugoboss.webp",
+      "aciklama": "Hugo Boss: özel üretim akrilik figür"
+    },
+    {
+      "gorsel": "/img/pano-houseofsilk.webp",
+      "aciklama": "House of Silk: mağaza içinde ışıklı ayaklı pano"
     },
     {
       "gorsel": "/img/gercek-fotoblok-atolye.webp",
       "aciklama": "Atölyede baskısı ve kesimi tamamlanmış fotoblok figür"
+    },
+    {
+      "gorsel": "/img/gercek-fotoblok-avm2.webp",
+      "aciklama": "AVM koridorunda yılbaşı mesajlı ayaklı fotoblok figür"
     }
   ]
 }
