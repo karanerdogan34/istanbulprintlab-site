@@ -17,14 +17,6 @@
       "baglanti": ""
     },
     {
-      "baslik": "Antre Gourmet",
-      "etiket": "Perakende · Cephe",
-      "aciklama": "Lacivert ahşap cepheye altın kabartma harf ve amblem.",
-      "gorsel": "/img/proje-antre.webp",
-      "alt": "Antre Gourmet altın kabartma harf ve logo",
-      "baglanti": "/projeler/antre-gourmet/"
-    },
-    {
       "baslik": "Tekke Restoran",
       "etiket": "Restoran · Tabela",
       "aciklama": "Özel yapım, lazer kesim metal ışıklı tabela ve 10 mm foreks menü panoları.",
@@ -33,26 +25,51 @@
       "baglanti": ""
     },
     {
+      "baslik": "Antre Gourmet",
+      "etiket": "Perakende · Cephe",
+      "aciklama": "Lacivert ahşap cepheye altın kabartma harf ve amblem.",
+      "gorsel": "/img/proje-antre.webp",
+      "alt": "Antre Gourmet altın kabartma harf ve logo",
+      "baglanti": "/projeler/antre-gourmet/"
+    },
+    {
       "baslik": "Milka",
       "etiket": "Perakende · Mağaza içi",
-      "aciklama": "Market içinde ışıklı kabartma harf ve kalpler.",
+      "aciklama": "Market içinde ışıklı harfli marka standı.",
       "gorsel": "/img/proje-milka-kart.webp",
-      "alt": "Milka: ışıklı kabartma harf ve kalpler",
+      "alt": "Milka: ışıklı harfli mağaza içi stant",
       "baglanti": ""
     },
     {
       "baslik": "Bee",
       "etiket": "Kafe · Tabela",
       "aciklama": "Özel yapım metal harf ve arı figürü.",
-      "gorsel": "/img/proje-bee-harf.webp",
+      "gorsel": "/img/proje-bee-kart.webp",
       "alt": "Bee: Özel yapım metal harf ve arı figürü",
+      "baglanti": ""
+    },
+    {
+      "baslik": "Birgen İnşaat",
+      "etiket": "İnşaat · Tabela",
+      "aciklama": "Işıklı kabartma harf ve şantiye çevre brandaları.",
+      "gorsel": "/img/proje-birgen-isikli-kart.webp",
+      "alt": "Birgen İnşaat: ışıklı kabartma harf",
+      "baglanti": "",
+      "gizle": false
+    },
+    {
+      "baslik": "Midpoint",
+      "etiket": "Restoran · Tabela",
+      "aciklama": "Taş duvarda kabartma harfli tabela.",
+      "gorsel": "/img/proje-midpoint.webp",
+      "alt": "Midpoint: taş duvarda kabartma harfli tabela",
       "baglanti": ""
     },
     {
       "baslik": "Türk Telekom",
       "etiket": "Kurumsal · Cephe",
       "aciklama": "Bina cephesini iki yönden saran mesh branda.",
-      "gorsel": "/img/is-mesh-turk-telekom.webp",
+      "gorsel": "/img/is-mesh-turk-telekom-kare.webp",
       "alt": "Türk Telekom: Bina cephesini iki yönden saran mesh branda",
       "baglanti": ""
     },
@@ -65,28 +82,11 @@
       "baglanti": ""
     },
     {
-      "baslik": "Birgen İnşaat",
-      "etiket": "İnşaat · Büyük format",
-      "aciklama": "Cadde boyunca uzanan, logolu şantiye çevre brandası.",
-      "gorsel": "/img/proje-birgen.webp",
-      "alt": "Birgen İnşaat şantiye çevre brandası",
-      "baglanti": "",
-      "gizle": false
-    },
-    {
-      "baslik": "Ray Mimarlık",
-      "etiket": "İnşaat · Büyük format",
-      "aciklama": "Şantiye çevresini markanın reklam alanına dönüştüren branda.",
-      "gorsel": "/img/proje-ray.webp",
-      "alt": "Ray Mimarlık şantiye çevre brandası",
-      "baglanti": ""
-    },
-    {
-      "baslik": "Aytemiz",
-      "etiket": "Akaryakıt istasyonu · Folyo",
-      "aciklama": "Kapı ve kabin duvarlarına baskılı folyo kaplama.",
-      "gorsel": "/img/is-folyo-aytemiz-kabin.webp",
-      "alt": "Aytemiz: Kapı ve kabin duvarlarına baskılı folyo kaplama",
+      "baslik": "Daniel Wellington",
+      "etiket": "Ofis · Yönlendirme",
+      "aciklama": "Pirinç askılı suit kapı tabelası.",
+      "gorsel": "/img/proje-daniel-wellington-kart.webp",
+      "alt": "Daniel Wellington: pirinç askılı suit kapı tabelası",
       "baglanti": ""
     },
     {

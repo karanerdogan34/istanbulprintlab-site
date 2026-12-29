@@ -237,6 +237,8 @@ def galeri():
     kats = G.get('kategoriler', [])
     refs = ''.join('<span>%s</span>' % E(r) for r in G.get('referanslar', []))
     def kapak(k):
+        if (k.get('kapak') or '').startswith('/img/'):
+            return k['kapak']
         return next((x['gorsel'] for x in k.get('isler', []) if x.get('gorsel') and not x['gorsel'].endswith('.mp4')), '')
     kartlar = ''.join('<a href="/galeri/%s/"><div class="clip"><img class="ph" src="%s" alt="%s" loading="lazy"></div><div><span class="tag">%d iş</span><h3>%s</h3><p>%s</p></div></a>\n' % (
         k['slug'], S.gorsel(kapak(k)), E(k['baslik']), len(k.get('isler', [])), E(k['baslik']), E(k.get('giris', ''))) for k in kats if kapak(k))

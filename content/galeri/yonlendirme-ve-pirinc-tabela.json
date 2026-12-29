@@ -5,12 +5,12 @@
   "giris": "Ofis, otel ve suitler için kapı, oda ve kat yönlendirme tabelalarımız.",
   "isler": [
     {
-      "gorsel": "/img/pirinc-yonlendirme.webp",
-      "aciklama": "Meeting Room: pirinç çerçeveli, duvardan çıkma tabela"
-    },
-    {
       "gorsel": "/img/yon-boyden.webp",
       "aciklama": "Boyden: pirinç askılı suit kapı tabelası"
+    },
+    {
+      "gorsel": "/img/pirinc-yonlendirme.webp",
+      "aciklama": "Meeting Room: pirinç çerçeveli, duvardan çıkma tabela"
     },
     {
       "gorsel": "/img/yon-daniel-wellington.webp",

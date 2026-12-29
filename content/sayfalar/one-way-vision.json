@@ -17,11 +17,6 @@
       "kucuk_aciklama": "Bina cephesinde one way vision"
     },
     {
-      "gorsel": "/img/proje-medicana-aksam.webp",
-      "aciklama": "Medicana: hastane cam cephesinde baskılı kaplama, akşam",
-      "kucuk_aciklama": "Hastane cam cephesinde baskılı kaplama"
-    },
-    {
       "gorsel": "/img/urun/one-way-vision-baski-720.jpg",
       "aciklama": "Kafe camında one way vision baskı"
     },
@@ -29,6 +24,11 @@
       "gorsel": "/img/is-owv-mango.webp",
       "aciklama": "Mango: mağaza cam cephesinde one way vision kaplama",
       "kucuk_aciklama": "Mağaza cephesinde one way vision"
+    },
+    {
+      "gorsel": "/img/proje-medicana-aksam.webp",
+      "aciklama": "Medicana: hastane cam cephesinde baskılı kaplama, akşam",
+      "kucuk_aciklama": "Hastane cam cephesinde baskılı kaplama"
     },
     {
       "gorsel": "/img/is-owv-doga-koleji.webp",
