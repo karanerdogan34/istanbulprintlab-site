@@ -29,6 +29,18 @@
       "aciklama": "The Row: fırçalı metal plaka tabela"
     },
     {
+      "gorsel": "/img/proje-three-zero.webp",
+      "aciklama": "Three Zero: ışıklı kutu harf"
+    },
+    {
+      "gorsel": "/img/proje-mapa.webp",
+      "aciklama": "Mapa: mağaza cephesinde ışıklı harf"
+    },
+    {
+      "gorsel": "/img/proje-gelato-secrets.webp",
+      "aciklama": "Gelato Secrets: çift yönlü yuvarlak tabela"
+    },
+    {
       "gorsel": "/img/is-isikli-harf-birgen.webp",
       "aciklama": "Birgen İnşaat: ışıklı kabartma harf"
     },
@@ -49,6 +61,10 @@
       "aciklama": "Bee: özel yapım metal harf ve arı figürü"
     },
     {
+      "gorsel": "/img/proje-le-petit.webp",
+      "aciklama": "Le Petit Café: duvardan çıkma asma tabela"
+    },
+    {
       "gorsel": "/img/proje-turkuaz-life.webp",
       "aciklama": "Turkuaz Life: krom ve altın renkli metal harf"
     },
@@ -59,6 +75,10 @@
     {
       "gorsel": "/img/is-isikli-tabela-tekke.webp",
       "aciklama": "Tekke restoran: özel yapım, lazer kesim metal ışıklı tabela"
+    },
+    {
+      "gorsel": "/img/proje-gence-plaza.webp",
+      "aciklama": "Gence Plaza: bina cephesinde dikey kabartma harf"
     },
     {
       "gorsel": "/img/proje-midpoint.webp",
@@ -91,6 +111,10 @@
     {
       "gorsel": "/img/proje-bee-harf.webp",
       "aciklama": "Bee: metal harf ve arı figürü, montaj öncesi"
+    },
+    {
+      "gorsel": "/img/proje-rivus-tru.webp",
+      "aciklama": "Rivus ve tru.: mağaza cephelerinde kabartma harf"
     },
     {
       "gorsel": "/img/proje-arenapark.webp",
