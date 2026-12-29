@@ -11,7 +11,7 @@ from html import escape as E, unescape
 
 ESANLAM = {
     '/sticker-baski/': 'stiker çıkarma çıkartma etiket yapıştırma logo sticker',
-    '/folyo-baski/': 'vinil cam giydirme vitrin kaplama yapışkanlı',
+    '/folyo-baski/': 'cam giydirme vitrin kaplama yapışkanlı',
     '/branda-baski/': 'vinil banner pankart dış mekan',
     '/mesh-branda/': 'mesh delikli branda file banner',
     '/one-way-vision/': 'onewayvision delikli folyo tek yönlü cam',
@@ -27,7 +27,7 @@ ESANLAM = {
     '/duvar-kagidi-baski/': 'tapet duvar kaplama',
     '/kup-isikli-bayrak-tabela/': 'lightbox ışıklı kutu led tabela', '/kavisli-isikli-bayrak-tabela/': 'lightbox ışıklı kutu led tabela',
     '/dikdortgen-isikli-bayrak-tabela/': 'lightbox ışıklı kutu led tabela', '/yuvarlak-isikli-bayrak-tabela-orta/': 'lightbox ışıklı kutu led tabela',
-    '/folyo-yazi-kesim/': 'cam yazısı harf kesim vinil yazı',
+    '/folyo-yazi-kesim/': 'cam yazısı harf kesim folyo yazı',
 }
 
 DILLER = ('en', 'de', 'fr', 'es', 'it', 'ru', 'ar', 'fa', 'ur')

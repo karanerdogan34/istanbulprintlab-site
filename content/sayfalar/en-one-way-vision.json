@@ -12,6 +12,26 @@
   ],
   "fotolar": [
     {
+      "gorsel": "/img/is-owv-hospitadent.webp",
+      "aciklama": "Hospitadent: one way vision film on a glass facade",
+      "kucuk_aciklama": "One way vision on a building facade"
+    },
+    {
+      "gorsel": "/img/proje-medicana-aksam.webp",
+      "aciklama": "Medicana: printed covering on a hospital glass facade at dusk",
+      "kucuk_aciklama": "Printed covering on a hospital facade"
+    },
+    {
+      "gorsel": "/img/is-owv-mango.webp",
+      "aciklama": "Mango: one way vision film on a store glass facade",
+      "kucuk_aciklama": "One way vision on a store facade"
+    },
+    {
+      "gorsel": "/img/is-owv-doga-koleji.webp",
+      "aciklama": "Doğa Koleji: one way vision film being installed on a glass facade",
+      "kucuk_aciklama": "One way vision installation"
+    },
+    {
       "gorsel": "/img/one-way.webp",
       "aciklama": "Perforated one way vision window film"
     }

@@ -194,8 +194,9 @@ def ne_yapiyoruz_html(A):
 
 
 # ---------- projeler galerisi (content/galeri.json) ----------
-GALERI_STIL = ('<style>.gk{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.galeri{columns:3 300px;column-gap:16px;margin-top:32px}'
-               '.galeri figure{break-inside:avoid;margin:0 0 16px}.galeri img,.galeri video{width:100%;height:auto;border-radius:6px;display:block;cursor:zoom-in;background:var(--stone)}'
+GALERI_STIL = ('<style>.gk{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.galeri{display:flex;flex-wrap:wrap;gap:20px 16px;margin-top:32px}.galeri::after{content:"";flex:200 1 0;height:0}'
+               '.galeri figure{margin:0;min-width:0;flex:calc(var(--o,1.33)*10) 1 calc(var(--o,1.33)*265px)}.svc.svc img{width:100%;height:auto!important;aspect-ratio:1/1;object-fit:cover}@media(max-width:640px){.galeri{gap:16px 10px}.galeri::after{display:none}.galeri figure{flex-basis:calc(var(--o,1.33)*170px)}}'
+               '.galeri img,.galeri video{width:100%;height:auto;border-radius:6px;display:block;cursor:zoom-in;background:var(--stone)}'
                '.galeri figcaption{font-size:14px;color:var(--mute);margin-top:6px}.buyut{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;cursor:zoom-out}'
                '.buyut img{max-width:100%;max-height:100%;border-radius:4px}.refs{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--soft);font-size:16px;margin-top:10px}</style>')
 BUYUT_JS = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-buyut]');if(!a)return;e.preventDefault();"
@@ -219,12 +220,25 @@ def kabuk(sablon, yol, baslik, aciklama, ad, ana):
     return s.replace(' data-en="en-poster-printing"', '').replace('href="/en/poster-printing/"', 'href="/en/"')
 
 
+def gorsel_orani(g):
+    """Fotoğrafın en/boy oranı: proje bölümlerinde fotoğraflar verilen sırayla, soldan sağa dizilir."""
+    try:
+        from PIL import Image, ImageOps
+        with Image.open('site' + g.split('?')[0]) as im:
+            w, h = ImageOps.exif_transpose(im).size
+        return max(0.5, min(2.6, w / h))
+    except Exception:
+        return 1.333
+
+
 def galeri():
     G = {'kategoriler': sorted((js(f) for f in glob.glob('content/galeri/*.json')), key=lambda k: (k.get('sira', 999), k.get('baslik', ''))), 'referanslar': js('content/anasayfa.json').get('referanslar', [])}
     sablon = oku('site/afis-baski/index.html')
     kats = G.get('kategoriler', [])
     refs = ''.join('<span>%s</span>' % E(r) for r in G.get('referanslar', []))
     def kapak(k):
+        if (k.get('kapak') or '').startswith('/img/'):
+            return k['kapak']
         return next((x['gorsel'] for x in k.get('isler', []) if x.get('gorsel') and not x['gorsel'].endswith('.mp4')), '')
     kartlar = ''.join('<a href="/galeri/%s/"><div class="clip"><img class="ph" src="%s" alt="%s" loading="lazy"></div><div><span class="tag">%d iş</span><h3>%s</h3><p>%s</p></div></a>\n' % (
         k['slug'], S.gorsel(kapak(k)), E(k['baslik']), len(k.get('isler', [])), E(k['baslik']), E(k.get('giris', ''))) for k in kats if kapak(k))
@@ -239,7 +253,7 @@ def galeri():
             if g.endswith('.mp4'):
                 isler.append('<figure><video src="%s" controls preload="none" playsinline%s></video><figcaption>%s</figcaption></figure>' % (E(g), (' poster="%s"' % S.gorsel(x['kapak'])) if x.get('kapak') else '', E(x.get('aciklama', ''))))
             else:
-                isler.append('<figure><a href="%s" data-buyut data-alt="%s"><img src="%s" alt="%s" loading="lazy"></a><figcaption>%s</figcaption></figure>' % (S.gorsel(g), E(x.get('aciklama', '')), S.gorsel(g), E(x.get('aciklama', '')), E(x.get('aciklama', ''))))
+                isler.append('<figure style="--o:%.3f"><a href="%s" data-buyut data-alt="%s"><img src="%s" alt="%s" loading="lazy" style="aspect-ratio:%.3f"></a><figcaption>%s</figcaption></figure>' % (gorsel_orani(g), S.gorsel(g), E(x.get('aciklama', '')), S.gorsel(g), E(x.get('aciklama', '')), gorsel_orani(g), E(x.get('aciklama', ''))))
         ana = ('<div class="wrap crumbs"><a href="/">Ana sayfa</a> / <a href="/galeri/">Projeler</a> / %s</div>\n%s\n<section class="wrap" style="padding-top:20px;padding-bottom:88px">\n'
                '<h1>%s</h1>\n<p class="lead" style="margin-top:10px;max-width:760px">%s</p>\n<div class="gk">%s</div>\n<div class="galeri">\n%s\n</div>\n'
                '<p class="lead" style="margin-top:28px">Benzer bir iş mi düşünüyorsunuz? <a class="link" href="#teklif">Teklif alın →</a></p>\n</section>\n%s'
@@ -434,7 +448,7 @@ def baski_koleksiyon():
     liste = [(d['kod'], d['yol'], d['ad']) for d in UD if d.get('goster') is not False and d.get('kod') in F and d.get('tur') != 'sayfa']
     UD_SIRA = {d.get('kod'): j for j, d in enumerate(UD)}  # kart kapak fotoğrafı panelde ana sayfa > ürün kartları > Kart fotoğrafı alanından değişir
     if 'roll-up-baski' in F and sayfa_var('/roll-up-baski/'):
-        liste.append(('roll-up-baski', '/roll-up-baski/', 'Roll-up'))
+        liste.append(('roll-up-baski', '/roll-up-baski/', 'Roll-up'))  # kapak sayfanın ilk fotoğrafıdır; aynı kare iki kez çıkmaz
     kartlar = []
     etiketler = []
     for i, (kod, yol, ad) in enumerate(liste):
@@ -442,6 +456,8 @@ def baski_koleksiyon():
             continue
         ozel = (UD[UD_SIRA[kod]].get('gorsel') or '').strip() if kod in UD_SIRA else ''
         ilk = ozel if ozel.startswith('/img/') and os.path.exists('site' + ozel) else ('/img/urun/%s-720.jpg' % kod if os.path.exists('site/img/urun/%s-720.jpg' % kod) else '')
+        if kod == 'roll-up-baski' and os.path.exists('site/img/rollup/rollup-lumicle-siyah.webp'):
+            ilk = '/img/rollup/rollup-lumicle-siyah.webp'
         gorseller = K.sayfa_gorselleri(DIST, yol, ilk)
         if not gorseller:
             continue

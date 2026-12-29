@@ -170,20 +170,64 @@
     "Lidyana",
     "Daniel Wellington",
     "Boyden",
-    "Biekspert"
+    "Biekspert",
+    "Viaport Venezia",
+    "Aytemiz",
+    "Türk Telekom",
+    "Vodafone",
+    "Hospitadent",
+    "Doğa Koleji",
+    "Mango",
+    "Pegasus",
+    "İş Bankası",
+    "Halkbank Paraf",
+    "Finansbank",
+    "Hepsiburada",
+    "Samsung",
+    "LC Waikiki",
+    "Bridgestone",
+    "BilgeAdam",
+    "İDO",
+    "Ümraniye Belediyesi",
+    "ArenaPark",
+    "İstikbal",
+    "Gaziosmanpaşa Hastanesi",
+    "BJK Koleji",
+    "Romatem",
+    "Midpoint",
+    "İstasyon24",
+    "Temel İnşaat",
+    "Turkuaz Life",
+    "Çolakoğlu İnşaat",
+    "Sarp Yapı",
+    "Yapısan",
+    "Acat Yapı",
+    "Gar Yapı",
+    "Demirland",
+    "Uriel Danışmanlık",
+    "Melez Tea",
+    "Bee",
+    "Mr. Tantuni",
+    "Medicana",
+    "Optimum Outlet",
+    "Carte d'Or",
+    "TurkishWIN",
+    "Lex Nova Hukuk"
   ],
   "urun_dugmeleri": [
     {
       "ad": "Folyo baskı",
       "kod": "folyo-baski",
       "yol": "/folyo-baski/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/folyo-baski.webp"
     },
     {
       "ad": "Branda baskı",
       "kod": "branda-baski",
       "yol": "/branda-baski/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/is-branda-viaport-otopark.webp"
     },
     {
       "ad": "Sticker / etiket",
@@ -195,7 +239,8 @@
       "ad": "One way vision",
       "kod": "one-way-vision-baski",
       "yol": "/one-way-vision/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/is-owv-hospitadent.webp"
     },
     {
       "ad": "Folyo yazı kesim",
@@ -213,13 +258,15 @@
       "ad": "Fotoblok baskı",
       "kod": "fotoblok-baski",
       "yol": "/fotoblok-baski/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/gercek-fotoblok-avm-yakin.webp"
     },
     {
       "ad": "Afiş baskı",
       "kod": "afis-baski",
       "yol": "/afis-baski/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/afis-mimaki-uzay.webp"
     },
     {
       "ad": "Kartvizit",
@@ -237,7 +284,8 @@
       "ad": "Mesh baskı",
       "kod": "mesh-baski",
       "yol": "/mesh-branda/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/is-mesh-turk-telekom-kare.webp"
     },
     {
       "ad": "UV DTF",

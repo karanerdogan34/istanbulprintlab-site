@@ -12,12 +12,19 @@
   ],
   "fotolar": [
     {
-      "gorsel": "/img/gercek-afis-istasyon24.webp",
-      "aciklama": "İstasyon24 için hazırlanan afiş baskısı"
+      "gorsel": "/img/afis-mimaki-uzay.webp",
+      "aciklama": "Mimaki baskı makinemizden çıkan renkli afiş baskılar",
+      "kucuk_aciklama": "Makineden çıkan afiş baskılar"
     },
     {
-      "gorsel": "/img/urun/afis-baski-720.jpg",
-      "aciklama": "Bahçe korkuluğuna asılmış afiş baskı"
+      "gorsel": "/img/afis-mimaki-balonlar.webp",
+      "aciklama": "Sıcak hava balonlu afiş baskısı, yakın çekim",
+      "kucuk_aciklama": "Afiş baskısı, yakın çekim"
+    },
+    {
+      "gorsel": "/img/afis-kapadokya.webp",
+      "aciklama": "Kapadokya manzaralı büyük boy afiş baskısı",
+      "kucuk_aciklama": "Büyük boy afiş baskısı"
     }
   ],
   "ozellikler": [],

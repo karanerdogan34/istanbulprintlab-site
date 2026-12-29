@@ -1,0 +1,48 @@
+{
+  "slug": "yonlendirme-ve-pirinc-tabela",
+  "sira": 5,
+  "baslik": "Yönlendirme ve pirinç tabela",
+  "giris": "Ofis, otel ve suitler için kapı, oda ve kat yönlendirme tabelalarımız.",
+  "isler": [
+    {
+      "gorsel": "/img/yon-boyden.webp",
+      "aciklama": "Boyden: pirinç askılı suit kapı tabelası"
+    },
+    {
+      "gorsel": "/img/pirinc-yonlendirme.webp",
+      "aciklama": "Meeting Room: pirinç çerçeveli, duvardan çıkma tabela"
+    },
+    {
+      "gorsel": "/img/yon-daniel-wellington.webp",
+      "aciklama": "Daniel Wellington: suit kapı tabelası"
+    },
+    {
+      "gorsel": "/img/yon-kapi-numaralari.webp",
+      "aciklama": "Siyah zemin üzerine altın kabartma rakamlı oda tabelaları"
+    },
+    {
+      "gorsel": "/img/yon-ferko.webp",
+      "aciklama": "Ferko Signature: mermer duvarda paslanmaz harfler"
+    },
+    {
+      "gorsel": "/img/yon-lidyana.webp",
+      "aciklama": "Lidyana: pirinç askılı suit kapı tabelası"
+    },
+    {
+      "gorsel": "/img/is-krom-harf-uriel.webp",
+      "aciklama": "Uriel Danışmanlık: kapı girişi tabelası"
+    },
+    {
+      "gorsel": "/img/proje-cemil-bey.webp",
+      "aciklama": "Cemil Bey Apartmanı: isim levhası"
+    },
+    {
+      "gorsel": "/img/yon-turkishwin.webp",
+      "aciklama": "TurkishWIN ve Bin Yaprak: suit kapı tabelası"
+    },
+    {
+      "gorsel": "/img/yon-suit-panosu.webp",
+      "aciklama": "Opal akrilik üzerine oklu suit yönlendirme panosu"
+    }
+  ]
+}

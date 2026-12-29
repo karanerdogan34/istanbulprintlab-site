@@ -12,9 +12,29 @@
   ],
   "fotolar": [
     {
-      "gorsel": "/img/gercek-branda-renev.webp",
-      "aciklama": "Printed banner installed around a construction site",
-      "kucuk_aciklama": "PVC hoarding banner printed for the Renev construction site"
+      "gorsel": "/img/is-branda-viaport-otopark.webp",
+      "aciklama": "Viaport Venezia car park: printed banner along the wall",
+      "kucuk_aciklama": "Printed banner along a car park wall"
+    },
+    {
+      "gorsel": "/img/is-branda-istasyon24-montaj.webp",
+      "aciklama": "İstasyon24 project: printed banner being installed",
+      "kucuk_aciklama": "Printed banner installation"
+    },
+    {
+      "gorsel": "/img/gercek-branda-ozakkaya.webp",
+      "aciklama": "Özakkaya site hoarding banner at dusk",
+      "kucuk_aciklama": "Outdoor facade banner for Özakkaya in Istanbul"
+    },
+    {
+      "gorsel": "/img/proje-lc-waikiki.webp",
+      "aciklama": "LC Waikiki: roadside advertising banner",
+      "kucuk_aciklama": "Roadside advertising banner"
+    },
+    {
+      "gorsel": "/img/is-branda-acat-yapi.webp",
+      "aciklama": "Acat Yapı A2 Residence: construction hoarding banner with project visual",
+      "kucuk_aciklama": "Hoarding banner with project visual"
     },
     {
       "gorsel": "/img/gercek-branda-birgen.webp",
@@ -22,9 +42,14 @@
       "kucuk_aciklama": "Construction site hoarding banners for Birgen İnşaat"
     },
     {
-      "gorsel": "/img/gercek-branda-ozakkaya.webp",
-      "aciklama": "Özakkaya site hoarding banner at dusk",
-      "kucuk_aciklama": "Outdoor facade banner for Özakkaya in Istanbul"
+      "gorsel": "/img/is-branda-olivium-avm.webp",
+      "aciklama": "Olivium mall: framed printed banner, produced and installed",
+      "kucuk_aciklama": "Framed printed banner on a mall facade"
+    },
+    {
+      "gorsel": "/img/gercek-branda-renev.webp",
+      "aciklama": "Printed banner installed around a construction site",
+      "kucuk_aciklama": "PVC hoarding banner printed for the Renev construction site"
     },
     {
       "gorsel": "/img/gercek-branda-rulo.webp",

@@ -12,24 +12,14 @@
  ],
  "fotolar": [
   {
-   "gorsel": "/img/gercek-fotoblok-atolye.webp",
-   "aciklama": "Atölyede baskısı ve kesimi tamamlanmış foreks (fotoblok) pano",
-   "kucuk_aciklama": "Atölyemizde basılıp özel kesilen foreks pano"
+   "gorsel": "/img/is-menu-panosu-tekke-masa.webp",
+   "aciklama": "Tekke restoran: masada foreks menü panoları",
+   "kucuk_aciklama": "Restoran masasında foreks menü panosu"
   },
   {
    "gorsel": "/img/is-menu-panosu-tekke.webp",
    "aciklama": "Tekke restoran: 10 mm foreks üzerine metalik folyo sıvama menü panoları",
    "kucuk_aciklama": "10 mm foreks menü panosu, metalik folyo sıvama"
-  },
-  {
-   "gorsel": "/img/gercek-fotoblok-avm.webp",
-   "aciklama": "AVM girişinde foreks (fotoblok) dekupe figür",
-   "kucuk_aciklama": "AVM'de kullanılan baskılı foreks tanıtım panosu"
-  },
-  {
-   "gorsel": "/img/gercek-fotoblok-avm2.webp",
-   "aciklama": "AVM'de ayaklı foreks (fotoblok) yönlendirme panosu",
-   "kucuk_aciklama": "Mağaza girişinde ayaklı foreks yönlendirme panosu"
   }
  ],
  "ozellikler": [
