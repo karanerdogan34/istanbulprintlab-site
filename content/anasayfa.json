@@ -211,7 +211,8 @@
     "Medicana",
     "Optimum Outlet",
     "Carte d'Or",
-    "TurkishWIN"
+    "TurkishWIN",
+    "Lex Nova Hukuk"
   ],
   "urun_dugmeleri": [
     {
@@ -257,13 +258,15 @@
       "ad": "Fotoblok baskı",
       "kod": "fotoblok-baski",
       "yol": "/fotoblok-baski/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/gercek-fotoblok-avm-yakin.webp"
     },
     {
       "ad": "Afiş baskı",
       "kod": "afis-baski",
       "yol": "/afis-baski/",
-      "goster": true
+      "goster": true,
+      "gorsel": "/img/afis-mimaki-uzay.webp"
     },
     {
       "ad": "Kartvizit",

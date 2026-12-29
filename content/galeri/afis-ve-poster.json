@@ -5,17 +5,20 @@
   "giris": "Kampanya afişleri, kişiye özel poster baskısı ve çerçeveleme işlerimizden örnekler: mağaza vitrinleri, etkinlikler ve ofis duvarları için baskılar.",
   "isler": [
     {
-      "gorsel": "/img/gercek-afis-istasyon24.webp",
-      "aciklama": "Proje tanıtım afişi"
+      "gorsel": "/img/afis-kapadokya.webp",
+      "aciklama": "Kapadokya manzaralı büyük boy baskı"
+    },
+    {
+      "gorsel": "/img/afis-mimaki-uzay.webp",
+      "aciklama": "Mimaki makinemizden çıkan uzay temalı baskılar"
+    },
+    {
+      "gorsel": "/img/afis-mimaki-balonlar.webp",
+      "aciklama": "Sıcak hava balonlu baskı, yakın çekim"
     },
     {
       "gorsel": "/img/is-satis-ofisi-istasyon24.webp",
       "aciklama": "İstasyon24 satış ofisi: büyük ölçülü baskılı duvar panoları"
-    },
-    {
-      "gorsel": "/img/yuklenen/projeler/50x70-kisiye-ozel-tasarim-baski-20261120104916-0oc4.jpg",
-      "aciklama": "50×70 kişiye özel tasarım: 240 gr saten poster baskı ve çerçeveleme"
     }
-  ],
-  "kapak": "/img/gercek-afis-istasyon24-kare.webp"
+  ]
 }

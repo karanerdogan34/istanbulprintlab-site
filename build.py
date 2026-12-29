@@ -456,8 +456,8 @@ def baski_koleksiyon():
             continue
         ozel = (UD[UD_SIRA[kod]].get('gorsel') or '').strip() if kod in UD_SIRA else ''
         ilk = ozel if ozel.startswith('/img/') and os.path.exists('site' + ozel) else ('/img/urun/%s-720.jpg' % kod if os.path.exists('site/img/urun/%s-720.jpg' % kod) else '')
-        if kod == 'roll-up-baski' and os.path.exists('site/img/rollup/rollup-lumicle-beyaz.webp'):
-            ilk = '/img/rollup/rollup-lumicle-beyaz.webp'
+        if kod == 'roll-up-baski' and os.path.exists('site/img/rollup/rollup-lumicle-siyah.webp'):
+            ilk = '/img/rollup/rollup-lumicle-siyah.webp'
         gorseller = K.sayfa_gorselleri(DIST, yol, ilk)
         if not gorseller:
             continue

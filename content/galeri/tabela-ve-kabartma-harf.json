@@ -5,8 +5,12 @@
   "giris": "Butik mağaza cepheleri için kabartma harf, amblem ve tabela uygulamalarımız.",
   "isler": [
     {
-      "gorsel": "/img/proje-uriel-amblem.webp",
-      "aciklama": "Uriel Danışmanlık: ahşap zeminde krom amblem"
+      "gorsel": "/img/proje-lex-nova-kart.webp",
+      "aciklama": "Lex Nova Hukuk: bina cephesinde kutu harf ve logo"
+    },
+    {
+      "gorsel": "/img/antre-koklu-peynir.webp",
+      "aciklama": "Antre Gourmet: vitrin altında altın renkli metal harf"
     },
     {
       "gorsel": "/img/is-isikli-harf-birgen.webp",
@@ -33,6 +37,10 @@
       "aciklama": "Turkuaz Life: krom ve altın renkli metal harf"
     },
     {
+      "gorsel": "/img/proje-lex-nova-on.webp",
+      "aciklama": "Lex Nova Hukuk: mavi kutu harfler, ön cephe"
+    },
+    {
       "gorsel": "/img/is-isikli-tabela-tekke.webp",
       "aciklama": "Tekke restoran: özel yapım, lazer kesim metal ışıklı tabela"
     },
@@ -43,6 +51,14 @@
     {
       "gorsel": "/img/proje-mr-tantuni.webp",
       "aciklama": "Mr. Tantuni: tezgâh önü ışıklı logo ve kaplama"
+    },
+    {
+      "gorsel": "/img/proje-uriel-amblem.webp",
+      "aciklama": "Uriel Danışmanlık: ahşap zeminde krom amblem"
+    },
+    {
+      "gorsel": "/img/antre-quality.webp",
+      "aciklama": "Antre Gourmet: altın renkli el yazısı metal harf"
     },
     {
       "gorsel": "/img/is-pleksi-tabela-uriel.webp",

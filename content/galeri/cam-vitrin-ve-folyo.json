@@ -5,6 +5,14 @@
   "giris": "AVM cepheleri, mağaza vitrinleri ve cam yüzeylerde baskılı folyo, kesim yazı ve kaplama uygulamalarımız.",
   "isler": [
     {
+      "gorsel": "/img/is-vitrin-antre-gourmet.webp",
+      "aciklama": "Antre Gourmet: mağaza vitrini, akşam"
+    },
+    {
+      "gorsel": "/img/is-cam-lex-nova.webp",
+      "aciklama": "Lex Nova Hukuk: bina girişinde logolu cam kaplama"
+    },
+    {
       "gorsel": "/img/is-folyo-istanbul-shopping-fest.webp",
       "aciklama": "İstanbul Shopping Fest: AVM cephesinde baskılı folyo"
     },
@@ -15,10 +23,6 @@
     {
       "gorsel": "/img/is-folyo-aytemiz-kabin.webp",
       "aciklama": "Aytemiz istasyonu: kabin duvarlarına baskılı folyo kaplama"
-    },
-    {
-      "gorsel": "/img/is-buzlu-folyo-ozan-aslan.webp",
-      "aciklama": "Ozan Aslan Coiffeur: camda buzlu folyo şerit ve logo"
     },
     {
       "gorsel": "/img/is-folyo-aytemiz-kapi.webp",
@@ -32,6 +36,5 @@
       "gorsel": "/img/proje-aytemiz-kapi-2.webp",
       "aciklama": "Aytemiz istasyonu: kapıya baskılı folyo kaplama"
     }
-  ],
-  "kapak": "/img/is-buzlu-folyo-ozan-aslan-kare.webp"
+  ]
 }
