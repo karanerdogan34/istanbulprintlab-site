@@ -194,8 +194,8 @@ def ne_yapiyoruz_html(A):
 
 
 # ---------- projeler galerisi (content/galeri.json) ----------
-GALERI_STIL = ('<style>.gk{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.galeri{display:flex;flex-wrap:wrap;gap:20px 16px;margin-top:32px}.galeri::after{content:"";flex:20 1 0;height:0}'
-               '.galeri figure{margin:0;min-width:0;flex:var(--o,1.33) 1 calc(var(--o,1.33)*265px)}.svc.svc img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}@media(max-width:640px){.galeri{gap:16px 10px}.galeri::after{display:none}.galeri figure{flex-basis:calc(var(--o,1.33)*170px)}}'
+GALERI_STIL = ('<style>.gk{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.galeri{display:flex;flex-wrap:wrap;gap:20px 16px;margin-top:32px}.galeri::after{content:"";flex:200 1 0;height:0}'
+               '.galeri figure{margin:0;min-width:0;flex:calc(var(--o,1.33)*10) 1 calc(var(--o,1.33)*265px)}.svc.svc img{width:100%;height:auto!important;aspect-ratio:1/1;object-fit:cover}@media(max-width:640px){.galeri{gap:16px 10px}.galeri::after{display:none}.galeri figure{flex-basis:calc(var(--o,1.33)*170px)}}'
                '.galeri img,.galeri video{width:100%;height:auto;border-radius:6px;display:block;cursor:zoom-in;background:var(--stone)}'
                '.galeri figcaption{font-size:14px;color:var(--mute);margin-top:6px}.buyut{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;cursor:zoom-out}'
                '.buyut img{max-width:100%;max-height:100%;border-radius:4px}.refs{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--soft);font-size:16px;margin-top:10px}</style>')
