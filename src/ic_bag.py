@@ -23,12 +23,14 @@ BAG = {
     'poster-baski': ([DOSYA, SABLON], 'afis-ve-poster'), 'pirinc-tabela': ([SOZLUK], 'yonlendirme-ve-pirinc-tabela'),
     'sticker-baski': ([STICKER], None), 'seffaf-sticker-baski': ([STICKER], None), 'logo-sticker-baski': ([STICKER], None),
     'cocuk-odasi-duvar-kagidi': ([('greenguard-gold-cocuk-odasi-duvar-kagidi', 'Çocuk odasında mürekkep güvenli mi?')], None),
+    'folyo-kaplama': ([OMUR], 'cam-vitrin-ve-folyo'), 'yonlendirme-tabelalari': ([SOZLUK], 'yonlendirme-ve-pirinc-tabela'), 'ayakli-panolar': ([PANO], 'fotoblok-ve-dekupe'),
     'kartvizit-baski': ([SABLON, SOZLUK], None), 'davetiye-baski': ([SABLON, SOZLUK], None),
     'soguk-dtf-baski': ([DOSYA, SOZLUK], None), 'sicak-dtf-baski': ([DOSYA, SOZLUK], None),
 }
 ADLAR = {'folyo-baski': 'Folyo baskı', 'folyo-yazi-kesim': 'Folyo yazı kesim', 'one-way-vision': 'One way vision', 'ofis-cam-filmi': 'Ofis cam filmi',
          'branda-baski': 'Branda baskı', 'mesh-branda': 'Mesh branda', 'fotoblok-baski': 'Fotoblok baskı', 'foreks-baski': 'Foreks baskı',
-         'dekupe-figur': 'Dekupe figür', 'afis-baski': 'Afiş baskı', 'poster-baski': 'Poster baskı', 'pirinc-tabela': 'Pirinç tabela'}
+         'dekupe-figur': 'Dekupe figür', 'afis-baski': 'Afiş baskı', 'poster-baski': 'Poster baskı', 'pirinc-tabela': 'Pirinç tabela',
+         'folyo-kaplama': 'Folyo kaplama', 'yonlendirme-tabelalari': 'Yönlendirme tabelaları', 'ayakli-panolar': 'Ayaklı panolar'}
 GALERI_EK = {'tabela-ve-kabartma-harf': [('/hazir-urunler/', 'Hazır tabelalar'), ('/pirinc-tabela/', 'Pirinç tabela')],
              'yonlendirme-ve-pirinc-tabela': [('/hazir-urunler/', 'Hazır yönlendirme levhaları')],
              'bina-ve-cephe-giydirme': [('/branda-baski/', 'Branda baskı'), ('/mesh-branda/', 'Mesh branda')]}

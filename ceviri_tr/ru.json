@@ -2562,7 +2562,7 @@
  "Duvarda ya da tavanda durur, afişini siz değiştirirsiniz. Her kampanyada yeni tabela bastırmanız gerekmez.": "Висит на стене или потолке, постер меняете сами. Не нужна новая вывеска под каждую акцию.",
  "Afiş dahil mi?": "Постер входит в комплект?",
  "Hayır. İsterseniz afişi de biz basarız; sipariş notuna yazın.": "Нет. При желании напечатаем и постер; укажите это в примечании к заказу.",
- "Ürününüzün fotoğrafına dokunun; açılan sayfada ölçünüzü yazın, fiyatınız anında görünür. Dosyanızı yükleyip onaylayın, telefon numaranızı yazıp ürünü sepete ekleyin. Ödemeyi sepette kartla yaparsınız. Dosyanızda düzeltme gerekirse size dönüp birlikte çözeriz.": "Нажмите на фото товара; на открывшейся странице укажите размер — цена появится сразу. Загрузите и подтвердите файл, укажите номер телефона и отправьте заказ. Если файл прошёл первую проверку, вы сразу оплачиваете картой; если нужно что-то исправить, мы свяжемся с вами и решим вместе.",
+ "Ürününüzün fotoğrafına dokunun; açılan sayfada ölçünüzü yazın, fiyatınız anında görünür. Ürünü sepete ekleyin, ödemeyi sepette kartla yapın. Baskı dosyanızı sipariş verirken yükleyebilir ya da ödemeden sonra gönderebilirsiniz. Dosyanızda düzeltme gerekirse size dönüp birlikte çözeriz.": "Нажмите на фото товара; на открывшейся странице укажите размер — цена появится сразу. Загрузите и подтвердите файл, укажите номер телефона и отправьте заказ. Если файл прошёл первую проверку, вы сразу оплачиваете картой; если нужно что-то исправить, мы свяжемся с вами и решим вместе.",
  "PDF, AI, EPS ve SVG tercih ederiz. Yazılar eğriye çevrilmiş, kesim çizgisi ayrı katmanda olmalı. PNG, JPG ve TIFF dosyalarda gerçek ölçüde 150 dpi ve üzeri en iyi sonucu verir. Ürün sayfasında dosyanızı yüklediğinizde bunlar otomatik kontrol edilir.": "Лучше всего PDF, AI, EPS и SVG. Текст нужно перевести в кривые, линию резки — на отдельный слой. PNG, JPG и TIFF — не меньше 150 dpi в реальном размере. Когда вы загружаете файл на странице товара, мы проверяем это автоматически.",
  "Takvim": "Календарь",
  "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir; takvimde KDV dahil 3.000 ₺ altındaki siparişlerde 200 ₺ kargo eklenir.": "После подтверждения заказа он передаётся курьеру в течение 3 рабочих дней. Доставка по Турции бесплатная.",
@@ -2994,5 +2994,7 @@
  "Uzun afiş standı: 160 cm boyunda, çift taraflı afiş standı. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.": "Высокая стойка для постера. Выберите цвет, оплатите картой; отправка за 3 рабочих дня.",
  "Masa numarası seti — 20’li: 1’den 20’ye numaralı, iki yüzü yazılı alüminyum masa numaraları. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.": "Набор номеров столов — 20 штук. Выберите цвет, оплатите картой; отправка за 3 рабочих дня.",
  "Masaüstü bilgi tenti — 6’lı set: kampanya, günün menüsü ya da duyuru için mıknatıslı tent. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.": "Настольные таблички-домики — набор из 6. Выберите цвет, оплатите картой; отправка за 3 рабочих дня.",
- "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 5 yıl dayanır; güneşe ve suya dayanıklıdır": "Ламинированные наклейки служат на улице 5 лет по данным Oracal; устойчивы к солнцу и воде"
+ "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 5 yıl dayanır; güneşe ve suya dayanıklıdır": "Ламинированные наклейки служат на улице 5 лет по данным Oracal; устойчивы к солнцу и воде",
+ "Hayır, ölçü doğru": "Нет, размер верный",
+ "Ölçünüzü kontrol edin.": "Проверьте размер."
 }

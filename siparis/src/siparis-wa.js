@@ -57,6 +57,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
         return { el: e, metin: 'Devam etmek için “' + s + '” kutusunu doldurun.' }; }
       if (e.getAttribute('aria-invalid') === 'true') return { el: e, metin: 'İşaretli kutudaki değeri kontrol edin.' };
     }
+    var mn = document.getElementById('metreNot'); if (mn && mn.querySelector('button')) return { el: mn, metin: 'Ölçünüzü kontrol edin.' };
     var dk = document.getElementById('dosyaZaman'), n = temiz((document.getElementById('devamNot') || {}).textContent), o = document.getElementById('onay');
     if (dk && g(dk) && /dosyanızı yükleyin/i.test(n)) return { el: dk, metin: 'Dosyanızı yükleyin ya da ödemeden sonra göndermeyi seçin.' };
     if (btn.disabled && o && !o.checked && (HAZIR || /onay kutusunu işaretleyin/i.test(n) || !n)) return { el: o.closest('label') || o, metin: 'Son adım: Onay kutusunu işaretleyin.' };
@@ -238,7 +239,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
       if (el.type === 'checkbox') { if (el.checked) satir.push(etiketMetni(el.closest('label')) || el.id); return; }
       var v = el.tagName === 'SELECT' ? temiz(el.options[el.selectedIndex] && el.options[el.selectedIndex].text) : temiz(el.value);
       if (!v) return;
-      var ad = etiketMetni(el.closest('label')) || temiz(el.getAttribute('placeholder')) || el.id;
+      var ad = etiketMetni(el.closest('label')).replace(/\s*[−–-]\s*\+\s*$/, '') || temiz(el.getAttribute('placeholder')) || el.id; // adet kutusunun −/+ düğmeleri etikete karışmasın
       satir.push(ad + ': ' + v);
     });
     document.querySelectorAll('.filecard b').forEach(function (b) { var n = temiz(b.textContent); if (n && dosyalar.indexOf(n) < 0) dosyalar.push(n); });

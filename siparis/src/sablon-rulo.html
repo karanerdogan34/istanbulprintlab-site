@@ -434,7 +434,7 @@ function ciz(){
   if (hz) $('hizli').innerHTML = '<button type="button" class="chip-btn" data-ornek>Örnek ölçüyü uygula: '+esc(ornekMetni())+' · '+tl(hz)+' '+DAHIL()+'</button>';
   $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
   // metre yazan müşteri: 3,2 × 2,6 yazınca 3 cm'lik iş fiyatlanmasın diye uyarılır; tek dokunuşla santimetreye çevirir
-  IPLMotor.metreUyari($('metreNot'), cerVarMi || C.kesim ? null : [$('en'), $('boy')], ciz, C.net_en);
+  var metreBekle = IPLMotor.metreUyari($('metreNot'), cerVarMi || C.kesim ? null : [$('en'), $('boy')], ciz, C.net_en);
   // tek parça sınırını aşan ölçüde neden, ölçü kutularının hemen altında da yazar
   if (r.durum === 'teklif' && dolu && IPLMotor.sayi(g.en) > 0 && IPLMotor.sayi(g.boy) > 0 && !(mz && mz.teklif) && g.sekil !== 'ozel') $('olcuErr').textContent = r.mesaj;
 
@@ -455,7 +455,7 @@ function ciz(){
     if (!pp.ctl.var()) { pGonder = pOde = false; if (!pNeden) pNeden = 'Parça '+pp.no+': '+'Baskı dosyanızı yükleyin.'; return; }
     if (!pp.ctl.gonderilebilir(pd)) { pGonder = pOde = false; if (!pNeden) pNeden = 'Parça '+pp.no+': '+(pp.ctl.neden(pd) || 'Dosyayı kontrol edin.'); return; }
     if (!pp.ctl.odenebilir(pd)) pOde = false; });
-  var hazir = !ozelTes && r.durum==='tamam' && ctl.gonderilebilir(d) && pGonder && $('onay').checked;
+  var hazir = !ozelTes && r.durum==='tamam' && ctl.gonderilebilir(d) && pGonder && $('onay').checked && !metreBekle;
   window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && ctl.odenebilir(d) && pOde)}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
   $('devam').disabled = !hazir;
   $('devam').style.display = (r.durum==='teklif' || ozelTes) ? 'none' : '';
@@ -464,6 +464,7 @@ function ciz(){
   if (r.durum==='tamam' && ctl.var() && !ctl.gonderilebilir(d)) neden = ctl.neden(d) || neden;
   else if (r.durum==='tamam' && ctl.var() && pNeden) neden = pNeden;
   $('devamNot').textContent = hazir ? ((r.kargoYurtdisi || r.kargoAyrica) && (window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır. Şimdi yalnızca ürün bedelini ödersiniz, kargo ücretini ayrıca bildiririz.' : (window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' : 'Telefon numaranızı yazıp gönderin. Siparişinizi kontrol edip size ödeme bağlantısı göndeririz.') : neden;
+  if (metreBekle) $('devamNot').textContent = 'Ölçünüzü kontrol edin.';
   $('devamNot').style.display = (r.durum==='teklif' || ozelTes) ? 'none' : '';
 }
 

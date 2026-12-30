@@ -25,6 +25,6 @@ export const tlYazi = (x) => Number(x).toLocaleString('tr-TR', { minimumFraction
 // Özet metni: "Adet" satırı yeni adede çevrilir, eski adede göre yazılmış "Ön hesaplama" bölümü çıkarılır, en üste uyarı yazılır.
 export function ozetAdet(ozet, ilk, yeni, tutar) {
   const bloklar = String(ozet || '').replace(/^ADET SEPETTE DEĞİŞTİ[^\n]*\n\n?/, '').split('\n\n').filter((b) => !/^Ön hesaplama:/.test(b))
-    .map((b) => b.split('\n').map((s) => (/^•\s*Adet\b/i.test(s) && s.includes(':') ? s.slice(0, s.lastIndexOf(':') + 1) + ' ' + yeni : s)).join('\n'));
+    .map((b) => b.split('\n').map((s) => (/^•\s*(Adet\b|Set sayısı)/i.test(s) && s.includes(':') ? s.slice(0, s.lastIndexOf(':') + 1) + ' ' + yeni : s)).join('\n'));
   return 'ADET SEPETTE DEĞİŞTİ: ' + yeni + ' ADET ÜRETİN (ilk seçim ' + ilk + ' idi). Güncel tutar: ' + tlYazi(tutar) + '\n\n' + bloklar.join('\n\n');
 }

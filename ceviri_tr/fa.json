@@ -2562,7 +2562,7 @@
  "Duvarda ya da tavanda durur, afişini siz değiştirirsiniz. Her kampanyada yeni tabela bastırmanız gerekmez.": "از دیوار یا سقف آویزان می‌شود و پوستر را خودتان عوض می‌کنید. برای هر کمپین تابلوی تازه لازم نیست.",
  "Afiş dahil mi?": "پوستر همراه آن است؟",
  "Hayır. İsterseniz afişi de biz basarız; sipariş notuna yazın.": "خیر. در صورت تمایل پوستر را هم چاپ می‌کنیم؛ در یادداشت سفارش بنویسید.",
- "Ürününüzün fotoğrafına dokunun; açılan sayfada ölçünüzü yazın, fiyatınız anında görünür. Dosyanızı yükleyip onaylayın, telefon numaranızı yazıp ürünü sepete ekleyin. Ödemeyi sepette kartla yaparsınız. Dosyanızda düzeltme gerekirse size dönüp birlikte çözeriz.": "روی عکس محصول بزنید؛ در صفحه‌ای که باز می‌شود اندازه را بنویسید تا قیمت فوراً نمایش داده شود. فایل را بارگذاری و تأیید کنید، شماره تلفن را بنویسید و سفارش را بفرستید. اگر فایل از بررسی اول بگذرد فوراً با کارت می‌پردازید؛ اگر اصلاح لازم باشد با شما تماس می‌گیریم و با هم حلش می‌کنیم.",
+ "Ürününüzün fotoğrafına dokunun; açılan sayfada ölçünüzü yazın, fiyatınız anında görünür. Ürünü sepete ekleyin, ödemeyi sepette kartla yapın. Baskı dosyanızı sipariş verirken yükleyebilir ya da ödemeden sonra gönderebilirsiniz. Dosyanızda düzeltme gerekirse size dönüp birlikte çözeriz.": "روی عکس محصول بزنید؛ در صفحه‌ای که باز می‌شود اندازه را بنویسید تا قیمت فوراً نمایش داده شود. فایل را بارگذاری و تأیید کنید، شماره تلفن را بنویسید و سفارش را بفرستید. اگر فایل از بررسی اول بگذرد فوراً با کارت می‌پردازید؛ اگر اصلاح لازم باشد با شما تماس می‌گیریم و با هم حلش می‌کنیم.",
  "PDF, AI, EPS ve SVG tercih ederiz. Yazılar eğriye çevrilmiş, kesim çizgisi ayrı katmanda olmalı. PNG, JPG ve TIFF dosyalarda gerçek ölçüde 150 dpi ve üzeri en iyi sonucu verir. Ürün sayfasında dosyanızı yüklediğinizde bunlar otomatik kontrol edilir.": "PDF، AI، EPS و SVG را ترجیح می‌دهیم. متن‌ها باید به منحنی تبدیل شوند و خط برش در لایه جدا باشد. PNG، JPG و TIFF دست‌کم ۱۵۰ dpi در اندازه واقعی. وقتی فایل را در صفحه محصول بارگذاری کنید، خودکار بررسی می‌کنیم.",
  "Takvim": "تقویم",
  "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir; takvimde KDV dahil 3.000 ₺ altındaki siparişlerde 200 ₺ kargo eklenir.": "پس از تأیید سفارش، ظرف ۳ روز کاری تحویل شرکت حمل می‌شود. ارسال در داخل ترکیه رایگان است.",
@@ -2994,5 +2994,7 @@
  "Uzun afiş standı: 160 cm boyunda, çift taraflı afiş standı. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.": "استند پوستر بلند. رنگ را انتخاب و با کارت پرداخت کنید؛ ارسال تا ۳ روز کاری.",
  "Masa numarası seti — 20’li: 1’den 20’ye numaralı, iki yüzü yazılı alüminyum masa numaraları. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.": "ست شماره میز — ۲۰ عددی. رنگ را انتخاب و با کارت پرداخت کنید؛ ارسال تا ۳ روز کاری.",
  "Masaüstü bilgi tenti — 6’lı set: kampanya, günün menüsü ya da duyuru için mıknatıslı tent. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.": "استند رومیزی — ست ۶ عددی. رنگ را انتخاب و با کارت پرداخت کنید؛ ارسال تا ۳ روز کاری.",
- "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 5 yıl dayanır; güneşe ve suya dayanıklıdır": "استیکرهای لمینت‌شده طبق داده‌های Oracal در فضای باز ۵ سال دوام دارند و در برابر آفتاب و آب مقاوم‌اند"
+ "Laminasyonlu stickerlar Oracal verilerine göre dış mekânda 5 yıl dayanır; güneşe ve suya dayanıklıdır": "استیکرهای لمینت‌شده طبق داده‌های Oracal در فضای باز ۵ سال دوام دارند و در برابر آفتاب و آب مقاوم‌اند",
+ "Hayır, ölçü doğru": "نه، اندازه درست است",
+ "Ölçünüzü kontrol edin.": "اندازه را بررسی کنید."
 }

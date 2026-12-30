@@ -92,7 +92,7 @@ export default async (req) => {
   if (t.nakliye) veri.ny = 1; // kargoyla gönderilmeyen ürün (foreks, fotoblok): ödeme sayfasında teslimat uyarısı gösterilir
   // Ödemeye esas sipariş kaydı (sonradan değişmez): ürün, seçimler, tutar, kargo ve Drive'daki dosya kimliği
   await linkYaz(id, { ...veri, durum: 'bekliyor', olusturma: new Date().toISOString(), test: a.test === '1', kaynak: 'hesaplayici',
-    siparis: { gosterim: [{ talep: no, ad: k.urunAd, secim: (k.secim || []).filter((s) => !/^(Adet|Quantity)\b/i.test(s)), gorsel: k.gorsel || '', adet: String(k.hesap.girdi.adet || '1'), kurus: t.kurus - (t.kargoKurus || 0), dosyaSonra: !!k.dosyaSonra }], talep: no, urun: k.hesap.kod, girdi: k.hesap.girdi, dosyaId: (k.dosya && k.dosya.id) || null, dosyaAd: (k.dosya && k.dosya.ad) || null, telefon: k.telefon } });
+    siparis: { gosterim: [{ talep: no, ad: k.urunAd, secim: (k.secim || []).filter((s) => !/^((Adet|Quantity)\b|Set sayısı)/i.test(s)), gorsel: k.gorsel || '', adet: String(k.hesap.girdi.adet || '1'), kurus: t.kurus - (t.kargoKurus || 0), dosyaSonra: !!k.dosyaSonra }], talep: no, urun: k.hesap.kod, girdi: k.hesap.girdi, dosyaId: (k.dosya && k.dosya.id) || null, dosyaAd: (k.dosya && k.dosya.ad) || null, telefon: k.telefon } });
   const link = SITE + '/odeme/?l=' + linkImzala(a, veri);
   await talepGuncelle(no, (e) => ({ ...e, odeme: { linkId: id, link, kurus: t.kurus, zaman: new Date().toISOString() } })).catch((e) => console.error('Talebe ödeme bağlantısı yazılamadı:', no, e && e.message));
   return json({ link, kurus: t.kurus });

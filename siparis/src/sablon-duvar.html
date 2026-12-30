@@ -265,7 +265,7 @@ function ciz(){
     $('mTop').textContent = tl(r.genelToplam || r.toplam); if ($('mKdv')) $('mKdv').textContent = DAHIL(); if ($('kargoNot')) $('kargoNot').style.display = YD ? 'none' : '';
   }
   $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
-  IPLMotor.metreUyari($('metreNot'), [$('en'), $('boy')], ciz);
+  var metreBekle = IPLMotor.metreUyari($('metreNot'), [$('en'), $('boy')], ciz);
   if (r.durum === 'teklif' && dolu && IPLMotor.sayi(g.en) > 0 && IPLMotor.sayi(g.boy) > 0 && !(mz && mz.teklif)) $('olcuErr').textContent = r.mesaj;
   planCiz(r, g);
 
@@ -277,7 +277,7 @@ function ciz(){
     if (!pp.ctl.var()) { pGonder = pOde = false; if (!pNeden) pNeden = 'Parça '+pp.no+': '+'Baskı dosyanızı yükleyin.'; return; }
     if (!pp.ctl.gonderilebilir(pd)) { pGonder = pOde = false; if (!pNeden) pNeden = 'Parça '+pp.no+': '+(pp.ctl.neden(pd) || 'Dosyayı kontrol edin.'); return; }
     if (!pp.ctl.odenebilir(pd)) pOde = false; });
-  var hazir = r.durum==='tamam' && ctl.gonderilebilir(d) && pGonder && $('onay').checked;
+  var hazir = r.durum==='tamam' && ctl.gonderilebilir(d) && pGonder && $('onay').checked && !metreBekle;
   window.IPLSiparis = {kod: KOD, girdi: g, odenebilir: !!(hazir && ctl.odenebilir(d) && pOde)}; // doğrudan kartla ödeme: tutar sunucuda yeniden hesaplanır
   $('devam').disabled = !hazir;
   $('devam').style.display = r.durum==='teklif' ? 'none' : '';
@@ -288,6 +288,7 @@ function ciz(){
   else if (r.durum==='tamam' && ctl.var() && pNeden) neden = pNeden;
   if (PL.length && ctl.var() && ctl.gonderilebilir(d) && !$('onay').checked && !pNeden) neden = 'Onay kutusunu işaretleyin.';
   $('devamNot').textContent = hazir ? ((window.IPLSiparis||{}).odenebilir ? 'Telefon numaranızı yazıp gönderin; hemen ardından ödeme sayfası açılır.' + (r.kargoAyrica ? ' ' + 'Şimdi yalnızca ürün bedelini ödersiniz, kargo ücretini ayrıca bildiririz.' : '') : 'Telefon numaranızı yazıp gönderin. Siparişinizi kontrol edip size ödeme bağlantısı göndeririz.') : neden;
+  if (metreBekle) $('devamNot').textContent = 'Ölçünüzü kontrol edin.';
 }
 
 $('f').addEventListener('input', ciz);

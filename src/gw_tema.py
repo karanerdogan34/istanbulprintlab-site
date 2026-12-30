@@ -24,7 +24,7 @@ body.uf input,body.uf select,body.uf textarea{font-size:16px}
 body.uf .topbar{background:var(--gw-kirmizi);color:#FEFBF4;font-size:15px;font-family:Archivo,sans-serif}
 body.uf .topbar>.wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px;padding-top:6px;padding-bottom:6px}
 body.uf .topbar .gw-duyuru{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;min-width:0}
-body.uf .topbar .gw-msj{position:relative;display:grid;min-width:0;flex:1 1 auto;max-width:900px}
+body.uf .topbar .gw-msj{align-items:center;position:relative;display:grid;min-width:0;flex:1 1 auto;max-width:900px}
 body.uf .topbar .gw-msj>span{display:block!important;grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .7s ease;pointer-events:none}
 body.uf .topbar .gw-msj>span.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.5s}
 body.uf .topbar .gw-msj a{text-decoration:underline;text-underline-offset:3px}
