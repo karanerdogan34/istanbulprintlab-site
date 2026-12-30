@@ -522,7 +522,7 @@ def sepet_sayfasi():
 # ---------- fiyatlar ----------
 TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|-kdv|:ham)?\}\}')
 HER_TOK = re.compile(r'\{\{[^{}]{0,40}\}\}')
-KDV_DAHIL = {'takvim', 'takvim_cerceveli'}
+KDV_DAHIL = {'takvim', 'takvim_cerceveli', 'cam_filmi_baslangic'}
 # Her fiyat için makul aralık (TL). Dışında kalan değer derlemeyi durdurur.
 ARALIK = {'asgari': (0, 20000), 'kargo_esik': (0, 200000), 'kargo_ucreti': (0, 5000), 'kargo_max_m2': (1, 1000), 'rollup': (500, 50000)}
 VARSAYILAN_ARALIK = (50, 30000)
@@ -1113,7 +1113,7 @@ def llms_txt():
     for yol, ad in (('pirinc-tabela', 'Pirinç tabela'), ('rulo-etiket-baski', 'Rulo etiket baskı'), ('ofis-cam-filmi', 'Ofis cam filmi ve kumlama folyo'),
                     ('yilbasi-ayakli-fotoblok', 'Yılbaşı ayaklı fotoblok (AVM ve mağazalar)'), ('folyo-kaplama', 'Folyo kaplama'), ('cam-yazisi-uygulama', 'Cam yazısı uygulama')):
         if os.path.exists('%s/%s/index.html' % (DIST, yol)):
-            teklif.append('- [%s](%s/%s/)' % (ad, taban, yol))
+            teklif.append('- [%s](%s/%s/)%s' % (ad, taban, yol, ": %s ₺'den başlar, KDV dahil" % '{:,}'.format(js('content/fiyatlar.json')['cam_filmi_baslangic']).replace(',', '.') if yol == 'ofis-cam-filmi' else ''))
     # Rehber makaleleri: dizine açık her /rehber/ sayfası, H1 başlığıyla (elle liste tutulmuyor, yeni makale eklenince kendiliğinden girer)
     REHBER_SIRA = ['greenguard-gold-cocuk-odasi-duvar-kagidi', '3m-mi-oracal-mi-folyo-omru', 'one-way-vision-nedir',
                    'ofis-cami-kumlama-mi-baskili-film-mi', 'iyi-branda-baski-nasil-anlasilir', 'branda-mi-mesh-mi', 'sticker-mi-folyo-baski-mi']
@@ -1931,8 +1931,8 @@ def hesap_seridi():
         MUR = "Japonya'dan orijinal Mimaki mürekkep"
         GG = 'GREENGUARD Gold sertifikalı, düşük kimyasal emisyonlu mürekkep'
         kalite = {
-            'folyo-baski': 'Orijinal Oracal folyo (3M folyo için WhatsApp\'tan fiyat alın) · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard · laminasyonlu folyoda Oracal ve 3M verilerine göre 7 yıl' % MUR,
-            'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s · laminasyonda Oracal Oraguard · laminasyonlu stickerda Oracal verilerine göre 7 yıl' % MUR,
+            'folyo-baski': 'Orijinal Oracal folyo (3M folyo için WhatsApp\'tan fiyat alın) · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard · laminasyonlu folyoda Oracal verilerine göre 5 yıl' % MUR,
+            'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s · laminasyonda Oracal Oraguard · laminasyonlu stickerda Oracal verilerine göre 5 yıl' % MUR,
             'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,
             'afis-baski': 'Dış mekâna dayanıklı Avrupa branda veya ekonomik blueback · %s · keskin, okunaklı yazılar' % MUR,
             'mesh-baski': 'Rüzgârı geçiren dayanıklı mesh branda · %s · uzaktan okunaklı baskı · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,

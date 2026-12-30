@@ -39,7 +39,7 @@ iplLoadGTM();
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://www.istanbulprintlab.com/"}, {"@type": "ListItem", "position": 2, "name": "Ofis cam filmi ve kumlama folyo", "item": "https://www.istanbulprintlab.com/ofis-cam-filmi/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "tr", "mainEntity": [{"@type": "Question", "name": "Kumlama folyo ışığı keser mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Kumlama folyo ışığı geçirir, yalnızca görüşü engeller. Oda aydınlık kalır."}}, {"@type": "Question", "name": "Sadece göz hizasını kapatmak mümkün mü?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Şerit kumlama ile oturan ve ayakta duran kişilerin göz hizası kapanır, camın geri kalanı şeffaf kalır."}}, {"@type": "Question", "name": "Logomuzu veya kurumsal desenimizi uygulayabilir misiniz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Logo ve desenler kumlama folyodan kesilir ya da ultra clear şeffaf folyoya renkli basılır."}}, {"@type": "Question", "name": "Folyo sonradan sökülebilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Isıtılarak yavaşça sökülür. Uzun süre camda kalan folyolarda yapışkan izi kalabilir; bu iz temizlenir."}}, {"@type": "Question", "name": "Fiyat nasıl belirleniyor?", "acceptedAnswer": {"@type": "Answer", "text": "Cam ölçüsü, toplam m², folyo türü ve montaj yerine göre. Cam ölçülerini veya fotoğraflarını gönderin, numaralı teklif hazırlayalım."}}]}</script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Service", "name": "Ofis cam filmi ve kumlama folyo uygulaması", "serviceType": "Cam filmi, kumlama folyo, ultra clear folyo baskı", "provider": {"@id": "https://www.istanbulprintlab.com/#isletme"}, "areaServed": {"@type": "City", "name": "İstanbul"}, "url": "https://www.istanbulprintlab.com/ofis-cam-filmi/"}
+{"@context": "https://schema.org", "@type": "Service", "name": "Ofis cam filmi ve kumlama folyo uygulaması", "serviceType": "Cam filmi, kumlama folyo, ultra clear folyo baskı", "provider": {"@id": "https://www.istanbulprintlab.com/#isletme"}, "areaServed": {"@type": "City", "name": "İstanbul"}, "url": "https://www.istanbulprintlab.com/ofis-cam-filmi/", "offers": {"@type": "Offer", "priceCurrency": "TRY", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "{{cam_filmi_baslangic:ham}}", "priceCurrency": "TRY", "valueAddedTaxIncluded": true}}}
 </script>
 <style>
 :root{--ink:#3E5843;--paper:#FEFBF4;--stone:#FAF2E6;--line:#CED2C8;--mute:#5A6E5D;--soft:#4C6551;--dline:#4C6551;--dmute:#D7DED5;--ok:#3E5843;--warn:#8A5A00;--bad:#B61D0F}
@@ -418,7 +418,7 @@ main{counter-reset:sec}
 <h1 style="margin-top:8px">Ofis cam filmi ve kumlama folyo</h1>
 <p class="lead" style="margin-top:10px">Işık geçsin, içerisi görünmesin: kumlama ve şerit kumlama mahremiyet sağlar, logolu kesim ve ultra clear baskı ise camı kurumsal kimliğinizle giydirir; ölçü, üretim ve montaj kendi ekibimizle.</p>
 <table class="spec" style="margin-top:14px"><tbody>
-<tr><th scope="row">Fiyat</th><td>Toplam cam alanı, folyo türü ve uygulama yerine göre teklifle. <a href="/rehber/ofis-cam-filmi-fiyati/">Fiyatı neler değiştirir?</a></td></tr>
+<tr><th scope="row">Fiyat</th><td><b>{{cam_filmi_baslangic}} ₺'den başlayan fiyatlar</b> (KDV dahil). Cam alanı, folyo türü ve uygulama yerine göre değişir. <a href="/rehber/ofis-cam-filmi-fiyati/">Fiyatı neler değiştirir?</a></td></tr>
 <tr><th scope="row">Süre</th><td>Standart işler tasarım ve ödeme onayından sonra 1–2 iş gününde hazırlanır; montaj günü birlikte belirlenir</td></tr>
 <tr><th scope="row">Montaj</th><td>İstanbul içinde kendi ekibimizle, yerinde</td></tr>
 </tbody></table></div>
@@ -433,7 +433,7 @@ main{counter-reset:sec}
 </div>
 <div class="sum" aria-live="polite">
 <div class="line"><span>Toplam cam alanı</span><span class="total" id="camArea" style="font-size:28px">—</span></div>
-<div class="line"><span>Fiyat</span><span>Ölçü ve uygulama türüne göre teklifle</span></div>
+<div class="line"><span>Fiyat</span><span>{{cam_filmi_baslangic}} ₺'den başlar; ölçü ve uygulama türüne göre teklifle</span></div>
 <div class="line"><span>Montaj</span><span>İstanbul içinde kendi ekibimizle, yerinde</span></div>
 <div class="line"><span>İstanbul dışı</span><span>Ölçüsünde üretim + kargo</span></div>
 </div>

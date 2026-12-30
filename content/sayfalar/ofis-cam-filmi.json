@@ -1,7 +1,7 @@
 {
   "yol": "ofis-cam-filmi",
   "seo_baslik": "Ofis Cam Filmi ve Kumlama Folyo İstanbul | IstanbulPrintLab",
-  "seo_aciklama": "Ofis, iş yeri ve dükkân cam filmi: kumlama, şerit kumlama, logolu kesim ve şeffaf folyoya baskı. İstanbul'da ölçü, üretim ve montaj tek elden.",
+  "seo_aciklama": "Ofis, iş yeri ve dükkân cam filmi {{cam_filmi_baslangic}} ₺'den başlar: kumlama, şerit kumlama, logolu kesim. İstanbul'da ölçü, üretim ve montaj tek elden.",
   "etiket": "Plaza · Ofis · Balkon ve pencere",
   "baslik": "Ofis cam filmi ve kumlama folyo",
   "giris": "Işık geçsin, içerisi görünmesin: kumlama ve şerit kumlama mahremiyet sağlar, logolu kesim ve ultra clear baskı ise camı kurumsal kimliğinizle giydirir; ölçü, üretim ve montaj kendi ekibimizle.",
@@ -9,11 +9,11 @@
   "fotolar": [],
   "ozellikler": [],
   "sss": [
-  {
-   "soru": "Dışarıyı gösteren, içeriyi göstermeyen cam filmi var mı?",
-   "cevap": "Gündüz bu etkiyi [one way vision](/one-way-vision/) verir: dışarıdan baskı görünür, içeriden dışarısı görülür. Gece içeride ışık yanınca içerisi görünebilir. Gece gündüz gizlilik istiyorsanız kumlama folyo seçin; o zaman siz de dışarıyı göremezsiniz.",
-   "acik": false
-  },
+    {
+      "soru": "Dışarıyı gösteren, içeriyi göstermeyen cam filmi var mı?",
+      "cevap": "Gündüz bu etkiyi [one way vision](/one-way-vision/) verir: dışarıdan baskı görünür, içeriden dışarısı görülür. Gece içeride ışık yanınca içerisi görünebilir. Gece gündüz gizlilik istiyorsanız kumlama folyo seçin; o zaman siz de dışarıyı göremezsiniz.",
+      "acik": false
+    },
     {
       "soru": "Kumlama folyo ışığı keser mi?",
       "cevap": "Hayır. Kumlama folyo ışığı geçirir, yalnızca görüşü engeller. Oda aydınlık kalır.",
@@ -36,7 +36,7 @@
     },
     {
       "soru": "Ofis ve iş yeri cam filmi fiyatı ne kadar?",
-      "cevap": "Fiyat; toplam cam alanına, film türüne ve montaj yerine göre teklifle belirlenir. Cam ölçülerini veya fotoğraflarını gönderin, numaralı teklif hazırlayalım. [Fiyatı neler değiştirir?](/rehber/ofis-cam-filmi-fiyati/)",
+      "cevap": "Ofis ve iş yeri cam filminde fiyatlar {{cam_filmi_baslangic}} ₺'den başlar (KDV dahil). Kesin fiyat toplam cam alanına, film türüne ve montaj yerine göre değişir. Cam ölçülerini veya fotoğraflarını gönderin, numaralı teklif hazırlayalım. [Fiyatı neler değiştirir?](/rehber/ofis-cam-filmi-fiyati/)",
       "acik": false
     }
   ]
