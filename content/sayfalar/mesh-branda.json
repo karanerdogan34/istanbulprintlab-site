@@ -1,7 +1,7 @@
 {
   "yol": "mesh-branda",
   "seo_baslik": "Mesh Branda Baskı — Delikli Branda m² Fiyatı | IstanbulPrintLab",
-  "seo_aciklama": "Rüzgâr alan cephe, iskele ve şantiye için delikli mesh branda baskı {{mesh+kdv}} ₺ / m². Ölçünüzü yazın, fiyatı anında görün; 1–2 iş gününde kargoda.",
+  "seo_aciklama": "Rüzgâr alan cephe, iskele ve şantiye için delikli mesh branda baskı {{mesh}} ₺ + KDV / m². Ölçünüzü yazın, fiyatı anında görün; 1–2 iş gününde kargoda.",
   "etiket": "Büyük format · Dış mekan",
   "baslik": "Mesh branda baskı",
   "giris": "Rüzgâr alan cephe, iskele ve şantiye çevresi için hava geçiren delikli branda.",
@@ -60,6 +60,11 @@
     }
   ],
   "sss": [
+  {
+   "soru": "Mesh branda m² fiyatı ne kadar?",
+   "cevap": "Mesh branda baskı {{mesh}} ₺ + KDV / m²'dir. En az sipariş tutarı {{asgari}} ₺ + KDV. Ölçünüzü yazınca toplam fiyatı bu sayfada anında görürsünüz.",
+   "acik": false
+  },
     {
       "soru": "Mesh branda nedir?",
       "cevap": "Mesh, üzerinde küçük delikler bulunan, hava geçiren bir brandadır. Rüzgâr yükünü azalttığı için büyük cephelerde, iskelelerde ve şantiye çevresinde kullanılır.",

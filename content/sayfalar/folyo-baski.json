@@ -51,6 +51,11 @@
     }
   ],
   "sss": [
+  {
+   "soru": "Folyo baskı m² fiyatı ne kadar?",
+   "cevap": "Folyo baskı {{folyo}} ₺ + KDV / m²'dir. En az sipariş tutarı {{asgari}} ₺ + KDV. Ölçünüzü yazınca toplam fiyatı bu sayfada anında görürsünüz.",
+   "acik": false
+  },
     {
       "soru": "Hangi yüzeylere uygulanır?",
       "cevap": "Duvar, kapı, vitrin, dolap ve düz, temiz yüzeylere. Pürüzlü, tozlu veya yeni boyanmış yüzeylerde yapışma zayıf olabilir; uygulama yerini bize yazın.",

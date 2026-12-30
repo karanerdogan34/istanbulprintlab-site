@@ -9,6 +9,11 @@
   "fotolar": [],
   "ozellikler": [],
   "sss": [
+  {
+   "soru": "Dışarıyı gösteren, içeriyi göstermeyen cam filmi var mı?",
+   "cevap": "Gündüz bu etkiyi [one way vision](/one-way-vision/) verir: dışarıdan baskı görünür, içeriden dışarısı görülür. Gece içeride ışık yanınca içerisi görünebilir. Gece gündüz gizlilik istiyorsanız kumlama folyo seçin; o zaman siz de dışarıyı göremezsiniz.",
+   "acik": false
+  },
     {
       "soru": "Kumlama folyo ışığı keser mi?",
       "cevap": "Hayır. Kumlama folyo ışığı geçirir, yalnızca görüşü engeller. Oda aydınlık kalır.",
@@ -30,8 +35,8 @@
       "acik": false
     },
     {
-      "soru": "Fiyat nasıl belirleniyor?",
-      "cevap": "Cam ölçüsü, toplam m², folyo türü ve montaj yerine göre. Cam ölçülerini veya fotoğraflarını gönderin, numaralı teklif hazırlayalım.",
+      "soru": "Ofis ve iş yeri cam filmi fiyatı ne kadar?",
+      "cevap": "Fiyat; toplam cam alanına, film türüne ve montaj yerine göre teklifle belirlenir. Cam ölçülerini veya fotoğraflarını gönderin, numaralı teklif hazırlayalım. [Fiyatı neler değiştirir?](/rehber/ofis-cam-filmi-fiyati/)",
       "acik": false
     }
   ]

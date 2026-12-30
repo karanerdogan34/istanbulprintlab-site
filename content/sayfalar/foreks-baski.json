@@ -1,7 +1,7 @@
 {
  "yol": "foreks-baski",
  "seo_baslik": "Foreks Baskı İstanbul — Pano Fiyatı Hesapla | IstanbulPrintLab",
- "seo_aciklama": "Menü, yönlendirme ve tanıtım panosu için foreks baskı {{foreks+kdv}} ₺ / m²'den. 3, 5, 8 veya 10 mm seçin, ölçünüzü yazın, fiyatı anında görün.",
+ "seo_aciklama": "Menü, yönlendirme ve tanıtım panosu için foreks baskı {{foreks}} ₺ + KDV / m²'den. 3, 5, 8 veya 10 mm seçin, ölçünüzü yazın, fiyatı anında görün.",
  "etiket": "İç mekan · Pano ve tabela",
  "baslik": "Foreks baskı",
  "giris": "Reklamcılar arasında \"foreks baskı\" diye bilinen sert pano baskısını fotoblok levha üzerine üretiyoruz: tanıtım panosu, yönlendirme, dekupe figür ve dekor panoları.",
@@ -52,7 +52,7 @@
    "acik": false
   },
   {
-   "soru": "Fiyat nasıl hesaplanıyor?",
+   "soru": "Foreks baskı ne kadar?",
    "cevap": "Düz (dikdörtgen) kesim {{foreks}} ₺ + KDV / m²'den (3 mm) (laminasyonlu {{foreks_lam}} ₺ + KDV) üzerinden; asgari sipariş tutarı {{asgari}} ₺ + KDV, girdiğiniz ölçü ve adede göre hesaplanır. Özel kesim (dekupe) fiyatı daha yüksektir; teklifle bildiririz.",
    "acik": false
   },

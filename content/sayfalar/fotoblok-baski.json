@@ -1,7 +1,7 @@
 {
  "yol": "fotoblok-baski",
  "seo_baslik": "Fotoblok Baskı Fiyatı İstanbul — Pano, Figür | IstanbulPrintLab",
- "seo_aciklama": "Fotoblok baskı {{foreks+kdv}} ₺ / m²'den (3 mm). Ölçünüzü yazın, fiyatı anında görün. Kadıköy'de 1–2 iş gününde hazır; dekupe figür için teklif alın.",
+ "seo_aciklama": "Fotoblok baskı {{foreks}} ₺ + KDV / m²'den (3 mm). Ölçünüzü yazın, fiyatı anında görün. Kadıköy'de 1–2 iş gününde hazır; dekupe figür için teklif alın.",
  "etiket": "İç mekan · Tanıtım ve dekor",
  "baslik": "Fotoblok baskı",
  "giris": "Fotoblok levha üzerine baskı: tanıtım panosu, dekupe figür, fotoğraf ve dekor panoları.",
@@ -66,7 +66,7 @@
    "acik": false
   },
   {
-   "soru": "Fiyat nasıl hesaplanıyor?",
+   "soru": "Fotoblok baskı ne kadar?",
    "cevap": "Düz (dikdörtgen) fotoblok {{foreks}} ₺ + KDV / m²'den (3 mm) (laminasyonlu {{foreks_lam}} ₺ + KDV) birim fiyattan; asgari sipariş tutarı {{asgari}} ₺ + KDV, girdiğiniz ölçü ve adede göre toplam alan üzerinden hesaplanır. Özel kesim (dekupe) fotoblokun fiyatı daha yüksektir; fiyat için bizimle iletişime geçin.",
    "acik": false
   },
