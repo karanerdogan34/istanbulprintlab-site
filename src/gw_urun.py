@@ -65,7 +65,7 @@ body.uf .gwu-bilgi h3{font-size:16px;font-family:Archivo,sans-serif;font-weight:
 @media (max-width:999.98px){body.uf .crumbs{display:none}
  body.uf section.pdp .gwu-sol{display:contents}
  body.uf section.pdp[data-siparisli] .gwu-sol>div:first-child{order:-2;margin-bottom:18px}
- body.uf section.pdp[data-siparisli] .gwu-sonra{order:3}body.uf section.pdp[data-siparisli] .gwu-wa{order:2;margin:0}
+ body.uf section.pdp[data-siparisli] .gwu-sonra{order:3}body.uf section.pdp[data-siparisli] .gwu-wa{order:2;margin:0}body.uf section.pdp[data-siparisli] .ic-bag{order:4;margin:0!important}
  body.uf section.pdp[data-siparisli] .gwu-cizgi{order:0}}
 @media (max-width:767.98px){body.uf section.pdp[data-siparisli]{padding-top:0;gap:20px}
  body.uf section.pdp[data-siparisli] .gwu-sol>div:first-child{margin-left:-20px;margin-right:-20px}

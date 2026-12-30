@@ -81,6 +81,16 @@ def _denetle():
 
 
 _denetle()
+def temizle(s, css=False):
+    """Kaynak koddaki iç notlar yayınlanan sayfaya çıkmaz: tam satır yorumlar ve not içeren satır sonu yorumları silinir."""
+    NOT = r'(?:Karan Bey|G&W|Duet|Düet|George)'
+    s = re.sub(r'/\*(?:(?!\*/).)*?%s(?:(?!\*/).)*?\*/' % NOT, '', s, flags=re.S)
+    if css:
+        return s
+    s = re.sub(r'(?m)^[ \t]*//.*\n', '', s)
+    return re.sub(r'(?m)[ \t]+// (?=[^\n]*%s)[^\n\'"`]*(?:\'[^\n]*)?$' % NOT, '', s)
+
+
 motor = oku('src/motor.js')
 dosya_js = oku('src/dosya-kontrol.js')  # dosya kontrolü yalnız sayfalara gömülür (sunucu motoruna değil)
 css = oku('src/ortak.css')
@@ -119,7 +129,10 @@ for kod, u in F['urunler'].items():
                 if x.get(alan) and x.get('gorsel') and (alan != 'renk' or x[alan] in (u.get('renkler') or [])):
                     eslesme.setdefault(alan, {}).setdefault(u['renkler'].index(x[alan]) if alan == 'renk' else x[alan], []).append(x['gorsel'].split('?')[0].split('/')[-1])
         s = s.replace('__FOTOLAR__', json.dumps(eslesme, ensure_ascii=False))
-    if YAYIN: s = re.sub(r'<div class="testbar">.*?</div>\n?', '', s)
+    if YAYIN:
+        s = re.sub(r'<div class="testbar">.*?</div>\n?', '', s)
+        s = re.sub(r'(<style>)(.*?)(</style>)', lambda m: m.group(1) + temizle(m.group(2), True) + m.group(3), s, flags=re.S)
+        s = re.sub(r'(<script>)(.*?)(</script>)', lambda m: m.group(1) + temizle(m.group(2)) + m.group(3), s, flags=re.S)
     os.makedirs(os.path.join(CIKTI, kod), exist_ok=True)
     open(os.path.join(CIKTI, kod, 'index.html'), 'w', encoding='utf-8').write(s)
     print('derlendi:', kod)

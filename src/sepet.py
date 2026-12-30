@@ -125,6 +125,7 @@ FORM = """<section id="spOdeme" hidden aria-labelledby="spOdBas"><h2 id="spOdBas
 </form><div id="spCerceve" hidden></div></section>"""
 
 JS = r"""<script id="sepet-js">(function(){
+var SURE=/*SURE*/{}/**/;
 var K='ipl_sepet',kok=document.getElementById('sepet'),API='/.netlify/functions/sepet-odeme',son=null;
 function oku(){try{var v=JSON.parse(localStorage.getItem(K)||'[]'),s=Date.now()-7*864e5;return Array.isArray(v)?v.filter(function(x){return x&&x.no&&x.anahtar&&(!x.zaman||x.zaman>s)}):[]}catch(e){return[]}}
 function yaz(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}try{window.dispatchEvent(new Event('ipl-sepet'))}catch(e){}}
@@ -148,7 +149,7 @@ function ciz(){var s=oku();if(!s.length){bos();return}
  var satir=s.map(function(x){var o=d[x.no],tut=o&&o.kurus!=null?tl(o.kurus):esc(String(x.toplam||'…').replace(/\s*\+ KDV$/,''));
   return '<tr data-no="'+esc(x.no)+'"><td><div class="sp-urun">'+(x.gorsel?'<img src="'+esc(x.gorsel)+'" alt="" width="100" height="100" loading="lazy">':'')
   +'<div><a class="ad" href="'+esc(x.sayfa||'/baski/')+'">'+esc(x.ad||'Ürün')+'</a><ul>'+(x.secim||[]).filter(function(t){return !/^Adet\b/i.test(t)}).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'<li class="sp-adet-m">Adet: '+adk(x,o)+'</li></ul>'
-  +(o&&o.dosyaSonra?'<div class="no">Dosyanızı ödemeden sonra göndereceksiniz.</div>':'')+(o&&o.hata?'<div class="sp-hata">'+esc(o.hata)+(o.odendi?'':' <a href="'+esc(x.sayfa||'/baski/')+'">Ürün sayfasına git</a>')+'</div>':'')
+  +(o&&o.dosyaSonra?'<div class="no">Dosyanızı ödemeden sonra göndereceksiniz.</div>':'')+(SURE[(x.sayfa||'').split(/[?#]/)[0]]?'<div class="no">'+esc(SURE[x.sayfa.split(/[?#]/)[0]])+'</div>':'')+(o&&o.hata?'<div class="sp-hata">'+esc(o.hata)+(o.odendi?'':' <a href="'+esc(x.sayfa||'/baski/')+'">Ürün sayfasına git</a>')+'</div>':'')
   +'<button type="button" class="sp-kaldir">Kaldır</button></div></div></td><td class="adet">'+adk(x,o)+'</td><td class="sag sp-tutar">'+tut+'</td></tr>'}).join('');
  var notlar=[];if(son){if(son.kargoKurus&&son.ucretsizKargoyaKalanKurus>0)notlar.push('Ücretsiz kargoya '+tl(son.ucretsizKargoyaKalanKurus)+' kaldı (kargoyla gönderilen ürünlerde KDV dahil 3.000 ₺ ve üzeri).');if(son.nakliye)notlar.push('Foreks, fotoblok ve çerçeveli takvim kargoyla gönderilmez: Kadıköy atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz (bedeli önceden bildirilir).');
   if(son.asgariFarkKurus>0)notlar.unshift('Ürünleriniz '+tl(son.urunlerKurus)+' tutuyor, en az sipariş '+tl(son.urunlerKurus+son.asgariFarkKurus)+'. '+tl(son.asgariFarkKurus)+' tutarında ürün daha eklerseniz ek tutar ödemezsiniz.');
@@ -196,6 +197,23 @@ var sa=document.querySelector('.sp-sss-ara');if(sa)sa.addEventListener('input',f
  document.querySelectorAll('.sp-sss h2').forEach(function(h){var e=h.nextElementSibling,var_=false;while(e&&e.tagName==='DETAILS'){if(!e.hidden)var_=true;e=e.nextElementSibling}h.hidden=!var_});
  document.querySelector('.sp-sss-yok').hidden=!!n})
 })();</script>"""
+
+
+def sure_yaz(dist):
+    """Sepette her ürünün altında ne zaman kargoya verileceği yazar; metin ürün sayfasındaki "Teslim" satırından alınır."""
+    import glob, json, os, re, html
+    d = {}
+    for f in glob.glob(dist + '/*/index.html'):
+        m = re.search(r'<th[^>]*>Teslim</th>\s*<td[^>]*>(.*?)</td>', open(f, encoding='utf-8').read(), re.S)
+        if m:
+            t = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).split(';')[0].split('. ')[0].strip()
+            if 0 < len(t) < 110:
+                d['/%s/' % os.path.basename(os.path.dirname(f))] = t
+    y = dist + '/sepet/index.html'
+    s = open(y, encoding='utf-8').read()
+    s = s.replace('/*SURE*/{}/**/', json.dumps(d, ensure_ascii=False).replace('<', '\\u003c'))
+    open(y, 'w', encoding='utf-8').write(s)
+    return len(d)
 
 
 def ana_html():

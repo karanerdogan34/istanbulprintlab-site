@@ -7,7 +7,7 @@
   "giris": "Reklamcılar arasında \"foreks baskı\" diye bilinen sert pano baskısını fotoblok levha üzerine üretiyoruz: tanıtım panosu, yönlendirme, dekupe figür ve dekor panoları.",
   "neden": [
     "Kadıköy'deki atölyemizde Mimaki CJV200-160B ile üretim",
-    "Fiyat anında ekranda; dosyanızı yükleyip hemen ödeyebilirsiniz. Onayınız olmadan üretim başlamaz",
+    "Fiyat anında ekranda; dosyanızı sipariş verirken yükleyin ya da ödemeden sonra gönderin. Onayınız olmadan üretim başlamaz",
     "İstanbul içinde kendi ekibimizle montaj; levhalar kargoyla gönderilmez, atölyeden teslim ya da nakliye"
   ],
   "fotolar": [
@@ -48,7 +48,7 @@
     },
     {
       "soru": "Foreks ile fotoblok aynı şey mi?",
-      "cevap": "Sektörde sert pano baskılarına çoğu zaman \"foreks\" denir. Biz bu işleri fotoblok levha üzerine üretiyoruz; fiyat ve ölçü sınırları [fotoblok baskı](/fotoblok-baski/) ile aynıdır.",
+      "cevap": "Hayır. Foreks sert PVC levhadır, fotobloğun içi hafif köpüktür. Sektörde iki levhaya da çoğu zaman \"foreks\" denir. Bu sayfadan verdiğiniz siparişte elinize fotoblok levha geçer; sert PVC levha istiyorsanız sipariş öncesinde WhatsApp'tan yazın. Fiyat ve ölçü sınırları [fotoblok baskı](/fotoblok-baski/) ile aynıdır.",
       "acik": false
     },
     {
@@ -57,8 +57,8 @@
       "acik": false
     },
     {
-      "soru": "50 × 70 cm foreks ne kadar?",
-      "cevap": "50 × 70 cm bir pano 0,35 m² eder ve {{foreks}} ₺ + KDV / m²'den (3 mm) hesaplanır. En az sipariş tutarı {{asgari}} ₺ + KDV olduğu için aynı siparişe birkaç pano koymak daha hesaplıdır. Ölçünüzü yazın, tutarı hemen görün.",
+      "soru": "50×70, 70×100 ve 100×150 cm foreks kaç TL?",
+      "cevap": "3 mm levhada, düz kesimle bir adet:\n\n- 50×70 cm: {{foreks_5070}} ₺ + KDV\n- 70×100 cm: {{foreks_70100}} ₺ + KDV\n- 100×150 cm: {{foreks_100150}} ₺ + KDV\n\nEn az sipariş tutarı {{asgari}} ₺ + KDV'dir; küçük panolardan birkaç tane sipariş vermek daha hesaplıdır. Kalın levhanın fiyatını ölçünüzü yazınca görürsünüz.",
       "acik": false
     },
     {

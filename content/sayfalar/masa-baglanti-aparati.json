@@ -1,44 +1,44 @@
 {
- "yol": "masa-baglanti-aparati",
- "seo_baslik": "Masa bağlantı aparatı | IstanbulPrintLab",
- "seo_aciklama": "Masa bağlantı aparatı: 10×13,8 cm. Rengi seçin, kartla ödeyin; 7 iş günü içinde kargoda.",
- "etiket": "Yedek parça",
- "baslik": "Masa bağlantı aparatı",
- "giris": "Duvara monte yuvarlak masayı akşam çıkarıp içeri almanızı sağlayan iki parçalı bağlantı. Masa kaydırılarak takılır ve çıkarılır.",
- "neden": [],
- "fotolar": [
-  {
-   "gorsel": "/img/urun/hazir/masa-baglanti-aparati-1200.webp",
-   "aciklama": "Masa bağlantı aparatı",
-   "renk": "Siyah"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masa-baglanti-aparati-2-1200.webp",
-   "aciklama": "Masa bağlantı aparatı",
-   "renk": "Siyah"
-  }
- ],
- "ozellikler": [],
- "sss": [
-  {
-   "soru": "Malzeme ve üretim",
-   "cevap": "Toz boyalı alüminyum. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
-  },
-  {
-   "soru": "Hangi masaya uyar?",
-   "cevap": "Yalnız duvara monte yuvarlak masamızla kullanılır. Bank ve masa setindeki masada kullanılmaz."
-  },
-  {
-   "soru": "Montaj gerekir mi?",
-   "cevap": "Evet, duvara vidalanır. Beton, tuğla ya da ahşap dikme gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz."
-  },
-  {
-   "soru": "Ne zaman kargoda?",
-   "cevap": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-  },
-  {
-   "soru": "Farklı ölçü ve çok adet",
-   "cevap": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
-  }
- ]
+  "yol": "masa-baglanti-aparati",
+  "seo_baslik": "Masa bağlantı aparatı | IstanbulPrintLab",
+  "seo_aciklama": "Masa bağlantı aparatı: 10×13,8 cm. Rengi seçin, kartla ödeyin; 7 iş günü içinde kargoda.",
+  "etiket": "Yedek parça",
+  "baslik": "Masa bağlantı aparatı",
+  "giris": "Duvara monte yuvarlak masayı akşam çıkarıp içeri almanızı sağlayan iki parçalı bağlantı. Masa kaydırılarak takılır ve çıkarılır.",
+  "neden": [],
+  "fotolar": [
+    {
+      "gorsel": "/img/urun/hazir/masa-baglanti-aparati-1200.webp",
+      "aciklama": "Masa bağlantı aparatı",
+      "renk": "Siyah"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masa-baglanti-aparati-2-1200.webp",
+      "aciklama": "Masa bağlantı aparatı",
+      "renk": "Siyah"
+    }
+  ],
+  "ozellikler": [],
+  "sss": [
+    {
+      "soru": "Malzeme ve üretim",
+      "cevap": "Toz boyalı alüminyum. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+      "soru": "Hangi masaya uyar?",
+      "cevap": "Yalnız duvara monte yuvarlak masamızla kullanılır. Bank ve masa setindeki masada kullanılmaz."
+    },
+    {
+      "soru": "Montaj gerekir mi?",
+      "cevap": "Evet, duvara vidalanır. Beton, tuğla ya da ahşap dikme gibi sağlam bir yere sabitlenmelidir; yalnız alçıpana asılmaz. Montajı ustaya yaptırmanızı öneririz."
+    },
+    {
+      "soru": "Ne zaman kargoda?",
+      "cevap": "Siparişiniz onaylandıktan sonra 7 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    },
+    {
+      "soru": "Farklı ölçü ve çok adet",
+      "cevap": "Farklı ölçüler ve 20 adetten fazla siparişler teklifle fiyatlandırılır. WhatsApp'tan (+90 532 523 73 64) yazın."
+    }
+  ]
 }

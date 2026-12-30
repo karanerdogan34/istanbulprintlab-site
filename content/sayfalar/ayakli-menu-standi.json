@@ -1,61 +1,61 @@
 {
- "yol": "ayakli-menu-standi",
- "seo_baslik": "Ayaklı menü standı | IstanbulPrintLab",
- "seo_aciklama": "Ayaklı menü standı. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
- "etiket": "Ayaklı tabela",
- "baslik": "Ayaklı menü standı",
- "giris": "Girişte ya da içeride duran, çift taraflı menü ve yönlendirme standı. A4 çıktınız iki akrilik arasına girer; istediğiniz zaman kendiniz değiştirirsiniz.",
- "neden": [],
- "fotolar": [
-  {
-   "gorsel": "/img/urun/hazir/ayakli-menu-standi-1200.webp",
-   "aciklama": "Ayaklı menü standı",
-   "renk": "Beyaz"
-  },
-  {
-   "gorsel": "/img/urun/hazir/ayakli-menu-standi-2-1200.webp",
-   "aciklama": "Ayaklı menü standı",
-   "renk": "Siyah"
-  },
-  {
-   "gorsel": "/img/urun/hazir/ayakli-menu-standi-3-1200.webp",
-   "aciklama": "Ayaklı menü standı",
-   "renk": "Beyaz"
-  },
-  {
-   "gorsel": "/img/urun/hazir/ayakli-menu-standi-4-1200.webp",
-   "aciklama": "Ayaklı menü standı",
-   "renk": "Beyaz"
-  },
-  {
-   "gorsel": "/img/urun/hazir/ayakli-menu-standi-5-1200.webp",
-   "aciklama": "Ayaklı menü standı",
-   "renk": "Beyaz"
-  },
-  {
-   "gorsel": "/img/urun/hazir/ayakli-menu-standi-6-1200.webp",
-   "aciklama": "Ayaklı menü standı",
-   "renk": "Beyaz"
-  },
-  {
-   "gorsel": "/img/urun/hazir/ayakli-menu-standi-7-1200.webp",
-   "aciklama": "Ayaklı menü standı",
-   "renk": "Siyah"
-  }
- ],
- "ozellikler": [],
- "sss": [
-  {
-   "soru": "Nasıl çalışır?",
-   "cevap": "Ön kapağı açıp A4 çıktınızı iki akrilik arasına yerleştirirsiniz. Menü, kampanya ya da yönlendirme yazısı değiştiğinde yeni çıktıyı takmanız yeterli."
-  },
-  {
-   "soru": "Nerede kullanılır?",
-   "cevap": "İç mekânda; giriş, kasa önü, fuar standı ve etkinlik alanları için. Dış mekânda sürekli yağmur alan yerlerde kullanılmaz."
-  },
-  {
-   "soru": "Ne zaman kargoda?",
-   "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-  }
- ]
+  "yol": "ayakli-menu-standi",
+  "seo_baslik": "Ayaklı menü standı | IstanbulPrintLab",
+  "seo_aciklama": "Ayaklı menü standı: girişte ya da içeride duran, çift taraflı menü ve yönlendirme standı. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+  "etiket": "Ayaklı tabela",
+  "baslik": "Ayaklı menü standı",
+  "giris": "Girişte ya da içeride duran, çift taraflı menü ve yönlendirme standı. A4 çıktınız iki akrilik arasına girer; istediğiniz zaman kendiniz değiştirirsiniz.",
+  "neden": [],
+  "fotolar": [
+    {
+      "gorsel": "/img/urun/hazir/ayakli-menu-standi-1200.webp",
+      "aciklama": "Ayaklı menü standı",
+      "renk": "Beyaz"
+    },
+    {
+      "gorsel": "/img/urun/hazir/ayakli-menu-standi-2-1200.webp",
+      "aciklama": "Ayaklı menü standı",
+      "renk": "Siyah"
+    },
+    {
+      "gorsel": "/img/urun/hazir/ayakli-menu-standi-3-1200.webp",
+      "aciklama": "Ayaklı menü standı",
+      "renk": "Beyaz"
+    },
+    {
+      "gorsel": "/img/urun/hazir/ayakli-menu-standi-4-1200.webp",
+      "aciklama": "Ayaklı menü standı",
+      "renk": "Beyaz"
+    },
+    {
+      "gorsel": "/img/urun/hazir/ayakli-menu-standi-5-1200.webp",
+      "aciklama": "Ayaklı menü standı",
+      "renk": "Beyaz"
+    },
+    {
+      "gorsel": "/img/urun/hazir/ayakli-menu-standi-6-1200.webp",
+      "aciklama": "Ayaklı menü standı",
+      "renk": "Beyaz"
+    },
+    {
+      "gorsel": "/img/urun/hazir/ayakli-menu-standi-7-1200.webp",
+      "aciklama": "Ayaklı menü standı",
+      "renk": "Siyah"
+    }
+  ],
+  "ozellikler": [],
+  "sss": [
+    {
+      "soru": "Nasıl çalışır?",
+      "cevap": "Ön kapağı açıp A4 çıktınızı iki akrilik arasına yerleştirirsiniz. Menü, kampanya ya da yönlendirme yazısı değiştiğinde yeni çıktıyı takmanız yeterli."
+    },
+    {
+      "soru": "Nerede kullanılır?",
+      "cevap": "İç mekânda; giriş, kasa önü, fuar standı ve etkinlik alanları için. Dış mekânda sürekli yağmur alan yerlerde kullanılmaz."
+    },
+    {
+      "soru": "Ne zaman kargoda?",
+      "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    }
+  ]
 }

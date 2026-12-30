@@ -1,60 +1,60 @@
 {
- "yol": "masa-numarasi-seti",
- "seo_baslik": "Masa numarası seti — 20’li | IstanbulPrintLab",
- "seo_aciklama": "Masa numarası seti — 20’li. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
- "etiket": "Masaüstü tabela",
- "baslik": "Masa numarası seti — 20’li",
- "giris": "Kafe, restoran ve etkinlik masaları için 1’den 20’ye numaralı alüminyum masa numaraları. İki yüzünde de numara var; gün sonunda üst üste istiflenir.",
- "neden": [],
- "fotolar": [
-  {
-   "gorsel": "/img/urun/hazir/masa-numarasi-seti-1200.webp",
-   "aciklama": "Masa numarası seti — 20’li",
-   "renk": "Pirinç"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masa-numarasi-seti-2-1200.webp",
-   "aciklama": "Masa numarası seti — 20’li",
-   "renk": "Siyah"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masa-numarasi-seti-3-1200.webp",
-   "aciklama": "Masa numarası seti — 20’li",
-   "renk": "Siyah"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masa-numarasi-seti-4-1200.webp",
-   "aciklama": "Masa numarası seti — 20’li",
-   "renk": "Pirinç"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masa-numarasi-seti-5-1200.webp",
-   "aciklama": "Masa numarası seti — 20’li",
-   "renk": "Siyah"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masa-numarasi-seti-6-1200.webp",
-   "aciklama": "Masa numarası seti — 20’li",
-   "renk": "Pirinç"
-  }
- ],
- "ozellikler": [],
- "sss": [
-  {
-   "soru": "Malzeme ve üretim",
-   "cevap": "Eloksallı alüminyum; ıslansa da paslanmaz. Siyahta numaralar lazerle kazınır, pirinçte UV DTF ile basılır. Kullanılmadığında üst üste tek sıra istiflenir. Nemli bezle silin, aşındırıcı temizleyici kullanmayın. Kadıköy'deki atölyemizde hazırlanır."
-  },
-  {
-   "soru": "Neden iki yüzü de numaralı?",
-   "cevap": "Masanın hangi tarafından bakılırsa bakılsın numara okunur; personel ve müşteri için aynı."
-  },
-  {
-   "soru": "Farklı numara aralığı",
-   "cevap": "20’den fazla masa için ek set üretiriz. İhtiyacınızı WhatsApp’tan yazın."
-  },
-  {
-   "soru": "Ne zaman kargoda?",
-   "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-  }
- ]
+  "yol": "masa-numarasi-seti",
+  "seo_baslik": "Masa numarası seti — 20’li | IstanbulPrintLab",
+  "seo_aciklama": "Masa numarası seti — 20’li: 1’den 20’ye numaralı, iki yüzü yazılı alüminyum masa numaraları. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+  "etiket": "Masaüstü tabela",
+  "baslik": "Masa numarası seti — 20’li",
+  "giris": "Kafe, restoran ve etkinlik masaları için 1’den 20’ye numaralı alüminyum masa numaraları. İki yüzünde de numara var; gün sonunda üst üste istiflenir.",
+  "neden": [],
+  "fotolar": [
+    {
+      "gorsel": "/img/urun/hazir/masa-numarasi-seti-1200.webp",
+      "aciklama": "Masa numarası seti — 20’li",
+      "renk": "Pirinç"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masa-numarasi-seti-2-1200.webp",
+      "aciklama": "Masa numarası seti — 20’li",
+      "renk": "Siyah"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masa-numarasi-seti-3-1200.webp",
+      "aciklama": "Masa numarası seti — 20’li",
+      "renk": "Siyah"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masa-numarasi-seti-4-1200.webp",
+      "aciklama": "Masa numarası seti — 20’li",
+      "renk": "Pirinç"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masa-numarasi-seti-5-1200.webp",
+      "aciklama": "Masa numarası seti — 20’li",
+      "renk": "Siyah"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masa-numarasi-seti-6-1200.webp",
+      "aciklama": "Masa numarası seti — 20’li",
+      "renk": "Pirinç"
+    }
+  ],
+  "ozellikler": [],
+  "sss": [
+    {
+      "soru": "Malzeme ve üretim",
+      "cevap": "Eloksallı alüminyum; ıslansa da paslanmaz. Siyahta numaralar lazerle kazınır, pirinçte UV DTF ile basılır. Kullanılmadığında üst üste tek sıra istiflenir. Nemli bezle silin, aşındırıcı temizleyici kullanmayın. Kadıköy'deki atölyemizde hazırlanır."
+    },
+    {
+      "soru": "Neden iki yüzü de numaralı?",
+      "cevap": "Masanın hangi tarafından bakılırsa bakılsın numara okunur; personel ve müşteri için aynı."
+    },
+    {
+      "soru": "Farklı numara aralığı",
+      "cevap": "20’den fazla masa için ek set üretiriz. İhtiyacınızı WhatsApp’tan yazın."
+    },
+    {
+      "soru": "Ne zaman kargoda?",
+      "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    }
+  ]
 }

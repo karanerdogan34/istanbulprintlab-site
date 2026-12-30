@@ -686,7 +686,7 @@ RENK_AD = ('Beyaz', 'Siyah', 'Pembe')
 # yalnız renk listesinden oluşan metinlerde çevrilenler (ör. "Siyah, Pirinç" ya da "Pirinç ray, siyah harf / ...")
 RENK_LISTE = ('Pirinç ray, siyah harf', 'Siyah ray, siyah harf', 'Siyah ray, pirinç harf', 'Siyah ray, ahşap harf', 'Siyah ray, beyaz harf',
               'Beyaz ray, ahşap harf', 'Beyaz ray, beyaz harf', 'Siyah harf, beyaz ray', 'Beyaz harf, siyah ray',
-              'Beyaz', 'Siyah', 'Pembe', 'Adaçayı', 'Mavi', 'Pirinç', 'Ceviz', 'Meşe')
+              'Beyaz', 'Siyah', 'Pembe', 'Adaçayı', 'Adaçayı (yalnız 30×30 cm)', 'Mavi', 'Pirinç', 'Ceviz', 'Meşe')
 try:  # panelden eklenen yeni renk adları da çevrilir (çevirisi content/ceviriler.json'da)
     with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'siparis', 'src', 'fiyatlar.json'), encoding='utf-8') as _f:
         _EK = {r for u in json.load(_f)['urunler'].values() if u.get('tur') == 'hazir' for r in (u.get('renkler') or []) if isinstance(r, str)}

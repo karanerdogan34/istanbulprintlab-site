@@ -95,7 +95,7 @@
         },
         {
           "ad": "Folyo kesim ve cam yazısı",
-          "adres": "/folyo-baski/"
+          "adres": "/folyo-yazi-kesim/"
         },
         {
           "ad": "Afiş baskı",
@@ -125,7 +125,7 @@
       "baglantilar": [
         {
           "ad": "Fiyat hesaplayıcı",
-          "adres": "/sticker-baski/"
+          "adres": "/baski/"
         },
         {
           "ad": "Malzeme seçici",

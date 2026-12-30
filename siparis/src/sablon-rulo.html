@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>__BASLIK__ — Sipariş | IstanbulPrintLab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600&display=swap">
+<!--yazitipi-->
 <style>
 __CSS__
 .parca{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
@@ -16,7 +15,7 @@ __CSS__
 #parcaEkle{margin-top:12px}</style>
 </head>
 <body>
-<script>if(/[?&]gomulu=1/.test(location.search)){document.documentElement.classList.add('gomulu');if(/[?&]gw=1/.test(location.search)){document.documentElement.classList.add('gw');var gl=document.createElement('link');gl.rel='stylesheet';gl.href='https://fonts.googleapis.com/css2?family=Petrona:wght@600;700&display=swap';document.head.appendChild(gl);}if(/[?&]panel=1/.test(location.search))document.documentElement.classList.add('panel');var bt=document.createElement('base');bt.target='_top';document.head.appendChild(bt);}</script>
+<script>if(/[?&]gomulu=1/.test(location.search)){document.documentElement.classList.add('gomulu');if(/[?&]gw=1/.test(location.search)){document.documentElement.classList.add('gw');}if(/[?&]panel=1/.test(location.search))document.documentElement.classList.add('panel');var bt=document.createElement('base');bt.target='_top';document.head.appendChild(bt);}</script>
 <div class="testbar">Test ortamı — bu sayfa henüz yayında değil. Ödeme ve dosya gönderimi kapalıdır.</div>
 <header class="site"><div class="wrap"><a class="logo" href="/">IstanbulPrintLab®</a><span class="small" style="margin:0">Kadıköy, İstanbul</span></div></header>
 
@@ -70,6 +69,7 @@ __CSS__
     </div>
     <div class="hizli" id="hizli" hidden></div>
     <div class="err" id="olcuErr"></div>
+    <div id="metreNot"></div>
     <p class="hint" id="olcuNot"></p>
    </section>
 
@@ -124,7 +124,7 @@ __CSS__
   <aside class="sum" id="ozet" aria-live="polite">
    <h3>Sipariş özeti</h3>
    <div id="ozetIc"><p class="small" style="margin:0">Ölçünüzü girdiğinizde fiyat burada görünür.</p></div>
-   <button class="btn" id="devam" type="button" disabled>Sipariş talebini gönder</button>
+   <button class="btn" id="devam" type="button" disabled>Siparişi tamamla ve öde</button>
    <p class="small" id="devamNot">Dosya kontrolü ve onay tamamlandığında sipariş talebinizi gönderebilirsiniz.</p>
    <p class="small" id="kargoNot">Fiyatlara montaj dahil değildir. Dosyanız yoksa tasarım desteği için WhatsApp'tan yazın; grafik ekibimizin sizin için hazırladığı özel tasarım ayrıca fiyatlanır. __KARGO_METNI__</p>
   </aside>
@@ -433,6 +433,10 @@ function ciz(){
   $('hizli').hidden = !hz;
   if (hz) $('hizli').innerHTML = '<button type="button" class="chip-btn" data-ornek>Örnek ölçüyü uygula: '+esc(ornekMetni())+' · '+tl(hz)+' '+DAHIL()+'</button>';
   $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
+  // metre yazan müşteri: 3,2 × 2,6 yazınca 3 cm'lik iş fiyatlanmasın diye uyarılır; tek dokunuşla santimetreye çevirir
+  IPLMotor.metreUyari($('metreNot'), cerVarMi || C.kesim ? null : [$('en'), $('boy')], ciz);
+  // tek parça sınırını aşan ölçüde neden, ölçü kutularının hemen altında da yazar
+  if (r.durum === 'teklif' && dolu && IPLMotor.sayi(g.en) > 0 && IPLMotor.sayi(g.boy) > 0 && !(mz && mz.teklif) && g.sekil !== 'ozel') $('olcuErr').textContent = r.mesaj;
 
   // dosya
   var d = ctl.durum(), dh = ctl.html(d);

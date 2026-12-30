@@ -7,7 +7,7 @@
   "giris": "Fotoblok levha üzerine baskı: tanıtım panosu, dekupe figür, fotoğraf ve dekor panoları.",
   "neden": [
     "Kadıköy'deki atölyemizde Mimaki CJV200-160B ile üretim",
-    "Fiyat anında ekranda; dosyanızı yükleyip hemen ödeyebilirsiniz. Onayınız olmadan üretim başlamaz",
+    "Fiyat anında ekranda; dosyanızı sipariş verirken yükleyin ya da ödemeden sonra gönderin. Onayınız olmadan üretim başlamaz",
     "İstanbul içinde kendi ekibimizle montaj; levhalar kargoyla gönderilmez, atölyeden teslim ya da nakliye"
   ],
   "fotolar": [
@@ -17,19 +17,14 @@
       "kucuk_aciklama": "AVM içinde kullanılan kesimli fotoblok figür"
     },
     {
-      "gorsel": "/img/urun/fotoblok-baski-720.jpg",
-      "aciklama": "Mağaza vitrininde yılbaşı için dekupe fotoblok figürler",
-      "kucuk_aciklama": "Vitrinde dekupe fotoblok figürler"
-    },
-    {
       "gorsel": "/img/gercek-fotoblok-atolye.webp",
       "aciklama": "Atölyede baskısı ve kesimi tamamlanmış fotoblok figür",
       "kucuk_aciklama": "Kadıköy'deki atölyemizde basılıp kesilen fotoblok pano"
     },
     {
-      "gorsel": "/img/gercek-fotoblok-avm2.webp",
-      "aciklama": "AVM'de ayaklı fotoblok yönlendirme figürü",
-      "kucuk_aciklama": "Mağaza önünde ayaklı fotoblok tanıtım panosu"
+      "gorsel": "/img/urun/fotoblok-baski-720.jpg",
+      "aciklama": "Mağaza vitrininde yılbaşı için dekupe fotoblok figürler",
+      "kucuk_aciklama": "Vitrinde dekupe fotoblok figürler"
     }
   ],
   "ozellikler": [
@@ -71,8 +66,8 @@
       "acik": false
     },
     {
-      "soru": "50 × 70 cm fotoblok ne kadar?",
-      "cevap": "50 × 70 cm bir pano 0,35 m² eder ve {{foreks}} ₺ + KDV / m²'den (3 mm) hesaplanır. En az sipariş tutarı {{asgari}} ₺ + KDV olduğu için aynı siparişe birkaç pano koymak daha hesaplıdır. Ölçünüzü yazın, tutarı hemen görün.",
+      "soru": "50×70, 70×100 ve 100×150 cm fotoblok kaç TL?",
+      "cevap": "3 mm levhada, düz kesimle bir adet:\n\n- 50×70 cm: {{foreks_5070}} ₺ + KDV\n- 70×100 cm: {{foreks_70100}} ₺ + KDV\n- 100×150 cm: {{foreks_100150}} ₺ + KDV\n\nEn az sipariş tutarı {{asgari}} ₺ + KDV'dir; küçük panolardan birkaç tane sipariş vermek daha hesaplıdır. Kalın levhanın fiyatını ölçünüzü yazınca görürsünüz.",
       "acik": false
     },
     {
