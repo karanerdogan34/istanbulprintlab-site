@@ -66,7 +66,7 @@ function asgariFark(kalemler) {
   const carpan = kalemler[0].t.yurtdisi ? (G.yurtdisi_carpan || 1.2) : 1 + (G.kdv_orani || 0);
   return Math.max(0, Math.round(Number(G.asgari_baski || 0) * carpan * 100) - mal);
 }
-const gosterim = (x) => ({ talep: x.no, ad: x.k.urunAd, secim: (x.k.secim || []).filter((s) => !/^Adet\b/i.test(s)), gorsel: x.k.gorsel || '', adet: String(x.k.hesap.girdi.adet || '1'), kurus: x.mal, dosyaSonra: x.dosyaBekliyor });
+const gosterim = (x) => ({ talep: x.no, ad: x.k.urunAd, secim: (x.k.secim || []).filter((s) => !/^(Adet\b|Set sayısı)/i.test(s)), gorsel: x.k.gorsel || '', adet: String(x.k.hesap.girdi.adet || '1'), kurus: x.mal, dosyaSonra: x.dosyaBekliyor });
 
 async function adetDegistir(x) {
   const no = String((x && x.no) || ''), yeni = adetTam(x && x.adet);

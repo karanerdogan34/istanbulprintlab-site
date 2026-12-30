@@ -131,7 +131,7 @@ function oku(){try{var v=JSON.parse(localStorage.getItem(K)||'[]'),s=Date.now()-
 function yaz(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}try{window.dispatchEvent(new Event('ipl-sepet'))}catch(e){}}
 function tl(k){return (k/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function adet(x){var a=(x.secim||[]).filter(function(s){return /^Adet\b/i.test(s)})[0];return a?a.slice(a.lastIndexOf(':')+1).trim():'1'}
+function adet(x){var a=(x.secim||[]).filter(function(s){return /^(Adet\b|Set sayısı)/i.test(s)})[0];return a?a.slice(a.lastIndexOf(':')+1).trim():'1'}
 function adk(x,o){if(!o||!o.adetOlur)return esc(adet(x));var a=String(o.adet);
  return '<span class="sp-adk"><button type="button" data-d="-1" aria-label="Adedi azalt"'+(+a<2?' disabled':'')+'>−</button><input type="number" min="1" step="1" inputmode="numeric" aria-label="Adet" value="'+esc(a)+'" data-eski="'+esc(a)+'"><button type="button" data-d="1" aria-label="Adedi artır">+</button></span>'}
 var mesgul=false;
@@ -139,7 +139,7 @@ function adetYaz(no,yeni){if(mesgul)return;var x=oku().filter(function(k){return
  mesgul=true;kok.querySelectorAll('.sp-adk').forEach(function(e){e.setAttribute('aria-busy','true');e.querySelectorAll('button,input').forEach(function(i){i.disabled=true})});var od=document.getElementById('spOde');if(od)od.disabled=true;
  var bitir=function(m){mesgul=false;hesapla(m)};
  post({adet:{no:x.no,anahtar:x.anahtar,adet:yeni}}).then(function(j){if(!j.adet){bitir(j.message||'Adet değiştirilemedi. Lütfen tekrar deneyin.');return}
-  yaz(oku().map(function(k){if(k.no!==no)return k;var v=false;k.secim=(k.secim||[]).map(function(s){if(/^Adet\b/i.test(s)&&s.indexOf(':')>0){v=true;return s.slice(0,s.lastIndexOf(':')+1)+' '+j.adet}return s});if(!v)k.secim.push('Adet: '+j.adet);k.toplam='…';return k}));bitir()},
+  yaz(oku().map(function(k){if(k.no!==no)return k;var v=false;k.secim=(k.secim||[]).map(function(s){if(/^(Adet\b|Set sayısı)/i.test(s)&&s.indexOf(':')>0){v=true;return s.slice(0,s.lastIndexOf(':')+1)+' '+j.adet}return s});if(!v)k.secim.push('Adet: '+j.adet);k.toplam='…';return k}));bitir()},
   function(){bitir('Bağlantı hatası, adet değişmedi. Lütfen tekrar deneyin.')})}
 function post(b){return fetch(API,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j.__d=r.status;return j})})}
 var kisiOk=false;function formGoster(v){var k=document.getElementById('spOdeme'),b=document.getElementById('spOde');if(!k)return;k.hidden=!v;if(v&&son){b.disabled=false;b.textContent='Onayla ve öde · '+tl(son.toplamKurus);if(!kisiOk){kisiOk=true;try{var z=JSON.parse(localStorage.getItem('ipl_talep_kisi')||'{}')||{},f=document.getElementById('spForm').elements;if(z.ad&&!f.ad.value)f.ad.value=z.ad;if(z.tel&&!f.telefon.value)f.telefon.value=z.tel}catch(e){}}}}
@@ -148,7 +148,7 @@ function ciz(){var s=oku();if(!s.length){bos();return}
  var d={};if(son)son.kalemler.forEach(function(k){d[k.no]=k});
  var satir=s.map(function(x){var o=d[x.no],tut=o&&o.kurus!=null?tl(o.kurus):esc(String(x.toplam||'…').replace(/\s*\+ KDV$/,''));
   return '<tr data-no="'+esc(x.no)+'"><td><div class="sp-urun">'+(x.gorsel?'<img src="'+esc(x.gorsel)+'" alt="" width="100" height="100" loading="lazy">':'')
-  +'<div><a class="ad" href="'+esc(x.sayfa||'/baski/')+'">'+esc(x.ad||'Ürün')+'</a><ul>'+(x.secim||[]).filter(function(t){return !/^Adet\b/i.test(t)}).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'<li class="sp-adet-m">Adet: '+adk(x,o)+'</li></ul>'
+  +'<div><a class="ad" href="'+esc(x.sayfa||'/baski/')+'">'+esc(x.ad||'Ürün')+'</a><ul>'+(x.secim||[]).filter(function(t){return !/^(Adet\b|Set sayısı)/i.test(t)}).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'<li class="sp-adet-m">Adet: '+adk(x,o)+'</li></ul>'
   +(o&&o.dosyaSonra?'<div class="no">Dosyanızı ödemeden sonra göndereceksiniz.</div>':'')+(SURE[(x.sayfa||'').split(/[?#]/)[0]]?'<div class="no">'+esc(SURE[x.sayfa.split(/[?#]/)[0]])+'</div>':'')+(o&&o.hata?'<div class="sp-hata">'+esc(o.hata)+(o.odendi?'':' <a href="'+esc(x.sayfa||'/baski/')+'">Ürün sayfasına git</a>')+'</div>':'')
   +'<button type="button" class="sp-kaldir">Kaldır</button></div></div></td><td class="adet">'+adk(x,o)+'</td><td class="sag sp-tutar">'+tut+'</td></tr>'}).join('');
  var notlar=[];if(son){if(son.kargoKurus&&son.ucretsizKargoyaKalanKurus>0)notlar.push('Ücretsiz kargoya '+tl(son.ucretsizKargoyaKalanKurus)+' kaldı (kargoyla gönderilen ürünlerde KDV dahil 3.000 ₺ ve üzeri).');if(son.nakliye)notlar.push('Foreks, fotoblok ve çerçeveli takvim kargoyla gönderilmez: Kadıköy atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz (bedeli önceden bildirilir).');

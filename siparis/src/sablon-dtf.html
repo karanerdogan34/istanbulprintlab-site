@@ -158,6 +158,7 @@ function ciz(){
     if (dolu) { r.hatalar.forEach(function(e){ if ($(e.alan)) $(e.alan).setAttribute('aria-invalid','true'); }); $('olcuErr').textContent = r.hatalar.map(function(e){return e.mesaj;}).join(' '); }
     h = '<p class="small" style="margin:0">Ölçünüzü girdiğinizde fiyat burada görünür.</p>'; var oy = !dolu && ornekFiyat(g); if (oy) h += '<div class="ornek"><span>Örnek: '+esc(ornekMetni())+'</span><b>'+tl(oy)+' <small>'+DAHIL()+'</small></b><button type="button" class="btn ghost" data-ornek>Bu ölçüyle hesapla</button></div>'; $('mTop').textContent = '—';
   } else if (r.durum==='teklif') {
+    if (dolu) $('olcuErr').textContent = r.mesaj; // uyarı ölçü kutusunun hemen altında da görünür
     var txt = encodeURIComponent('Merhaba, '+C.ad+' için teklif almak istiyorum: '+g.en+' × '+g.boy+' cm, '+g.adet+' adet.');
     h = '<div class="msg warn" style="margin-top:0">'+esc(r.mesaj)+'</div><a class="btn ghost" href="'+WA+txt+'" target="_blank" rel="noopener">WhatsApp\'tan fiyat isteyin</a><p class="small">WhatsApp: +90 532 523 73 64</p>';
     $('mTop').textContent = 'Teklif';

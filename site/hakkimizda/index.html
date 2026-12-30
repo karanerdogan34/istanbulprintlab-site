@@ -496,9 +496,9 @@ body.uf .ph,body.uf .vid{border-radius:14px;box-shadow:0 18px 34px -24px rgba(46
 </div>
 <p class="note" id="tMsg" role="status"></p>
 <ul class="checks" style="margin-top:6px">
-<li class="ok"><span class="dot">✓</span><span data-y="y37">Taşma payı 3 mm (kırmızı) — arka plan buraya kadar uzasın</span></li>
-<li class="ok"><span class="dot">✓</span><span data-y="y38">Güvenli alan 2 mm (mavi kesikli) — yazı ve logolar içeride kalsın</span></li>
-<li class="ok"><span class="dot">✓</span><span data-y="y39">Kesim çizgisi (siyah) ayrı katmanda, az noktalı sade vektör</span></li>
+<li class="ok"><span class="dot">✓</span><span data-y="y37">Taşma payı 3 mm (gri, en dış çizgi) — arka plan buraya kadar uzasın</span></li>
+<li class="ok"><span class="dot">✓</span><span data-y="y38">Güvenli alan 3 mm (mavi kesikli) — yazı ve logolar içeride kalsın</span></li>
+<li class="ok"><span class="dot">✓</span><span data-y="y39">Kesim çizgisi (kırmızı) ayrı katmanda, az noktalı sade vektör</span></li>
 </ul>
 </div>
 <div class="tpl" id="tplBox" aria-label="Kesim şablonu önizlemesi"></div>
@@ -625,14 +625,14 @@ wz.addEventListener('change',function(){
 // template generator
 var tplSVG='';
 function tpl(){
-  var W=Math.max(10,Math.min(1300,+$('#tW').value||100)),H=Math.max(10,Math.min(5000,+$('#tH').value||60)),R=$('#tR').value,b=3,s=2;
+  var W=Math.max(10,Math.min(1300,+$('#tW').value||100)),H=Math.max(10,Math.min(5000,+$('#tH').value||60)),R=$('#tR').value,b=3,s=3;
   var r=R==='half'?Math.min(W,H)/2:+R;
   var rx=R==='half'?W/2:r,ry=R==='half'?H/2:r;
   var VW=W+2*b+20,VH=H+2*b+20,o=10;
   tplSVG='<svg xmlns="http://www.w3.org/2000/svg" width="'+(W+2*b)+'mm" height="'+(H+2*b)+'mm" viewBox="0 0 '+(W+2*b)+' '+(H+2*b)+'">'+
-   '<g id="tasma-payi-3mm"><rect x="0" y="0" width="'+(W+2*b)+'" height="'+(H+2*b)+'" fill="none" stroke="#D0021B" stroke-width="0.3"/></g>'+
-   '<g id="kesim-cizgisi"><rect x="'+b+'" y="'+b+'" width="'+W+'" height="'+H+'" rx="'+rx+'" ry="'+ry+'" fill="none" stroke="#000" stroke-width="0.3"/></g>'+
-   '<g id="guvenli-alan-2mm"><rect x="'+(b+s)+'" y="'+(b+s)+'" width="'+(W-2*s)+'" height="'+(H-2*s)+'" rx="'+Math.max(0,rx-s)+'" ry="'+Math.max(0,ry-s)+'" fill="none" stroke="#1E5BD8" stroke-width="0.3" stroke-dasharray="1.5 1"/></g></svg>';
+   '<g id="tasma-payi-3mm"><rect x="0" y="0" width="'+(W+2*b)+'" height="'+(H+2*b)+'" fill="none" stroke="#5A6E5D" stroke-width="0.3"/></g>'+
+   '<g id="kesim-cizgisi"><rect x="'+b+'" y="'+b+'" width="'+W+'" height="'+H+'" rx="'+rx+'" ry="'+ry+'" fill="none" stroke="#D0021B" stroke-width="0.3"/></g>'+
+   '<g id="guvenli-alan-3mm"><rect x="'+(b+s)+'" y="'+(b+s)+'" width="'+(W-2*s)+'" height="'+(H-2*s)+'" rx="'+Math.max(0,rx-s)+'" ry="'+Math.max(0,ry-s)+'" fill="none" stroke="#1E5BD8" stroke-width="0.3" stroke-dasharray="1.5 1"/></g></svg>';
   $('#tplBox').innerHTML='<svg viewBox="0 0 '+VW+' '+VH+'" role="img" aria-label="'+W+' x '+H+' mm kesim şablonu"><g transform="translate('+o+' '+o+')">'+tplSVG.replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g><text x="'+(VW/2)+'" y="'+(VH-2)+'" font-size="'+Math.max(3,VW/40)+'" text-anchor="middle" fill="#5A6E5D" font-family="Arial">'+W+' × '+H+' mm (+3 mm taşma)</text></svg>';
 }
 ['#tW','#tH','#tR'].forEach(function(s){$(s).addEventListener('input',tpl)});tpl();
