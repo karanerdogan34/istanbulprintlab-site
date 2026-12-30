@@ -67,7 +67,7 @@
     },
     {
       "soru": "50×70, 70×100 ve 100×150 cm fotoblok kaç TL?",
-      "cevap": "3 mm levhada, düz kesimle bir adet:\n\n- 50×70 cm: {{foreks_5070}} ₺ + KDV\n- 70×100 cm: {{foreks_70100}} ₺ + KDV\n- 100×150 cm: {{foreks_100150}} ₺ + KDV\n\nEn az sipariş tutarı {{asgari}} ₺ + KDV'dir; küçük panolardan birkaç tane sipariş vermek daha hesaplıdır. Kalın levhanın fiyatını ölçünüzü yazınca görürsünüz.",
+      "cevap": "3 mm levhada, düz kesimle bir pano: 50×70 cm {{foreks_5070}} ₺ + KDV, 70×100 cm {{foreks_70100}} ₺ + KDV, 100×150 cm {{foreks_100150}} ₺ + KDV. Bir siparişin toplamı en az {{asgari}} ₺ + KDV olmalıdır; küçük panolardan birkaç tane sipariş vermek daha hesaplıdır. Kalın levhanın fiyatını ölçünüzü yazınca görürsünüz.",
       "acik": false
     },
     {
