@@ -2017,6 +2017,8 @@ def calistir():
         print('Yeni sürüm adresi verilen görsel / sayfa: %s / %s' % gorsel_surum.uygula(DIST))
         import gorsel_ad
         print('Markalı adla yayınlanan ürün fotoğrafı / güncellenen sayfa: %s / %s' % gorsel_ad.uygula(DIST))
+        import hiz
+        print('Hız: yazı tipi yerelleştirilen sayfa / küçük kopya / fotoğrafı işaretlenen sayfa: %s / %s / %s' % hiz.uygula(DIST))
     except (S.IcerikHatasi, FiyatHatasi) as e:
         print('\nYAYIN DURDURULDU — site değişmedi.\nSebep: %s\n' % e)
         YB.bildir(SITE, False, str(e))

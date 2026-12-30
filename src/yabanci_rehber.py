@@ -97,7 +97,7 @@ def gereken(dist):
     return [x for x in out if x and not (x in seen or seen.add(x))]
 
 
-def _sema(dil, k, baslik, aciklama, govde, url):
+def _sema(dil, k, baslik, aciklama, govde, url, yol_adi):
     sss = []
     i = govde.find('<h2')
     for h, p in re.findall(r'<h3\b[^>]*>(.*?)</h3><p\b[^>]*>(.*?)</p>', govde, re.S):
@@ -108,6 +108,10 @@ def _sema(dil, k, baslik, aciklama, govde, url):
           'author': {'@id': SITE + '/#kurum'}, 'publisher': {'@id': SITE + '/#kurum'}}] if k else []
     if sss:
         g.append({'@type': 'FAQPage', 'mainEntity': sss})
+    # Google'a sayfa yolu: Ana sayfa / Rehber / makale
+    adim = [(yol_adi[0], '%s/%s/' % (SITE, dil)), (yol_adi[1], '%s/%s/%s/' % (SITE, dil, KLASOR))] + ([(baslik, url)] if k else [])
+    g.append({'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': a, 'item': u} for i, (a, u) in enumerate(adim, 1)]})
     return ('<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False)) if g else ''
 
 
@@ -149,7 +153,7 @@ def uygula(dist, kok):
                 sayfa = re.sub(r'(<meta %s content=")[^"]*(")' % re.escape(a), lambda m: m.group(1) + html.escape(v) + m.group(2), sayfa, count=1)
             sayfa = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s%s">' % (SITE, yol), sayfa, count=1)
             sayfa = sayfa.replace('</head>', '<link rel="alternate" hreflang="tr" href="%s%s">\n%s\n</head>' % (
-                SITE, tr_yol, _sema(dil, k, re.sub(r'\s*\|\s*IstanbulPrintLab$', '', C[t]), C[d], govde, SITE + yol)), 1)
+                SITE, tr_yol, _sema(dil, k, re.sub(r'\s*\|\s*IstanbulPrintLab$', '', C[t]), C[d], govde, SITE + yol, (C['Ana sayfa'], C['Rehber']))), 1)
             i = sayfa.find('<main id="icerik">')
             j = sayfa.find('</main>', i) + len('</main>')
             sayfa = sayfa[:i] + govde + sayfa[j:]

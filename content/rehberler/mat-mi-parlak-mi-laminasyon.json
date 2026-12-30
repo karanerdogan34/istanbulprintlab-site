@@ -1,0 +1,35 @@
+{
+  "yol": "mat-mi-parlak-mi-laminasyon",
+  "seo_baslik": "Mat mı Parlak mı? Folyo ve Laminasyon Seçimi | IstanbulPrintLab",
+  "seo_aciklama": "Parlak renkleri canlı gösterir, mat ışığı yansıtmaz. Sticker, folyo ve panoda mat ya da parlak laminasyonun hangi işte seçileceğini kısaca anlattık.",
+  "baslik": "Mat mı, parlak mı? Folyo ve laminasyon seçimi",
+  "giris": "**Kısa cevap:** Renklerin canlı görünmesi önemliyse parlak, ışık yansımasın ve yazı rahat okunsun istiyorsanız mat seçin. Dış mekânda uzun kalacak işlerde ikisinden biriyle laminasyon yaptırın.",
+  "bolumler": [
+    {
+      "baslik": "Laminasyon ne işe yarar?",
+      "yazi": "Laminasyon, baskının üstüne yapıştırılan şeffaf koruyucu filmdir. Baskıyı çizilmeye, silinmeye ve güneşe karşı korur. Laminasyonlu sticker ve folyolar, üretici verilerine göre dış mekânda 7 yıl dayanır; bu bir garanti değil, beklenen kullanım süresidir."
+    },
+    {
+      "baslik": "Parlak ne zaman seçilir?",
+      "yazi": "Renkler daha dolgun ve canlı durur. Ürün etiketi, logo sticker ve kampanya görsellerinde sık seçilir. Karşısında güçlü ışık varsa parlama yapabilir."
+    },
+    {
+      "baslik": "Mat ne zaman seçilir?",
+      "yazi": "Işığı yansıtmaz; her açıdan rahat okunur. Ofis duvarı, menü panosu, spot ışığı alan mağaza ve fotoğraf çekilen alanlar için uygundur. Renkler parlağa göre biraz daha sakin görünür."
+    },
+    {
+      "baslik": "Laminasyon hangi işte gerekir?",
+      "yazi": "**Gerekir:** araç, cephe, zemin, sık silinen yüzeyler ve uzun süre dışarıda kalacak sticker.\n\n**Çoğu zaman gerekmez:** birkaç haftalık kampanya, kapalı mekânda duvara asılan afiş ve kısa süreli etkinlik işleri.\n\nEmin değilseniz kullanım yerini yazın, birlikte karar verelim."
+    }
+  ],
+  "sss": [
+    {
+      "soru": "Laminasyon fiyatı artırır mı?",
+      "cevap": "Evet. Laminasyonu seçtiğinizde fiyat [hesaplayıcıda](/folyo-baski/) anında değişir; iki seçeneği yan yana görebilirsiniz."
+    },
+    {
+      "soru": "Laminasyonlu iş kaç günde hazır olur?",
+      "cevap": "Laminasyonlu işlerde süre, sipariş onayında size bildirilir."
+    }
+  ]
+}

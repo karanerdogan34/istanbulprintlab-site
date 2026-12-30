@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""Telefonda hız (30 Aralık 2026).
+
+1) Yazı tipleri Google'dan iki ayrı istekle geliyor, sayfa onları bekliyordu. Artık aynı yazı tipleri (Archivo, Petrona;
+   SIL Open Font License) kendi sitemizden gelir: /yazitipi/. Kullanılmayan Jost ve IBM Plex Mono istenmez.
+   Sipariş hesaplayıcıları (/siparis/…) kendi yazı tiplerini kullandığı için dokunulmaz.
+2) Telefona gereğinden büyük fotoğraf gitmesin: /img/ altındaki büyük webp'lerin 720 px'lik kopyası derlemede
+   /img/k/ altına üretilir, sayfadaki <img> etiketine srcset olarak yazılır. Asıl dosyalar değişmez; büyük ekran ve
+   keskin ekranlı telefon yine asıl fotoğrafı alır. Panel, fotoğraf değişince srcset'i zaten kaldırır.
+Derlemenin en sonunda çalışır (sürüm ve markalı ad ekleri verildikten sonra).
+"""
+import glob
+import os
+import re
+
+LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+EK = 'U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'
+
+
+def _yuz(ad, dosya, agirlik, aralik, stil='normal'):
+    return ("@font-face{font-family:%s;font-style:%s;font-weight:%s;font-display:swap;"
+            "src:url(/yazitipi/%s.woff2) format('woff2');unicode-range:%s}" % (ad, stil, agirlik, dosya, aralik))
+
+
+YAZI = ('<link rel="preload" href="/yazitipi/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>'
+        '<link rel="preload" href="/yazitipi/petrona-latin.woff2" as="font" type="font/woff2" crossorigin>'
+        '<style id="gw-font">'
+        + _yuz('Archivo', 'archivo-latin', '400 700', LATIN) + _yuz('Archivo', 'archivo-latin-ext', '400 700', EK)
+        + _yuz('Archivo', 'archivo-latin-italic', '400', LATIN, 'italic')
+        + _yuz('Petrona', 'petrona-latin', '600 700', LATIN) + _yuz('Petrona', 'petrona-latin-ext', '600 700', EK)
+        + '</style>')
+GOOGLE = re.compile(r'<link[^>]*href="https://fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>\n?')
+KUCUK = 720        # px genişlik
+EN_AZ_EN = 960     # bundan dar fotoğrafa kopya gerekmez
+EN_AZ_BOY = 40000  # bayt
+LOGO = '/img/logo-ipl-black.png'
+
+
+def _sayfalar(dist):
+    for f in glob.glob(dist + '/**/*.html', recursive=True):
+        y = '/' + os.path.relpath(f, dist).replace(os.sep, '/')
+        if y.startswith(('/yonetim/', '/admin/')) or '/siparis/' in y:
+            continue
+        yield f
+
+
+def yazi_tipi(dist):
+    n = 0
+    for f in _sayfalar(dist):
+        s = open(f, encoding='utf-8').read()
+        if 'id="gw-font"' not in s or not GOOGLE.search(s):
+            continue
+        i = GOOGLE.search(s).start()
+        s2 = s[:i] + YAZI + GOOGLE.sub('', s[i:])
+        open(f, 'w', encoding='utf-8').write(s2)
+        n += 1
+    return n
+
+
+def _kopya(dist, adres, onbellek):
+    """Fotoğrafın küçük kopyasını üretir; (kopya adresi, kopya eni, asıl en) ya da None."""
+    if adres in onbellek:
+        return onbellek[adres]
+    onbellek[adres] = None
+    from PIL import Image
+    yol = dist + adres
+    if not os.path.isfile(yol):
+        return None
+    logo = adres == LOGO
+    with Image.open(yol) as im:
+        en, boy = im.size
+        if not logo and (en < EN_AZ_EN or os.path.getsize(yol) < EN_AZ_BOY):
+            return None
+        hedef = 480 if logo else KUCUK
+        ad = '/img/k/' + adres[5:].replace('/', '-').rsplit('.', 1)[0] + '-%d.webp' % hedef
+        os.makedirs(dist + '/img/k', exist_ok=True)
+        im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB').resize((hedef, round(boy * hedef / en)), Image.LANCZOS)
+        im.save(dist + ad, 'WEBP', **(dict(lossless=True) if logo else dict(quality=80, method=6)))
+    if os.path.getsize(dist + ad) > os.path.getsize(yol) * .8:
+        os.remove(dist + ad)
+        return None
+    onbellek[adres] = (ad, hedef, en)
+    return onbellek[adres]
+
+
+def fotograflar(dist):
+    onbellek, n = {}, 0
+    kalip = re.compile(r'<img\b[^>]*>')
+
+    def degis(m):
+        t = m.group(0)
+        if 'srcset=' in t or ' data-src=' in t:
+            return t
+        a = re.search(r'\ssrc="(/img/[^"?]+\.(?:webp|png))(\?v=[0-9a-f]+)?"', t)
+        if not a or (a.group(1).endswith('.png') and a.group(1) != LOGO) or a.group(1).startswith(('/img/urun/', '/img/hero/')):
+            return t
+        k = _kopya(dist, a.group(1), onbellek)
+        if not k:
+            return t
+        surum = a.group(2) or ''
+        olcu = '180px' if a.group(1) == LOGO else '(max-width:767.98px) 92vw, (max-width:1180px) 46vw, 600px'
+        ek = ' srcset="%s%s %dw, %s%s %dw" sizes="%s"' % (k[0], surum, k[1], a.group(1), surum, k[2], olcu)
+        return t[:a.end()] + ek + t[a.end():]
+
+    for f in _sayfalar(dist):
+        s = open(f, encoding='utf-8').read()
+        # <picture> içindeki kapaklar kendi telefon kaynağını taşır; onlara dokunulmaz
+        parca = re.split(r'(<picture\b.*?</picture>|<script\b.*?</script>)', s, flags=re.S)
+        s2 = ''.join(p if i % 2 else kalip.sub(degis, p) for i, p in enumerate(parca))
+        if s2 != s:
+            open(f, 'w', encoding='utf-8').write(s2)
+            n += 1
+    return sum(1 for v in onbellek.values() if v), n
+
+
+def uygula(dist):
+    return (yazi_tipi(dist),) + fotograflar(dist)
