@@ -1,0 +1,83 @@
+{
+  "yol": "kafe-ve-restoranlar-icin-baski",
+  "seo_baslik": "Kafe ve Restoran Tabelası, Menü Panosu | IstanbulPrintLab",
+  "seo_aciklama": "Kafe, restoran ve pastaneler için ışıklı tabela, kaldırım tabelası, menü panosu, masa numarası, cam yazısı ve ürün etiketi. Kadıköy'deki atölyemizden.",
+  "etiket": "Kafe, restoran, pastane",
+  "baslik": "Kafe ve restoranlar için tabela ve baskı",
+  "giris": "Dış cepheden masaya kadar ihtiyacınız olan parçalar tek yerde: tabela, kaldırım tabelası, menü panosu, masa numarası, cam yazısı ve etiket.",
+  "neden": [
+    "Hazır ürünlerde fiyatı görüp hemen sipariş verebilirsiniz",
+    "Logonuz, renginiz ve yazı tipiniz bütün parçalarda aynı olur",
+    "İstanbul içinde montaj kendi ekibimizle"
+  ],
+  "ozellikler": [
+    {
+      "ad": "Dış cephe",
+      "deger": "[Asma mağaza tabelası](/asma-magaza-tabelasi/), [ışıklı bayrak tabela](/yuvarlak-isikli-bayrak-tabela-orta/), özel yapım ışıklı tabela"
+    },
+    {
+      "ad": "Kaldırım",
+      "deger": "[A tipi kaldırım tabelası](/a-tipi-kaldirim-tabelasi/), [sallanır kaldırım tabelası](/sallanir-kaldirim-tabelasi/), [ayaklı menü standı](/ayakli-menu-standi/)"
+    },
+    {
+      "ad": "Menü",
+      "deger": "[Asma menü panosu](/asma-menu-panosu/), [mıknatıslı menü panosu](/miknatisli-menu-panosu/), [harf panosu](/harf-panosu/), foreks menü"
+    },
+    {
+      "ad": "Masa ve tezgâh",
+      "deger": "[Masa numarası seti](/masa-numarasi-seti/), [masaüstü bilgi tenti](/masaustu-bilgi-tenti/), [fiyat etiketi seti](/fiyat-etiketi-seti/)"
+    },
+    {
+      "ad": "Cam ve kapı",
+      "deger": "[Çalışma saatleri levhası](/calisma-saatleri-levhasi/), [açık / kapalı levhası](/surgulu-acik-kapali-levhasi/), [cam yazısı](/cam-yazisi-uygulama/)"
+    },
+    {
+      "ad": "Paket ve ürün",
+      "deger": "[Logo sticker](/logo-sticker-baski/), [rulo etiket](/rulo-etiket-baski/), [şeffaf sticker](/seffaf-sticker-baski/)"
+    }
+  ],
+  "fotolar": [
+    {
+      "gorsel": "/img/proje-antre.webp",
+      "aciklama": "Antre Gourmet cephesinde altın renkli kabartma harfler"
+    },
+    {
+      "gorsel": "/img/proje-gelato-secrets.webp",
+      "aciklama": "Gelato Secrets dondurmacısında çift yönlü yuvarlak tabela"
+    },
+    {
+      "gorsel": "/img/is-menu-panosu-tekke-masa.webp",
+      "aciklama": "Tekke restoranında masada duran foreks menü panoları"
+    },
+    {
+      "gorsel": "/img/proje-le-petit.webp",
+      "aciklama": "Le Petit Café için duvardan çıkma asma tabela"
+    },
+    {
+      "gorsel": "/img/proje-melez-isikli.webp",
+      "aciklama": "Melez Tea için lazer kesim metal ışıklı tabela"
+    }
+  ],
+  "sss": [
+    {
+      "soru": "Yeni açılan kafe için nereden başlamalıyım?",
+      "cevap": "Önce dış tabela, kaldırım tabelası ve menü panosu gerekir. Masa numarası, cam yazısı ve etiketler sonra eklenebilir. Mekânın fotoğrafını gönderirseniz listeyi birlikte çıkarırız."
+    },
+    {
+      "soru": "Menüyü sık değiştiriyorum, hangisi uygun?",
+      "cevap": "Harfleri değişen panolar uygundur: [harf panosu](/harf-panosu/) ya da [mıknatıslı menü panosu](/miknatisli-menu-panosu/). Fiyat değişince yeniden baskı yaptırmazsınız."
+    },
+    {
+      "soru": "Masadaki menü ıslanır mı?",
+      "cevap": "Foreks üzerine laminasyonlu baskı nemli bezle silinir. Sürekli suya batan yerde kullanılmamalıdır."
+    },
+    {
+      "soru": "Montaj yapıyor musunuz?",
+      "cevap": "Evet, İstanbul içinde kendi ekibimizle yapıyoruz. Montaj ücreti teklifte ayrı yazılır."
+    },
+    {
+      "soru": "Fiyatlar nasıl?",
+      "cevap": "Hazır ürünlerin fiyatı kendi sayfasında yazar. Özel yapım tabelada fiyat ölçüye, malzemeye ve montaja göre teklifle verilir."
+    }
+  ]
+}

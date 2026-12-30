@@ -1249,6 +1249,9 @@ def sss_ek_listesi(F, G):
         L['kartvizit-baski'] = [
             ('Kartvizit fiyatı ne kadar?', 'Fiyatlar KDV dahildir; selefon ve kargo dahildir.\n' + pk),
             ('Kendi tasarımımı yükleyebilir miyim?', 'Evet. Tasarımınızı PDF olarak yükleyin; aynı fiyatlarla basılır. Tasarımınız yoksa sitedeki 10 hazır şablondan birini seçip bilgilerinizi yazın.'),
+            ('100 adet kartvizit bastırabilir miyim?', 'En az %s adet basıyoruz. Bir sonraki basamaklar: %s adet.' % (y['paketler'][0]['adet'], ' ve '.join(str(p['adet']) for p in y['paketler'][1:]))),
+            ('Kartvizit ölçüsü kaç cm?', 'Standart kartvizit 8,5 × 5,5 cm\'dir. Dosyanızı her kenarda 3 mm taşma ile 9,1 × 6,1 cm hazırlayın. Boş PDF\'yi [ücretsiz baskı şablonları](/rehber/ucretsiz-baski-sablonlari/) sayfasından indirebilirsiniz.'),
+            ('Kartvizit bastırmak için İstanbul\'a gelmem gerekir mi?', 'Hayır. Tasarımı ve ödemeyi siteden yaparsınız; kartvizitleriniz İstanbul\'a ve Türkiye\'nin her yerine ücretsiz kargoyla gelir.'),
             ('Hangi kağıda basılıyor?', '%s; ölçü %s.' % (y.get('kagit', ''), y.get('olcu', ''))),
             ('Kaç günde elime ulaşır?', std + ' Kargo ücretsizdir.')]
     y = F.get('soguk-dtf-baski')
@@ -2018,7 +2021,7 @@ def calistir():
         import gorsel_ad
         print('Markalı adla yayınlanan ürün fotoğrafı / güncellenen sayfa: %s / %s' % gorsel_ad.uygula(DIST))
         import hiz
-        print('Hız: yazı tipi yerelleştirilen sayfa / küçük kopya / fotoğrafı işaretlenen sayfa: %s / %s / %s' % hiz.uygula(DIST))
+        print('Hız: yazı tipi yerelleştirilen sayfa / küçük kopya / fotoğrafı işaretlenen sayfa / ölçümü sonraya kalan / ilk görseli bildirilen: %s / %s / %s / %s / %s' % hiz.uygula(DIST))
     except (S.IcerikHatasi, FiyatHatasi) as e:
         print('\nYAYIN DURDURULDU — site değişmedi.\nSebep: %s\n' % e)
         YB.bildir(SITE, False, str(e))

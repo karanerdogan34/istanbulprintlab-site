@@ -66,9 +66,10 @@ body.uf .gwa-yazi h2{font-family:Petrona,Georgia,serif;font-weight:700;font-size
 .gwa-ok{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;display:grid;place-items:center;border:0;background:rgba(254,251,244,.85);color:#3E5843;cursor:pointer}
 .gwa-ok.sol{left:0;border-radius:0 3px 3px 0}.gwa-ok.sag{right:0;border-radius:3px 0 0 3px}
 .gwa-ok:hover{background:#FEFBF4}
-.gwa-nok{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
-.gwa-nok button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #FEFBF4;background:transparent;cursor:pointer}
-.gwa-nok button[aria-current=true]{background:#FEFBF4}
+.gwa-nok{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;z-index:2}
+.gwa-nok button{width:26px;height:26px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.gwa-nok button::before{content:'';width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:1px solid #FEFBF4}
+.gwa-nok button[aria-current=true]::before{background:#FEFBF4}
 .gwa-bolum{padding-top:72px;padding-bottom:0}
 .gwa-bas{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
 .gwa-bas h2{margin:0}

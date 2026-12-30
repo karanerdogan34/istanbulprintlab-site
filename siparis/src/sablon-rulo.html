@@ -279,7 +279,7 @@ olcuNotYaz(); $('malzemeler').addEventListener('change', olcuNotYaz);
 $('bilgi').innerHTML = (C.bilgi||[]).map(function(b){return '<div><h3>'+esc(b.b)+'</h3><p>'+b.m+'</p></div>';}).join('');
 
 var dosya = null; // {ad, tur, px:{w,h}|null, url}
-var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, dtf: C.tur==='dtf', parcali: function(){ return typeof aktifParcalar === 'function' && aktifParcalar().length > 0; }, olcu: function(){ var g = girdi(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
+var ctl = IPLDosya.kur({input: $('dosya'), drop: $('drop'), sonuc: $('dosyaSonuc'), C: C, urunAd: C.ad, ciz: ciz, dtf: C.tur==='dtf', payCm: KOD === 'sticker-etiket-baski' ? .3 : 0, parcali: function(){ return typeof aktifParcalar === 'function' && aktifParcalar().length > 0; }, olcu: function(){ var g = girdi(); return {en: IPLMotor.sayi(g.en), boy: IPLMotor.sayi(g.boy)}; }});
 var son = null;
 
 // ---- Farklı ölçü/tasarım (parçalı sipariş): 2. parçadan itibaren her parçanın kendi ölçüsü, adedi, dosyası ve dosya kontrolü (en fazla 6)

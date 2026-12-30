@@ -7,6 +7,9 @@
 2) Telefona gereğinden büyük fotoğraf gitmesin: /img/ altındaki büyük webp'lerin 720 px'lik kopyası derlemede
    /img/k/ altına üretilir, sayfadaki <img> etiketine srcset olarak yazılır. Asıl dosyalar değişmez; büyük ekran ve
    keskin ekranlı telefon yine asıl fotoğrafı alır. Panel, fotoğraf değişince srcset'i zaten kaldırır.
+3) Google Etiket Yöneticisi ana görselle aynı anda inip onu yavaşlatıyordu: artık sayfa yüklenince (ya da ziyaretçi ilk
+   dokunduğunda) başlar. Ödeme ve sipariş sayfalarında eskisi gibi hemen başlar; satış ölçümü değişmez.
+4) Sayfanın ilk büyük görseli (fetchpriority="high") tarayıcıya en başta bildirilir.
 Derlemenin en sonunda çalışır (sürüm ve markalı ad ekleri verildikten sonra).
 """
 import glob
@@ -113,5 +116,57 @@ def fotograflar(dist):
     return sum(1 for v in onbellek.values() if v), n
 
 
+GTM_HEMEN = '\niplLoadGTM();\n'
+GTM_SONRA = ("\n(function(){var b=function(){iplLoadGTM()};if(document.readyState==='complete'){b();return}"
+             "addEventListener('load',function(){setTimeout(b,300)},{once:true});"
+             "['pointerdown','keydown'].forEach(function(o){addEventListener(o,b,{once:true,capture:true,passive:true})});setTimeout(b,6000)})();\n")
+
+
+def olcum_sonra(dist):
+    n = 0
+    for f in _sayfalar(dist):
+        if '/odeme/' in f.replace(os.sep, '/'):
+            continue
+        s = open(f, encoding='utf-8').read()
+        if s.count(GTM_HEMEN) != 1:
+            continue
+        open(f, 'w', encoding='utf-8').write(s.replace(GTM_HEMEN, GTM_SONRA))
+        n += 1
+    return n
+
+
+def on_yukle(dist):
+    """Sayfanın ilk büyük görselini <head> içinde önceden bildirir."""
+    n = 0
+    oz = lambda t, a: (re.search(r'\s%s="([^"]*)"' % a, t) or [None, ''])[1]
+    for f in _sayfalar(dist):
+        s = open(f, encoding='utf-8').read()
+        m = re.search(r'<img\b[^>]*fetchpriority="high"[^>]*>', s)
+        if not m or 'rel="preload" as="image"' in s:
+            continue
+        img, on = m.group(0), s[:m.start()]
+        p = on.rfind('<picture')
+        L = '<link rel="preload" as="image" fetchpriority="high"%s>'
+        if p >= 0 and '</picture>' not in on[p:]:
+            K = re.findall(r'<source\b[^>]*>', on[p:])
+            med = oz(K[0], 'media') if len(K) == 1 else ''
+            g = re.fullmatch(r'\(max-width:([\d.]+)px\)', med)
+            if not g or ',' in oz(K[0], 'srcset'):
+                continue
+            ek = L % (' href="%s" media="%s"' % (oz(K[0], 'srcset'), med)) + L % (' href="%s" media="(min-width:%dpx)"' % (oz(img, 'src'), int(float(g.group(1))) + 1))
+        elif oz(img, 'srcset'):
+            ek = L % (' href="%s" imagesrcset="%s" imagesizes="%s"' % (oz(img, 'src'), oz(img, 'srcset'), oz(img, 'sizes')))
+        elif oz(img, 'src'):
+            ek = L % (' href="%s"' % oz(img, 'src'))
+        else:
+            continue
+        i = s.find('</title>')
+        if i < 0:
+            continue
+        open(f, 'w', encoding='utf-8').write(s[:i + 8] + ek + s[i + 8:])
+        n += 1
+    return n
+
+
 def uygula(dist):
-    return (yazi_tipi(dist),) + fotograflar(dist)
+    return (yazi_tipi(dist),) + fotograflar(dist) + (olcum_sonra(dist), on_yukle(dist))

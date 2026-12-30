@@ -42,6 +42,8 @@ EK_SAYFALAR = [
     ('/cocuk-odasi-duvar-kagidi/', 'uygulama', 'çocuk odası duvar kağıdı bebek odası'),
     ('/okullar-icin-baski/', 'uygulama', 'okul anaokulu sınıf koridor baskı'),
     ('/otel-tabelalari/', 'uygulama', 'otel tabela oda numarası yönlendirme'),
+    ('/kafe-ve-restoranlar-icin-baski/', 'uygulama', 'kafe cafe restoran pastane lokanta menü tabela kahveci'),
+    ('/rehber/ucretsiz-baski-sablonlari/', 'bilgi', 'şablon ücretsiz pdf kartvizit etiket roll-up indir'),
     ('/kurumsal/', 'uygulama', 'kurumsal firma toplu sipariş'),
     ('/istanbul/', 'uygulama', 'istanbul kadıköy baskı'),
     ('/baski/', 'uygulama', 'baskı ürünleri tüm baskılar'),
