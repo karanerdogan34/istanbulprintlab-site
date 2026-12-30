@@ -70,7 +70,7 @@
     },
     {
      "b": "Dosya nasıl hazırlanır?",
-     "m": "Dosyayı baskı ölçüsünde hazırlayın; yazıları kontura çevirin. Görsellerde baskı ölçüsünde en az 100 PPI önerilir. PDF ve TIFF dosyaları operatörümüz tarafından kontrol edilir."
+     "m": "Dosyayı baskı ölçüsünde hazırlayın; yazıları kontura çevirin. Görsellerde gerçek ölçüde en az 150 dpi önerilir; uzaktan bakılan büyük işlerde 100 dpi yeterlidir. PDF ve TIFF dosyaları operatörümüz tarafından kontrol edilir."
     }
    ]
   },
@@ -198,7 +198,7 @@
     },
     {
      "b": "Dosya nasıl hazırlanır?",
-     "m": "Dosyayı tek bir sticker ölçüsünde hazırlayın; yazıları kontura çevirin. Yazı ve önemli görselleri kesim çizgisinden en az 3 mm içeride tutun; kenara kadar uzanan tasarımlarda taşma payı bırakın. Görsellerde baskı ölçüsünde en az 100 PPI önerilir."
+     "m": "Dosyayı tek bir sticker ölçüsünde hazırlayın; yazıları kontura çevirin. Yazı ve önemli görselleri kesim çizgisinden en az 3 mm içeride tutun; kenara kadar uzanan tasarımlarda taşma payı bırakın. Görsellerde gerçek ölçüde en az 150 dpi önerilir; uzaktan bakılan büyük işlerde 100 dpi yeterlidir."
     }
    ]
   },
@@ -250,7 +250,7 @@
     },
     {
      "b": "Dosya nasıl hazırlanır?",
-     "m": "Dosyayı camın ölçüsünde hazırlayın; yazıları kontura çevirin. Görsellerde baskı ölçüsünde en az 100 PPI önerilir. PDF ve TIFF dosyaları operatörümüz tarafından kontrol edilir."
+     "m": "Dosyayı camın ölçüsünde hazırlayın; yazıları kontura çevirin. Görsellerde gerçek ölçüde en az 150 dpi önerilir; uzaktan bakılan büyük işlerde 100 dpi yeterlidir. PDF ve TIFF dosyaları operatörümüz tarafından kontrol edilir."
     }
    ]
   },
@@ -738,7 +738,7 @@
     },
     {
      "b": "Dosya nasıl hazırlanır?",
-     "m": "Dosyayı poster ölçüsünde hazırlayın; yazıları kontura çevirin. Görsellerde baskı ölçüsünde en az 100 PPI önerilir."
+     "m": "Dosyayı poster ölçüsünde hazırlayın; yazıları kontura çevirin. Görsellerde gerçek ölçüde en az 150 dpi önerilir; uzaktan bakılan büyük işlerde 100 dpi yeterlidir."
     }
    ]
   },

@@ -24,7 +24,7 @@ AYRILMIS = {'en', 'ru', 'ar', 'de', 'fr', 'es', 'it', 'ur', 'fa', 'img', 'yoneti
 SABLON = 'site/pirinc-tabela/index.html'
 STIL = ('<style>.hz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding-top:24px;padding-bottom:40px;align-items:start}'
         '.hz img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px}.hz ul{margin:20px 0 0;padding-left:20px;display:grid;gap:8px}'
-        '.hz .row{margin-top:26px}.hz-kare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.hz-kare img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px}'
+        '.hz .row{margin-top:26px;flex-wrap:wrap}.hz .row .btn{white-space:nowrap}.hz-kare{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.hz-kare img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px}'
         '.hz-ozel{margin-top:22px}.hz-sss{padding-bottom:72px}'
         '@media (max-width:900px){.hz{grid-template-columns:1fr;gap:28px}.hz-kare{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>')
 

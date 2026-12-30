@@ -55,6 +55,7 @@ collections:
           - { label: "Branda, arkası siyah (m²)", name: "branda_siyah", widget: "number", value_type: "int", min: 0 }
           - { label: "Mesh branda (m²)", name: "mesh", widget: "number", value_type: "int", min: 0 }
           - { label: "Ofis cam filmi (m²)", name: "cam_filmi", widget: "number", value_type: "int", min: 0 }
+          - { label: "Ofis cam filmi başlangıç fiyatı (KDV dahil)", name: "cam_filmi_baslangic", widget: "number", value_type: "int", min: 0 }
           - { label: "Roll-up 85×200 (adet)", name: "rollup", widget: "number", value_type: "int", min: 0 }
           - { label: "Dekupe figür başlangıç fiyatı", name: "dekupe", widget: "number", value_type: "int", min: 0 }
           - { label: "Duvar kağıdı başlangıç fiyatı", name: "duvar_kagidi", widget: "number", value_type: "int", min: 0 }

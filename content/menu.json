@@ -82,6 +82,10 @@
           "adres": "/cocuk-odasi-duvar-kagidi/"
         },
         {
+          "ad": "Kafe ve restoranlar için",
+          "adres": "/kafe-ve-restoranlar-icin-baski/"
+        },
+        {
           "ad": "Okullar için baskı",
           "adres": "/okullar-icin-baski/"
         },
@@ -91,7 +95,7 @@
         },
         {
           "ad": "Folyo kesim ve cam yazısı",
-          "adres": "/folyo-baski/"
+          "adres": "/folyo-yazi-kesim/"
         },
         {
           "ad": "Afiş baskı",
@@ -121,7 +125,7 @@
       "baglantilar": [
         {
           "ad": "Fiyat hesaplayıcı",
-          "adres": "/sticker-baski/"
+          "adres": "/baski/"
         },
         {
           "ad": "Malzeme seçici",
@@ -146,6 +150,10 @@
         {
           "ad": "Kurumsal müşteriler",
           "adres": "/kurumsal/"
+        },
+        {
+          "ad": "Ücretsiz baskı şablonları",
+          "adres": "/rehber/ucretsiz-baski-sablonlari/"
         },
         {
           "ad": "Baskı terimleri sözlüğü",

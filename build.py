@@ -231,6 +231,9 @@ def gorsel_orani(g):
         return 1.333
 
 
+KURUSLU = ('asgari', 'folyo_lam', 'foreks_lam', 'foreks_5070', 'foreks_70100', 'foreks_100150')
+
+
 def galeri():
     G = {'kategoriler': sorted((js(f) for f in glob.glob('content/galeri/*.json')), key=lambda k: (k.get('sira', 999), k.get('baslik', ''))), 'referanslar': js('content/anasayfa.json').get('referanslar', [])}
     sablon = oku('site/afis-baski/index.html')
@@ -519,7 +522,7 @@ def sepet_sayfasi():
 # ---------- fiyatlar ----------
 TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|-kdv|:ham)?\}\}')
 HER_TOK = re.compile(r'\{\{[^{}]{0,40}\}\}')
-KDV_DAHIL = {'takvim', 'takvim_cerceveli'}
+KDV_DAHIL = {'takvim', 'takvim_cerceveli', 'cam_filmi_baslangic'}
 # Her fiyat için makul aralık (TL). Dışında kalan değer derlemeyi durdurur.
 ARALIK = {'asgari': (0, 20000), 'kargo_esik': (0, 200000), 'kargo_ucreti': (0, 5000), 'kargo_max_m2': (1, 1000), 'rollup': (500, 50000)}
 VARSAYILAN_ARALIK = (50, 30000)
@@ -537,7 +540,7 @@ def fiyatlari_dogrula(P):
             P[k] = v = int(v)
         # asgari ve laminasyonlu fiyatlar kuruşlu olabilir: laminasyon çarpanı (1,75) tam sayı
         # üretmiyor ve hesaplayıcı kuruşa yuvarlıyor; sayfadaki yazı onunla birebir olmalı.
-        if (not isinstance(v, int) or isinstance(v, bool)) and not (k in ('asgari', 'folyo_lam', 'foreks_lam') and isinstance(v, float)):
+        if (not isinstance(v, int) or isinstance(v, bool)) and not (k in KURUSLU and isinstance(v, float)):
             raise FiyatHatasi('"%s" fiyatı tam sayı olmalı (girilen: %r).' % (k, v))
         lo, hi = ARALIK.get(k, VARSAYILAN_ARALIK)
         if not lo <= v <= hi:
@@ -600,6 +603,8 @@ def siparis_fiyatlari():
     kurus = lambda x: round(x + 1e-9, 2)
     d['folyo_lam'] = kurus(d['folyo'] * lam('folyo-baski'))
     d['foreks_lam'] = kurus(d['foreks'] * lam('foreks-baski'))
+    for ad, alan in (('foreks_5070', .35), ('foreks_70100', .7), ('foreks_100150', 1.5)):  # hazır pano ölçülerinin KDV hariç fiyatı
+        d[ad] = kurus(d['foreks'] * alan)
     return d
 
 
@@ -663,7 +668,7 @@ def fiyat_isle(s, P, dosya=''):
             n = n * Decimal('1.2')
         if tur == ':ham':  # JavaScript'e giden ham sayı: kuruşlu değer (ör. 832.5) yuvarlanmaz
             return str(int(n)) if n == n.to_integral() else str(n.quantize(Decimal('0.01')).normalize())
-        if not tur and k in ('asgari', 'folyo_lam', 'foreks_lam') and not carpan and n != n.to_integral():  # kuruşlu tutar (ör. asgari 832,50 ₺ + KDV, laminasyonlu 1.748,25 ₺) yuvarlanmaz
+        if not tur and k in KURUSLU and not carpan and n != n.to_integral():  # kuruşlu tutar (ör. asgari 832,50 ₺ + KDV, laminasyonlu 1.748,25 ₺) yuvarlanmaz
             t = '{:,.2f}'.format(n.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
             return t if ingilizce else t.replace(',', 'X').replace('.', ',').replace('X', '.')
         n = int(n.quantize(Decimal('1'), rounding=ROUND_HALF_UP))
@@ -817,6 +822,8 @@ def kisaca_satirlari(yol, kod, F, C, G):
     t = u['tur']
     if t == 'hazir':
         renkler = u.get('renkler') or []
+        ozel_renk = {r: [o['ad'] for o in u.get('olculer') or [] if r in (o.get('renkler') or renkler)] for r in renkler}  # yalnız bir ölçüde olan renk ölçüsüyle yazılır
+        renkler = [r if len(ozel_renk[r]) in (0, len(u.get('olculer') or [])) else '%s (yalnız %s)' % (r, ', '.join(ozel_renk[r])) for r in renkler]
         satir = [('Fiyat', baslangic_fiyati(u)), ('Ölçü', u.get('olcu', '')), ('Renk', (' / ' if any(',' in r for r in renkler) else ', ').join(renkler))]
         # Baskısız ürünlerde (harf panosu, fiyat etiketi, masa numarası...) genel "UV DTF" satırı yazılmaz; malzemesi
         # farklı olanlarda genel "toz boyalı alüminyum" da yazılmaz, doğrusu sayfadaki "Malzeme ve üretim" sorusunda (26 Ara 2026)
@@ -951,6 +958,8 @@ def urun_semalari():
                 'url': '%s/%s/' % (taban, yol), 'offers': teklif}
         if kod:
             sema['sku'] = kod
+        elif 'roll-up' in yol or 'dekupe' in yol:
+            sema['sku'] = 'roll-up-baski' if 'roll-up' in yol else 'dekupe-figur'
         if ac:
             sema['description'] = html.unescape(ac.group(1))
         gi = urun_gorseli(s, kod) or (gr.group(1) if gr else None)
@@ -1104,7 +1113,7 @@ def llms_txt():
     for yol, ad in (('pirinc-tabela', 'Pirinç tabela'), ('rulo-etiket-baski', 'Rulo etiket baskı'), ('ofis-cam-filmi', 'Ofis cam filmi ve kumlama folyo'),
                     ('yilbasi-ayakli-fotoblok', 'Yılbaşı ayaklı fotoblok (AVM ve mağazalar)'), ('folyo-kaplama', 'Folyo kaplama'), ('cam-yazisi-uygulama', 'Cam yazısı uygulama')):
         if os.path.exists('%s/%s/index.html' % (DIST, yol)):
-            teklif.append('- [%s](%s/%s/)' % (ad, taban, yol))
+            teklif.append('- [%s](%s/%s/)%s' % (ad, taban, yol, ": %s ₺'den başlar, KDV dahil" % '{:,}'.format(js('content/fiyatlar.json')['cam_filmi_baslangic']).replace(',', '.') if yol == 'ofis-cam-filmi' else ''))
     # Rehber makaleleri: dizine açık her /rehber/ sayfası, H1 başlığıyla (elle liste tutulmuyor, yeni makale eklenince kendiliğinden girer)
     REHBER_SIRA = ['greenguard-gold-cocuk-odasi-duvar-kagidi', '3m-mi-oracal-mi-folyo-omru', 'one-way-vision-nedir',
                    'ofis-cami-kumlama-mi-baskili-film-mi', 'iyi-branda-baski-nasil-anlasilir', 'branda-mi-mesh-mi', 'sticker-mi-folyo-baski-mi']
@@ -1136,13 +1145,13 @@ def llms_txt():
     metin = '\n'.join([
         '# IstanbulPrintLab',
         '',
-        "> İstanbul Kadıköy'de dijital baskı atölyesi. Sticker, etiket, folyo, branda, afiş, poster, foreks, fotoblok, one way vision, duvar kağıdı, kartvizit, davetiye ve DTF baskı yapar. Müşteri sitede ürünü seçer, ölçüsünü yazar, dosyasını yükler; fiyatı anında görür ve kartla öder.",
+        "> İstanbul Kadıköy'de dijital baskı atölyesi. Sticker, etiket, folyo, branda, afiş, poster, foreks, fotoblok, one way vision, duvar kağıdı, kartvizit, davetiye ve DTF baskı yapar. Müşteri sitede ürünü seçer, ölçüsünü yazar, fiyatı anında görür ve kartla öder; baskı dosyasını sipariş verirken yükler ya da ödemeden sonra gönderir.",
         '',
         "- Kadıköy, İstanbul'da baskı merkezi. 10 dilde hizmet: Türkçe, İngilizce, Rusça, Arapça, Almanca, Fransızca, İspanyolca, İtalyanca, Urduca, Farsça.",
-        '- Türkiye geneline kargo ve dünya geneline gönderim. Siparişler Kadıköy\'deki atölyeden teslim de alınabilir.',
+        '- Türkiye geneline kargo ve dünya geneline gönderim. Kargoyla gönderilmeyen ürünler (foreks, fotoblok, teşhir vitrini, mobilya) Kadıköy\'deki atölyeden teslim alınır ya da nakliyeyle gönderilir.',
         '',
         '## Nasıl sipariş verilir',
-        '- Ürünü seçin, ölçüyü yazın, baskı dosyasını yükleyin. Fiyat anında ekranda görünür.',
+        '- Ürünü seçin, ölçüyü yazın. Fiyat anında ekranda görünür. Baskı dosyası sipariş verirken yüklenir ya da ödemeden sonra gönderilir.',
         '- Site dosyanın baskıya uygun olup olmadığını hemen söyler. Uygun değilse yeni dosya yüklenir ya da WhatsApp\'tan yardım istenir.',
         '- Ödeme kartla (PayTR, 3D Secure, taksit seçenekli; Türk lirası, ABD doları veya euro) ya da havale/EFT ile yapılır.',
         "- Standart işler dosya ve ödeme onayından sonra 1–2 iş gününde kargoya verilir. Laminasyonlu işler, davetiye ve büyük işlerde süre ürün sayfasında yazar.",
@@ -1249,6 +1258,9 @@ def sss_ek_listesi(F, G):
         L['kartvizit-baski'] = [
             ('Kartvizit fiyatı ne kadar?', 'Fiyatlar KDV dahildir; selefon ve kargo dahildir.\n' + pk),
             ('Kendi tasarımımı yükleyebilir miyim?', 'Evet. Tasarımınızı PDF olarak yükleyin; aynı fiyatlarla basılır. Tasarımınız yoksa sitedeki 10 hazır şablondan birini seçip bilgilerinizi yazın.'),
+            ('100 adet kartvizit bastırabilir miyim?', 'En az %s adet basıyoruz. Bir sonraki basamaklar: %s adet.' % (y['paketler'][0]['adet'], ' ve '.join(str(p['adet']) for p in y['paketler'][1:]))),
+            ('Kartvizit ölçüsü kaç cm?', 'Standart kartvizit 8,5 × 5,5 cm\'dir. Dosyanızı her kenarda 3 mm taşma ile 9,1 × 6,1 cm hazırlayın. Boş PDF\'yi [ücretsiz baskı şablonları](/rehber/ucretsiz-baski-sablonlari/) sayfasından indirebilirsiniz.'),
+            ('Kartvizit bastırmak için İstanbul\'a gelmem gerekir mi?', 'Hayır. Tasarımı ve ödemeyi siteden yaparsınız; kartvizitleriniz İstanbul\'a ve Türkiye\'nin her yerine ücretsiz kargoyla gelir.'),
             ('Hangi kağıda basılıyor?', '%s; ölçü %s.' % (y.get('kagit', ''), y.get('olcu', ''))),
             ('Kaç günde elime ulaşır?', std + ' Kargo ücretsizdir.')]
     y = F.get('soguk-dtf-baski')
@@ -1919,8 +1931,8 @@ def hesap_seridi():
         MUR = "Japonya'dan orijinal Mimaki mürekkep"
         GG = 'GREENGUARD Gold sertifikalı, düşük kimyasal emisyonlu mürekkep'
         kalite = {
-            'folyo-baski': 'Orijinal Oracal folyo (3M folyo için WhatsApp\'tan fiyat alın) · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard · laminasyonlu folyoda Oracal ve 3M verilerine göre 7 yıl' % MUR,
-            'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s · laminasyonda Oracal Oraguard · laminasyonlu stickerda Oracal verilerine göre 7 yıl' % MUR,
+            'folyo-baski': 'Orijinal Oracal folyo (3M folyo için WhatsApp\'tan fiyat alın) · %s · Mimaki CJV200-160B ile baskı · laminasyonda Oracal Oraguard · laminasyonlu folyoda Oracal verilerine göre 5 yıl' % MUR,
+            'sticker-etiket-baski': 'Mimaki CJV200-160B baskı-kesim makinesi: çok ince yazıları bile net basar · orijinal Oracal folyo · %s · laminasyonda Oracal Oraguard · laminasyonlu stickerda Oracal verilerine göre 5 yıl' % MUR,
             'branda-baski': 'Dış mekâna dayanıklı Avrupa branda · %s · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,
             'afis-baski': 'Dış mekâna dayanıklı Avrupa branda veya ekonomik blueback · %s · keskin, okunaklı yazılar' % MUR,
             'mesh-baski': 'Rüzgârı geçiren dayanıklı mesh branda · %s · uzaktan okunaklı baskı · koşullara bağlı olarak dış mekânda 3 yıl' % MUR,
@@ -2017,8 +2029,14 @@ def calistir():
         print('Yeni sürüm adresi verilen görsel / sayfa: %s / %s' % gorsel_surum.uygula(DIST))
         import gorsel_ad
         print('Markalı adla yayınlanan ürün fotoğrafı / güncellenen sayfa: %s / %s' % gorsel_ad.uygula(DIST))
+        import ic_bag
+        print('Rehber/galeri bağlantısı eklenen ürün / galeri bölümü / ürün sayfasına giden form / fotoğraf grubu adı / yabancı sayfada kutusu taşınan: %s / %s / %s / %s / %s' % ic_bag.uygula(DIST, [k for k, u in json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler'].items() if u['tur'] == 'hazir']))
+        import alt_ceviri
+        print('Fotoğraf açıklaması çevrilen yabancı sayfa: %d' % alt_ceviri.uygula(DIST))
+        import sepet as SP
+        print('Sepette teslim süresi yazan ürün: %d' % SP.sure_yaz(DIST))
         import hiz
-        print('Hız: yazı tipi yerelleştirilen sayfa / küçük kopya / fotoğrafı işaretlenen sayfa: %s / %s / %s' % hiz.uygula(DIST))
+        print('Hız: yazı tipi yerelleştirilen sayfa / küçük kopya / fotoğrafı işaretlenen sayfa / ölçümü sonraya kalan / ilk görseli bildirilen / yazı tipi yerel form: %s / %s / %s / %s / %s / %s' % hiz.uygula(DIST))
     except (S.IcerikHatasi, FiyatHatasi) as e:
         print('\nYAYIN DURDURULDU — site değişmedi.\nSebep: %s\n' % e)
         YB.bildir(SITE, False, str(e))

@@ -7,7 +7,7 @@
   "giris": "Dışarıdan tam görsel görünür, içeriden dışarısı görünür. Vitrin ve araç camı kampanyaları için.",
   "neden": [
     "Kadıköy'deki atölyemizde Mimaki CJV200-160B ile üretim",
-    "Fiyat anında ekranda; dosyanızı yükleyip hemen ödeyebilirsiniz. Onayınız olmadan üretim başlamaz",
+    "Fiyat anında ekranda; dosyanızı sipariş verirken yükleyin ya da ödemeden sonra gönderin. Onayınız olmadan üretim başlamaz",
     "Türkiye'ye ve dünyaya gönderim"
   ],
   "fotolar": [
@@ -86,7 +86,7 @@
     },
     {
       "soru": "Sökülünce iz kalır mı?",
-      "cevap": "Sökülürken cama iz bırakmayan folyolar kullanıyoruz.",
+      "cevap": "Folyo ısıtılarak yavaşça sökülür. Uzun süre camda kalan folyolarda yapışkan izi kalabilir; bu iz temizlenir.",
       "acik": false
     },
     {

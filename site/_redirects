@@ -9,7 +9,7 @@
 /belgelerimiz  /hakkimizda/  301
 /hesap-olustur  /kurumsal/  301
 /tema/genel/uploads/katalog/*  /404.html  410
-/tema/*  /  301
+/tema/*  /baski/  301
 /hizmet/sticker-ve-etiket-baski  /sticker-baski/  301
 /urun/1-m2-sticker-etiket-baski-kesim-oracal-folyo-ozel-kesim  /sticker-baski/  301
 /urun-kategori/etiket-ve-sticker-baski  /sticker-baski/  301
@@ -48,7 +48,8 @@
 /urun/2027-ajanda-takvim-poster-70x100-cm-12-renk-kalemle-yazilabilir-yillik-duvar-planlayici  /2027-ajanda-takvim/  301
 /urun/2027-ajanda-takvim-poster-cerceveli-61x91-cm-12-renk-yillik-duvar-planlayici  /2027-ajanda-takvim/  301
 /iletisim  /hakkimizda/  301
-/hizmetler  /#hizmetler  301
+/hizmetler  /tum-urunler/  301
+/siparis  /tum-urunler/  301
 /urunler  /tum-urunler/  301
 /projeler  /galeri/  301
 /proje/*  /galeri/  301

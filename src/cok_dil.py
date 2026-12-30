@@ -274,7 +274,7 @@ def one_cikan_fiyatlari(s):
 
 # Yabancı dillerde karşılığı olmayan, Türkiye'ye özel sayfalar (yerel rehberler, İstanbul semt sayfaları, Türk tüketici
 # hukuku belgeleri): bu bağlantılar yabancı dil sayfalarından çıkarılır; birkaçı İngilizce karşılığına yönlenir.
-YALNIZ_TR = ['/hakkimizda/#malzeme-secici', '/hakkimizda/#rehber', '/rehber/cam-filmi-secimi/', '/rehber/baski-terimleri-sozlugu/', '/rehber/', '/istanbul/',
+YALNIZ_TR = ['/hakkimizda/#malzeme-secici', '/hakkimizda/#rehber', '/rehber/cam-filmi-secimi/', '/rehber/baski-terimleri-sozlugu/', '/rehber/ucretsiz-baski-sablonlari/', '/kafe-ve-restoranlar-icin-baski/', '/rehber/', '/istanbul/',
              '/cerez-politikasi/', '/galeri/']
 YABANCI_GORSEL = ()  # Karan Bey kararı (3 Ara): yabancı dillerde de orijinal görseller
 ESLE_YABANCI = {'/rehber/baski-dosyasi-hazirlama/': '/en/shipping-and-payment/#files',

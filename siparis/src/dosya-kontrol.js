@@ -26,7 +26,7 @@
   }
   var KABUL = ['pdf', 'ai', 'eps', 'svg', 'cdr', 'dwg', 'dxf', 'jpg', 'jpeg', 'png', 'tif', 'tiff'];
   var KABUL_ATTR = '.pdf,.ai,.eps,.svg,.cdr,.dwg,.dxf,.jpg,.jpeg,.png,.tif,.tiff';
-  // Sepetli sayfada müşteri elindeki dosyayı yükler (Karan Bey, 28 Ara 2026). Resimler baskı için çevrilir; sistemin açamadığı türü baskıdan önce biz kontrol ederiz.
+  // Sepetli sayfada müşteri elindeki dosyayı yükler. Resimler baskı için çevrilir; sistemin açamadığı türü baskıdan önce biz kontrol ederiz.
   var RESIM_EK = ['heic', 'heif', 'webp', 'gif', 'bmp', 'avif'];
   var KABUL_GENIS = KABUL.concat(RESIM_EK, ['psd', 'doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'odt', 'odp', 'indd', 'idml', 'pub', 'key', 'pages', 'plt', 'skp', 'zip', 'rar', '7z']);
   var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -627,7 +627,7 @@
       d = d || ctl.durum(); if (!d) return '';
       return {bekle: ctl.bekliyor ? 'Dosyanız kontrol ediliyor, lütfen bekleyin.' : 'Önce ölçüyü yazın.', onay: 'Dosya uyarısını okuyup onay kutusunu işaretleyin.', arka: 'Arka planı silin ya da arka planıyla basılmasını onaylayın.', 'uygun-degil': 'Dosyanız baskıya uygun değil. Yeni bir dosya yükleyin ya da bize WhatsApp\'tan veya e-postayla ulaşın.'}[d.sonuc] || '';
     };
-    // Müşteri dosyayı ödemeden sonra gönderecekse (Karan Bey, 28 Ara 2026) dosya eksik sayılmaz; seçim siparis-wa.js'te
+    // Müşteri dosyayı ödemeden sonra gönderecekse dosya eksik sayılmaz; seçim siparis-wa.js'te
     ctl.sonra = function () { return typeof window.IPLDosyaSonra === 'function' && window.IPLDosyaSonra(); };
     ctl.var = function () { return ctl.sonra() || !!(ctl.bilgi || ctl.bekliyor); };
     ctl.durum = function () {

@@ -1,0 +1,43 @@
+{
+  "yol": "ucretsiz-baski-sablonlari",
+  "seo_baslik": "Ücretsiz Baskı Şablonları: Kartvizit, Etiket, Roll-up PDF",
+  "seo_aciklama": "Kartvizit, davetiye, etiket, roll-up, afiş ve pano için boş PDF baskı şablonları. Kesim çizgisi ve güvenli alan hazır. Üyelik gerekmez, ücretsiz indirin.",
+  "baslik": "Ücretsiz baskı şablonları",
+  "giris": "Kendi tasarımınızı doğru ölçüde hazırlamanız için boş PDF şablonlar. İndirin, tasarım programınızda açın, üzerine çizin. Üyelik gerekmez.",
+  "bolumler": [
+    {
+      "baslik": "Kartvizit ve davetiye",
+      "yazi": "[Kartvizit 85 × 55 mm (PDF)](/sablon/istanbulprintlab-kartvizit-85x55-yatay-sablonu.pdf) · Dosya ölçüsü 91 × 61 mm, ön ve arka yüz. [Kartvizit fiyatları](/kartvizit-baski/)\n\n[Davetiye 13 × 18 cm (PDF)](/sablon/istanbulprintlab-davetiye-13x18-dikey-sablonu.pdf) · Dosya ölçüsü 13,6 × 18,6 cm, ön ve arka yüz. [Davetiye fiyatları](/davetiye-baski/)"
+    },
+    {
+      "baslik": "Etiket ve sticker",
+      "yazi": "[Yuvarlak etiket 5 cm (PDF)](/sablon/istanbulprintlab-yuvarlak-etiket-5cm-sablonu.pdf)\n\n[Yuvarlak etiket 8 cm (PDF)](/sablon/istanbulprintlab-yuvarlak-etiket-8cm-sablonu.pdf)\n\n[Kare etiket 5 × 5 cm (PDF)](/sablon/istanbulprintlab-kare-etiket-5x5-sablonu.pdf)\n\n[Kavanoz etiketi 10 × 5 cm (PDF)](/sablon/istanbulprintlab-kavanoz-etiketi-10x5-sablonu.pdf)\n\nBaşka bir ölçü için [kesim şablonu oluşturucuya](/hakkimizda/#rehber) ölçünüzü yazın. Fiyatı [sticker sayfasında](/sticker-baski/) hemen görürsünüz."
+    },
+    {
+      "baslik": "Roll-up",
+      "yazi": "[Roll-up 85 × 200 cm (PDF)](/sablon/istanbulprintlab-roll-up-85x200-sablonu.pdf) · Alttaki 10 cm mekanizmanın içinde kalır; şablonda işaretli. [Roll-up baskı](/roll-up-baski/)"
+    },
+    {
+      "baslik": "Afiş, poster ve pano",
+      "yazi": "[50 × 70 cm (PDF)](/sablon/istanbulprintlab-afis-poster-50x70-sablonu.pdf)\n\n[70 × 100 cm (PDF)](/sablon/istanbulprintlab-afis-poster-70x100-sablonu.pdf)\n\nAynı şablon [afiş](/afis-baski/), [poster](/poster-baski/), [fotoblok](/fotoblok-baski/) ve [foreks](/foreks-baski/) için kullanılır."
+    },
+    {
+      "baslik": "Nasıl kullanılır?",
+      "yazi": "**1.** PDF'yi Illustrator, CorelDRAW ya da PDF düzenleyebilen başka bir programda açın.\n\n**2.** Kırmızı çizgi kesim yeridir. Zemin renginizi sayfanın kenarına kadar uzatın.\n\n**3.** Yazı ve logolarınızı mavi kesik çizginin içinde tutun.\n\n**4.** Yazıları [eğriye çevirin](/rehber/baski-terimleri-sozlugu/) (yazı şekle dönüşür, bozulmaz), kılavuz katmanını silin ve PDF olarak kaydedin.\n\n**5.** Dosyanızı ürün sayfasından yükleyin; ölçüsü ve kalitesi otomatik kontrol edilir. Ayrıntısı: [baskı dosyası nasıl hazırlanır?](/rehber/baski-dosyasi-hazirlama/)"
+    }
+  ],
+  "sss": [
+    {
+      "soru": "Tasarım bilmiyorum, ne yapmalıyım?",
+      "cevap": "Kartvizit ve davetiyede hazır tasarımlardan birini seçip yalnızca bilgilerinizi yazabilirsiniz; program gerekmez."
+    },
+    {
+      "soru": "Kılavuz çizgilerini silmeyi unutursam ne olur?",
+      "cevap": "Çizgiler baskıda çıkar. Göndermeden önce kılavuz katmanını kapatmak yetmez; katmanı silip PDF'yi yeniden kaydedin."
+    },
+    {
+      "soru": "Aradığım ölçü yok, ne yapmalıyım?",
+      "cevap": "Dosyanızı baskı ölçüsünde açın. Kartvizit ve etikette her kenara 3 mm taşma ekleyin, yazıları kenardan en az 3 mm içeride tutun."
+    }
+  ]
+}

@@ -1,46 +1,46 @@
 {
- "yol": "oval-harf-panosu",
- "seo_baslik": "Oval harf panosu | IstanbulPrintLab",
- "seo_aciklama": "Oval harf panosu. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
- "etiket": "Duvar panosu",
- "baslik": "Oval harf panosu",
- "giris": "43×80 cm. Üst kenarı oval, duvara asılan mıknatıslı harf panosu. Menüyü ya da duyuruyu harfleri dizerek yazarsınız, baskı beklemeden değiştirirsiniz.",
- "neden": [],
- "fotolar": [
-  {
-   "gorsel": "/img/urun/hazir/oval-harf-panosu-1200.webp",
-   "aciklama": "Oval harf panosu",
-   "renk": "Siyah"
-  },
-  {
-   "gorsel": "/img/urun/hazir/oval-harf-panosu-2-1200.webp",
-   "aciklama": "Oval harf panosu",
-   "renk": "Siyah"
-  },
-  {
-   "gorsel": "/img/urun/hazir/oval-harf-panosu-3-1200.webp",
-   "aciklama": "Oval harf panosu",
-   "renk": "Beyaz"
-  },
-  {
-   "gorsel": "/img/urun/hazir/oval-harf-panosu-4-1200.webp",
-   "aciklama": "Oval harf panosu",
-   "renk": "Beyaz"
-  }
- ],
- "ozellikler": [],
- "sss": [
-  {
-   "soru": "Malzeme ve üretim",
-   "cevap": "Çelik gövde, EVA köpük taban, mıknatıslı harfler. Küçük ve normal boy harf takımı birlikte gelir; yazıyı istediğiniz zaman değiştirirsiniz. Duvara asılır. Kadıköy’deki atölyemizde hazırlanır."
-  },
-  {
-   "soru": "Nerede kullanılır?",
-   "cevap": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekân içindir."
-  },
-  {
-   "soru": "Ne zaman kargoda?",
-   "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-  }
- ]
+  "yol": "oval-harf-panosu",
+  "seo_baslik": "Oval harf panosu | IstanbulPrintLab",
+  "seo_aciklama": "Oval harf panosu: üst kenarı oval, duvara asılan mıknatıslı harf panosu. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+  "etiket": "Duvar panosu",
+  "baslik": "Oval harf panosu",
+  "giris": "43×80 cm. Üst kenarı oval, duvara asılan mıknatıslı harf panosu. Menüyü ya da duyuruyu harfleri dizerek yazarsınız, baskı beklemeden değiştirirsiniz.",
+  "neden": [],
+  "fotolar": [
+    {
+      "gorsel": "/img/urun/hazir/oval-harf-panosu-1200.webp",
+      "aciklama": "Oval harf panosu",
+      "renk": "Siyah"
+    },
+    {
+      "gorsel": "/img/urun/hazir/oval-harf-panosu-2-1200.webp",
+      "aciklama": "Oval harf panosu",
+      "renk": "Siyah"
+    },
+    {
+      "gorsel": "/img/urun/hazir/oval-harf-panosu-3-1200.webp",
+      "aciklama": "Oval harf panosu",
+      "renk": "Beyaz"
+    },
+    {
+      "gorsel": "/img/urun/hazir/oval-harf-panosu-4-1200.webp",
+      "aciklama": "Oval harf panosu",
+      "renk": "Beyaz"
+    }
+  ],
+  "ozellikler": [],
+  "sss": [
+    {
+      "soru": "Malzeme ve üretim",
+      "cevap": "Çelik gövde, EVA köpük taban, mıknatıslı harfler. Küçük ve normal boy harf takımı birlikte gelir; yazıyı istediğiniz zaman değiştirirsiniz. Duvara asılır. Kadıköy’deki atölyemizde hazırlanır."
+    },
+    {
+      "soru": "Nerede kullanılır?",
+      "cevap": "Kafe, restoran, fırın ve mağazalarda; kasa arkası, giriş duvarı ya da bekleme alanı için. İç mekân içindir."
+    },
+    {
+      "soru": "Ne zaman kargoda?",
+      "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    }
+  ]
 }

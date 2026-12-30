@@ -1,65 +1,65 @@
 {
- "yol": "masaustu-bilgi-tenti",
- "seo_baslik": "Masaüstü bilgi tenti — 6’lı set | IstanbulPrintLab",
- "seo_aciklama": "Masaüstü bilgi tenti — 6’lı set. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
- "etiket": "Masaüstü tabela",
- "baslik": "Masaüstü bilgi tenti — 6’lı set",
- "giris": "Masa üstünde kampanya, günün menüsü ya da kısa duyuru göstermek için mıknatıslı tent. Kartı mıknatısla tutturur, istediğiniz zaman değiştirirsiniz.",
- "neden": [],
- "fotolar": [
-  {
-   "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
-   "renk": "Siyah"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-2-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-3-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
-   "renk": "Siyah"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-4-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
-   "renk": "Beyaz"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-5-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
-   "renk": "Adaçayı"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-6-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
-   "renk": "Mavi"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-7-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
-   "renk": "Beyaz"
-  },
-  {
-   "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-8-1200.webp",
-   "aciklama": "Masaüstü bilgi tenti — 6’lı set",
-   "renk": "Beyaz"
-  }
- ],
- "ozellikler": [],
- "sss": [
-  {
-   "soru": "Nasıl değiştirilir?",
-   "cevap": "Kartı tentin yüzüne yuvarlak mıknatısla tutturursunuz; yeni kampanyada kartı değiştirmeniz yeterli."
-  },
-  {
-   "soru": "Kartları siz basar mısınız?",
-   "cevap": "Evet. Kart tasarımınızı gönderin, A6 ya da A5 ölçüde basıp sete ekleyelim."
-  },
-  {
-   "soru": "Ne zaman kargoda?",
-   "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
-  }
- ]
+  "yol": "masaustu-bilgi-tenti",
+  "seo_baslik": "Masaüstü bilgi tenti — 6’lı set | IstanbulPrintLab",
+  "seo_aciklama": "Masaüstü bilgi tenti — 6’lı set: kampanya, günün menüsü ya da duyuru için mıknatıslı tent. Rengi seçin, kartla ödeyin; 3 iş günü içinde kargoda.",
+  "etiket": "Masaüstü tabela",
+  "baslik": "Masaüstü bilgi tenti — 6’lı set",
+  "giris": "Masa üstünde kampanya, günün menüsü ya da kısa duyuru göstermek için mıknatıslı tent. Kartı mıknatısla tutturur, istediğiniz zaman değiştirirsiniz.",
+  "neden": [],
+  "fotolar": [
+    {
+      "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-1200.webp",
+      "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+      "renk": "Siyah"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-2-1200.webp",
+      "aciklama": "Masaüstü bilgi tenti — 6’lı set"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-3-1200.webp",
+      "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+      "renk": "Siyah"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-4-1200.webp",
+      "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+      "renk": "Beyaz"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-5-1200.webp",
+      "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+      "renk": "Adaçayı"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-6-1200.webp",
+      "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+      "renk": "Mavi"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-7-1200.webp",
+      "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+      "renk": "Beyaz"
+    },
+    {
+      "gorsel": "/img/urun/hazir/masaustu-bilgi-tenti-8-1200.webp",
+      "aciklama": "Masaüstü bilgi tenti — 6’lı set",
+      "renk": "Beyaz"
+    }
+  ],
+  "ozellikler": [],
+  "sss": [
+    {
+      "soru": "Nasıl değiştirilir?",
+      "cevap": "Kartı tentin yüzüne yuvarlak mıknatısla tutturursunuz; yeni kampanyada kartı değiştirmeniz yeterli."
+    },
+    {
+      "soru": "Kartları siz basar mısınız?",
+      "cevap": "Evet. Kart tasarımınızı gönderin, A6 ya da A5 ölçüde basıp sete ekleyelim."
+    },
+    {
+      "soru": "Ne zaman kargoda?",
+      "cevap": "Siparişiniz onaylandıktan sonra 3 iş günü içinde kargoya verilir. Türkiye içinde kargo ücretsizdir."
+    }
+  ]
 }

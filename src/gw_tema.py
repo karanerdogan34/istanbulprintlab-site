@@ -28,8 +28,9 @@ body.uf .topbar .gw-msj{position:relative;display:grid;min-width:0;flex:1 1 auto
 body.uf .topbar .gw-msj>span{display:block!important;grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .7s ease;pointer-events:none}
 body.uf .topbar .gw-msj>span.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.5s}
 body.uf .topbar .gw-msj a{text-decoration:underline;text-underline-offset:3px}
-body.uf .topbar .gw-ok{background:none;border:0;color:#FEFBF4;cursor:pointer;padding:4px;display:flex;opacity:.85}
+body.uf .topbar .gw-ok{background:none;border:0;color:#FEFBF4;cursor:pointer;padding:7px;display:flex;opacity:.85}
 body.uf .topbar .gw-ok:hover{opacity:1}
+body.uf .topbar .gw-sag a{display:inline-block;padding:4px 0}
 body.uf .topbar .gw-sag{position:absolute;right:max(16px,calc((100% - 1600px)/2 + 16px));top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:20px;font-size:13px}
 @media (max-width:999.98px){body.uf .topbar .gw-sag{display:none}}
 @media (max-width:767.98px){body.uf .topbar{font-size:13px}body.uf .topbar>.wrap{padding-left:8px;padding-right:8px}}

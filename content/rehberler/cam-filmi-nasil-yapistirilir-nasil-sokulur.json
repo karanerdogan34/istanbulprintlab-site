@@ -1,0 +1,59 @@
+{
+  "yol": "cam-filmi-nasil-yapistirilir-nasil-sokulur",
+  "seo_baslik": "Buzlu Cam Filmi Nasıl Yapıştırılır, Nasıl Sökülür?",
+  "seo_aciklama": "Buzlu cam filmi ve kumlama folyoyu evde ya da ofiste adım adım yapıştırma: malzemeler, baloncuksuz uygulama, kuruma süresi ve iz bırakmadan sökme.",
+  "baslik": "Buzlu cam filmi nasıl yapıştırılır, nasıl sökülür?",
+  "giris": "**Kısa cevap:** Camı iyice temizleyin, camı ve folyonun yapışkanlı yüzünü sabunlu suyla ıslatın, folyoyu yerleştirip suyu ortadan kenarlara doğru sıyırın. Sökerken folyoyu saç kurutma makinesiyle hafifçe ılıtıp köşesinden yavaşça çekin.",
+  "bolumler": [
+    {
+      "baslik": "Neler gerekir?",
+      "yazi": "Püskürtmeli su şişesi, su ve birkaç damla bebe şampuanı, plastik sıyırıcı (ragle), maket bıçağı, metre ve tüy bırakmayan bez yeterlidir. Büyük camlarda iki kişi çalışmak işi çok kolaylaştırır.\n\nBu anlatım buzlu cam (kumlama) folyosu içindir. Bazı folyolar kuru uygulanır; folyonuzun ambalajında ne yazdığına bakın ya da satın aldığınız yere sorun."
+    },
+    {
+      "baslik": "1. Camı temizleyin",
+      "yazi": "Camı sabunlu suyla silin, kenarlardaki tozu ve eski yapışkan kalıntılarını alın. Camda kalan her toz tanesi folyonun altında nokta gibi görünür. Güneşin ısıttığı ya da buz gibi soğuk camda çalışmayın."
+    },
+    {
+      "baslik": "2. Folyoyu biraz büyük kesin",
+      "yazi": "Folyoyu camın ölçüsünden her kenarda 1–2 cm büyük kesin. Fazlalık en sonda alınır."
+    },
+    {
+      "baslik": "3. Islatın ve yerleştirin",
+      "yazi": "Camı bolca ıslatın. Folyonun arkasındaki kâğıdı ayırırken yapışkanlı yüzü de ıslatın. Folyoyu cama koyun; su sayesinde kaydırarak yerine oturtabilirsiniz."
+    },
+    {
+      "baslik": "4. Suyu sıyırın",
+      "yazi": "Folyonun üstünü de hafifçe ıslatın. Sıyırıcıyla ortadan kenarlara doğru, üst üste binen hareketlerle suyu dışarı itin. Baloncuk kalırsa o bölgeyi yeniden sıyırın."
+    },
+    {
+      "baslik": "5. Kenarları kesin ve kurumaya bırakın",
+      "yazi": "Fazlalığı maket bıçağıyla, cam kenarından 1–2 mm içeriden kesin. İlk günlerde hafif bulanıklık ve küçük su izleri görülebilir; su kurudukça kaybolur. Kuruyana kadar camı silmeyin."
+    },
+    {
+      "baslik": "Delikli folyoda (one way vision) durum farklıdır",
+      "yazi": "Delikli folyoyu ıslatmayın; su deliklerde kalır ve yapışmayı bozar. Kuru uygulanır. Büyük vitrinlerde uygulamayı ekibimize bırakmanızı öneririz. [One way vision nedir?](/rehber/one-way-vision-nedir/)"
+    },
+    {
+      "baslik": "Cam filmi nasıl sökülür?",
+      "yazi": "Saç kurutma makinesini düşük ısıda çalıştırın ve sürekli gezdirerek folyoyu hafifçe ılıtın; camın tek noktasını ısıtmayın, cam çatlayabilir. Sonra bir köşesini kaldırın ve cama yakın tutarak yavaşça çekin. Hızlı çekmek folyoyu yırtar ve yapışkanı camda bırakır.\n\nCamda yapışkan kalırsa ılık sabunlu suyla bekletip silin. Çıkmazsa beze biraz izopropil alkol döküp silin. Alkol yanıcıdır: ateşten ve sıcak makineden uzak tutun, pencereyi açın. Camı çizmemek için metal kazıyıcı kullanmayın."
+    },
+    {
+      "baslik": "Biz yapalım isterseniz",
+      "yazi": "İstanbul içinde ölçüyü alıp uygulamayı kendi ekibimizle yapıyoruz. Diğer şehirlere folyoyu ölçünüzde kesip uygulamaya hazır gönderiyoruz. [Ofis cam filmi ve kumlama](/ofis-cam-filmi/)"
+    }
+  ],
+  "sss": [
+    {
+      "soru": "Baloncuk kalırsa ne yapmalıyım?",
+      "cevap": "Küçük su baloncukları genellikle kurudukça kaybolur; birkaç gün bekleyin. Kuruduktan sonra da kalan baloncuk için fotoğrafını gönderin, ne yapacağınızı söyleyelim."
+    },
+    {
+      "soru": "Cam filmi içeriden mi, dışarıdan mı yapıştırılır?",
+      "cevap": "Kumlama folyo çoğunlukla içeriden uygulanır; yağmurdan ve kirden korunur. Vitrin görselinin dışarıdan görünmesi isteniyorsa folyo türüne göre dıştan da uygulanır."
+    },
+    {
+      "soru": "Aynı film sökülüp yeniden kullanılır mı?",
+      "cevap": "Hayır. Sökülen filmin yapışkanı bozulur ve film esner; yeni yerde düzgün durmaz."
+    }
+  ]
+}
