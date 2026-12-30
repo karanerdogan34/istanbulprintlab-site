@@ -297,6 +297,8 @@ def _kural(kod, u, G):
         L = ([asg] if f < G['asgari_baski'] * (1 + G['kdv_orani']) else []) + ([kar] if f < G['kargo_ucretsiz_esik'] and not u.get('kargo_yok') else [])
     else:
         L = [asg] + ([] if u.get('kargo_yok') else [kar])
+        if kod == 'foreks-baski':  # müşteri ne alacağını sipariş vermeden önce görür
+            L.insert(0, 'Baskı fotoblok levhaya yapılır; sert PVC levha istiyorsanız sipariş vermeden önce WhatsApp\'tan yazın.')
     return ' '.join(L)
 
 

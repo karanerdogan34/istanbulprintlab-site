@@ -438,7 +438,7 @@
   }
 
   // Ölçü kutusuna metre yazılmış olabilir (10 cm'den küçük kenar): uyarır, tek dokunuşla santimetreye çevirir. Siparişi engellemez.
-  function metreUyari(yer, kutular, ciz) {
+  function metreUyari(yer, kutular, ciz, enFazla) {
     if (!yer) return;
     var v = (kutular || []).map(function (k) { return sayi(k.value); });
     var var_ = v.length === 2 && v[0] > 0 && v[1] > 0 && (v[0] < 10 || v[1] < 10);
@@ -446,6 +446,7 @@
     var y = v.map(function (x) { return Math.round((x < 10 ? x * 100 : x) * 10) / 10; }), im = y.join('x');
     if (yer.getAttribute('data-iz') === im && yer.innerHTML) return;
     yer.setAttribute('data-iz', im);
+    if (enFazla && Math.min(y[0], y[1]) > enFazla) { yer.innerHTML = '<div class="msg warn"><b>Ölçüyü santimetre olarak yazın.</b></div>'; return; } // metre sayılsa tek parça basılamayacak ölçü: düzeltme önerilmez
     yer.innerHTML = '<div class="msg warn"><b>Ölçüyü santimetre olarak yazın.</b> <span>Metre yazdıysanız düzeltmek için dokunun:</span> <button type="button" class="linkbtn">' + y[0].toLocaleString('tr-TR') + ' × ' + y[1].toLocaleString('tr-TR') + ' cm</button></div>';
     yer.querySelector('button').addEventListener('click', function () {
       kutular[0].value = String(y[0]).replace('.', ','); kutular[1].value = String(y[1]).replace('.', ','); ciz();

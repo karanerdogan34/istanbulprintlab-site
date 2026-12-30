@@ -434,7 +434,7 @@ function ciz(){
   if (hz) $('hizli').innerHTML = '<button type="button" class="chip-btn" data-ornek>Örnek ölçüyü uygula: '+esc(ornekMetni())+' · '+tl(hz)+' '+DAHIL()+'</button>';
   $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
   // metre yazan müşteri: 3,2 × 2,6 yazınca 3 cm'lik iş fiyatlanmasın diye uyarılır; tek dokunuşla santimetreye çevirir
-  IPLMotor.metreUyari($('metreNot'), cerVarMi || C.kesim ? null : [$('en'), $('boy')], ciz);
+  IPLMotor.metreUyari($('metreNot'), cerVarMi || C.kesim ? null : [$('en'), $('boy')], ciz, C.net_en);
   // tek parça sınırını aşan ölçüde neden, ölçü kutularının hemen altında da yazar
   if (r.durum === 'teklif' && dolu && IPLMotor.sayi(g.en) > 0 && IPLMotor.sayi(g.boy) > 0 && !(mz && mz.teklif) && g.sekil !== 'ozel') $('olcuErr').textContent = r.mesaj;
 
