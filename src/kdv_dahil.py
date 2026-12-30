@@ -114,6 +114,7 @@ def metin(parca):
     out = ''.join(x for _, x in d)
     out = TEKRAR.sub('', out)
     out = re.sub(r'\s*<small\b[^>]*>\s*</small>', '', out)
+    out = re.sub(r'₺ (?=[,.;:)])', '₺', out)  # '+ KDV' kalkınca noktalamadan önce boşluk kalmasın
     for a, b in SABIT:
         out = out.replace(a, b)
     return out
