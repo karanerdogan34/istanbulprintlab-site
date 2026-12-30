@@ -1,0 +1,39 @@
+{
+  "yol": "fotoblok-foreks-kac-mm-olmali",
+  "seo_baslik": "Fotoblok ve Foreks Kaç mm Olmalı? 3, 5, 8, 10 mm | IstanbulPrintLab",
+  "seo_aciklama": "Fotoblok ve foreks panoda 3, 5, 8 ve 10 mm kalınlık farkı: duvara, ayakta ya da büyük ölçüde hangi kalınlık seçilir? Kısa seçim rehberi.",
+  "baslik": "Fotoblok ve foreks kaç mm olmalı?",
+  "giris": "**Kısa cevap:** Duvara yapıştırılacak küçük pano için 3 mm, çoğu iş için 5 mm, büyük ya da ayakta duracak pano için 8 veya 10 mm seçin.",
+  "bolumler": [
+    {
+      "baslik": "3 mm",
+      "yazi": "En hafif seçenektir. Duvara ya da düz bir yüzeye yapıştırılan küçük ve orta boy panolar için uygundur."
+    },
+    {
+      "baslik": "5 mm",
+      "yazi": "En çok tercih edilen kalınlıktır. Menü, yönlendirme, tanıtım ve fotoğraf panolarının çoğunda yeterlidir."
+    },
+    {
+      "baslik": "8 mm ve 10 mm",
+      "yazi": "Daha sağlam ve düz durur. Büyük ölçülü panolarda ve ayakta sergilenen figürlerde seçilir. Ayakta durması için arkasına ayak ya da destek gerekir; destek fiyata dahil değildir."
+    },
+    {
+      "baslik": "En büyük ölçü ve teslim",
+      "yazi": "Tek parça en fazla 150 × 300 cm üretilir. Levhalar kargoda zarar görebildiği için kargoyla gönderilmez; Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz."
+    },
+    {
+      "baslik": "Fiyatı nasıl görürüm?",
+      "yazi": "[Fotoblok](/fotoblok-baski/) ya da [foreks](/foreks-baski/) sayfasında kalınlığı seçip ölçünüzü yazın; fiyat anında görünür. Karakter, logo ya da ürün şeklinde kesilecek panolar için [dekupe figür](/dekupe-figur/) sayfasından teklif alın."
+    }
+  ],
+  "sss": [
+    {
+      "soru": "Dışarıda kullanılır mı?",
+      "cevap": "Bu panolar daha çok iç mekân içindir. Dışarıda kullanacaksanız yeri ve süreyi yazın, uygun malzemeyi önerelim."
+    },
+    {
+      "soru": "Kalın levha daha mı kaliteli?",
+      "cevap": "Baskı kalitesi aynıdır. Kalınlık yalnızca panonun ne kadar sağlam ve düz duracağını belirler."
+    }
+  ]
+}

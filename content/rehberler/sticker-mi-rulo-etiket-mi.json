@@ -1,0 +1,35 @@
+{
+  "yol": "sticker-mi-rulo-etiket-mi",
+  "seo_baslik": "Sticker mı, Rulo Etiket mi? Hangisi Size Uygun? | IstanbulPrintLab",
+  "seo_aciklama": "Az adet ve elle yapıştırma için tabaka sticker, çok adet ve hızlı etiketleme için rulo etiket. Adet, uygulama ve fiyat farkını kısaca anlattık.",
+  "baslik": "Sticker mı, rulo etiket mi?",
+  "giris": "**Kısa cevap:** Az adet basacaksanız ve elle yapıştıracaksanız tabaka hâlinde sticker seçin. Çok sayıda ürünü hızlıca etiketleyecekseniz ya da etiket makineniz varsa rulo etiket seçin.",
+  "bolumler": [
+    {
+      "baslik": "Tabaka sticker ne zaman uygun?",
+      "yazi": "Birçok etiket tek sayfada gelir, tek tek sökülüp yapıştırılır. Yeni ürün denemesi, butik üretim, kavanoz, kutu ve hediye paketleri için uygundur. Fiyatı [sticker sayfasında](/sticker-baski/) ölçü ve adedi yazınca anında görürsünüz."
+    },
+    {
+      "baslik": "Rulo etiket ne zaman uygun?",
+      "yazi": "Etiketler rulo hâlinde sarılı gelir ve hızlı uygulanır. Düzenli üretim yapan gıda, kozmetik ve temizlik ürünleri için uygundur. [Rulo etiket](/rulo-etiket-baski/) fiyatı adede ve sarım düzenine göre teklifle verilir."
+    },
+    {
+      "baslik": "Etiket makineniz varsa",
+      "yazi": "Rulo iç çapını, sarım yönünü ve etiketler arasındaki boşluğu yazın. Makinenize uygunluğunu kontrol edip teklifte bildirelim."
+    },
+    {
+      "baslik": "Islanan ürünler",
+      "yazi": "İkisi de folyoya basılır; suya ve neme dayanıklıdır. Buzdolabında duran ürünlerde ve kavanozlarda kullanılabilir."
+    }
+  ],
+  "sss": [
+    {
+      "soru": "Önce az adet deneyip sonra ruloya geçebilir miyim?",
+      "cevap": "Evet. Aynı tasarımı önce tabaka hâlinde bastırıp ölçüsünü ve rengini ürün üzerinde görebilirsiniz."
+    },
+    {
+      "soru": "Şeffaf etiket iki şekilde de olur mu?",
+      "cevap": "Evet. [Şeffaf folyoya](/seffaf-sticker-baski/) da basıyoruz."
+    }
+  ]
+}

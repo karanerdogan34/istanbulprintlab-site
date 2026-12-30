@@ -56,8 +56,8 @@
 /icerik/sektorel-cozumler-ve-yurt-disina-gonderim  /hakkimizda/#sektorler  301
 /referanslar  /galeri/  301
 /referans/*  /galeri/  301
-/blog  /  301
-/blog/*  /  301
+/blog  /rehber/  301
+/blog/*  /rehber/  301
 /fiyatlar  /tum-urunler/  301
 /fiyat-listesi  /tum-urunler/  301
 /teklif  /#teklif  301
@@ -66,8 +66,8 @@
 /hesabim/*  /siparis-durumu/  301
 /magaza  /tum-urunler/  301
 /kategori/*  /baski/  301
-/etiket/*  /  301
-/icerik/*  /  301
+/etiket/*  /baski/  301
+/icerik/*  /rehber/  301
 /hizmet/*  /baski/  301
 /urun/*  /tum-urunler/  301
 /urun-kategori/*  /baski/  301
@@ -77,3 +77,13 @@
 /hazir-tabelalar/*  /hazir-urunler/  301
 /hazir-urun  /hazir-urunler/  301
 /hazir-urun/*  /hazir-urunler/  301
+# Search Console 404 listesi (30 Aralık 2026)
+/en/siparis  /en/ready-made-signs/  301
+/ru/siparis  /ru/ready-made-signs/  301
+/ar/siparis  /ar/ready-made-signs/  301
+/de/siparis  /de/ready-made-signs/  301
+/fr/siparis  /fr/ready-made-signs/  301
+/es/siparis  /es/ready-made-signs/  301
+/it/siparis  /it/ready-made-signs/  301
+/ur/siparis  /ur/ready-made-signs/  301
+/fa/siparis  /fa/ready-made-signs/  301

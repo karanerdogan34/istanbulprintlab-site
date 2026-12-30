@@ -51,6 +51,11 @@
     }
   ],
   "sss": [
+  {
+   "soru": "Folyo baskı m² fiyatı ne kadar?",
+   "cevap": "Folyo baskı {{folyo}} ₺ + KDV / m²'dir. En az sipariş tutarı {{asgari}} ₺ + KDV. Ölçünüzü yazınca toplam fiyatı bu sayfada anında görürsünüz.",
+   "acik": false
+  },
     {
       "soru": "Hangi yüzeylere uygulanır?",
       "cevap": "Duvar, kapı, vitrin, dolap ve düz, temiz yüzeylere. Pürüzlü, tozlu veya yeni boyanmış yüzeylerde yapışma zayıf olabilir; uygulama yerini bize yazın.",
@@ -58,7 +63,7 @@
     },
     {
       "soru": "Mat mı parlak mı seçmeliyim?",
-      "cevap": "Parlak folyo renkleri daha canlı gösterir. Mat folyo ışığı yansıtmaz; ışıklı mekanlarda ve fotoğraf çekilen alanlarda daha rahat okunur.",
+      "cevap": "Parlak folyo renkleri daha canlı gösterir. Mat folyo ışığı yansıtmaz; ışıklı mekanlarda ve fotoğraf çekilen alanlarda daha rahat okunur. [Mat ve parlak seçimi](/rehber/mat-mi-parlak-mi-laminasyon/)",
       "acik": false
     },
     {

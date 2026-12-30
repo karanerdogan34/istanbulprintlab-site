@@ -1,7 +1,7 @@
 {
   "yol": "branda-baski",
-  "seo_baslik": "Branda Afiş Baskı İstanbul — m² Fiyatı Hesapla | IstanbulPrintLab",
-  "seo_aciklama": "Branda afiş baskı: Avrupa ithal 400 gr dökme branda, dış mekana dayanıklı. {{branda_beyaz}} ₺ + KDV / m²'den (KDV dahil {{branda_beyaz+kdv}} ₺), fiyatı anında hesaplayın.",
+  "seo_baslik": "Branda Baskı İstanbul — m² Fiyatı Hesapla | IstanbulPrintLab",
+  "seo_aciklama": "Branda baskı {{branda_beyaz}} ₺ + KDV / m²: Avrupa ithal 400 gr dökme branda, kuşgözü seçeneği. Ölçünüzü yazın, fiyatı anında görün; 1–2 iş gününde kargoda.",
   "etiket": "Büyük format · Dış mekan",
   "baslik": "Branda afiş baskı",
   "giris": "Kampanya, duyuru ve cephe afişleri için dayanıklı branda baskı.",
@@ -81,6 +81,11 @@
     }
   ],
   "sss": [
+  {
+   "soru": "Branda baskı m² fiyatı ne kadar?",
+   "cevap": "Avrupa ithal 400 gr branda baskı {{branda_beyaz}} ₺ + KDV / m²'dir. En az sipariş tutarı {{asgari}} ₺ + KDV. Ölçünüzü yazınca toplam fiyatı bu sayfada anında görürsünüz.",
+   "acik": false
+  },
     {
       "soru": "Branda ile mesh branda arasındaki fark nedir?",
       "cevap": "Branda kapalı yüzeylidir; görsel daha dolgun ve canlı görünür. Mesh branda deliklidir, rüzgârı geçirir; bu yüzden rüzgâr alan cephe, iskele ve şantiye çevresinde tercih edilir. Uzaktan bakıldığında mesh baskı da net okunur. [Mesh branda baskı →](/mesh-branda/)",
