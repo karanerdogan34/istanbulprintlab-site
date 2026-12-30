@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Sayfalar arası bağlantılar (yalnız Türkçe): ürün ↔ rehber, ürün ↔ yapılan işler; tek başına açılan sipariş formu ürün sayfasına gider."""
-import glob, os, re
+import glob, html, json, os, re
 
 G = '/galeri/%s/'
 R = '/rehber/%s/'
@@ -90,6 +90,24 @@ def uygula(dist, hazir_kodlar=()):
             sayfa[kod.group(1)] = '/%s/' % slug
         if slug in hazir_kodlar and 'aria-label="Gerçek işlerimizden"' in s:  # ürün fotoğrafları iş referansı değildir
             _yaz(f, s.replace('aria-label="Gerçek işlerimizden"', 'aria-label="Ürün fotoğrafları"')); h += 1
+    # Aynı ürünün farklı fotoğraflarında aynı açıklama yinelenmesin: fotoğraftaki renk de yazılır
+    for kod in hazir_kodlar:
+        f, k = '%s/%s/index.html' % (dist, kod), 'content/sayfalar/%s.json' % kod
+        if not (os.path.exists(f) and os.path.exists(k)):
+            continue
+        s = _oku(f)
+        i, j = s.find('<main'), s.find('</main>')
+        ana = s[i:j]
+        for x in json.load(open(k, encoding='utf-8')).get('fotolar') or []:
+            if not (x.get('renk') and x.get('gorsel') and x.get('aciklama')):
+                continue
+            ad = re.escape(re.sub(r'-(?:360|540|720|1200)?\.\w+$', '', os.path.basename(x['gorsel'].split('?')[0])))
+            e, y = html.escape(x['aciklama'], quote=True), html.escape('%s, %s' % (x['aciklama'], x['renk'][0].replace('I', 'ı').replace('İ', 'i').lower() + x['renk'][1:]), quote=True)
+
+            def renk_yaz(m):
+                return re.sub(r'\b(alt|data-alt|aria-label)="%s"' % re.escape(e), lambda q: '%s="%s"' % (q.group(1), y), m.group(0))
+            ana = re.sub(r'<(?:img|button)\b[^>]*?/(?:istanbulprintlab-)?%s-(?:360|540|720|1200)\.\w+[^>]*>' % ad, renk_yaz, ana)
+        _yaz(f, s[:i] + ana + s[j:])
     for kod, adres in sayfa.items():
         f = '%s/siparis/%s/index.html' % (dist, kod)
         if os.path.exists(f):

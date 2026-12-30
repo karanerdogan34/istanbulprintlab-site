@@ -2031,6 +2031,8 @@ def calistir():
         print('Markalı adla yayınlanan ürün fotoğrafı / güncellenen sayfa: %s / %s' % gorsel_ad.uygula(DIST))
         import ic_bag
         print('Rehber/galeri bağlantısı eklenen ürün / galeri bölümü / ürün sayfasına giden form / fotoğraf grubu adı / yabancı sayfada kutusu taşınan: %s / %s / %s / %s / %s' % ic_bag.uygula(DIST, [k for k, u in json.load(open('siparis/src/fiyatlar.json', encoding='utf-8'))['urunler'].items() if u['tur'] == 'hazir']))
+        import alt_ceviri
+        print('Fotoğraf açıklaması çevrilen yabancı sayfa: %d' % alt_ceviri.uygula(DIST))
         import sepet as SP
         print('Sepette teslim süresi yazan ürün: %d' % SP.sure_yaz(DIST))
         import hiz
