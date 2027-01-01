@@ -1797,7 +1797,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Alüminyum gövde, çift taraflı şeffaf akrilik cep. A1 (59,4×84,1 cm) afiş sığar, görünen alan 57,5×81,5 cm. Afiş dahil değildir; afiş baskı sayfamızdan ayrıca sipariş edebilirsiniz. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Alüminyum gövde, çift taraflı şeffaf akrilik cep. A1 (59,4×84,1 cm) afiş sığar, görünen alan 56,5×81,5 cm. Afiş dahil değildir; afiş baskı sayfamızdan ayrıca sipariş edebilirsiniz. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Ne zaman kargoda?",
@@ -2233,7 +2233,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Ceviz ya da meşe kaplama veya siyah yüzey. 2,1 cm ve 3,4 cm yüksekliğinde iki boy beyaz harf takımı ve vidalar dahildir. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Ceviz ya da meşe kaplama veya siyah yüzey. 2,1 cm ve 3,4 cm yüksekliğinde iki boy beyaz harf ve vidalar dahildir. 71×50 cm panoda bir takım (1404 parça), 100×71 cm panoda iki takım (2808 parça) harf gelir. İç mekân içindir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Nerede kullanılır?",
@@ -2519,7 +2519,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı çelik braketler ve kesme çıtası. Kâğıt rulo fiyata dahil değildir. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Toz boyalı alüminyum braketler ve kesme çıtası. Kâğıt rulo fiyata dahil değildir. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Kâğıt rulo dahil mi?",
@@ -2617,7 +2617,7 @@
    "bilgi": [
     {
      "b": "Nasıl çalışır?",
-     "m": "Ön kapağı açıp A4 çıktınızı iki akrilik arasına yerleştirirsiniz. Menü, kampanya ya da yönlendirme yazısı değiştiğinde yeni çıktıyı takmanız yeterli."
+     "m": "İki akrilik levhayı üstten çekip çıkarır, çıktınızı aralarına koyar ve yerine kaydırırsınız. Menü, kampanya ya da yönlendirme yazısı değiştiğinde yeni çıktıyı takmanız yeterli."
     },
     {
      "b": "Nerede kullanılır?",
@@ -2820,7 +2820,7 @@
    "tur": "hazir",
    "grup": "masa",
    "birim": 9250,
-   "olcu": "Küçük boy yüz 11,5×6,3 cm (A6), orta boy 16×8,7 cm (A5); sette 6 tent ve 54 yuvarlak mıknatıs",
+   "olcu": "Küçük boy yüz 11,5×16,3 cm (A6), orta boy 16×22,7 cm (A5); sette 6 tent ve 54 yuvarlak mıknatıs",
    "renkler": [
     "Siyah",
     "Beyaz",
@@ -3483,7 +3483,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı alüminyum. Masa 19,5 kg gelir, tabanının çapı 52,5 cm'dir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Tablası ve direği toz boyalı alüminyum, tabanı paslanmaz çeliktir. Masa 19,5 kg gelir, tabanının çapı 52,5 cm'dir. İç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Montaj gerekir mi?",
@@ -3786,7 +3786,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı alüminyum. Bank 28 kg, masa 3,8 kg gelir. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Bank ve masa tablası toz boyalı alüminyum, masanın kolu çinko kaplı ve toz boyalı çeliktir. Bank 28 kg, masa 3,8 kg gelir. İç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Sette neler var?",
@@ -3794,7 +3794,7 @@
     },
     {
      "b": "Sabitlemek gerekir mi?",
-     "m": "Hayır, kendi ağırlığıyla durur. İsterseniz yere vidalayabilirsiniz; vida ve dübel zemininize göre seçilmelidir."
+     "m": "Evet. Masa bankın önüne takıldığı için bank öne ağırlık alır; bu yüzden yere vidalanır. Vida ve dübel zemininize göre seçilmelidir."
     },
     {
      "b": "Nasıl temizlenir?",
@@ -3899,7 +3899,7 @@
    "bilgi": [
     {
      "b": "Malzeme ve üretim",
-     "m": "Toz boyalı alüminyum. En fazla 8 kg taşır. Alüminyum pas yapmaz; iç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
+     "m": "Tablası toz boyalı alüminyum, kolu çinko kaplı ve toz boyalı çeliktir. En fazla 8 kg taşır. İç ve dış mekânda kullanılır. Kadıköy'deki atölyemizde hazırlanır."
     },
     {
      "b": "Duvardan ne kadar çıkar?",
