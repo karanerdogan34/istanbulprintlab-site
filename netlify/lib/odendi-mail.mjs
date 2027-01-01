@@ -10,6 +10,28 @@ import { yedekMail, saglikBildir } from './saglik.mjs';
 
 const tl = (kurus) => (Number(kurus || 0) / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
 
+// Ödenen tutarı ödeme para birimiyle yazar (yurt dışı siparişler USD / EUR ile ödenebilir)
+const para = (kurus, birim) => (birim && birim !== 'TL' ? tl(kurus).replace(' ₺', ' ' + birim) : tl(kurus));
+
+// Teslimat ve fatura bilgileri: kargo çıktısı ve fatura için panele girmeye gerek kalmasın (müşterinin ödeme sayfasında yazdıkları).
+// T.C. kimlik numarası maile yazılmaz, yalnız panelde görünür. Yedek kanalda (Netlify formu) kişisel bilgi hiç yazılmaz.
+function teslimatFatura(d, tel, kisisel) {
+  const m = d.musteri || {}, f = d.fatura || {};
+  if (!m.adres && !f.tur) return [];
+  if (!kisisel) return ['Teslimat adresi ve fatura bilgisi: https://www.istanbulprintlab.com/yonetim/odemeler/', ''];
+  return [
+    '════ TESLİMAT VE FATURA ════',
+    'Alıcı: ' + (m.ad || '-'),
+    tel ? 'Telefon: +' + tel : null,
+    'E-posta: ' + (m.eposta || '-'),
+    'Adres: ' + (m.adres || '-'),
+    f.tur === 'kurumsal'
+      ? 'Fatura: KURUMSAL\n  Unvan: ' + f.unvan + '\n  Vergi dairesi: ' + f.vergiDairesi + '\n  Vergi no: ' + f.vkn
+      : 'Fatura: Bireysel, ' + (m.ad || '-') + ' adına' + (f.tckn ? ' (müşteri T.C. kimlik numarasını yazdı; numara yönetim > Ödemeler sayfasında)' : ' (T.C. kimlik numarası yazılmadı)'),
+    '', '',
+  ];
+}
+
 const dosyaBekliyor = (k) => !!(k && k.dosyaSonra && !['tamam', 'yukleniyor'].includes((k.dosya || {}).durum));
 // Dosyası ödemeden sonra gelecek ürünler ve müşterinin dosya göndereceği adresler: [{ ad, link }]
 export async function bekleyenDosyalar(l) {
@@ -45,10 +67,11 @@ async function talepleriIsaretle(l, oid, zaman, telefon) {
   return talepler.filter(Boolean);
 }
 
-function metinKur(l, d, talepler) {
+export function metinKur(l, d, talepler, kisisel = true) {
   const s = l.siparis || {}, r = d.sonuc || {};
   const m = d.musteri || {}, tel = telefonDuzelt(m.telefon || s.telefon || (talepler[0] && talepler[0].telefon) || '');
   const bekleyen = talepler.filter(dosyaBekliyor);
+  const cekilen = r.toplam != null ? r.toplam : d.kurus != null ? d.kurus : l.k, fark = d.kurus != null ? cekilen - d.kurus : 0;
   const ust = [
     bekleyen.length ? 'ÖDEME ALINDI — DOSYA BEKLENİYOR' : 'ÖDEME ALINDI — BASKIYA HAZIRLAYIN',
     bekleyen.length ? 'Müşteri şu ürünlerin dosyasını ödemeden sonra gönderecek: ' + bekleyen.map((k) => k.no + ' ' + k.urunAd).join(', ') + '. Dosya gönderme bağlantısı müşteriye mail atıldı; dosya gelince ayrı mail gelir.' : null,
@@ -56,7 +79,8 @@ function metinKur(l, d, talepler) {
     r.test ? '*** BU BİR TEST ÖDEMESİDİR — PARA ÇEKİLMEDİ, ÜRETİME ALMAYIN ***' : null,
     '',
     'Sipariş: ' + (s.sepet || d.siparisNo || l.n) + (s.kalemler ? '  (' + s.kalemler.length + ' ürün)' : ''),
-    'Ödenen: ' + tl(r.toplam != null ? r.toplam : l.k) + (l.kg ? '  (kargo ' + tl(l.kg) + ' dahil)' : '') + (r.taksit && r.taksit !== '1' && r.taksit !== '0' ? '  · ' + r.taksit + ' taksit' : ''),
+    'Sipariş tutarı: ' + tl(l.k) + (l.kg ? '  (kargo ' + tl(l.kg) + ' dahil)' : ''),
+    'Karttan çekilen: ' + para(cekilen, d.para) + (r.taksit && r.taksit !== '1' && r.taksit !== '0' ? '  · ' + r.taksit + ' taksit' : '') + (fark > 0 ? '  · ' + para(fark, d.para) + ' taksit farkı dahil' : ''),
     'PayTR sipariş no: ' + (d.oid || ''),
     tel ? 'Telefon: +' + tel + (m.ad ? '  (' + m.ad + ')' : '') + '   Aramak için: tel:+' + tel : null,
     m.not ? 'MÜŞTERİNİN NOTU: ' + m.not : null,
@@ -65,6 +89,7 @@ function metinKur(l, d, talepler) {
     l.yd ? 'DİKKAT: Yurt dışı sipariş — kargo ücreti ayrıca bildirilecek.' : null,
     /Kargo hariç/.test(l.a || '') ? 'DİKKAT: Kargo ücreti ayrıca bildirilecek.' : null,
     '',
+    ...teslimatFatura(d, tel, kisisel),
   ];
   // Ödenen bağlantıdaki adet ile talepteki adet ayrışırsa (sepette adet değişikliğiyle ödeme çakışması) atölye uyarılır
   const odenenAdet = (no) => { const x = s.kalemler ? s.kalemler.find((y) => y.talep === no) : s.talep === no ? s : null; return x && x.girdi && x.girdi.adet; };
@@ -98,7 +123,7 @@ export async function odendiMaili(linkId, d) {
       await mailGonder({ konu, metin });
     } catch (e) {
       await saglikBildir(false, 'Ödendi maili gönderilemedi: ' + (e && e.message));
-      if (!(l.mail && l.mail.yedek) && await yedekMail(konu + ' (YEDEK KANAL)', metin)) await linkAtomik(linkId, (x) => ({ ...x, mail: { ...(x.mail || {}), yedek: true } }));
+      if (!(l.mail && l.mail.yedek) && await yedekMail(konu + ' (YEDEK KANAL)', metinKur(l, d, talepler, false))) await linkAtomik(linkId, (x) => ({ ...x, mail: { ...(x.mail || {}), yedek: true } }));
       throw e;
     }
     await linkAtomik(linkId, (x) => ({ ...x, mail: { ...(x.mail || {}), odendi: true, zaman: new Date().toISOString(), musteri: talepler.some(dosyaBekliyor) ? 'bekliyor' : 'yok' } }));
