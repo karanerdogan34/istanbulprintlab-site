@@ -14,6 +14,7 @@ const depo = () => {
         if (o.onlyIfMatch) { const e = bellek.has(k) ? String(bellek.get(k).length) + bellek.get(k).slice(-8) : null; if (e !== o.onlyIfMatch) return { modified: false }; }
         bellek.set(k, JSON.stringify(v)); return { modified: true };
       },
+      delete: async (k) => { bellek.delete(k); },
       list: async ({ prefix }) => ({ blobs: [...bellek.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }),
     };
   }
@@ -37,6 +38,8 @@ export const denemeOku = (oid) => depo().get('deneme/' + oid, { type: 'json' });
 // Bağlantının son ödeme denemesi başarısız bittiyse müşteri 2 dakika beklemeden yeniden deneyebilir
 export const sonDenemeBasarisiz = async (l) => { if (!l || !l.sonDeneme) return false; const d = await denemeOku(l.sonDeneme).catch(() => null); return !!d && d.durum === 'basarisiz'; };
 export const denemeYaz = (oid, v) => depo().setJSON('deneme/' + oid, v);
+// Yalnız yönetimdeki test ödemesi silme işlemi kullanır (odeme-sil.mjs); gerçek ödeme kaydı hiçbir yerden silinmez.
+export const denemeSil = (oid) => depo().delete('deneme/' + oid);
 // Deneme kaydını atomik günceller (aynı ödeme sonucu farklı kaynaklardan eş zamanlı gelirse bir kez işlenir).
 // guncelle(eski) → (async) yeni kayıt ya da null (vazgeç). Dönüş: { tamam, kayit }.
 export async function denemeAtomik(oid, guncelle) {
