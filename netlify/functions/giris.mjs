@@ -10,6 +10,9 @@ export default async () => {
   url.searchParams.set('scope', process.env.GITHUB_SCOPE || 'public_repo');
   url.searchParams.set('state', state);
   url.searchParams.set('allow_signup', 'false');
+  // Telefonda GitHub başka hesapla açık kalmışsa sessizce onunla girmesin: her girişte hesap seçtirir, doğru hesabı önerir
+  url.searchParams.set('prompt', 'select_account');
+  url.searchParams.set('login', 'karanerdogan34');
   return new Response(null, {
     status: 302,
     headers: {
