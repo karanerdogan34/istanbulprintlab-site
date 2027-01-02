@@ -461,7 +461,7 @@
  "No lamination · {{folyo+kdv}} TRY/m²": "Без ламинации · {{folyo+kdv}} TRY/м²",
  "Laminated · {{folyo_lam+kdv}} TRY/m²": "С ламинацией · {{folyo_lam+kdv}} TRY/м²",
  "Prices shown by our calculators are final prices with no VAT added on top; they are preliminary until the final price is confirmed after file check. Production starts after you approve the artwork and sizes; standard print jobs are ready 1–2 business days after approval. Shipping, import duties and taxes of the destination country are paid by the buyer; there is no free international shipping. Items made to your sizes, text or design are custom-made and cannot be returned; production defects or shipping damage are reprinted and reshipped free of charge. Report any problem with photos to info@istanbulprintlab.com.": "Цены в наших калькуляторах — окончательные, НДС сверху не начисляется; они предварительные до подтверждения окончательной цены после проверки файла. Производство начинается после согласования макета и размеров; стандартные заказы готовы через 1–2 рабочих дня после согласования. Доставку, импортные пошлины и налоги страны назначения оплачивает покупатель; бесплатной международной доставки нет. Изделия, изготовленные по вашим размерам, текстам или дизайну, являются индивидуальными и возврату не подлежат; изделия с производственным браком или повреждённые при доставке бесплатно изготавливаются заново и отправляются повторно. Сообщайте о проблемах с фотографиями на info@istanbulprintlab.com.",
- "Die-cut standing figures on printed foam board from {{asgari+kdv}} TRY: characters, mascots and Christmas displays, with night installation in Istanbul malls.": "Ростовые фигуры из пенокартона с печатью от {{asgari+kdv}} TRY: персонажи, маскоты и новогодние декорации, ночной монтаж в торговых центрах Стамбула.",
+ "Die-cut standing figures on printed foam board from {{dekupe}} TRY: characters, mascots and Christmas displays, with night installation in Istanbul malls.": "Ростовые фигуры из пенокартона с печатью от {{dekupe}} TRY: персонажи, маскоты и новогодние декорации, ночной монтаж в торговых центрах Стамбула.",
  "{{asgari+kdv}} TRY": "{{asgari+kdv}} TRY",
  "Minimum order {{asgari+kdv}} TRY. Cut details under 4 cm, contour cuts or more than 250 pieces are confirmed by quote after file check. Lamination doubles the price.": "Минимальная сумма заказа {{asgari+kdv}} TRY. Детали резки меньше 4 см, контурная резка или более 250 штук подтверждаются предложением после проверки файла. Ламинация удваивает цену.",
  "estimate · VAT if applicable and shipping extra": "предварительно · НДС (если применяется) и доставка отдельно",
@@ -1205,5 +1205,12 @@
  "Table talker tents — set of 6": "Настольные таблички-домики — набор из 6",
  "Magnetic pricing signs — set of 20": "Магнитные ценники — набор из 20",
  "Opening hours sign": "Табличка с часами работы",
- "Sliding open / closed sign": "Табличка «Открыто / Закрыто» с бегунком"
+ "Sliding open / closed sign": "Табличка «Открыто / Закрыто» с бегунком",
+ "Made in Istanbul": "Сделано в Стамбуле",
+ "A selection of jobs made in our Kadıköy workshop: shopfront signs, building wraps, construction hoardings, wayfinding and printed boards.": "Подборка работ, сделанных в нашей мастерской в Кадыкёе: вывески магазинов, оформление фасадов, строительные ограждения, навигация и печатные панели.",
+ "86 double-sided square lantern signs, made in Istanbul in 32 working days and installed in Ankara in 4. They also light the walkway at night.": "86 двусторонних квадратных световых вывесок: изготовлены в Стамбуле за 32 рабочих дня и установлены в Анкаре за 4. Ночью они освещают и дорожку.",
+ "Construction hoarding with a printed banner and illuminated box letters about 4 metres wide on Bağdat Avenue.": "Строительное ограждение с печатным баннером и световыми буквами шириной около 4 метров на проспекте Багдат.",
+ "Printed hoardings for three construction sites in Kadıköy and Üsküdar, one of them with illuminated box letters.": "Печатные ограждения для трёх стройплощадок в Кадыкёе и Ускюдаре, одно из них со световыми буквами.",
+ "Row of double-sided lantern signs made for Otorey": "Ряд двусторонних световых вывесок для Otorey",
+ "Illuminated letters on the Özakkaya construction hoarding": "Световые буквы на строительном ограждении Özakkaya"
 }

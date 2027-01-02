@@ -315,7 +315,7 @@
  "Legal / Privacy, Cookies and Terms of Sale": "حقوقی / حریم خصوصی، کوکی‌ها و شرایط فروش",
  "Delivery within Istanbul or pick-up at our Kadıköy workshop": "تحویل داخل استانبول یا دریافت از کارگاه ما در کادیکوی",
  "Prices shown by our calculators are preliminary; the final price is confirmed after file check. If Turkish VAT applies to an order (for example, delivery within Türkiye), 20% VAT is added and shown separately in the quote. Production starts after you approve the artwork and sizes; standard print jobs are ready 1–2 business days after approval. Shipping, import duties and taxes of the destination country are paid by the buyer; there is no free international shipping. Items made to your sizes, text or design are custom-made and cannot be returned; your statutory rights for defective goods remain reserved. Report any problem with photos to info@istanbulprintlab.com.": "قیمت‌هایی که ماشین‌حساب‌های ما نشان می‌دهند تقریبی است؛ قیمت نهایی پس از بررسی فایل تأیید می‌شود. اگر مالیات بر ارزش افزوده ترکیه به سفارشی تعلق گیرد (مثلاً تحویل داخل ترکیه)، 20% مالیات اضافه و در پیش‌فاکتور جداگانه نشان داده می‌شود. تولید پس از تأیید طرح و اندازه‌ها توسط شما آغاز می‌شود؛ کارهای چاپ استاندارد 1–2 روز کاری پس از تأیید آماده‌اند. هزینه ارسال، عوارض گمرکی و مالیات کشور مقصد با خریدار است؛ ارسال بین‌المللی رایگان نیست. محصولاتی که بر اساس اندازه، متن یا طرح شما ساخته می‌شوند سفارشی‌اند و قابل مرجوعی نیستند؛ حقوق قانونی شما درباره کالای معیوب محفوظ است. هر مشکلی را با عکس به info@istanbulprintlab.com اطلاع دهید.",
- "Die-cut standing figures on printed foam board from {{asgari+kdv}} TRY: characters, mascots and Christmas displays, with night installation in Istanbul malls.": "استندهای برش‌خورده ایستاده روی فوم‌برد چاپی از {{asgari+kdv}} TRY: شخصیت‌ها، ماسکوت‌ها و دکور کریسمس، با نصب شبانه در مراکز خرید استانبول.",
+ "Die-cut standing figures on printed foam board from {{dekupe}} TRY: characters, mascots and Christmas displays, with night installation in Istanbul malls.": "استندهای برش‌خورده ایستاده روی فوم‌برد چاپی از {{dekupe}} TRY: شخصیت‌ها، ماسکوت‌ها و دکور کریسمس، با نصب شبانه در مراکز خرید استانبول.",
  "Banner (400 g)": "بنر (400 گرم)",
  "Cookie policy": "سیاست کوکی",
  "Privacy (KVKK)": "حریم خصوصی (KVKK)",
@@ -1059,5 +1059,12 @@
  "Table talker tents — set of 6": "استند رومیزی — ست ۶ عددی",
  "Magnetic pricing signs — set of 20": "اتیکت قیمت آهنربایی — ست 20 تایی",
  "Opening hours sign": "تابلوی ساعت کار",
- "Sliding open / closed sign": "تابلوی کشویی باز / بسته"
+ "Sliding open / closed sign": "تابلوی کشویی باز / بسته",
+ "Made in Istanbul": "ساخته‌شده در استانبول",
+ "A selection of jobs made in our Kadıköy workshop: shopfront signs, building wraps, construction hoardings, wayfinding and printed boards.": "گزیده‌ای از کارهایی که در کارگاه ما در کادی‌کوی ساخته شده‌اند: تابلوی مغازه، پوشش نمای ساختمان، حصار کارگاه ساختمانی، تابلوهای راهنما و پنل‌های چاپی.",
+ "86 double-sided square lantern signs, made in Istanbul in 32 working days and installed in Ankara in 4. They also light the walkway at night.": "۸۶ تابلوی مربعی نورانی دوطرفه که در ۳۲ روز کاری در استانبول ساخته و در ۴ روز در آنکارا نصب شد. این تابلوها شب‌ها مسیر پیاده‌رو را هم روشن می‌کنند.",
+ "Construction hoarding with a printed banner and illuminated box letters about 4 metres wide on Bağdat Avenue.": "حصار کارگاه ساختمانی با بنر چاپی و حروف نورانی به عرض حدود ۴ متر در خیابان بغداد.",
+ "Printed hoardings for three construction sites in Kadıköy and Üsküdar, one of them with illuminated box letters.": "حصارهای چاپی برای سه کارگاه ساختمانی در کادی‌کوی و اسکودار که یکی از آن‌ها حروف نورانی دارد.",
+ "Row of double-sided lantern signs made for Otorey": "ردیف تابلوهای نورانی دوطرفه برای Otorey",
+ "Illuminated letters on the Özakkaya construction hoarding": "حروف نورانی روی حصار کارگاه ساختمانی Özakkaya"
 }

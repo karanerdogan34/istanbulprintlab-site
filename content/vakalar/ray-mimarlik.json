@@ -1,26 +1,21 @@
 {
   "slug": "ray-mimarlik",
-  "taslak": true,
-  "_sorulacak": [
-    "Hangi ilçe ya da semt?",
-    "Paravanın toplam uzunluğu ve yüksekliği kaç metre?",
-    "Yüzey branda mı, folyo mu, levha mı?",
-    "Montaj kaç gün sürdü, hangi yıl yapıldı?",
-    "Başka fotoğraf var mı? Elimizde tek kare var."
-  ],
-  "seo_baslik": "Ray Mimarlık Şantiye Çevre Brandası | IstanbulPrintLab",
-  "seo_aciklama": "Ray Mimarlık şantiyesi için logolu çevre brandası: ihtiyaç, çözüm ve gerçek fotoğraf.",
+  "seo_baslik": "Ray Mimarlık: 3 Şantiye Paravanı, Kadıköy ve Üsküdar | IPL",
+  "seo_aciklama": "Ray Mimarlık için Erenköy, Feneryolu ve İcadiye şantiyelerinde branda baskılı paravan ve ışıklı kutu harf: ölçüler, malzeme ve gerçek fotoğraflar.",
   "firma": "Ray Mimarlık",
-  "etiket": "Mimarlık · Büyük format",
-  "baslik": "Ray Mimarlık: şantiye çevre brandası",
-  "kapak": "/img/proje-ray.webp",
-  "kapak_aciklama": "Ray Mimarlık şantiye çevre brandası",
-  "ihtiyac": "Şantiye çevresini firmanın tanıtım alanına dönüştürmek.",
-  "zorluk": "Yola yakın, ağaçların arasında kalan uzun bir yüzeyde logonun kesintisiz okunması.",
+  "etiket": "Mimarlık · Şantiye paravanı",
+  "baslik": "Ray Mimarlık: üç şantiyede paravan ve ışıklı harf",
+  "kapak": "/img/istanbulprintlab-ray-mimarlik-isikli-harf-feneryolu.webp",
+  "kapak_aciklama": "Ray Mimarlık Feneryolu şantiyesinde ışıklı kutu harfli paravan",
+  "ihtiyac": "Kadıköy ve Üsküdar'daki üç ayrı şantiyenin çevresini kapatmak ve hepsinde aynı kurumsal görünümü kullanmak.",
+  "zorluk": "Her şantiyenin uzunluğu, yüksekliği, kapısı ve köşesi farklıydı. Yalnız Feneryolu'ndaki cephe yaklaşık 34 metre. Ağaçların arasından geçen bu yüzeylerde logonun uzaktan okunması gerekiyordu.",
   "cozum": [
-    "Yeşil zemin üzerine beyaz logo",
-    "Telefon, web adresi ve QR kod",
-    "Uzun cephe için parçalı baskı ve montaj"
+    "Her şantiye için ayrı ölçü ve yerleşim, aynı logo",
+    "Koyu zemin üzerine beyaz yazılı [branda baskı](/branda-baski/)",
+    "Feneryolu'nda köşeye yaklaşık 3,1 × 1 metre ışıklı kutu harf",
+    "Kapılar için ayrı tasarım",
+    "Kompozit levha kaplama; ruhsat ve çözüm ortakları için ayrılmış paneller",
+    "Telefon, e-posta ve QR kod"
   ],
   "bilgiler": [
     {
@@ -32,9 +27,54 @@
       "deger": "Mimarlık / inşaat"
     },
     {
+      "ad": "Yer",
+      "deger": "Erenköy ve Feneryolu, Kadıköy; İcadiye, Üsküdar"
+    },
+    {
       "ad": "Uygulama",
-      "deger": "Şantiye çevre brandası"
+      "deger": "Şantiye paravanı ve ışıklı kutu harf"
+    },
+    {
+      "ad": "Malzeme",
+      "deger": "Branda baskı, ışıklı kutu harf, kompozit levha"
+    },
+    {
+      "ad": "Feneryolu",
+      "deger": "34 m cephe ve 6 m köşe, 3,15 m yükseklik (yaklaşık)"
+    },
+    {
+      "ad": "İcadiye",
+      "deger": "31 m, 2 m yükseklik (yaklaşık)"
+    },
+    {
+      "ad": "Erenköy",
+      "deger": "23 m, 3,2 m yükseklik (yaklaşık)"
+    },
+    {
+      "ad": "Montaj",
+      "deger": "2–5 iş günü"
+    },
+    {
+      "ad": "Yıl",
+      "deger": "2026"
     }
   ],
-  "kareler": []
+  "kareler": [
+    {
+      "gorsel": "/img/istanbulprintlab-ray-mimarlik-santiye-paravani-erenkoy.webp",
+      "aciklama": "Ray Mimarlık şantiye paravanı, Erenköy"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-ray-mimarlik-santiye-paravani-icadiye.webp",
+      "aciklama": "Ray Mimarlık şantiye paravanı, İcadiye Üsküdar"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-ray-mimarlik-kutu-harf-uretim.webp",
+      "aciklama": "Ray Mimarlık ışıklı harfleri atölyede denenirken"
+    },
+    {
+      "gorsel": "/img/proje-ray.webp",
+      "aciklama": "Ray Mimarlık şantiye paravanı, Feneryolu"
+    }
+  ]
 }

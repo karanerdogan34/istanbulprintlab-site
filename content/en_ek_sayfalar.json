@@ -764,7 +764,7 @@
     ],
     [
      "Price",
-     "Die-cut figures from {{dekupe+kdv}} ₺ (price for delivery abroad, without Turkish VAT); quoted by size, design and quantity"
+     "Die-cut figures from {{dekupe}} ₺ (price for delivery abroad, without Turkish VAT); quoted by size, design and quantity"
     ],
     [
      "Retail chains",
@@ -1506,9 +1506,9 @@
    "title": "Our Work: Signs, Banners & Window Graphics | IstanbulPrintLab",
    "desc": "Photos of signs, banners, window graphics and wayfinding made by IstanbulPrintLab in Istanbul for shops, restaurants, offices, malls, clinics and construction sites.",
    "crumb": "Our work",
-   "tag": "Made and installed in Istanbul",
+   "tag": "Made in Istanbul",
    "h1": "Our work and clients",
-   "lead": "A selection of jobs we made in our Kadıköy workshop and installed in Istanbul: shopfront signs, building wraps, construction hoardings, wayfinding and printed boards.",
+   "lead": "A selection of jobs made in our Kadıköy workshop: shopfront signs, building wraps, construction hoardings, wayfinding and printed boards.",
    "bullets": [
     "Signs and raised letters for shops and restaurants",
     "Window film, one way vision and mesh on buildings",
@@ -1518,6 +1518,10 @@
    "img": "/img/antre-koklu-peynir.webp",
    "img_alt": "Gold metal letters under the window of Antre Gourmet",
    "gallery": [
+    [
+     "/img/istanbulprintlab-otorey-fener-tabela-sira.webp",
+     "Row of double-sided lantern signs made for Otorey"
+    ],
     [
      "/img/is-branda-viaport-otopark.webp?v=2cd78a5d",
      "Printed banner along a car park wall at Viaport Venezia"
@@ -1529,6 +1533,10 @@
     [
      "/img/is-isikli-tabela-tekke.webp",
      "Laser-cut illuminated metal sign at Tekke restaurant"
+    ],
+    [
+     "/img/istanbulprintlab-ozakkaya-isikli-santiye-paravani.webp",
+     "Illuminated letters on the Özakkaya construction hoarding"
     ],
     [
      "/img/proje-lex-nova-on.webp",
@@ -1562,6 +1570,10 @@
        "Gold raised letters and emblem on a navy wooden shopfront. <a href=\"/en/projects/antre-gourmet/\">Read the case study</a>"
       ],
       [
+       "Otorey",
+       "86 double-sided square lantern signs, made in Istanbul in 32 working days and installed in Ankara in 4. They also light the walkway at night."
+      ],
+      [
        "Viaport Venezia",
        "Printed banner running along the car park wall of a shopping mall."
       ],
@@ -1588,6 +1600,14 @@
       [
        "Birgen İnşaat",
        "Illuminated raised letters and banners around the construction site."
+      ],
+      [
+       "Özakkaya",
+       "Construction hoarding with a printed banner and illuminated box letters about 4 metres wide on Bağdat Avenue."
+      ],
+      [
+       "Ray Mimarlık",
+       "Printed hoardings for three construction sites in Kadıköy and Üsküdar, one of them with illuminated box letters."
       ],
       [
        "Midpoint",

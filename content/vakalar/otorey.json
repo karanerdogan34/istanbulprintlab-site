@@ -1,0 +1,84 @@
+{
+  "slug": "otorey",
+  "seo_baslik": "Otorey: 86 Adet Çift Yönlü Işıklı Tabela | IstanbulPrintLab",
+  "seo_aciklama": "Otorey için 86 adet kare, çift yönlü ışıklı fener tabela: İstanbul'da 32 iş gününde üretildi, Ankara'da 4 iş gününde takıldı. Gerçek fotoğraflar.",
+  "firma": "Otorey",
+  "etiket": "Toplu üretim · Işıklı tabela",
+  "baslik": "Otorey: 86 adet çift yönlü ışıklı fener tabela",
+  "kapak": "/img/istanbulprintlab-otorey-fener-tabela-sira.webp",
+  "kapak_aciklama": "Otorey çift yönlü kare fener tabelaları, yan yana dükkânların önünde",
+  "ihtiyac": "Yan yana sıralanan dükkânların önüne aynı ölçüde, iki yönden okunan tabela. Tabelaların gece sokak lambası gibi yolu da aydınlatması istendi.",
+  "zorluk": "86 tabelanın birbirinin aynısı olması, İstanbul'da üretilip Ankara'da kısa sürede takılması gerekiyordu. Her tabela hem yazıyı hem altındaki yolu aydınlatmalıydı.",
+  "cozum": [
+    "Siyah metal gövdeli, kare, çift yönlü ışıklı kutu tabela",
+    "İki yüzde de ışıklı yazı ve çember",
+    "Gövdenin içinde kenarlar boyunca LED modül",
+    "Alt yüzden yola vuran ışık: gece sokak aydınlatması",
+    "Yönetim ofisi için ayrı yazılı tabela",
+    "Benzer hazır ürün: [küp ışıklı bayrak tabela](/kup-isikli-bayrak-tabela/)"
+  ],
+  "bilgiler": [
+    {
+      "ad": "Müşteri",
+      "deger": "Otorey"
+    },
+    {
+      "ad": "Uygulama",
+      "deger": "Kare, çift yönlü ışıklı fener tabela"
+    },
+    {
+      "ad": "Adet",
+      "deger": "86"
+    },
+    {
+      "ad": "Malzeme",
+      "deger": "Metal gövde, LED modül"
+    },
+    {
+      "ad": "Üretim",
+      "deger": "32 iş günü, İstanbul"
+    },
+    {
+      "ad": "Montaj",
+      "deger": "4 iş günü, Ankara"
+    },
+    {
+      "ad": "Yıl",
+      "deger": "2026"
+    }
+  ],
+  "kareler": [
+    {
+      "gorsel": "/img/istanbulprintlab-otorey-cift-yonlu-isikli-tabela.webp",
+      "aciklama": "Otorey yönetim ofisi tabelası, ışığı açık"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-otorey-tabela-gece.webp",
+      "aciklama": "Otorey tabelası, yazı ve alt ışık birlikte yanıyor"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-otorey-tabela-cephe.webp",
+      "aciklama": "Otorey tabelaları cephe boyunca"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-otorey-yonetim-ofisi-gece.webp",
+      "aciklama": "Otorey yönetim ofisinin girişi, iki yanda tabela"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-otorey-tabela-onden.webp",
+      "aciklama": "Otorey tabelası, önden"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-otorey-seri-uretim.webp",
+      "aciklama": "Otorey tabelaları atölyede seri üretimde"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-otorey-tabela-govde-led.webp",
+      "aciklama": "Tabela gövdeleri ve LED modüller"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-otorey-tabela-ic-aydinlatma.webp",
+      "aciklama": "Tabelanın içinde LED modüller"
+    }
+  ]
+}

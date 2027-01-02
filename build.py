@@ -522,7 +522,7 @@ def sepet_sayfasi():
 # ---------- fiyatlar ----------
 TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|-kdv|:ham)?\}\}')
 HER_TOK = re.compile(r'\{\{[^{}]{0,40}\}\}')
-KDV_DAHIL = {'takvim', 'takvim_cerceveli', 'cam_filmi_baslangic', 'pirinc_baslangic'}
+KDV_DAHIL = {'takvim', 'takvim_cerceveli', 'cam_filmi_baslangic', 'pirinc_baslangic', 'dekupe'}
 # Her fiyat için makul aralık (TL). Dışında kalan değer derlemeyi durdurur.
 ARALIK = {'asgari': (0, 20000), 'kargo_esik': (0, 200000), 'kargo_ucreti': (0, 5000), 'kargo_max_m2': (1, 1000), 'rollup': (500, 50000)}
 VARSAYILAN_ARALIK = (50, 30000)
@@ -817,7 +817,7 @@ def kisaca_satirlari(yol, kod, F, C, G):
     if not kod:
         if yol == 'roll-up-baski':
             return [('Fiyat', '%s + KDV (85 × 200 cm, mekanizma ve çanta dahil)' % tl(C['rollup'])), ('Teslim', std)]
-        return [('Fiyat', "%s + KDV'den başlar; ölçüye ve kesime göre değişir" % tl(C['dekupe'])), ('Teslim', 'Ölçüye göre; sipariş onayında bildirilir')]
+        return [('Fiyat', "%s'den başlar (KDV dahil); ölçüye ve kesime göre değişir" % tl(C['dekupe'])), ('Teslim', 'Ölçüye göre; sipariş onayında bildirilir')]
     u = F[kod]
     t = u['tur']
     if t == 'hazir':
@@ -926,7 +926,7 @@ def urun_semalari():
         elif yol == 'roll-up-baski':
             r = (C.get('rollup'), 'adet', False)
         else:
-            r = (C.get('dekupe'), 'adet', True)
+            r = ((C.get('dekupe') or 0) / 1.2, 'adet', True)  # fiyat KDV dahil girilir (2 Ocak 2027)
         if not r or not r[0]:
             continue
         fiyat, birim, den = r
@@ -1037,7 +1037,7 @@ def yabanci_urun_semalari():
         elif yol == 'roll-up-baski':
             r = (C.get('rollup'), 'adet', False)
         else:
-            r = (C.get('dekupe'), 'adet', True)
+            r = ((C.get('dekupe') or 0) / 1.2, 'adet', True)  # fiyat KDV dahil girilir (2 Ocak 2027)
         if not r or not r[0]:
             continue
         fiyat, birim, den = r
@@ -1094,7 +1094,7 @@ def llms_txt():
         elif yol == 'roll-up-baski':
             r = (C.get('rollup'), 'adet', False)
         else:
-            r = (C.get('dekupe'), 'adet', True)
+            r = ((C.get('dekupe') or 0) / 1.2, 'adet', True)  # fiyat KDV dahil girilir (2 Ocak 2027)
         if not r or not r[0]:
             continue
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S)
@@ -1685,6 +1685,7 @@ ISLETME = dict(
                'https://www.sortlist.com/agency/istanbulprintlab', 'https://www.brownbook.net/business/56527440/istanbulprintlab',
                'https://www.europages.com.tr/tr/company/istanbulprintlab-22438408',
                'https://yandex.com.tr/maps/org/istanbulprintlab/244143630013/',
+               'https://www.firmasec.com/firma/0252lw-istanbulprintlab',
                'https://dugundavetiyelerim.com.tr/firma/istanbulprintlab/'],
     harita='https://maps.google.com/?cid=11540116692720624947',  # Google İşletme Profili
     enlem=40.9917007, boylam=29.0510231, posta='34720',
@@ -2016,7 +2017,11 @@ def kalite_hizmet_ve_ri():
             t = ri
             if dl != 'tr' and os.path.exists('ceviri_tr/%s.json' % dl):
                 t = ri.replace('Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul', E(js('ceviri_tr/%s.json' % dl).get('Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul', 'Reklamİstanbul')))
-            yaz(f, s.replace(a, a + t, 1))
+            s = s.replace(a, a + t, 1)
+            yaz(f, s)
+        if '>© 2026 IstanbulPrintLab<' in s:  # telif yılı her derlemede güncel yıl olur
+            import datetime as _dt
+            yaz(f, s.replace('>© 2026 IstanbulPrintLab<', '>© %d IstanbulPrintLab<' % _dt.date.today().year))
 
 # ---------- Çerez onayı + Google Consent Mode + PostHog (src/cerez_onay.py) ----------
 import cerez_onay  # noqa: E402

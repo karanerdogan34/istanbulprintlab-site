@@ -461,7 +461,7 @@
  "No lamination · {{folyo+kdv}} TRY/m²": "Ohne Laminierung · {{folyo+kdv}} TRY/m²",
  "Laminated · {{folyo_lam+kdv}} TRY/m²": "Laminiert · {{folyo_lam+kdv}} TRY/m²",
  "Prices shown by our calculators are final prices with no VAT added on top; they are preliminary until the final price is confirmed after file check. Production starts after you approve the artwork and sizes; standard print jobs are ready 1–2 business days after approval. Shipping, import duties and taxes of the destination country are paid by the buyer; there is no free international shipping. Items made to your sizes, text or design are custom-made and cannot be returned; production defects or shipping damage are reprinted and reshipped free of charge. Report any problem with photos to info@istanbulprintlab.com.": "Die von unseren Rechnern angezeigten Preise sind Endpreise, auf die keine Mehrwertsteuer aufgeschlagen wird; sie sind vorläufig, bis der Endpreis nach Dateiprüfung bestätigt ist. Die Produktion beginnt, nachdem Sie Druckdaten und Maße freigegeben haben; Standard-Druckaufträge sind 1–2 Werktage nach Freigabe fertig. Versand, Einfuhrzölle und Steuern des Ziellandes trägt der Käufer; einen kostenlosen internationalen Versand gibt es nicht. Artikel, die nach Ihren Maßen, Texten oder Designs gefertigt werden, sind Sonderanfertigungen und vom Umtausch ausgeschlossen; Produkte mit Produktionsfehlern oder Transportschäden werden kostenlos neu gedruckt und erneut versendet. Melden Sie Probleme mit Fotos an info@istanbulprintlab.com.",
- "Die-cut standing figures on printed foam board from {{asgari+kdv}} TRY: characters, mascots and Christmas displays, with night installation in Istanbul malls.": "Konturgeschnittene Aufsteller auf bedruckter Leichtschaumplatte ab {{asgari+kdv}} TRY: Figuren, Maskottchen und Weihnachtsdekoration, mit Nachtmontage in Istanbuler Einkaufszentren.",
+ "Die-cut standing figures on printed foam board from {{dekupe}} TRY: characters, mascots and Christmas displays, with night installation in Istanbul malls.": "Konturgeschnittene Aufsteller auf bedruckter Leichtschaumplatte ab {{dekupe}} TRY: Figuren, Maskottchen und Weihnachtsdekoration, mit Nachtmontage in Istanbuler Einkaufszentren.",
  "{{asgari+kdv}} TRY": "{{asgari+kdv}} TRY",
  "Minimum order {{asgari+kdv}} TRY. Cut details under 4 cm, contour cuts or more than 250 pieces are confirmed by quote after file check. Lamination doubles the price.": "Mindestbestellwert {{asgari+kdv}} TRY. Schnittdetails unter 4 cm, Konturschnitte oder mehr als 250 Stück werden nach Dateiprüfung per Angebot bestätigt. Laminierung verdoppelt den Preis.",
  "estimate · VAT if applicable and shipping extra": "Schätzung · ggf. MwSt. und Versand zusätzlich",
@@ -1205,5 +1205,12 @@
  "Table talker tents — set of 6": "Tischaufsteller — 6er-Set",
  "Magnetic pricing signs — set of 20": "Magnetische Preisschilder — 20er-Set",
  "Opening hours sign": "Öffnungszeitenschild",
- "Sliding open / closed sign": "Schiebeschild „Offen / Geschlossen“"
+ "Sliding open / closed sign": "Schiebeschild „Offen / Geschlossen“",
+ "Made in Istanbul": "Hergestellt in Istanbul",
+ "A selection of jobs made in our Kadıköy workshop: shopfront signs, building wraps, construction hoardings, wayfinding and printed boards.": "Eine Auswahl von Arbeiten aus unserer Werkstatt in Kadıköy: Ladenschilder, Fassadenverkleidungen, Bauzäune, Leitsysteme und bedruckte Platten.",
+ "86 double-sided square lantern signs, made in Istanbul in 32 working days and installed in Ankara in 4. They also light the walkway at night.": "86 doppelseitige, quadratische Leuchtschilder, in 32 Arbeitstagen in Istanbul gefertigt und in 4 Tagen in Ankara montiert. Nachts beleuchten sie auch den Gehweg.",
+ "Construction hoarding with a printed banner and illuminated box letters about 4 metres wide on Bağdat Avenue.": "Bauzaun mit bedruckter Plane und etwa 4 Meter breiten Leuchtbuchstaben an der Bağdat-Straße.",
+ "Printed hoardings for three construction sites in Kadıköy and Üsküdar, one of them with illuminated box letters.": "Bedruckte Bauzäune für drei Baustellen in Kadıköy und Üsküdar, einer davon mit Leuchtbuchstaben.",
+ "Row of double-sided lantern signs made for Otorey": "Reihe doppelseitiger Leuchtschilder für Otorey",
+ "Illuminated letters on the Özakkaya construction hoarding": "Leuchtbuchstaben am Bauzaun von Özakkaya"
 }

@@ -33,6 +33,14 @@
       "baglanti": "/projeler/antre-gourmet/"
     },
     {
+      "baslik": "Otorey",
+      "etiket": "Toplu üretim · Işıklı tabela",
+      "aciklama": "86 adet çift yönlü ışıklı fener tabela.",
+      "gorsel": "/img/istanbulprintlab-otorey-fener-tabela-sira.webp",
+      "alt": "Otorey: yan yana dükkânların önünde çift yönlü ışıklı fener tabelalar",
+      "baglanti": "/projeler/otorey/"
+    },
+    {
       "baslik": "Lex Nova Hukuk",
       "etiket": "Hukuk bürosu · Tabela",
       "aciklama": "Bina cephesinde mavi kutu harf ve logo.",
@@ -62,8 +70,24 @@
       "aciklama": "Işıklı kabartma harf ve şantiye çevre brandaları.",
       "gorsel": "/img/proje-birgen-isikli-kart.webp",
       "alt": "Birgen İnşaat: ışıklı kabartma harf",
-      "baglanti": "",
+      "baglanti": "/projeler/birgen-insaat/",
       "gizle": false
+    },
+    {
+      "baslik": "Özakkaya",
+      "etiket": "İnşaat · Işıklı paravan",
+      "aciklama": "Branda baskılı şantiye paravanı üstüne ışıklı kutu harf.",
+      "gorsel": "/img/istanbulprintlab-ozakkaya-isikli-santiye-paravani.webp",
+      "alt": "Özakkaya: şantiye paravanında ışıklı kutu harf",
+      "baglanti": "/projeler/ozakkaya/"
+    },
+    {
+      "baslik": "Ray Mimarlık",
+      "etiket": "Mimarlık · Şantiye paravanı",
+      "aciklama": "Üç şantiyede logolu paravan ve ışıklı harf.",
+      "gorsel": "/img/istanbulprintlab-ray-mimarlik-isikli-harf-feneryolu.webp",
+      "alt": "Ray Mimarlık: şantiye paravanında ışıklı harf",
+      "baglanti": "/projeler/ray-mimarlik/"
     },
     {
       "baslik": "Midpoint",

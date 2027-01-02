@@ -1,27 +1,20 @@
 {
   "slug": "birgen-insaat",
-  "taslak": true,
-  "_sorulacak": [
-    "Hangi ilçe ya da semt?",
-    "Paravanın toplam uzunluğu ve yüksekliği kaç metre?",
-    "Yüzey branda mı, folyo mu, levha mı?",
-    "Harfler hangi malzemeden (pleksi, krom, alüminyum)?",
-    "Montaj kaç gün sürdü, hangi yıl yapıldı?"
-  ],
   "seo_baslik": "Birgen İnşaat Şantiye Paravanı ve Işıklı Harf | IstanbulPrintLab",
-  "seo_aciklama": "Birgen İnşaat için cadde boyunca şantiye paravanı giydirmesi ve ışıklı kabartma harf: ihtiyaç, zorluk, çözüm ve gerçek fotoğraflar.",
+  "seo_aciklama": "Birgen İnşaat'ın Bağdat Caddesi ve Nişantaşı şantiyeleri için branda baskılı paravan, ışıklı kutu harf ve ruhsat panelleri. Gerçek fotoğraflar.",
   "firma": "Birgen İnşaat",
   "etiket": "İnşaat · Şantiye paravanı",
   "baslik": "Birgen İnşaat: şantiye paravanı ve ışıklı harf",
   "kapak": "/img/paravan-birgen-aksam.webp",
   "kapak_aciklama": "Birgen İnşaat şantiye paravanı, akşam",
-  "ihtiyac": "Yaya ve araç trafiğinin yoğun olduğu bir cadde köşesinde, inşaat alanını düzgün göstermek ve firmanın adını uzaktan okutmak.",
-  "zorluk": "Paravan düz bir duvar değil: cadde boyunca uzuyor, köşe dönüyor ve ağaçların arkasından geçiyor. Logonun her yönden okunması gerekiyor.",
+  "ihtiyac": "Bağdat Caddesi ve Nişantaşı gibi yaya trafiği yoğun iki yerde inşaat alanını düzgün göstermek ve firmanın adını uzaktan okutmak.",
+  "zorluk": "Paravan düz bir duvar değil: cadde boyunca uzuyor, köşe dönüyor ve ağaçların arkasından geçiyor. Logonun her yönden okunması gerekiyordu.",
   "cozum": [
-    "Sade beyaz zemin üzerine yeşil ve siyah logo",
+    "Sade beyaz zemin üzerine yeşil ve siyah logolu [branda baskı](/branda-baski/)",
     "Logonun hem cadde hem köşe tarafında tekrar edilmesi",
-    "Birleşim yerleri belli olmayacak şekilde parçalı üretim",
-    "Akşam da görünen ışıklı kabartma harf"
+    "Akşam da görünen ışıklı kutu harf",
+    "Kompozit levha kaplama",
+    "Yapı bilgileri için ruhsat panelleri"
   ],
   "bilgiler": [
     {
@@ -33,8 +26,20 @@
       "deger": "İnşaat"
     },
     {
+      "ad": "Yer",
+      "deger": "Bağdat Caddesi, Kadıköy ve Nişantaşı, Şişli"
+    },
+    {
       "ad": "Uygulama",
-      "deger": "Şantiye paravanı giydirme, ışıklı kabartma harf"
+      "deger": "Şantiye paravanı, ışıklı kutu harf, ruhsat paneli"
+    },
+    {
+      "ad": "Malzeme",
+      "deger": "Branda baskı, ışıklı kutu harf, kompozit levha"
+    },
+    {
+      "ad": "Montaj",
+      "deger": "2–5 iş günü"
     }
   ],
   "kareler": [
@@ -44,15 +49,15 @@
     },
     {
       "gorsel": "/img/is-isikli-harf-birgen.webp",
-      "aciklama": "Birgen İnşaat ışıklı kabartma harf"
+      "aciklama": "Birgen İnşaat ışıklı kutu harf, gece"
     },
     {
-      "gorsel": "/img/paravan-birgen-sokak.webp",
-      "aciklama": "Birgen İnşaat paravanı, sokak tarafı"
+      "gorsel": "/img/paravan-birgen-kose.webp",
+      "aciklama": "Birgen İnşaat paravanı, cadde köşesi"
     },
     {
-      "gorsel": "/img/is-branda-birgen-cadde.webp",
-      "aciklama": "Birgen İnşaat şantiye brandası"
+      "gorsel": "/img/paravan-birgen-yakin.webp",
+      "aciklama": "Birgen İnşaat paravanında tekrar eden logo"
     }
   ]
 }

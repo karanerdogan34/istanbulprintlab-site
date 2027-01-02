@@ -326,4 +326,11 @@ def uret_vaka(sablon, sablon_slug, d):
     s = sub1(r'<h2 style="font-size:28px">Çözüm</h2><ul[^>]*>(.*?)</ul>', ''.join('<li>%s</li>' % m2h(x) for x in d.get('cozum') or []), s)
     s = sub1(r'<table class="spec"><tbody>\n(.*?)</tbody></table>', ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>\n' % (m2h(x.get('ad')), m2h(x.get('deger'))) for x in d.get('bilgiler') or []), s)
     s = sub1(r'<div class="grid g4">\n(.*?)</div>', ''.join('<img class="ph" src="%s" alt="%s" loading="lazy" style="height:260px">\n' % (gorsel(x['gorsel']), attr(x.get('aciklama'))) for x in d.get('kareler') or [] if x.get('gorsel')), s)
+    if slug != sablon_slug:
+        # telefonda kapak ve kareler kırpılınca yazının kenarı kesiliyordu (2 Ocak 2027): kapak 3:2 oranında, 4 kareye kadar iki sütun
+        s = s.replace('style="height:min(70vh,640px)"', 'style="height:auto;aspect-ratio:3/2;max-height:640px"', 1)
+        if len(d.get('kareler') or []) <= 4:
+            m = _bul(r'<div class="grid g4">\n.*?</div>', s, m0)
+            if m:
+                s = s[:m.start()] + m.group(0).replace('grid g4', 'grid g2').replace('style="height:260px"', 'style="height:auto;aspect-ratio:3/2"') + s[m.end():]
     return s
