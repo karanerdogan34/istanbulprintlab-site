@@ -1683,6 +1683,8 @@ ISLETME = dict(
                # yayında olduğu tek tek açılıp görülen rehber kayıtları (2 Ocak 2027); onay bekleyenler yayına girince eklenir
                'https://www.trustpilot.com/review/istanbulprintlab.com', 'https://www.provenexpert.com/istanbulprintlab/',
                'https://www.sortlist.com/agency/istanbulprintlab', 'https://www.brownbook.net/business/56527440/istanbulprintlab',
+               'https://www.europages.com.tr/tr/company/istanbulprintlab-22438408',
+               'https://yandex.com.tr/maps/org/istanbulprintlab/244143630013/',
                'https://dugundavetiyelerim.com.tr/firma/istanbulprintlab/'],
     harita='https://maps.google.com/?cid=11540116692720624947',  # Google İşletme Profili
     enlem=40.9917007, boylam=29.0510231, posta='34720',

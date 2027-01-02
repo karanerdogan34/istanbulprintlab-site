@@ -344,7 +344,7 @@ function ornekUygula(){
 function ornekFiyat(g){
   var gg = {}; for (var k in g) gg[k] = g[k];
   gg.en = ORNEK.en; gg.boy = ORNEK.boy; gg.adet = ORNEK.adet; delete gg.cerceve; delete gg.cerceveRenk; if (gg.sekil && gg.sekil!=='dikdortgen') gg.sekil = 'dikdortgen';
-  try { var r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, gg), true); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; }
+  try { var r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, gg), true); ornekFiyat.az = IPLDosya.azMi(r); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; }
 }
 document.addEventListener('click', function(e){ if (e.target && e.target.closest && e.target.closest('[data-ornek]')) { e.preventDefault(); ornekUygula(); } });
 function girdi(){
@@ -393,7 +393,7 @@ function ciz(){
     }
     h = '<p class="small" style="margin:0">Ölçünüzü girdiğinizde fiyat burada görünür.</p>';
     var oy = !dolu && ornekFiyat(g);
-    if (oy) h += '<div class="ornek"><span><span>Örnek:</span> '+esc(ORNEK.en+' × '+ORNEK.boy+' cm')+(ORNEK.adet!=='1'?', '+esc(ORNEK.adet)+' <span>adet</span>':'')+'</span><b>'+tl(oy)+' <small>'+DAHIL()+'</small></b><button type="button" class="btn ghost" data-ornek>Bu ölçüyle hesapla</button></div>';
+    if (oy) h += '<div class="ornek"><span><span>Örnek:</span> '+esc(ORNEK.en+' × '+ORNEK.boy+' cm')+(ORNEK.adet!=='1'?', '+esc(ORNEK.adet)+' <span>adet</span>':'')+'</span>'+(ornekFiyat.az ? '' : '<b>'+tl(oy)+' <small>'+DAHIL()+'</small></b>')+'<button type="button" class="btn ghost" data-ornek>Bu ölçüyle hesapla</button></div>';
     $('mTop').textContent = '—';
   } else if (r.durum === 'teklif') {
     var olc = g.sekil ? (SAD[g.sekil]+(g.sekil==='ozel'?'':(g.sekil==='yuvarlak'?', çap '+g.en+' cm':', '+g.en+' × '+g.boy+' cm'))) : (g.en+' × '+g.boy+' cm');
@@ -431,7 +431,7 @@ function ciz(){
   var cerVarMi = C.cerceve && document.querySelector('input[name=cerVar]:checked').value==='var';
   var hz = !dolu && !cerVarMi && ornekFiyat(g);
   $('hizli').hidden = !hz;
-  if (hz) $('hizli').innerHTML = '<button type="button" class="chip-btn" data-ornek>Örnek ölçüyü uygula: '+esc(ornekMetni())+' · '+tl(hz)+' '+DAHIL()+'</button>';
+  if (hz) $('hizli').innerHTML = '<button type="button" class="chip-btn" data-ornek>Örnek ölçüyü uygula: '+esc(ornekMetni())+(ornekFiyat.az ? '' : ' · '+tl(hz)+' '+DAHIL())+'</button>';
   $('ozetIc').innerHTML = h + IPLDosya.sepetNotu(r, tl);
   // metre yazan müşteri: 3,2 × 2,6 yazınca 3 cm'lik iş fiyatlanmasın diye uyarılır; tek dokunuşla santimetreye çevirir
   var metreBekle = IPLMotor.metreUyari($('metreNot'), cerVarMi || C.kesim ? null : [$('en'), $('boy')], ciz, C.net_en);
