@@ -188,7 +188,7 @@ def _serit(hs, dil, C, ad):
     wa = 'https://wa.me/905325237364?text=' + urllib.parse.quote(WA[dil] % ad)
     return ('<div class="hs"><p class="hs-fiyat">%s<small>%s</small></p>%s<div class="hs-btn"><a class="ana" href="#hesapla">%s</a>'
             '<a class="ikinci" href="%s" target="_blank" rel="noopener">%s</a></div></div>') % (
-        fiyat, ' · '.join(parca) + '<br>' + html.escape(KUR[dil]), ks, html.escape(C['Fiyatı hesapla']), html.escape(wa), html.escape(C["WhatsApp'tan sor"]))
+        fiyat, ' · '.join(parca) + ('۔ ' if dil == 'ur' else '. ') + html.escape(KUR[dil]), ks, html.escape(C['Fiyatı hesapla']), html.escape(wa), html.escape(C["WhatsApp'tan sor"]))
 
 
 def sozluk(dil, kok):
