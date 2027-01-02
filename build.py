@@ -522,7 +522,7 @@ def sepet_sayfasi():
 # ---------- fiyatlar ----------
 TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|-kdv|:ham)?\}\}')
 HER_TOK = re.compile(r'\{\{[^{}]{0,40}\}\}')
-KDV_DAHIL = {'takvim', 'takvim_cerceveli', 'cam_filmi_baslangic'}
+KDV_DAHIL = {'takvim', 'takvim_cerceveli', 'cam_filmi_baslangic', 'pirinc_baslangic'}
 # Her fiyat için makul aralık (TL). Dışında kalan değer derlemeyi durdurur.
 ARALIK = {'asgari': (0, 20000), 'kargo_esik': (0, 200000), 'kargo_ucreti': (0, 5000), 'kargo_max_m2': (1, 1000), 'rollup': (500, 50000)}
 VARSAYILAN_ARALIK = (50, 30000)
@@ -932,7 +932,7 @@ def urun_semalari():
         fiyat, birim, den = r
         kmp_bitis = None
         if kod:
-            fiyat, kmp_bitis = kampanya.sema_fiyati(kod, fiyat)
+            fiyat, kmp_bitis, kmp_bas = kampanya.sema_fiyati(kod, fiyat)
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         ad = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip() if h1 else yol
         ac = re.search(r'<meta name="description" content="([^"]*)"', s)
@@ -950,6 +950,7 @@ def urun_semalari():
                   'availability': 'https://schema.org/InStock', 'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps}
         if kmp_bitis:
             teklif['priceValidUntil'] = kmp_bitis
+            teklif['validFrom'] = kmp_bas  # Google: indirimin başladığı gün (Search Console 'validFrom' önerisi); kampanya yoksa uydurma tarih yazılmaz
         teklif.update(tr_kargo_iade(F.get(kod) if kod else ({'kargo_yok': True} if 'dekupe' in yol else F.get('roll-up-baski') if yol == 'roll-up-baski' else None), F_genel, fiyat_kdvli if birim not in ('MTK', 'MTR') else 0))
         if kod and birim in ('MTK', 'MTR', 'tabaka'):
             teklif['eligibleTransactionVolume'] = {'@type': 'PriceSpecification', 'minPrice': '%.2f' % round(F_genel['asgari_baski'] * kdv, 2),
@@ -1042,7 +1043,7 @@ def yabanci_urun_semalari():
         fiyat, birim, den = r
         kmp_bitis = None
         if kod:
-            fiyat, kmp_bitis = kampanya.sema_fiyati(kod, fiyat)
+            fiyat, kmp_bitis, kmp_bas = kampanya.sema_fiyati(kod, fiyat)
         yd = round(fiyat * 1.2, 2)
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         ac = re.search(r'<meta name="description" content="([^"]*)"', s)
@@ -1057,7 +1058,7 @@ def yabanci_urun_semalari():
                 'name': html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip()) if h1 else yol,
                 'brand': {'@type': 'Brand', 'name': 'IstanbulPrintLab'}, 'url': url,
                 'offers': {'@type': 'Offer', 'url': url, 'priceCurrency': 'TRY', 'price': '%.2f' % yd, 'availability': 'https://schema.org/InStock',
-                           'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps, **({'priceValidUntil': kmp_bitis} if kmp_bitis else {}),
+                           'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps, **({'priceValidUntil': kmp_bitis, 'validFrom': kmp_bas} if kmp_bitis else {}),
                            'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingDestination': {'@type': 'DefinedRegion', 'name': 'Worldwide'},
                                                'description': 'International shipping is paid by the buyer and quoted separately.'}}}
         if ac:
@@ -1113,7 +1114,8 @@ def llms_txt():
     for yol, ad in (('pirinc-tabela', 'Pirinç tabela'), ('rulo-etiket-baski', 'Rulo etiket baskı'), ('ofis-cam-filmi', 'Ofis cam filmi ve kumlama folyo'),
                     ('yilbasi-ayakli-fotoblok', 'Yılbaşı ayaklı fotoblok (AVM ve mağazalar)'), ('folyo-kaplama', 'Folyo kaplama'), ('cam-yazisi-uygulama', 'Cam yazısı uygulama')):
         if os.path.exists('%s/%s/index.html' % (DIST, yol)):
-            teklif.append('- [%s](%s/%s/)%s' % (ad, taban, yol, ": %s ₺'den başlar, KDV dahil" % '{:,}'.format(js('content/fiyatlar.json')['cam_filmi_baslangic']).replace(',', '.') if yol == 'ofis-cam-filmi' else ''))
+            bas = {'ofis-cam-filmi': 'cam_filmi_baslangic', 'pirinc-tabela': 'pirinc_baslangic'}.get(yol)
+            teklif.append('- [%s](%s/%s/)%s' % (ad, taban, yol, ": %s ₺'den başlar, KDV dahil" % '{:,}'.format(js('content/fiyatlar.json')[bas]).replace(',', '.') if bas else ''))
     # Rehber makaleleri: dizine açık her /rehber/ sayfası, H1 başlığıyla (elle liste tutulmuyor, yeni makale eklenince kendiliğinden girer)
     REHBER_SIRA = ['greenguard-gold-cocuk-odasi-duvar-kagidi', '3m-mi-oracal-mi-folyo-omru', 'one-way-vision-nedir',
                    'ofis-cami-kumlama-mi-baskili-film-mi', 'iyi-branda-baski-nasil-anlasilir', 'branda-mi-mesh-mi', 'sticker-mi-folyo-baski-mi']
@@ -1288,7 +1290,7 @@ def sss_ek_listesi(F, G):
             ('Kendi tasarımımı yükleyebilir miyim?', 'Evet, PDF olarak yükleyin. Tasarımınız yoksa sitedeki hazır şablonlardan birini seçip bilgilerinizi yazın.'),
             ('Kaç günde hazır olur?', 'Onaydan sonra %s iş gününde kargoya verilir.' % y.get('uretim_is_gunu', 3))]
     L['pirinc-tabela'] = [
-        ('Pirinç tabela fiyatı ne kadar?', 'Fiyat ölçüye, yazıya ve logo işçiliğine göre değişir. Ölçüyü ve yazıyı WhatsApp\'tan gönderin, size özel fiyat verelim.'),
+        ('Pirinç tabela fiyatı ne kadar?', "Pirinç tabela fiyatları %s ₺'den başlar (KDV dahil). Kesin fiyat ölçüye, yazıya ve logo işçiliğine göre değişir. Ölçüyü ve yazıyı WhatsApp'tan gönderin, size özel fiyat verelim." % '{:,}'.format(js('content/fiyatlar.json')['pirinc_baslangic']).replace(',', '.')),
         ('Hangi yerler için yapıyorsunuz?', 'Ofis, klinik, hukuk bürosu ve butik mağaza kapıları; isim tabelaları ve "Toplantı Odası" gibi yönlendirme tabelaları.'),
         ('Nerede üretiliyor?', "Kadıköy'deki atölyemizde, ölçünüze göre üretilir.")]
     return L

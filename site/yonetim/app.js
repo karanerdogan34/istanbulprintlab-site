@@ -2833,6 +2833,7 @@ const FIYAT_GRUPLARI = [
   { ad: 'Adet fiyatları', not: 'KDV hariç girilir', kdv: 'haric', toplu: true, kalemler: [['rollup', 'Roll-up 85×200', 'adet']] },
   { ad: 'Başlangıç fiyatları', not: 'KDV hariç girilir · sitede "…den başlayan" diye geçer', kdv: 'haric', toplu: true, kalemler: [['dekupe', 'Dekupe figür', 'başlangıç'], ['duvar_kagidi', 'Duvar kağıdı', 'başlangıç']] },
   { ad: 'Cam filmi başlangıç fiyatı', not: 'KDV DAHİL girilir · sitede "…den başlar" diye geçer', kdv: 'dahil', toplu: true, kalemler: [['cam_filmi_baslangic', 'Ofis cam filmi', 'başlangıç']] },
+  { ad: 'Pirinç tabela başlangıç fiyatı', not: 'KDV DAHİL girilir · sitede "…den başlar" diye geçer', kdv: 'dahil', toplu: true, kalemler: [['pirinc_baslangic', 'Pirinç tabela', 'başlangıç']] },
   { ad: '2027 takvim', not: 'Poster ve toplu KDV HARİÇ, çerçeveli KDV DAHİL girilir', kdv: 'dahil', toplu: true, kalemler: [['takvim', 'Takvim poster', 'adet'], ['takvim_cerceveli', 'Takvim, çerçeveli', 'adet'], ['takvim_50', 'Takvim toplu, 50+ adet', 'adet başı'], ['takvim_100', 'Takvim toplu, 100+ adet', 'adet başı']] },
 ];
 const FIYAT_ARALIK = { asgari: [0, 20000], kargo_esik: [0, 200000], rollup: [500, 50000] };
