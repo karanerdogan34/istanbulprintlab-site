@@ -16,13 +16,12 @@ SITE = 'https://www.istanbulprintlab.com'
 YALNIZ_EN = ['about', 'business-customers', 'shipping-and-payment', 'brass-signs', 'wayfinding-signs', 'logo-stickers',
              'clear-stickers', 'roll-labels', 'christmas-displays', 'kids-room-wallpaper', 'printing-for-schools',
              'vinyl-wrapping', 'window-lettering', 'shop-window-graphics', 'trade-show-printing', 'construction-hoardings',
-             'standing-signs', 'year-planner-2027']
+             'standing-signs', 'year-planner-2027', 'hotel-signs', 'printing-for-cafes', 'our-work']
 
 
-# Yalnız İngilizce sayfalardan, çevirisi tamamlanıp o dilde de yayınlananlar (Körfez: Arapça)
-DILDE_ACIK = {'ar': ['about', 'business-customers', 'shipping-and-payment', 'brass-signs', 'wayfinding-signs', 'kids-room-wallpaper']}
-for _d in ('ru', 'de', 'fr', 'es', 'it', 'ur', 'fa'):  # Hakkımızda ile kargo ve ödeme sayfası tüm dillerde (Karan Bey, 12 Ara)
-    DILDE_ACIK[_d] = ['about', 'shipping-and-payment']
+# Yalnız İngilizce sayfalardan, çevirisi tamamlanıp o dilde de yayınlananlar.
+# 2 Oca 2027: yılbaşı sayfası dışında hepsi sekiz dilde açıldı (görünürlük listesi, madde 5).
+DILDE_ACIK = {_d: [_a for _a in YALNIZ_EN if _a != 'christmas-displays'] for _d in DILLER}
 
 
 def yalniz_en(yol, dil=None):

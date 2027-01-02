@@ -73,12 +73,12 @@ def govde(d):
         s += ('<section class="wrap ek-sec"><h2 class="h2">Details</h2><table class="spec ek-spec" style="margin-top:18px"><tbody>\n%s</tbody></table></section>\n'
               % ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>\n' % (E(a), zengin(b)) for a, b in d['spec']))
     for b in d.get('sections', []):
-        s += ('<section class="wrap ek-sec" id="%s"><h2 class="h2">%s</h2><p class="muted">%s</p><div class="ek-grid">%s</div></section>\n'
-              % (E(b['id']), E(b['h2']), zengin(b['p']), ''.join('<div class="ek-k"><h3>%s</h3><p class="muted">%s</p></div>' % (E(a), zengin(t)) for a, t in b['items'])))
+        s += ('<section class="wrap ek-sec" id="%s"><h2 class="h2">%s</h2><p class="muted">%s</p>%s</section>\n'
+              % (E(b['id']), E(b['h2']), zengin(b['p']), ('<div class="ek-grid">%s</div>' % ''.join('<div class="ek-k"><h3>%s</h3><p class="muted">%s</p></div>' % (E(a), zengin(t)) for a, t in b['items'])) if b['items'] else ''))
     if d['slug'] not in KURUMSAL:
         s += ('<section class="wrap ek-sec" id="international"><h2 class="h2">Ordering from abroad</h2><div class="ek-grid">%s</div>'
               '<p class="note" style="margin-top:14px"><a class="link" href="/en/shipping-and-payment/">Shipping, customs and payment →</a></p></section>\n'
-              % ''.join('<div class="ek-k"><h3>%s</h3><p class="muted">%s</p></div>' % (E(a), E(t)) for a, t in YURTDISI))
+              % ''.join('<div class="ek-k"><h3>%s</h3><p class="muted">%s</p></div>' % (E(a), E(d['kargo'] if a == 'Shipping' and d.get('kargo') else t)) for a, t in YURTDISI))
     if d.get('faq'):
         s += ('<section class="wrap ek-sec ek-faq" id="faq"><h2 class="h2">Frequently asked questions</h2><div style="margin-top:12px;max-width:900px">%s</div></section>\n'
               % ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), zengin(a)) for q, a in d['faq']))
@@ -100,6 +100,8 @@ def uret():
     veri = json.load(open(os.path.join(KOK, 'content', 'en_ek_sayfalar.json'), encoding='utf-8'))
     yazilan = []
     for d in veri['sayfalar']:
+        if d.get('elle'):  # site/en altında sonradan elle güncellendi; üzerine yazılmaz
+            continue
         yol = '/en/%s/' % d['slug']
         url = SITE + yol
         s = sablon
