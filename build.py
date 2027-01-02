@@ -1647,6 +1647,12 @@ def main():
     eksik = ic_baglanti_kontrol()
     if eksik:
         raise S.IcerikHatasi('Sitede kırık iç bağlantı var: %s' % ', '.join(sorted(eksik)[:10]))
+    # telif yılı her derlemede güncel yıl olur (en sonda: sonradan üretilen sayfalar da kapsansın)
+    import datetime as _dt
+    for _f in glob.glob('%s/**/*.html' % DIST, recursive=True):
+        _s = oku(_f)
+        if '>© 2026 IstanbulPrintLab<' in _s:
+            yaz(_f, _s.replace('>© 2026 IstanbulPrintLab<', '>© %d IstanbulPrintLab<' % _dt.date.today().year))
     print('Derleme tamam.')
 
 
@@ -2019,9 +2025,6 @@ def kalite_hizmet_ve_ri():
                 t = ri.replace('Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul', E(js('ceviri_tr/%s.json' % dl).get('Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul', 'Reklamİstanbul')))
             s = s.replace(a, a + t, 1)
             yaz(f, s)
-        if '>© 2026 IstanbulPrintLab<' in s:  # telif yılı her derlemede güncel yıl olur
-            import datetime as _dt
-            yaz(f, s.replace('>© 2026 IstanbulPrintLab<', '>© %d IstanbulPrintLab<' % _dt.date.today().year))
 
 # ---------- Çerez onayı + Google Consent Mode + PostHog (src/cerez_onay.py) ----------
 import cerez_onay  # noqa: E402

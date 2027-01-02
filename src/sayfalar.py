@@ -332,5 +332,5 @@ def uret_vaka(sablon, sablon_slug, d):
         if len(d.get('kareler') or []) <= 4:
             m = _bul(r'<div class="grid g4">\n.*?</div>', s, m0)
             if m:
-                s = s[:m.start()] + m.group(0).replace('grid g4', 'grid g2').replace('style="height:260px"', 'style="height:auto;aspect-ratio:3/2"') + s[m.end():]
+                s = s[:m.start()] + m.group(0).replace('<div class="grid g4">', '<div class="grid g4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">').replace('style="height:260px"', 'style="height:auto;aspect-ratio:3/2"') + s[m.end():]
     return s
