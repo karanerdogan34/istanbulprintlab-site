@@ -149,3 +149,41 @@ def uret(dist, kok='.'):
         with open(smy, 'w', encoding='utf-8') as f:
             f.write(sm)
     return out
+
+
+def kisa_rehber_ekle(dist, kok='.'):
+    """content/rehber_ek.json: elle yazılmış kısa rehberlere tablo ve soru-cevap ekler, FAQPage şemasını aynı metinden kurar."""
+    f = os.path.join(kok, 'content', 'rehber_ek.json')
+    if not os.path.exists(f):
+        return 0
+    n = 0
+    for yol, d in json.load(open(f, encoding='utf-8'))['rehberler'].items():
+        h = os.path.join(dist, 'rehber', yol, 'index.html')
+        if not os.path.exists(h):
+            continue
+        s = open(h, encoding='utf-8').read()
+        i = s.rfind('<div class="row" style="margin-top:32px">', 0, s.index('</main>'))
+        if i < 0 or '"FAQPage"' in s:
+            print('  kısa rehber eklenemedi:', yol)
+            continue
+        P = []
+        t = d.get('tablo')
+        if t:
+            P.append('<h2>%s</h2>' % S.m2h(t['baslik']))
+            P.append('<div class="tablo-kay" style="overflow-x:auto;margin-top:12px"><table class="rt"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
+                ''.join('<th scope="col">%s</th>' % S.m2h(x) for x in t['ust']),
+                ''.join('<tr><th scope="row">%s</th>%s</tr>' % (S.m2h(r[0]), ''.join('<td>%s</td>' % S.m2h(x) for x in r[1:])) for r in t['satir'])))
+            if t.get('not'):
+                P.append('<p class="muted">%s</p>' % S.m2h(t['not']))
+        sss = d.get('sss') or []
+        P.append('<h2>Sık sorulan sorular</h2><div style="border-top:1px solid var(--line);margin-top:12px">%s</div>' % ''.join(
+            '<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (S.m2h(x['soru']), S.m2h(x['cevap'])) for x in sss))
+        s = s[:i] + '\n'.join(P) + '\n' + s[i:]
+        ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'tr', 'mainEntity': [
+            {'@type': 'Question', 'name': S.m2t(x['soru']), 'acceptedAnswer': {'@type': 'Answer', 'text': S.m2t(x['cevap'])}} for x in sss]}
+        css = ('<style>.rt{width:100%;border-collapse:collapse;font-size:15.5px}.rt th,.rt td{text-align:start;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}'
+               '[dir=rtl] .rt th,[dir=rtl] .rt td{padding:11px 0 11px 14px}.rt thead th{font-weight:600}.rt tbody th{font-weight:600}@media (max-width:600px){.rt{font-size:14.5px}}</style>\n')
+        s = s.replace('</head>', css + '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False).replace('<', '\\u003c'), 1)
+        open(h, 'w', encoding='utf-8').write(s)
+        n += 1
+    return n

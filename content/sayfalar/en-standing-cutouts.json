@@ -1,14 +1,14 @@
 {
   "yol": "en/standing-cutouts",
   "seo_baslik": "Die-Cut Standing Figures & Cut-Outs | IstanbulPrintLab",
-  "seo_aciklama": "Die-cut standing figures on printed foam board from {{asgari+kdv}} TRY: characters, mascots and Christmas displays, with night installation in Istanbul malls.",
+  "seo_aciklama": "Die-cut standing figures on printed foam board from {{dekupe}} TRY: characters, mascots and Christmas displays, with night installation in Istanbul malls.",
   "etiket": "Shops · Malls · Exhibitions · Seasonal",
   "baslik": "Die-cut standing figures and cut-outs",
   "giris": "Characters, mascots, products and life-size people cut to shape on printed foam board, with a stand on the back so they stand on their own. For shop entrances, launches, exhibitions and Christmas displays.",
   "neden": [
     "Produced end to end in our Kadıköy workshop, using our own printing equipment",
     "Numbered quote and digital proof — nothing is produced without your approval",
-    "Secure packaging, shipped worldwide"
+    "Collected from our Kadıköy workshop or delivered within Türkiye by freight"
   ],
   "fotolar": [
     {
@@ -19,7 +19,7 @@
   "ozellikler": [
     {
       "ad": "Price",
-      "deger": "From **{{asgari+kdv}} TRY** per figure; quoted by size, design and quantity"
+      "deger": "From **{{dekupe}} TRY** per figure; quoted by size, design and quantity"
     },
     {
       "ad": "Size",
@@ -31,7 +31,7 @@
     },
     {
       "ad": "Installation",
-      "deger": "In Istanbul shopping malls we deliver and set up with our own team, including **night installation** after store hours. Elsewhere we ship securely packed."
+      "deger": "In Istanbul shopping malls we deliver and set up with our own team, including **night installation** after store hours. To other cities in Türkiye we deliver by freight."
     },
     {
       "ad": "Christmas",

@@ -25,7 +25,7 @@ CSS = ('<style>.hz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
        '.ek-sec{padding-top:8px;padding-bottom:48px}.ek-sec>p{max-width:820px;margin-top:10px}'
        '.ek-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}'
        '.ek-k{border:1px solid var(--line);border-radius:12px;padding:18px}.ek-k h3{font-size:17px;margin:0 0 6px}.ek-k p{font-size:15px;margin:0}'
-       '.ek-spec{max-width:900px}.ek-faq details{border-bottom:1px solid var(--line);padding:14px 0}.ek-faq summary{cursor:pointer;font-weight:600}'
+       '.ek-spec{max-width:900px}html[dir=rtl] .ek-spec th{padding-left:18px;padding-right:0}html[dir=rtl] .ek-spec td{padding-right:0}.ek-faq details{border-bottom:1px solid var(--line);padding:14px 0}.ek-faq summary{cursor:pointer;font-weight:600}'
        '.ek-faq details p{margin-top:8px}.ek-calc{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}'
        '@media (max-width:900px){.hz{grid-template-columns:1fr;gap:28px}.hz-kare{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>')
 
@@ -65,7 +65,7 @@ def govde(d):
            '<div class="row"><a class="btn" href="/en/#teklif" style="flex:1">Get a quote</a><a class="btn ghost" href="%s">WhatsApp us</a></div>\n'
            '%s<p class="note" style="margin-top:14px">%s</p></div>') % (E(d['tag']), E(d['h1']), zengin(d['lead']), madde, E(wa), calc, zengin(not_))
     s = ('<div class="wrap crumbs"><a href="/en/">Home</a> / %s%s</div>\n<section class="wrap hz">\n%s\n%s\n</section>\n') % (
-        '' if d['slug'] in KURUMSAL else '<a href="/en/#print">What we print</a> / ', E(d['crumb']), sol, sag)
+        '' if d['slug'] in KURUMSAL | {'our-work'} else '<a href="/en/#print">What we print</a> / ', E(d['crumb']), sol, sag)
     if d.get('gallery'):
         s += '<section class="wrap hz-kare">%s</section>\n' % ''.join(
             '<img class="ph" src="%s" alt="%s" width="1000" height="1000" loading="lazy">' % (E(a), E(b)) for a, b in d['gallery'])
@@ -73,12 +73,12 @@ def govde(d):
         s += ('<section class="wrap ek-sec"><h2 class="h2">Details</h2><table class="spec ek-spec" style="margin-top:18px"><tbody>\n%s</tbody></table></section>\n'
               % ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>\n' % (E(a), zengin(b)) for a, b in d['spec']))
     for b in d.get('sections', []):
-        s += ('<section class="wrap ek-sec" id="%s"><h2 class="h2">%s</h2><p class="muted">%s</p><div class="ek-grid">%s</div></section>\n'
-              % (E(b['id']), E(b['h2']), zengin(b['p']), ''.join('<div class="ek-k"><h3>%s</h3><p class="muted">%s</p></div>' % (E(a), zengin(t)) for a, t in b['items'])))
+        s += ('<section class="wrap ek-sec" id="%s"><h2 class="h2">%s</h2><p class="muted">%s</p>%s</section>\n'
+              % (E(b['id']), E(b['h2']), zengin(b['p']), ('<div class="ek-grid">%s</div>' % ''.join('<div class="ek-k"><h3>%s</h3><p class="muted">%s</p></div>' % (E(a), zengin(t)) for a, t in b['items'])) if b['items'] else ''))
     if d['slug'] not in KURUMSAL:
         s += ('<section class="wrap ek-sec" id="international"><h2 class="h2">Ordering from abroad</h2><div class="ek-grid">%s</div>'
               '<p class="note" style="margin-top:14px"><a class="link" href="/en/shipping-and-payment/">Shipping, customs and payment →</a></p></section>\n'
-              % ''.join('<div class="ek-k"><h3>%s</h3><p class="muted">%s</p></div>' % (E(a), E(t)) for a, t in YURTDISI))
+              % ''.join('<div class="ek-k"><h3>%s</h3><p class="muted">%s</p></div>' % (E(a), E(d['kargo'] if a == 'Shipping' and d.get('kargo') else t)) for a, t in YURTDISI))
     if d.get('faq'):
         s += ('<section class="wrap ek-sec ek-faq" id="faq"><h2 class="h2">Frequently asked questions</h2><div style="margin-top:12px;max-width:900px">%s</div></section>\n'
               % ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), zengin(a)) for q, a in d['faq']))
@@ -100,6 +100,8 @@ def uret():
     veri = json.load(open(os.path.join(KOK, 'content', 'en_ek_sayfalar.json'), encoding='utf-8'))
     yazilan = []
     for d in veri['sayfalar']:
+        if d.get('elle'):  # site/en altında sonradan elle güncellendi; üzerine yazılmaz
+            continue
         yol = '/en/%s/' % d['slug']
         url = SITE + yol
         s = sablon

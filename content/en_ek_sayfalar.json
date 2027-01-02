@@ -10,16 +10,141 @@
    "tag": "In the trade since 2012 · Istanbul, Türkiye",
    "h1": "A print and sign workshop in Istanbul, shipping worldwide",
    "lead": "IstanbulPrintLab is the workshop of a team that has worked in advertising, signage and printing since 2012. Everything is made under one roof in Kadıköy, Istanbul: printing, contour cutting, acrylic and composite cutting, finishing and packing.",
-   "bullets": ["Mimaki CJV200-160B print-and-cut, up to 160 cm wide", "Acrylic and aluminium composite cutting in our own workshop", "GREENGUARD Gold certified original Mimaki CS250 ink", "Custom work for brands, hotels, hospitals, malls and architects — one piece or a full rollout"],
+   "bullets": [
+    "Mimaki CJV200-160B print-and-cut, up to 160 cm wide",
+    "Acrylic and aluminium composite cutting in our own workshop",
+    "GREENGUARD Gold certified original Mimaki CS250 ink",
+    "Custom work for brands, hotels, hospitals, malls and architects — one piece or a full rollout"
+   ],
    "img": "/img/atolye-video-poster.webp",
    "img_alt": "Finished prints being checked in the IstanbulPrintLab workshop in Kadıköy, Istanbul",
-   "spec": [["Workshop", "Dispanser Sk. No:50/A, Fikirtepe Mah., Kadıköy / Istanbul, Türkiye"], ["Working hours", "Monday–Saturday 09:00–19:00 (GMT+3)"], ["Equipment", "Mimaki CJV200-160B print & cut (160 cm), cutting for acrylic and aluminium composite panels"], ["Ink", "Original Mimaki CS250 ink — GREENGUARD Gold (UL 2818), certificate no. 187835-420"], ["Languages", "English, Turkish; we also answer in Russian, Arabic, German, French, Spanish, Italian, Urdu and Persian"], ["Sister company", "Large facades, illuminated signs and outdoor projects: <a href=\"https://www.reklamistanbul.com.tr/\">Reklamİstanbul</a>"]],
-   "sections": [
-    {"id": "how", "h2": "How we work with clients abroad", "p": "You talk to the people who make your order, not to a reseller. Every job follows the same five steps.", "items": [["1. Brief", "Send sizes, quantities, where it will be used and your artwork — by the form, WhatsApp or email."], ["2. File check", "We check every file before production and tell you if anything needs fixing."], ["3. Quote and proof", "You receive a numbered quote and a digital proof. Production starts only after your approval and payment."], ["4. Production", "Printing, cutting and finishing in our Kadıköy workshop, followed by a quality check."], ["5. Packing and shipping", "Sturdy export packing; we send you the tracking number."]]},
-    {"id": "sectors", "h2": "Sectors we serve", "p": "Each sector needs something different from print. We choose the material, size and delivery plan for the job.", "items": [["Hotels", "Room and floor numbers, wayfinding, lobby and restaurant graphics, window film."], ["Malls and retail", "Window graphics, campaign posters, in-store wayfinding, opening banners, seasonal displays."], ["Hospitals and clinics", "Wayfinding and information signs, frosted privacy film, door plates."], ["Fashion and luxury retail", "Season windows, campaign posters, store graphics, product labels."], ["Corporate offices", "Brass and acrylic door signs, office wayfinding, glass manifestation, event prints."], ["Construction and real estate", "Site hoardings, sales office graphics, project banners."], ["Trade shows and events", "Stand panels, roll-ups, standing displays and cut-out figures."], ["Schools and nurseries", "Certified wallpaper, name labels, classroom and corridor signs."]]},
-    {"id": "certificate", "h2": "GREENGUARD Gold certified ink", "p": "The certificate belongs to the ink we print with (Mimaki CS250), not to every material. It means the printed ink meets strict indoor emission limits, which matters for offices, classrooms, hotel rooms and children's rooms.", "items": [["Certificate", "UL Solutions Certificate of Compliance no. 187835-420, holder Mimaki Engineering Co. Ltd."], ["Standard", "GREENGUARD Gold — UL 2818-2022, tested as decorative display for classroom and office environments"], ["Valid until", "27 March 2027; you can verify it at spot.ul.com"]]}
+   "spec": [
+    [
+     "Workshop",
+     "Dispanser Sk. No:50/A, Fikirtepe Mah., Kadıköy / Istanbul, Türkiye"
+    ],
+    [
+     "Working hours",
+     "Monday–Saturday 09:00–19:00 (GMT+3)"
+    ],
+    [
+     "Equipment",
+     "Mimaki CJV200-160B print & cut (160 cm), cutting for acrylic and aluminium composite panels"
+    ],
+    [
+     "Ink",
+     "Original Mimaki CS250 ink — GREENGUARD Gold (UL 2818), certificate no. 187835-420"
+    ],
+    [
+     "Languages",
+     "English, Turkish; we also answer in Russian, Arabic, German, French, Spanish, Italian, Urdu and Persian"
+    ],
+    [
+     "Sister company",
+     "Large facades, illuminated signs and outdoor projects: <a href=\"https://www.reklamistanbul.com.tr/\">Reklamİstanbul</a>"
+    ]
    ],
-   "faq": [["Can I visit the workshop?", "Yes. We are in Fikirtepe, Kadıköy, on the Asian side of Istanbul. Write to us before you come so the right person is there."], ["Do you only print, or also make signs?", "Both. We print and cut vinyl, banners, posters, wallpaper and boards, and we make boutique signs from brass, acrylic and aluminium composite. Large facades and illuminated signs are made by our sister company Reklamİstanbul."], ["Who will I be talking to?", "The team in the workshop. You can write in English; we answer by email or WhatsApp, usually the same working day."]]
+   "sections": [
+    {
+     "id": "how",
+     "h2": "How we work with clients abroad",
+     "p": "You talk to the people who make your order, not to a reseller. Every job follows the same five steps.",
+     "items": [
+      [
+       "1. Brief",
+       "Send sizes, quantities, where it will be used and your artwork — by the form, WhatsApp or email."
+      ],
+      [
+       "2. File check",
+       "We check every file before production and tell you if anything needs fixing."
+      ],
+      [
+       "3. Quote and proof",
+       "You receive a numbered quote and a digital proof. Production starts only after your approval and payment."
+      ],
+      [
+       "4. Production",
+       "Printing, cutting and finishing in our Kadıköy workshop, followed by a quality check."
+      ],
+      [
+       "5. Packing and shipping",
+       "Sturdy export packing; we send you the tracking number."
+      ]
+     ]
+    },
+    {
+     "id": "sectors",
+     "h2": "Sectors we serve",
+     "p": "Each sector needs something different from print. We choose the material, size and delivery plan for the job.",
+     "items": [
+      [
+       "Hotels",
+       "Room and floor numbers, wayfinding, lobby and restaurant graphics, window film."
+      ],
+      [
+       "Malls and retail",
+       "Window graphics, campaign posters, in-store wayfinding, opening banners, seasonal displays."
+      ],
+      [
+       "Hospitals and clinics",
+       "Wayfinding and information signs, frosted privacy film, door plates."
+      ],
+      [
+       "Fashion and luxury retail",
+       "Season windows, campaign posters, store graphics, product labels."
+      ],
+      [
+       "Corporate offices",
+       "Brass and acrylic door signs, office wayfinding, glass manifestation, event prints."
+      ],
+      [
+       "Construction and real estate",
+       "Site hoardings, sales office graphics, project banners."
+      ],
+      [
+       "Trade shows and events",
+       "Stand panels, roll-ups, standing displays and cut-out figures."
+      ],
+      [
+       "Schools and nurseries",
+       "Certified wallpaper, name labels, classroom and corridor signs."
+      ]
+     ]
+    },
+    {
+     "id": "certificate",
+     "h2": "GREENGUARD Gold certified ink",
+     "p": "The certificate belongs to the ink we print with (Mimaki CS250), not to every material. It means the printed ink meets strict indoor emission limits, which matters for offices, classrooms, hotel rooms and children's rooms.",
+     "items": [
+      [
+       "Certificate",
+       "UL Solutions Certificate of Compliance no. 187835-420, holder Mimaki Engineering Co. Ltd."
+      ],
+      [
+       "Standard",
+       "GREENGUARD Gold — UL 2818-2022, tested as decorative display for classroom and office environments"
+      ],
+      [
+       "Valid until",
+       "27 March 2027; you can verify it at spot.ul.com"
+      ]
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Can I visit the workshop?",
+     "Yes. We are in Fikirtepe, Kadıköy, on the Asian side of Istanbul. Write to us before you come so the right person is there."
+    ],
+    [
+     "Do you only print, or also make signs?",
+     "Both. We print and cut vinyl, banners, posters, wallpaper and boards, and we make boutique signs from brass, acrylic and aluminium composite. Large facades and illuminated signs are made by our sister company Reklamİstanbul."
+    ],
+    [
+     "Who will I be talking to?",
+     "The team in the workshop. You can write in English; we answer by email or WhatsApp, usually the same working day."
+    ]
+   ]
   },
   {
    "slug": "business-customers",
@@ -30,14 +155,67 @@
    "tag": "Hotels · Retail · Architects · Agencies",
    "h1": "Business customers and repeat orders",
    "lead": "For hotels, shopping malls, architecture offices, agencies and brands with regular print needs: one contact person, fast quotes, company invoices and the same quality on every reorder.",
-   "bullets": ["Approved files are kept; reorders are printed with the same size and settings", "Several people in your team can send requests for the same company", "Company invoice; terms are agreed after your application", "Material samples and advice before larger rollouts"],
+   "bullets": [
+    "Approved files are kept; reorders are printed with the same size and settings",
+    "Several people in your team can send requests for the same company",
+    "Company invoice; terms are agreed after your application",
+    "Material samples and advice before larger rollouts"
+   ],
    "img": "/img/yon-daniel-wellington.webp",
    "img_alt": "Store wayfinding sign made for Daniel Wellington",
-   "spec": [["Typical clients", "Hotels, shopping malls, hospitals, retail chains, fashion brands, construction and real-estate companies, architects"], ["Rollouts", "The same design produced in many copies and packed separately for each store or branch"], ["Quotes", "Numbered quote with every line item, usually within 1–2 business days"], ["Delivery", "Istanbul: delivery and installation by our team. Rest of Türkiye and abroad: shipped in export packing"]],
-   "sections": [
-    {"id": "what", "h2": "What companies order from us", "p": "One supplier for most of the printed items a brand, hotel or project needs.", "items": [["Wayfinding and door signs", "Floor, room, WC, parking and emergency signs; brass and acrylic door plates. <a href=\"/en/wayfinding-signs/\">Wayfinding signs</a> · <a href=\"/en/brass-signs/\">Brass signs</a>"], ["Retail graphics", "Window graphics, campaign posters, standing displays. <a href=\"/en/shop-window-graphics/\">Shop window graphics</a>"], ["Stickers and labels", "Product labels, logo stickers, roll labels. <a href=\"/en/stickers/\">Stickers and labels</a>"], ["Events and trade shows", "Stand panels, roll-ups, banners. <a href=\"/en/trade-show-printing/\">Trade show printing</a>"]]}
+   "spec": [
+    [
+     "Typical clients",
+     "Hotels, shopping malls, hospitals, retail chains, fashion brands, construction and real-estate companies, architects"
+    ],
+    [
+     "Rollouts",
+     "The same design produced in many copies and packed separately for each store or branch"
+    ],
+    [
+     "Quotes",
+     "Numbered quote with every line item, usually within 1–2 business days"
+    ],
+    [
+     "Delivery",
+     "Istanbul: delivery and installation by our team. Rest of Türkiye and abroad: shipped in export packing"
+    ]
    ],
-   "faq": [["Do you work with companies outside Türkiye?", "Yes. We prepare quotes in US dollars or euros; online prices are shown in Turkish lira with approximate euro and dollar amounts. Shipping is quoted separately for your address; import VAT and duties in your country are paid by the receiver."], ["Can you deliver to several branches?", "Yes. We pack each branch separately and ship to each address, in Türkiye or abroad."]],
+   "sections": [
+    {
+     "id": "what",
+     "h2": "What companies order from us",
+     "p": "One supplier for most of the printed items a brand, hotel or project needs.",
+     "items": [
+      [
+       "Wayfinding and door signs",
+       "Floor, room, WC, parking and emergency signs; brass and acrylic door plates. <a href=\"/en/wayfinding-signs/\">Wayfinding signs</a> · <a href=\"/en/brass-signs/\">Brass signs</a>"
+      ],
+      [
+       "Retail graphics",
+       "Window graphics, campaign posters, standing displays. <a href=\"/en/shop-window-graphics/\">Shop window graphics</a>"
+      ],
+      [
+       "Stickers and labels",
+       "Product labels, logo stickers, roll labels. <a href=\"/en/stickers/\">Stickers and labels</a>"
+      ],
+      [
+       "Events and trade shows",
+       "Stand panels, roll-ups, banners. <a href=\"/en/trade-show-printing/\">Trade show printing</a>"
+      ]
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Do you work with companies outside Türkiye?",
+     "Yes. We prepare quotes in US dollars or euros; online prices are shown in Turkish lira with approximate euro and dollar amounts. Shipping is quoted separately for your address; import VAT and duties in your country are paid by the receiver."
+    ],
+    [
+     "Can you deliver to several branches?",
+     "Yes. We pack each branch separately and ship to each address, in Türkiye or abroad."
+    ]
+   ],
    "cta": "Tell us your company name, country and what you print regularly; we reply with a contact person and quote."
   },
   {
@@ -49,16 +227,112 @@
    "tag": "Worldwide shipping from Istanbul",
    "h1": "International shipping, customs and payment",
    "lead": "We print in our workshop in Kadıköy, Istanbul and ship worldwide, wherever our carriers deliver. Here is how timing, packing, customs and payment work for orders abroad.",
-   "bullets": ["Standard print jobs are ready 1–2 business days after file and payment approval", "Custom signs and large rollouts: the production time is written in your quote", "Express courier for parcels; freight in crates for large or rigid items", "The shipping cost is quoted for your address before you pay for it"],
+   "bullets": [
+    "Standard print jobs are ready 1–2 business days after file and payment approval",
+    "Custom signs and large rollouts: the production time is written in your quote",
+    "Express courier for parcels; freight in crates for large or rigid items",
+    "The shipping cost is quoted for your address before you pay for it"
+   ],
    "img": "/img/pirinc-uretim-1.webp",
    "img_alt": "Finished brass signs in our Kadıköy workshop before packing",
-   "spec": [["Production", "Standard print: 1–2 business days after approval. Signs and special jobs: stated in the quote"], ["Transit time", "Estimated express courier transit: 2–5 business days after dispatch to selected destinations in Europe, the UK and the Gulf. Production time and customs clearance are not included; freight delivery times are quoted separately"], ["Packing", "Rolls in hard tubes, flat items between rigid boards, signs and rigid panels in crates or reinforced boxes"], ["Rigid and large items", "Foam boards, PVC boards, standing displays and cut-outs are sent by freight or in crates; the cost is quoted separately"], ["Customs and duties", "We ship on DAP terms (Delivered At Place, Incoterms® 2020): we deliver to your address, and import VAT, customs duties and clearance fees in your country, where applicable, are paid by the receiver, usually to the courier before delivery. For freight and crates, unloading at your address is the receiver's responsibility. Prices for abroad exclude Turkish VAT"], ["Payment", "Card payment through our secure PayTR page, charged in Turkish lira (your bank converts it), or bank transfer — details on your quote"]],
-   "sections": [
-    {"id": "countries", "h2": "By destination", "p": "We compare carriers for every shipment and tell you the price before you pay for shipping.", "items": [["Germany and the EU", "Türkiye is outside the EU, so EU import VAT and customs duty may be charged when the parcel arrives."], ["United Kingdom", "UK import VAT and any customs duty may be charged on delivery."], ["UAE, Saudi Arabia, Qatar, Kuwait and the Gulf", "Sent by express courier. Local customs duty and VAT may apply on arrival."], ["USA and Canada", "Sent by express courier. Local customs rules apply; duties may be charged on delivery."], ["Russia", "Not every international courier delivers to Russia at the moment. We check which carriers serve your city and offer the options that work."], ["Other countries", "Send us your city and postcode; we find a carrier and tell you the price."]]},
-    {"id": "files", "h2": "Print file requirements", "p": "We check every file before printing and contact you if something needs fixing.", "items": [["Formats", "PDF, AI, EPS, SVG or high-resolution JPG/PNG/TIFF. Vector files are best for logos, lettering and cut lines."], ["Resolution", "At least 150 dpi at final size; for large banners viewed from far away, 72–100 dpi can be enough."], ["Text", "Convert fonts to outlines (curves) so the text prints exactly as designed."], ["Cut lines", "For stickers and cut-outs, add the cut line as a separate vector path, or ask us and we prepare it."]]}
+   "spec": [
+    [
+     "Production",
+     "Standard print: 1–2 business days after approval. Signs and special jobs: stated in the quote"
+    ],
+    [
+     "Transit time",
+     "Estimated express courier transit: 2–5 business days after dispatch to selected destinations in Europe, the UK and the Gulf. Production time and customs clearance are not included; freight delivery times are quoted separately"
+    ],
+    [
+     "Packing",
+     "Rolls in hard tubes, flat items between rigid boards, signs and rigid panels in crates or reinforced boxes"
+    ],
+    [
+     "Rigid and large items",
+     "Foam boards, PVC boards, standing displays and cut-outs are sent by freight or in crates; the cost is quoted separately"
+    ],
+    [
+     "Customs and duties",
+     "We ship on DAP terms (Delivered At Place, Incoterms® 2020): we deliver to your address, and import VAT, customs duties and clearance fees in your country, where applicable, are paid by the receiver, usually to the courier before delivery. For freight and crates, unloading at your address is the receiver's responsibility. Prices for abroad exclude Turkish VAT"
+    ],
+    [
+     "Payment",
+     "Card payment through our secure PayTR page, charged in Turkish lira (your bank converts it), or bank transfer — details on your quote"
+    ]
    ],
-   "faq": [["Who pays import duties?", "The receiver. Our prices for abroad do not include Turkish VAT; import VAT, customs duties and any clearance fees in your country are charged by your customs office or the courier before delivery."], ["Can you ship small orders abroad?", "Yes, but for very small orders the courier cost can be higher than the print. We tell you the shipping price before you pay for shipping, so you can decide."], ["Can I pick up my order in Istanbul?", "Yes. Orders can be picked up free of charge from our workshop in Kadıköy."]],
-   "cta": "Send your city, postcode and what you need; we confirm production time and shipping cost."
+   "sections": [
+    {
+     "id": "countries",
+     "h2": "By destination",
+     "p": "We compare carriers for every shipment and tell you the price before you pay for shipping.",
+     "items": [
+      [
+       "Germany and the EU",
+       "Türkiye is outside the EU, so EU import VAT and customs duty may be charged when the parcel arrives."
+      ],
+      [
+       "United Kingdom",
+       "UK import VAT and any customs duty may be charged on delivery."
+      ],
+      [
+       "UAE, Saudi Arabia, Qatar, Kuwait and the Gulf",
+       "Sent by express courier. Local customs duty and VAT may apply on arrival."
+      ],
+      [
+       "USA and Canada",
+       "Sent by express courier. Local customs rules apply; duties may be charged on delivery."
+      ],
+      [
+       "Russia",
+       "Not every international courier delivers to Russia at the moment. We check which carriers serve your city and offer the options that work."
+      ],
+      [
+       "Other countries",
+       "Send us your city and postcode; we find a carrier and tell you the price."
+      ]
+     ]
+    },
+    {
+     "id": "files",
+     "h2": "Print file requirements",
+     "p": "We check every file before printing and contact you if something needs fixing.",
+     "items": [
+      [
+       "Formats",
+       "PDF, AI, EPS, SVG or high-resolution JPG/PNG/TIFF. Vector files are best for logos, lettering and cut lines."
+      ],
+      [
+       "Resolution",
+       "At least 150 dpi at final size; for large banners viewed from far away, 72–100 dpi can be enough."
+      ],
+      [
+       "Text",
+       "Convert fonts to outlines (curves) so the text prints exactly as designed."
+      ],
+      [
+       "Cut lines",
+       "For stickers and cut-outs, add the cut line as a separate vector path, or ask us and we prepare it."
+      ]
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Who pays import duties?",
+     "The receiver. Our prices for abroad do not include Turkish VAT; import VAT, customs duties and any clearance fees in your country are charged by your customs office or the courier before delivery."
+    ],
+    [
+     "Can you ship small orders abroad?",
+     "Yes, but for very small orders the courier cost can be higher than the print. We tell you the shipping price before you pay for shipping, so you can decide."
+    ],
+    [
+     "Can I pick up my order in Istanbul?",
+     "Yes. Orders can be picked up free of charge from our workshop in Kadıköy."
+    ]
+   ],
+   "cta": "Send your city, postcode and what you need; we confirm production time and shipping cost.",
+   "elle": true
   },
   {
    "slug": "brass-signs",
@@ -69,16 +343,94 @@
    "tag": "Offices · Clinics · Hotels · Boutiques",
    "h1": "Custom brass signs and door plates",
    "lead": "Elegant, long-lasting brass signs for offices, clinics, law firms, hotels and boutique stores — made to your size, lettering and logo in our Istanbul workshop and shipped ready to mount.",
-   "bullets": ["Door and name plates, office, suite and floor signs", "Projecting (flag) signs with brass arms, like meeting room signs", "Your size, lettering and logo; single pieces or full building sets", "Supplied with wall-mounting hardware"],
+   "bullets": [
+    "Door and name plates, office, suite and floor signs",
+    "Projecting (flag) signs with brass arms, like meeting room signs",
+    "Your size, lettering and logo; single pieces or full building sets",
+    "Supplied with wall-mounting hardware"
+   ],
    "img": "/img/pirinc-yonlendirme.webp",
    "img_alt": "Projecting brass-framed Meeting Room sign mounted on a wall",
-   "gallery": [["/img/pirinc-uretim-1.webp", "Brass wayfinding signs finished in our workshop"], ["/img/pirinc-uretim-2.webp", "Brass sign frames lined up with their mounting arms"], ["/img/pirinc-uretim-3.webp", "Brushed brass mounting arms and frames"], ["/img/pirinc-uretim-4.webp", "Brushed brass sign plates"]],
-   "spec": [["Products", "Door plates, name plates, suite and floor signs, projecting signs, directional signs"], ["Finish", "Brushed brass; other finishes on request — tell us the look you want"], ["Size", "Made to your measurements, from small door plates to large lobby signs"], ["Price", "Quoted by size, quantity and design"], ["Shipping abroad", "Each sign protected and packed in reinforced boxes or crates, with mounting hardware"]],
+   "gallery": [
+    [
+     "/img/pirinc-uretim-1.webp",
+     "Brass wayfinding signs finished in our workshop"
+    ],
+    [
+     "/img/pirinc-uretim-2.webp",
+     "Brass sign frames lined up with their mounting arms"
+    ],
+    [
+     "/img/pirinc-uretim-3.webp",
+     "Brushed brass mounting arms and frames"
+    ],
+    [
+     "/img/pirinc-uretim-4.webp",
+     "Brushed brass sign plates"
+    ]
+   ],
+   "spec": [
+    [
+     "Products",
+     "Door plates, name plates, suite and floor signs, projecting signs, directional signs"
+    ],
+    [
+     "Finish",
+     "Brushed brass; other finishes on request — tell us the look you want"
+    ],
+    [
+     "Size",
+     "Made to your measurements, from small door plates to large lobby signs"
+    ],
+    [
+     "Price",
+     "Quoted by size, quantity and design"
+    ],
+    [
+     "Shipping abroad",
+     "Each sign protected and packed in reinforced boxes or crates, with mounting hardware"
+    ]
+   ],
    "calc": [],
    "sections": [
-    {"id": "uses", "h2": "Where our brass signs are used", "p": "Brass gives offices and boutique spaces a calm, premium look and lasts for years.", "items": [["Offices and law firms", "Company name plates at the entrance, suite numbers, meeting room signs."], ["Clinics and medical offices", "Doctor name plates, room and floor signs."], ["Hotels and residences", "Room numbers, floor directories, spa and restaurant signs."], ["Boutique stores", "Brand name plates at the door, opening hours."]]}
+    {
+     "id": "uses",
+     "h2": "Where our brass signs are used",
+     "p": "Brass gives offices and boutique spaces a calm, premium look and lasts for years.",
+     "items": [
+      [
+       "Offices and law firms",
+       "Company name plates at the entrance, suite numbers, meeting room signs."
+      ],
+      [
+       "Clinics and medical offices",
+       "Doctor name plates, room and floor signs."
+      ],
+      [
+       "Hotels and residences",
+       "Room numbers, floor directories, spa and restaurant signs."
+      ],
+      [
+       "Boutique stores",
+       "Brand name plates at the door, opening hours."
+      ]
+     ]
+    }
    ],
-   "faq": [["Can you make a full set for a building?", "Yes. Send a list of the signs you need (room names, numbers, floors) and the sizes; we prepare one quote for the whole set and keep the design consistent."], ["Do you ship brass signs abroad?", "Yes. Signs are wrapped individually and packed in reinforced boxes or crates. The shipping cost for your address is quoted separately."], ["Can I see a proof first?", "Yes. We send you a digital proof with the exact size, lettering and layout, and produce only after you approve it."]],
+   "faq": [
+    [
+     "Can you make a full set for a building?",
+     "Yes. Send a list of the signs you need (room names, numbers, floors) and the sizes; we prepare one quote for the whole set and keep the design consistent."
+    ],
+    [
+     "Do you ship brass signs abroad?",
+     "Yes. Signs are wrapped individually and packed in reinforced boxes or crates. The shipping cost for your address is quoted separately."
+    ],
+    [
+     "Can I see a proof first?",
+     "Yes. We send you a digital proof with the exact size, lettering and layout, and produce only after you approve it."
+    ]
+   ],
    "cta": "Send the size, wording, quantity and a photo of where the sign will go; we prepare a numbered quote."
   },
   {
@@ -90,16 +442,119 @@
    "tag": "Hotels · Hospitals · Malls · Offices · Schools",
    "h1": "Wayfinding signs for hotels, hospitals, malls and offices",
    "lead": "Floor, room, WC, parking and emergency exit signs as one consistent system — in your corporate colours and typeface, cut in our Istanbul workshop and delivered as a complete set, ready to install.",
-   "bullets": ["PVC foam board, aluminium composite, acrylic and brass options", "Cut to shape in our own workshop", "A consistent set in your corporate colours and fonts", "Building-wide sign list and installation plan"],
+   "bullets": [
+    "PVC foam board, aluminium composite, acrylic and brass options",
+    "Cut to shape in our own workshop",
+    "A consistent set in your corporate colours and fonts",
+    "Building-wide sign list and installation plan"
+   ],
    "img": "/img/yon-suit-panosu.webp",
    "img_alt": "Suite directory sign made for an office building",
-   "gallery": [["/img/yon-ferko.webp", "Wayfinding signs made for Ferko"], ["/img/yon-wc-harfler.webp", "WC lettering on a wall"], ["/img/yon-turkishwin.webp", "Directional sign made for Turkishwin"], ["/img/yon-lidyana.webp", "Store sign made for Lidyana"], ["/img/yon-boyden.webp", "Office sign made for Boyden"], ["/img/yon-daniel-wellington.webp", "Store sign made for Daniel Wellington"], ["/img/yon-biekspert-arac-kayit.webp", "Vehicle registration point sign for Biekspert"], ["/img/yon-kapi-numaralari.webp", "Door numbers"]],
-   "spec": [["Sign types", "Floor directories, room and door signs, WC, stairs and lift signs, parking and vehicle signs, emergency exit and safety signs"], ["Materials", "PVC foam board, aluminium composite (ACM), acrylic, brass; printed or with cut vinyl lettering"], ["Projects", "Hotels, hospitals and clinics, shopping malls, schools, residential sites and offices"], ["Price", "Quoted per project, based on the sign list, sizes and materials"], ["Shipping abroad", "Complete sets packed and labelled by floor or area, in crates or reinforced boxes"]],
-   "calc": [["/en/display-boards/", "Single printed board? See the instant price"]],
-   "sections": [
-    {"id": "projects", "h2": "Sign sets by project", "p": "We prepare the sign list with you, keep every sign in the same design language and label each one for installation.", "items": [["Hotels", "Room numbers, floor directories, lift lobby signs, spa, restaurant and meeting room signs."], ["Hospitals and clinics", "Department directories, room and door signs, frosted privacy film for glass partitions."], ["Shopping malls and stores", "Store directories, toilet and exit signs, in-store wayfinding, parking signs."], ["Offices and schools", "Floor and room signs, meeting rooms, classroom and corridor signs."]]}
+   "gallery": [
+    [
+     "/img/yon-ferko.webp",
+     "Wayfinding signs made for Ferko"
+    ],
+    [
+     "/img/yon-wc-harfler.webp",
+     "WC lettering on a wall"
+    ],
+    [
+     "/img/yon-turkishwin.webp",
+     "Directional sign made for Turkishwin"
+    ],
+    [
+     "/img/yon-lidyana.webp",
+     "Store sign made for Lidyana"
+    ],
+    [
+     "/img/yon-boyden.webp",
+     "Office sign made for Boyden"
+    ],
+    [
+     "/img/yon-daniel-wellington.webp",
+     "Store sign made for Daniel Wellington"
+    ],
+    [
+     "/img/yon-biekspert-arac-kayit.webp",
+     "Vehicle registration point sign for Biekspert"
+    ],
+    [
+     "/img/yon-kapi-numaralari.webp",
+     "Door numbers"
+    ]
    ],
-   "faq": [["Can you produce a full sign package for a new building abroad?", "Yes. Send floor plans or a sign list; we design the set in your brand style, approve each sign with you, then produce, label and ship it as one package."], ["Do you install abroad?", "In Istanbul our team installs. Abroad we ship complete, labelled sets with mounting hardware and an installation plan for your local installer."], ["Do emergency exit and safety signs meet our local rules?", "We produce them to the symbols, colours and sizes you specify, for example ISO 7010 safety signs. Compliance with local fire and building regulations should be confirmed by your fire safety consultant or building authority."], ["Which material should we choose?", "Acrylic and brass for premium interiors, aluminium composite for durable and outdoor signs, PVC foam board for budget-friendly or temporary signage. We advise per area."]],
+   "spec": [
+    [
+     "Sign types",
+     "Floor directories, room and door signs, WC, stairs and lift signs, parking and vehicle signs, emergency exit and safety signs"
+    ],
+    [
+     "Materials",
+     "PVC foam board, aluminium composite (ACM), acrylic, brass; printed or with cut vinyl lettering"
+    ],
+    [
+     "Projects",
+     "Hotels, hospitals and clinics, shopping malls, schools, residential sites and offices"
+    ],
+    [
+     "Price",
+     "Quoted per project, based on the sign list, sizes and materials"
+    ],
+    [
+     "Shipping abroad",
+     "Complete sets packed and labelled by floor or area, in crates or reinforced boxes"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/display-boards/",
+     "Single printed board? See the instant price"
+    ]
+   ],
+   "sections": [
+    {
+     "id": "projects",
+     "h2": "Sign sets by project",
+     "p": "We prepare the sign list with you, keep every sign in the same design language and label each one for installation.",
+     "items": [
+      [
+       "Hotels",
+       "Room numbers, floor directories, lift lobby signs, spa, restaurant and meeting room signs."
+      ],
+      [
+       "Hospitals and clinics",
+       "Department directories, room and door signs, frosted privacy film for glass partitions."
+      ],
+      [
+       "Shopping malls and stores",
+       "Store directories, toilet and exit signs, in-store wayfinding, parking signs."
+      ],
+      [
+       "Offices and schools",
+       "Floor and room signs, meeting rooms, classroom and corridor signs."
+      ]
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Can you produce a full sign package for a new building abroad?",
+     "Yes. Send floor plans or a sign list; we design the set in your brand style, approve each sign with you, then produce, label and ship it as one package."
+    ],
+    [
+     "Do you install abroad?",
+     "In Istanbul our team installs. Abroad we ship complete, labelled sets with mounting hardware and an installation plan for your local installer."
+    ],
+    [
+     "Do emergency exit and safety signs meet our local rules?",
+     "We produce them to the symbols, colours and sizes you specify, for example ISO 7010 safety signs. Compliance with local fire and building regulations should be confirmed by your fire safety consultant or building authority."
+    ],
+    [
+     "Which material should we choose?",
+     "Acrylic and brass for premium interiors, aluminium composite for durable and outdoor signs, PVC foam board for budget-friendly or temporary signage. We advise per area."
+    ]
+   ],
    "cta": "Send the sign list, sizes or floor plans and the country of the project; we reply with a numbered quote."
   },
   {
@@ -111,12 +566,52 @@
    "tag": "Small format · Brand and promotion",
    "h1": "Custom logo stickers",
    "lead": "Your logo printed and cut to its own shape: for product packaging, thank-you cards, laptops and shop windows. The same quality from a small run to thousands of pieces.",
-   "bullets": ["Printing and contour cutting on the same Mimaki, so the cut fits the print", "File check and digital proof — nothing is produced without your approval", "Standard jobs ready 1–2 business days after approval", "Indoor and outdoor vinyl"],
+   "bullets": [
+    "Printing and contour cutting on the same Mimaki, so the cut fits the print",
+    "File check and digital proof — nothing is produced without your approval",
+    "Standard jobs ready 1–2 business days after approval",
+    "Indoor and outdoor vinyl"
+   ],
    "img": "/img/sticker-el.webp",
    "img_alt": "Hand holding a sheet of printed, die-cut stickers",
-   "spec": [["Material", "Oracal print vinyl · white gloss, white matte, clear gloss, clear matte"], ["Cut", "Contour cut to the shape of your logo, square or round"], ["Use", "Packaging, boxes, bags, glass, laptops, vehicles; indoor and outdoor"], ["Delivery", "On sheets or on a roll"]],
-   "calc": [["/en/stickers/", "Get an instant price for stickers"]],
-   "faq": [["I don't have a vector file of my logo. What should I do?", "Send the clearest image you have. We prepare your logo for sticker printing and draw the cut line."], ["Can different logo sizes go in the same order?", "Yes. We place different sizes and designs on the same sheet; write the quantities in your order note."], ["Can the stickers be used outdoors?", "Yes. Stickers printed on outdoor vinyl keep their colour for years."]]
+   "spec": [
+    [
+     "Material",
+     "Oracal print vinyl · white gloss, white matte, clear gloss, clear matte"
+    ],
+    [
+     "Cut",
+     "Contour cut to the shape of your logo, square or round"
+    ],
+    [
+     "Use",
+     "Packaging, boxes, bags, glass, laptops, vehicles; indoor and outdoor"
+    ],
+    [
+     "Delivery",
+     "On sheets or on a roll"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/stickers/",
+     "Get an instant price for stickers"
+    ]
+   ],
+   "faq": [
+    [
+     "I don't have a vector file of my logo. What should I do?",
+     "Send the clearest image you have. We prepare your logo for sticker printing and draw the cut line."
+    ],
+    [
+     "Can different logo sizes go in the same order?",
+     "Yes. We place different sizes and designs on the same sheet; write the quantities in your order note."
+    ],
+    [
+     "Can the stickers be used outdoors?",
+     "Yes. Stickers printed on outdoor vinyl keep their colour for years."
+    ]
+   ]
   },
   {
    "slug": "clear-stickers",
@@ -127,12 +622,52 @@
    "tag": "Small format · Glass, bottles, packaging",
    "h1": "Clear stickers and transparent labels",
    "lead": "Labels with no visible background that look as if they were printed straight onto the surface — for glass jars, bottles, shop windows and clear packaging. Printed on clear Oracal vinyl and contour cut.",
-   "bullets": ["Printing and contour cutting on the same Mimaki", "File check and digital proof before production", "Water and moisture resistant", "On sheets or on a roll"],
+   "bullets": [
+    "Printing and contour cutting on the same Mimaki",
+    "File check and digital proof before production",
+    "Water and moisture resistant",
+    "On sheets or on a roll"
+   ],
    "img": "/img/etiket-urun-rafi.webp",
    "img_alt": "Roll of printed clear labels",
-   "spec": [["Material", "Clear Oracal print vinyl"], ["Printing and cutting", "Mimaki CJV200-160B · print and contour cut on the same machine"], ["Use", "Glass, bottles, jars, windows, clear packaging; indoor and outdoor"], ["Delivery", "On sheets or on a roll"]],
-   "calc": [["/en/stickers/", "Get an instant price for stickers"]],
-   "faq": [["Can white be printed?", "On clear vinyl, white areas stay unprinted, so they look transparent. If white matters in your design, send your file and we choose the right material together."], ["Does it show on dark surfaces?", "Clear labels work best on light and transparent surfaces. On dark surfaces colours look darker; white vinyl is better there."], ["Are they waterproof?", "Yes. Vinyl labels resist water and moisture, so they work well on jars and bottles."]]
+   "spec": [
+    [
+     "Material",
+     "Clear Oracal print vinyl"
+    ],
+    [
+     "Printing and cutting",
+     "Mimaki CJV200-160B · print and contour cut on the same machine"
+    ],
+    [
+     "Use",
+     "Glass, bottles, jars, windows, clear packaging; indoor and outdoor"
+    ],
+    [
+     "Delivery",
+     "On sheets or on a roll"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/stickers/",
+     "Get an instant price for stickers"
+    ]
+   ],
+   "faq": [
+    [
+     "Can white be printed?",
+     "On clear vinyl, white areas stay unprinted, so they look transparent. If white matters in your design, send your file and we choose the right material together."
+    ],
+    [
+     "Does it show on dark surfaces?",
+     "Clear labels work best on light and transparent surfaces. On dark surfaces colours look darker; white vinyl is better there."
+    ],
+    [
+     "Are they waterproof?",
+     "Yes. Vinyl labels resist water and moisture, so they work well on jars and bottles."
+    ]
+   ]
   },
   {
    "slug": "roll-labels",
@@ -143,12 +678,52 @@
    "tag": "Small format · Products and packaging",
    "h1": "Custom roll labels",
    "lead": "Product, packaging and jar labels printed and cut on rolls for fast application. Sheets are also available if you label by hand.",
-   "bullets": ["White gloss, white matte and clear vinyl", "Printing and contour cutting on the same machine", "Water and moisture resistant", "Roll details checked against your labelling machine"],
+   "bullets": [
+    "White gloss, white matte and clear vinyl",
+    "Printing and contour cutting on the same machine",
+    "Water and moisture resistant",
+    "Roll details checked against your labelling machine"
+   ],
    "img": "/img/etiket-rulo.webp",
    "img_alt": "Rolls of printed product labels",
-   "spec": [["Material", "Oracal print vinyl · white gloss, white matte, clear"], ["Printing and cutting", "Mimaki CJV200-160B · print and contour cut on the same machine"], ["Delivery", "On a roll or on sheets"], ["Price", "Roll labels are quoted (winding and cutting layout depend on the job). For sheets, use the sticker calculator"]],
-   "calc": [["/en/stickers/", "Price for labels on sheets"]],
-   "faq": [["What is the difference between rolls and sheets?", "Sheets suit hand labelling; many labels come on one page. Rolls are wound for fast application and bulk use."], ["Do you make rolls for labelling machines?", "Send the core diameter, winding direction and gap between labels of your machine; we check and confirm in the quote."], ["Are clear roll labels possible?", "Yes. We also print on clear vinyl. See <a href=\"/en/clear-stickers/\">clear stickers and labels</a>."]],
+   "spec": [
+    [
+     "Material",
+     "Oracal print vinyl · white gloss, white matte, clear"
+    ],
+    [
+     "Printing and cutting",
+     "Mimaki CJV200-160B · print and contour cut on the same machine"
+    ],
+    [
+     "Delivery",
+     "On a roll or on sheets"
+    ],
+    [
+     "Price",
+     "Roll labels are quoted (winding and cutting layout depend on the job). For sheets, use the sticker calculator"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/stickers/",
+     "Price for labels on sheets"
+    ]
+   ],
+   "faq": [
+    [
+     "What is the difference between rolls and sheets?",
+     "Sheets suit hand labelling; many labels come on one page. Rolls are wound for fast application and bulk use."
+    ],
+    [
+     "Do you make rolls for labelling machines?",
+     "Send the core diameter, winding direction and gap between labels of your machine; we check and confirm in the quote."
+    ],
+    [
+     "Are clear roll labels possible?",
+     "Yes. We also print on clear vinyl. See <a href=\"/en/clear-stickers/\">clear stickers and labels</a>."
+    ]
+   ],
    "cta": "Send the label size, quantity and how they will be applied (by hand or machine); we prepare the quote quickly."
   },
   {
@@ -160,14 +735,68 @@
    "tag": "Christmas · Malls and retail chains",
    "h1": "Christmas standing displays and die-cut figures",
    "lead": "Christmas character figures, store entrance welcome boards, campaign boards and photo corners for malls, stores and brands. We cut your design to shape on foam board and add a stand, so it stands on its own.",
-   "bullets": ["Die-cut figures, Christmas trees and characters, welcome and campaign boards, photo corners", "Single piece up to 150 × 300 cm", "The same design in many copies, packed for each store", "Night installation in Istanbul malls; export packing for other countries"],
+   "bullets": [
+    "Die-cut figures, Christmas trees and characters, welcome and campaign boards, photo corners",
+    "Single piece up to 150 × 300 cm",
+    "The same design in many copies, packed for each store",
+    "Night installation in Istanbul malls; export packing for other countries"
+   ],
    "img": "/img/gercek-fotoblok-avm.webp",
    "img_alt": "Die-cut standing foam board figure at a shopping mall entrance",
-   "gallery": [["/img/gercek-fotoblok-avm2.webp", "Standing foam board display in a mall corridor"], ["/img/gercek-fotoblok-atolye.webp", "Foam board figures prepared in our workshop"]],
-   "spec": [["What we make", "Standing die-cut figures, Christmas trees and characters, welcome and campaign boards, photo corner boards"], ["Size", "Single piece up to 150 × 300 cm"], ["Price", "Die-cut figures from {{dekupe+kdv}} ₺ (price for delivery abroad, without Turkish VAT); quoted by size, design and quantity"], ["Retail chains", "The same design produced in many copies and sent to each branch separately"], ["Last order date", "15 December for delivery before New Year in Istanbul; earlier for shipments abroad"]],
-   "calc": [["/en/standing-cutouts/", "Standing cut-out figures"], ["/en/foam-boards/", "Price for flat foam boards"]],
-   "faq": [["Can you ship standing displays abroad?", "Yes. Rigid displays are packed flat in crates or reinforced boxes with their stands; the freight cost is quoted separately for your address. Order early in the season."], ["We don't have a design yet. Can you help?", "Yes. Tell us the characters, message and size; we prepare a draft for your approval."]],
-   "cta": "Send the store or mall, number of branches, figure size and quantity; we send a numbered quote within 1–2 business days."
+   "gallery": [
+    [
+     "/img/gercek-fotoblok-avm2.webp",
+     "Standing foam board display in a mall corridor"
+    ],
+    [
+     "/img/gercek-fotoblok-atolye.webp",
+     "Foam board figures prepared in our workshop"
+    ]
+   ],
+   "spec": [
+    [
+     "What we make",
+     "Standing die-cut figures, Christmas trees and characters, welcome and campaign boards, photo corner boards"
+    ],
+    [
+     "Size",
+     "Single piece up to 150 × 300 cm"
+    ],
+    [
+     "Price",
+     "Die-cut figures from {{dekupe}} ₺ (price for delivery abroad, without Turkish VAT); quoted by size, design and quantity"
+    ],
+    [
+     "Retail chains",
+     "The same design produced in many copies and sent to each branch separately"
+    ],
+    [
+     "Last order date",
+     "15 December for delivery before New Year in Istanbul; earlier for shipments abroad"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/standing-cutouts/",
+     "Standing cut-out figures"
+    ],
+    [
+     "/en/foam-boards/",
+     "Price for flat foam boards"
+    ]
+   ],
+   "faq": [
+    [
+     "Can you ship standing displays abroad?",
+     "Yes. Rigid displays are packed flat in crates or reinforced boxes with their stands; the freight cost is quoted separately for your address. Order early in the season."
+    ],
+    [
+     "We don't have a design yet. Can you help?",
+     "Yes. Tell us the characters, message and size; we prepare a draft for your approval."
+    ]
+   ],
+   "cta": "Send the store or mall, number of branches, figure size and quantity; we send a numbered quote within 1–2 business days.",
+   "elle": true
   },
   {
    "slug": "kids-room-wallpaper",
@@ -178,12 +807,56 @@
    "tag": "Children's rooms · Nurseries · Kindergartens",
    "h1": "Certified wallpaper for children's rooms",
    "lead": "Wallpaper printed on certified material free of carcinogenic substances, with GREENGUARD Gold certified ink — safe for children's rooms, nurseries and kindergartens. We print your design to the exact size of your wall.",
-   "bullets": ["Certified wallpaper, free of carcinogenic substances", "Your design, your child's drawing or a design we prepare together", "Printed to your wall size in aligned, numbered panels", "Shipped worldwide, ready to hang"],
+   "bullets": [
+    "Certified wallpaper, free of carcinogenic substances",
+    "Your design, your child's drawing or a design we prepare together",
+    "Printed to your wall size in aligned, numbered panels",
+    "Shipped worldwide, ready to hang"
+   ],
    "img": "/img/duvar-kagidi-cocuk-odasi-jungle.webp",
    "img_alt": "Custom jungle wallpaper design with animals for a child's room, printed in three panels",
-   "gallery": [["/img/duvar-kagidi-aslan-ailesi.webp", "Lion family wallpaper panel designed for a nursery"]],
-   "spec": [["Safety", "Certified wallpaper free of carcinogenic substances; GREENGUARD Gold certified ink"], ["Design", "Your own design, your child's drawing or a draft we prepare together"], ["Size", "To your wall size, in aligned, numbered panels"], ["Use", "Children's rooms, playrooms, nurseries, kindergartens and classrooms"], ["Price", "Quoted by wall size and design"]],
-   "faq": [["Is it safe for a child's room?", "Yes. We print on certified wallpaper free of carcinogenic substances, with GREENGUARD Gold certified ink."], ["How do I measure the wall?", "Measure the width and height, mark windows and sockets and send a photo. We plan the panels and seams and send a proof."], ["Can you ship the wallpaper abroad?", "Yes. Numbered panels are rolled in a hard tube and shipped with hanging instructions."]],
+   "gallery": [
+    [
+     "/img/duvar-kagidi-aslan-ailesi.webp",
+     "Lion family wallpaper panel designed for a nursery"
+    ]
+   ],
+   "spec": [
+    [
+     "Safety",
+     "Certified wallpaper free of carcinogenic substances; GREENGUARD Gold certified ink"
+    ],
+    [
+     "Design",
+     "Your own design, your child's drawing or a draft we prepare together"
+    ],
+    [
+     "Size",
+     "To your wall size, in aligned, numbered panels"
+    ],
+    [
+     "Use",
+     "Children's rooms, playrooms, nurseries, kindergartens and classrooms"
+    ],
+    [
+     "Price",
+     "Quoted by wall size and design"
+    ]
+   ],
+   "faq": [
+    [
+     "Is it safe for a child's room?",
+     "Yes. We print on certified wallpaper free of carcinogenic substances, with GREENGUARD Gold certified ink."
+    ],
+    [
+     "How do I measure the wall?",
+     "Measure the width and height, mark windows and sockets and send a photo. We plan the panels and seams and send a proof."
+    ],
+    [
+     "Can you ship the wallpaper abroad?",
+     "Yes. Numbered panels are rolled in a hard tube and shipped with hanging instructions."
+    ]
+   ],
    "cta": "Send your wall size and a photo; we send a numbered quote within 1–2 business days."
   },
   {
@@ -195,11 +868,42 @@
    "tag": "Schools · Nurseries · Kindergartens · Courses",
    "h1": "Printing for schools",
    "lead": "Stickers and labels, certified wallpaper, posters, roll-ups, cut-out figures and wayfinding for schools, nurseries and kindergartens. One supplier for the start of term, graduation and events.",
-   "bullets": ["Name, book and locker labels; reward stickers; logo stickers", "Certified wallpaper for classrooms, corridors and libraries", "Graduation and show posters, roll-ups, stage panels and photo boards", "Classroom, corridor and floor signs"],
+   "bullets": [
+    "Name, book and locker labels; reward stickers; logo stickers",
+    "Certified wallpaper for classrooms, corridors and libraries",
+    "Graduation and show posters, roll-ups, stage panels and photo boards",
+    "Classroom, corridor and floor signs"
+   ],
    "img": "/img/duvar-kagidi-cocuk-odasi-jungle.webp",
    "img_alt": "Colourful custom wallpaper design for a children's space",
-   "spec": [["Stickers and labels", "Student name labels, book and notebook labels, reward stickers, logo stickers"], ["Wallpaper", "Certified wallpaper free of carcinogenic substances for classrooms, corridors and libraries"], ["Events", "Graduation and show posters, roll-ups, cut-out figures and photo boards"], ["Wayfinding", "Classroom, corridor and floor signs"]],
-   "faq": [["How do bulk orders work?", "Send your full list in one message; we combine everything in one numbered quote within 1–2 business days."], ["Can you print stickers with our school logo?", "Yes. Send your logo; we print and cut logo stickers in any size and quantity."]],
+   "spec": [
+    [
+     "Stickers and labels",
+     "Student name labels, book and notebook labels, reward stickers, logo stickers"
+    ],
+    [
+     "Wallpaper",
+     "Certified wallpaper free of carcinogenic substances for classrooms, corridors and libraries"
+    ],
+    [
+     "Events",
+     "Graduation and show posters, roll-ups, cut-out figures and photo boards"
+    ],
+    [
+     "Wayfinding",
+     "Classroom, corridor and floor signs"
+    ]
+   ],
+   "faq": [
+    [
+     "How do bulk orders work?",
+     "Send your full list in one message; we combine everything in one numbered quote within 1–2 business days."
+    ],
+    [
+     "Can you print stickers with our school logo?",
+     "Yes. Send your logo; we print and cut logo stickers in any size and quantity."
+    ]
+   ],
    "cta": "Send your list of needs; we reply with one numbered quote."
   },
   {
@@ -211,12 +915,49 @@
    "tag": "Walls · Doors · Furniture · Windows",
    "h1": "Vinyl wrapping",
    "lead": "We wrap walls, doors, cabinets, counters and shop windows in printed or coloured vinyl. Measuring, printing and installation from one team.",
-   "bullets": ["Matte, gloss, clear and coloured vinyl", "On-site installation in stores, offices, cafés and malls in Istanbul", "GREENGUARD Gold certified original Mimaki ink on printed vinyl", "Abroad: printed, cut to size and shipped ready to apply"],
+   "bullets": [
+    "Matte, gloss, clear and coloured vinyl",
+    "On-site installation in stores, offices, cafés and malls in Istanbul",
+    "GREENGUARD Gold certified original Mimaki ink on printed vinyl",
+    "Abroad: printed, cut to size and shipped ready to apply"
+   ],
    "img": "/img/folyo-emanet-dolabi.webp",
    "img_alt": "Lockers wrapped in printed vinyl",
-   "spec": [["Surfaces", "Walls, doors, cabinets, lockers, counters, shop windows"], ["Materials", "Printed vinyl, coloured vinyl, matte, gloss and clear films"], ["Installation", "Istanbul: by our own team. Elsewhere: shipped in panels ready for your local installer"], ["Price", "Quoted by size, material and installation conditions"]],
-   "calc": [["/en/printed-vinyl/", "Printing vinyl yourself? See the instant price"]],
-   "cta": "Send the size, a photo of the surface and where it is; we prepare a numbered quote."
+   "spec": [
+    [
+     "Surfaces",
+     "Walls, doors, cabinets, lockers, counters, shop windows"
+    ],
+    [
+     "Materials",
+     "Printed vinyl, coloured vinyl, matte, gloss and clear films"
+    ],
+    [
+     "Installation",
+     "Istanbul: by our own team. Elsewhere: shipped in panels ready for your local installer"
+    ],
+    [
+     "Price",
+     "Quoted by size, material and installation conditions"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/printed-vinyl/",
+     "Printing vinyl yourself? See the instant price"
+    ]
+   ],
+   "cta": "Send the size, a photo of the surface and where it is; we prepare a numbered quote.",
+   "faq": [
+    [
+     "Which surfaces can be wrapped?",
+     "Smooth, clean surfaces such as doors, counters, lift cabins, glass and painted metal. Rough, damp or flaking surfaces do not hold vinyl well."
+    ],
+    [
+     "Do you wrap on site?",
+     "Yes, in Istanbul with our own team. For other places we ship the printed vinyl cut to size, ready for your local installer."
+    ]
+   ]
   },
   {
    "slug": "window-lettering",
@@ -227,12 +968,49 @@
    "tag": "Shop windows · Doors · Office glass",
    "h1": "Window lettering and glass door graphics",
    "lead": "Your brand name, logo, opening hours and campaign text cut from vinyl and applied to shop windows and glass doors.",
-   "bullets": ["Coloured, gold, silver and frosted-look films", "Cut in our Kadıköy workshop; installed on site in Istanbul", "Removal of old lettering and glass cleaning planned in", "Abroad: cut, weeded and taped, ready to apply"],
+   "bullets": [
+    "Coloured, gold, silver and frosted-look films",
+    "Cut in our Kadıköy workshop; installed on site in Istanbul",
+    "Removal of old lettering and glass cleaning planned in",
+    "Abroad: cut, weeded and taped, ready to apply"
+   ],
    "img": "/img/cam-yazisi-merhaba.webp",
    "img_alt": "Vinyl window lettering on a glass door",
-   "spec": [["Typical jobs", "Brand names, logos, opening hours, campaign text, glass manifestation"], ["Films", "Coloured, gold, silver and frosted-look vinyl"], ["Installation", "Istanbul: by our own team. Elsewhere: shipped with application tape, ready to apply"], ["Price", "Quoted by size and installation conditions"]],
-   "calc": [["/en/cut-vinyl-lettering/", "Applying it yourself? See the instant price"]],
-   "cta": "Send the glass size, the text or logo and a photo; we prepare a numbered quote."
+   "spec": [
+    [
+     "Typical jobs",
+     "Brand names, logos, opening hours, campaign text, glass manifestation"
+    ],
+    [
+     "Films",
+     "Coloured, gold, silver and frosted-look vinyl"
+    ],
+    [
+     "Installation",
+     "Istanbul: by our own team. Elsewhere: shipped with application tape, ready to apply"
+    ],
+    [
+     "Price",
+     "Quoted by size and installation conditions"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/cut-vinyl-lettering/",
+     "Applying it yourself? See the instant price"
+    ]
+   ],
+   "cta": "Send the glass size, the text or logo and a photo; we prepare a numbered quote.",
+   "faq": [
+    [
+     "How do I apply the letters?",
+     "They arrive aligned on application tape. Clean the glass, position the tape, rub the letters down and peel the tape off slowly."
+    ],
+    [
+     "Can you match our font and brand colour?",
+     "Yes. Send your logo as a vector file and the colour code; we pick the closest Oracal vinyl colour and show you a proof."
+    ]
+   ]
   },
   {
    "slug": "shop-window-graphics",
@@ -243,12 +1021,61 @@
    "tag": "Campaigns · Seasons · Openings",
    "h1": "Shop window graphics",
    "lead": "We dress your shop windows for campaigns, seasons and openings with printed vinyl, one way vision, cut lettering and frosted film.",
-   "bullets": ["Printed vinyl, one way vision, cut lettering and frosted film", "Installation in mall stores after closing time in Istanbul", "The same design in bulk for retail chains", "Measuring, artwork adaptation and installation from one team"],
+   "bullets": [
+    "Printed vinyl, one way vision, cut lettering and frosted film",
+    "Installation in mall stores after closing time in Istanbul",
+    "The same design in bulk for retail chains",
+    "Measuring, artwork adaptation and installation from one team"
+   ],
    "img": "/img/folyo-baski.webp",
    "img_alt": "Printed vinyl graphics on a shopfront",
-   "spec": [["Materials", "Printed vinyl, one way vision, cut vinyl lettering, frosted film"], ["Retail chains", "One design adapted to each window size and packed per store"], ["Installation", "Istanbul: by our own team, also at night in malls. Elsewhere: shipped with an installation plan"], ["Price", "Quoted by size, quantity and installation"]],
-   "calc": [["/en/one-way-vision/", "One way vision prices"], ["/en/printed-vinyl/", "Printed vinyl prices"]],
-   "cta": "Send window sizes, the number of stores and your artwork; we prepare a numbered quote."
+   "spec": [
+    [
+     "Materials",
+     "Printed vinyl, one way vision, cut vinyl lettering, frosted film"
+    ],
+    [
+     "Retail chains",
+     "One design adapted to each window size and packed per store"
+    ],
+    [
+     "Installation",
+     "Istanbul: by our own team, also at night in malls. Elsewhere: shipped with an installation plan"
+    ],
+    [
+     "Price",
+     "Quoted by size, quantity and installation"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/one-way-vision/",
+     "One way vision prices"
+    ],
+    [
+     "/en/printed-vinyl/",
+     "Printed vinyl prices"
+    ]
+   ],
+   "cta": "Send window sizes, the number of stores and your artwork; we prepare a numbered quote.",
+   "faq": [
+    [
+     "Which film should we choose for a shop window?",
+     "One way vision turns the whole window into a picture while you can still see out. Printed clear film suits logos and partial graphics. Cut lettering is best for opening hours and short texts."
+    ],
+    [
+     "Can you install on our shop window?",
+     "In Istanbul our own team measures and installs. For shops elsewhere we ship the film cut to size with an installation plan."
+    ],
+    [
+     "Can campaign graphics be removed later?",
+     "Yes. Campaign films peel off when warmed gently. If a film stays on for years, some adhesive may remain and can be cleaned off."
+    ],
+    [
+     "Can you supply several branches?",
+     "Yes. We print the same campaign for each window size and pack it separately, labelled by branch."
+    ]
+   ]
   },
   {
    "slug": "trade-show-printing",
@@ -259,12 +1086,61 @@
    "tag": "Stands · Panels · Roll-ups · Wayfinding",
    "h1": "Trade show and exhibition printing",
    "lead": "Everything your stand needs, from the back wall to roll-ups, wayfinding and counter wraps, produced on your exhibition schedule.",
-   "bullets": ["Stand back walls, foam boards, roll-ups, banners and vinyl wraps", "Wayfinding, welcome boards and die-cut figures", "Production planned around your show dates", "Delivery to Istanbul venues or shipping to shows abroad"],
+   "bullets": [
+    "Stand back walls, foam boards, roll-ups, banners and vinyl wraps",
+    "Wayfinding, welcome boards and die-cut figures",
+    "Production planned around your show dates",
+    "Delivery to Istanbul venues or shipping to shows abroad"
+   ],
    "img": "/img/fuar-milka-stand.webp",
    "img_alt": "Trade show stand graphics made for Milka",
-   "spec": [["Products", "Back walls, foam boards, roll-ups, banners, counter wraps, wayfinding, cut-out figures"], ["Planning", "Production scheduled backwards from your show date"], ["Delivery", "Istanbul venues: delivered by us. Shows abroad: shipped in time with export packing"], ["Price", "Quoted per stand; ready-made items have instant prices"]],
-   "calc": [["/en/roll-up-banners/", "Roll-up banners"], ["/en/foam-boards/", "Foam boards"]],
-   "cta": "Send the show name and dates, stand size and the list of prints; we prepare a numbered quote."
+   "spec": [
+    [
+     "Products",
+     "Back walls, foam boards, roll-ups, banners, counter wraps, wayfinding, cut-out figures"
+    ],
+    [
+     "Planning",
+     "Production scheduled backwards from your show date"
+    ],
+    [
+     "Delivery",
+     "Istanbul venues: delivered by us. Shows abroad: shipped in time with export packing"
+    ],
+    [
+     "Price",
+     "Quoted per stand; ready-made items have instant prices"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/roll-up-banners/",
+     "Roll-up banners"
+    ],
+    [
+     "/en/foam-boards/",
+     "Foam boards"
+    ]
+   ],
+   "cta": "Send the show name and dates, stand size and the list of prints; we prepare a numbered quote.",
+   "faq": [
+    [
+     "How early should we order?",
+     "At least a week before the show. Roll-ups, stickers and banners take 1–2 business days after approval; stand walls and wraps depend on size, so send the stand plan as early as you can."
+    ],
+    [
+     "Can you deliver to the venue in Istanbul?",
+     "Yes. In Istanbul our own team delivers, and sets up if you need it. Tell us the hall, stand number and build-up hours."
+    ],
+    [
+     "Can foam boards be sent to a show abroad?",
+     "No. Foam and rigid boards break easily in transit, so we do not ship them abroad. For shows abroad we print the same artwork on vinyl, banner or roll-up, which travel rolled."
+    ],
+    [
+     "Which files do you need?",
+     "One PDF per piece, at actual size or with the scale noted, in CMYK with text converted to outlines."
+    ]
+   ]
   },
   {
    "slug": "construction-hoardings",
@@ -275,13 +1151,71 @@
    "tag": "Construction · Project marketing",
    "h1": "Construction site hoarding banners",
    "lead": "We dress construction site hoardings with your project visuals and brand, turning the site perimeter into an advertising space.",
-   "bullets": ["400 g European cast PVC banner, mesh and vinyl", "Produced in aligned sections for long street fronts", "Measuring and installation in Istanbul", "Abroad: finished sections with eyelets, labelled in order"],
+   "bullets": [
+    "400 g European cast PVC banner, mesh and vinyl",
+    "Produced in aligned sections for long street fronts",
+    "Measuring and installation in Istanbul",
+    "Abroad: finished sections with eyelets, labelled in order"
+   ],
    "img": "/img/paravan-birgen-cadde.webp",
    "img_alt": "Construction site hoarding banner for Birgen İnşaat along a street",
-   "gallery": [["/img/paravan-ozakkaya-aksam.webp", "Özakkaya site hoarding at dusk"], ["/img/paravan-sevgili-genel.webp", "Sevgili Yapı construction hoarding"], ["/img/paravan-montaj-1.webp", "Installing hoarding banners"], ["/img/paravan-birgen-aksam.webp", "Birgen İnşaat hoarding in the evening"]],
-   "spec": [["Materials", "400 g European cast PVC banner, mesh banner for windy sites, vinyl on panels"], ["Long fronts", "Printed in aligned, numbered sections"], ["Installation", "Istanbul: measured and installed by our team"], ["Price", "Quoted by length, height and material"]],
-   "calc": [["/en/banners/", "PVC banner prices"], ["/en/mesh-banners/", "Mesh banner prices"]],
-   "cta": "Send the hoarding length and height, a photo of the site and your visuals; we prepare a numbered quote."
+   "gallery": [
+    [
+     "/img/paravan-ozakkaya-aksam.webp",
+     "Özakkaya site hoarding at dusk"
+    ],
+    [
+     "/img/paravan-sevgili-genel.webp",
+     "Sevgili Yapı construction hoarding"
+    ],
+    [
+     "/img/paravan-montaj-1.webp",
+     "Installing hoarding banners"
+    ],
+    [
+     "/img/paravan-birgen-aksam.webp",
+     "Birgen İnşaat hoarding in the evening"
+    ]
+   ],
+   "spec": [
+    [
+     "Materials",
+     "400 g European cast PVC banner, mesh banner for windy sites, vinyl on panels"
+    ],
+    [
+     "Long fronts",
+     "Printed in aligned, numbered sections"
+    ],
+    [
+     "Installation",
+     "Istanbul: measured and installed by our team"
+    ],
+    [
+     "Price",
+     "Quoted by length, height and material"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/banners/",
+     "PVC banner prices"
+    ],
+    [
+     "/en/mesh-banners/",
+     "Mesh banner prices"
+    ]
+   ],
+   "cta": "Send the hoarding length and height, a photo of the site and your visuals; we prepare a numbered quote.",
+   "faq": [
+    [
+     "Banner or mesh for a hoarding?",
+     "Use standard banner on solid panels, where images look fuller. Use mesh on open frames and scaffolding, because it lets the wind through."
+    ],
+    [
+     "How large can one piece be?",
+     "We print up to 160 cm wide and join panels for larger areas. Send the total length and height and we plan the joints."
+    ]
+   ]
   },
   {
    "slug": "standing-signs",
@@ -292,12 +1226,54 @@
    "tag": "Store entrances · Lobbies · Events",
    "h1": "Standing welcome boards and display signs",
    "lead": "Free-standing welcome boards and die-cut figures for store entrances, hotel lobbies and events.",
-   "bullets": ["Printed on foam board, straight or cut to shape", "Back stand so the board stands on its own", "Seasonal and campaign figures, including Christmas", "Shipped abroad flat-packed in crates"],
+   "bullets": [
+    "Printed on foam board, straight or cut to shape",
+    "Back stand so the board stands on its own",
+    "Seasonal and campaign figures, including Christmas",
+    "Collected from our Kadıköy workshop or delivered within Türkiye by freight"
+   ],
    "img": "/img/pano-houseofsilk.webp",
    "img_alt": "Standing welcome board made for House of Silk",
-   "spec": [["Material", "Printed foam board, straight edges or die-cut"], ["Stand", "Back stand included"], ["Uses", "Store entrances, hotel lobbies, events, weddings, launches"], ["Price", "Quoted by size and quantity; flat boards have instant prices"]],
-   "calc": [["/en/foam-boards/", "Price for flat foam boards"], ["/en/standing-cutouts/", "Die-cut figures"]],
-   "cta": "Send the size, quantity and your design; we prepare a numbered quote."
+   "spec": [
+    [
+     "Material",
+     "Printed foam board, straight edges or die-cut"
+    ],
+    [
+     "Stand",
+     "Back stand included"
+    ],
+    [
+     "Uses",
+     "Store entrances, hotel lobbies, events, weddings, launches"
+    ],
+    [
+     "Price",
+     "Quoted by size and quantity; flat boards have instant prices"
+    ]
+   ],
+   "calc": [
+    [
+     "/en/foam-boards/",
+     "Price for flat foam boards"
+    ],
+    [
+     "/en/standing-cutouts/",
+     "Die-cut figures"
+    ]
+   ],
+   "cta": "Send the size, quantity and your design; we prepare a numbered quote.",
+   "faq": [
+    [
+     "Can the panel be changed later?",
+     "Yes. Keep the stand and order a new printed panel in the same size for the next event."
+    ],
+    [
+     "Are standing signs shipped abroad?",
+     "No. Boards get damaged in transit, so they are collected from our Kadıköy workshop or delivered within Türkiye by freight. For events abroad, a roll-up banner is the easier choice."
+    ]
+   ],
+   "kargo": "Collected from our Kadıköy workshop or delivered within Türkiye by freight. Boards are not shipped abroad."
   },
   {
    "slug": "year-planner-2027",
@@ -308,13 +1284,397 @@
    "tag": "Seasonal product · Make 2027 yours",
    "h1": "2027 year planner poster",
    "lead": "A wall planner that shows the whole year at a glance and that you can write on with a pen. 12 colours; as a poster or framed.",
-   "bullets": ["Poster 70 × 100 cm or framed 61 × 91 cm", "12 colour options", "Hangs with poster putty without damaging the wall", "Bulk orders of 50+ with your company logo"],
+   "bullets": [
+    "Poster 70 × 100 cm or framed 61 × 91 cm",
+    "12 colour options",
+    "Hangs with poster putty without damaging the wall",
+    "Bulk orders of 50+ with your company logo"
+   ],
    "img": "/img/urun/hazir/2027-ajanda-takvim-3-1200.webp",
    "img_alt": "Framed 2027 year planner poster on a wall",
-   "gallery": [["/img/takvim-ahsap.webp", "2027 year planner on a wooden surface"], ["/img/takvim-isik.webp", "2027 year planner in natural light"]],
-   "spec": [["Poster", "70 × 100 cm · {{takvim}} ₺ (price for delivery abroad, shipping extra)"], ["Framed", "61 × 91 cm · {{takvim_cerceveli}} ₺ (price for delivery abroad, shipping extra)"], ["Colours", "12 colour options"], ["Bulk", "50 or more with your company logo: ask for a quote"], ["Shipping", "Posters in a hard tube, framed planners in protective packing; shipping quoted for your address"]],
-   "faq": [["Can you add our company logo?", "Yes, for orders of 50 or more. Send your logo and quantity for a quote."], ["Which colours are available?", "There are 12 colour options. Ask us on WhatsApp and we send the colour images."]],
+   "gallery": [
+    [
+     "/img/takvim-ahsap.webp",
+     "2027 year planner on a wooden surface"
+    ],
+    [
+     "/img/takvim-isik.webp",
+     "2027 year planner in natural light"
+    ]
+   ],
+   "spec": [
+    [
+     "Poster",
+     "70 × 100 cm · {{takvim}} ₺ (price for delivery abroad, shipping extra)"
+    ],
+    [
+     "Framed",
+     "61 × 91 cm · {{takvim_cerceveli}} ₺ (price for delivery abroad, shipping extra)"
+    ],
+    [
+     "Colours",
+     "12 colour options"
+    ],
+    [
+     "Bulk",
+     "50 or more with your company logo: ask for a quote"
+    ],
+    [
+     "Shipping",
+     "Posters in a hard tube, framed planners in protective packing; shipping quoted for your address"
+    ]
+   ],
+   "faq": [
+    [
+     "Can you add our company logo?",
+     "Yes, for orders of 50 or more. Send your logo and quantity for a quote."
+    ],
+    [
+     "Which colours are available?",
+     "There are 12 colour options. Ask us on WhatsApp and we send the colour images."
+    ]
+   ],
    "cta": "Write the size, colour and quantity; we confirm the price with shipping to your address."
+  },
+  {
+   "slug": "hotel-signs",
+   "tr": "/otel-tabelalari/",
+   "title": "Hotel Signs: Room Numbers & Wayfinding | IstanbulPrintLab",
+   "desc": "Hotel room numbers, suite door signs, floor and lift directories in brass, stainless steel and acrylic. Made as one set in Istanbul and shipped worldwide.",
+   "crumb": "Hotel signs",
+   "tag": "For hotels",
+   "h1": "Hotel signs",
+   "lead": "From room numbers and suite door signs to floor, lift and meeting room signs, we make every sign in your hotel as one matching set.",
+   "bullets": [
+    "Brass, stainless steel, acrylic and aluminium composite, made in our Kadıköy workshop",
+    "Every sign in your brand colours and typeface",
+    "Numbered quote and digital proof; production starts only after your approval",
+    "Labelled floor by floor for quick installation"
+   ],
+   "img": "/img/yon-kapi-numaralari.webp",
+   "img_alt": "Hotel room signs with raised gold numbers on black",
+   "gallery": [
+    [
+     "/img/pirinc-yonlendirme.webp",
+     "Brass-framed Meeting Room sign projecting from a wall"
+    ],
+    [
+     "/img/yon-boyden.webp",
+     "Suite door sign on a brass bracket, made for Boyden"
+    ],
+    [
+     "/img/yon-suit-panosu.webp",
+     "Suite directory with arrows on opal acrylic"
+    ],
+    [
+     "/img/yon-ferko.webp",
+     "Floor and entrance sign in stainless steel letters on marble"
+    ]
+   ],
+   "spec": [
+    [
+     "Products",
+     "Room numbers, suite and door signs, floor and lift directories, meeting room, spa, WC, parking and emergency exit signs"
+    ],
+    [
+     "Materials",
+     "Brass, stainless steel, acrylic, aluminium composite, rigid PVC"
+    ],
+    [
+     "Installation",
+     "In Istanbul by our own team; the fee is shown separately in the quote. Elsewhere we ship the labelled set with an installation plan"
+    ],
+    [
+     "Price",
+     "Quoted by size, quantity and material; quotes are valid for 7 days"
+    ]
+   ],
+   "faq": [
+    [
+     "Do you make all the signs of a hotel together?",
+     "Yes. Send the floor plans; we prepare a list of room, floor, lift, meeting room, WC, parking and exit signs and make them all in the same design."
+    ],
+    [
+     "Which materials do you recommend?",
+     "Brass or stainless steel suits lobbies and suite floors; acrylic or aluminium composite suits corridors and service areas. We choose together, to fit your style and budget."
+    ],
+    [
+     "Can you replace only a few signs during a renovation?",
+     "Yes. Send a photo and the measurements of the existing sign and we make a matching new one."
+    ],
+    [
+     "Do you ship hotel signs abroad?",
+     "Yes. Small metal and acrylic signs travel well. We pack them by floor and tell you the shipping cost before the parcel leaves."
+    ]
+   ],
+   "calc": [
+    [
+     "/en/wayfinding-signs/",
+     "Wayfinding signs for the whole building"
+    ],
+    [
+     "/en/brass-signs/",
+     "Brass signs and door plates"
+    ]
+   ],
+   "cta": "Send the sign list or floor plans and the country of the hotel; we reply with a numbered quote."
+  },
+  {
+   "slug": "printing-for-cafes",
+   "tr": "/kafe-ve-restoranlar-icin-baski/",
+   "title": "Café & Restaurant Signs and Menu Boards | IstanbulPrintLab",
+   "desc": "Illuminated signs, sidewalk signs, menu boards, table numbers, window lettering and product labels for cafés, restaurants and bakeries. Made in Istanbul, shipped worldwide.",
+   "crumb": "Café and restaurant signs",
+   "tag": "Café · Restaurant · Bakery",
+   "h1": "Signs and printing for cafés and restaurants",
+   "lead": "Everything from the shopfront to the table in one place: signs, sidewalk signs, menu boards, table numbers, window lettering and labels.",
+   "bullets": [
+    "See the price of ready-made products and order right away",
+    "Your logo, colours and typeface stay the same on every piece",
+    "Installation by our own team in Istanbul",
+    "Small signs and labels are shipped worldwide"
+   ],
+   "img": "/img/proje-antre.webp",
+   "img_alt": "Gold raised letters on the Antre Gourmet shopfront",
+   "gallery": [
+    [
+     "/img/proje-gelato-secrets.webp",
+     "Round double-sided sign at Gelato Secrets"
+    ],
+    [
+     "/img/is-menu-panosu-tekke-masa.webp?v=4f6075c1",
+     "Menu board on a table at Tekke restaurant"
+    ],
+    [
+     "/img/proje-le-petit.webp",
+     "Hanging sign made for Le Petit Café"
+    ],
+    [
+     "/img/proje-melez-isikli.webp",
+     "Laser-cut illuminated metal sign made for Melez Tea"
+    ]
+   ],
+   "spec": [
+    [
+     "Shopfront",
+     "<a href=\"/en/hanging-shop-sign/\">Hanging shop sign</a>, <a href=\"/en/round-illuminated-blade-sign-medium/\">Round illuminated blade sign</a>"
+    ],
+    [
+     "Sidewalk",
+     "<a href=\"/en/a-frame-sidewalk-sign/\">A-frame sidewalk sign</a>, <a href=\"/en/swing-sidewalk-sign/\">Swing sidewalk sign</a>, <a href=\"/en/standing-menu-stand/\">Standing menu stand</a>"
+    ],
+    [
+     "Menu",
+     "<a href=\"/en/hanging-menu-board/\">Hanging menu board</a>, <a href=\"/en/magnetic-rail-menu-board/\">Magnetic rail menu board</a>, <a href=\"/en/letter-board/\">Letter board</a>"
+    ],
+    [
+     "Table and counter",
+     "<a href=\"/en/table-number-set/\">Table number set — 20 pieces</a>, <a href=\"/en/table-talker-tents/\">Table talker tents — set of 6</a>, <a href=\"/en/pricing-sign-set/\">Magnetic pricing signs — set of 20</a>"
+    ],
+    [
+     "Window and door",
+     "<a href=\"/en/opening-hours-sign/\">Opening hours sign</a>, <a href=\"/en/open-closed-sign/\">Sliding open / closed sign</a>, <a href=\"/en/window-lettering/\">Window lettering and glass door graphics</a>"
+    ],
+    [
+     "Packaging",
+     "<a href=\"/en/logo-stickers/\">Custom logo stickers</a>, <a href=\"/en/roll-labels/\">Custom roll labels</a>, <a href=\"/en/clear-stickers/\">Clear stickers and transparent labels</a>"
+    ]
+   ],
+   "cta": "Send a photo of your place and the list of what you need; we prepare one numbered quote.",
+   "faq": [
+    [
+     "I am opening a new café. Where should I start?",
+     "Start with the shopfront sign, a sidewalk sign and a menu board. Table numbers, window lettering and labels can follow. Send a photo of the place and we write the list together."
+    ],
+    [
+     "My menu changes often. What should I choose?",
+     "Choose a board with changeable letters, such as the letter board or the magnetic rail menu board. When a price changes you do not need a new print."
+    ],
+    [
+     "Can a printed menu on the table be wiped clean?",
+     "Yes. Laminated prints on foam board or rigid PVC can be wiped with a damp cloth. They should not be left standing in water."
+    ],
+    [
+     "Do you ship café signs abroad?",
+     "Yes. Ready-made signs, letters, labels and table numbers are shipped worldwide. Foam and rigid PVC boards are not, because they break in transit."
+    ]
+   ]
+  },
+  {
+   "slug": "our-work",
+   "tr": "/galeri/",
+   "title": "Our Work: Signs, Banners & Window Graphics | IstanbulPrintLab",
+   "desc": "Photos of signs, banners, window graphics and wayfinding made by IstanbulPrintLab in Istanbul for shops, restaurants, offices, malls, clinics and construction sites.",
+   "crumb": "Our work",
+   "tag": "Made in Istanbul",
+   "h1": "Our work and clients",
+   "lead": "A selection of jobs made in our Kadıköy workshop: shopfront signs, building wraps, construction hoardings, wayfinding and printed boards.",
+   "bullets": [
+    "Signs and raised letters for shops and restaurants",
+    "Window film, one way vision and mesh on buildings",
+    "Banners and hoardings for construction sites",
+    "Brass and wayfinding signs for offices and suites"
+   ],
+   "img": "/img/antre-koklu-peynir.webp",
+   "img_alt": "Gold metal letters under the window of Antre Gourmet",
+   "gallery": [
+    [
+     "/img/istanbulprintlab-otorey-fener-tabela-sira.webp",
+     "Row of double-sided lantern signs made for Otorey"
+    ],
+    [
+     "/img/is-branda-viaport-otopark.webp?v=2cd78a5d",
+     "Printed banner along a car park wall at Viaport Venezia"
+    ],
+    [
+     "/img/is-owv-hospitadent.webp",
+     "One way vision on the glass front of Hospitadent"
+    ],
+    [
+     "/img/is-isikli-tabela-tekke.webp",
+     "Laser-cut illuminated metal sign at Tekke restaurant"
+    ],
+    [
+     "/img/istanbulprintlab-ozakkaya-isikli-santiye-paravani.webp",
+     "Illuminated letters on the Özakkaya construction hoarding"
+    ],
+    [
+     "/img/proje-lex-nova-on.webp",
+     "Box letters and logo on the front of Lex Nova law office"
+    ],
+    [
+     "/img/proje-milka-kart.webp?v=6eb099aa",
+     "Milka stand with illuminated letters inside a supermarket"
+    ],
+    [
+     "/img/proje-bee-kart.webp",
+     "Metal letters and bee figure made for Bee café"
+    ],
+    [
+     "/img/is-mesh-turk-telekom-kare.webp",
+     "Mesh banner around two sides of a Türk Telekom building"
+    ],
+    [
+     "/img/proje-daniel-wellington-kart.webp",
+     "Suite door sign on brass arms made for Daniel Wellington"
+    ]
+   ],
+   "sections": [
+    {
+     "id": "projects",
+     "h2": "Selected projects",
+     "p": "What we made and where it is used.",
+     "items": [
+      [
+       "Antre Gourmet",
+       "Gold raised letters and emblem on a navy wooden shopfront. <a href=\"/en/projects/antre-gourmet/\">Read the case study</a>"
+      ],
+      [
+       "Otorey",
+       "86 double-sided square lantern signs, made in Istanbul in 32 working days and installed in Ankara in 4. They also light the walkway at night."
+      ],
+      [
+       "Viaport Venezia",
+       "Printed banner running along the car park wall of a shopping mall."
+      ],
+      [
+       "Hospitadent",
+       "One way vision film on the glass front of a dental clinic building."
+      ],
+      [
+       "Tekke Restoran",
+       "Laser-cut illuminated metal sign and menu boards on 10 mm rigid PVC."
+      ],
+      [
+       "Lex Nova Hukuk",
+       "Blue box letters and logo on the building front of a law office."
+      ],
+      [
+       "Milka",
+       "Brand stand with illuminated letters inside a supermarket."
+      ],
+      [
+       "Bee",
+       "Custom metal letters and a bee figure for a café."
+      ],
+      [
+       "Birgen İnşaat",
+       "Illuminated raised letters and banners around the construction site."
+      ],
+      [
+       "Özakkaya",
+       "Construction hoarding with a printed banner and illuminated box letters about 4 metres wide on Bağdat Avenue."
+      ],
+      [
+       "Ray Mimarlık",
+       "Printed hoardings for three construction sites in Kadıköy and Üsküdar, one of them with illuminated box letters."
+      ],
+      [
+       "Midpoint",
+       "Raised letter sign on a stone wall for a restaurant."
+      ],
+      [
+       "Türk Telekom",
+       "Mesh banner covering two sides of an office building."
+      ],
+      [
+       "Melez Tea",
+       "Round illuminated sign in laser-cut metal for a tea house."
+      ],
+      [
+       "Daniel Wellington",
+       "Suite door sign hanging on brass arms in an office."
+      ]
+     ]
+    },
+    {
+     "id": "services",
+     "h2": "Order similar work",
+     "p": "Choose the type of work to see details and prices.",
+     "items": [
+      [
+       "Signs",
+       "<a href=\"/en/wayfinding-signs/\">Wayfinding signs</a>"
+      ],
+      [
+       "Brass",
+       "<a href=\"/en/brass-signs/\">Brass signs</a>"
+      ],
+      [
+       "Shop windows",
+       "<a href=\"/en/shop-window-graphics/\">Shop window graphics</a>"
+      ],
+      [
+       "Buildings",
+       "<a href=\"/en/one-way-vision/\">One way vision</a>"
+      ],
+      [
+       "Construction sites",
+       "<a href=\"/en/construction-hoardings/\">Construction hoardings</a>"
+      ],
+      [
+       "Hotels",
+       "<a href=\"/en/hotel-signs/\">Hotel signs</a>"
+      ]
+     ]
+    },
+    {
+     "id": "clients",
+     "h2": "Some of our clients",
+     "p": "Özakkaya · Birgen İnşaat · Ray Mimarlık · Antre Gourmet · Otorey · Olivium AVM · Baydöner · Sevgili Yapı · Hugo Boss · Milka · Olips · Jelibon · Filli Boya · House of Silk · Ferko · Lidyana · Daniel Wellington · Boyden · Biekspert · Viaport Venezia · Türk Telekom · Vodafone · Hospitadent · Doğa Koleji · Mango · Pegasus · Samsung · LC Waikiki · Bridgestone · Midpoint · Medicana · Optimum Outlet · Turkishwin · Vakko · The Row · Gelato Secrets · Franklin Templeton",
+     "items": []
+    }
+   ],
+   "faq": [
+    [
+     "Did you make all the work in these photos?",
+     "Yes. The photos show jobs made by our team in Istanbul."
+    ],
+    [
+     "Can you make something similar for us abroad?",
+     "Yes, if it can be shipped: metal and acrylic signs, letters, vinyl, banners and mesh. Send a photo, the size and your country and we prepare a numbered quote."
+    ]
+   ]
   }
  ]
 }

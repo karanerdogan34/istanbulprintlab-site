@@ -4,6 +4,33 @@
   var tl = function (k, p) { return (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (p === 'USD' ? 'USD' : p === 'EUR' ? 'EUR' : 'TL'); };
   var DURUM = { basarili: 'ÖDENDİ', mukerrer: 'MÜKERRER ÖDEME — iade gerekebilir', inceleme: 'ÖDEME ALINDI — İNCELEYİN', basarisiz: 'Başarısız', baslatildi: 'Ödeme sayfası açıldı (sonuç yok)' };
   function el(etiket, metin, stil) { var e = document.createElement(etiket); if (metin != null) e.textContent = metin; if (stil) e.style.cssText = stil; return e; }
+  // Test ödemesini kalıcı silme: iki adımlıdır (önce sorar, sonra siler). Gerçek ödemede düğme çıkmaz; sunucu da reddeder.
+  function silDugmesi(L, yazi, soru) {
+    var kap = el('div', null, 'margin:8px 0'), st = 'padding:8px 12px;border-radius:999px;font-size:14px;cursor:pointer;margin:0 8px 0 0;', b = el('button', yazi, st + 'border:1px solid #B61D0F;background:#fff;color:#B61D0F');
+    b.type = 'button';
+    b.onclick = function () {
+      kap.textContent = '';
+      kap.appendChild(el('div', soru + ' Geri alınamaz.', 'font-size:14px;margin:0 0 6px'));
+      var e = el('button', 'Evet, kalıcı sil', st + 'border:1px solid #B61D0F;background:#B61D0F;color:#fff'), v = el('button', 'Vazgeç', st + 'border:1px solid #3E5843;background:#fff;color:#3E5843');
+      e.type = v.type = 'button'; v.onclick = function () { kap.textContent = ''; kap.appendChild(b); };
+      e.onclick = function () {
+        e.disabled = v.disabled = true; e.textContent = 'Siliniyor…';
+        var P = L.slice(0, 50).map(function (d) { return d.oid; });
+        fetch('/.netlify/functions/odeme-sil', { method: 'POST', credentials: 'same-origin', headers: { 'x-yonetim': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ oidler: P, onay: P.length }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j.silinen) throw new Error(j.message || 'Silinemedi.');
+            V = V.filter(function (d) { return j.silinen.indexOf(d.oid) < 0; }); ciz();
+            var t = j.silinen.length ? j.silinen.length + ' test ödemesi kalıcı olarak silindi.' : '';
+            if (j.silinmeyen.length) t += ' ' + j.silinmeyen.length + ' kayıt silinmedi: ' + j.silinmeyen[0].neden + '.';
+            m.textContent = t.trim() + ' ' + m.textContent;
+          })
+          .catch(function (x) { kap.textContent = ''; kap.appendChild(el('div', x.message, 'color:#B61D0F;font-size:14px;margin:0 0 6px')); kap.appendChild(b); });
+      };
+      kap.appendChild(e); kap.appendChild(v);
+    };
+    kap.appendChild(b); return kap;
+  }
   function ciz() {
     var sadece = document.getElementById('sadeceOdenen').checked, testGizle = document.getElementById('testGizle').checked;
     var L = V.filter(function (d) { return (!sadece || d.durum === 'basarili' || d.durum === 'mukerrer' || d.durum === 'inceleme') && (!testGizle || !d.test); });
@@ -21,6 +48,8 @@
       if (K.sorgu && K.sorgu.bildirilmedi) uy.push('PayTR\'ın başarılı gördüğü ama siteye ulaşmayan ' + K.sorgu.bildirilmedi + ' ödeme var — aşağıdaki kayıtlara bakın.');
     }
     uy.forEach(function (t) { liste.appendChild(el('div', 'UYARI: ' + t, 'border:1px solid #B61D0F;color:#B61D0F;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:13px;font-weight:600;background:#FBE9E7')); });
+    var T = testGizle ? [] : V.filter(function (d) { return d.test; }).slice(0, 50); // tek seferde en fazla 50
+    if (T.length > 1) liste.appendChild(silDugmesi(T, 'Test ödemelerini sil (' + T.length + ')', T.length + ' test ödemesi kalıcı olarak silinsin mi? Gerçek ödemelere dokunulmaz.'));
     L.forEach(function (d) {
       var k = el('div', null, 'border:1px solid #CED2C8;border-radius:12px;padding:12px 14px;margin:0 0 10px;background:#fff');
       var ok = d.durum === 'basarili', uyari = d.durum === 'mukerrer' || d.durum === 'inceleme';
@@ -39,6 +68,7 @@
       if (d.sorguUyari) k.appendChild(el('div', 'DİKKAT: ' + d.sorguUyari, 'font-size:13px;color:#B61D0F'));
       if (d.sonuc && d.sonuc.kaynak === 'durum-sorgu') k.appendChild(el('div', 'Not: Bu sonuç PayTR bildirimi yerine durum sorgusuyla alındı.', 'font-size:12px;color:#6F8572'));
       if (d.durum === 'basarisiz' && d.sonuc) k.appendChild(el('div', 'Sebep: ' + (d.sonuc.mesaj || d.sonuc.kod || '-'), 'font-size:13px;color:#6F8572'));
+      if (d.test) k.appendChild(silDugmesi([d], 'Test kaydını sil', d.siparisNo + ' (' + (mu.ad || '-') + ') test ödemesi kalıcı olarak silinsin mi?'));
       liste.appendChild(k);
     });
   }

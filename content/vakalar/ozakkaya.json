@@ -1,0 +1,72 @@
+{
+  "slug": "ozakkaya",
+  "seo_baslik": "Özakkaya Işıklı Şantiye Paravanı, Kadıköy | IstanbulPrintLab",
+  "seo_aciklama": "Özakkaya'nın Bağdat Caddesi şantiyesi için branda baskılı paravan ve 4 metrelik ışıklı kutu harf: malzeme, ölçü, montaj süresi ve gerçek fotoğraflar.",
+  "firma": "Özakkaya",
+  "etiket": "İnşaat · Işıklı paravan",
+  "baslik": "Özakkaya: ışıklı harfli şantiye paravanı",
+  "kapak": "/img/istanbulprintlab-ozakkaya-isikli-santiye-paravani.webp",
+  "kapak_aciklama": "Özakkaya şantiye paravanında ışıklı kutu harfler, akşam",
+  "ihtiyac": "Bağdat Caddesi'ndeki şantiyenin önünden akşam geçenlerin de firmanın adını görmesi ve satış bilgisine kolayca ulaşması.",
+  "zorluk": "Zemin koyu, paravan da köşede kırılıyor. Yazının hem gündüz hem gece, iki yönden de okunması gerekiyordu.",
+  "cozum": [
+    "Paravan boyunca koyu zeminli [branda baskı](/branda-baski/)",
+    "Brandanın üstüne yaklaşık 4 metre genişliğinde ışıklı kutu harf",
+    "Yüzü beyaz yanan, kenarlarından sıcak tonda ışık veren harfler",
+    "Kompozit levha kaplama ve ruhsat panelleri",
+    "Web adresi, telefon ve QR kod aynı yüzeyde",
+    "Köşenin iki tarafında da görünen yerleşim"
+  ],
+  "bilgiler": [
+    {
+      "ad": "Müşteri",
+      "deger": "Özakkaya"
+    },
+    {
+      "ad": "Sektör",
+      "deger": "İnşaat"
+    },
+    {
+      "ad": "Yer",
+      "deger": "Bağdat Caddesi, Kadıköy"
+    },
+    {
+      "ad": "Uygulama",
+      "deger": "Şantiye paravanı ve ışıklı kutu harf"
+    },
+    {
+      "ad": "Malzeme",
+      "deger": "Branda baskı, ışıklı kutu harf, kompozit levha"
+    },
+    {
+      "ad": "Yazı genişliği",
+      "deger": "Yaklaşık 4 metre"
+    },
+    {
+      "ad": "Montaj",
+      "deger": "2–5 iş günü"
+    },
+    {
+      "ad": "Yıl",
+      "deger": "2025"
+    }
+  ],
+  "kareler": [
+    {
+      "gorsel": "/img/istanbulprintlab-ozakkaya-isikli-harf-uretim.webp",
+      "aciklama": "Özakkaya ışıklı harfleri atölyede, montajdan önce"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-ozakkaya-isikli-harf-yakin.webp",
+      "aciklama": "Işıklı kutu harfin yakından görünüşü"
+    },
+    {
+      "gorsel": "/img/paravan-ozakkaya-yakin.webp",
+      "aciklama": "Özakkaya harfleri paravanın üzerinde, gündüz"
+    },
+    {
+      "gorsel": "/img/istanbulprintlab-ozakkaya-paravan-montaj.webp",
+      "aciklama": "Özakkaya paravanı, Bağdat Caddesi"
+    }
+  ]
+}

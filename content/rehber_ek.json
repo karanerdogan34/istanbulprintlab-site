@@ -1,0 +1,416 @@
+{
+ "_aciklama": "Elle yazılmış kısa rehberlere eklenen karşılaştırma tablosu ve soru-cevaplar (2 Ocak 2027, görünürlük listesi madde 7).",
+ "rehberler": {
+  "ofis-cam-filmi-fiyati": {
+   "tablo": {
+    "baslik": "Film türü ve işçilik",
+    "ust": [
+     "Film",
+     "Ne zaman seçilir",
+     "İşçilik"
+    ],
+    "satir": [
+     [
+      "Tam kumlama",
+      "Camın tamamı buzlu görünsün",
+      "En basit iş; düz film kesilip uygulanır"
+     ],
+     [
+      "Şerit kumlama",
+      "Yalnız göz hizası kapansın",
+      "Daha az film gider, hizalama dikkat ister"
+     ],
+     [
+      "Logolu kesim kumlama",
+      "Logo ya da desen görünsün",
+      "Kesim ve ayıklama işçiliği eklenir"
+     ],
+     [
+      "Şeffaf folyoya renkli baskı",
+      "Camda renkli tasarım olsun",
+      "Baskı ve tasarım hazırlığı eklenir"
+     ]
+    ]
+   },
+   "sss": [
+    {
+     "soru": "Teklif için hangi bilgileri göndereyim?",
+     "cevap": "Camların eni ve boyu, kaç adet olduğu, hangi katta olduğu ve ilçe yeterlidir. Bir fotoğraf eklerseniz teklif daha hızlı hazırlanır."
+    },
+    {
+     "soru": "Yalnız film alıp kendim yapıştırabilir miyim?",
+     "cevap": "Evet. Filmi camınızın ölçüsünde kesip gönderiyoruz. [Nasıl yapıştırılır?](/rehber/cam-filmi-nasil-yapistirilir-nasil-sokulur/)"
+    },
+    {
+     "soru": "Mesai dışında montaj yapılıyor mu?",
+     "cevap": "İstanbul içinde akşam ya da hafta sonu çalışma gerekiyorsa teklif isterken yazın; takvimi ve ücreti teklifte belirtiriz."
+    },
+    {
+     "soru": "Kiralık ofiste uygulanır mı?",
+     "cevap": "Evet. Film ısıtılarak sökülür. Uzun süre kalan filmde yapışkan izi olabilir; bu iz temizlenir."
+    }
+   ]
+  },
+  "sticker-olcu-ve-kesim-payi": {
+   "tablo": {
+    "baslik": "Örnek ölçüler",
+    "ust": [
+     "Sticker ölçüsü",
+     "Taşma payıyla dosya ölçüsü",
+     "Yazının duracağı alan"
+    ],
+    "satir": [
+     [
+      "4 × 4 cm",
+      "4,6 × 4,6 cm",
+      "3,4 × 3,4 cm"
+     ],
+     [
+      "5 × 5 cm",
+      "5,6 × 5,6 cm",
+      "4,4 × 4,4 cm"
+     ],
+     [
+      "8 × 5 cm",
+      "8,6 × 5,6 cm",
+      "7,4 × 4,4 cm"
+     ],
+     [
+      "10 × 10 cm",
+      "10,6 × 10,6 cm",
+      "9,4 × 9,4 cm"
+     ]
+    ],
+    "not": "Tabloda her kenarda 3 mm taşma payı ve 3 mm güvenli alan bırakılmıştır."
+   },
+   "sss": [
+    {
+     "soru": "En küçük sticker ölçüsü nedir?",
+     "cevap": "Sitedeki hesaplayıcıda her sticker en az 4 cm olabilir. Daha küçüğü için bize yazın."
+    },
+    {
+     "soru": "En büyük sticker ne kadar olur?",
+     "cevap": "Genişlik en fazla 150 cm olabilir. Daha geniş yüzeylerde [folyo baskı](/folyo-baski/) uygundur."
+    },
+    {
+     "soru": "Kesim çizgim yok, ne yapmalıyım?",
+     "cevap": "Logonuzu gönderin. Kesim çizgisini biz hazırlar, üretimden önce onayınıza sunarız."
+    },
+    {
+     "soru": "Farklı ölçüleri aynı siparişte verebilir miyim?",
+     "cevap": "Evet. Dosyaları ayrı ayrı yükleyin, adetlerini sipariş notuna yazın."
+    }
+   ]
+  },
+  "fuar-ve-etkinlik-baski-listesi": {
+   "tablo": {
+    "baslik": "Baskılar ve gönderim",
+    "ust": [
+     "Baskı",
+     "Ne işe yarar",
+     "Gönderim"
+    ],
+    "satir": [
+     [
+      "Roll-up, 85 × 200 cm",
+      "Stant girişi ve sunum yanı",
+      "Kargoyla gider; taşıma çantası dahildir"
+     ],
+     [
+      "Fotoblok ve foreks pano",
+      "Stant duvarı, ürün tanıtımı",
+      "Kargoyla gitmez; atölyeden teslim ya da nakliye"
+     ],
+     [
+      "Sticker ve etiket",
+      "Ürün, kutu ve hediye paketi",
+      "Kargoyla gider"
+     ],
+     [
+      "Afiş ve branda",
+      "Etkinlik alanı ve yönlendirme",
+      "Kargoyla gider, rulo halinde"
+     ]
+    ]
+   },
+   "sss": [
+    {
+     "soru": "Fuardan kaç gün önce sipariş vermeliyim?",
+     "cevap": "Standart işler dosya ve ödeme onayından sonra 1–2 iş gününde hazır olur. Kargo süresini ve olası düzeltmeleri düşünerek en az bir hafta önce yazın."
+    },
+    {
+     "soru": "Roll-up dosyasını hazırlarken neye dikkat edeyim?",
+     "cevap": "Dosyayı 85 × 200 cm hazırlayın. Alttaki yaklaşık 10 cm mekanizmanın içinde kalır; oraya yazı koymayın."
+    },
+    {
+     "soru": "Fotoblok panoyu başka şehirdeki fuara gönderir misiniz?",
+     "cevap": "Levhalar kargoda zarar gördüğü için nakliye ile gönderebiliriz; ücretini önceden bildiririz. İsterseniz aynı tasarımı roll-up ya da branda olarak basarız."
+    },
+    {
+     "soru": "En büyük tek parça pano kaç cm?",
+     "cevap": "150 × 300 cm. Daha büyük stant duvarlarını birleşim yerleri düzgün duracak şekilde parçalı üretiyoruz."
+    }
+   ]
+  },
+  "branda-mi-mesh-mi": {
+   "tablo": {
+    "baslik": "Branda ve mesh karşılaştırması",
+    "ust": [
+     "Özellik",
+     "Branda",
+     "Mesh branda"
+    ],
+    "satir": [
+     [
+      "Yüzey",
+      "Kapalı",
+      "Küçük delikli"
+     ],
+     [
+      "Rüzgâr",
+      "Rüzgârı tutar",
+      "Rüzgârı geçirir"
+     ],
+     [
+      "Görünüm",
+      "Renkler daha dolgun",
+      "Uzaktan bütün görünür, yakından delikler seçilir"
+     ],
+     [
+      "En uygun yer",
+      "Mağaza önü, duvar, kapalı şantiye paneli",
+      "Yüksek cephe, iskele, açık çerçeve"
+     ],
+     [
+      "Dış mekân dayanımı",
+      "Koşullara bağlı olarak 3 yıl",
+      "Koşullara bağlı olarak 3 yıl"
+     ]
+    ]
+   },
+   "sss": [
+    {
+     "soru": "Mesh brandada yazılar okunur mu?",
+     "cevap": "Evet. Mesh uzaktan bakılan işler içindir; birkaç metreden sonra delikler seçilmez, görsel bütün görünür."
+    },
+    {
+     "soru": "Kuşgözü fiyata dahil mi?",
+     "cevap": "Hayır. Kuşgözünü sipariş sayfasında seçersiniz, fiyatı hemen görünür. Kenar dikişi ve kenar katlama teklifle fiyatlandırılır."
+    },
+    {
+     "soru": "160 cm'den geniş branda yapılır mı?",
+     "cevap": "Tek parçada bir kenar en fazla 160 cm olur, diğer kenar 49 metreye kadar uzar. Daha geniş işlerde parçalar birleştirilir; ölçünüzü yazın, teklif hazırlayalım."
+    },
+    {
+     "soru": "Arkası beyaz mı, arkası siyah mı seçmeliyim?",
+     "cevap": "Arkadan ışık ya da güneş alıyorsa arkası siyah branda seçin; ışığı daha az geçirir. Duvara asılacaksa arkası beyaz yeterlidir."
+    }
+   ]
+  },
+  "fotoblok-foreks-baski": {
+   "tablo": {
+    "baslik": "Kalınlık seçimi",
+    "ust": [
+     "Kalınlık",
+     "Kullanım yeri"
+    ],
+    "satir": [
+     [
+      "3 mm",
+      "Duvara yapışacak küçük ve orta boy pano"
+     ],
+     [
+      "5 mm",
+      "Menü, yönlendirme, tanıtım ve fotoğraf panosu"
+     ],
+     [
+      "8 mm",
+      "Büyük pano"
+     ],
+     [
+      "10 mm",
+      "Büyük pano ve ayakta duran figür"
+     ]
+    ],
+    "not": "Ayrıntılar için [kalınlık rehberine](/rehber/fotoblok-foreks-kac-mm-olmali/) bakın."
+   },
+   "sss": [
+    {
+     "soru": "Foreks ile fotoblok aynı şey mi?",
+     "cevap": "Günlük dilde ikisi de pano baskısı için kullanılır, ama malzemeleri farklıdır: foreks sert PVC köpük, fotoblok hafif köpük dolgulu levhadır. Kullanım yerini ve ölçüyü yazın, uygun olanı birlikte seçelim."
+    },
+    {
+     "soru": "Fotoblok kargoyla gönderilir mi?",
+     "cevap": "Hayır. Levhalar kargoda zarar görür. Kadıköy'deki atölyemizden teslim alabilir ya da nakliye isteyebilirsiniz; ücretini önceden bildiririz."
+    },
+    {
+     "soru": "Dışarıda kullanılır mı?",
+     "cevap": "Fotoblok iç mekân içindir. Dışarıda branda, folyo ya da dayanıklı levha öneririz."
+    },
+    {
+     "soru": "Islak bezle silinir mi?",
+     "cevap": "Laminasyonlu baskı nemli bezle silinir. Laminasyonsuz panoyu kuru bezle silin."
+    },
+    {
+     "soru": "Duvara nasıl asılır?",
+     "cevap": "Küçük ve hafif panolar çift taraflı bantla yapışır. Büyük panolarda askı ya da vida gerekir; asacağınız yeri yazın, uygun yöntemi söyleyelim."
+    }
+   ]
+  },
+  "sticker-mi-folyo-baski-mi": {
+   "tablo": {
+    "baslik": "Yan yana karşılaştırma",
+    "ust": [
+     "Özellik",
+     "Sticker",
+     "Folyo baskı"
+    ],
+    "satir": [
+     [
+      "Kesim",
+      "Şeklinden kesilir",
+      "Düz teslim edilir"
+     ],
+     [
+      "En uygun iş",
+      "Logo, ürün etiketi, kutu, laptop",
+      "Vitrin, duvar, kapı, dolap"
+     ],
+     [
+      "Ölçü",
+      "En az 4 cm, en fazla 150 cm genişlik",
+      "Bir kenar en fazla 150 cm, diğer kenar 49 metreye kadar"
+     ],
+     [
+      "Teslim şekli",
+      "Tabaka ya da rulo",
+      "Rulo"
+     ]
+    ]
+   },
+   "sss": [
+    {
+     "soru": "Dış mekânda kaç yıl dayanır?",
+     "cevap": "Laminasyonlu baskı, Oracal verilerine göre dış mekânda 5 yıl dayanır. Güneş, yüzey ve temizlik bu süreyi değiştirir."
+    },
+    {
+     "soru": "Araca hangisi yapıştırılır?",
+     "cevap": "Küçük logo için sticker, kapı ya da cam kaplamak için folyo baskı seçin. Yüzey temiz ve kuru olmalıdır."
+    },
+    {
+     "soru": "Mat mı parlak mı seçmeliyim?",
+     "cevap": "Parlak folyo renkleri canlı gösterir. Mat folyo ışığı yansıtmaz; ışıklı yerlerde daha rahat okunur."
+    },
+    {
+     "soru": "İkisi aynı siparişte olur mu?",
+     "cevap": "Evet. Ürünleri ayrı ayrı sepete ekleyip tek seferde ödeyebilirsiniz."
+    }
+   ]
+  },
+  "baski-dosyasi-hazirlama": {
+   "tablo": {
+    "baslik": "Ölçüye göre en az piksel",
+    "ust": [
+     "Baskı ölçüsü",
+     "150 dpi için",
+     "300 dpi için"
+    ],
+    "satir": [
+     [
+      "5 × 5 cm",
+      "295 × 295 piksel",
+      "591 × 591 piksel"
+     ],
+     [
+      "10 × 10 cm",
+      "591 × 591 piksel",
+      "1181 × 1181 piksel"
+     ],
+     [
+      "A4 (21 × 29,7 cm)",
+      "1240 × 1754 piksel",
+      "2480 × 3508 piksel"
+     ],
+     [
+      "50 × 70 cm",
+      "2953 × 4134 piksel",
+      "5906 × 8268 piksel"
+     ]
+    ]
+   },
+   "sss": [
+    {
+     "soru": "Canva'dan dosya gönderebilir miyim?",
+     "cevap": "Evet. Tasarımı gerçek ölçüsünde açın ve \"PDF Baskı\" seçeneğiyle indirin; taşma payını da işaretleyin."
+    },
+    {
+     "soru": "WhatsApp'tan gönderilen logo baskıya uygun mu?",
+     "cevap": "WhatsApp fotoğrafları küçültür. Logoyu fotoğraf olarak değil, belge olarak gönderin."
+    },
+    {
+     "soru": "Ekrandaki renk neden baskıda farklı çıkıyor?",
+     "cevap": "Ekran ışıkla (RGB), baskı mürekkeple (CMYK) renk üretir. Çok parlak mavi, yeşil ve turuncu baskıda daha sakin görünür."
+    },
+    {
+     "soru": "Dosyam yanlışsa ne olur?",
+     "cevap": "Üretimden önce kontrol ederiz. Sorun varsa size haber verir, onayınız olmadan baskıya başlamayız."
+    }
+   ]
+  },
+  "cam-filmi-secimi": {
+   "tablo": {
+    "baslik": "Kısa karşılaştırma",
+    "ust": [
+     "Film",
+     "İçerisi görünür mü?",
+     "Işık geçer mi?"
+    ],
+    "satir": [
+     [
+      "Tam kumlama",
+      "Hayır",
+      "Evet"
+     ],
+     [
+      "Şerit kumlama",
+      "Göz hizasında hayır",
+      "Evet"
+     ],
+     [
+      "Logolu kesim kumlama",
+      "Logo boşluklarından az görünür",
+      "Evet"
+     ],
+     [
+      "Şeffaf folyoya baskı",
+      "Evet, baskısız yerlerden",
+      "Evet"
+     ],
+     [
+      "One way vision",
+      "Gündüz dışarıdan görünmez, gece görünebilir",
+      "Evet, azalarak"
+     ]
+    ]
+   },
+   "sss": [
+    {
+     "soru": "Dışarıyı göreyim ama içerisi görünmesin, hangisi?",
+     "cevap": "Gündüz bunu one way vision sağlar. Gece içeride ışık yanınca dışarıdan içerisi görünebilir. Gece gündüz gizlilik için kumlama seçin."
+    },
+    {
+     "soru": "Kumlama odayı karartır mı?",
+     "cevap": "Hayır. Işığı geçirir, yalnız görüntüyü engeller."
+    },
+    {
+     "soru": "Banyo camına uygulanır mı?",
+     "cevap": "Evet. Cam temiz ve kuru olmalıdır. Kumlama folyo neme dayanır."
+    },
+    {
+     "soru": "Filmi kendim yapıştırabilir miyim?",
+     "cevap": "Küçük camlarda evet. [Uygulama rehberimiz](/rehber/cam-filmi-nasil-yapistirilir-nasil-sokulur/) adım adım anlatır. Büyük camlarda montaj öneririz."
+    }
+   ]
+  }
+ }
+}

@@ -296,7 +296,7 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
       if (SEPET) { canli(); var hk = document.documentElement.classList; if (!btn.disabled) hk.remove('eksik-goster'); hk.toggle('not-goster', !btn.disabled && !od); hk.toggle('ozet-teklif', !!window.IPLSonTutar && window.IPLSonTutar.durum === 'teklif'); } }
   };
   // Seçilen ölçü ve adedin fiyatı düğmenin üstünde yazar (ayrı özet kutusu yok)
-  function sepetYazi() { var r = window.IPLSonTutar; return 'Sepete ekle' + (r && r.durum === 'tamam' && r.toplam ? ' · ' + Number(r.toplam).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/,00$/, '') + ' ₺' : ''); }
+  function sepetYazi() { var r = window.IPLSonTutar; return 'Sepete ekle' + (r && r.durum === 'tamam' && r.toplam && !(window.IPLDosya && window.IPLDosya.azMi(r)) ? ' · ' + Number(r.toplam).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/,00$/, '') + ' ₺' : ''); }
   // Canlı fiyat: ölçü kutularının altında ve üst sayfanın telefondaki sabit şeridinde
   var sonCanli = '';
   function canli() {
@@ -305,8 +305,10 @@ var KMP_E = ['İndirimsiz tutar', 'Kampanya indirimi', 'fiyata dahil', 'Kampanya
     var urun = var_ ? tl(r.toplam) : '', tek = var_ && r.tekBasina > r.toplam ? tl(r.tekBasina) : '', kr = var_ && r.tekKargo > 0;
     var tekYazi = tek ? 'Yalnız bu ürünü alırsanız' + (kr ? ' kargo dahil ' : ' ') + tek : '', tam = function (x) { return tl(x).replace(',00 ₺', ' ₺'); },
       uzun = tek && r.tekAsgari ? 'Yalnız bu ürünü alırsanız ' + tek + ' (en az sipariş ' + tam(r.asgariToplam) + (kr ? ' + kargo ' + tam(r.tekKargo) : '') + ')' : tekYazi;
-    if (cf) { if (cf.hidden === !!urun) cf.hidden = !urun; var h = urun ? '<b>' + urun + '</b> <span>KDV dahil</span>' + (uzun ? '<small>' + uzun + '</small>' : '') : ''; if (cf.getAttribute('data-h') !== h) { cf.setAttribute('data-h', h); cf.innerHTML = h; } }
-    var o = document.getElementById('ozet'), m = { ipl: 'canli', urun: urun, tek: tekYazi, hazir: !btn.disabled && btn.style.display !== 'none', satilir: btn.style.display !== 'none' && !document.getElementById('talepSonuc'), ozet: o ? Math.round(o.getBoundingClientRect().top + window.scrollY) : 0, dugme: Math.round(btn.getBoundingClientRect().top + window.scrollY), tur: HAZIR ? 'hazir' : 'baski' };
+    var az = tek && r.tekAsgari, odenecek = 'ödenecek tutar, KDV' + (kr ? ' ve kargo' : '') + ' dahil';
+    if (az) uzun = 'Bu ürün ' + urun + '. En az sipariş ' + tam(r.asgariToplam) + (kr ? ', kargo ' + tam(r.tekKargo) : '') + '.';
+    if (cf) { if (cf.hidden === !!urun) cf.hidden = !urun; var h = az ? '<b>' + tek + '</b> <span>' + odenecek + '</span><small>' + uzun + '</small>' : urun ? '<b>' + urun + '</b> <span>KDV dahil</span>' + (uzun ? '<small>' + uzun + '</small>' : '') : ''; if (cf.getAttribute('data-h') !== h) { cf.setAttribute('data-h', h); cf.innerHTML = h; } }
+    var o = document.getElementById('ozet'), m = { ipl: 'canli', urun: az ? tek : urun, tek: az ? odenecek : tekYazi, hazir: !btn.disabled && btn.style.display !== 'none', satilir: btn.style.display !== 'none' && !document.getElementById('talepSonuc'), ozet: o ? Math.round(o.getBoundingClientRect().top + window.scrollY) : 0, dugme: Math.round(btn.getBoundingClientRect().top + window.scrollY), tur: HAZIR ? 'hazir' : 'baski' };
     var k = JSON.stringify(m); if (k === sonCanli) return; sonCanli = k;
     try { window.parent.postMessage(m, location.origin); } catch (x) {}
   }

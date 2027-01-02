@@ -191,7 +191,7 @@ window.IPLParcaDosyasi = function(){
 // Örnek ölçü: alanlar boşken örneğin tutarı gösterilir, tek dokunuşla uygulanır
 var ORNEK = {en:'300',boy:'250'};
 function ornekMetni(){ return ORNEK.en+' × '+ORNEK.boy+' cm'+(ORNEK.adet?', '+ORNEK.adet+' adet':''); }
-function ornekFiyat(g){ var gg={}; for (var k in g) gg[k]=g[k]; for (var k2 in ORNEK) gg[k2]=ORNEK[k2]; try { var r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, gg), true); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; } }
+function ornekFiyat(g){ var gg={}; for (var k in g) gg[k]=g[k]; for (var k2 in ORNEK) gg[k2]=ORNEK[k2]; try { var r = IPLDosya.tutar(IPLMotor.hesapla(F, KOD, gg), true); ornekFiyat.az = IPLDosya.azMi(r); return r.durum==='tamam' ? r.toplam : null; } catch(x) { return null; } }
 document.addEventListener('click', function(e){ if (e.target && e.target.closest && e.target.closest('[data-ornek]')) { e.preventDefault(); for (var k in ORNEK) $(k).value = ORNEK[k]; ciz(); try { $('en').scrollIntoView({block:'center'}); } catch(x){} } });
 function girdi(){ var mz = document.querySelector('input[name=malzeme]:checked'), g = {malzeme: mz && mz.value, en: $('en').value, boy: $('boy').value};
   var L = (typeof aktifParcalar === 'function') ? aktifParcalar() : [];
@@ -238,7 +238,7 @@ function ciz(){
   var dolu = g.en.trim()!=='' || g.boy.trim()!=='', h = '';
   if (r.durum==='hata') {
     if (dolu) { r.hatalar.forEach(function(e){ if ($(e.alan)) $(e.alan).setAttribute('aria-invalid','true'); var pm = /^parca(\d+)$/.exec(e.alan), pp = pm && PL[+pm[1]-2]; if (pp) { if (!(IPLMotor.sayi(pp.en.value)>0)) pp.en.setAttribute('aria-invalid','true'); if (!(IPLMotor.sayi(pp.boy.value)>0)) pp.boy.setAttribute('aria-invalid','true'); } }); $('olcuErr').textContent = r.hatalar.map(function(e){return e.mesaj;}).join(' '); }
-    h = '<p class="small" style="margin:0">Duvar ölçünüzü girdiğinizde fiyat burada görünür.</p>'; var oy = !dolu && ornekFiyat(g); if (oy) h += '<div class="ornek"><span>Örnek: '+esc(ornekMetni())+'</span><b>'+tl(oy)+' <small>'+DAHIL()+'</small></b><button type="button" class="btn ghost" data-ornek>Bu ölçüyle hesapla</button></div>'; $('mTop').textContent = '—';
+    h = '<p class="small" style="margin:0">Duvar ölçünüzü girdiğinizde fiyat burada görünür.</p>'; var oy = !dolu && ornekFiyat(g); if (oy) h += '<div class="ornek"><span>Örnek: '+esc(ornekMetni())+'</span>'+(ornekFiyat.az ? '' : '<b>'+tl(oy)+' <small>'+DAHIL()+'</small></b>')+'<button type="button" class="btn ghost" data-ornek>Bu ölçüyle hesapla</button></div>'; $('mTop').textContent = '—';
   } else if (r.durum==='teklif') {
     var txt = encodeURIComponent('Merhaba, '+C.ad+' için teklif almak istiyorum: '+(mz?mz.ad+', ':'')+'duvar '+g.en+' × '+g.boy+' cm.');
     h = '<div class="msg warn" style="margin-top:0">'+esc(r.mesaj)+'</div><a class="btn ghost" href="'+WA+txt+'" target="_blank" rel="noopener">WhatsApp\'tan fiyat isteyin</a><p class="small">WhatsApp: +90 532 523 73 64</p>';
@@ -256,7 +256,7 @@ function ciz(){
     h += '<div class="line"><span>Şerit</span><span>'+k.serit+' adet</span></div>';
     h += '<div class="line"><span>Baskı ('+tl0(k.birimM2)+' / m²)</span><span>'+tlK(k.baski)+'</span></div>';
     if (k.asgariFarki > 0) h += '<div class="line"><span>En az sipariş tutarına tamamlama</span><span>'+tlK(k.asgariFarki)+'</span></div>';
-    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += '<div class="line big"><span>'+(r.tekBasina!=null?'Ürün tutarı (KDV dahil)':'Toplam (KDV dahil)')+'</span><span>'+tl(r.toplam)+'</span></div>';
+    h += IPLMotor.kampanyaSatiri(r, tlK, typeof KMP_E !== 'undefined' ? KMP_E : null); if (!r.yurtdisi) h += IPLDosya.toplamSatiri(r, tl);
     if (r.yurtdisi) { h += '<div class="line big"><span>Toplam (KDV yok)</span><span>'+tl(r.toplam)+'</span></div>'; if (FX) h += '<div class="line"><span>Euro / dolar karşılığı</span><span>'+doviz(r.toplam)+'</span></div><p class="small">TCMB günlük kuru ('+esc(FX.tarih)+'). Ödemeyi Türk lirası, ABD doları veya euro ile yapabilirsiniz.</p>'; h += '<p class="small">Şimdi yalnızca ürün bedelini ödersiniz. Yurt dışı kargo ücreti alıcıya aittir: en uygun kargo firmasını biz buluruz, kargo ücretini size ayrıca bildiririz. Gümrük vergisi ve yerel vergiler varsa alıcı öder.</p>'; }
     h += '<div class="line"><span>Kargo</span><span style="font-family:inherit">'+IPLMotor.kargoYazi(r)+'</span></div>';
     if (r.kargoUcret > 0) h += '<div class="line big"><span>Kargo dahil toplam</span><span>'+tl(r.genelToplam)+'</span></div>';

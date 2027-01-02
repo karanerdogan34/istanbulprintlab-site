@@ -522,7 +522,7 @@ def sepet_sayfasi():
 # ---------- fiyatlar ----------
 TOK = re.compile(r'\{\{([a-z0-9_]+)(?:\*([\d.]+))?(\+kdv|-kdv|:ham)?\}\}')
 HER_TOK = re.compile(r'\{\{[^{}]{0,40}\}\}')
-KDV_DAHIL = {'takvim', 'takvim_cerceveli', 'cam_filmi_baslangic'}
+KDV_DAHIL = {'takvim', 'takvim_cerceveli', 'cam_filmi_baslangic', 'pirinc_baslangic', 'dekupe'}
 # Her fiyat için makul aralık (TL). Dışında kalan değer derlemeyi durdurur.
 ARALIK = {'asgari': (0, 20000), 'kargo_esik': (0, 200000), 'kargo_ucreti': (0, 5000), 'kargo_max_m2': (1, 1000), 'rollup': (500, 50000)}
 VARSAYILAN_ARALIK = (50, 30000)
@@ -817,7 +817,7 @@ def kisaca_satirlari(yol, kod, F, C, G):
     if not kod:
         if yol == 'roll-up-baski':
             return [('Fiyat', '%s + KDV (85 × 200 cm, mekanizma ve çanta dahil)' % tl(C['rollup'])), ('Teslim', std)]
-        return [('Fiyat', "%s + KDV'den başlar; ölçüye ve kesime göre değişir" % tl(C['dekupe'])), ('Teslim', 'Ölçüye göre; sipariş onayında bildirilir')]
+        return [('Fiyat', "%s'den başlar (KDV dahil); ölçüye ve kesime göre değişir" % tl(C['dekupe'])), ('Teslim', 'Ölçüye göre; sipariş onayında bildirilir')]
     u = F[kod]
     t = u['tur']
     if t == 'hazir':
@@ -926,13 +926,13 @@ def urun_semalari():
         elif yol == 'roll-up-baski':
             r = (C.get('rollup'), 'adet', False)
         else:
-            r = (C.get('dekupe'), 'adet', True)
+            r = ((C.get('dekupe') or 0) / 1.2, 'adet', True)  # fiyat KDV dahil girilir (2 Ocak 2027)
         if not r or not r[0]:
             continue
         fiyat, birim, den = r
         kmp_bitis = None
         if kod:
-            fiyat, kmp_bitis = kampanya.sema_fiyati(kod, fiyat)
+            fiyat, kmp_bitis, kmp_bas = kampanya.sema_fiyati(kod, fiyat)
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         ad = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip() if h1 else yol
         ac = re.search(r'<meta name="description" content="([^"]*)"', s)
@@ -950,6 +950,7 @@ def urun_semalari():
                   'availability': 'https://schema.org/InStock', 'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps}
         if kmp_bitis:
             teklif['priceValidUntil'] = kmp_bitis
+            teklif['validFrom'] = kmp_bas  # Google: indirimin başladığı gün (Search Console 'validFrom' önerisi); kampanya yoksa uydurma tarih yazılmaz
         teklif.update(tr_kargo_iade(F.get(kod) if kod else ({'kargo_yok': True} if 'dekupe' in yol else F.get('roll-up-baski') if yol == 'roll-up-baski' else None), F_genel, fiyat_kdvli if birim not in ('MTK', 'MTR') else 0))
         if kod and birim in ('MTK', 'MTR', 'tabaka'):
             teklif['eligibleTransactionVolume'] = {'@type': 'PriceSpecification', 'minPrice': '%.2f' % round(F_genel['asgari_baski'] * kdv, 2),
@@ -1036,13 +1037,13 @@ def yabanci_urun_semalari():
         elif yol == 'roll-up-baski':
             r = (C.get('rollup'), 'adet', False)
         else:
-            r = (C.get('dekupe'), 'adet', True)
+            r = ((C.get('dekupe') or 0) / 1.2, 'adet', True)  # fiyat KDV dahil girilir (2 Ocak 2027)
         if not r or not r[0]:
             continue
         fiyat, birim, den = r
         kmp_bitis = None
         if kod:
-            fiyat, kmp_bitis = kampanya.sema_fiyati(kod, fiyat)
+            fiyat, kmp_bitis, kmp_bas = kampanya.sema_fiyati(kod, fiyat)
         yd = round(fiyat * 1.2, 2)
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
         ac = re.search(r'<meta name="description" content="([^"]*)"', s)
@@ -1057,7 +1058,7 @@ def yabanci_urun_semalari():
                 'name': html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip()) if h1 else yol,
                 'brand': {'@type': 'Brand', 'name': 'IstanbulPrintLab'}, 'url': url,
                 'offers': {'@type': 'Offer', 'url': url, 'priceCurrency': 'TRY', 'price': '%.2f' % yd, 'availability': 'https://schema.org/InStock',
-                           'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps, **({'priceValidUntil': kmp_bitis} if kmp_bitis else {}),
+                           'seller': {'@id': taban + '/#isletme'}, 'priceSpecification': ps, **({'priceValidUntil': kmp_bitis, 'validFrom': kmp_bas} if kmp_bitis else {}),
                            'shippingDetails': {'@type': 'OfferShippingDetails', 'shippingDestination': {'@type': 'DefinedRegion', 'name': 'Worldwide'},
                                                'description': 'International shipping is paid by the buyer and quoted separately.'}}}
         if ac:
@@ -1073,6 +1074,7 @@ def yabanci_urun_semalari():
 
 def llms_txt():
     """Site köküne yapay zekâ asistanları için tek sayfalık sade özet (fiyatlar her derlemede güncel dosyadan)."""
+    import diller
     F = js('siparis/src/fiyatlar.json')
     C = js('content/fiyatlar.json')
     G = F['genel']
@@ -1092,28 +1094,40 @@ def llms_txt():
         elif yol == 'roll-up-baski':
             r = (C.get('rollup'), 'adet', False)
         else:
-            r = (C.get('dekupe'), 'adet', True)
+            r = ((C.get('dekupe') or 0) / 1.2, 'adet', True)  # fiyat KDV dahil girilir (2 Ocak 2027)
         if not r or not r[0]:
             continue
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S)
         ad = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip()) if h1 else yol
         urunler.append('- [%s](%s/%s/): %s / %s%s' % (ad, taban, yol, tl(round(r[0] * 1.2, 2)), birimler.get(r[1], r[1]), ' (en düşük fiyat; seçeneğe göre değişir)' if r[2] else ''))
-    # İngilizce ürün sayfaları (Türkçe karşılığı olan, dizine açık her /en/ ürün sayfası)
-    en_urunler = []
+    # İngilizce sayfalar: baskı/tabela, hazır ürünler ve firma bilgileri ayrı başlıkta; bütün dillerde olmayan sayfada hangi dilde olduğu yazar
+    BILGI = ('about', 'business-customers', 'shipping-and-payment', 'pre-information-form')
+    ATLA = ('privacy', 'order-status', 'projects', 'siparis', 'odeme', 'search', 'guides')
+    en_urunler, en_hazir, en_bilgi = [], [], []
     for f in sorted(glob.glob('%s/en/*/index.html' % DIST)):
-        t = open(f, encoding='utf-8').read()
-        if re.search(r'<meta name="robots" content="[^"]*noindex', t) or f.split('/')[-2] in ('privacy', 'order-status', 'projects', 'siparis', 'odeme'):
+        t, k = open(f, encoding='utf-8').read(), f.split('/')[-2]
+        if re.search(r'<meta name="robots" content="[^"]*noindex', t) or k in ATLA:
             continue
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
         if not h1:
             continue
         ad = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h1.group(1))).strip())
-        en_urunler.append('- [%s](%s/en/%s/)' % (ad, taban, f.split('/')[-2]))
+        var = [d for d in diller.DILLER if os.path.exists('%s/%s/%s/index.html' % (DIST, d, k))]
+        ek = '' if len(var) == len(diller.DILLER) else ' (English only)' if not var else ' (also in %s)' % ', '.join({'ru': 'Russian', 'ar': 'Arabic', 'de': 'German', 'fr': 'French', 'es': 'Spanish', 'it': 'Italian', 'ur': 'Urdu', 'fa': 'Persian'}[d] for d in var)
+        satir = '- [%s](%s/en/%s/)%s' % (ad, taban, k, ek)
+        tr = re.search(r'<link rel="alternate" hreflang="tr(?:-TR)?" href="%s/([^"/]*)/">' % re.escape(taban), t)
+        u = F['urunler'].get(tr.group(1)) if tr else None
+        kod = URUN_SEMA.get(tr.group(1)) if tr else None
+        r = urun_fiyat_sayi(F['urunler'][kod]) if kod in F['urunler'] else None
+        if r and r[0]:  # yurt dışı fiyatı = KDV'siz Türkiye fiyatı × 1,2
+            satir += ': from %s TRY / %s' % ('{:,.0f}'.format(r[0] * 1.2), {'MTK': 'm²', 'MTR': 'metre', 'tabaka': 'sheet', 'paket': 'pack', 'adet': 'piece'}.get(r[1], r[1]))
+        (en_bilgi if k in BILGI else en_hazir if u and u.get('tur') == 'hazir' else en_urunler).append(satir)
     teklif = []
     for yol, ad in (('pirinc-tabela', 'Pirinç tabela'), ('rulo-etiket-baski', 'Rulo etiket baskı'), ('ofis-cam-filmi', 'Ofis cam filmi ve kumlama folyo'),
-                    ('yilbasi-ayakli-fotoblok', 'Yılbaşı ayaklı fotoblok (AVM ve mağazalar)'), ('folyo-kaplama', 'Folyo kaplama'), ('cam-yazisi-uygulama', 'Cam yazısı uygulama')):
+                    ('yilbasi-ayakli-fotoblok', 'Yılbaşı ayaklı fotoblok (AVM ve mağazalar)'), ('yonlendirme-tabelalari', 'Yönlendirme tabelaları'), ('otel-tabelalari', 'Otel tabelaları'), ('folyo-kaplama', 'Folyo kaplama'), ('cam-yazisi-uygulama', 'Cam yazısı uygulama')):
         if os.path.exists('%s/%s/index.html' % (DIST, yol)):
-            teklif.append('- [%s](%s/%s/)%s' % (ad, taban, yol, ": %s ₺'den başlar, KDV dahil" % '{:,}'.format(js('content/fiyatlar.json')['cam_filmi_baslangic']).replace(',', '.') if yol == 'ofis-cam-filmi' else ''))
+            bas = {'ofis-cam-filmi': 'cam_filmi_baslangic', 'pirinc-tabela': 'pirinc_baslangic'}.get(yol)
+            teklif.append('- [%s](%s/%s/)%s' % (ad, taban, yol, ": %s ₺'den başlar, KDV dahil" % '{:,}'.format(js('content/fiyatlar.json')[bas]).replace(',', '.') if bas else ''))
     # Rehber makaleleri: dizine açık her /rehber/ sayfası, H1 başlığıyla (elle liste tutulmuyor, yeni makale eklenince kendiliğinden girer)
     REHBER_SIRA = ['greenguard-gold-cocuk-odasi-duvar-kagidi', '3m-mi-oracal-mi-folyo-omru', 'one-way-vision-nedir',
                    'ofis-cami-kumlama-mi-baskili-film-mi', 'iyi-branda-baski-nasil-anlasilir', 'branda-mi-mesh-mi', 'sticker-mi-folyo-baski-mi']
@@ -1139,7 +1153,7 @@ def llms_txt():
         tr_ad = satir[satir.index('](') + 2:].rstrip(')').rstrip('/').split('/')[-1]
         tr_baslik = satir[satir.index('[') + 1:satir.index('](')]
         en_ad, en_baslik = yabanci_rehber.AD.get(tr_ad), _en_sozluk.get(tr_baslik)
-        if en_ad and en_baslik and os.path.exists('%s/rehber/%s/index.html' % (DIST, tr_ad)):
+        if en_ad and en_baslik and os.path.exists('%s/en/guides/%s/index.html' % (DIST, en_ad)):
             en_rehberler.append('- [%s](%s/en/guides/%s/)' % (en_baslik, taban, en_ad))
     profiller = ['- Pinterest: https://www.pinterest.com/istanbulprintlab/', '- Trendyol mağazası: https://www.trendyol.com/magaza/istanbulprintlab-m-692531', '- Etsy: https://www.etsy.com/shop/IstanbulPrintLab', '- Shopier mağazası: https://www.shopier.com/istanbulprintlab']
     metin = '\n'.join([
@@ -1191,7 +1205,7 @@ def llms_txt():
         "> A print shop in Kadıköy, Istanbul, Türkiye. We print stickers, labels, printed vinyl, PVC banners, mesh banners, posters, foam boards, rigid display boards, one way vision window film, wallpaper, business cards, invitations and DTF transfers in our own workshop.",
         '',
         '- Service in 10 languages: Turkish, English, Russian, Arabic, German, French, Spanish, Italian, Urdu and Persian. Each language has its own pages: %s/en/, /ru/, /ar/, /de/, /fr/, /es/, /it/, /ur/, /fa/.' % taban,
-        '- We ship across Türkiye and worldwide. Orders can also be picked up at our workshop in Kadıköy.',
+        '- We ship across Türkiye and worldwide. Foam boards, rigid boards, display cases and furniture are not shipped abroad; they are collected from our workshop in Kadıköy or delivered within Türkiye by freight.',
         '- Standard print jobs ship 1–2 business days after the file and payment are approved. Delivery time abroad depends on the country and the carrier.',
         '',
         '## How to order',
@@ -1204,11 +1218,17 @@ def llms_txt():
         '- International shipping is paid by the buyer. We find the cheapest suitable carrier and tell you the shipping cost before you pay.',
         '- We print with original Mimaki ink certified GREENGUARD Gold.',
         '',
-        '## Guides (clear answers to the questions customers ask most; the same guides exist in every language, e.g. /ru/guides/banner-or-mesh/)',
+        '## Guides (clear answers to the questions customers ask most; each guide exists in all nine foreign languages, e.g. /ru/guides/banner-or-mesh/)',
     ] + en_rehberler + [
         '',
-        '## Products (English pages; the same pages exist in every language, e.g. /ru/stickers/)',
+        '## Printing and signs (each page exists in all nine foreign languages at the same address, e.g. /ru/stickers/, unless marked)',
     ] + en_urunler + [
+        '',
+        '## Ready-made products (signs, letter boards, displays, café furniture; prices in Turkish lira, shown in euros and dollars on the site)',
+    ] + en_hazir + [
+        '',
+        '## About the company, shipping and payment',
+    ] + en_bilgi + [
         '',
         '## Contact',
         '- Workshop: Dispanser Sk. No:50/A, Fikirtepe Mah., Kadıköy / Istanbul, Türkiye',
@@ -1288,7 +1308,7 @@ def sss_ek_listesi(F, G):
             ('Kendi tasarımımı yükleyebilir miyim?', 'Evet, PDF olarak yükleyin. Tasarımınız yoksa sitedeki hazır şablonlardan birini seçip bilgilerinizi yazın.'),
             ('Kaç günde hazır olur?', 'Onaydan sonra %s iş gününde kargoya verilir.' % y.get('uretim_is_gunu', 3))]
     L['pirinc-tabela'] = [
-        ('Pirinç tabela fiyatı ne kadar?', 'Fiyat ölçüye, yazıya ve logo işçiliğine göre değişir. Ölçüyü ve yazıyı WhatsApp\'tan gönderin, size özel fiyat verelim.'),
+        ('Pirinç tabela fiyatı ne kadar?', "Pirinç tabela fiyatları %s ₺'den başlar (KDV dahil). Kesin fiyat ölçüye, yazıya ve logo işçiliğine göre değişir. Ölçüyü ve yazıyı WhatsApp'tan gönderin, size özel fiyat verelim." % '{:,}'.format(js('content/fiyatlar.json')['pirinc_baslangic']).replace(',', '.')),
         ('Hangi yerler için yapıyorsunuz?', 'Ofis, klinik, hukuk bürosu ve butik mağaza kapıları; isim tabelaları ve "Toplantı Odası" gibi yönlendirme tabelaları.'),
         ('Nerede üretiliyor?', "Kadıköy'deki atölyemizde, ölçünüze göre üretilir.")]
     return L
@@ -1404,9 +1424,9 @@ def sss_ekle():
         if '"FAQPage"' in s or '</main>' not in s:
             continue
         bolum = '<section class="wrap" style="padding-bottom:96px;max-width:900px"><h2 class="h2" style="margin-bottom:24px">Sık sorulanlar</h2>%s</section>\n' % ''.join(
-            '<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (E(q), E(a).replace('\n', '<br>')) for q, a in liste)
+            '<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (E(q), S.m2h(a).replace('\n', '<br>')) for q, a in liste)
         sema = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'tr',
-                'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a.replace('.\n', '. ').replace('\n', '; ')}} for q, a in liste]}
+                'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': S.m2t(a).replace('.\n', '. ').replace('\n', '; ')}} for q, a in liste]}
         s = s.replace('</main>', bolum + '</main>', 1)
         s = s.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(sema, ensure_ascii=False), 1)
         open(f, 'w', encoding='utf-8').write(s)
@@ -1416,9 +1436,10 @@ def en_alt_bilgi():
     """Eski şablonlu İngilizce sayfaların alt bilgisine yeni İngilizce sayfaları ekler (diğer diller bunlardan üretilir)."""
     urun = ('<a href="/en/brass-signs/">Brass signs</a><a href="/en/wayfinding-signs/">Wayfinding signs</a>'
             '<a href="/en/kids-room-wallpaper/">Children\'s room wallpaper</a><a href="/en/shop-window-graphics/">Shop window graphics</a>'
-            '<a href="/en/trade-show-printing/">Trade show printing</a>')
+            '<a href="/en/trade-show-printing/">Trade show printing</a><a href="/en/hotel-signs/">Hotel signs</a>'
+            '<a href="/en/printing-for-cafes/">Café and restaurant signs</a>')
     sirket = ('<a href="/en/about/">About us</a><a href="/en/business-customers/">Business customers</a>'
-              '<a href="/en/shipping-and-payment/">Shipping and payment</a>')
+              '<a href="/en/shipping-and-payment/">Shipping and payment</a><a href="/en/our-work/">Our work</a>')
     n = 0
     for f in glob.glob('%s/en/**/index.html' % DIST, recursive=True):
         if f == '%s/en/index.html' % DIST:
@@ -1479,6 +1500,7 @@ def main():
     print('Yeni hizmet sayfaları:', hizmetler.uret(DIST))
     hesap_seridi()  # hesaplayıcılı yeni hizmet sayfalarına da fiyat şeridi (zaten olanlara dokunmaz)
     print('Yeni rehber ve semt sayfaları:', bilgi_sayfalari.uret(DIST, os.path.dirname(os.path.abspath(__file__))))
+    print('Kısa rehberlere tablo ve soru-cevap:', bilgi_sayfalari.kisa_rehber_ekle(DIST, os.path.dirname(os.path.abspath(__file__))))
     # ek diller (ar, ru, fr, de, ur): /en/ sayfalarından, fiyatlar işlenmeden önce üretilir
     print('İngilizce alt bilgi:', en_alt_bilgi())
     import diller
@@ -1529,7 +1551,6 @@ def main():
     sss_ekle()
     print('Sayfa içi SSS yapısal verisi:', sss_html_semasi())
     print('Rehber Article yapısal verisi:', rehber_article_semasi())
-    llms_txt()
     print('Bilgi kutusu:', bilgi_kutusu.ekle(DIST))
     print('Sistem sayfalarında değişen yazı:', sistem_metinleri.uygula(DIST))
     print('Üst şerit ve Google başlıkları uygulanan sayfa:', gorunum.metinler(DIST))
@@ -1621,10 +1642,17 @@ def main():
     print('Arama motoru sınırına kırpılan (başlık, açıklama):', meta_kirp.uygula(DIST))
     print('Paylaşım görseli (logo):', paylasim_gorseli())
     print('Site haritasından çıkarılan dizine kapalı/olmayan adres:', site_haritasi_temizle())
+    llms_txt()  # bütün sayfalar üretilip kapatılanlar çıkarıldıktan sonra: listede 404 ya da yönlenen adres kalmasın
     print('IndexNow için değişen sayfa:', indexnow_listesi())
     eksik = ic_baglanti_kontrol()
     if eksik:
         raise S.IcerikHatasi('Sitede kırık iç bağlantı var: %s' % ', '.join(sorted(eksik)[:10]))
+    # telif yılı her derlemede güncel yıl olur (en sonda: sonradan üretilen sayfalar da kapsansın)
+    import datetime as _dt
+    for _f in glob.glob('%s/**/*.html' % DIST, recursive=True):
+        _s = oku(_f)
+        if '>© 2026 IstanbulPrintLab<' in _s:
+            yaz(_f, _s.replace('>© 2026 IstanbulPrintLab<', '>© %d IstanbulPrintLab<' % _dt.date.today().year))
     print('Derleme tamam.')
 
 
@@ -1657,7 +1685,14 @@ def paylasim_gorseli():
 
 # ---------- İşletme yapısal verisi (Google + yapay zekâ): logo, konum, Google İşletme Profili, 10 dil ----------
 ISLETME = dict(
-    profiller=['https://www.pinterest.com/istanbulprintlab/', 'https://www.trendyol.com/magaza/istanbulprintlab-m-692531', 'https://www.etsy.com/shop/IstanbulPrintLab', 'https://www.shopier.com/istanbulprintlab'],
+    profiller=['https://www.pinterest.com/istanbulprintlab/', 'https://www.trendyol.com/magaza/istanbulprintlab-m-692531', 'https://www.etsy.com/shop/IstanbulPrintLab', 'https://www.shopier.com/istanbulprintlab',
+               # yayında olduğu tek tek açılıp görülen rehber kayıtları (2 Ocak 2027); onay bekleyenler yayına girince eklenir
+               'https://www.trustpilot.com/review/istanbulprintlab.com', 'https://www.provenexpert.com/istanbulprintlab/',
+               'https://www.sortlist.com/agency/istanbulprintlab', 'https://www.brownbook.net/business/56527440/istanbulprintlab',
+               'https://www.europages.com.tr/tr/company/istanbulprintlab-22438408',
+               'https://yandex.com.tr/maps/org/istanbulprintlab/244143630013/',
+               'https://www.firmasec.com/firma/0252lw-istanbulprintlab',
+               'https://dugundavetiyelerim.com.tr/firma/istanbulprintlab/'],
     harita='https://maps.google.com/?cid=11540116692720624947',  # Google İşletme Profili
     enlem=40.9917007, boylam=29.0510231, posta='34720',
     logo=SITE_ADRES + '/img/logo-ipl-black.png',
@@ -1754,9 +1789,9 @@ def bosa_giden_baglantilar():
         dil = (re.match(r'/(en|de|fr|es|it|ru|ar|fa|ur)/', yol) or [None, ''])[1]
         kok = '/%s/' % dil if dil else '/'
         s = s0 = oku(f)
-        proje = kok + ('projects/' if dil else 'galeri/')
-        if dil and not os.path.exists(DIST + proje + 'index.html'):  # yabancı dilde projeler listesi yok; vaka sayfası var
-            proje += 'antre-gourmet/'
+        proje = kok + ('our-work/' if dil else 'galeri/')
+        if dil and not os.path.exists(DIST + proje + 'index.html'):  # çalışmalarımız sayfası o dilde yoksa vaka sayfası
+            proje = kok + 'projects/antre-gourmet/'
         if os.path.exists(DIST + proje + 'index.html') and 'id="projeler"' not in s:
             s = s.replace('href="#projeler"', 'href="%s"' % proje)
         if os.path.exists(DIST + proje + 'index.html'):
@@ -1988,7 +2023,8 @@ def kalite_hizmet_ve_ri():
             t = ri
             if dl != 'tr' and os.path.exists('ceviri_tr/%s.json' % dl):
                 t = ri.replace('Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul', E(js('ceviri_tr/%s.json' % dl).get('Büyük ölçekli tabela ve cephe işleri: Reklamİstanbul', 'Reklamİstanbul')))
-            yaz(f, s.replace(a, a + t, 1))
+            s = s.replace(a, a + t, 1)
+            yaz(f, s)
 
 # ---------- Çerez onayı + Google Consent Mode + PostHog (src/cerez_onay.py) ----------
 import cerez_onay  # noqa: E402

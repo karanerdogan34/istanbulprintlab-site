@@ -174,11 +174,11 @@ def uygula(dist, urun_sema):
 
 
 def sema_fiyati(kod, fiyat):
-    """Ürün yapısal verisi için: derleme günü süren kampanyada indirimli fiyat ve son gün."""
+    """Ürün yapısal verisi için: derleme günü süren kampanyada indirimli fiyat, son gün ve ilk gün."""
     k = kampanyalar().get(kod)
     if k and aktif(k):
-        return indirimli_net(kod, fiyat, k['oran']), k['bitis']
-    return fiyat, None
+        return indirimli_net(kod, fiyat, k['oran']), k['bitis'], k['baslangic']
+    return fiyat, None, None
 
 
 def toplu(dist, yol, kod, net):

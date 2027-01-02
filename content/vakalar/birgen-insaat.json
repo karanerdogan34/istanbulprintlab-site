@@ -1,0 +1,63 @@
+{
+  "slug": "birgen-insaat",
+  "seo_baslik": "Birgen İnşaat Şantiye Paravanı ve Işıklı Harf | IstanbulPrintLab",
+  "seo_aciklama": "Birgen İnşaat'ın Bağdat Caddesi ve Nişantaşı şantiyeleri için branda baskılı paravan, ışıklı kutu harf ve ruhsat panelleri. Gerçek fotoğraflar.",
+  "firma": "Birgen İnşaat",
+  "etiket": "İnşaat · Şantiye paravanı",
+  "baslik": "Birgen İnşaat: şantiye paravanı ve ışıklı harf",
+  "kapak": "/img/paravan-birgen-aksam.webp",
+  "kapak_aciklama": "Birgen İnşaat şantiye paravanı, akşam",
+  "ihtiyac": "Bağdat Caddesi ve Nişantaşı gibi yaya trafiği yoğun iki yerde inşaat alanını düzgün göstermek ve firmanın adını uzaktan okutmak.",
+  "zorluk": "Paravan düz bir duvar değil: cadde boyunca uzuyor, köşe dönüyor ve ağaçların arkasından geçiyor. Logonun her yönden okunması gerekiyordu.",
+  "cozum": [
+    "Sade beyaz zemin üzerine yeşil ve siyah logolu [branda baskı](/branda-baski/)",
+    "Logonun hem cadde hem köşe tarafında tekrar edilmesi",
+    "Akşam da görünen ışıklı kutu harf",
+    "Kompozit levha kaplama",
+    "Yapı bilgileri için ruhsat panelleri"
+  ],
+  "bilgiler": [
+    {
+      "ad": "Müşteri",
+      "deger": "Birgen İnşaat"
+    },
+    {
+      "ad": "Sektör",
+      "deger": "İnşaat"
+    },
+    {
+      "ad": "Yer",
+      "deger": "Bağdat Caddesi, Kadıköy ve Nişantaşı, Şişli"
+    },
+    {
+      "ad": "Uygulama",
+      "deger": "Şantiye paravanı, ışıklı kutu harf, ruhsat paneli"
+    },
+    {
+      "ad": "Malzeme",
+      "deger": "Branda baskı, ışıklı kutu harf, kompozit levha"
+    },
+    {
+      "ad": "Montaj",
+      "deger": "2–5 iş günü"
+    }
+  ],
+  "kareler": [
+    {
+      "gorsel": "/img/proje-birgen.webp",
+      "aciklama": "Birgen İnşaat paravanı, cadde boyunca"
+    },
+    {
+      "gorsel": "/img/is-isikli-harf-birgen.webp",
+      "aciklama": "Birgen İnşaat ışıklı kutu harf, gece"
+    },
+    {
+      "gorsel": "/img/paravan-birgen-kose.webp",
+      "aciklama": "Birgen İnşaat paravanı, cadde köşesi"
+    },
+    {
+      "gorsel": "/img/paravan-birgen-yakin.webp",
+      "aciklama": "Birgen İnşaat paravanında tekrar eden logo"
+    }
+  ]
+}
