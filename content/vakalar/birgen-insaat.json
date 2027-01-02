@@ -1,0 +1,58 @@
+{
+  "slug": "birgen-insaat",
+  "taslak": true,
+  "_sorulacak": [
+    "Hangi ilçe ya da semt?",
+    "Paravanın toplam uzunluğu ve yüksekliği kaç metre?",
+    "Yüzey branda mı, folyo mu, levha mı?",
+    "Harfler hangi malzemeden (pleksi, krom, alüminyum)?",
+    "Montaj kaç gün sürdü, hangi yıl yapıldı?"
+  ],
+  "seo_baslik": "Birgen İnşaat Şantiye Paravanı ve Işıklı Harf | IstanbulPrintLab",
+  "seo_aciklama": "Birgen İnşaat için cadde boyunca şantiye paravanı giydirmesi ve ışıklı kabartma harf: ihtiyaç, zorluk, çözüm ve gerçek fotoğraflar.",
+  "firma": "Birgen İnşaat",
+  "etiket": "İnşaat · Şantiye paravanı",
+  "baslik": "Birgen İnşaat: şantiye paravanı ve ışıklı harf",
+  "kapak": "/img/paravan-birgen-aksam.webp",
+  "kapak_aciklama": "Birgen İnşaat şantiye paravanı, akşam",
+  "ihtiyac": "Yaya ve araç trafiğinin yoğun olduğu bir cadde köşesinde, inşaat alanını düzgün göstermek ve firmanın adını uzaktan okutmak.",
+  "zorluk": "Paravan düz bir duvar değil: cadde boyunca uzuyor, köşe dönüyor ve ağaçların arkasından geçiyor. Logonun her yönden okunması gerekiyor.",
+  "cozum": [
+    "Sade beyaz zemin üzerine yeşil ve siyah logo",
+    "Logonun hem cadde hem köşe tarafında tekrar edilmesi",
+    "Birleşim yerleri belli olmayacak şekilde parçalı üretim",
+    "Akşam da görünen ışıklı kabartma harf"
+  ],
+  "bilgiler": [
+    {
+      "ad": "Müşteri",
+      "deger": "Birgen İnşaat"
+    },
+    {
+      "ad": "Sektör",
+      "deger": "İnşaat"
+    },
+    {
+      "ad": "Uygulama",
+      "deger": "Şantiye paravanı giydirme, ışıklı kabartma harf"
+    }
+  ],
+  "kareler": [
+    {
+      "gorsel": "/img/proje-birgen.webp",
+      "aciklama": "Birgen İnşaat paravanı, cadde boyunca"
+    },
+    {
+      "gorsel": "/img/is-isikli-harf-birgen.webp",
+      "aciklama": "Birgen İnşaat ışıklı kabartma harf"
+    },
+    {
+      "gorsel": "/img/paravan-birgen-sokak.webp",
+      "aciklama": "Birgen İnşaat paravanı, sokak tarafı"
+    },
+    {
+      "gorsel": "/img/is-branda-birgen-cadde.webp",
+      "aciklama": "Birgen İnşaat şantiye brandası"
+    }
+  ]
+}

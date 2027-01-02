@@ -1,0 +1,40 @@
+{
+  "slug": "ray-mimarlik",
+  "taslak": true,
+  "_sorulacak": [
+    "Hangi ilçe ya da semt?",
+    "Paravanın toplam uzunluğu ve yüksekliği kaç metre?",
+    "Yüzey branda mı, folyo mu, levha mı?",
+    "Montaj kaç gün sürdü, hangi yıl yapıldı?",
+    "Başka fotoğraf var mı? Elimizde tek kare var."
+  ],
+  "seo_baslik": "Ray Mimarlık Şantiye Çevre Brandası | IstanbulPrintLab",
+  "seo_aciklama": "Ray Mimarlık şantiyesi için logolu çevre brandası: ihtiyaç, çözüm ve gerçek fotoğraf.",
+  "firma": "Ray Mimarlık",
+  "etiket": "Mimarlık · Büyük format",
+  "baslik": "Ray Mimarlık: şantiye çevre brandası",
+  "kapak": "/img/proje-ray.webp",
+  "kapak_aciklama": "Ray Mimarlık şantiye çevre brandası",
+  "ihtiyac": "Şantiye çevresini firmanın tanıtım alanına dönüştürmek.",
+  "zorluk": "Yola yakın, ağaçların arasında kalan uzun bir yüzeyde logonun kesintisiz okunması.",
+  "cozum": [
+    "Yeşil zemin üzerine beyaz logo",
+    "Telefon, web adresi ve QR kod",
+    "Uzun cephe için parçalı baskı ve montaj"
+  ],
+  "bilgiler": [
+    {
+      "ad": "Müşteri",
+      "deger": "Ray Mimarlık"
+    },
+    {
+      "ad": "Sektör",
+      "deger": "Mimarlık / inşaat"
+    },
+    {
+      "ad": "Uygulama",
+      "deger": "Şantiye çevre brandası"
+    }
+  ],
+  "kareler": []
+}
