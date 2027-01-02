@@ -15,7 +15,8 @@ AD = {'3m-mi-oracal-mi-folyo-omru': '3m-or-oracal-vinyl-lifespan', 'baski-dosyas
       'sticker-mi-folyo-baski-mi': 'sticker-or-printed-vinyl', 'sticker-olcu-ve-kesim-payi': 'sticker-size-and-cut-margin',
       'cam-filmi-nasil-yapistirilir-nasil-sokulur': 'how-to-apply-and-remove-window-film',
       'fotoblok-foreks-kac-mm-olmali': 'foam-board-thickness', 'mat-mi-parlak-mi-laminasyon': 'matte-or-gloss-lamination',
-      'sticker-mi-rulo-etiket-mi': 'sheet-stickers-or-roll-labels', 'ucretsiz-baski-sablonlari': 'free-print-templates'}
+      'sticker-mi-rulo-etiket-mi': 'sheet-stickers-or-roll-labels', 'ucretsiz-baski-sablonlari': 'free-print-templates',
+      'baski-terimleri-sozlugu': 'printing-glossary'}
 # Her dilde ayrı yazılmış rehberler (çeviri değil): content/yabanci_rehberler/<ad>.json, eşleşen Türkçe rehberin adresiyle
 OZEL = {}
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'yabanci_rehberler', '*.json'))):

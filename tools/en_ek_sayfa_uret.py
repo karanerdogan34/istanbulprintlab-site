@@ -25,7 +25,7 @@ CSS = ('<style>.hz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr
        '.ek-sec{padding-top:8px;padding-bottom:48px}.ek-sec>p{max-width:820px;margin-top:10px}'
        '.ek-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}'
        '.ek-k{border:1px solid var(--line);border-radius:12px;padding:18px}.ek-k h3{font-size:17px;margin:0 0 6px}.ek-k p{font-size:15px;margin:0}'
-       '.ek-spec{max-width:900px}.ek-faq details{border-bottom:1px solid var(--line);padding:14px 0}.ek-faq summary{cursor:pointer;font-weight:600}'
+       '.ek-spec{max-width:900px}html[dir=rtl] .ek-spec th{padding-left:18px;padding-right:0}html[dir=rtl] .ek-spec td{padding-right:0}.ek-faq details{border-bottom:1px solid var(--line);padding:14px 0}.ek-faq summary{cursor:pointer;font-weight:600}'
        '.ek-faq details p{margin-top:8px}.ek-calc{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}'
        '@media (max-width:900px){.hz{grid-template-columns:1fr;gap:28px}.hz-kare{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>')
 
@@ -65,7 +65,7 @@ def govde(d):
            '<div class="row"><a class="btn" href="/en/#teklif" style="flex:1">Get a quote</a><a class="btn ghost" href="%s">WhatsApp us</a></div>\n'
            '%s<p class="note" style="margin-top:14px">%s</p></div>') % (E(d['tag']), E(d['h1']), zengin(d['lead']), madde, E(wa), calc, zengin(not_))
     s = ('<div class="wrap crumbs"><a href="/en/">Home</a> / %s%s</div>\n<section class="wrap hz">\n%s\n%s\n</section>\n') % (
-        '' if d['slug'] in KURUMSAL else '<a href="/en/#print">What we print</a> / ', E(d['crumb']), sol, sag)
+        '' if d['slug'] in KURUMSAL | {'our-work'} else '<a href="/en/#print">What we print</a> / ', E(d['crumb']), sol, sag)
     if d.get('gallery'):
         s += '<section class="wrap hz-kare">%s</section>\n' % ''.join(
             '<img class="ph" src="%s" alt="%s" width="1000" height="1000" loading="lazy">' % (E(a), E(b)) for a, b in d['gallery'])

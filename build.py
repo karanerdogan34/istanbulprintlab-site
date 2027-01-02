@@ -1436,9 +1436,10 @@ def en_alt_bilgi():
     """Eski şablonlu İngilizce sayfaların alt bilgisine yeni İngilizce sayfaları ekler (diğer diller bunlardan üretilir)."""
     urun = ('<a href="/en/brass-signs/">Brass signs</a><a href="/en/wayfinding-signs/">Wayfinding signs</a>'
             '<a href="/en/kids-room-wallpaper/">Children\'s room wallpaper</a><a href="/en/shop-window-graphics/">Shop window graphics</a>'
-            '<a href="/en/trade-show-printing/">Trade show printing</a>')
+            '<a href="/en/trade-show-printing/">Trade show printing</a><a href="/en/hotel-signs/">Hotel signs</a>'
+            '<a href="/en/printing-for-cafes/">Café and restaurant signs</a>')
     sirket = ('<a href="/en/about/">About us</a><a href="/en/business-customers/">Business customers</a>'
-              '<a href="/en/shipping-and-payment/">Shipping and payment</a>')
+              '<a href="/en/shipping-and-payment/">Shipping and payment</a><a href="/en/our-work/">Our work</a>')
     n = 0
     for f in glob.glob('%s/en/**/index.html' % DIST, recursive=True):
         if f == '%s/en/index.html' % DIST:
@@ -1499,6 +1500,7 @@ def main():
     print('Yeni hizmet sayfaları:', hizmetler.uret(DIST))
     hesap_seridi()  # hesaplayıcılı yeni hizmet sayfalarına da fiyat şeridi (zaten olanlara dokunmaz)
     print('Yeni rehber ve semt sayfaları:', bilgi_sayfalari.uret(DIST, os.path.dirname(os.path.abspath(__file__))))
+    print('Kısa rehberlere tablo ve soru-cevap:', bilgi_sayfalari.kisa_rehber_ekle(DIST, os.path.dirname(os.path.abspath(__file__))))
     # ek diller (ar, ru, fr, de, ur): /en/ sayfalarından, fiyatlar işlenmeden önce üretilir
     print('İngilizce alt bilgi:', en_alt_bilgi())
     import diller
@@ -1778,9 +1780,9 @@ def bosa_giden_baglantilar():
         dil = (re.match(r'/(en|de|fr|es|it|ru|ar|fa|ur)/', yol) or [None, ''])[1]
         kok = '/%s/' % dil if dil else '/'
         s = s0 = oku(f)
-        proje = kok + ('projects/' if dil else 'galeri/')
-        if dil and not os.path.exists(DIST + proje + 'index.html'):  # yabancı dilde projeler listesi yok; vaka sayfası var
-            proje += 'antre-gourmet/'
+        proje = kok + ('our-work/' if dil else 'galeri/')
+        if dil and not os.path.exists(DIST + proje + 'index.html'):  # çalışmalarımız sayfası o dilde yoksa vaka sayfası
+            proje = kok + 'projects/antre-gourmet/'
         if os.path.exists(DIST + proje + 'index.html') and 'id="projeler"' not in s:
             s = s.replace('href="#projeler"', 'href="%s"' % proje)
         if os.path.exists(DIST + proje + 'index.html'):

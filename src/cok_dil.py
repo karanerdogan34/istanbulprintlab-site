@@ -274,10 +274,14 @@ def one_cikan_fiyatlari(s):
 
 # Yabancı dillerde karşılığı olmayan, Türkiye'ye özel sayfalar (yerel rehberler, İstanbul semt sayfaları, Türk tüketici
 # hukuku belgeleri): bu bağlantılar yabancı dil sayfalarından çıkarılır; birkaçı İngilizce karşılığına yönlenir.
-YALNIZ_TR = ['/hakkimizda/#malzeme-secici', '/hakkimizda/#rehber', '/rehber/cam-filmi-secimi/', '/rehber/baski-terimleri-sozlugu/', '/rehber/ucretsiz-baski-sablonlari/', '/kafe-ve-restoranlar-icin-baski/', '/rehber/', '/istanbul/',
-             '/cerez-politikasi/', '/galeri/']
+YALNIZ_TR = ['/hakkimizda/#malzeme-secici', '/hakkimizda/#rehber', '/rehber/', '/istanbul/',
+             '/cerez-politikasi/']
 YABANCI_GORSEL = ()  # Karan Bey kararı (3 Ara): yabancı dillerde de orijinal görseller
 ESLE_YABANCI = {'/rehber/baski-dosyasi-hazirlama/': '/en/shipping-and-payment/#files',
+                # 2 Oca 2027: bu rehberler artık dokuz dilde var
+                '/rehber/cam-filmi-secimi/': '/en/guides/choosing-window-film/',
+                '/rehber/baski-terimleri-sozlugu/': '/en/guides/printing-glossary/',
+                '/rehber/ucretsiz-baski-sablonlari/': '/en/guides/free-print-templates/',
                 # yabancı dillerde ön bilgilendirme formu kendi dilinde; sözleşme ve iade bu formun ilgili bölümüne gider
                 '/mesafeli-satis-sozlesmesi/': '/en/pre-information-form/#contract',
                 '/iade-ve-degisim/': '/en/pre-information-form/#returns'}
