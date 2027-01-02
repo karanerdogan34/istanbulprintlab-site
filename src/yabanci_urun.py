@@ -8,10 +8,15 @@ import html, json, os, re, urllib.parse
 import cok_dil, kalite_yabanci, diller
 HARITA = {}
 
-SAYFA = {k: v for k, v in kalite_yabanci.SAYFA.items() if v not in ('ofis-cam-filmi', 'duvar-kagidi-baski')}  # duvar kağıdı yabancı sayfaları ayrı, kendi içerikli tasarım
+SAYFA = {k: v for k, v in kalite_yabanci.SAYFA.items() if k != 'kids-room-wallpaper'}
+SAYFA.update({'business-cards': 'kartvizit-baski', 'roll-up-banners': 'roll-up-baski', 'invitations': 'davetiye-baski',
+              'dtf-heat-transfers': 'sicak-dtf-baski', 'standing-cutouts': 'dekupe-figur'})
+# ürün anahtarı ile Türkçe sayfanın adresi aynı olmayan ürünler (2 Ocak 2027: bu üç sayfa adres farkı yüzünden hiç eşleşmiyordu)
+TR_ADRES = {'sticker-etiket-baski': 'sticker-baski', 'mesh-baski': 'mesh-branda', 'one-way-vision-baski': 'one-way-vision'}
 TERS = {}
 for _y, _t in SAYFA.items():
     TERS.setdefault(_t, _y)
+    TERS.setdefault(TR_ADRES.get(_t, _t), _y)
 ESLE = {'/rehber/baski-dosyasi-hazirlama/': '/%s/guides/print-file-preparation/'}
 KUR = {'en': 'You can pay by card in Turkish lira (TRY), US dollars or euros; € and $ amounts shown here are approximate, and the exact amount is shown on the payment page. Import duties or taxes in your country may apply.',
        'de': 'Sie können per Karte in türkischen Lira (TRY), US-Dollar oder Euro bezahlen; die hier gezeigten €- und $-Beträge sind Richtwerte, der genaue Betrag steht auf der Zahlungsseite. Einfuhrabgaben oder Steuern in Ihrem Land können anfallen.',
@@ -37,11 +42,74 @@ def _tr_bloklar(s):
     """Türkçe sayfadan taşınacak parçalar"""
     hs = re.search(r'<div class="hs">.*?</div></div>', s, re.S)
     tab = re.search(r'<table class="spec kisaca".*?</table>(?:\s*<table class="spec">.*?</table>)?', s, re.S)
-    i = s.find('</section>', s.find('<iframe data-sp')) + len('</section>')
-    m = re.compile(r'<section[^>]*id="teklif"').search(s, i)
+    p = s.find('<iframe data-sp')
+    if p < 0:  # sipariş paneli olmayan (teklifle yapılan) ürün: ürün bölümünün sonundan başla
+        p = s.find('<section class="wrap pdp')
+    i = s.find('</section>', p) + len('</section>')
+    m = re.compile(r'<section[^>]*id="teklif"|</main>').search(s, i)
     e = m.start() if m else s.find('<footer', i)
-    alt = s[i:e].strip()
+    alt = ''.join(x + '\n' for x in re.findall(r'<section\b.*?</section>', _sekmesiz(s[i:e]), re.S))
     return (hs.group(0) if hs else ''), (tab.group(0) if tab else ''), alt
+
+
+def _sekmesiz(x):
+    """Sekmeli bilgi bölümü (sticker) yabancı sayfada düz başlıklarla yazılır; son sekme soru-cevap bölümüne gider."""
+    a = x.find('<div class="tabs" role="tablist"')
+    if a < 0:
+        return x
+    a = x.rfind('<section', 0, a)
+    b = x.find('</section>', a) + len('</section>')
+    bol = x[a:b]
+    adlar = re.findall(r'<button role="tab"[^>]*>(.*?)</button>', bol, re.S)
+    ic = [y[:y.rfind('</div>')] for y in re.split(r'<div class="tabpanel"[^>]*>', bol)[1:]]
+    out = ''
+    for ad, y in zip(adlar, ic):
+        st = 'padding-bottom:96px;max-width:900px' if '<details' in y else 'padding-bottom:40px;max-width:900px'
+        out += '<section class="wrap" style="%s"><h2 class="h2" style="margin-bottom:18px">%s</h2>%s</section>\n' % (st, ad, y)
+    return x[:a] + out + x[b:]
+
+
+def _eksiksiz(x, C, eksik):
+    """Çevirisi olmayan tablo satırı, soru-cevap ya da bölüm o dilde yazılmaz; sayfanın geri kalanı yazılır (eksikler derleme çıktısında)."""
+    def al(m):
+        ek = [t for t in cok_dil.metinler(m.group(0)) if not C.get(t)]
+        eksik.update(ek)
+        return '' if ek else m.group(0)
+    x = re.sub(r'<tr>.*?</tr>\n?', al, x, flags=re.S)
+    x = re.sub(r'<details\b.*?</details>\n?', al, x, flags=re.S)
+    x = re.sub(r'<section\b.*?</section>\n?', al, x, flags=re.S)
+    return '' if [t for t in cok_dil.metinler(x) if not C.get(t)] else x
+
+
+def _tekrarsiz(tab, sy):
+    """Yabancı sayfanın kendi tablosunda aynı adla bulunan satır yeniden yazılmaz."""
+    var = {re.sub('<[^>]+>', '', h).strip() for h in re.findall(r'<th scope="row"[^>]*>(.*?)</th>', sy, re.S)}
+    tab = re.sub(r'<tr><th scope="row">(.*?)</th>.*?</tr>\n?', lambda m: '' if re.sub('<[^>]+>', '', m.group(1)).strip() in var else m.group(0), tab, flags=re.S)
+    return re.sub(r'<table\b(?:(?!<tr>|</table>).)*</table>', '', tab, flags=re.S)
+
+
+def _sss(dil, yab, alt, C):
+    """Ürünün soru-cevapları + yurt dışı müşterisinin soruları (kargo, teslim, gümrük, para birimi, dosya) tek bölümde; şeması da yazılır."""
+    import yabanci_sss
+    ic = ''.join(re.findall(r'<details\b.*?</details>', alt, re.S))
+    bas = ''
+    def cikar(m):
+        nonlocal bas
+        if '<details' not in m.group(0):
+            return m.group(0)
+        h = re.search(r'<h2[^>]*>(.*?)</h2>', m.group(0), re.S)
+        bas = bas or (re.sub('<[^>]+>', '', h.group(1)).strip() if h else '')
+        return ''
+    alt = re.sub(r'<section\b.*?</section>\n?', cikar, alt, flags=re.S)
+    ic += ''.join('<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (q, a)
+                  for q, a in yabanci_sss.sorular(dil, yab))
+    if not ic:
+        return alt
+    return alt + ('<section class="wrap" data-sss style="padding-bottom:96px;max-width:900px"><h2 class="h2" style="margin-bottom:24px">%s</h2>%s</section>'
+                  % (bas or html.escape(yabanci_sss.BASLIK[dil]), ic))
+
+
+SEMA = '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage"}</script>\n'  # içi sayfanın görünen metninden build.py yabanci_sss_semasi() ile dolar
 
 
 def _fiyatsiz(x):
@@ -85,7 +153,7 @@ def _tl(x):
 
 def _serit(hs, dil, C, ad):
     """fiyat şeridi: yurt dışı fiyatı"""
-    m = re.search(r'<b>([\d.,]+) ₺</b> \+ KDV ([^<]*)<small>(.*?)</small>', hs)
+    m = re.search(r'<b>([\d.,]+) ₺</b> \+ KDV([^<]*)<small>(.*?)</small>', hs)
     if not m:
         return None
     tl = _tl(m.group(1)) * cok_dil.YD_CARPAN
@@ -105,13 +173,12 @@ def _serit(hs, dil, C, ad):
             return None
         parca.append('%s %s' % (html.escape(C['Asgari sipariş tutarı']), span(round(_tl(ka.group(1)) * cok_dil.YD_CARPAN, 2))))
     for t in html.unescape(m.group(3)).split(' · ')[1 if ka else 0:]:
+        if 'Türkiye içi kargo' in t:
+            continue
         if not C.get(t.strip()):
             return None
         parca.append(html.escape(C[t.strip()]))
     kal = re.search(r'<p class="hs-kalite">(.*?)</p>', hs, re.S)
-    anahtar = None
-    for k, v in kalite_yabanci.SIRA.items():
-        pass
     ks = ''
     if kal:
         ks = '<p class="hs-kalite">%s%s</p>' % (html.escape(C['__kalite__']), C.get('__neden__', '')) if C.get('__kalite__') else ''
@@ -146,7 +213,7 @@ def gereken(dist):
     HARITA.update(cok_dil._tr_en_haritasi(dist))
     out = []
     for t in sorted(set(SAYFA.values())):
-        f = os.path.join(dist, t, 'index.html')
+        f = os.path.join(dist, TR_ADRES.get(t, t), 'index.html')
         if not os.path.exists(f):
             continue
         hs, tab, alt = _tr_bloklar(open(f, encoding='utf-8').read())
@@ -155,7 +222,7 @@ def gereken(dist):
         m = re.search(r'<small>(.*?)</small>', hs)
         if m:
             out += [p.strip() for p in html.unescape(m.group(1)).split(' · ')[1:]]
-        b = re.search(r'\+ KDV ([^<]*)<small>', hs)
+        b = re.search(r'\+ KDV([^<]*)<small>', hs)
         if b and html.unescape(b.group(1)).replace("'den", '').strip():
             out.append(html.unescape(b.group(1)).replace("'den", '').strip())
     out += ['Asgari sipariş tutarı', 'Fiyatı hesapla', "WhatsApp'tan sor", 'Malzeme ayrıntısı']
@@ -172,7 +239,7 @@ def uygula(dist, kok):
         n, eksik = 0, set()
         for yab, tr in SAYFA.items():
             fy = os.path.join(dist, dil, yab, 'index.html')
-            ft = os.path.join(dist, tr, 'index.html')
+            ft = os.path.join(dist, TR_ADRES.get(tr, tr), 'index.html')
             if not (os.path.exists(fy) and os.path.exists(ft)):
                 continue
             st = open(ft, encoding='utf-8').read()
@@ -185,33 +252,39 @@ def uygula(dist, kok):
                 tr_css += '<style>summary .plus{flex-shrink:0}</style>'
             hs, tab, alt = _tr_bloklar(st)
             tab, alt = _fiyatsiz(tab), _baglar(_fiyatsiz(alt), dil)
-            tab = _ayrinti(tab)
-            yerel = [t for x in (tab, alt) for t in cok_dil.metinler(x)]
-            ek = [t for t in yerel if not C.get(t)]
+            tab = _eksiksiz(_ayrinti(tab), C, eksik)
+            alt = _eksiksiz(alt, C, eksik)
             sy = open(fy, encoding='utf-8').read()
             ad = re.search(r'<h1[^>]*>(.*?)</h1>', sy, re.S)
             ad = html.unescape(re.sub('<[^>]+>', '', ad.group(1))).strip() if ad else yab
-            Ck = dict(C, __kalite__=kalite_yabanci.satir(dil, tr))
+            Ck = dict(C, __kalite__=kalite_yabanci.satir(dil, tr) if tr in kalite_yabanci.SIRA else '')
             if tr in REHBER and os.path.exists(os.path.join(dist, dil, 'guides', REHBER[tr], 'index.html')):
                 Ck['__neden__'] = ' · <a href="/%s/guides/%s/">%s</a>' % (dil, REHBER[tr], html.escape(NEDEN[dil]))
-            serit = _serit(hs, dil, Ck, ad) if hs else ''
-            if ek or serit is None:
-                eksik |= set(ek) | ({'(fiyat şeridi)'} if serit is None else set())
-                continue
-            tab = cok_dil.cevir(tab, C)
-            alt = cok_dil.cevir(alt, C)
+            serit = _serit(hs, dil, Ck, ad) if hs and 'sp-cerceve' in sy else ''
+            if serit is None:
+                eksik.add('(fiyat şeridi: %s)' % yab)
+                serit = ''
+            tab = _tekrarsiz(cok_dil.cevir(tab, C), sy) if tab else ''
+            alt = _sss(dil, yab, cok_dil.cevir(alt, C) if alt else '', C)
             # şerit: başlık açıklamasının altına (eski tek kalite satırının yerine)
-            sy = re.sub(r'<p class="hs-kalite"[^>]*>.*?</p>', '', sy, count=1, flags=re.S)
-            sy, k1 = re.subn(r'(<p class="lead"[^>]*>.*?</p>)', lambda m: m.group(1) + serit, sy, count=1, flags=re.S)
-            # tablolar: sipariş panelinin altına
+            if serit:
+                sy = re.sub(r'<p class="hs-kalite"[^>]*>.*?</p>', '', sy, count=1, flags=re.S)
+                sy = re.sub(r'(<p class="lead"[^>]*>.*?</p>)', lambda m: m.group(1) + serit, sy, count=1, flags=re.S)
+            # tablolar: sipariş panelinin altına; panel yoksa sayfanın kendi tablosunun ya da düğmelerinin önüne
             sy, k2 = re.subn(r'(<div class="sp-cerceve"[^>]*>.*?</noscript></div>)', lambda m: m.group(1) + tab, sy, count=1, flags=re.S)
+            if not k2 and tab:  # bu sayfaların kendi düz tablosu var: çerçeveli 'Kısaca' görünümü yerine aynı düz tablo
+                tab = re.sub(r'<caption>.*?</caption>', '', tab.replace('class="spec kisaca"', 'class="spec"'), flags=re.S)
+                sy = re.sub(r'(<div class="row"><a class="btn")', lambda m: tab + m.group(1), sy, count=1)
             # bilgi ve soru-cevap: ürün bölümünün altına
             i = sy.find('<iframe data-sp')
+            i = i if i > 0 else sy.find('<h1')
             j = sy.find('</section>', i) + len('</section>') if i > 0 else -1
-            if not (k1 and k2 and j > 0):
+            if j <= len('</section>'):
                 eksik.add('(yerleşim: %s)' % yab)
                 continue
             sy = sy[:j] + '\n' + alt + '\n' + sy[j:]
+            if 'data-sss' in alt and '"FAQPage"' not in sy:
+                sy = sy.replace('</head>', SEMA + '</head>', 1)
             if '.kisaca{' not in sy and '.hs{' not in sy:
                 sy = sy.replace('</head>', tr_css + '</head>', 1)
             if 'data-tl=' in sy and 'fxp' not in sy.split('</head>')[0] and '"fxp"' not in sy:
@@ -219,4 +292,6 @@ def uygula(dist, kok):
             open(fy, 'w', encoding='utf-8').write(sy)
             n += 1
         rapor[dil] = (n, len(eksik))
+        if os.environ.get('IPL_EKSIK'):
+            json.dump(sorted(eksik), open('%s-%s.json' % (os.environ['IPL_EKSIK'], dil), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     return rapor

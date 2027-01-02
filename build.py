@@ -1406,9 +1406,9 @@ def sss_ekle():
         if '"FAQPage"' in s or '</main>' not in s:
             continue
         bolum = '<section class="wrap" style="padding-bottom:96px;max-width:900px"><h2 class="h2" style="margin-bottom:24px">Sık sorulanlar</h2>%s</section>\n' % ''.join(
-            '<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (E(q), E(a).replace('\n', '<br>')) for q, a in liste)
+            '<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (E(q), S.m2h(a).replace('\n', '<br>')) for q, a in liste)
         sema = {'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': 'tr',
-                'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a.replace('.\n', '. ').replace('\n', '; ')}} for q, a in liste]}
+                'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': S.m2t(a).replace('.\n', '. ').replace('\n', '; ')}} for q, a in liste]}
         s = s.replace('</main>', bolum + '</main>', 1)
         s = s.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(sema, ensure_ascii=False), 1)
         open(f, 'w', encoding='utf-8').write(s)
