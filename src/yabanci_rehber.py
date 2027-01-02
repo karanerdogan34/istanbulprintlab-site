@@ -80,6 +80,18 @@ def _kaynaklar(dist):
     return out
 
 
+def _eksiksiz(x, C, eksik):
+    """Çevirisi eksik satır, madde, soru ya da paragraf o dilde yazılmaz; makalenin kalanı yayınlanır.
+    (2 Ocak 2027: tek bir 'Fiyat' sözü eksik diye makale 9 dilde hiç üretilmemiş, adresi 404 vermişti.)"""
+    def al(m):
+        ek = [t for t in cok_dil.metinler(m.group(0)) if not C.get(t)]
+        eksik.update(ek)
+        return '' if ek else m.group(0)
+    for kalip in (r'<tr>.*?</tr>', r'<li\b.*?</li>', r'<h3\b[^>]*>.*?</h3>\s*<p\b[^>]*>.*?</p>', r'<p\b.*?</p>'):
+        x = re.sub(kalip, al, x, flags=re.S)
+    return x
+
+
 def _icerik(s, dil, harita):
     m = _main(s)
     m = re.sub(r'<div class="wrap crumbs">.*?</div>', '', m, count=1, flags=re.S)
@@ -135,6 +147,7 @@ def uygula(dist, kok):
         for k, s in kaynak:
             t, d = _bas(s)
             govde = _icerik(s, dil, harita)
+            govde = _eksiksiz(govde, C, eksik)
             ek = [x for x in [t, d, 'Ana sayfa', 'Rehber'] + cok_dil.metinler(govde) if not C.get(x)]
             if ek:
                 eksik |= set(ek)
@@ -179,5 +192,5 @@ def uygula(dist, kok):
                 if '<footer' in x and bag_ not in x and hedef_ in x[x.find('<footer'):]:
                     i = x.find('<footer'); j = x.find(hedef_, i)
                     open(f, 'w', encoding='utf-8').write(x[:j] + bag_ + x[j:])
-        rapor[dil] = (n, len(eksik))
+        rapor[dil] = (n, len(eksik)) if not eksik else (n, len(eksik), sorted(eksik)[:3])
     return rapor
