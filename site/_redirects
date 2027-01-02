@@ -8,6 +8,16 @@
 /bayilerimiz  /kurumsal/  301
 /belgelerimiz  /hakkimizda/  301
 /hesap-olustur  /kurumsal/  301
+# Search Console (2 Ocak 2027): eski siteden kalan adresler
+/haberler  /rehber/  301
+/haberler/*  /rehber/  301
+/e-katalog  /tum-urunler/  301
+/siparis/kutuphane  /tum-urunler/  301
+/lm  /  301
+# eski sitenin açığından kalan, bize ait olmayan ürün adresleri: kalıcı olarak yok
+/urun/yorgan-o7369  /404.html  410
+/urun/yatak-ortusu-u6058  /404.html  410
+/urun/yorgan-s2536  /404.html  410
 /tema/genel/uploads/katalog/*  /404.html  410
 /tema/*  /baski/  301
 /hizmet/sticker-ve-etiket-baski  /sticker-baski/  301

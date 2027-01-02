@@ -429,7 +429,7 @@
 
   function kargoYazi(r) {
     if (r.kargoYurtdisi) return 'Fiyata dahil değil · yurt dışı kargo ücreti ayrıca bildirilir';
-    if (r.tekKargo > 0) return 'Sepette eklenir';
+    if (r.tekKargo > 0) return r.tekAsgari ? r.tekKargo.toLocaleString('tr-TR') + ' ₺, ödenecek tutara dahil' : 'Sepette eklenir';
     if (r.kargoYok) return 'Kargoyla gönderilmez · atölyeden ücretsiz teslim veya nakliye (bedeli önceden bildirilir)';
     if (r.kargoUcretsiz) return 'Ücretsiz';
     if (r.kargoAyrica) return 'Ayrıca bildirilir';

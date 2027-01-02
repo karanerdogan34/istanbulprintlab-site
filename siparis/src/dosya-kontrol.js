@@ -573,11 +573,21 @@
   function sepetMi() { return document.documentElement.classList.contains('gw') && window.parent !== window && !(window.IPL_DIL && window.IPL_DIL !== 'tr'); }
   // Sepetli sayfada formda ürünün KENDİ tutarı görünür; en az sipariş tutarı ve kargo sepetin toplamında eklenir.
   function tutar(r, ornek) { var y = sepetMi() ? window.IPLMotor.urunHali(r) : r; if (!ornek) window.IPLSonTutar = y; return y; }
+  // En az sipariş tutarının altında kalan işte büyük yazılan tutar müşterinin ÖDEYECEĞİ tutardır; ürünün kendi tutarı üstünde satır olarak kalır
+  // (2 Ocak 2027: büyük yazıda 419,58 ₺ görüp kasada 999 ₺ çıkınca sipariş yarım kalıyordu). Fiyat hesabı değişmez, yalnız gösterim.
+  function azMi(r) { return !!(r && r.durum === 'tamam' && r.tekAsgari && r.tekBasina > r.genelToplam); }
+  function toplamSatiri(r, tl) {
+    var s = function (ad, x, b) { return '<div class="line' + (b ? ' big' : '') + '"><span>' + ad + '</span><span>' + tl(x) + '</span></div>'; };
+    if (!azMi(r)) return s(r.tekBasina != null ? 'Ürün tutarı (KDV dahil)' : 'Toplam (KDV dahil)', r.toplam, 1);
+    return s('Ürün tutarı (KDV dahil)', r.toplam) + s('En az sipariş tutarına tamamlama', Math.round((r.asgariToplam - r.toplam) * 100) / 100) +
+      s('Ödenecek tutar', r.tekBasina, 1);
+  }
   function sepetNotu(r, tl) {
     var tam = function (x) { return tl(x).replace(/,00(?=\D|$)/, ''); };
     if (!r || r.durum !== 'tamam' || !(r.tekBasina > r.genelToplam)) return '';
-    return '<div class="sepet-not"><b>' + esc((r.tekAsgari ? 'Yalnız bu ürünü alırsanız' : 'Yalnız bu ürünü alırsanız, kargo dahil') + ': ' + tl(r.tekBasina)) + '</b><br>' +
-      esc((r.tekAsgari ? 'En az sipariş ' + tam(r.asgariToplam) + ', sepetinizin toplamına uygulanır. ' : '') + (r.tekKargo ? 'Kargo ' + tam(r.tekKargo) + ', sepetiniz ' + tam(r.kargoEsik) + ' ve üzerindeyse ücretsiz.' : '')) + '</div>';
+    var kargo = r.tekKargo ? 'Kargo ' + tam(r.tekKargo) + ', sepetiniz ' + tam(r.kargoEsik) + ' ve üzerindeyse ücretsiz.' : '';
+    if (azMi(r)) return '<div class="sepet-not">' + esc('En az sipariş ' + tam(r.asgariToplam) + ', sepetinizin toplamına uygulanır. Sepete başka ürün eklerseniz tamamlama tutarı azalır. ' + kargo) + '</div>';
+    return '<div class="sepet-not"><b>' + esc('Yalnız bu ürünü alırsanız, kargo dahil: ' + tl(r.tekBasina)) + '</b><br>' + esc(kargo) + '</div>';
   }
 
   // ---- arayüz denetleyicisi
@@ -830,7 +840,7 @@
       return new Blob(parcalar.concat(merkez, [e.buffer]), {type: 'application/zip'});
     });
   }
-  window.IPLDosya = {sepetMi: sepetMi, tutar: tutar, sepetNotu: sepetNotu, kur: kur, yaz: yaz, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, zipAkis: zipAkis, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
+  window.IPLDosya = {sepetMi: sepetMi, tutar: tutar, sepetNotu: sepetNotu, toplamSatiri: toplamSatiri, azMi: azMi, kur: kur, yaz: yaz, oku: oku, durum: durum, KABUL: KABUL, KABUL_ATTR: KABUL_ATTR, _zip: zip, zipAkis: zipAkis, _arkaPlanSil: arkaPlanSil, _pdfeCevir: pdfeCevir, _cdrSurum: cdrSurum};
 })();
 
 // Yeni görünümü: uzun bilgi cümleleri (ör. GREENGUARD) küçük etiket kutusu yerine düz not olarak gösterilir.
