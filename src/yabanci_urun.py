@@ -5,7 +5,7 @@ Fiyat kuralı ana sayfa kartlarıyla aynı: KDV hariç Türkiye fiyatı x1,2, KD
 Türk lirası tutarı ve KDV geçen satır/soru/bölüm yabancı dilde gösterilmez (yurt dışı fiyatıyla çelişmesin).
 Çeviri: ceviri_tr/urun/<dil>.json (Türkçe metin -> hedef dil). Bir dilde tek metin eksikse o dilde sayfa değişmez."""
 import html, json, os, re, urllib.parse
-import cok_dil, kalite_yabanci, diller
+import cok_dil, kalite_yabanci, diller, yabanci_rehber
 HARITA = {}
 
 SAYFA = {k: v for k, v in kalite_yabanci.SAYFA.items() if k != 'kids-room-wallpaper'}
@@ -265,7 +265,7 @@ def uygula(dist, kok):
                 eksik.add('(fiyat şeridi: %s)' % yab)
                 serit = ''
             tab = _tekrarsiz(cok_dil.cevir(tab, C), sy) if tab else ''
-            alt = _sss(dil, yab, cok_dil.cevir(alt, C) if alt else '', C)
+            alt = yabanci_rehber.noktalama(_sss(dil, yab, cok_dil.cevir(alt, C) if alt else '', C), dil)
             # şerit: başlık açıklamasının altına (eski tek kalite satırının yerine)
             if serit:
                 sy = re.sub(r'<p class="hs-kalite"[^>]*>.*?</p>', '', sy, count=1, flags=re.S)

@@ -1,8 +1,8 @@
 """Türkçe rehber makalelerinin yabancı dil sürümleri: /<dil>/guides/<ad>/ ve /<dil>/guides/
 Kabuk: o dilin gizlilik sayfası (üst menü, alt bilgi, dil). İçerik: Türkçe rehberin <main> bölümü, sözlükle çevrilir.
 Türk lirası/KDV geçen paragraf, madde ve soru-cevap yabancı dilde çıkarılır (yurt dışı fiyatıyla çelişmesin).
-Çeviri: ceviri_tr/rehber/<dil>.json. Bir dilde tek metin eksikse o dilde o makale üretilmez."""
-import html, json, os, re
+Çeviri: ceviri_tr/rehber/<dil>.json. Çevirisi eksik paragraf, madde ya da soru o dilde yazılmaz; başlığı ya da açıklaması çevrilmemiş makale üretilmez."""
+import glob, html, json, os, re
 import cok_dil, kalite_yabanci
 
 SITE = 'https://www.istanbulprintlab.com'
@@ -12,7 +12,16 @@ AD = {'3m-mi-oracal-mi-folyo-omru': '3m-or-oracal-vinyl-lifespan', 'baski-dosyas
       'greenguard-gold-cocuk-odasi-duvar-kagidi': 'greenguard-gold-childrens-room-wallpaper',
       'iyi-branda-baski-nasil-anlasilir': 'how-to-spot-a-good-banner-print', 'ofis-cam-filmi-fiyati': 'office-window-film-cost',
       'ofis-cami-kumlama-mi-baskili-film-mi': 'office-glass-frosted-or-printed-film', 'one-way-vision-nedir': 'what-is-one-way-vision',
-      'sticker-mi-folyo-baski-mi': 'sticker-or-printed-vinyl', 'sticker-olcu-ve-kesim-payi': 'sticker-size-and-cut-margin'}
+      'sticker-mi-folyo-baski-mi': 'sticker-or-printed-vinyl', 'sticker-olcu-ve-kesim-payi': 'sticker-size-and-cut-margin',
+      'cam-filmi-nasil-yapistirilir-nasil-sokulur': 'how-to-apply-and-remove-window-film',
+      'fotoblok-foreks-kac-mm-olmali': 'foam-board-thickness', 'mat-mi-parlak-mi-laminasyon': 'matte-or-gloss-lamination',
+      'sticker-mi-rulo-etiket-mi': 'sheet-stickers-or-roll-labels', 'ucretsiz-baski-sablonlari': 'free-print-templates'}
+# Her dilde ayrı yazılmış rehberler (çeviri değil): content/yabanci_rehberler/<ad>.json, eşleşen Türkçe rehberin adresiyle
+OZEL = {}
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'content', 'yabanci_rehberler', '*.json'))):
+    _d = json.load(open(_f, encoding='utf-8'))
+    AD[_d['tr']] = os.path.splitext(os.path.basename(_f))[0]
+    OZEL[_d['tr']] = _d['diller']
 KLASOR = 'guides'
 ISARET = {'en': 'en_GB', 'de': 'de_DE', 'fr': 'fr_FR', 'es': 'es_ES', 'it': 'it_IT', 'ru': 'ru_RU', 'ar': 'ar_AR', 'fa': 'fa_IR', 'ur': 'ur_PK'}
 
@@ -62,6 +71,19 @@ def _baglar(x, dil, harita):
     return re.sub(r'<a\b([^>]*?)href="([^"]*)"([^>]*)>(.*?)</a>', bag, x, flags=re.S)
 
 
+def _ozel(d, C):
+    """Ayrı yazılmış rehberin sayfa gövdesi: Türkçe rehberlerle aynı düzen."""
+    import sayfalar as S
+    P = ['<span class="tag">%s</span>' % html.escape(C['Rehber']), '<h1 class="h2" style="margin:12px 0">%s</h1>' % S.m2h(d['baslik']), '<p class="lead">%s</p>' % S.m2h(d['giris'])]
+    for b in d['bolumler']:
+        P.append('<h2>%s</h2>' % S.m2h(b['baslik']))
+        P += ['<p>%s</p>' % S.m2h(x) for x in b['yazi'].split('\n\n')]
+    P.append('<h2>%s</h2><div style="border-top:1px solid var(--line);margin-top:12px">%s</div>' % (html.escape(C['Sık sorulan sorular']), ''.join(
+        '<details><summary>%s<span class="plus" aria-hidden="true">+</span></summary><p>%s</p></details>' % (S.m2h(x['soru']), S.m2h(x['cevap'])) for x in d['sss'])))
+    return ('<main id="icerik">\n<div class="view legal">\n<section class="wrap" style="padding-top:24px;padding-bottom:112px"><div style="max-width:860px">\n%s\n'
+            '<div class="row" style="margin-top:32px"><a class="btn" href="https://wa.me/905325237364" target="_blank" rel="noopener">%s</a></div>\n</div></section>\n</div>\n</main>') % ('\n'.join(P), html.escape(C["WhatsApp'tan yazın"]))
+
+
 def _bas(s):
     t = re.search(r'<title>(.*?)</title>', s, re.S)
     d = re.search(r'<meta name="description" content="([^"]*)"', s)
@@ -78,6 +100,11 @@ def _kaynaklar(dist):
                 s = re.sub(r'<li\b[^>]*>(?:(?!</li>).)*?href="/rehber/([a-z0-9-]+)/"(?:(?!</li>).)*</li>', lambda m: m.group(0) if m.group(1) in AD else '', s, flags=re.S)
             out.append((k, s))
     return out
+
+
+def noktalama(x, dil):
+    """Bağlantıdan sonra gelen nokta/virgül önünde Türkçe cümle düzeninden kalan boşluk silinir ('sayfa .' → 'sayfa.')."""
+    return re.sub(r'</a>\s+([.,،。۔]|:(?!//))' if dil != 'fr' else r'</a>\s+([.,])', r'</a>\1', x)
 
 
 def _eksiksiz(x, C, eksik):
@@ -115,6 +142,9 @@ def _sema(dil, k, baslik, aciklama, govde, url, yol_adi):
     for h, p in re.findall(r'<h3\b[^>]*>(.*?)</h3><p\b[^>]*>(.*?)</p>', govde, re.S):
         sss.append({'@type': 'Question', 'name': html.unescape(re.sub('<[^>]+>', '', h)).strip(),
                     'acceptedAnswer': {'@type': 'Answer', 'text': html.unescape(re.sub('<[^>]+>', '', p)).strip()}})
+    temiz = lambda y: html.unescape(re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', re.sub(r'<span class="plus"[^>]*>.*?</span>', '', y, flags=re.S)))).strip()
+    for h, p in re.findall(r'<details\b[^>]*>\s*<summary[^>]*>(.*?)</summary>\s*<p\b[^>]*>(.*?)</p>', govde, re.S):
+        sss.append({'@type': 'Question', 'name': temiz(h), 'acceptedAnswer': {'@type': 'Answer', 'text': temiz(p)}})
     g = [{'@type': 'Article', 'headline': baslik, 'description': aciklama, 'inLanguage': dil, 'mainEntityOfPage': url,
           'datePublished': '2026-12-05', 'dateModified': '2026-12-05',
           'author': {'@id': SITE + '/#kurum'}, 'publisher': {'@id': SITE + '/#kurum'}}] if k else []
@@ -144,15 +174,27 @@ def uygula(dist, kok):
         kabuk = re.sub(r'<script type="application/ld\+json">(?:(?!</script>).)*BreadcrumbList(?:(?!</script>).)*</script>\n?', '', kabuk, flags=re.S)
         n, eksik = 0, set()
         uretilen = set()
+        for k, v in OZEL.items():  # dizin sayfasındaki adı
+            if dil in v:
+                for a, b in kaynak:
+                    if a == k:
+                        m = re.search(r'<h1[^>]*>(.*?)</h1>', b, re.S)
+                        C[html.unescape(re.sub('<[^>]+>', '', m.group(1))).strip()] = v[dil]['baslik']
         for k, s in kaynak:
             t, d = _bas(s)
-            govde = _icerik(s, dil, harita)
-            govde = _eksiksiz(govde, C, eksik)
-            ek = [x for x in [t, d, 'Ana sayfa', 'Rehber'] + cok_dil.metinler(govde) if not C.get(x)]
+            if k in OZEL:
+                if dil not in OZEL[k]:
+                    continue
+                o = OZEL[k][dil]
+                C[t], C[d] = o['seo_baslik'], o['seo_aciklama']
+                govde = _ozel(o, C)
+            else:
+                govde = _eksiksiz(_icerik(s, dil, harita), C, eksik)
+            ek = [] if k in OZEL else [x for x in [t, d, 'Ana sayfa', 'Rehber'] + cok_dil.metinler(govde) if not C.get(x)]
             if ek:
                 eksik |= set(ek)
                 continue
-            govde = cok_dil.cevir(govde, C)
+            govde = govde if k in OZEL else cok_dil.cevir(govde, C)
             yol = '/%s/%s/%s' % (dil, KLASOR, (AD[k] + '/') if k else '')
             tr_yol = '/rehber/%s' % ((k + '/') if k else '')
             kirinti = '<div class="wrap crumbs"><a href="/%s/">%s</a> / %s%s</div>' % (
@@ -167,6 +209,7 @@ def uygula(dist, kok):
             sayfa = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s%s">' % (SITE, yol), sayfa, count=1)
             sayfa = sayfa.replace('</head>', '<link rel="alternate" hreflang="tr" href="%s%s">\n%s\n</head>' % (
                 SITE, tr_yol, _sema(dil, k, re.sub(r'\s*\|\s*IstanbulPrintLab$', '', C[t]), C[d], govde, SITE + yol, (C['Ana sayfa'], C['Rehber']))), 1)
+            govde = noktalama(govde, dil)
             i = sayfa.find('<main id="icerik">')
             j = sayfa.find('</main>', i) + len('</main>')
             sayfa = sayfa[:i] + govde + sayfa[j:]
@@ -184,7 +227,6 @@ def uygula(dist, kok):
                     x = re.sub(r'<li\b[^>]*>(?:(?!</li>).)*/%s/%s/(?:(?!</li>).)*</li>' % (KLASOR, re.escape(AD[k])), '', x, flags=re.S)
             open(fi, 'w', encoding='utf-8').write(x)
         if n and C.get('Rehber'):
-            import glob
             bag_ = '<a href="/%s/%s/">%s</a>' % (dil, KLASOR, html.escape(C['Rehber']))
             for f in glob.glob(os.path.join(dist, dil, '**', 'index.html'), recursive=True):
                 x = open(f, encoding='utf-8').read()
